@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "name": "Original Alien Crossfire compact Hold 10 Turns and research interruptions",
+  "cases": [
+    {
+      "id": "crossfire-compact-hold-ten-and-reactivate-800",
+      "algorithm": "ui.crossfire_hold_ten.v1",
+      "input": {
+        "viewport": [800, 600],
+        "video_mode": 800,
+        "seed": 1,
+        "steps": [
+          {"id": "opening", "turn": 1, "selected": 0, "order": 0, "word": -1, "paused": false},
+          {"id": "preferences-open", "action": "open", "turn": 1, "selected": 0, "order": 0, "word": -1, "paused": false, "preferences": false},
+          {"id": "pause-draft", "action": "toggle-pause", "turn": 1, "selected": 0, "order": 0, "word": -1, "paused": false, "preferences": true},
+          {"id": "pause-committed", "action": "ok", "turn": 1, "selected": 0, "order": 0, "word": -1},
+          {"id": "hold-applied", "action": "hold", "turn": 1, "selected": -1, "order": 2, "word": 10},
+          {"id": "MY2102", "action": "turn", "turn": 2, "selected": -1, "order": 2, "word": 9},
+          {"id": "MY2103", "action": "turn", "turn": 3, "selected": -1, "order": 2, "word": 8},
+          {"id": "MY2104", "action": "turn", "turn": 4, "selected": -1, "order": 2, "word": 7},
+          {"id": "MY2105", "action": "turn", "turn": 5, "selected": -1, "order": 2, "word": 6},
+          {"id": "research-about", "action": "turn", "turn": 6, "selected": -1, "order": 2, "word": 5, "dialog": "about"},
+          {"id": "research-priorities", "action": "research-ok", "turn": 6, "selected": -1, "order": 2, "word": 5, "dialog": "priorities"},
+          {"id": "MY2106", "action": "research-ok", "turn": 6, "selected": -1, "order": 2, "word": 5},
+          {"id": "MY2107", "action": "turn", "turn": 7, "selected": -1, "order": 2, "word": 4},
+          {"id": "MY2108", "action": "turn", "turn": 8, "selected": 7, "order": 2, "word": 3},
+          {"id": "MY2108-former-skipped", "action": "skip", "turn": 8, "selected": -1, "order": 2, "word": 3},
+          {"id": "MY2109", "action": "turn", "turn": 9, "selected": 7, "order": 2, "word": 2},
+          {"id": "MY2109-former-skipped", "action": "skip", "turn": 9, "selected": -1, "order": 2, "word": 2},
+          {"id": "MY2110", "action": "turn", "turn": 10, "selected": 7, "order": 2, "word": 1},
+          {"id": "MY2110-former-skipped", "action": "skip", "turn": 10, "selected": -1, "order": 2, "word": 1},
+          {"id": "MY2111", "action": "turn", "turn": 11, "selected": 0, "order": 0, "word": 0}
+        ]
+      }
+    },
+    {
+      "id": "crossfire-compact-hold-activate-and-reapply-800",
+      "algorithm": "ui.crossfire_hold_ten.v1",
+      "input": {
+        "viewport": [800, 600],
+        "video_mode": 800,
+        "seed": 1,
+        "steps": [
+          {"id": "opening", "turn": 1, "selected": 0, "order": 0, "word": -1, "paused": false},
+          {"id": "preferences-open", "action": "open", "turn": 1, "selected": 0, "order": 0, "word": -1, "paused": false, "preferences": false},
+          {"id": "pause-draft", "action": "toggle-pause", "turn": 1, "selected": 0, "order": 0, "word": -1, "paused": false, "preferences": true},
+          {"id": "pause-committed", "action": "ok", "turn": 1, "selected": 0, "order": 0, "word": -1},
+          {"id": "timed", "action": "hold", "turn": 1, "selected": -1, "order": 2, "word": 10},
+          {"id": "timed-next-year", "action": "turn", "turn": 2, "selected": -1, "order": 2, "word": 9},
+          {"id": "reactivated", "action": "activate", "turn": 2, "selected": 0, "order": 0, "word": 9},
+          {"id": "indefinite", "action": "hold-indefinite", "turn": 2, "selected": -1, "order": 2, "word": 0},
+          {"id": "indefinite-next-year", "action": "turn", "turn": 3, "selected": -1, "order": 2, "word": 0},
+          {"id": "indefinite-reactivated", "action": "activate", "turn": 3, "selected": 0, "order": 0, "word": 0},
+          {"id": "timed-again", "action": "hold", "turn": 3, "selected": -1, "order": 2, "word": 10}
+        ]
+      }
+    }
+  ]
+}
