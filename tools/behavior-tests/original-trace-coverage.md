@@ -3485,6 +3485,28 @@ different red banner visibility sequences and its visible bounds.
 [Alien Crossfire compact Workshop Obsolete](ui/crossfire-workshop-obsolete.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-crossfire-workshop-obsolete.json)
 
+The original compact in-game menu route adds sixteen checkpoints
+and 992 800×600 painted rectangles. The nine cascades show 211 row
+slots, 170 command captions, 136 shortcuts and 41 separators. Four
+panels reach the top edge. The Help highlight moves from Index to
+General Concepts, then disappears when the pointer leaves. Escape
+dismisses the child while its parent remains. The renderer's menu,
+camera and all seven factions are measured separately throughout.
+[Alien Crossfire compact in-game menus](ui/crossfire-ingame-menu-viewport.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-ingame-menu-viewport.json)
+
+The original Hive Crawler energy bonus removal adds twenty
+checkpoints across two matched scenarios. A declared change removes
+the bonus after the first settled energy convoy and keeps the Farm
+and Solar Collector. The Crawler stays at (5,3) on order 3 and
+selector 2 through MY2107. The 74 observed native events match the
+unchanged control. Adjusted energy intake falls from four to two.
+Control intake stays four. By MY2107 the changed route has fifteen
+credits and five accumulated research, versus seventeen and seven.
+All seven original factions and the Gaian HUD remain in the trace.
+[Original Hive Crawler energy bonus comparison](state_trace/ai-crawler-resource-loss-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-crawler-resource-loss.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

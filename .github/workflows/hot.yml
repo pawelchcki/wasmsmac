@@ -210,7 +210,8 @@ jobs:
           test_crossfire_workshop_upgrade_insufficient test_ai_crawler_minerals_reference
           test_crossfire_map_zoom test_crossfire_map_zoom_presets
           test_ai_crawler_energy_reference test_crossfire_social_politics_viewport
-          test_crossfire_workshop_obsolete -v
+          test_crossfire_workshop_obsolete test_crossfire_ingame_menu_viewport
+          test_ai_crawler_resource_loss_reference -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v
