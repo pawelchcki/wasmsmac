@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "name": "Original Classic compact two-city Recycling Tanks bulk sale",
+  "cases": [{
+    "id": "classic-conquer-two-recycling-tanks-bulk-scrap-cancel-and-confirm-800",
+    "algorithm": "ui.classic_facility_bulk_sale.v1",
+    "input": {
+      "viewport": [800, 600],
+      "prefix_checkpoints": 3,
+      "setup": "Use the original Scenario Editor to install Recycling Tanks in Bunker 118 and Ironholm only. Deactivate it before using the ordinary city facility command.",
+      "steps": [
+        {"id": "stock-map", "action": "close-city", "view": "map", "installed": []},
+        {"id": "editor-warning", "action": "ctrl+k", "view": "warning", "focus": "no", "installed": []},
+        {"id": "warn-accept-focused", "action": "yes", "view": "warning", "focus": "yes", "installed": []},
+        {"id": "editor-map", "action": "ok", "view": "map", "installed": []},
+        {"id": "editor-locator", "action": "ctrl+b", "view": "locator", "installed": []},
+        {"id": "bunker-editor-city", "action": "zoom", "view": "city", "editing": true, "installed": []},
+        {"id": "bunker-base-menu", "action": "edit-base", "view": "edit-menu", "installed": []},
+        {"id": "bunker-facility-editor", "action": "edit-facilities", "view": "inventory", "focus": 0, "installed": []},
+        {"id": "bunker-tanks-focused", "action": "tanks", "view": "inventory", "focus": 2, "installed": []},
+        {"id": "bunker-tanks-toggled", "action": "toggle", "view": "inventory", "focus": 2, "installed": [3]},
+        {"id": "bunker-installed", "action": "done", "view": "city", "editing": true, "installed": [3]},
+        {"id": "ironholm-editor-city", "action": "next-base", "view": "city", "city": 2, "editing": true, "installed": [3]},
+        {"id": "ironholm-base-menu", "action": "edit-base", "view": "edit-menu", "city": 2, "installed": [3]},
+        {"id": "ironholm-facility-editor", "action": "edit-facilities", "view": "inventory", "city": 2, "focus": 0, "installed": [3]},
+        {"id": "ironholm-tanks-focused", "action": "tanks", "view": "inventory", "city": 2, "focus": 2, "installed": [3]},
+        {"id": "ironholm-tanks-toggled", "action": "toggle", "view": "inventory", "city": 2, "focus": 2, "installed": [2, 3]},
+        {"id": "ironholm-installed", "action": "done", "view": "city", "city": 2, "editing": true, "installed": [2, 3]},
+        {"id": "editor-map-after-install", "action": "close-city", "view": "map", "installed": [2, 3]},
+        {"id": "editor-off", "action": "ctrl+k", "view": "map", "installed": [2, 3]},
+        {"id": "ordinary-locator", "action": "ctrl+b", "view": "locator", "installed": [2, 3]},
+        {"id": "ordinary-bunker", "action": "zoom", "view": "city", "installed": [2, 3]},
+        {"id": "first-context", "action": "recycling-tanks", "view": "context", "focus": 0, "installed": [2, 3]},
+        {"id": "first-all-focused", "action": "choice-3", "view": "context", "focus": 3, "installed": [2, 3]},
+        {"id": "first-offer", "action": "ok", "view": "offer", "focus": 0, "installed": [2, 3]},
+        {"id": "offer-canceled", "action": "ok", "view": "city", "installed": [2, 3]},
+        {"id": "second-context", "action": "recycling-tanks", "view": "context", "focus": 0, "installed": [2, 3]},
+        {"id": "second-all-focused", "action": "choice-3", "view": "context", "focus": 3, "installed": [2, 3]},
+        {"id": "second-offer", "action": "ok", "view": "offer", "focus": 0, "installed": [2, 3]},
+        {"id": "sale-focused", "action": "choice-1", "view": "offer", "focus": 1, "installed": [2, 3]},
+        {"id": "bunker-sold", "action": "ok", "view": "city", "installed": []},
+        {"id": "ironholm-sold", "action": "next-base", "view": "city", "city": 2, "installed": []},
+        {"id": "map-credited", "action": "close-city", "view": "map", "energy": 131, "installed": []}
+      ]
+    }
+  }]
+}
