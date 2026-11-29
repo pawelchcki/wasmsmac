@@ -3858,6 +3858,39 @@ Native boundaries capture all seven factions, 21 bases,
 [Original Classic compact Dogpile handoff](ui/classic-hotseat-dogpile-viewport.md) ·
 [Original observations](ui/observations/smac-gog-classic-hotseat-dogpile-viewport.json)
 
+The original Classic compact Gamma route adds 21 checkpoints
+and 661 painted rectangles. Four Preferences tabs expose
+checkbox state and all four audio sliders. Confirming
+1.010000 applies a brighter palette and the next dialog
+shows 1.000000. Confirming 1.020000 applies a second measured
+palette and reopens at 1.010000. The following lower OK
+restores the initial RGB and reopened 1.000000. The original
+value, controls, gray samples and applied RGB have locations.
+[Original Classic compact Gamma](ui/classic-preferences-compact-gamma.md) ·
+[Original observations](ui/observations/smac-gog-2.0-classic-preferences-compact-gamma.json)
+
+The original Classic compact protected Hive reload adds
+23 checkpoints and 611 viewport rectangles. The original
+wrong verification selects eight masked glyphs on the
+covered screen. An actual private save and fresh original
+reload reproduces the masked challenge. Correct verification
+restores the same Hive MY2251 map, 449 credits and Probe
+Team at (20,42). The covered rejection and active maps keep
+the guarded original native state across all seven factions.
+[Original Classic compact protected reload](ui/classic-hotseat-password-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-hotseat-password-viewport.json)
+
+The original Classic compact Workshop preview adds 11
+checkpoints and 613 painted rectangles. Three original
+Scout Patrol pose rectangles recur in order during the
+opening no-input window. The edited Colony Pod preview
+holds a stationary five-second tail and the two captured
+sessions settle on different poses. The orbit decoration
+has matching measured bounds. The route guards the native
+city project, all factions, bases and actors.
+[Original Classic compact Workshop preview](ui/classic-workshop-preview-locations.md) ·
+[Original observations](ui/observations/smac-gog-classic-workshop-preview-locations.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
