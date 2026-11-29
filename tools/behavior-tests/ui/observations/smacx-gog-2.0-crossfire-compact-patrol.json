@@ -1,0 +1,2718 @@
+{
+  "captured_at": "2026-11-29T13:33:59.458521+00:00",
+  "observations": [
+    {
+      "case_sha256": "9d4340504933853137bbb76c34a5737f54855a23b6614d6ee557f6e10ee380e0",
+      "id": "crossfire-compact-patrol-cursor-route-display-800",
+      "output": {
+        "accepted_world": {
+          "bases": [
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 1,
+              "population": 1,
+              "project_id": 1,
+              "raw_minerals": 10,
+              "raw_nutrients": 0,
+              "runtime_id": 0,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 19,
+              "y": 67
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 2,
+              "population": 1,
+              "project_id": 0,
+              "raw_minerals": 6,
+              "raw_nutrients": 0,
+              "runtime_id": 1,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 1,
+              "y": 3
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 3,
+              "population": 1,
+              "project_id": 0,
+              "raw_minerals": 6,
+              "raw_nutrients": 0,
+              "runtime_id": 2,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 12,
+              "y": 8
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 4,
+              "population": 1,
+              "project_id": 0,
+              "raw_minerals": 6,
+              "raw_nutrients": 0,
+              "runtime_id": 3,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 37,
+              "y": 53
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 5,
+              "population": 1,
+              "project_id": 0,
+              "raw_minerals": 6,
+              "raw_nutrients": 0,
+              "runtime_id": 4,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 32,
+              "y": 20
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 6,
+              "population": 1,
+              "project_id": 0,
+              "raw_minerals": 6,
+              "raw_nutrients": 0,
+              "runtime_id": 5,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 9,
+              "y": 13
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 7,
+              "population": 1,
+              "project_id": 0,
+              "raw_minerals": 6,
+              "raw_nutrients": 0,
+              "runtime_id": 6,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 14,
+              "y": 60
+            }
+          ],
+          "map": {
+            "height": 80,
+            "width": 40
+          },
+          "players": [
+            {
+              "alive": true,
+              "faction_filename": "GAIANS",
+              "id": 1,
+              "identity": {
+                "adjective": "Gaian",
+                "formal_name": "Gaia's Stepdaughters",
+                "leader_description": "beautiful",
+                "leader_name": "Deirdre",
+                "leader_title": "Lady",
+                "noun": "Gaians"
+              },
+              "is_human": true,
+              "owned_tech_ids": [
+                6
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "HIVE",
+              "id": 2,
+              "identity": {
+                "adjective": "Hive",
+                "formal_name": "Human Hive",
+                "leader_description": "ruthless",
+                "leader_name": "Yang",
+                "leader_title": "Chairman",
+                "noun": "Hive"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                43
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "UNIV",
+              "id": 3,
+              "identity": {
+                "adjective": "University",
+                "formal_name": "University of Planet",
+                "leader_description": "brilliant",
+                "leader_name": "Zakharov",
+                "leader_title": "Provost",
+                "noun": "University"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                2,
+                3
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "MORGAN",
+              "id": 4,
+              "identity": {
+                "adjective": "Morganic",
+                "formal_name": "Morgan Industries",
+                "leader_description": "shrewd",
+                "leader_name": "Morgan",
+                "leader_title": "CEO",
+                "noun": "Morganites"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                1
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "SPARTANS",
+              "id": 5,
+              "identity": {
+                "adjective": "Spartan",
+                "formal_name": "Spartan Federation",
+                "leader_description": "vigilant",
+                "leader_name": "Santiago",
+                "leader_title": "Colonel",
+                "noun": "Spartans"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                5
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "BELIEVE",
+              "id": 6,
+              "identity": {
+                "adjective": "Believing",
+                "formal_name": "The Lord's Believers",
+                "leader_description": "pious",
+                "leader_name": "Miriam",
+                "leader_title": "Sister",
+                "noun": "Believers"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                4
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "PEACE",
+              "id": 7,
+              "identity": {
+                "adjective": "Peacekeeper",
+                "formal_name": "Peacekeeping Forces",
+                "leader_description": "humane",
+                "leader_name": "Lal",
+                "leader_title": "Brother",
+                "noun": "Peacekeepers"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                0
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            }
+          ],
+          "turn": 2,
+          "units": [
+            {
+              "damage": 0,
+              "movement_spent": 3,
+              "order_code": 0,
+              "owner": 1,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 0,
+              "work": 0,
+              "x": 17,
+              "y": 65
+            },
+            {
+              "damage": 0,
+              "movement_spent": 3,
+              "order_code": 0,
+              "owner": 2,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 1,
+              "work": 0,
+              "x": 3,
+              "y": 3
+            },
+            {
+              "damage": 0,
+              "movement_spent": 3,
+              "order_code": 0,
+              "owner": 3,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 2,
+              "work": 0,
+              "x": 14,
+              "y": 8
+            },
+            {
+              "damage": 0,
+              "movement_spent": 3,
+              "order_code": 0,
+              "owner": 4,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 3,
+              "work": 0,
+              "x": 39,
+              "y": 53
+            },
+            {
+              "damage": 0,
+              "movement_spent": 6,
+              "order_code": 0,
+              "owner": 5,
+              "prototype_id": 320,
+              "prototype_name": "Scout Rover",
+              "runtime_id": 4,
+              "work": 0,
+              "x": 35,
+              "y": 19
+            },
+            {
+              "damage": 0,
+              "movement_spent": 3,
+              "order_code": 0,
+              "owner": 6,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 5,
+              "work": 0,
+              "x": 11,
+              "y": 13
+            },
+            {
+              "damage": 0,
+              "movement_spent": 3,
+              "order_code": 0,
+              "owner": 7,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 6,
+              "work": 0,
+              "x": 16,
+              "y": 60
+            }
+          ]
+        },
+        "desktop": {
+          "current": [
+            800,
+            600
+          ],
+          "maximum": [
+            800,
+            600
+          ]
+        },
+        "diplomacy": {
+          "accepted": {
+            "commlink": 0,
+            "modal": 0,
+            "peer_slot": 7,
+            "relationships": {
+              "player:1": {
+                "agenda": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  512,
+                  0,
+                  0,
+                  0
+                ],
+                "energy": 12,
+                "friction": [
+                  6,
+                  4,
+                  1,
+                  4,
+                  6,
+                  6,
+                  2,
+                  1
+                ],
+                "last_spoke": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "native_counter": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "patience": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "status": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "player:2": {
+                "agenda": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  512,
+                  0
+                ],
+                "energy": 10,
+                "friction": [
+                  4,
+                  7,
+                  5,
+                  1,
+                  6,
+                  4,
+                  1,
+                  7
+                ],
+                "last_spoke": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "native_counter": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "patience": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "status": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2147483648,
+                  0,
+                  0
+                ]
+              },
+              "player:3": {
+                "agenda": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  512,
+                  0
+                ],
+                "energy": 11,
+                "friction": [
+                  1,
+                  7,
+                  1,
+                  4,
+                  2,
+                  7,
+                  3,
+                  5
+                ],
+                "last_spoke": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "native_counter": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "patience": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "status": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  2147483648,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "player:4": {
+                "agenda": [
+                  0,
+                  512,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "energy": 111,
+                "friction": [
+                  4,
+                  1,
+                  1,
+                  6,
+                  2,
+                  1,
+                  7,
+                  4
+                ],
+                "last_spoke": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "native_counter": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "patience": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "status": [
+                  0,
+                  0,
+                  0,
+                  2147483648,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "player:5": {
+                "agenda": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  512
+                ],
+                "energy": 11,
+                "friction": [
+                  1,
+                  1,
+                  4,
+                  1,
+                  3,
+                  7,
+                  2,
+                  7
+                ],
+                "last_spoke": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "native_counter": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "patience": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "status": [
+                  0,
+                  0,
+                  2147483648,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "player:6": {
+                "agenda": [
+                  0,
+                  0,
+                  512,
+                  512,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "energy": 11,
+                "friction": [
+                  3,
+                  2,
+                  1,
+                  5,
+                  1,
+                  1,
+                  3,
+                  1
+                ],
+                "last_spoke": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "native_counter": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "patience": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "status": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "player:7": {
+                "agenda": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  512,
+                  0,
+                  0
+                ],
+                "energy": 11,
+                "friction": [
+                  2,
+                  1,
+                  5,
+                  5,
+                  7,
+                  7,
+                  2,
+                  2
+                ],
+                "last_spoke": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "native_counter": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "patience": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "status": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            },
+            "session": 0
+          },
+          "opening": {
+            "commlink": 0,
+            "modal": 0,
+            "peer_slot": 0,
+            "relationships": {
+              "player:1": {
+                "agenda": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  512,
+                  0,
+                  0,
+                  0
+                ],
+                "energy": 11,
+                "friction": [
+                  6,
+                  4,
+                  1,
+                  4,
+                  6,
+                  6,
+                  2,
+                  1
+                ],
+                "last_spoke": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "native_counter": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "patience": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "status": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "player:2": {
+                "agenda": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  512,
+                  0
+                ],
+                "energy": 10,
+                "friction": [
+                  4,
+                  7,
+                  5,
+                  1,
+                  6,
+                  4,
+                  1,
+                  7
+                ],
+                "last_spoke": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "native_counter": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "patience": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "status": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "player:3": {
+                "agenda": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  512,
+                  0
+                ],
+                "energy": 10,
+                "friction": [
+                  1,
+                  7,
+                  1,
+                  4,
+                  2,
+                  7,
+                  3,
+                  5
+                ],
+                "last_spoke": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "native_counter": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "patience": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "status": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "player:4": {
+                "agenda": [
+                  0,
+                  512,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "energy": 110,
+                "friction": [
+                  4,
+                  1,
+                  1,
+                  6,
+                  2,
+                  1,
+                  7,
+                  4
+                ],
+                "last_spoke": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "native_counter": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "patience": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "status": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "player:5": {
+                "agenda": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  512
+                ],
+                "energy": 10,
+                "friction": [
+                  1,
+                  1,
+                  4,
+                  1,
+                  3,
+                  7,
+                  2,
+                  7
+                ],
+                "last_spoke": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "native_counter": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "patience": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "status": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "player:6": {
+                "agenda": [
+                  0,
+                  0,
+                  512,
+                  512,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "energy": 10,
+                "friction": [
+                  3,
+                  2,
+                  1,
+                  5,
+                  1,
+                  1,
+                  3,
+                  1
+                ],
+                "last_spoke": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "native_counter": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "patience": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "status": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "player:7": {
+                "agenda": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  512,
+                  0,
+                  0
+                ],
+                "energy": 10,
+                "friction": [
+                  2,
+                  1,
+                  5,
+                  5,
+                  7,
+                  7,
+                  2,
+                  2
+                ],
+                "last_spoke": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "native_counter": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "patience": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "status": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            },
+            "session": 0
+          }
+        },
+        "opening_world": {
+          "bases": [
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 1,
+              "population": 1,
+              "project_id": 1,
+              "raw_minerals": 9,
+              "raw_nutrients": 0,
+              "runtime_id": 0,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 19,
+              "y": 67
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 2,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 1,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 1,
+              "y": 3
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 3,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 2,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 12,
+              "y": 8
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 4,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 3,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 37,
+              "y": 53
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 5,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 4,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 32,
+              "y": 20
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 6,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 5,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 9,
+              "y": 13
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 7,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 6,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 14,
+              "y": 60
+            }
+          ],
+          "map": {
+            "height": 80,
+            "width": 40
+          },
+          "players": [
+            {
+              "alive": true,
+              "faction_filename": "GAIANS",
+              "id": 1,
+              "identity": {
+                "adjective": "Gaian",
+                "formal_name": "Gaia's Stepdaughters",
+                "leader_description": "beautiful",
+                "leader_name": "Deirdre",
+                "leader_title": "Lady",
+                "noun": "Gaians"
+              },
+              "is_human": true,
+              "owned_tech_ids": [
+                6
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "HIVE",
+              "id": 2,
+              "identity": {
+                "adjective": "Hive",
+                "formal_name": "Human Hive",
+                "leader_description": "ruthless",
+                "leader_name": "Yang",
+                "leader_title": "Chairman",
+                "noun": "Hive"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                43
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "UNIV",
+              "id": 3,
+              "identity": {
+                "adjective": "University",
+                "formal_name": "University of Planet",
+                "leader_description": "brilliant",
+                "leader_name": "Zakharov",
+                "leader_title": "Provost",
+                "noun": "University"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                2
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "MORGAN",
+              "id": 4,
+              "identity": {
+                "adjective": "Morganic",
+                "formal_name": "Morgan Industries",
+                "leader_description": "shrewd",
+                "leader_name": "Morgan",
+                "leader_title": "CEO",
+                "noun": "Morganites"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                1
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "SPARTANS",
+              "id": 5,
+              "identity": {
+                "adjective": "Spartan",
+                "formal_name": "Spartan Federation",
+                "leader_description": "vigilant",
+                "leader_name": "Santiago",
+                "leader_title": "Colonel",
+                "noun": "Spartans"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                5
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "BELIEVE",
+              "id": 6,
+              "identity": {
+                "adjective": "Believing",
+                "formal_name": "The Lord's Believers",
+                "leader_description": "pious",
+                "leader_name": "Miriam",
+                "leader_title": "Sister",
+                "noun": "Believers"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                4
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "PEACE",
+              "id": 7,
+              "identity": {
+                "adjective": "Peacekeeper",
+                "formal_name": "Peacekeeping Forces",
+                "leader_description": "humane",
+                "leader_name": "Lal",
+                "leader_title": "Brother",
+                "noun": "Peacekeepers"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                0
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            }
+          ],
+          "turn": 1,
+          "units": [
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 1,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 0,
+              "work": 0,
+              "x": 19,
+              "y": 67
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 2,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 1,
+              "work": 0,
+              "x": 1,
+              "y": 3
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 3,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 2,
+              "work": 0,
+              "x": 12,
+              "y": 8
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 4,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 3,
+              "work": 0,
+              "x": 37,
+              "y": 53
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 5,
+              "prototype_id": 320,
+              "prototype_name": "Scout Rover",
+              "runtime_id": 4,
+              "work": 0,
+              "x": 32,
+              "y": 20
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 6,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 5,
+              "work": 0,
+              "x": 9,
+              "y": 13
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 7,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 6,
+              "work": 0,
+              "x": 14,
+              "y": 60
+            }
+          ]
+        },
+        "pause_at_end": false,
+        "size": [
+          800,
+          600
+        ],
+        "space": "viewport-pixels-top-left",
+        "trace": [
+          {
+            "hud": {
+              "menu": {
+                "bounds": [
+                  43,
+                  365,
+                  83,
+                  375
+                ],
+                "label": "MENU"
+              },
+              "turn_complete": {
+                "bounds": [
+                  615,
+                  412,
+                  733,
+                  422
+                ],
+                "label": "TURN COMPLETE"
+              }
+            },
+            "id": "opening",
+            "native_camera_fields": [
+              0,
+              19,
+              67,
+              10,
+              58,
+              0,
+              0,
+              96,
+              48,
+              48,
+              24
+            ],
+            "route_preview": null,
+            "scout": {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 1,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 0,
+              "tile_xy": [
+                19,
+                67
+              ],
+              "work": 0,
+              "x": 19,
+              "y": 67
+            },
+            "selected": [
+              1,
+              0
+            ],
+            "targeting_cursor": null,
+            "turn": 1,
+            "x_cursor": {
+              "bitmap": {
+                "argb32_le_sha256": "849af2466ad1de9b620436d70a30686967b46aeea7300a7abdbda9445573f14f",
+                "bounds": [
+                  1,
+                  1,
+                  17,
+                  24
+                ],
+                "hotspot_local_point": [
+                  3,
+                  1
+                ],
+                "nontransparent_pixels": 272,
+                "size": [
+                  24,
+                  24
+                ],
+                "space": "original-element-local"
+              },
+              "bitmap_origin_viewport_point": [
+                7,
+                9
+              ],
+              "clipped": false,
+              "hotspot_viewport_point": [
+                10,
+                10
+              ],
+              "label": "X server mouse cursor",
+              "visible": true,
+              "visible_bounds": [
+                8,
+                10,
+                24,
+                33
+              ],
+              "visible_nontransparent_pixels": 272
+            }
+          },
+          {
+            "hud": {
+              "menu": {
+                "bounds": [
+                  43,
+                  365,
+                  83,
+                  375
+                ],
+                "label": "MENU"
+              },
+              "turn_complete": {
+                "bounds": [
+                  615,
+                  412,
+                  733,
+                  422
+                ],
+                "label": "TURN COMPLETE"
+              }
+            },
+            "id": "patrol-mode",
+            "native_camera_fields": [
+              0,
+              19,
+              67,
+              10,
+              58,
+              0,
+              0,
+              96,
+              48,
+              48,
+              24
+            ],
+            "route_preview": null,
+            "scout": {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 1,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 0,
+              "tile_xy": [
+                19,
+                67
+              ],
+              "work": 0,
+              "x": 19,
+              "y": 67
+            },
+            "selected": [
+              1,
+              0
+            ],
+            "targeting_cursor": {
+              "anchor_viewport_point": [
+                10,
+                10
+              ],
+              "bounds": [
+                0,
+                0,
+                23,
+                24
+              ],
+              "clipped": true,
+              "ink_pixel_count": 202,
+              "label": "Original Patrol targeting cursor",
+              "pixel_row_bounds": [
+                [
+                  1,
+                  0,
+                  4,
+                  1
+                ],
+                [
+                  13,
+                  0,
+                  17,
+                  1
+                ],
+                [
+                  15,
+                  1,
+                  16,
+                  2
+                ],
+                [
+                  20,
+                  2,
+                  21,
+                  3
+                ],
+                [
+                  19,
+                  3,
+                  22,
+                  4
+                ],
+                [
+                  18,
+                  4,
+                  22,
+                  5
+                ],
+                [
+                  18,
+                  5,
+                  22,
+                  6
+                ],
+                [
+                  19,
+                  6,
+                  23,
+                  7
+                ],
+                [
+                  7,
+                  7,
+                  10,
+                  8
+                ],
+                [
+                  19,
+                  7,
+                  23,
+                  8
+                ],
+                [
+                  6,
+                  8,
+                  11,
+                  9
+                ],
+                [
+                  6,
+                  9,
+                  11,
+                  10
+                ],
+                [
+                  6,
+                  10,
+                  11,
+                  11
+                ],
+                [
+                  7,
+                  11,
+                  10,
+                  12
+                ],
+                [
+                  12,
+                  12,
+                  23,
+                  13
+                ],
+                [
+                  13,
+                  13,
+                  23,
+                  14
+                ],
+                [
+                  14,
+                  14,
+                  23,
+                  15
+                ],
+                [
+                  15,
+                  15,
+                  23,
+                  16
+                ],
+                [
+                  15,
+                  16,
+                  23,
+                  17
+                ],
+                [
+                  0,
+                  17,
+                  2,
+                  18
+                ],
+                [
+                  14,
+                  17,
+                  23,
+                  18
+                ],
+                [
+                  0,
+                  18,
+                  4,
+                  19
+                ],
+                [
+                  12,
+                  18,
+                  23,
+                  19
+                ],
+                [
+                  0,
+                  19,
+                  7,
+                  20
+                ],
+                [
+                  10,
+                  19,
+                  23,
+                  20
+                ],
+                [
+                  0,
+                  20,
+                  18,
+                  21
+                ],
+                [
+                  20,
+                  20,
+                  23,
+                  21
+                ],
+                [
+                  0,
+                  21,
+                  17,
+                  22
+                ],
+                [
+                  21,
+                  21,
+                  23,
+                  22
+                ],
+                [
+                  2,
+                  22,
+                  15,
+                  23
+                ],
+                [
+                  22,
+                  22,
+                  23,
+                  23
+                ],
+                [
+                  5,
+                  23,
+                  12,
+                  24
+                ]
+              ],
+              "visible": true
+            },
+            "turn": 1,
+            "x_cursor": {
+              "bitmap": {
+                "argb32_le_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+                "bounds": null,
+                "hotspot_local_point": [
+                  0,
+                  0
+                ],
+                "nontransparent_pixels": 0,
+                "size": [
+                  1,
+                  1
+                ],
+                "space": "original-element-local"
+              },
+              "bitmap_origin_viewport_point": [
+                10,
+                10
+              ],
+              "clipped": false,
+              "hotspot_viewport_point": [
+                10,
+                10
+              ],
+              "label": "X server mouse cursor",
+              "visible": false,
+              "visible_bounds": null,
+              "visible_nontransparent_pixels": 0
+            }
+          },
+          {
+            "hud": {
+              "menu": {
+                "bounds": [
+                  43,
+                  365,
+                  83,
+                  375
+                ],
+                "label": "MENU"
+              },
+              "turn_complete": {
+                "bounds": [
+                  615,
+                  412,
+                  733,
+                  422
+                ],
+                "label": "TURN COMPLETE"
+              }
+            },
+            "id": "drag-preview",
+            "native_camera_fields": [
+              0,
+              19,
+              67,
+              10,
+              58,
+              0,
+              0,
+              96,
+              48,
+              48,
+              24
+            ],
+            "route_preview": {
+              "bounds": [
+                337,
+                168,
+                433,
+                217
+              ],
+              "destination_viewport_point": [
+                336,
+                168
+              ],
+              "green_pixels": 87,
+              "label": "Patrol preview arrow",
+              "start_viewport_point": [
+                432,
+                216
+              ]
+            },
+            "scout": {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 1,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 0,
+              "tile_xy": [
+                19,
+                67
+              ],
+              "work": 0,
+              "x": 19,
+              "y": 67
+            },
+            "selected": [
+              1,
+              0
+            ],
+            "targeting_cursor": {
+              "anchor_viewport_point": [
+                336,
+                168
+              ],
+              "bounds": [
+                320,
+                153,
+                349,
+                182
+              ],
+              "clipped": false,
+              "ink_pixel_count": 325,
+              "label": "Original Patrol targeting cursor",
+              "pixel_row_bounds": [
+                [
+                  331,
+                  153,
+                  335,
+                  154
+                ],
+                [
+                  328,
+                  154,
+                  335,
+                  155
+                ],
+                [
+                  338,
+                  154,
+                  341,
+                  155
+                ],
+                [
+                  326,
+                  155,
+                  330,
+                  156
+                ],
+                [
+                  331,
+                  155,
+                  334,
+                  156
+                ],
+                [
+                  338,
+                  155,
+                  343,
+                  156
+                ],
+                [
+                  325,
+                  156,
+                  334,
+                  157
+                ],
+                [
+                  337,
+                  156,
+                  344,
+                  157
+                ],
+                [
+                  325,
+                  157,
+                  333,
+                  158
+                ],
+                [
+                  337,
+                  157,
+                  344,
+                  158
+                ],
+                [
+                  327,
+                  158,
+                  330,
+                  159
+                ],
+                [
+                  339,
+                  158,
+                  343,
+                  159
+                ],
+                [
+                  341,
+                  159,
+                  342,
+                  160
+                ],
+                [
+                  322,
+                  160,
+                  324,
+                  161
+                ],
+                [
+                  346,
+                  160,
+                  347,
+                  161
+                ],
+                [
+                  321,
+                  161,
+                  326,
+                  162
+                ],
+                [
+                  345,
+                  161,
+                  348,
+                  162
+                ],
+                [
+                  321,
+                  162,
+                  326,
+                  163
+                ],
+                [
+                  344,
+                  162,
+                  348,
+                  163
+                ],
+                [
+                  321,
+                  163,
+                  325,
+                  164
+                ],
+                [
+                  344,
+                  163,
+                  348,
+                  164
+                ],
+                [
+                  320,
+                  164,
+                  325,
+                  165
+                ],
+                [
+                  345,
+                  164,
+                  349,
+                  165
+                ],
+                [
+                  320,
+                  165,
+                  325,
+                  166
+                ],
+                [
+                  333,
+                  165,
+                  336,
+                  166
+                ],
+                [
+                  345,
+                  165,
+                  349,
+                  166
+                ],
+                [
+                  320,
+                  166,
+                  324,
+                  167
+                ],
+                [
+                  332,
+                  166,
+                  337,
+                  167
+                ],
+                [
+                  320,
+                  167,
+                  324,
+                  168
+                ],
+                [
+                  332,
+                  167,
+                  337,
+                  168
+                ],
+                [
+                  320,
+                  168,
+                  324,
+                  169
+                ],
+                [
+                  332,
+                  168,
+                  337,
+                  169
+                ],
+                [
+                  320,
+                  169,
+                  325,
+                  170
+                ],
+                [
+                  333,
+                  169,
+                  336,
+                  170
+                ],
+                [
+                  320,
+                  170,
+                  325,
+                  171
+                ],
+                [
+                  338,
+                  170,
+                  349,
+                  171
+                ],
+                [
+                  321,
+                  171,
+                  325,
+                  172
+                ],
+                [
+                  339,
+                  171,
+                  349,
+                  172
+                ],
+                [
+                  321,
+                  172,
+                  326,
+                  173
+                ],
+                [
+                  340,
+                  172,
+                  349,
+                  173
+                ],
+                [
+                  321,
+                  173,
+                  324,
+                  174
+                ],
+                [
+                  341,
+                  173,
+                  349,
+                  174
+                ],
+                [
+                  341,
+                  174,
+                  349,
+                  175
+                ],
+                [
+                  326,
+                  175,
+                  328,
+                  176
+                ],
+                [
+                  340,
+                  175,
+                  349,
+                  176
+                ],
+                [
+                  323,
+                  176,
+                  330,
+                  177
+                ],
+                [
+                  338,
+                  176,
+                  349,
+                  177
+                ],
+                [
+                  324,
+                  177,
+                  333,
+                  178
+                ],
+                [
+                  336,
+                  177,
+                  349,
+                  178
+                ],
+                [
+                  325,
+                  178,
+                  344,
+                  179
+                ],
+                [
+                  346,
+                  178,
+                  349,
+                  179
+                ],
+                [
+                  326,
+                  179,
+                  343,
+                  180
+                ],
+                [
+                  347,
+                  179,
+                  349,
+                  180
+                ],
+                [
+                  328,
+                  180,
+                  341,
+                  181
+                ],
+                [
+                  348,
+                  180,
+                  349,
+                  181
+                ],
+                [
+                  331,
+                  181,
+                  338,
+                  182
+                ]
+              ],
+              "visible": true
+            },
+            "turn": 1,
+            "x_cursor": {
+              "bitmap": {
+                "argb32_le_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+                "bounds": null,
+                "hotspot_local_point": [
+                  0,
+                  0
+                ],
+                "nontransparent_pixels": 0,
+                "size": [
+                  1,
+                  1
+                ],
+                "space": "original-element-local"
+              },
+              "bitmap_origin_viewport_point": [
+                336,
+                168
+              ],
+              "clipped": false,
+              "hotspot_viewport_point": [
+                336,
+                168
+              ],
+              "label": "X server mouse cursor",
+              "visible": false,
+              "visible_bounds": null,
+              "visible_nontransparent_pixels": 0
+            }
+          },
+          {
+            "hud": {
+              "menu": {
+                "bounds": [
+                  43,
+                  365,
+                  83,
+                  375
+                ],
+                "label": "MENU"
+              },
+              "turn_complete": {
+                "bounds": [
+                  615,
+                  412,
+                  733,
+                  422
+                ],
+                "label": "TURN COMPLETE"
+              }
+            },
+            "id": "route-accepted",
+            "native_camera_fields": [
+              0,
+              19,
+              67,
+              10,
+              58,
+              0,
+              0,
+              96,
+              48,
+              48,
+              24
+            ],
+            "route_preview": null,
+            "scout": {
+              "damage": 0,
+              "movement_spent": 3,
+              "order_code": 0,
+              "owner": 1,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 0,
+              "tile_xy": [
+                17,
+                65
+              ],
+              "work": 0,
+              "x": 17,
+              "y": 65
+            },
+            "selected": [
+              0,
+              -1
+            ],
+            "targeting_cursor": null,
+            "turn": 2,
+            "x_cursor": {
+              "bitmap": {
+                "argb32_le_sha256": "849af2466ad1de9b620436d70a30686967b46aeea7300a7abdbda9445573f14f",
+                "bounds": [
+                  1,
+                  1,
+                  17,
+                  24
+                ],
+                "hotspot_local_point": [
+                  3,
+                  1
+                ],
+                "nontransparent_pixels": 272,
+                "size": [
+                  24,
+                  24
+                ],
+                "space": "original-element-local"
+              },
+              "bitmap_origin_viewport_point": [
+                333,
+                167
+              ],
+              "clipped": false,
+              "hotspot_viewport_point": [
+                336,
+                168
+              ],
+              "label": "X server mouse cursor",
+              "visible": true,
+              "visible_bounds": [
+                334,
+                168,
+                350,
+                191
+              ],
+              "visible_nontransparent_pixels": 272
+            }
+          },
+          {
+            "hud": {
+              "menu": {
+                "bounds": [
+                  43,
+                  365,
+                  83,
+                  375
+                ],
+                "label": "MENU"
+              },
+              "turn_complete": {
+                "bounds": [
+                  615,
+                  412,
+                  733,
+                  422
+                ],
+                "label": "TURN COMPLETE"
+              }
+            },
+            "id": "show-patrol-orders",
+            "native_camera_fields": [
+              0,
+              19,
+              67,
+              10,
+              58,
+              0,
+              0,
+              96,
+              48,
+              48,
+              24
+            ],
+            "route_frames": [
+              {
+                "bounds": [
+                  336,
+                  168,
+                  433,
+                  217
+                ],
+                "destination_viewport_point": [
+                  336,
+                  168
+                ],
+                "ink_pixel_count": 61,
+                "label": "Committed Patrol route paint",
+                "start_viewport_point": [
+                  432,
+                  216
+                ]
+              },
+              {
+                "bounds": [
+                  338,
+                  169,
+                  431,
+                  216
+                ],
+                "destination_viewport_point": [
+                  336,
+                  168
+                ],
+                "ink_pixel_count": 60,
+                "label": "Committed Patrol route paint",
+                "start_viewport_point": [
+                  432,
+                  216
+                ]
+              }
+            ],
+            "route_preview": null,
+            "scout": {
+              "damage": 0,
+              "movement_spent": 3,
+              "order_code": 0,
+              "owner": 1,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 0,
+              "tile_xy": [
+                17,
+                65
+              ],
+              "work": 0,
+              "x": 17,
+              "y": 65
+            },
+            "selected": [
+              0,
+              -1
+            ],
+            "targeting_cursor": null,
+            "turn": 2,
+            "x_cursor": {
+              "bitmap": {
+                "argb32_le_sha256": "849af2466ad1de9b620436d70a30686967b46aeea7300a7abdbda9445573f14f",
+                "bounds": [
+                  1,
+                  1,
+                  17,
+                  24
+                ],
+                "hotspot_local_point": [
+                  3,
+                  1
+                ],
+                "nontransparent_pixels": 272,
+                "size": [
+                  24,
+                  24
+                ],
+                "space": "original-element-local"
+              },
+              "bitmap_origin_viewport_point": [
+                333,
+                167
+              ],
+              "clipped": false,
+              "hotspot_viewport_point": [
+                336,
+                168
+              ],
+              "label": "X server mouse cursor",
+              "visible": true,
+              "visible_bounds": [
+                334,
+                168,
+                350,
+                191
+              ],
+              "visible_nontransparent_pixels": 272
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "37553b90bc8f332fc8ae1a453f3d06ae3bffb0462d886f3208ea75bcfde4ce9a",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "ui.crossfire_compact_patrol.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "map_sha256": "b561f828c7bb1108cb02732d2e9ffcfcc9e920f93e48356dcca7ec85e37c7628",
+    "name": "smacx-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "45df70229b08fcae41420d7e07f2eef06f25fb63d0c3ce08aa35b788e14675ee",
+  "version": 1
+}
