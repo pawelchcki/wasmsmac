@@ -3697,6 +3697,37 @@ call counts across these turns.
 [Original Spartan Recon Rover follow-through](state_trace/ai-spartan-recon-use-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-spartan-recon-use.json)
 
+The original compact square inspection and Move Unit to Here route
+adds nine checkpoints and 237 painted rectangles. Inspecting (21,67)
+paints the 212 m elevation and clears lower-left unit detail while
+Scout 0 stays at (19,67). Inspecting the capital restores its 236 m
+elevation and Scout details. The actual move commands send the same
+Scout east and home by MY2103. The camera stays on (19,67) and all
+faction actors and treasuries are captured after each advance.
+[Alien Crossfire compact map context commands](ui/crossfire-map-context-commands.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-map-context-commands.json)
+
+The original compact Workshop named-design route adds 27
+checkpoints and 1,063 painted rectangles. The name confirmation
+accepts a draft called Ray Scout. Workshop Cancel discards it.
+On the matched Done branch, Done commits slot 66 without Apply.
+Choose Production offers Ray Scout at three turns, and selected
+City Change and Workshop roster rows show its saved recipe. The
+original name box, caret and focus controls have measured bounds.
+[Alien Crossfire compact Workshop named design](ui/crossfire-workshop-named-done-cancel.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-workshop-named-done-cancel.json)
+
+The original compact Hive Commlink route adds ten checkpoints,
+298 painted rectangles, 88 native viewport rectangles and 38
+parent-local rectangles. The contact panel reaches x800 and the
+negotiation portrait reaches y0. The original treaty refusal
+highlight moves to its second row while native Profile focus stays
+fixed. The verified refusal preserves the Truce with no Treaty.
+Nine native checkpoints agree with the wider trace across all
+seven factions and 56 relationship slots.
+[Alien Crossfire compact Hive Commlink](ui/crossfire-commlink-viewport.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-commlink-viewport.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

@@ -219,7 +219,9 @@ jobs:
           test_crossfire_scenario_project_apply test_crossfire_workshop_tour_pointers
           test_ai_spartan_rover_reference test_crossfire_individual_upgrade_shortfall
           test_crossfire_scenario_project_status test_crossfire_individual_upgrade_field
-          test_crossfire_map_context_viewport test_ai_spartan_recon_use_reference -v
+          test_crossfire_map_context_viewport test_ai_spartan_recon_use_reference
+          test_crossfire_map_context_commands test_crossfire_workshop_named_done_cancel
+          test_crossfire_commlink_viewport -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v
