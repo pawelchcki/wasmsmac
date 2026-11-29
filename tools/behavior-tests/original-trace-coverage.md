@@ -4337,6 +4337,53 @@ Workshop, city, map, target cursor and failure presentation are indexed.
 [Original Workshop Heavy Artillery](ui/design-workshop-heavy-artillery.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-design-workshop-heavy-artillery.json)
 
+The original compact Message Window routes add 16 checkpoints. The
+actual build caption offers Zoom to Message and Zoom and Erase. Both
+open Gaia’s Landing at its native tile and expose the same registered
+city controls. Escape returns to the map. The build notice survives a
+later Message click only after the first choice.
+[Original compact Message Window](ui/crossfire-compact-build-notice.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-compact-build-notice.json)
+
+The original compact Classic Group Go To route adds ten checkpoints.
+Cancel leaves the stack unchanged. Confirming Sparta Command assigns
+both Rovers the same destination. The field Rover reaches the first
+measured waypoint and spends its last move while the Ironholm Rover
+waits with its order recorded.
+[Original compact Group Go To](ui/classic-group-go-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-group-go-viewport.json)
+
+The original compact Classic Support From Here route adds 18
+checkpoints. The Rover stays in Bunker 118 while its home changes from
+Ironholm to that base. The supported-unit lists and Ironholm's displayed
+mineral consumption and Scout Patrol estimate reflect the transfer.
+[Original compact Support From Here](ui/classic-support-transfer-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-support-transfer-viewport.json)
+
+The original compact Military Nexus Cancel Orders route adds 13
+checkpoints. Canceling with Formers selected preserves the two Unity
+Rover routes. The same action with Unity Rover selected clears both
+orders while preserving their positions and stored route destinations.
+The returned map HUD confirms No Orders for the selected Ironholm Rover.
+[Original compact Cancel Orders](ui/classic-nexus-cancel-orders-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-nexus-cancel-orders-viewport.json)
+
+The original rival first-research trace adds three checkpoints and 67
+native events. Five faction capitals install their first targets across
+two rounds. The Believer target remains unset in the recorded interval.
+The measured worlds preserve each faction's original tech ownership.
+[Original rival research targets](state_trace/ai-first-research-targets-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-first-research-targets.json)
+
+The original Morgan Industrial Economics award trace adds two
+checkpoints and 15 native events. Morgan Industries adds two labs to
+its existing nine and crosses the observed ten-lab requirement. The
+original awards Industrial Economics, resets labs and installs
+Biogenetics as the next target. The measured award takes place with
+94 credits and the recorded Economics model still Simple.
+[Original Morgan research award](state_trace/ai-morgan-research-award-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-morgan-research-award.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
