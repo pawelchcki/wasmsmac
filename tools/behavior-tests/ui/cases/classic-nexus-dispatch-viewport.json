@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "cases": [{
+    "id": "classic-spartan-nexus-close-dispatches-rovers-at-800-by-600",
+    "algorithm": "ui.classic_nexus_dispatch_viewport.v1",
+    "input": {
+      "viewport": [800, 600],
+      "source_case": "classic-conquer-rover-fresh-save-resume",
+      "source_checkpoints": 5,
+      "nexus_source_case": "classic-spartan-nexus-automates-three-rovers-at-800-by-600",
+      "nexus_source_checkpoints": 7,
+      "hq_index": 12,
+      "rng_seed_before_close": 1,
+      "route": "Repeat the frozen stock Nexus automation prefix, set both original RNG inputs before Close, acknowledge the real recovery, then advance the original unit-selection cycle twice"
+    }
+  }]
+}
