@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "name": "Original Alien Crossfire compact map and base grid paint",
+  "cases": [
+    {
+      "id": "crossfire-map-and-base-grid-800",
+      "algorithm": "ui.crossfire_map_grid.v1",
+      "input": {
+        "viewport": [800, 600],
+        "video_mode": 800,
+        "seed": 1,
+        "volatile_paint_region": [401, 172, 420, 198],
+        "focused_map_caption_sha256": "361a08f4e592487e16555af3386621189313113e576a9ffdae3fb91650531802",
+        "steps": [
+          {"id": "grids-off", "root": false, "map_grid": false, "base_grid": false},
+          {"id": "menu-open", "root": true, "action": "open-menu", "map_grid": false, "base_grid": false},
+          {"id": "map-cascade", "root": true, "action": "open-map", "heading": "map", "cascade": "map", "map_grid": false, "base_grid": false},
+          {"id": "map-grid-focus", "root": true, "action": "focus-map-grid", "heading": "map", "cascade": "map", "row": 10, "map_grid": false, "base_grid": false},
+          {"id": "map-grid-click-returns-parent", "root": true, "action": "click-map-grid", "map_grid": true, "base_grid": false},
+          {"id": "map-grid-on", "root": false, "action": "close-menu", "map_grid": true, "base_grid": false},
+          {"id": "both-grids-on", "root": false, "action": "toggle-base-grid", "map_grid": true, "base_grid": true},
+          {"id": "base-grid-on", "root": false, "action": "toggle-map-grid", "map_grid": false, "base_grid": true},
+          {"id": "grids-restored", "root": false, "action": "toggle-base-grid", "map_grid": false, "base_grid": false}
+        ]
+      }
+    }
+  ]
+}
