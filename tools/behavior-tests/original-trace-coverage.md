@@ -3576,6 +3576,17 @@ factions, city queues and measured Gaian HUD.
 [Original University design unlock](state_trace/ai-unit-design-unlock-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-unit-design-unlock.json)
 
+The original compact Edit Minerals confirmation adds 27
+checkpoints and 811 viewport rectangles. Typed 12 leaves native stock
+at nine until the measured OK. Confirmation stores twelve and changes
+the Formers estimate from seven to four. Deactivation and a fresh
+city opening retain the edited value. The original Turn Complete
+warning allows a later ordinary turn. MY2102 shows thirteen minerals,
+three turns and twelve credits. Its observed rival movements,
+production changes and University research remain in the trace.
+[Alien Crossfire compact Edit Minerals confirmation](ui/crossfire-scenario-mineral-apply.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-scenario-mineral-apply.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

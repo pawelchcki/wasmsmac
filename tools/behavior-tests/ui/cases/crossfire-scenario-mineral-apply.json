@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "name": "Original Alien Crossfire compact Edit Minerals apply and normal turn",
+  "cases": [
+    {
+      "id": "crossfire-scenario-mineral-apply-800",
+      "algorithm": "ui.crossfire_scenario_mineral_apply.v1",
+      "input": {
+        "viewport": [
+          800,
+          600
+        ],
+        "video_mode": 800,
+        "seed": 1,
+        "steps": [
+          {"id": "map", "view": "map", "flags": 0, "modal": 0, "stock": 9, "year": 2101},
+          {"id": "menu", "view": "menu", "flags": 0, "modal": 0, "input": {"control": "menu"}, "stock": 9, "year": 2101},
+          {"id": "scenario", "view": "scenario", "flags": 0, "modal": 1, "input": {"control": "scenario"}, "stock": 9, "year": 2101},
+          {"id": "warning-default", "view": "warning", "flags": 0, "modal": 1, "input": {"control": "activate"}, "stock": 9, "year": 2101},
+          {"id": "decline", "view": "menu", "flags": 0, "modal": 0, "input": {"key": "Return"}, "stock": 9, "year": 2101},
+          {"id": "scenario-again", "view": "scenario", "flags": 0, "modal": 1, "input": {"control": "scenario"}, "stock": 9, "year": 2101},
+          {"id": "warning-again", "view": "warning", "flags": 0, "modal": 1, "input": {"control": "activate"}, "stock": 9, "year": 2101},
+          {"id": "consent-focused", "view": "warning", "flags": 0, "modal": 1, "input": {"key": "Down"}, "selected": "yes", "stock": 9, "year": 2101},
+          {"id": "editor-enabled", "view": "editor-menu", "flags": 224, "modal": 0, "input": {"control": "ok"}, "stock": 9, "year": 2101},
+          {"id": "editor-map", "view": "editor-map", "flags": 224, "modal": 0, "input": {"control": "menu"}, "stock": 9, "year": 2101},
+          {"id": "city-tutorial", "view": "city-tutorial", "flags": 224, "modal": 0, "input": {"key": "Return"}, "stock": 9, "year": 2101},
+          {"id": "editor-city", "view": "editor-city", "flags": 224, "modal": 0, "input": {"control": "tutorial-close"}, "stock": 9, "year": 2101},
+          {"id": "edit-base-menu", "view": "edit-base-menu", "flags": 224, "modal": 1, "input": {"control": "edit-base"}, "stock": 9, "year": 2101},
+          {"id": "minerals", "view": "minerals", "flags": 224, "modal": 1, "input": {"control": "edit-minerals"}, "stock": 9, "year": 2101},
+          {"id": "minerals-draft", "view": "minerals", "flags": 224, "modal": 1, "input": {"digits": "12"}, "value": 12, "stock": 9, "year": 2101},
+          {"id": "minerals-applied", "view": "editor-city", "flags": 224, "modal": 0, "input": {"control": "ok"}, "stock": 12, "year": 2101},
+          {"id": "edit-base-after-apply", "view": "edit-base-menu", "flags": 224, "modal": 1, "input": {"control": "edit-base"}, "stock": 12, "year": 2101},
+          {"id": "applied-reread", "view": "minerals", "flags": 224, "modal": 1, "input": {"control": "edit-minerals"}, "stock": 12, "year": 2101},
+          {"id": "reread-cancel", "view": "editor-city", "flags": 224, "modal": 0, "input": {"control": "cancel"}, "stock": 12, "year": 2101},
+          {"id": "leave-editor-city", "view": "editor-map", "flags": 224, "modal": 0, "input": {"control": "city-ok"}, "stock": 12, "year": 2101},
+          {"id": "deactivated", "view": "disabled-map", "flags": 32, "modal": 0, "input": {"key": "ctrl+k"}, "stock": 12, "year": 2101},
+          {"id": "city-reopened", "view": "city-disabled", "flags": 32, "modal": 0, "input": {"key": "Return"}, "stock": 12, "year": 2101},
+          {"id": "before-normal-turn", "view": "disabled-map", "flags": 32, "modal": 0, "input": {"control": "city-ok"}, "stock": 12, "year": 2101},
+          {"id": "turn-warning", "view": "turn-warning", "flags": 32, "modal": 1, "input": {"control": "turn-complete"}, "stock": 12, "year": 2101},
+          {"id": "turn-consent", "view": "turn-warning", "flags": 32, "modal": 1, "input": {"key": "Down"}, "stock": 12, "year": 2101},
+          {"id": "normal-year", "view": "disabled-map", "flags": 32, "modal": 0, "input": {"control": "ok"}, "stock": 13, "year": 2102},
+          {"id": "city-next-year", "view": "city-disabled", "flags": 32, "modal": 0, "input": {"key": "Return"}, "stock": 13, "year": 2102}
+        ]
+      }
+    }
+  ]
+}
