@@ -4031,6 +4031,28 @@ its complete guarded Dogpile world.
 [Original Classic compact Commlink](ui/classic-commlink-viewport.md) ·
 [Original observations](ui/observations/smac-gog-classic-commlink-viewport.json)
 
+The original Workshop Copter route adds 33 checkpoints
+and 1,333 viewport rectangles. The Copter chassis clears
+the Infantry Drop Pods ability twice. Returning to Infantry
+offers Drop Pods again. Applying High Morale creates Trained
+Gun Copter at 24 minerals. City Change shows a 15-turn
+estimate and 1-1-10. Cancel retains Formers and OK changes
+only the first city's project to the new design. Exact
+miniature poses and aircraft title paint remain open.
+[Original Workshop Copter](ui/design-workshop-copter.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-copter.json)
+
+The original second Spartan Colony Pod adds four all-player
+checkpoints and 14 native edges. Sparta Command starts
+production at population three, compares 34 minerals to 33
+and allocates the second Pod at (32,20). The first Pod
+keeps its own actor and position through the allocation.
+Production temporarily lowers the city to population two.
+The following original growth restores three in the same
+turn. The settled size alone would omit that transition.
+[Original second Spartan Colony Pod](state_trace/ai-spartan-second-colony-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-spartan-second-colony.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
