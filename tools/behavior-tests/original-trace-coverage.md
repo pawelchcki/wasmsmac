@@ -3891,6 +3891,17 @@ city project, all factions, bases and actors.
 [Original Classic compact Workshop preview](ui/classic-workshop-preview-locations.md) ·
 [Original observations](ui/observations/smac-gog-classic-workshop-preview-locations.json)
 
+The original Classic compact Warning and Map Preferences
+adds 13 checkpoints and 378 painted rectangles. More and Back
+expose all 17 Warning checkboxes. The original Show Base Names
+checkbox paints different bounds in its checked and cleared states.
+Cancel preserves the original map captions. Confirming the cleared
+option hides three city names and two production captions. Turning
+it back on restores their measured positions, and the original
+native world and camera remain fixed.
+[Original Classic compact Warning and Map Preferences](ui/classic-compact-map-preferences.md) ·
+[Original observations](ui/observations/smac-gog-2.0-classic-compact-map-preferences.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
