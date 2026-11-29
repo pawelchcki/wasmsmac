@@ -3620,6 +3620,17 @@ deactivation preserve the native assignment and the city label.
 [Alien Crossfire compact Secret Project confirmation](ui/crossfire-scenario-project-apply.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-crossfire-scenario-project-apply.json)
 
+The original compact Workshop pointer route adds eighteen sampled
+rectangles across the offer and seventeen lessons. The guide points
+to different controls as the note moves. The recorder measures the
+connected original stroke against the restored editor. For the
+sixteenth lesson the visible bounds are [574,330,616,473].
+Original frames without the stroke and variable pixel counts stay
+in the private receipts. The public bounds match in two independent
+original sessions.
+[Alien Crossfire compact Workshop guide pointers](ui/crossfire-workshop-tour-pointers.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-workshop-tour-pointers.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
