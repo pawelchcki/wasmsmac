@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "cases": [{
+    "id": "classic-conquer-live-load-cancel-restore-and-expansion-refusal-at-800-by-600",
+    "algorithm": "ui.classic_live_load_viewport.v1",
+    "input": {
+      "viewport": [800, 600],
+      "classic_source": {
+        "source_case": "classic-conquer-rover-fresh-save-resume",
+        "source_checkpoints": 5
+      },
+      "expansion_source": {
+        "source_case": "first-city-save-cancel-hold-and-restore",
+        "source_checkpoints": 6
+      },
+      "route": "In Classic at 800 by 600, move the saved Rover, cancel loading the original expansion file, load the genuine Classic save from the live map, then attempt the unchanged expansion file through the original error boundary"
+    }
+  }]
+}
