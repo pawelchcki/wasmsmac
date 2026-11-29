@@ -4384,6 +4384,54 @@ Biogenetics as the next target. The measured award takes place with
 [Original Morgan research award](state_trace/ai-morgan-research-award-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-morgan-research-award.json)
 
+The original compact three-city navigation route records 13
+checkpoints. Previous and Next cycle in opposite directions through
+Bunker 118, Ironholm and Sparta Command. Support and Psych retain their
+painted selection during browsing. Closing from Sparta Command returns
+to the unchanged Bunker 118 map camera.
+[Original compact city arrows](ui/classic-city-cycle-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-city-cycle-viewport.json)
+
+The original compact Headquarters help route measures five
+checkpoints after the matched city prefix. Consult Datalinks opens the
+Base Facilities library on Headquarters. Its real Exit control returns
+to the same Sparta Command Support view and map camera.
+[Original Headquarters contextual help](ui/classic-facility-help-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-facility-help-viewport.json)
+
+The original Classic Group Go To follow-through records eight
+checkpoints with a declared seed at the ordinary year confirmation.
+In MY2170, successive original Tab inputs make the two Rovers arrive
+at Sparta Command and clear their travel orders. Their movement costs
+differ and both keep Ironholm as home.
+[Original next-turn group travel](ui/classic-group-go-turn-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-group-go-turn-viewport.json)
+
+The original six-rival research round records two checkpoints and 53
+native events. Sparta earns Applied Physics while the Hive falls short
+at a different observed cost. Morgan earns Biogenetics and the
+Peacekeepers earn Centauri Ecology. All three select Social Psych
+next. The settled actor and terrain locations cover all seven factions.
+[Original six-rival research round](state_trace/ai-rival-research-round-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-rival-research-round.json)
+
+The original Peacekeeper Sensor Array route records five settled
+checkpoints and 26 native events. A stock Formers at (14,56) is
+assigned the Sensor Array order. Four original work calls advance
+and complete the work. The last clears the order and adds the
+sensor bit to that native tile.
+[Original Peacekeeper Sensor Array](state_trace/ai-peacekeeper-sensor-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-peacekeeper-sensor.json)
+
+The original occupied Field Gun route records 31 checkpoints after
+the matched design and build. A real original editor placement provides
+the Hive target on a measured tile. The original opens a Vendetta
+decision. Cancel preserves Truce and movement. Confirm changes
+diplomacy, displays both combat cards, spends the move and leaves the
+target at its recorded position with zero damage.
+[Original Field Gun occupied targeting](ui/design-workshop-artillery-target.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-artillery-target.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
