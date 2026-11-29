@@ -4097,6 +4097,38 @@ and all previous scoped edges remain guarded.
 [Original Spartan late-unit production](state_trace/ai-spartan-late-unit-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-spartan-late-unit.json)
 
+Two original Alien Crossfire compact Hold routes add 31
+checkpoints. The native signed word starts at ten and
+decrements at each year transition before the same Scout
+becomes active in MY2111. Two genuine MY2106 Research
+dialogs and three skips of another ready unit leave the
+same-year word fixed. In the explicit activation route
+the Scout becomes active while the word still reads nine.
+Ordinary Hold sets zero, and the next timed Hold sets ten.
+[Original compact Hold routes](ui/crossfire-hold-ten.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-hold-ten.json)
+
+The original Classic compact Cross brush adds 31
+checkpoints. Placing Road affects five measured tiles.
+Removal restores their primary item fields and measured
+map paint outside the cursor region. Seven secondary words
+retain changes. The selected-tile Road caption refreshes
+after moving and restoring the cursor. All seven factions
+and the measured actor positions stay fixed.
+[Original Classic compact Road brush](ui/classic-terrain-brush-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-terrain-brush-viewport.json)
+
+The original authored Copter sortie adds 13 checkpoints.
+The original full-price Hurry spends 82 credits and
+stocks the actual build. In MY2102 Trained Gun Copter
+appears at Gaia’s Landing and flies east to (21,67).
+The original next turn keeps its actor, home and tile,
+with native damage three and a painted Damaged 30% line.
+Movement and the displayed fuel return to their full
+values at that boundary.
+[Original Copter sortie](ui/design-workshop-copter-sortie.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-copter-sortie.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
