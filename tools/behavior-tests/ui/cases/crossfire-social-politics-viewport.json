@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "name": "Original compact Alien Crossfire Police State proposal and activation",
+  "cases": [
+    {
+      "id": "crossfire-police-state-activation-800",
+      "algorithm": "ui.crossfire_social_politics_viewport.v1",
+      "input": {
+        "viewport": [800, 600],
+        "video_mode": 800,
+        "seed": 1,
+        "profile": "doctrine-loyalty",
+        "starting_technology_override": {"from": "Ecology", "to": "DocLoy"},
+        "added_starting_energy": 100,
+        "steps": [
+          {"id": "map", "view": "map", "turn": 1, "pending": 0, "current": 0},
+          {"id": "tour", "view": "tour", "action": "e", "turn": 1, "draft": 0, "pending": 0, "current": 0},
+          {"id": "social", "view": "social", "action": "continue", "turn": 1, "draft": 0, "pending": 0, "current": 0},
+          {"id": "draft", "view": "social", "action": "police-state", "turn": 1, "draft": 1, "pending": 0, "current": 0},
+          {"id": "reset", "view": "social", "action": "reset", "turn": 1, "draft": 0, "pending": 0, "current": 0},
+          {"id": "draft-before-cancel", "view": "social", "action": "police-state", "turn": 1, "draft": 1, "pending": 0, "current": 0},
+          {"id": "canceled", "view": "map", "action": "cancel", "turn": 1, "pending": 0, "current": 0},
+          {"id": "reopened", "view": "social", "action": "e", "turn": 1, "draft": 0, "pending": 0, "current": 0},
+          {"id": "chosen", "view": "social", "action": "police-state", "turn": 1, "draft": 1, "pending": 0, "current": 0},
+          {"id": "committed", "view": "map", "action": "ok", "turn": 1, "pending": 1, "current": 0},
+          {"id": "next-year", "view": "map", "action": "h", "turn": 2, "pending": 1, "current": 1},
+          {"id": "active", "view": "social", "action": "e", "turn": 2, "draft": 1, "pending": 1, "current": 1},
+          {"id": "closed", "view": "map", "action": "cancel", "turn": 2, "pending": 1, "current": 1}
+        ]
+      }
+    }
+  ]
+}

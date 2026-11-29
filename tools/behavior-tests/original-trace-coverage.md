@@ -3461,6 +3461,18 @@ source observations.
 [Pact observations](state_trace/observations/smacx-gog-2.0-ai-hive-gift-pact.json) ·
 [Battle Plans observations](state_trace/observations/smacx-gog-2.0-ai-hive-battle-plans.json)
 
+The original compact Politics route adds thirteen checkpoints,
+981 painted rectangles, 464 native and local rectangles and 182 actor
+points. The declared Doctrine: Loyalty source enables Police State.
+An original selection covers the Politics heading with a measured
+three-line tooltip. Draft Efficiency is red and Support and Police
+are green. Reset and Cancel restore the draft. OK sets the pending
+model. Holding the ready unit advances to MY2102, activates Police
+State and restores the rating values to dark ink. The seven-faction
+world records ordinary rival allocation changes in the same turn.
+[Alien Crossfire compact Politics](ui/crossfire-social-politics-viewport.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-social-politics-viewport.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
