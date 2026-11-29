@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "Original Classic compact native camera zoom and cursor",
+  "cases": [
+    {
+      "id": "classic-conquer-map-camera-and-cursor-800",
+      "algorithm": "ui.classic_map_camera.v1",
+      "input": {
+        "viewport": [800, 600],
+        "source_case": "classic-conquer-rover-fresh-save-resume",
+        "source_checkpoints": 5,
+        "steps": [
+          {"id": "map", "view": "map", "zoom": 0, "target": [28, 22], "top_left": [19, 13], "pitch": [96, 48]},
+          {"id": "zoom-in", "view": "map", "key": "z", "zoom": 2, "target": [28, 22], "top_left": [20, 14], "pitch": [112, 56]},
+          {"id": "zoom-restored", "view": "map", "key": "x", "zoom": 0, "target": [28, 22], "top_left": [19, 13], "pitch": [96, 48]},
+          {"id": "east-menu", "view": "context", "right_click": [600, 164], "left": 399,
+           "zoom": 0, "target": [28, 22], "top_left": [19, 13], "pitch": [96, 48]},
+          {"id": "east-cursor", "view": "cursor", "menu_row": "MOVE CURSOR TO HERE", "point": [500, 173],
+           "zoom": 0, "target": [32, 20], "top_left": [23, 11], "pitch": [96, 48]},
+          {"id": "center-key", "view": "cursor", "key": "c", "zoom": 0, "target": [32, 20], "top_left": [23, 11], "pitch": [96, 48]}
+        ]
+      }
+    }
+  ]
+}
