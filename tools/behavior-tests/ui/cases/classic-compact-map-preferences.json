@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "name": "Original Classic compact warning pages and map caption display",
+  "cases": [
+    {
+      "id": "classic-compact-warning-and-map-caption-toggle-800",
+      "algorithm": "ui.classic_compact_map_preferences.v1",
+      "input": {
+        "viewport": [800, 600],
+        "source_case": "classic-conquer-rover-fresh-save-resume",
+        "source_checkpoints": 5,
+        "steps": [
+          {"id": "map", "view": "world", "names": true},
+          {"id": "warning-open", "view": "warning-1", "key": "ctrl+w"},
+          {"id": "warning-more", "view": "warning-2", "control": "MORE", "point": [413, 370]},
+          {"id": "warning-back", "view": "warning-1", "control": "BACK", "point": [413, 370]},
+          {"id": "map-options", "view": "map", "names": true, "control": "MAP PREFERENCES", "point": [190, 130]},
+          {"id": "draft-off", "view": "map", "names": false, "control": "SHOW BASE NAMES.", "point": [315, 118]},
+          {"id": "cancel", "view": "world", "names": true, "control": "CANCEL", "point": [190, 321]},
+          {"id": "reopen", "view": "map", "names": true, "key": "ctrl+m"},
+          {"id": "draft-off-again", "view": "map", "names": false, "control": "SHOW BASE NAMES.", "point": [315, 118]},
+          {"id": "commit-off", "view": "world", "names": false, "control": "OK", "point": [190, 297]},
+          {"id": "reopen-off", "view": "map", "names": false, "key": "ctrl+m"},
+          {"id": "draft-on", "view": "map", "names": true, "control": "SHOW BASE NAMES.", "point": [315, 118]},
+          {"id": "commit-on", "view": "world", "names": true, "control": "OK", "point": [190, 297]}
+        ]
+      }
+    }
+  ]
+}
