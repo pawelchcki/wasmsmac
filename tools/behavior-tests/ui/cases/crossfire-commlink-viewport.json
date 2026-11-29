@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "name": "Original Alien Crossfire compact Hive Commlink and treaty refusal",
+  "cases": [
+    {
+      "id": "crossfire-hive-commlink-refusal-800",
+      "algorithm": "ui.crossfire_commlink_viewport.v1",
+      "input": {
+        "viewport": [800, 600],
+        "video_mode": 800,
+        "seed": 1,
+        "map": {"width": 40, "height": 80, "terrain": "flat-arid"},
+        "contact": [
+          {"from": 1, "to": 2, "prior_status": 0, "initial_status": 8},
+          {"from": 2, "to": 1, "prior_status": 0, "initial_status": 8}
+        ],
+        "steps": [
+          {"id": "before-contact-setup"},
+          {"id": "initial-known-contact", "fixture": "known-contact"},
+          {"id": "commlink-open", "control": "commlink"},
+          {"id": "hive-greeting", "control": "yang"},
+          {"id": "tech-barter", "control": "ok"},
+          {"id": "tech-appeal", "key": "Return"},
+          {"id": "treaty-offer", "key": "Return"},
+          {"id": "treaty-refusal-highlight", "key": "Down"},
+          {"id": "truce-further-business", "key": "Return"},
+          {"id": "returned-to-map", "key": "Return"}
+        ]
+      }
+    }
+  ]
+}
