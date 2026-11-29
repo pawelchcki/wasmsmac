@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "name": "Original Alien Crossfire compact landmark cancellation and rename",
+  "cases": [
+    {
+      "id": "crossfire-compact-landmark-name-cancel-and-rename-800",
+      "algorithm": "ui.crossfire_compact_landmark.v1",
+      "input": {
+        "viewport": [800, 600],
+        "video_mode": 800,
+        "seed": 1,
+        "target_tile": [21, 67],
+        "text_shapes": {
+          "TRACE RIDGE": "fbdbb94f3e61f365b15e513c0c214f153d704e90b912d7a3d577646ab1435cce",
+          "TRACE PEAK": "d78b0bcda31fd5f534aecfe34e3f6ac4cc0dd0fb54205256e4700feebe2cdb91"
+        },
+        "steps": [
+          {"id": "opening-map", "view": "map", "target_x": 19, "mode": 1},
+          {"id": "view-map", "view": "map", "target_x": 19, "key": "BackSpace"},
+          {"id": "east-map", "view": "map", "click": [528, 216]},
+          {"id": "menu-open", "view": "parent", "action": "menu"},
+          {"id": "map-commands", "view": "commands", "action": "header"},
+          {"id": "name-blank", "view": "name", "action": "name"},
+          {"id": "cancel-draft", "view": "name", "type": "TRACE RIDGE", "draft": "TRACE RIDGE"},
+          {"id": "cancel-parent", "view": "parent", "action": "cancel"},
+          {"id": "create-commands", "view": "commands", "action": "header"},
+          {"id": "create-empty", "view": "name", "action": "name"},
+          {"id": "create-draft", "view": "name", "type": "TRACE RIDGE", "draft": "TRACE RIDGE"},
+          {"id": "created-parent", "view": "parent", "action": "ok", "marker": "TRACE RIDGE"},
+          {"id": "created-map", "view": "map", "action": "menu", "marker": "TRACE RIDGE"},
+          {"id": "rename-parent", "view": "parent", "action": "menu", "marker": "TRACE RIDGE"},
+          {"id": "rename-commands", "view": "commands", "action": "header", "marker": "TRACE RIDGE"},
+          {"id": "rename-prefilled", "view": "name", "action": "name", "marker": "TRACE RIDGE", "draft": "TRACE RIDGE", "selected": true},
+          {"id": "rename-draft", "view": "name", "key": "ctrl+a", "type": "TRACE PEAK", "marker": "TRACE RIDGE", "draft": "TRACE PEAK"},
+          {"id": "renamed-parent", "view": "parent", "action": "ok", "marker": "TRACE PEAK"},
+          {"id": "renamed-map", "view": "map", "action": "menu", "marker": "TRACE PEAK"}
+        ]
+      }
+    }
+  ]
+}
