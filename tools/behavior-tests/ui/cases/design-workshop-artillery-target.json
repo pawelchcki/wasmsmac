@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "name": "Original Field Gun versus a localized Hive Scout under Truce",
+  "cases": [
+    {
+      "id": "workshop-field-gun-occupied-target-and-vendetta",
+      "algorithm": "ui.workshop_artillery_target.v1",
+      "input": {
+        "fixture": {
+          "prefix_case": "workshop-heavy-artillery-reuse-hurry-and-bombardment",
+          "prefix_through": "produce-field-gun",
+          "editor_added_unit": "Scout Patrol",
+          "editor_added_owner": 2,
+          "target_tile": [21, 67],
+          "target_morale": "Disciplined",
+          "viewport": [1024, 768]
+        },
+        "steps": [
+          {"id": "editor-warning", "screen": "editor-warning", "input": "ctrl+k", "focus": 0},
+          {"id": "focus-editor-consent", "screen": "editor-warning", "input": [229, 373], "target": "option-1", "focus": 1},
+          {"id": "editor-on", "screen": "editor-map", "input": [510, 402], "target": "ok", "editor": true},
+          {"id": "view-map", "screen": "editor-map", "input": "v", "editor": true},
+          {"id": "localize-target", "screen": "editor-map", "input": [625, 313], "editor": true, "tile": [21, 67]},
+          {"id": "open-editor-menu", "screen": "root", "input": [24, 538], "target": "map-menu", "editor": true},
+          {"id": "open-scenario", "screen": "scenario", "input": [26, 466], "target": "menu-6", "editor": true},
+          {"id": "open-create-unit", "screen": "create", "input": [192, 70], "target": "scenario-row-3", "editor": true},
+          {"id": "open-owner-picker", "screen": "owner", "input": [372, 520], "target": "create-player", "editor": true, "focus": 1},
+          {"id": "focus-hive-owner", "screen": "owner", "input": [240, 349], "target": "option-2", "editor": true, "focus": 2},
+          {"id": "accept-hive-owner", "screen": "create", "input": "Return", "editor": true},
+          {"id": "focus-scout", "screen": "create", "input": [300, 316], "target": "create-option-2", "editor": true, "focus": "SCOUT PATROL"},
+          {"id": "place-hive-scout-and-incoming-call", "screen": "contact", "input": [654, 520], "target": "create-ok", "editor": true, "placed": true, "focus": 0},
+          {"id": "focus-close-channel", "screen": "contact", "input": "Down", "editor": true, "placed": true, "focus": 1},
+          {"id": "close-hive-channel", "screen": "editor-map", "input": "Return", "editor": true, "placed": true, "relationship": "truce", "tile": [21, 67]},
+          {"id": "editor-off", "screen": "map", "input": "ctrl+k", "placed": true, "relationship": "truce", "tile": [21, 67]},
+          {"id": "return-to-field-gun", "screen": "gun", "input": "v", "placed": true, "relationship": "truce"},
+          {"id": "open-first-fire-menu", "screen": "root", "input": [60, 539], "target": "map-menu", "placed": true, "relationship": "truce"},
+          {"id": "open-first-fire-action", "screen": "action", "input": [27, 427], "target": "menu-4", "placed": true, "relationship": "truce"},
+          {"id": "first-fire-aiming", "screen": "blocked", "input": [200, 31], "target": "action-row-1", "placed": true, "relationship": "truce"},
+          {"id": "aim-first-shot", "screen": "aim", "input": "move-target", "placed": true, "relationship": "truce"},
+          {"id": "first-vendetta-dialog", "screen": "vendetta", "input": "click-target", "target": "reticle", "placed": true, "relationship": "truce", "focus": 0},
+          {"id": "cancel-vendetta", "screen": "gun", "input": "Return", "placed": true, "relationship": "truce"},
+          {"id": "open-retry-fire-menu", "screen": "root", "input": [60, 539], "target": "map-menu", "placed": true, "relationship": "truce"},
+          {"id": "open-retry-fire-action", "screen": "action", "input": [27, 427], "target": "menu-4", "placed": true, "relationship": "truce"},
+          {"id": "retry-fire-aiming", "screen": "blocked", "input": [200, 31], "target": "action-row-1", "placed": true, "relationship": "truce"},
+          {"id": "aim-confirmed-shot", "screen": "aim", "input": "move-target", "placed": true, "relationship": "truce"},
+          {"id": "reopen-vendetta-dialog", "screen": "vendetta", "input": "click-target", "target": "reticle", "placed": true, "relationship": "truce", "focus": 0},
+          {"id": "focus-pronounce-vendetta", "screen": "vendetta", "input": "Down", "placed": true, "relationship": "truce", "focus": 1},
+          {"id": "confirm-and-observe-combat-hud", "screen": "combat", "input": "Return", "placed": true, "relationship": "vendetta"},
+          {"id": "settled-bombardment", "screen": "settled", "input": null, "placed": true, "relationship": "vendetta"}
+        ]
+      }
+    }
+  ]
+}
