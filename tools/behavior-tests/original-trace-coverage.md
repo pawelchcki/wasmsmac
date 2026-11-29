@@ -3587,6 +3587,28 @@ production changes and University research remain in the trace.
 [Alien Crossfire compact Edit Minerals confirmation](ui/crossfire-scenario-mineral-apply.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-crossfire-scenario-mineral-apply.json)
 
+The original compact Social Engineering Tour adds 34 checkpoints
+across all 21 lessons and early End Tour. It measures the changing
+window widths and positions, every message line, the original controls
+and the sampled green pointer on each page. The third lesson locates
+the guide at [462,69,788,160] and the pointer at [624,164,676,499].
+Both exits restore the full panel and the seven factions retain their
+observed allocations and native world. The two routes add 800 viewport
+rectangles and 1,568 registered rectangles.
+[Alien Crossfire compact Social Engineering Tour](ui/crossfire-social-tour.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-social-tour.json)
+
+The original compact individual Upgrade adds sixteen checkpoints,
+511 viewport rectangles, 28 native rectangles and 224 actor points.
+The map action offers three destinations. Canceling the picker and
+declining the separate quote each preserve the observed world. The
+50-credit Laser Squad confirmation changes Scout 0 in place from
+slot 2 to slot 65, spends three movement units and leaves 61 credits
+at MY2101. The original next year restores one ready move and has
+62 credits. The unit guide and the new map HUD use measured locations.
+[Alien Crossfire compact individual Upgrade](ui/crossfire-individual-upgrade.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-individual-upgrade.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

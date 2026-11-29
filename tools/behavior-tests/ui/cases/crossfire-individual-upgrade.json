@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "Original Alien Crossfire compact individual Scout Patrol Upgrade",
+  "cases": [
+    {
+      "id": "crossfire-individual-upgrade-800",
+      "algorithm": "ui.crossfire_individual_upgrade.v1",
+      "input": {
+        "fixture": {"viewport": [800, 600], "video_mode": 800, "seed": 1, "pointer_park": [20, 20]},
+        "prefix_through": "done",
+        "steps": [
+          {"id": "ready", "view": "map", "menu": "closed", "turn": 1, "unit_title": "SCOUT PATROL", "stats": "(1-1-1)", "movement": "MOVES: 1"},
+          {"id": "open-menu", "view": "map", "menu": "root", "turn": 1, "action": [63, 370], "unit_title": "SCOUT PATROL", "stats": "(1-1-1)", "movement": "MOVES: 1"},
+          {"id": "open-action", "view": "map", "menu": "action", "turn": 1, "action": [29, 262], "unit_title": "SCOUT PATROL", "stats": "(1-1-1)", "movement": "MOVES: 1"},
+          {"id": "request", "view": "chooser", "menu": "root", "turn": 1, "action": [187, 483], "selection": 0, "unit_title": "SCOUT PATROL", "stats": "(1-1-1)", "movement": "MOVES: 1"},
+          {"id": "cancel-chooser", "view": "map", "menu": "root", "turn": 1, "action": [521, 332], "unit_title": "SCOUT PATROL", "stats": "(1-1-1)", "movement": "MOVES: 1"},
+          {"id": "reopen-chooser", "view": "chooser", "menu": "closed", "turn": 1, "action": "ctrl+u", "selection": 0, "unit_title": "SCOUT PATROL", "stats": "(1-1-1)", "movement": "MOVES: 1"},
+          {"id": "target-laser", "view": "chooser", "menu": "closed", "turn": 1, "action": "Down", "selection": 1, "unit_title": "SCOUT PATROL", "stats": "(1-1-1)", "movement": "MOVES: 1"},
+          {"id": "request-quote", "view": "quote", "menu": "closed", "turn": 1, "action": "Return", "selection": 0, "unit_title": "SCOUT PATROL", "stats": "(1-1-1)", "movement": "MOVES: 1"},
+          {"id": "cancel-quote", "view": "map", "menu": "closed", "turn": 1, "action": "Return", "unit_title": "SCOUT PATROL", "stats": "(1-1-1)", "movement": "MOVES: 1"},
+          {"id": "reopen-for-paid", "view": "chooser", "menu": "closed", "turn": 1, "action": "ctrl+u", "selection": 0, "unit_title": "SCOUT PATROL", "stats": "(1-1-1)", "movement": "MOVES: 1"},
+          {"id": "target-laser-again", "view": "chooser", "menu": "closed", "turn": 1, "action": "Down", "selection": 1, "unit_title": "SCOUT PATROL", "stats": "(1-1-1)", "movement": "MOVES: 1"},
+          {"id": "quote-for-paid", "view": "quote", "menu": "closed", "turn": 1, "action": "Return", "selection": 0, "unit_title": "SCOUT PATROL", "stats": "(1-1-1)", "movement": "MOVES: 1"},
+          {"id": "focus-confirm", "view": "quote", "menu": "closed", "turn": 1, "action": "Down", "selection": 1, "unit_title": "SCOUT PATROL", "stats": "(1-1-1)", "movement": "MOVES: 1"},
+          {"id": "confirm", "view": "guide", "menu": "closed", "turn": 2, "action": "Return"},
+          {"id": "close-unit-guide", "view": "map", "menu": "closed", "turn": 2, "action": [224, 566], "unit_title": "LASER SQUAD", "stats": "(2-2-1)", "movement": "MOVES: 1"}
+        ]
+      }
+    }
+  ]
+}
