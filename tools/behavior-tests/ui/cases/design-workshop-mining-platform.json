@@ -1,0 +1,264 @@
+{
+  "version": 1,
+  "name": "Original Mining Platform replacement and mineral delivery",
+  "cases": [
+    {
+      "id": "workshop-mining-platform-replaces-tidal-harness-on-completion",
+      "algorithm": "ui.workshop_mining_platform.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "seed": 1,
+          "viewport": [
+            1024,
+            768
+          ],
+          "map": "coastal-31-tile-shelf-40-by-80",
+          "added_starting_technologies": [
+            "DocFlex",
+            "Indust"
+          ],
+          "added_starting_energy_bonus": 250
+        },
+        "steps": [
+          {
+            "id": "open-platform-menu",
+            "input": [
+              60,
+              539
+            ],
+            "screen": "root-menu",
+            "turn": 6,
+            "modal": 0
+          },
+          {
+            "id": "open-platform-terraform",
+            "input": [
+              27,
+              445
+            ],
+            "screen": "terraform-menu",
+            "turn": 6,
+            "modal": 1,
+            "target": "menu-5"
+          },
+          {
+            "id": "select-mining-platform",
+            "input": [
+              182,
+              482
+            ],
+            "screen": "replace-dialog",
+            "turn": 6,
+            "modal": 1,
+            "target": "terrain-row-1"
+          },
+          {
+            "id": "cancel-mining-replacement",
+            "input": "Return",
+            "screen": "root-menu",
+            "turn": 6,
+            "modal": 0
+          },
+          {
+            "id": "reopen-platform-terraform",
+            "input": [
+              27,
+              445
+            ],
+            "screen": "terraform-menu",
+            "turn": 6,
+            "modal": 1,
+            "target": "menu-5"
+          },
+          {
+            "id": "reopen-mining-replacement",
+            "input": [
+              182,
+              482
+            ],
+            "screen": "replace-dialog",
+            "turn": 6,
+            "modal": 1,
+            "target": "terrain-row-1"
+          },
+          {
+            "id": "focus-mining-continue",
+            "input": "Down",
+            "screen": "replace-dialog",
+            "turn": 6,
+            "modal": 1
+          },
+          {
+            "id": "confirm-mining-work",
+            "input": "Return",
+            "screen": "work-menu",
+            "turn": 6,
+            "modal": 0
+          },
+          {
+            "id": "mine-year-2107",
+            "input": [
+              890,
+              584
+            ],
+            "screen": "work-menu",
+            "turn": 7,
+            "modal": 0,
+            "target": "turn-button"
+          },
+          {
+            "id": "mine-year-2108",
+            "input": [
+              890,
+              584
+            ],
+            "screen": "work-menu",
+            "turn": 8,
+            "modal": 0,
+            "target": "turn-button"
+          },
+          {
+            "id": "mine-year-2109",
+            "input": [
+              890,
+              584
+            ],
+            "screen": "breakthrough",
+            "turn": 9,
+            "modal": 1,
+            "target": "turn-button"
+          },
+          {
+            "id": "accept-biogenetics",
+            "input": [
+              512,
+              659
+            ],
+            "screen": "priorities",
+            "turn": 9,
+            "modal": 1,
+            "target": "breakthrough-ok"
+          },
+          {
+            "id": "confirm-post-biogenetics-priority",
+            "input": "Return",
+            "screen": "monument",
+            "turn": 9,
+            "modal": 1
+          },
+          {
+            "id": "back-from-biogenetics",
+            "input": [
+              925,
+              759
+            ],
+            "screen": "gallery",
+            "turn": 9,
+            "modal": 1,
+            "target": "monument-control"
+          },
+          {
+            "id": "close-mine-monument",
+            "input": [
+              925,
+              759
+            ],
+            "screen": "work-menu",
+            "turn": 9,
+            "modal": 0,
+            "target": "monument-control"
+          },
+          {
+            "id": "mine-year-2110-after-research",
+            "input": [
+              890,
+              584
+            ],
+            "screen": "work-menu",
+            "turn": 10,
+            "modal": 0,
+            "target": "turn-button"
+          },
+          {
+            "id": "mine-year-2111",
+            "input": [
+              890,
+              584
+            ],
+            "screen": "work-menu",
+            "turn": 11,
+            "modal": 0,
+            "target": "turn-button"
+          },
+          {
+            "id": "mine-year-2112",
+            "input": [
+              890,
+              584
+            ],
+            "screen": "work-menu",
+            "turn": 12,
+            "modal": 0,
+            "target": "turn-button"
+          },
+          {
+            "id": "mine-year-2113",
+            "input": [
+              890,
+              584
+            ],
+            "screen": "breakthrough",
+            "turn": 13,
+            "modal": 1,
+            "target": "turn-button"
+          },
+          {
+            "id": "accept-social-psych",
+            "input": [
+              512,
+              659
+            ],
+            "screen": "platform-complete",
+            "turn": 13,
+            "modal": 0,
+            "target": "breakthrough-ok"
+          },
+          {
+            "id": "open-city-after-platform",
+            "input": [
+              528,
+              207
+            ],
+            "screen": "city",
+            "turn": 13,
+            "modal": 0
+          },
+          {
+            "id": "close-platform-city",
+            "input": [
+              650,
+              524
+            ],
+            "screen": "map-city-cursor",
+            "turn": 13,
+            "modal": 0,
+            "target": "city-ok"
+          },
+          {
+            "id": "collect-platform-income",
+            "input": [
+              890,
+              584
+            ],
+            "screen": "map-ready",
+            "turn": 14,
+            "modal": 0,
+            "target": "turn-button"
+          }
+        ]
+      }
+    }
+  ]
+}
