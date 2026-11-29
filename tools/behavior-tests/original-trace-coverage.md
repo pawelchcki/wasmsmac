@@ -4164,6 +4164,41 @@ to seven. The measured Gaian map shows no crash notice on either sample.
 [Original Hive Needlejet fuel loss](state_trace/ai-hive-needlejet-loss-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-needlejet-loss.json)
 
+The original compact Erase Landmark route adds 11 checkpoints.
+It measures all 24 rows of the View-mode Map menu, including captions,
+shortcuts and separators. The original confirmation opens with No
+selected. Confirming No keeps the native slot and the painted caption.
+Selecting Yes retains both until confirmation removes them at (21,67).
+[Original compact Landmark erasure](ui/crossfire-compact-landmark-erase.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-compact-landmark-erase.json)
+
+The original authored Copter endurance route adds ten checkpoints.
+At (21,67), the same aircraft stays away from base, shows full fuel,
+and its native damage increases from three to six to nine. The fourth
+consecutive year away removes it and clears the selected-unit HUD and
+tile marker. The design and city project remain in their original slot.
+The shared home-recovery years preserve all other measured world fields.
+[Original Copter endurance](ui/design-workshop-copter-endurance.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-copter-endurance.json)
+
+The original Classic compact Conquer victory adds 17 checkpoints. Three
+original objectives earn 300 points and Victory adds 100. The terminal
+MY2169 Replay draws two measured layers and a temporary actor table.
+Confirming Continue returns to the six-city, eight-unit live world and
+reopens the original Virgin Soil Hold guide. The Objectives dialogue
+remains available after the guide closes.
+[Original compact Conquer victory](ui/classic-conquer-victory-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-conquer-victory-viewport.json)
+
+The original nearby Hive Gun Penetrator route adds four all-player
+checkpoints. With the single declared launch at (1,5), the aircraft
+returns to its capital at (1,3). It uses all movement there and holds
+through MY2103 with zero native work and damage. The far route loses its
+aircraft in that year. The measured research, treasuries, city records
+and other actors agree across the two routes after slot compaction.
+[Original Hive Needlejet capital return](state_trace/ai-hive-needlejet-return-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-needlejet-return.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
