@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "Original Classic compact owned-city arrows and tabs",
+  "cases": [{
+    "id": "classic-conquer-three-city-arrow-cycles-and-tabs-800",
+    "algorithm": "ui.classic_city_cycle_viewport.v1",
+    "input": {
+      "viewport": [800, 600],
+      "steps": [
+        {"id": "map-loaded", "action": "Enter", "camera": [28, 22]},
+        {"id": "locator-default", "action": "ctrl+b", "camera": [28, 22]},
+        {"id": "bunker-resource", "action": "zoom", "camera": [30, 20], "city_slot": 3, "tab": "RESOURCE"},
+        {"id": "bunker-support", "action": "support-tab", "camera": [30, 20], "city_slot": 3, "tab": "SUPPORT"},
+        {"id": "next-ironholm", "action": "next-base", "camera": [30, 20], "city_slot": 2, "tab": "SUPPORT"},
+        {"id": "next-sparta", "action": "next-base", "camera": [30, 20], "city_slot": 0, "tab": "SUPPORT"},
+        {"id": "sparta-psych", "action": "psych-tab", "camera": [30, 20], "city_slot": 0, "tab": "PSYCH"},
+        {"id": "next-bunker", "action": "next-base", "camera": [30, 20], "city_slot": 3, "tab": "PSYCH"},
+        {"id": "previous-sparta", "action": "previous-base", "camera": [30, 20], "city_slot": 0, "tab": "PSYCH"},
+        {"id": "previous-ironholm", "action": "previous-base", "camera": [30, 20], "city_slot": 2, "tab": "PSYCH"},
+        {"id": "previous-bunker", "action": "previous-base", "camera": [30, 20], "city_slot": 3, "tab": "PSYCH"},
+        {"id": "last-sparta", "action": "previous-base", "camera": [30, 20], "city_slot": 0, "tab": "PSYCH"},
+        {"id": "map-bunker", "action": "close-city", "camera": [30, 20], "caption_slot": 3}
+      ]
+    }
+  }]
+}
