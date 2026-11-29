@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "name": "Original Classic compact same-city facility sale allowed after the next year",
+  "cases": [{
+    "id": "classic-bunker-same-city-facility-sale-resets-at-next-year-800",
+    "algorithm": "ui.classic_facility_sale_reset.v1",
+    "input": {
+      "viewport": [800, 600],
+      "rng_seed_before_end_turn": 1,
+      "setup": "Replay the original same-city Tanks sale and Commons denial. Verify the stock compact seed immediately before the original End Turn confirmation.",
+      "steps": [
+        {"id": "before-year", "view": "map", "mask": 64, "year": 2169, "energy": 111},
+        {"id": "end-turn-warning", "action": "turn-complete", "view": "warning", "mask": 64, "energy": 111, "focus": "cancel"},
+        {"id": "end-turn-focused", "action": "yes", "view": "warning", "mask": 64, "energy": 111, "focus": "yes"},
+        {"id": "year-advanced", "action": "ok", "view": "map", "mask": 64, "year": 2170, "energy": 111, "seed_before": true},
+        {"id": "new-year-locator", "action": "ctrl+b", "view": "locator", "mask": 64},
+        {"id": "renewed-bunker", "action": "zoom", "view": "city", "mask": 64},
+        {"id": "commons-context", "action": "RECREATION COMMONS", "view": "context", "mask": 64, "focus": 0},
+        {"id": "commons-local-focused", "action": "choice-2", "view": "context", "mask": 64, "focus": 2},
+        {"id": "commons-offer", "action": "ok", "view": "offer", "mask": 64, "focus": 0},
+        {"id": "commons-sale-focused", "action": "choice-1", "view": "offer", "mask": 64, "focus": 1},
+        {"id": "commons-sold", "action": "ok", "view": "city", "mask": 0},
+        {"id": "map-credited", "action": "close-city", "view": "map", "mask": 0, "year": 2170, "energy": 131}
+      ]
+    }
+  }]
+}
