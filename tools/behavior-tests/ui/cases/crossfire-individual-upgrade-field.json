@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "Original Alien Crossfire compact Scout Patrol Upgrade on an empty field tile",
+  "cases": [
+    {
+      "id": "crossfire-individual-upgrade-field-800",
+      "algorithm": "ui.crossfire_individual_upgrade_field.v1",
+      "input": {
+        "fixture": {"viewport": [800, 600], "video_mode": 800, "seed": 1, "pointer_park": [20, 20]},
+        "prefix_through": "done",
+        "field_tile": [21, 67],
+        "steps": [
+          {"id": "base-ready", "phase": "base", "view": "map", "menu": "closed"},
+          {"id": "base-ctrl-u", "phase": "base", "view": "chooser", "menu": "closed", "action": "ctrl+u", "selection": 0},
+          {"id": "base-cancel", "phase": "base", "view": "map", "menu": "closed", "action": [521, 332]},
+          {"id": "field-east", "phase": "field", "view": "map", "menu": "closed", "action": "KP_Right", "scout_highlight": true},
+          {"id": "field-ctrl-u", "phase": "field", "view": "chooser", "menu": "closed", "action": "ctrl+u", "selection": 0},
+          {"id": "field-ctrl-cancel", "phase": "field", "view": "map", "menu": "closed", "action": [521, 332]},
+          {"id": "field-menu", "phase": "field", "view": "map", "menu": "root", "action": [63, 370]},
+          {"id": "field-action", "phase": "field", "view": "map", "menu": "action", "action": [29, 262]},
+          {"id": "field-menu-chooser", "phase": "field", "view": "chooser", "menu": "root", "action": [187, 470], "selection": 0},
+          {"id": "field-laser-focus", "phase": "field", "view": "chooser", "menu": "root", "action": "Down", "selection": 1},
+          {"id": "field-laser-quote", "phase": "field", "view": "quote", "menu": "root", "action": "Return", "selection": 0},
+          {"id": "field-laser-accept", "phase": "field", "view": "quote", "menu": "root", "action": "Down", "selection": 1},
+          {"id": "field-laser-paid", "phase": "upgraded", "view": "guide", "menu": "root", "action": "Return"},
+          {"id": "field-guide-close", "phase": "upgraded", "view": "map", "menu": "root", "action": [574, 567]}
+        ]
+      }
+    }
+  ]
+}
