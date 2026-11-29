@@ -3518,6 +3518,18 @@ native and local rectangles, and 420 actor locations.
 [Alien Crossfire compact Workshop Tour](ui/crossfire-workshop-tour.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-crossfire-workshop-tour.json)
 
+The original compact Workshop Retire adds thirteen checkpoints,
+552 painted rectangles, 112 native and local rectangles, and 188
+actor locations. The decline preserves the original design and unit.
+Confirm disbands Laser Infantry unit 7, removes design 66 and changes
+the active project to Stockpile Energy at signed ID -69. The original
+Done advances to MY2103 after the removal. City Change offers six designs
+or projects and focuses Stockpile Energy at positive offer ID 69.
+Reopening the Workshop shows the blank slot 66 draft and a roster
+without Laser Infantry.
+[Alien Crossfire compact Workshop Retire](ui/crossfire-workshop-retirement.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-workshop-retirement.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

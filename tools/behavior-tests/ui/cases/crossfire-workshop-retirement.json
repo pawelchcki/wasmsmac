@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "name": "Original Alien Crossfire compact Workshop retirement of an active design",
+  "cases": [
+    {
+      "id": "crossfire-workshop-retirement-800",
+      "algorithm": "ui.crossfire_workshop_retirement.v1",
+      "input": {
+        "matched_fixture": {
+          "viewport": [800, 600],
+          "video_mode": 800,
+          "seed": 1,
+          "pointer_park": [20, 20],
+          "starting_stock": {"base": 0, "project": 66, "before": 13, "after": 15}
+        },
+        "prefix_through": "built-design",
+        "steps": [
+          {"id": "request", "view": "warning", "turn": 2, "action": [615, 331], "selection": 0, "retired": false},
+          {"id": "cancel", "view": "workshop", "turn": 2, "action": "Return", "retired": false, "column": 4, "preview": "LASER INFANTRY"},
+          {"id": "request-again", "view": "warning", "turn": 2, "action": [615, 331], "selection": 0, "retired": false},
+          {"id": "focus-retire", "view": "warning", "turn": 2, "action": "Down", "selection": 1, "retired": false},
+          {"id": "confirm", "view": "workshop", "turn": 2, "action": "Return", "retired": true, "column": 5, "preview": "SCOUT INFANTRY"},
+          {"id": "leave-workshop", "view": "map", "turn": 3, "action": [177, 356], "retired": true},
+          {"id": "city-after", "view": "city", "turn": 3, "action": [432, 205], "retired": true},
+          {"id": "picker-after", "view": "picker", "turn": 3, "action": [189, 555], "retired": true},
+          {"id": "close-picker", "view": "city", "turn": 3, "action": "Escape", "retired": true},
+          {"id": "close-city", "view": "map", "turn": 3, "action": [499, 362], "retired": true},
+          {"id": "reopen-workshop", "view": "workshop", "turn": 3, "action": "u", "retired": true, "column": 5, "preview": "SCOUT INFANTRY"}
+        ]
+      }
+    }
+  ]
+}
