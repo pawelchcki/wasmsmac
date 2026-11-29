@@ -4129,6 +4129,41 @@ values at that boundary.
 [Original Copter sortie](ui/design-workshop-copter-sortie.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-design-workshop-copter-sortie.json)
 
+The original Alien Crossfire compact Landmark route adds 19 checkpoints.
+The selected map point is (21,67). Cancel closes the naming dialog
+without adding a native entry. Creating TRACE RIDGE adds one entry and
+an anchored map caption. Reopening measures the selected old text.
+Confirming TRACE PEAK updates the same slot and changes the painted
+caption at that position. The native map, settlements and units stay fixed.
+[Original compact Landmark](ui/crossfire-compact-landmark.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-compact-landmark.json)
+
+The original Classic compact Conquer ending adds 28 checkpoints.
+An ordinary turn reaches the MY2170 defeat and its 100-point score.
+The trace follows the scoring guide and the Replay controls, including
+the terminal MY2169 map and its separate temporary actor table. Selecting
+Continue, then selecting and confirming Done, returns to the original
+seven-choice title menu with Load Game selected.
+[Original compact Conquer ending](ui/classic-conquer-ending-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-conquer-ending-viewport.json)
+
+The original authored Copter recovery adds seven checkpoints. The same
+unit returns to Gaia’s Landing at (19,67) at the end of its movement.
+Its native damage remains three in MY2104 and reaches zero in MY2105.
+The original Research prompt temporarily keeps the previous HUD paint.
+After confirmation, the same aircraft flies east with zero damage.
+[Original Copter recovery](ui/design-workshop-copter-recovery.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-copter-recovery.json)
+
+The original Hive Gun Penetrator loss adds two all-player checkpoints.
+During its second flight the aircraft finishes ten more moves at (1,47).
+The native decision compares two elapsed turns against the chassis
+limit of two while damage is zero. The original removal call follows
+the aircraft-crash message path and the vehicle table drops from eight
+to seven. The measured Gaian map shows no crash notice on either sample.
+[Original Hive Needlejet fuel loss](state_trace/ai-hive-needlejet-loss-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-needlejet-loss.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
