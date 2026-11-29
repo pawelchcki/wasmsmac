@@ -4468,6 +4468,48 @@ record guards the shared original call and exact survivor compaction.
 [Original stock Scout removals](state_trace/ai-stock-scout-removals-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-stock-scout-removals.json)
 
+The original separate-city Recycling Tanks sales add 12
+checkpoints after the matched bulk cancellation. Bunker 118 accepts
+a local 20-energy sale and leaves Ironholm's Tanks in place.
+Ironholm independently accepts a local sale in the same year.
+Returning to the original map shows both facilities gone and 131
+energy.
+[Original Classic separate local sales](ui/classic-facility-local-sales.md) ·
+[Original observations](ui/observations/smac-gog-classic-facility-local-sales.json)
+
+The original active Military Nexus close adds five seeded
+checkpoints. Two automated Rovers move as the report closes.
+The original supplies notice credits 150 energy. Subsequent Tab
+inputs process the third Rover at Ironholm. It remains on its
+tile, spends its movement and takes native order 2.
+[Original Military Nexus dispatch](ui/classic-nexus-dispatch-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-nexus-dispatch-viewport.json)
+
+The original Bunker 118 one-facility limit adds 38 checkpoints
+across both sale orders. The first local command accepts either
+Recycling Tanks or Recreation Commons for 20 energy. The original
+denies the second local command in the same turn, preserves the
+remaining facility and keeps the treasury at 111.
+[Original Classic same-city sale limit](ui/classic-facility-sale-limit.md) ·
+[Original observations](ui/observations/smac-gog-classic-facility-sale-limit.json)
+
+The original stock Peacekeeper Formers sequence adds four settled
+checkpoints and 77 native events. The original sees Centauri Ecology
+owned and queues Formers after the earlier Colony Pod hold. It later
+uses 20 minerals to build the new actor at U.N. Headquarters,
+queues Colony Pod and moves the Formers to its first settled tile.
+[Original Peacekeeper Formers production](state_trace/ai-peacekeeper-formers-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-peacekeeper-formers.json)
+
+The original Algorithmic Enhancement comparison adds 66
+checkpoints across the stock and enhanced Probe Team routes.
+The original shows different widespread and specific sabotage
+quotes at The Hive. Both completed widespread missions
+disable Perimeter Defense and return the undamaged Probe Team
+to Gaia's Landing with Hardened morale.
+[Original Algorithmic Enhancement](ui/design-workshop-algorithmic-enhancement.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-algorithmic-enhancement.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

@@ -259,7 +259,10 @@ jobs:
           test_classic_group_go_turn_viewport test_ai_peacekeeper_sensor_reference
           test_workshop_artillery_target test_classic_headquarters_scrap_viewport
           test_classic_facility_bulk_sale test_classic_explore_viewport
-          test_classic_nexus_automate_viewport test_ai_stock_scout_removals_reference -v
+          test_classic_nexus_automate_viewport test_ai_stock_scout_removals_reference
+          test_classic_facility_local_sales test_classic_nexus_dispatch_viewport
+          test_ai_peacekeeper_formers_reference test_classic_facility_sale_limit
+          test_workshop_algorithmic_enhancement -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v
