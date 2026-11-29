@@ -3473,6 +3473,18 @@ world records ordinary rival allocation changes in the same turn.
 [Alien Crossfire compact Politics](ui/crossfire-social-politics-viewport.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-crossfire-social-politics-viewport.json)
 
+The original compact Workshop Obsolete route adds 24 checkpoints,
+1,048 viewport rectangles, 224 registered client and local rectangles
+and 360 actor points. Marking Laser Infantry hides the active project
+from City Change, which loses the white focus outline. The city and
+unit still use slot 66. The flag remains set through Workshop reopen.
+Selecting the marked card restores the draft. Apply preserves the
+flag and shifts the card. A second Obsolete click restores the design
+to the seven original city choices and focus. Private samples preserve
+different red banner visibility sequences and its visible bounds.
+[Alien Crossfire compact Workshop Obsolete](ui/crossfire-workshop-obsolete.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-workshop-obsolete.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

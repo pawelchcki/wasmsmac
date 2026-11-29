@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "name": "Original Alien Crossfire compact Workshop Obsolete and restoration",
+  "cases": [
+    {
+      "id": "crossfire-workshop-obsolete-800",
+      "algorithm": "ui.crossfire_workshop_obsolete.v1",
+      "input": {
+        "matched_fixture": {
+          "viewport": [800, 600],
+          "video_mode": 800,
+          "seed": 1,
+          "pointer_park": [20, 20],
+          "starting_stock": {"base": 0, "project": 66, "before": 13, "after": 15}
+        },
+        "prefix_through": "built-design",
+        "banner_sample_seconds": 7,
+        "steps": [
+          {"id": "done-before", "view": "map", "action": [177, 356], "marked": false},
+          {"id": "city-before", "view": "city", "action": "Return", "marked": false},
+          {"id": "picker-before", "view": "picker", "action": [189, 555], "marked": false},
+          {"id": "picker-before-close", "view": "city", "action": "Escape", "marked": false},
+          {"id": "city-before-close", "view": "map", "action": [499, 362], "marked": false},
+          {"id": "workshop-before", "view": "workshop", "action": "u", "marked": false, "draft": 67, "column": 5, "preview": "SCOUT INFANTRY"},
+          {"id": "select-before", "view": "workshop", "action": [245, 561], "marked": false, "draft": 66, "column": 4, "preview": "LASER INFANTRY"},
+          {"id": "mark", "view": "workshop", "action": [400, 357], "marked": true, "draft": 67, "column": 5, "preview": "SCOUT INFANTRY"},
+          {"id": "done-marked", "view": "map", "action": [177, 356], "marked": true},
+          {"id": "city-marked", "view": "city", "action": "Return", "marked": true},
+          {"id": "picker-marked", "view": "picker", "action": [189, 555], "marked": true},
+          {"id": "picker-marked-close", "view": "city", "action": "Escape", "marked": true},
+          {"id": "city-marked-close", "view": "map", "action": [499, 362], "marked": true},
+          {"id": "workshop-reopen", "view": "workshop", "action": "u", "marked": true, "draft": 67, "column": 5, "preview": "SCOUT INFANTRY"},
+          {"id": "select-marked", "view": "workshop", "sample_banner": true, "action": [49, 561], "marked": true, "draft": 66, "column": 0, "preview": "LASER INFANTRY"},
+          {"id": "apply-marked", "view": "workshop", "sample_banner": true, "action": [183, 332], "marked": true, "draft": 66, "column": 5, "preview": "LASER INFANTRY"},
+          {"id": "restore", "view": "workshop", "action": [400, 357], "marked": false, "draft": 0, "column": 5, "preview": "COLONY POD"},
+          {"id": "done-restored", "view": "map", "action": [177, 356], "marked": false},
+          {"id": "city-restored", "view": "city", "action": "Return", "marked": false},
+          {"id": "picker-restored", "view": "picker", "action": [189, 555], "marked": false},
+          {"id": "picker-restored-close", "view": "city", "action": "Escape", "marked": false},
+          {"id": "finish-map", "view": "map", "action": [499, 362], "marked": false}
+        ]
+      }
+    }
+  ]
+}
