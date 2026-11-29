@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "name": "Original Classic compact Workshop stock Apply and Bunker 118 production commit",
+  "cases": [
+    {
+      "id": "classic-workshop-stock-colony-commit-at-bunker-118-800-by-600",
+      "algorithm": "ui.classic_workshop_compact_stock_commit.v1",
+      "input": {
+        "executable": "terran.exe",
+        "viewport": [800, 600],
+        "source_case": "classic-conquer-rover-fresh-save-resume",
+        "source_checkpoints": 5,
+        "steps": [
+          {"id": "map-loaded", "view": "map", "action": "Enter"},
+          {"id": "city-open", "view": "city", "action": {"double": [528, 163]}},
+          {"id": "production-open", "view": "picker", "focus": 0, "action": [186, 556], "target": "change-production"},
+          {"id": "workshop-open", "view": "scout", "action": [347, 341], "target": "workshop"},
+          {"id": "cancel-weapon", "view": "weapon", "action": [184, 139], "target": "weapon"},
+          {"id": "cancel-colony-draft", "view": "colony-draft", "action": [615, 240], "target": "weapon-2-4"},
+          {"id": "cancel-workshop", "view": "picker", "focus": 0, "action": [617, 358], "target": "cancel", "park_pointer": [780, 370]},
+          {"id": "apply-workshop", "view": "scout", "action": [347, 341], "target": "workshop"},
+          {"id": "apply-weapon", "view": "weapon", "action": [184, 139], "target": "weapon"},
+          {"id": "apply-colony-draft", "view": "colony-draft", "action": [615, 240], "target": "weapon-2-4"},
+          {"id": "apply-colony", "view": "colony-stock", "action": [183, 330], "target": "apply"},
+          {"id": "done-workshop", "view": "picker", "focus": 0, "action": [177, 357], "target": "done", "park_pointer": [780, 370]},
+          {"id": "focus-cancel", "view": "picker", "focus": 1, "action": [265, 55], "target": "colony-pod"},
+          {"id": "cancel-production", "view": "city", "action": [551, 342], "target": "cancel"},
+          {"id": "reopen-before-ok", "view": "picker", "focus": 0, "action": [186, 556], "target": "change-production"},
+          {"id": "focus-confirm", "view": "picker", "focus": 1, "action": [265, 55], "target": "colony-pod"},
+          {"id": "confirm-production", "view": "city", "action": [450, 342], "target": "confirm", "committed": true},
+          {"id": "reopen-after-ok", "view": "picker", "focus": 1, "action": [186, 556], "target": "change-production", "committed": true},
+          {"id": "close-picker", "view": "city", "action": [551, 342], "target": "cancel", "committed": true},
+          {"id": "close-city", "view": "map", "action": [499, 364], "target": "close-city", "committed": true}
+        ]
+      }
+    }
+  ]
+}
