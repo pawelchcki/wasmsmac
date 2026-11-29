@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "name": "Original compact Message Window build notice and city navigation",
+  "cases": [
+    {
+      "id": "crossfire-compact-formers-notice-zoom-and-keep",
+      "algorithm": "ui.crossfire_compact_build_notice.v1",
+      "input": {"viewport":[800,600],"choice":"ZOOM TO MESSAGE","retained":true}
+    },
+    {
+      "id": "crossfire-compact-formers-notice-zoom-and-erase",
+      "algorithm": "ui.crossfire_compact_build_notice.v1",
+      "input": {"viewport":[800,600],"choice":"ZOOM AND ERASE","retained":false}
+    }
+  ]
+}
