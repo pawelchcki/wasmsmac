@@ -1,0 +1,387 @@
+{
+  "version": 1,
+  "name": "Original Classic compact map contexts and Zoom to Base",
+  "cases": [
+    {
+      "id": "classic-conquer-map-context-viewport-800",
+      "algorithm": "ui.classic_map_context_viewport.v1",
+      "input": {
+        "viewport": [
+          800,
+          600
+        ],
+        "source_case": "classic-conquer-rover-fresh-save-resume",
+        "source_checkpoints": 5,
+        "transcripts": {
+          "far": [
+            {
+              "label": "MOVE CURSOR TO HERE",
+              "shortcut": "SHIFT+RIGHT",
+              "caption_sha256": "8edb8aa020cb87d88124374454dad415805d490d20afed816b9d0b898263b394",
+              "shortcut_sha256": "ce2093cc5ef34cf07b2c71feff65e75ecfe5963494cc3fb51e4173c38f5f43a8"
+            },
+            null,
+            {
+              "label": "MOVE UNIT TO HERE",
+              "shortcut": null,
+              "caption_sha256": "6abca252c46c9b39fd3d733f9a8c6fbca91565aae7106ca169cbb0cf9a24fd29",
+              "shortcut_sha256": null
+            },
+            {
+              "label": "DISBAND/DESTRUCT",
+              "shortcut": "SHIFT+D",
+              "caption_sha256": "3cbaeb77651896cc5d56e116b45bff0cd4fd3a50e280b78d5a69dc8d8ca2d740",
+              "shortcut_sha256": "a4536d012b857d4c9bd718908e6c8061b5646c3f8d77ec4caca78eceef03a162"
+            },
+            {
+              "label": "DESTROY ENHANCEMENT",
+              "shortcut": "D",
+              "caption_sha256": "0b5836de2e66f7267712464c9549077d52ee4659d423eed15c0d478b57c39f66",
+              "shortcut_sha256": "5eda64e740ca9ccf6609fcc5e5ea98694595f15f071c23a08404b64717fcf7f9"
+            },
+            null,
+            {
+              "label": "CENTER ON ACTIVE UNIT",
+              "shortcut": "C",
+              "caption_sha256": "fe4d16c8bd062f6c775ba45fcf59a4a7b6db4eb0ea76fb54a0c998c2a4cd4cc6",
+              "shortcut_sha256": "5c49c9b5887c13975e91b203a9d0b8ee0fe87b1d5628b5a5d37544c2acbe4264"
+            },
+            {
+              "label": "END THE TURN",
+              "shortcut": "CTRL+ENTER",
+              "caption_sha256": "b0a01e324c5761346a99f141ffd2d2d0201e0321161de253941d0205c3959e01",
+              "shortcut_sha256": "0fd109061ecaec69debaa367738b7fd5f3e9e7cc85450b61dc3c35e60a667242"
+            },
+            null,
+            {
+              "label": "INFO ON THIS SQUARE",
+              "shortcut": "SHIFT+RIGHT",
+              "caption_sha256": "e3d043abbd35ea68ba71e5e6396bbea41b92ad15e8eb9bc209a8b66a7349edfd",
+              "shortcut_sha256": "ce2093cc5ef34cf07b2c71feff65e75ecfe5963494cc3fb51e4173c38f5f43a8"
+            },
+            {
+              "label": "HELP",
+              "shortcut": null,
+              "caption_sha256": "daef03d030bdb194cae664e749a13ad6c55b654d37761bcedbf598845e87ec5f",
+              "shortcut_sha256": null
+            }
+          ],
+          "capital": [
+            {
+              "label": "MOVE CURSOR TO HERE",
+              "shortcut": "SHIFT+RIGHT",
+              "caption_sha256": "8edb8aa020cb87d88124374454dad415805d490d20afed816b9d0b898263b394",
+              "shortcut_sha256": "ce2093cc5ef34cf07b2c71feff65e75ecfe5963494cc3fb51e4173c38f5f43a8"
+            },
+            null,
+            {
+              "label": "ZOOM TO BASE",
+              "shortcut": null,
+              "caption_sha256": "c2e0affcd8ac52c81d0f77f548446306541cd9dc31788f50a4450ebaf1f033aa",
+              "shortcut_sha256": null
+            },
+            {
+              "label": "CHANGE PRODUCTION",
+              "shortcut": null,
+              "caption_sha256": "99f15a96f3643cdb060997da50f2d5e88233937bf745391a456d67ec71dd6b85",
+              "shortcut_sha256": null
+            },
+            {
+              "label": "HURRY SCOUT PATROL",
+              "shortcut": null,
+              "caption_sha256": "438fecfb2f6b327ce31fa126676128229032ab659fdcf0521c89a2209136473e",
+              "shortcut_sha256": null
+            },
+            {
+              "label": "SET TO EXPLORE",
+              "shortcut": null,
+              "caption_sha256": "d9353f2b6dd505e97d93bbab5ac81325966cc91a5d44d2b126fdccbb3c674edd",
+              "shortcut_sha256": null
+            },
+            {
+              "label": "SET TO DISCOVER",
+              "shortcut": null,
+              "caption_sha256": "29b3665e63148b0867473ddde3c195020cdb6862cdacd8c2b32fb9f2cf625040",
+              "shortcut_sha256": null
+            },
+            {
+              "label": "SET TO BUILD",
+              "shortcut": null,
+              "caption_sha256": "cf1aaac8df919d0add0cb7e8404fb065178810695ac76b94d2011f86140a36e7",
+              "shortcut_sha256": null
+            },
+            {
+              "label": "SET TO CONQUER",
+              "shortcut": null,
+              "caption_sha256": "0253959df9689f479cfb04b26966f09d4086204c783c3d629fa6c88ccf79b164",
+              "shortcut_sha256": null
+            },
+            null,
+            {
+              "label": "MOVE UNIT TO HERE",
+              "shortcut": null,
+              "caption_sha256": "6abca252c46c9b39fd3d733f9a8c6fbca91565aae7106ca169cbb0cf9a24fd29",
+              "shortcut_sha256": null
+            },
+            {
+              "label": "DISBAND/DESTRUCT",
+              "shortcut": "SHIFT+D",
+              "caption_sha256": "3cbaeb77651896cc5d56e116b45bff0cd4fd3a50e280b78d5a69dc8d8ca2d740",
+              "shortcut_sha256": "a4536d012b857d4c9bd718908e6c8061b5646c3f8d77ec4caca78eceef03a162"
+            },
+            {
+              "label": "DESTROY ENHANCEMENT",
+              "shortcut": "D",
+              "caption_sha256": "0b5836de2e66f7267712464c9549077d52ee4659d423eed15c0d478b57c39f66",
+              "shortcut_sha256": "5eda64e740ca9ccf6609fcc5e5ea98694595f15f071c23a08404b64717fcf7f9"
+            },
+            null,
+            {
+              "label": "CENTER ON ACTIVE UNIT",
+              "shortcut": "C",
+              "caption_sha256": "fe4d16c8bd062f6c775ba45fcf59a4a7b6db4eb0ea76fb54a0c998c2a4cd4cc6",
+              "shortcut_sha256": "5c49c9b5887c13975e91b203a9d0b8ee0fe87b1d5628b5a5d37544c2acbe4264"
+            },
+            {
+              "label": "END THE TURN",
+              "shortcut": "CTRL+ENTER",
+              "caption_sha256": "b0a01e324c5761346a99f141ffd2d2d0201e0321161de253941d0205c3959e01",
+              "shortcut_sha256": "0fd109061ecaec69debaa367738b7fd5f3e9e7cc85450b61dc3c35e60a667242"
+            },
+            null,
+            {
+              "label": "INFO ON THIS SQUARE",
+              "shortcut": "SHIFT+RIGHT",
+              "caption_sha256": "e3d043abbd35ea68ba71e5e6396bbea41b92ad15e8eb9bc209a8b66a7349edfd",
+              "shortcut_sha256": "ce2093cc5ef34cf07b2c71feff65e75ecfe5963494cc3fb51e4173c38f5f43a8"
+            },
+            {
+              "label": "HELP",
+              "shortcut": null,
+              "caption_sha256": "daef03d030bdb194cae664e749a13ad6c55b654d37761bcedbf598845e87ec5f",
+              "shortcut_sha256": null
+            }
+          ],
+          "active": [
+            {
+              "label": "MOVE CURSOR TO HERE",
+              "shortcut": "SHIFT+RIGHT",
+              "caption_sha256": "8edb8aa020cb87d88124374454dad415805d490d20afed816b9d0b898263b394",
+              "shortcut_sha256": "ce2093cc5ef34cf07b2c71feff65e75ecfe5963494cc3fb51e4173c38f5f43a8"
+            },
+            null,
+            {
+              "label": "MOVE UNIT TO HERE",
+              "shortcut": null,
+              "caption_sha256": "6abca252c46c9b39fd3d733f9a8c6fbca91565aae7106ca169cbb0cf9a24fd29",
+              "shortcut_sha256": null
+            },
+            {
+              "label": "ACTION...",
+              "shortcut": null,
+              "caption_sha256": "768f46ecd955e98762a592911357ccd28f66a62cefbd7a56a6466d343a094e19",
+              "shortcut_sha256": null
+            },
+            {
+              "label": "DISBAND/DESTRUCT",
+              "shortcut": "SHIFT+D",
+              "caption_sha256": "3cbaeb77651896cc5d56e116b45bff0cd4fd3a50e280b78d5a69dc8d8ca2d740",
+              "shortcut_sha256": "a4536d012b857d4c9bd718908e6c8061b5646c3f8d77ec4caca78eceef03a162"
+            },
+            {
+              "label": "DESTROY ENHANCEMENT",
+              "shortcut": "D",
+              "caption_sha256": "0b5836de2e66f7267712464c9549077d52ee4659d423eed15c0d478b57c39f66",
+              "shortcut_sha256": "5eda64e740ca9ccf6609fcc5e5ea98694595f15f071c23a08404b64717fcf7f9"
+            },
+            null,
+            {
+              "label": "CENTER ON ACTIVE UNIT",
+              "shortcut": "C",
+              "caption_sha256": "fe4d16c8bd062f6c775ba45fcf59a4a7b6db4eb0ea76fb54a0c998c2a4cd4cc6",
+              "shortcut_sha256": "5c49c9b5887c13975e91b203a9d0b8ee0fe87b1d5628b5a5d37544c2acbe4264"
+            },
+            {
+              "label": "ACTIVATE UNIT HERE",
+              "shortcut": "A",
+              "caption_sha256": "a7f3e28586f5ad468d7f181138d0fd7eab12ca475608805f53571527c177873e",
+              "shortcut_sha256": "3f9533eff5792f2ae0aac5aa6164ea6dadf36d4dd284327d9d5a66dfddd9625e"
+            },
+            {
+              "label": "END THE TURN",
+              "shortcut": "CTRL+ENTER",
+              "caption_sha256": "b0a01e324c5761346a99f141ffd2d2d0201e0321161de253941d0205c3959e01",
+              "shortcut_sha256": "0fd109061ecaec69debaa367738b7fd5f3e9e7cc85450b61dc3c35e60a667242"
+            },
+            null,
+            {
+              "label": "INFO ON THIS SQUARE",
+              "shortcut": "SHIFT+RIGHT",
+              "caption_sha256": "e3d043abbd35ea68ba71e5e6396bbea41b92ad15e8eb9bc209a8b66a7349edfd",
+              "shortcut_sha256": "ce2093cc5ef34cf07b2c71feff65e75ecfe5963494cc3fb51e4173c38f5f43a8"
+            },
+            {
+              "label": "HELP",
+              "shortcut": null,
+              "caption_sha256": "daef03d030bdb194cae664e749a13ad6c55b654d37761bcedbf598845e87ec5f",
+              "shortcut_sha256": null
+            }
+          ],
+          "stack": [
+            {
+              "label": "MOVE CURSOR TO HERE",
+              "shortcut": "SHIFT+RIGHT",
+              "caption_sha256": "8edb8aa020cb87d88124374454dad415805d490d20afed816b9d0b898263b394",
+              "shortcut_sha256": "ce2093cc5ef34cf07b2c71feff65e75ecfe5963494cc3fb51e4173c38f5f43a8"
+            },
+            null,
+            {
+              "label": "MOVE UNIT TO HERE",
+              "shortcut": null,
+              "caption_sha256": "6abca252c46c9b39fd3d733f9a8c6fbca91565aae7106ca169cbb0cf9a24fd29",
+              "shortcut_sha256": null
+            },
+            {
+              "label": "DISBAND/DESTRUCT",
+              "shortcut": "SHIFT+D",
+              "caption_sha256": "3cbaeb77651896cc5d56e116b45bff0cd4fd3a50e280b78d5a69dc8d8ca2d740",
+              "shortcut_sha256": "a4536d012b857d4c9bd718908e6c8061b5646c3f8d77ec4caca78eceef03a162"
+            },
+            {
+              "label": "DESTROY ENHANCEMENT",
+              "shortcut": "D",
+              "caption_sha256": "0b5836de2e66f7267712464c9549077d52ee4659d423eed15c0d478b57c39f66",
+              "shortcut_sha256": "5eda64e740ca9ccf6609fcc5e5ea98694595f15f071c23a08404b64717fcf7f9"
+            },
+            null,
+            {
+              "label": "CENTER ON ACTIVE UNIT",
+              "shortcut": "C",
+              "caption_sha256": "fe4d16c8bd062f6c775ba45fcf59a4a7b6db4eb0ea76fb54a0c998c2a4cd4cc6",
+              "shortcut_sha256": "5c49c9b5887c13975e91b203a9d0b8ee0fe87b1d5628b5a5d37544c2acbe4264"
+            },
+            {
+              "label": "ACTIVATE UNIT HERE",
+              "shortcut": "A",
+              "caption_sha256": "a7f3e28586f5ad468d7f181138d0fd7eab12ca475608805f53571527c177873e",
+              "shortcut_sha256": "3f9533eff5792f2ae0aac5aa6164ea6dadf36d4dd284327d9d5a66dfddd9625e"
+            },
+            {
+              "label": "END THE TURN",
+              "shortcut": "CTRL+ENTER",
+              "caption_sha256": "b0a01e324c5761346a99f141ffd2d2d0201e0321161de253941d0205c3959e01",
+              "shortcut_sha256": "0fd109061ecaec69debaa367738b7fd5f3e9e7cc85450b61dc3c35e60a667242"
+            },
+            null,
+            {
+              "label": "INFO ON THIS SQUARE",
+              "shortcut": "SHIFT+RIGHT",
+              "caption_sha256": "e3d043abbd35ea68ba71e5e6396bbea41b92ad15e8eb9bc209a8b66a7349edfd",
+              "shortcut_sha256": "ce2093cc5ef34cf07b2c71feff65e75ecfe5963494cc3fb51e4173c38f5f43a8"
+            },
+            {
+              "label": "HELP",
+              "shortcut": null,
+              "caption_sha256": "daef03d030bdb194cae664e749a13ad6c55b654d37761bcedbf598845e87ec5f",
+              "shortcut_sha256": null
+            }
+          ]
+        },
+        "steps": [
+          {
+            "id": "map",
+            "view": "map"
+          },
+          {
+            "id": "east",
+            "view": "context",
+            "menu": "far",
+            "left": 399,
+            "right_click": [
+              600,
+              164
+            ]
+          },
+          {
+            "id": "east-closed",
+            "view": "map",
+            "key": "Escape"
+          },
+          {
+            "id": "edge",
+            "view": "context",
+            "menu": "far",
+            "left": 569,
+            "right_click": [
+              770,
+              246
+            ]
+          },
+          {
+            "id": "edge-closed",
+            "view": "map",
+            "key": "Escape"
+          },
+          {
+            "id": "active-rover",
+            "view": "context",
+            "menu": "active",
+            "left": 432,
+            "right_click": [
+              431,
+              192
+            ]
+          },
+          {
+            "id": "active-rover-closed",
+            "view": "map",
+            "key": "Escape"
+          },
+          {
+            "id": "rover-stack",
+            "view": "context",
+            "menu": "stack",
+            "left": 338,
+            "right_click": [
+              337,
+              159
+            ]
+          },
+          {
+            "id": "rover-stack-closed",
+            "view": "map",
+            "key": "Escape"
+          },
+          {
+            "id": "capital",
+            "view": "context",
+            "menu": "capital",
+            "left": 528,
+            "right_click": [
+              527,
+              158
+            ]
+          },
+          {
+            "id": "capital-zoom",
+            "view": "city",
+            "menu_row": "ZOOM TO BASE",
+            "point": [
+              586,
+              196
+            ]
+          },
+          {
+            "id": "capital-closed",
+            "view": "map",
+            "button": "close-city",
+            "point": [
+              499,
+              364
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
