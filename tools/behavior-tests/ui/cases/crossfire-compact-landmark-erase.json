@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "name": "Original Alien Crossfire compact landmark erasure",
+  "cases": [
+    {
+      "id": "crossfire-compact-landmark-decline-and-erase-800",
+      "algorithm": "ui.crossfire_compact_landmark_erase.v1",
+      "input": {
+        "viewport": [800, 600],
+        "prefix_sha256": "7b2809139e161fbc5ed00b7ac8eeb7c0e3499b2c9eeebffa542238c49f9e03d3",
+        "steps": [
+          {"id": "erase-parent", "view": "parent", "marker": "TRACE PEAK", "action": "menu"},
+          {"id": "erase-commands", "view": "commands", "marker": "TRACE PEAK", "action": "header"},
+          {"id": "erase-default-no", "view": "confirm", "marker": "TRACE PEAK", "action": "erase", "choice": "NO"},
+          {"id": "erase-declined-parent", "view": "parent", "marker": "TRACE PEAK", "key": "Return"},
+          {"id": "erase-declined-map", "view": "map", "marker": "TRACE PEAK", "action": "menu"},
+          {"id": "erase-reopen-parent", "view": "parent", "marker": "TRACE PEAK", "action": "menu"},
+          {"id": "erase-reopen-commands", "view": "commands", "marker": "TRACE PEAK", "action": "header"},
+          {"id": "erase-reopened-no", "view": "confirm", "marker": "TRACE PEAK", "action": "erase", "choice": "NO"},
+          {"id": "erase-selected-yes", "view": "confirm", "marker": "TRACE PEAK", "key": "Down", "choice": "YES"},
+          {"id": "erase-confirmed-parent", "view": "parent", "key": "Return"},
+          {"id": "erased-map", "view": "map", "action": "menu"}
+        ]
+      }
+    }
+  ]
+}
