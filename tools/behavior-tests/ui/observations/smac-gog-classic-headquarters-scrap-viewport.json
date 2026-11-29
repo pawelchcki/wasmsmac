@@ -1,0 +1,2373 @@
+{
+  "captured_at": "2026-11-29T16:41:59.705681+00:00",
+  "observations": [
+    {
+      "case_sha256": "33e44c0e28f146ca1ae832757b53d573ad9ab7213ee434aa67e24669fcf2112e",
+      "id": "classic-conquer-headquarters-local-and-all-scrap-denied-800",
+      "output": {
+        "size": [
+          800,
+          600
+        ],
+        "source": {
+          "case": "classic-conquer-three-city-arrow-cycles-and-tabs-800",
+          "matched_city_checkpoints": 6
+        },
+        "space": "viewport-pixels-top-left",
+        "trace": [
+          {
+            "id": "city-start",
+            "locations": {
+              "camera": {
+                "pixel_origin_xy": [
+                  0,
+                  0
+                ],
+                "pixels_per_half_tile_xy": [
+                  48,
+                  24
+                ],
+                "pixels_per_tile_xy": [
+                  96,
+                  48
+                ],
+                "target_tile_xy": [
+                  30,
+                  20
+                ],
+                "top_left_tile_xy": [
+                  21,
+                  11
+                ],
+                "zoom_factor": 0
+              },
+              "city_view": {
+                "city": {
+                  "minerals": 22,
+                  "name": "Sparta Command",
+                  "native_project": 321,
+                  "population": 2,
+                  "slot": 0,
+                  "supported_unit_slots": [
+                    0,
+                    8
+                  ],
+                  "tile_xy": [
+                    22,
+                    26
+                  ]
+                },
+                "elements": [
+                  {
+                    "bounds": [
+                      302,
+                      424,
+                      501,
+                      442
+                    ],
+                    "id": "city-name",
+                    "label": "SPARTA COMMAND",
+                    "measurement": "glyph-pixels",
+                    "parent": "city-title",
+                    "role": "text"
+                  },
+                  {
+                    "bounds": [
+                      255,
+                      409,
+                      540,
+                      454
+                    ],
+                    "id": "city-title",
+                    "label": "City title panel",
+                    "measurement": "painted-frame",
+                    "parent": null,
+                    "role": "panel"
+                  },
+                  {
+                    "bounds": [
+                      600,
+                      33,
+                      736,
+                      257
+                    ],
+                    "id": "facilities",
+                    "label": "Facilities pane",
+                    "measurement": "painted-frame",
+                    "parent": null,
+                    "role": "panel"
+                  },
+                  {
+                    "bounds": [
+                      203,
+                      260,
+                      736,
+                      328
+                    ],
+                    "id": "resources",
+                    "label": "Resource flows",
+                    "measurement": "painted-frame",
+                    "parent": null,
+                    "role": "panel"
+                  },
+                  {
+                    "bounds": [
+                      4,
+                      399,
+                      138,
+                      594
+                    ],
+                    "id": "production",
+                    "label": "Production pane",
+                    "measurement": "painted-frame",
+                    "parent": null,
+                    "role": "panel"
+                  },
+                  {
+                    "bounds": [
+                      261,
+                      452,
+                      539,
+                      515
+                    ],
+                    "id": "inhabitants",
+                    "label": "Inhabitants pane",
+                    "measurement": "painted-frame",
+                    "parent": null,
+                    "role": "panel"
+                  },
+                  {
+                    "bounds": [
+                      555,
+                      400,
+                      796,
+                      596
+                    ],
+                    "id": "support",
+                    "label": "Forces supported",
+                    "measurement": "painted-frame",
+                    "parent": null,
+                    "role": "panel"
+                  },
+                  {
+                    "bounds": [
+                      244,
+                      530,
+                      542,
+                      591
+                    ],
+                    "id": "city-units",
+                    "label": "Units present",
+                    "measurement": "painted-frame",
+                    "parent": null,
+                    "role": "panel"
+                  },
+                  {
+                    "bounds": [
+                      206,
+                      234,
+                      334,
+                      254
+                    ],
+                    "id": "resource-tab",
+                    "label": "RESOURCE",
+                    "measurement": "painted-control",
+                    "parent": null,
+                    "role": "button",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      232,
+                      239,
+                      308,
+                      249
+                    ],
+                    "id": "resource-tab-label",
+                    "label": "RESOURCE",
+                    "measurement": "glyph-pixels",
+                    "parent": "resource-tab",
+                    "role": "text",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      336,
+                      234,
+                      464,
+                      254
+                    ],
+                    "id": "support-tab",
+                    "label": "SUPPORT",
+                    "measurement": "painted-control",
+                    "parent": null,
+                    "role": "button",
+                    "selected": true
+                  },
+                  {
+                    "bounds": [
+                      366,
+                      239,
+                      432,
+                      249
+                    ],
+                    "id": "support-tab-label",
+                    "label": "SUPPORT",
+                    "measurement": "glyph-pixels",
+                    "parent": "support-tab",
+                    "role": "text",
+                    "selected": true
+                  },
+                  {
+                    "bounds": [
+                      466,
+                      234,
+                      594,
+                      254
+                    ],
+                    "id": "psych-tab",
+                    "label": "PSYCH",
+                    "measurement": "painted-control",
+                    "parent": null,
+                    "role": "button",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      507,
+                      239,
+                      553,
+                      249
+                    ],
+                    "id": "psych-tab-label",
+                    "label": "PSYCH",
+                    "measurement": "glyph-pixels",
+                    "parent": "psych-tab",
+                    "role": "text",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      198,
+                      34,
+                      520,
+                      258
+                    ],
+                    "id": "central-view",
+                    "label": "City central view",
+                    "measurement": "painted-frame",
+                    "parent": null,
+                    "role": "panel"
+                  },
+                  {
+                    "bounds": [
+                      269,
+                      417,
+                      287,
+                      450
+                    ],
+                    "id": "previous-base",
+                    "label": "Previous Base",
+                    "measurement": "painted-control",
+                    "parent": "city-title",
+                    "role": "button"
+                  },
+                  {
+                    "bounds": [
+                      514,
+                      417,
+                      532,
+                      450
+                    ],
+                    "id": "next-base",
+                    "label": "Next Base",
+                    "measurement": "painted-control",
+                    "parent": "city-title",
+                    "role": "button"
+                  },
+                  {
+                    "bounds": [
+                      228,
+                      354,
+                      406,
+                      374
+                    ],
+                    "id": "rename",
+                    "label": "RENAME",
+                    "measurement": "painted-control",
+                    "parent": null,
+                    "role": "button"
+                  },
+                  {
+                    "bounds": [
+                      288,
+                      359,
+                      346,
+                      369
+                    ],
+                    "id": "rename-label",
+                    "label": "RENAME",
+                    "measurement": "glyph-pixels",
+                    "parent": "rename",
+                    "role": "text"
+                  },
+                  {
+                    "bounds": [
+                      410,
+                      354,
+                      588,
+                      374
+                    ],
+                    "id": "close-city",
+                    "label": "OK",
+                    "measurement": "painted-control",
+                    "parent": null,
+                    "role": "button"
+                  },
+                  {
+                    "bounds": [
+                      489,
+                      359,
+                      508,
+                      369
+                    ],
+                    "id": "close-city-label",
+                    "label": "OK",
+                    "measurement": "glyph-pixels",
+                    "parent": "close-city",
+                    "role": "text"
+                  }
+                ],
+                "selected_tab": "SUPPORT"
+              },
+              "facility": {
+                "heading": {
+                  "bounds": [
+                    609,
+                    41,
+                    722,
+                    51
+                  ],
+                  "label": "BASE FACILITIES"
+                },
+                "headquarters": {
+                  "bounds": [
+                    608,
+                    61,
+                    669,
+                    70
+                  ],
+                  "label": "HEADQUARTERS"
+                }
+              },
+              "size": [
+                800,
+                600
+              ],
+              "space": "viewport-pixels-top-left"
+            }
+          },
+          {
+            "id": "all-menu",
+            "input_viewport_point": [
+              638,
+              65
+            ],
+            "locations": {
+              "camera": {
+                "pixel_origin_xy": [
+                  0,
+                  0
+                ],
+                "pixels_per_half_tile_xy": [
+                  48,
+                  24
+                ],
+                "pixels_per_tile_xy": [
+                  96,
+                  48
+                ],
+                "target_tile_xy": [
+                  30,
+                  20
+                ],
+                "top_left_tile_xy": [
+                  21,
+                  11
+                ],
+                "zoom_factor": 0
+              },
+              "menu": {
+                "body_frame_bounds": [
+                  350,
+                  188,
+                  664,
+                  307
+                ],
+                "choices": [
+                  {
+                    "bounds": [
+                      153,
+                      317,
+                      644,
+                      336
+                    ],
+                    "glyph_bounds": [
+                      157,
+                      321,
+                      226,
+                      332
+                    ],
+                    "label": "NEVER MIND.",
+                    "selected": true
+                  },
+                  {
+                    "bounds": [
+                      153,
+                      339,
+                      644,
+                      358
+                    ],
+                    "glyph_bounds": [
+                      157,
+                      343,
+                      259,
+                      354
+                    ],
+                    "label": "CONSULT DATALINKS.",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      153,
+                      361,
+                      644,
+                      380
+                    ],
+                    "glyph_bounds": [
+                      157,
+                      365,
+                      270,
+                      379
+                    ],
+                    "label": "SCRAP AND RECYCLE.",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      153,
+                      383,
+                      644,
+                      402
+                    ],
+                    "glyph_bounds": [
+                      157,
+                      387,
+                      432,
+                      401
+                    ],
+                    "label": "SCRAP AND RECYCLE HEADQUARTERS AT ALL BASES.",
+                    "selected": false
+                  }
+                ],
+                "illustration_bounds": [
+                  145,
+                  190,
+                  345,
+                  309
+                ],
+                "ok": {
+                  "bounds": [
+                    153,
+                    415,
+                    644,
+                    435
+                  ],
+                  "glyph": {
+                    "bounds": [
+                      389,
+                      419,
+                      408,
+                      431
+                    ],
+                    "label": "OK"
+                  }
+                },
+                "title": {
+                  "bounds": [
+                    308,
+                    169,
+                    486,
+                    182
+                  ],
+                  "label": "FACILITY HEADQUARTERS"
+                },
+                "title_frame_bounds": [
+                  141,
+                  156,
+                  657,
+                  188
+                ]
+              },
+              "size": [
+                800,
+                600
+              ],
+              "space": "viewport-pixels-top-left"
+            }
+          },
+          {
+            "id": "all-focused",
+            "input_viewport_point": [
+              398,
+              392
+            ],
+            "locations": {
+              "camera": {
+                "pixel_origin_xy": [
+                  0,
+                  0
+                ],
+                "pixels_per_half_tile_xy": [
+                  48,
+                  24
+                ],
+                "pixels_per_tile_xy": [
+                  96,
+                  48
+                ],
+                "target_tile_xy": [
+                  30,
+                  20
+                ],
+                "top_left_tile_xy": [
+                  21,
+                  11
+                ],
+                "zoom_factor": 0
+              },
+              "menu": {
+                "body_frame_bounds": [
+                  350,
+                  188,
+                  664,
+                  307
+                ],
+                "choices": [
+                  {
+                    "bounds": [
+                      153,
+                      317,
+                      644,
+                      336
+                    ],
+                    "glyph_bounds": [
+                      157,
+                      321,
+                      226,
+                      332
+                    ],
+                    "label": "NEVER MIND.",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      153,
+                      339,
+                      644,
+                      358
+                    ],
+                    "glyph_bounds": [
+                      157,
+                      343,
+                      259,
+                      354
+                    ],
+                    "label": "CONSULT DATALINKS.",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      153,
+                      361,
+                      644,
+                      380
+                    ],
+                    "glyph_bounds": [
+                      157,
+                      365,
+                      270,
+                      379
+                    ],
+                    "label": "SCRAP AND RECYCLE.",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      153,
+                      383,
+                      644,
+                      402
+                    ],
+                    "glyph_bounds": [
+                      157,
+                      387,
+                      432,
+                      401
+                    ],
+                    "label": "SCRAP AND RECYCLE HEADQUARTERS AT ALL BASES.",
+                    "selected": true
+                  }
+                ],
+                "illustration_bounds": [
+                  145,
+                  190,
+                  345,
+                  309
+                ],
+                "ok": {
+                  "bounds": [
+                    153,
+                    415,
+                    644,
+                    435
+                  ],
+                  "glyph": {
+                    "bounds": [
+                      389,
+                      419,
+                      408,
+                      431
+                    ],
+                    "label": "OK"
+                  }
+                },
+                "title": {
+                  "bounds": [
+                    308,
+                    169,
+                    486,
+                    182
+                  ],
+                  "label": "FACILITY HEADQUARTERS"
+                },
+                "title_frame_bounds": [
+                  141,
+                  156,
+                  657,
+                  188
+                ]
+              },
+              "size": [
+                800,
+                600
+              ],
+              "space": "viewport-pixels-top-left"
+            }
+          },
+          {
+            "id": "all-notice",
+            "input_viewport_point": [
+              398,
+              425
+            ],
+            "locations": {
+              "camera": {
+                "pixel_origin_xy": [
+                  0,
+                  0
+                ],
+                "pixels_per_half_tile_xy": [
+                  48,
+                  24
+                ],
+                "pixels_per_tile_xy": [
+                  96,
+                  48
+                ],
+                "target_tile_xy": [
+                  30,
+                  20
+                ],
+                "top_left_tile_xy": [
+                  21,
+                  11
+                ],
+                "zoom_factor": 0
+              },
+              "notice": {
+                "alternative": "Build Headquarters at another base",
+                "body_frame_bounds": [
+                  349,
+                  231,
+                  665,
+                  301
+                ],
+                "body_lines": [
+                  {
+                    "bounds": [
+                      357,
+                      242,
+                      634,
+                      256
+                    ],
+                    "label": "Restriction line 1"
+                  },
+                  {
+                    "bounds": [
+                      355,
+                      259,
+                      625,
+                      273
+                    ],
+                    "label": "Restriction line 2"
+                  },
+                  {
+                    "bounds": [
+                      356,
+                      276,
+                      521,
+                      290
+                    ],
+                    "label": "Restriction line 3"
+                  }
+                ],
+                "illustration_bounds": [
+                  145,
+                  234,
+                  345,
+                  355
+                ],
+                "ok": {
+                  "bounds": [
+                    152,
+                    369,
+                    646,
+                    389
+                  ],
+                  "glyph": {
+                    "bounds": [
+                      389,
+                      373,
+                      408,
+                      385
+                    ],
+                    "label": "OK"
+                  }
+                },
+                "scrap_allowed": false,
+                "title": {
+                  "bounds": [
+                    316,
+                    215,
+                    480,
+                    225
+                  ],
+                  "label": "OPERATIONS DIRECTOR"
+                },
+                "title_frame_bounds": [
+                  140,
+                  202,
+                  659,
+                  236
+                ]
+              },
+              "size": [
+                800,
+                600
+              ],
+              "space": "viewport-pixels-top-left"
+            }
+          },
+          {
+            "id": "all-returned",
+            "input_viewport_point": [
+              399,
+              379
+            ],
+            "locations": {
+              "camera": {
+                "pixel_origin_xy": [
+                  0,
+                  0
+                ],
+                "pixels_per_half_tile_xy": [
+                  48,
+                  24
+                ],
+                "pixels_per_tile_xy": [
+                  96,
+                  48
+                ],
+                "target_tile_xy": [
+                  30,
+                  20
+                ],
+                "top_left_tile_xy": [
+                  21,
+                  11
+                ],
+                "zoom_factor": 0
+              },
+              "city_view": {
+                "city": {
+                  "minerals": 22,
+                  "name": "Sparta Command",
+                  "native_project": 321,
+                  "population": 2,
+                  "slot": 0,
+                  "supported_unit_slots": [
+                    0,
+                    8
+                  ],
+                  "tile_xy": [
+                    22,
+                    26
+                  ]
+                },
+                "elements": [
+                  {
+                    "bounds": [
+                      302,
+                      424,
+                      501,
+                      442
+                    ],
+                    "id": "city-name",
+                    "label": "SPARTA COMMAND",
+                    "measurement": "glyph-pixels",
+                    "parent": "city-title",
+                    "role": "text"
+                  },
+                  {
+                    "bounds": [
+                      255,
+                      409,
+                      540,
+                      454
+                    ],
+                    "id": "city-title",
+                    "label": "City title panel",
+                    "measurement": "painted-frame",
+                    "parent": null,
+                    "role": "panel"
+                  },
+                  {
+                    "bounds": [
+                      600,
+                      33,
+                      736,
+                      257
+                    ],
+                    "id": "facilities",
+                    "label": "Facilities pane",
+                    "measurement": "painted-frame",
+                    "parent": null,
+                    "role": "panel"
+                  },
+                  {
+                    "bounds": [
+                      203,
+                      260,
+                      736,
+                      328
+                    ],
+                    "id": "resources",
+                    "label": "Resource flows",
+                    "measurement": "painted-frame",
+                    "parent": null,
+                    "role": "panel"
+                  },
+                  {
+                    "bounds": [
+                      4,
+                      399,
+                      138,
+                      594
+                    ],
+                    "id": "production",
+                    "label": "Production pane",
+                    "measurement": "painted-frame",
+                    "parent": null,
+                    "role": "panel"
+                  },
+                  {
+                    "bounds": [
+                      261,
+                      452,
+                      539,
+                      515
+                    ],
+                    "id": "inhabitants",
+                    "label": "Inhabitants pane",
+                    "measurement": "painted-frame",
+                    "parent": null,
+                    "role": "panel"
+                  },
+                  {
+                    "bounds": [
+                      555,
+                      400,
+                      796,
+                      596
+                    ],
+                    "id": "support",
+                    "label": "Forces supported",
+                    "measurement": "painted-frame",
+                    "parent": null,
+                    "role": "panel"
+                  },
+                  {
+                    "bounds": [
+                      244,
+                      530,
+                      542,
+                      591
+                    ],
+                    "id": "city-units",
+                    "label": "Units present",
+                    "measurement": "painted-frame",
+                    "parent": null,
+                    "role": "panel"
+                  },
+                  {
+                    "bounds": [
+                      206,
+                      234,
+                      334,
+                      254
+                    ],
+                    "id": "resource-tab",
+                    "label": "RESOURCE",
+                    "measurement": "painted-control",
+                    "parent": null,
+                    "role": "button",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      232,
+                      239,
+                      308,
+                      249
+                    ],
+                    "id": "resource-tab-label",
+                    "label": "RESOURCE",
+                    "measurement": "glyph-pixels",
+                    "parent": "resource-tab",
+                    "role": "text",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      336,
+                      234,
+                      464,
+                      254
+                    ],
+                    "id": "support-tab",
+                    "label": "SUPPORT",
+                    "measurement": "painted-control",
+                    "parent": null,
+                    "role": "button",
+                    "selected": true
+                  },
+                  {
+                    "bounds": [
+                      366,
+                      239,
+                      432,
+                      249
+                    ],
+                    "id": "support-tab-label",
+                    "label": "SUPPORT",
+                    "measurement": "glyph-pixels",
+                    "parent": "support-tab",
+                    "role": "text",
+                    "selected": true
+                  },
+                  {
+                    "bounds": [
+                      466,
+                      234,
+                      594,
+                      254
+                    ],
+                    "id": "psych-tab",
+                    "label": "PSYCH",
+                    "measurement": "painted-control",
+                    "parent": null,
+                    "role": "button",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      507,
+                      239,
+                      553,
+                      249
+                    ],
+                    "id": "psych-tab-label",
+                    "label": "PSYCH",
+                    "measurement": "glyph-pixels",
+                    "parent": "psych-tab",
+                    "role": "text",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      198,
+                      34,
+                      520,
+                      258
+                    ],
+                    "id": "central-view",
+                    "label": "City central view",
+                    "measurement": "painted-frame",
+                    "parent": null,
+                    "role": "panel"
+                  },
+                  {
+                    "bounds": [
+                      269,
+                      417,
+                      287,
+                      450
+                    ],
+                    "id": "previous-base",
+                    "label": "Previous Base",
+                    "measurement": "painted-control",
+                    "parent": "city-title",
+                    "role": "button"
+                  },
+                  {
+                    "bounds": [
+                      514,
+                      417,
+                      532,
+                      450
+                    ],
+                    "id": "next-base",
+                    "label": "Next Base",
+                    "measurement": "painted-control",
+                    "parent": "city-title",
+                    "role": "button"
+                  },
+                  {
+                    "bounds": [
+                      228,
+                      354,
+                      406,
+                      374
+                    ],
+                    "id": "rename",
+                    "label": "RENAME",
+                    "measurement": "painted-control",
+                    "parent": null,
+                    "role": "button"
+                  },
+                  {
+                    "bounds": [
+                      288,
+                      359,
+                      346,
+                      369
+                    ],
+                    "id": "rename-label",
+                    "label": "RENAME",
+                    "measurement": "glyph-pixels",
+                    "parent": "rename",
+                    "role": "text"
+                  },
+                  {
+                    "bounds": [
+                      410,
+                      354,
+                      588,
+                      374
+                    ],
+                    "id": "close-city",
+                    "label": "OK",
+                    "measurement": "painted-control",
+                    "parent": null,
+                    "role": "button"
+                  },
+                  {
+                    "bounds": [
+                      489,
+                      359,
+                      508,
+                      369
+                    ],
+                    "id": "close-city-label",
+                    "label": "OK",
+                    "measurement": "glyph-pixels",
+                    "parent": "close-city",
+                    "role": "text"
+                  }
+                ],
+                "selected_tab": "SUPPORT"
+              },
+              "facility": {
+                "heading": {
+                  "bounds": [
+                    609,
+                    41,
+                    722,
+                    51
+                  ],
+                  "label": "BASE FACILITIES"
+                },
+                "headquarters": {
+                  "bounds": [
+                    608,
+                    61,
+                    669,
+                    70
+                  ],
+                  "label": "HEADQUARTERS"
+                }
+              },
+              "size": [
+                800,
+                600
+              ],
+              "space": "viewport-pixels-top-left"
+            }
+          },
+          {
+            "id": "local-menu",
+            "input_viewport_point": [
+              638,
+              65
+            ],
+            "locations": {
+              "camera": {
+                "pixel_origin_xy": [
+                  0,
+                  0
+                ],
+                "pixels_per_half_tile_xy": [
+                  48,
+                  24
+                ],
+                "pixels_per_tile_xy": [
+                  96,
+                  48
+                ],
+                "target_tile_xy": [
+                  30,
+                  20
+                ],
+                "top_left_tile_xy": [
+                  21,
+                  11
+                ],
+                "zoom_factor": 0
+              },
+              "menu": {
+                "body_frame_bounds": [
+                  350,
+                  188,
+                  664,
+                  307
+                ],
+                "choices": [
+                  {
+                    "bounds": [
+                      153,
+                      317,
+                      644,
+                      336
+                    ],
+                    "glyph_bounds": [
+                      157,
+                      321,
+                      226,
+                      332
+                    ],
+                    "label": "NEVER MIND.",
+                    "selected": true
+                  },
+                  {
+                    "bounds": [
+                      153,
+                      339,
+                      644,
+                      358
+                    ],
+                    "glyph_bounds": [
+                      157,
+                      343,
+                      259,
+                      354
+                    ],
+                    "label": "CONSULT DATALINKS.",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      153,
+                      361,
+                      644,
+                      380
+                    ],
+                    "glyph_bounds": [
+                      157,
+                      365,
+                      270,
+                      379
+                    ],
+                    "label": "SCRAP AND RECYCLE.",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      153,
+                      383,
+                      644,
+                      402
+                    ],
+                    "glyph_bounds": [
+                      157,
+                      387,
+                      432,
+                      401
+                    ],
+                    "label": "SCRAP AND RECYCLE HEADQUARTERS AT ALL BASES.",
+                    "selected": false
+                  }
+                ],
+                "illustration_bounds": [
+                  145,
+                  190,
+                  345,
+                  309
+                ],
+                "ok": {
+                  "bounds": [
+                    153,
+                    415,
+                    644,
+                    435
+                  ],
+                  "glyph": {
+                    "bounds": [
+                      389,
+                      419,
+                      408,
+                      431
+                    ],
+                    "label": "OK"
+                  }
+                },
+                "title": {
+                  "bounds": [
+                    308,
+                    169,
+                    486,
+                    182
+                  ],
+                  "label": "FACILITY HEADQUARTERS"
+                },
+                "title_frame_bounds": [
+                  141,
+                  156,
+                  657,
+                  188
+                ]
+              },
+              "size": [
+                800,
+                600
+              ],
+              "space": "viewport-pixels-top-left"
+            }
+          },
+          {
+            "id": "local-focused",
+            "input_viewport_point": [
+              398,
+              370
+            ],
+            "locations": {
+              "camera": {
+                "pixel_origin_xy": [
+                  0,
+                  0
+                ],
+                "pixels_per_half_tile_xy": [
+                  48,
+                  24
+                ],
+                "pixels_per_tile_xy": [
+                  96,
+                  48
+                ],
+                "target_tile_xy": [
+                  30,
+                  20
+                ],
+                "top_left_tile_xy": [
+                  21,
+                  11
+                ],
+                "zoom_factor": 0
+              },
+              "menu": {
+                "body_frame_bounds": [
+                  350,
+                  188,
+                  664,
+                  307
+                ],
+                "choices": [
+                  {
+                    "bounds": [
+                      153,
+                      317,
+                      644,
+                      336
+                    ],
+                    "glyph_bounds": [
+                      157,
+                      321,
+                      226,
+                      332
+                    ],
+                    "label": "NEVER MIND.",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      153,
+                      339,
+                      644,
+                      358
+                    ],
+                    "glyph_bounds": [
+                      157,
+                      343,
+                      259,
+                      354
+                    ],
+                    "label": "CONSULT DATALINKS.",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      153,
+                      361,
+                      644,
+                      380
+                    ],
+                    "glyph_bounds": [
+                      157,
+                      365,
+                      270,
+                      379
+                    ],
+                    "label": "SCRAP AND RECYCLE.",
+                    "selected": true
+                  },
+                  {
+                    "bounds": [
+                      153,
+                      383,
+                      644,
+                      402
+                    ],
+                    "glyph_bounds": [
+                      157,
+                      387,
+                      432,
+                      401
+                    ],
+                    "label": "SCRAP AND RECYCLE HEADQUARTERS AT ALL BASES.",
+                    "selected": false
+                  }
+                ],
+                "illustration_bounds": [
+                  145,
+                  190,
+                  345,
+                  309
+                ],
+                "ok": {
+                  "bounds": [
+                    153,
+                    415,
+                    644,
+                    435
+                  ],
+                  "glyph": {
+                    "bounds": [
+                      389,
+                      419,
+                      408,
+                      431
+                    ],
+                    "label": "OK"
+                  }
+                },
+                "title": {
+                  "bounds": [
+                    308,
+                    169,
+                    486,
+                    182
+                  ],
+                  "label": "FACILITY HEADQUARTERS"
+                },
+                "title_frame_bounds": [
+                  141,
+                  156,
+                  657,
+                  188
+                ]
+              },
+              "size": [
+                800,
+                600
+              ],
+              "space": "viewport-pixels-top-left"
+            }
+          },
+          {
+            "id": "local-notice",
+            "input_viewport_point": [
+              398,
+              425
+            ],
+            "locations": {
+              "camera": {
+                "pixel_origin_xy": [
+                  0,
+                  0
+                ],
+                "pixels_per_half_tile_xy": [
+                  48,
+                  24
+                ],
+                "pixels_per_tile_xy": [
+                  96,
+                  48
+                ],
+                "target_tile_xy": [
+                  30,
+                  20
+                ],
+                "top_left_tile_xy": [
+                  21,
+                  11
+                ],
+                "zoom_factor": 0
+              },
+              "notice": {
+                "alternative": "Build Headquarters at another base",
+                "body_frame_bounds": [
+                  349,
+                  231,
+                  665,
+                  301
+                ],
+                "body_lines": [
+                  {
+                    "bounds": [
+                      357,
+                      242,
+                      634,
+                      256
+                    ],
+                    "label": "Restriction line 1"
+                  },
+                  {
+                    "bounds": [
+                      355,
+                      259,
+                      625,
+                      273
+                    ],
+                    "label": "Restriction line 2"
+                  },
+                  {
+                    "bounds": [
+                      356,
+                      276,
+                      521,
+                      290
+                    ],
+                    "label": "Restriction line 3"
+                  }
+                ],
+                "illustration_bounds": [
+                  145,
+                  234,
+                  345,
+                  355
+                ],
+                "ok": {
+                  "bounds": [
+                    152,
+                    369,
+                    646,
+                    389
+                  ],
+                  "glyph": {
+                    "bounds": [
+                      389,
+                      373,
+                      408,
+                      385
+                    ],
+                    "label": "OK"
+                  }
+                },
+                "scrap_allowed": false,
+                "title": {
+                  "bounds": [
+                    316,
+                    215,
+                    480,
+                    225
+                  ],
+                  "label": "OPERATIONS DIRECTOR"
+                },
+                "title_frame_bounds": [
+                  140,
+                  202,
+                  659,
+                  236
+                ]
+              },
+              "size": [
+                800,
+                600
+              ],
+              "space": "viewport-pixels-top-left"
+            }
+          },
+          {
+            "id": "local-returned",
+            "input_viewport_point": [
+              399,
+              379
+            ],
+            "locations": {
+              "camera": {
+                "pixel_origin_xy": [
+                  0,
+                  0
+                ],
+                "pixels_per_half_tile_xy": [
+                  48,
+                  24
+                ],
+                "pixels_per_tile_xy": [
+                  96,
+                  48
+                ],
+                "target_tile_xy": [
+                  30,
+                  20
+                ],
+                "top_left_tile_xy": [
+                  21,
+                  11
+                ],
+                "zoom_factor": 0
+              },
+              "city_view": {
+                "city": {
+                  "minerals": 22,
+                  "name": "Sparta Command",
+                  "native_project": 321,
+                  "population": 2,
+                  "slot": 0,
+                  "supported_unit_slots": [
+                    0,
+                    8
+                  ],
+                  "tile_xy": [
+                    22,
+                    26
+                  ]
+                },
+                "elements": [
+                  {
+                    "bounds": [
+                      302,
+                      424,
+                      501,
+                      442
+                    ],
+                    "id": "city-name",
+                    "label": "SPARTA COMMAND",
+                    "measurement": "glyph-pixels",
+                    "parent": "city-title",
+                    "role": "text"
+                  },
+                  {
+                    "bounds": [
+                      255,
+                      409,
+                      540,
+                      454
+                    ],
+                    "id": "city-title",
+                    "label": "City title panel",
+                    "measurement": "painted-frame",
+                    "parent": null,
+                    "role": "panel"
+                  },
+                  {
+                    "bounds": [
+                      600,
+                      33,
+                      736,
+                      257
+                    ],
+                    "id": "facilities",
+                    "label": "Facilities pane",
+                    "measurement": "painted-frame",
+                    "parent": null,
+                    "role": "panel"
+                  },
+                  {
+                    "bounds": [
+                      203,
+                      260,
+                      736,
+                      328
+                    ],
+                    "id": "resources",
+                    "label": "Resource flows",
+                    "measurement": "painted-frame",
+                    "parent": null,
+                    "role": "panel"
+                  },
+                  {
+                    "bounds": [
+                      4,
+                      399,
+                      138,
+                      594
+                    ],
+                    "id": "production",
+                    "label": "Production pane",
+                    "measurement": "painted-frame",
+                    "parent": null,
+                    "role": "panel"
+                  },
+                  {
+                    "bounds": [
+                      261,
+                      452,
+                      539,
+                      515
+                    ],
+                    "id": "inhabitants",
+                    "label": "Inhabitants pane",
+                    "measurement": "painted-frame",
+                    "parent": null,
+                    "role": "panel"
+                  },
+                  {
+                    "bounds": [
+                      555,
+                      400,
+                      796,
+                      596
+                    ],
+                    "id": "support",
+                    "label": "Forces supported",
+                    "measurement": "painted-frame",
+                    "parent": null,
+                    "role": "panel"
+                  },
+                  {
+                    "bounds": [
+                      244,
+                      530,
+                      542,
+                      591
+                    ],
+                    "id": "city-units",
+                    "label": "Units present",
+                    "measurement": "painted-frame",
+                    "parent": null,
+                    "role": "panel"
+                  },
+                  {
+                    "bounds": [
+                      206,
+                      234,
+                      334,
+                      254
+                    ],
+                    "id": "resource-tab",
+                    "label": "RESOURCE",
+                    "measurement": "painted-control",
+                    "parent": null,
+                    "role": "button",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      232,
+                      239,
+                      308,
+                      249
+                    ],
+                    "id": "resource-tab-label",
+                    "label": "RESOURCE",
+                    "measurement": "glyph-pixels",
+                    "parent": "resource-tab",
+                    "role": "text",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      336,
+                      234,
+                      464,
+                      254
+                    ],
+                    "id": "support-tab",
+                    "label": "SUPPORT",
+                    "measurement": "painted-control",
+                    "parent": null,
+                    "role": "button",
+                    "selected": true
+                  },
+                  {
+                    "bounds": [
+                      366,
+                      239,
+                      432,
+                      249
+                    ],
+                    "id": "support-tab-label",
+                    "label": "SUPPORT",
+                    "measurement": "glyph-pixels",
+                    "parent": "support-tab",
+                    "role": "text",
+                    "selected": true
+                  },
+                  {
+                    "bounds": [
+                      466,
+                      234,
+                      594,
+                      254
+                    ],
+                    "id": "psych-tab",
+                    "label": "PSYCH",
+                    "measurement": "painted-control",
+                    "parent": null,
+                    "role": "button",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      507,
+                      239,
+                      553,
+                      249
+                    ],
+                    "id": "psych-tab-label",
+                    "label": "PSYCH",
+                    "measurement": "glyph-pixels",
+                    "parent": "psych-tab",
+                    "role": "text",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      198,
+                      34,
+                      520,
+                      258
+                    ],
+                    "id": "central-view",
+                    "label": "City central view",
+                    "measurement": "painted-frame",
+                    "parent": null,
+                    "role": "panel"
+                  },
+                  {
+                    "bounds": [
+                      269,
+                      417,
+                      287,
+                      450
+                    ],
+                    "id": "previous-base",
+                    "label": "Previous Base",
+                    "measurement": "painted-control",
+                    "parent": "city-title",
+                    "role": "button"
+                  },
+                  {
+                    "bounds": [
+                      514,
+                      417,
+                      532,
+                      450
+                    ],
+                    "id": "next-base",
+                    "label": "Next Base",
+                    "measurement": "painted-control",
+                    "parent": "city-title",
+                    "role": "button"
+                  },
+                  {
+                    "bounds": [
+                      228,
+                      354,
+                      406,
+                      374
+                    ],
+                    "id": "rename",
+                    "label": "RENAME",
+                    "measurement": "painted-control",
+                    "parent": null,
+                    "role": "button"
+                  },
+                  {
+                    "bounds": [
+                      288,
+                      359,
+                      346,
+                      369
+                    ],
+                    "id": "rename-label",
+                    "label": "RENAME",
+                    "measurement": "glyph-pixels",
+                    "parent": "rename",
+                    "role": "text"
+                  },
+                  {
+                    "bounds": [
+                      410,
+                      354,
+                      588,
+                      374
+                    ],
+                    "id": "close-city",
+                    "label": "OK",
+                    "measurement": "painted-control",
+                    "parent": null,
+                    "role": "button"
+                  },
+                  {
+                    "bounds": [
+                      489,
+                      359,
+                      508,
+                      369
+                    ],
+                    "id": "close-city-label",
+                    "label": "OK",
+                    "measurement": "glyph-pixels",
+                    "parent": "close-city",
+                    "role": "text"
+                  }
+                ],
+                "selected_tab": "SUPPORT"
+              },
+              "facility": {
+                "heading": {
+                  "bounds": [
+                    609,
+                    41,
+                    722,
+                    51
+                  ],
+                  "label": "BASE FACILITIES"
+                },
+                "headquarters": {
+                  "bounds": [
+                    608,
+                    61,
+                    669,
+                    70
+                  ],
+                  "label": "HEADQUARTERS"
+                }
+              },
+              "size": [
+                800,
+                600
+              ],
+              "space": "viewport-pixels-top-left"
+            }
+          },
+          {
+            "id": "map-restored",
+            "input_viewport_point": [
+              499,
+              364
+            ],
+            "locations": {
+              "base_caption": {
+                "bounds": [
+                  402,
+                  231,
+                  463,
+                  240
+                ],
+                "city_slot": 3,
+                "label": "BUNKER 118",
+                "tile_xy": [
+                  30,
+                  20
+                ]
+              },
+              "camera": {
+                "pixel_origin_xy": [
+                  0,
+                  0
+                ],
+                "pixels_per_half_tile_xy": [
+                  48,
+                  24
+                ],
+                "pixels_per_tile_xy": [
+                  96,
+                  48
+                ],
+                "target_tile_xy": [
+                  30,
+                  20
+                ],
+                "top_left_tile_xy": [
+                  21,
+                  11
+                ],
+                "zoom_factor": 0
+              },
+              "campaign": {
+                "elements": [
+                  {
+                    "bounds": [
+                      565,
+                      562,
+                      665,
+                      571
+                    ],
+                    "id": "year",
+                    "label": "MISSION YEAR 2169",
+                    "measurement": "glyph-pixels",
+                    "parent": null,
+                    "role": "text"
+                  },
+                  {
+                    "bounds": [
+                      565,
+                      576,
+                      621,
+                      587
+                    ],
+                    "id": "energy",
+                    "label": "ENERGY: 91",
+                    "measurement": "glyph-pixels",
+                    "parent": null,
+                    "role": "text"
+                  }
+                ]
+              },
+              "elements": [
+                {
+                  "bounds": [
+                    43,
+                    365,
+                    83,
+                    375
+                  ],
+                  "id": "menu",
+                  "label": "MENU",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    699,
+                    367,
+                    776,
+                    377
+                  ],
+                  "id": "commlink",
+                  "label": "COMMLINK",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    606,
+                    405,
+                    783,
+                    422
+                  ],
+                  "id": "turn",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    565,
+                    562,
+                    665,
+                    577
+                  ],
+                  "id": "year",
+                  "label": "MISSION YEAR 2169",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ],
+              "size": [
+                800,
+                600
+              ],
+              "space": "viewport-pixels-top-left"
+            }
+          }
+        ],
+        "world": {
+          "bases": [
+            {
+              "minerals": 22,
+              "name": "Sparta Command",
+              "owner": 5,
+              "population": 2,
+              "project": 321,
+              "project_name": null,
+              "slot": 0,
+              "supported_unit_slots": [
+                0,
+                8
+              ],
+              "tile_offset_bytes": 27940,
+              "waiting_count": 0,
+              "x": 22,
+              "y": 26
+            },
+            {
+              "minerals": 0,
+              "name": "Gaia's High Garden",
+              "owner": 1,
+              "population": 2,
+              "project": 1,
+              "project_name": "Formers",
+              "slot": 1,
+              "supported_unit_slots": [
+                4
+              ],
+              "tile_offset_bytes": 13288,
+              "waiting_count": 0,
+              "x": 28,
+              "y": 12
+            },
+            {
+              "minerals": 6,
+              "name": "Ironholm",
+              "owner": 5,
+              "population": 1,
+              "project": 2,
+              "project_name": "Scout Patrol",
+              "slot": 2,
+              "supported_unit_slots": [
+                1,
+                6,
+                7
+              ],
+              "tile_offset_bytes": 22660,
+              "waiting_count": 0,
+              "x": 23,
+              "y": 21
+            },
+            {
+              "minerals": 0,
+              "name": "Bunker 118",
+              "owner": 5,
+              "population": 1,
+              "project": 2,
+              "project_name": "Scout Patrol",
+              "slot": 3,
+              "supported_unit_slots": [
+                2
+              ],
+              "tile_offset_bytes": 21780,
+              "waiting_count": 0,
+              "x": 30,
+              "y": 20
+            },
+            {
+              "minerals": 0,
+              "name": "Virgin Soil",
+              "owner": 1,
+              "population": 1,
+              "project": 2,
+              "project_name": "Scout Patrol",
+              "slot": 4,
+              "supported_unit_slots": [
+                3,
+                5
+              ],
+              "tile_offset_bytes": 14212,
+              "waiting_count": 0,
+              "x": 23,
+              "y": 13
+            },
+            {
+              "minerals": 0,
+              "name": "U.N. Health Authority",
+              "owner": 7,
+              "population": 1,
+              "project": 2,
+              "project_name": "Scout Patrol",
+              "slot": 5,
+              "supported_unit_slots": [],
+              "tile_offset_bytes": 20152,
+              "waiting_count": 0,
+              "x": 5,
+              "y": 19
+            }
+          ],
+          "focus_tiles": [
+            {
+              "has_base": false,
+              "has_unit": false,
+              "tile_offset_bytes": 13200,
+              "xy": [
+                24,
+                12
+              ]
+            },
+            {
+              "has_base": true,
+              "has_unit": true,
+              "tile_offset_bytes": 14212,
+              "xy": [
+                23,
+                13
+              ]
+            },
+            {
+              "has_base": false,
+              "has_unit": true,
+              "tile_offset_bytes": 15356,
+              "xy": [
+                26,
+                14
+              ]
+            }
+          ],
+          "map_dimensions": [
+            48,
+            48
+          ],
+          "native_unit_slots": [],
+          "players": [
+            {
+              "base_slots": [
+                1,
+                4
+              ],
+              "slot": 1,
+              "unit_slots": [
+                3,
+                4,
+                5
+              ]
+            },
+            {
+              "base_slots": [],
+              "slot": 2,
+              "unit_slots": []
+            },
+            {
+              "base_slots": [],
+              "slot": 3,
+              "unit_slots": []
+            },
+            {
+              "base_slots": [],
+              "slot": 4,
+              "unit_slots": []
+            },
+            {
+              "base_slots": [
+                0,
+                2,
+                3
+              ],
+              "slot": 5,
+              "unit_slots": [
+                0,
+                1,
+                2,
+                6,
+                7,
+                8
+              ]
+            },
+            {
+              "base_slots": [],
+              "slot": 6,
+              "unit_slots": []
+            },
+            {
+              "base_slots": [
+                5
+              ],
+              "slot": 7,
+              "unit_slots": []
+            }
+          ],
+          "units": [
+            {
+              "damage": 0,
+              "design": 2,
+              "home_slot": 0,
+              "moves_spent": 0,
+              "order": 2,
+              "owner": 5,
+              "prototype_name": "Scout Patrol",
+              "slot": 0,
+              "tile_offset_bytes": 27940,
+              "x": 22,
+              "y": 26
+            },
+            {
+              "damage": 0,
+              "design": 2,
+              "home_slot": 2,
+              "moves_spent": 0,
+              "order": 0,
+              "owner": 5,
+              "prototype_name": "Scout Patrol",
+              "slot": 1,
+              "tile_offset_bytes": 24816,
+              "x": 25,
+              "y": 23
+            },
+            {
+              "damage": 0,
+              "design": 11,
+              "home_slot": 3,
+              "moves_spent": 3,
+              "order": 0,
+              "owner": 5,
+              "prototype_name": "Unity Rover",
+              "slot": 2,
+              "tile_offset_bytes": 23848,
+              "x": 28,
+              "y": 22
+            },
+            {
+              "damage": 0,
+              "design": 2,
+              "home_slot": 4,
+              "moves_spent": 0,
+              "order": 0,
+              "owner": 1,
+              "prototype_name": "Scout Patrol",
+              "slot": 3,
+              "tile_offset_bytes": 14212,
+              "x": 23,
+              "y": 13
+            },
+            {
+              "damage": 0,
+              "design": 2,
+              "home_slot": 1,
+              "moves_spent": 0,
+              "order": 0,
+              "owner": 1,
+              "prototype_name": "Scout Patrol",
+              "slot": 4,
+              "tile_offset_bytes": 13288,
+              "x": 28,
+              "y": 12
+            },
+            {
+              "damage": 0,
+              "design": 11,
+              "home_slot": 4,
+              "moves_spent": 0,
+              "order": 0,
+              "owner": 1,
+              "prototype_name": "Unity Rover",
+              "slot": 5,
+              "tile_offset_bytes": 15356,
+              "x": 26,
+              "y": 14
+            },
+            {
+              "damage": 0,
+              "design": 11,
+              "home_slot": 2,
+              "moves_spent": 0,
+              "order": 0,
+              "owner": 5,
+              "prototype_name": "Unity Rover",
+              "slot": 6,
+              "tile_offset_bytes": 21692,
+              "x": 26,
+              "y": 20
+            },
+            {
+              "damage": 0,
+              "design": 11,
+              "home_slot": 2,
+              "moves_spent": 0,
+              "order": 0,
+              "owner": 5,
+              "prototype_name": "Unity Rover",
+              "slot": 7,
+              "tile_offset_bytes": 22660,
+              "x": 23,
+              "y": 21
+            },
+            {
+              "damage": 0,
+              "design": 1,
+              "home_slot": 0,
+              "moves_spent": 0,
+              "order": 0,
+              "owner": 5,
+              "prototype_name": "Formers",
+              "slot": 8,
+              "tile_offset_bytes": 25872,
+              "x": 24,
+              "y": 24
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "f1230e0af62cd762f816c6b3585beb86cfda681bd3c951b4a8e37e08083dcab9",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "ui.classic_headquarters_scrap_viewport.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "0a61eb3642df750c0d5e516c3e3efeb4ad5ae7e1ce3163617759449327952a01",
+    "kind": "original-executable",
+    "name": "smac-classic-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "1e8a5aefe3f788321c49f61300573927ba50d31ceb6df2d59ff2916d7df4db33",
+  "version": 1
+}

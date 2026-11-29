@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "name": "Original Classic compact Headquarters local and all-bases scrap restrictions",
+  "cases": [{
+    "id": "classic-conquer-headquarters-local-and-all-scrap-denied-800",
+    "algorithm": "ui.classic_headquarters_scrap_viewport.v1",
+    "input": {
+      "viewport": [800, 600],
+      "prefix_checkpoints": 6,
+      "steps": [
+        {"id": "city-start", "view": "city"},
+        {"id": "all-menu", "action": "headquarters", "view": "menu", "focus": 0},
+        {"id": "all-focused", "action": "focus-all", "view": "menu", "focus": 3},
+        {"id": "all-notice", "action": "confirm", "view": "notice"},
+        {"id": "all-returned", "action": "dismiss", "view": "city"},
+        {"id": "local-menu", "action": "headquarters", "view": "menu", "focus": 0},
+        {"id": "local-focused", "action": "focus-local", "view": "menu", "focus": 2},
+        {"id": "local-notice", "action": "confirm", "view": "notice"},
+        {"id": "local-returned", "action": "dismiss", "view": "city"},
+        {"id": "map-restored", "action": "close-city", "view": "map"}
+      ]
+    }
+  }]
+}
