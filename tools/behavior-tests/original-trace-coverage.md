@@ -3949,6 +3949,19 @@ with a measured minimap water redraw.
 [Original Classic compact Planetary Datalinks](ui/classic-datalinks-viewport.md) ·
 [Original observations](ui/observations/smac-gog-classic-datalinks-viewport.json)
 
+The original Spartan Colony Pod completion route adds eight
+all-player checkpoints and 31 native edges on the unchanged
+farm-resource map. In MY2119 Sparta Command spends 33 of 34
+minerals at population three and allocates the Pod at (32,20).
+Population drops to two. The same native Pod settles at
+(32,18), (32,16) and (32,14) on successive rounds through
+MY2121, with home and design preserved. The debit and native
+actor allocation distinguish completion from the shared scalar
+return. Positive completion starting at size two and eventual
+founding remain open at this boundary.
+[Original Spartan Colony Pod completion](state_trace/ai-spartan-colony-completion-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-spartan-colony-completion.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
