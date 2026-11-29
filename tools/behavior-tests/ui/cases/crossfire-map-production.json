@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "name": "Original Alien Crossfire compact map production selection and Hurry payment",
+  "cases": [
+    {
+      "id": "crossfire-map-production-zero-payment-limit-800",
+      "algorithm": "ui.crossfire_map_production.v1",
+      "input": {
+        "viewport": [800, 600],
+        "video_mode": 800,
+        "seed": 1,
+        "steps": [
+          {"id": "map", "view": "map"},
+          {"id": "change-menu", "view": "context", "right_click": [432, 205]},
+          {"id": "change-default", "view": "picker", "focus": 2, "menu_row": "CHANGE PRODUCTION", "point": [515, 270]},
+          {"id": "change-colony", "view": "picker", "focus": 1, "card": 1, "point": [266, 44]},
+          {"id": "change-cancel", "view": "map", "button": "cancel", "point": [552, 342]},
+          {"id": "hurry-menu", "view": "context", "right_click": [432, 205]},
+          {"id": "quote-default", "view": "quote", "focus": 0, "menu_row": "HURRY FORMERS", "point": [494, 283]},
+          {"id": "quote-partial", "view": "quote", "focus": 1, "key": "Down"},
+          {"id": "payment-default", "view": "payment", "value": 11, "selected": true, "button": "quote-ok", "point": [397, 224]},
+          {"id": "payment-zero", "view": "payment", "value": 0, "key": "0"},
+          {"id": "zero-confirmed", "view": "map", "button": "payment-ok", "point": [298, 167]},
+          {"id": "repeat-menu", "view": "context", "right_click": [432, 205]},
+          {"id": "repeat-quote", "view": "quote", "focus": 0, "menu_row": "HURRY FORMERS", "point": [494, 283]},
+          {"id": "repeat-partial", "view": "quote", "focus": 1, "key": "Down"},
+          {"id": "second-payment-limit", "view": "limit", "button": "quote-ok", "point": [397, 224]},
+          {"id": "limit-closed", "view": "map", "button": "limit-ok", "point": [400, 159]}
+        ]
+      }
+    },
+    {
+      "id": "crossfire-map-production-cancel-and-pay-800",
+      "algorithm": "ui.crossfire_map_production.v1",
+      "input": {
+        "viewport": [800, 600],
+        "video_mode": 800,
+        "seed": 1,
+        "steps": [
+          {"id": "map", "view": "map"},
+          {"id": "hurry-menu", "view": "context", "right_click": [432, 205]},
+          {"id": "quote-default", "view": "quote", "focus": 0, "menu_row": "HURRY FORMERS", "point": [494, 283]},
+          {"id": "quote-partial", "view": "quote", "focus": 1, "key": "Down"},
+          {"id": "payment-default", "view": "payment", "value": 11, "selected": true, "button": "quote-ok", "point": [397, 224]},
+          {"id": "payment-seven", "view": "payment", "value": 7, "key": "7"},
+          {"id": "payment-canceled", "view": "map", "button": "payment-cancel", "point": [510, 168]},
+          {"id": "repeat-menu", "view": "context", "right_click": [432, 205]},
+          {"id": "repeat-quote", "view": "quote", "focus": 0, "menu_row": "HURRY FORMERS", "point": [494, 283]},
+          {"id": "repeat-partial", "view": "quote", "focus": 1, "key": "Down"},
+          {"id": "repeat-payment", "view": "payment", "value": 11, "selected": true, "button": "quote-ok", "point": [397, 224]},
+          {"id": "payment-ten", "view": "payment", "value": 10, "keys": ["1", "0"]},
+          {"id": "ten-confirmed", "view": "map", "paid": true, "button": "payment-ok", "point": [298, 167]}
+        ]
+      }
+    }
+  ]
+}
