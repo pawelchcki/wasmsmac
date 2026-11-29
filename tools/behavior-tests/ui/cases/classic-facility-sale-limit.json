@@ -1,0 +1,67 @@
+{"version": 1,
+ "name": "Original Classic compact same-city one-facility sale limit in both orders",
+ "cases": [
+  {
+    "id": "classic-bunker-one-local-facility-sale-tanks-first-800",
+    "algorithm": "ui.classic_facility_sale_limit.v1",
+    "input": {
+      "viewport": [800, 600],
+      "matched_bulk_checkpoints": 11,
+      "setup": "Start after the original Bunker 118 Recycling Tanks installation, use the original editor to install Recreation Commons in the same base, and deactivate the editor.",
+      "sale_order": ["RECYCLING TANKS", "RECREATION COMMONS"],
+      "steps": [
+        {"id": "commons-base-menu", "action": "edit-base", "view": "edit-menu", "mask": 8},
+        {"id": "commons-editor", "action": "edit-facilities", "view": "inventory", "mask": 8, "focus": 0},
+        {"id": "commons-focused", "action": "commons-row", "view": "inventory", "mask": 8, "focus": 5},
+        {"id": "commons-toggled", "action": "toggle", "view": "inventory", "mask": 72, "focus": 5},
+        {"id": "both-installed", "action": "done", "view": "city", "mask": 72, "editing": true},
+        {"id": "editor-map", "action": "close-city", "view": "map", "mask": 72},
+        {"id": "editor-deactivated", "action": "ctrl+k", "view": "map", "mask": 72},
+        {"id": "base-locator", "action": "ctrl+b", "view": "locator", "mask": 72},
+        {"id": "ordinary-bunker", "action": "zoom", "view": "city", "mask": 72},
+        {"id": "first-context", "action": "RECYCLING TANKS", "view": "context", "mask": 72, "facility": "RECYCLING TANKS", "focus": 0},
+        {"id": "first-local-focused", "action": "choice-2", "view": "context", "mask": 72, "facility": "RECYCLING TANKS", "focus": 2},
+        {"id": "first-offer", "action": "ok", "view": "offer", "mask": 72, "facility": "RECYCLING TANKS", "focus": 0},
+        {"id": "first-sale-focused", "action": "choice-1", "view": "offer", "mask": 72, "facility": "RECYCLING TANKS", "focus": 1},
+        {"id": "first-sold", "action": "ok", "view": "city", "mask": 64},
+        {"id": "second-context", "action": "RECREATION COMMONS", "view": "context", "mask": 64, "facility": "RECREATION COMMONS", "focus": 0},
+        {"id": "second-local-focused", "action": "choice-2", "view": "context", "mask": 64, "facility": "RECREATION COMMONS", "focus": 2},
+        {"id": "second-refused", "action": "ok", "view": "notice", "mask": 64},
+        {"id": "notice-dismissed", "action": "notice-ok", "view": "city", "mask": 64},
+        {"id": "map-credited", "action": "close-city", "view": "map", "mask": 64, "energy": 111}
+      ]
+    }
+  },
+  {
+    "id": "classic-bunker-one-local-facility-sale-commons-first-800",
+    "algorithm": "ui.classic_facility_sale_limit.v1",
+    "input": {
+      "viewport": [800, 600],
+      "matched_bulk_checkpoints": 11,
+      "setup": "Start after the original Bunker 118 Recycling Tanks installation, use the original editor to install Recreation Commons in the same base, and deactivate the editor.",
+      "sale_order": ["RECREATION COMMONS", "RECYCLING TANKS"],
+      "steps": [
+        {"id": "commons-base-menu", "action": "edit-base", "view": "edit-menu", "mask": 8},
+        {"id": "commons-editor", "action": "edit-facilities", "view": "inventory", "mask": 8, "focus": 0},
+        {"id": "commons-focused", "action": "commons-row", "view": "inventory", "mask": 8, "focus": 5},
+        {"id": "commons-toggled", "action": "toggle", "view": "inventory", "mask": 72, "focus": 5},
+        {"id": "both-installed", "action": "done", "view": "city", "mask": 72, "editing": true},
+        {"id": "editor-map", "action": "close-city", "view": "map", "mask": 72},
+        {"id": "editor-deactivated", "action": "ctrl+k", "view": "map", "mask": 72},
+        {"id": "base-locator", "action": "ctrl+b", "view": "locator", "mask": 72},
+        {"id": "ordinary-bunker", "action": "zoom", "view": "city", "mask": 72},
+        {"id": "first-context", "action": "RECREATION COMMONS", "view": "context", "mask": 72, "facility": "RECREATION COMMONS", "focus": 0},
+        {"id": "first-local-focused", "action": "choice-2", "view": "context", "mask": 72, "facility": "RECREATION COMMONS", "focus": 2},
+        {"id": "first-offer", "action": "ok", "view": "offer", "mask": 72, "facility": "RECREATION COMMONS", "focus": 0},
+        {"id": "first-sale-focused", "action": "choice-1", "view": "offer", "mask": 72, "facility": "RECREATION COMMONS", "focus": 1},
+        {"id": "first-sold", "action": "ok", "view": "city", "mask": 8},
+        {"id": "second-context", "action": "RECYCLING TANKS", "view": "context", "mask": 8, "facility": "RECYCLING TANKS", "focus": 0},
+        {"id": "second-local-focused", "action": "choice-2", "view": "context", "mask": 8, "facility": "RECYCLING TANKS", "focus": 2},
+        {"id": "second-refused", "action": "ok", "view": "notice", "mask": 8},
+        {"id": "notice-dismissed", "action": "notice-ok", "view": "city", "mask": 8},
+        {"id": "map-credited", "action": "close-city", "view": "map", "mask": 8, "energy": 111}
+      ]
+    }
+  }
+ ]
+}
