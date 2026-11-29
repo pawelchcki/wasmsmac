@@ -3654,6 +3654,49 @@ any of the seven treasuries, or the observed world and designs.
 [Alien Crossfire compact individual Upgrade shortfall](ui/crossfire-individual-upgrade-shortfall.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-crossfire-individual-upgrade-shortfall.json)
 
+The original compact Secret Project location-status route adds 56
+checkpoints and 1,958 painted rectangles. The Weather Paradigm
+assignment changes from Gaia's Landing to Available by Reset and
+to Destroyed by Set to destroyed. Each confirmed removal clears
+the city Facilities label. Selecting Gaia's Landing restores that
+label from either state. The remaining 63 project assignments and
+complete guarded seven-faction state stay fixed.
+[Alien Crossfire compact Secret Project statuses](ui/crossfire-scenario-project-status.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-scenario-project-status.json)
+
+The original compact field Upgrade adds 14 checkpoints and 468
+painted rectangles. Both Ctrl+U and the visible Action menu open
+the same chooser for the Scout at (21,67). Confirming the 50-credit
+Laser Squad changes the same unit from slot 2 to slot 65, leaves 62
+credits and spends its move in MY2102. It regains a move in MY2103.
+The tutorial leader and Close control appear on the right and the
+original map returns with the same unit at (21,67).
+[Alien Crossfire compact field Upgrade](ui/crossfire-individual-upgrade-field.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-individual-upgrade-field.json)
+
+The original compact map context route adds 18 checkpoints and 385
+painted rectangles. Capital, Scout, near-east, far-east and western
+clicks open differently placed or populated menus. At the far-east
+input the popup opens to the left. The capital's Zoom to Base opens
+the measured city and tutorial. The near-east Action highlight leads
+to the 23-row Action menu. Move Cursor to Here shifts the camera to
+(21,67), where the lit stroke and HUD coordinate are measured while
+the Scout remains at (19,67).
+[Alien Crossfire compact map context menus](ui/crossfire-map-context-viewport.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-map-context-viewport.json)
+
+The original Spartan Recon Rover follow-through adds 22 checkpoints and
+42 native events through MY2138. It locates the intervening Gaian proposal
+dialog and the actual No confirmation. Sparta Command's two selector
+calls return Colony Pod at one and nineteen stockpiled minerals.
+Nineteen production calls increase that stock. The armed Recon Rover
+design remains registered and the two Spartan actors retain Scout Rover.
+Their end positions are (28,30) and (32,20), outside the painted Gaian
+view. The scoped native watch also records its upgrade and allocator
+call counts across these turns.
+[Original Spartan Recon Rover follow-through](state_trace/ai-spartan-recon-use-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-spartan-recon-use.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
