@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "name": "Original Workshop Copter full Hurry, production and away-year damage",
+  "cases": [
+    {
+      "id": "workshop-trained-copter-hurry-birth-and-ends-year-away",
+      "algorithm": "ui.workshop_copter_sortie.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS", "difficulty": "Citizen", "seed": 1,
+          "map": "flat-arid-40-by-80", "viewport": [1024, 768],
+          "added_starting_technologies": ["DocAir", "MindMac", "Integ"],
+          "added_starting_energy_bonus": 100
+        },
+        "prefix": [
+          "native-ready", "open-workshop", "open-chassis", "choose-copter", "copter-ability",
+          "focus-air-superiority", "focus-high-morale", "choose-high-morale", "apply-copter",
+          "done-copter", "open-city", "open-production", "focus-copter-confirm", "confirm-production"
+        ],
+        "steps": [
+          {"id": "before-hurry", "screen": "city", "input": null},
+          {"id": "open-hurry", "screen": "quote", "input": [189, 743], "target": "hurry", "focus": 0},
+          {"id": "focus-full-payment", "screen": "quote", "input": "Down", "focus": 1},
+          {"id": "pay-copter-hurry", "screen": "city", "input": "Return"},
+          {"id": "close-funded-city", "screen": "map", "input": "Escape"},
+          {"id": "hold-starting-scout", "screen": "map", "input": "hold-units"},
+          {"id": "produce-copter", "screen": "milestone", "input": "turn-to-my2102"},
+          {"id": "back-to-gallery", "screen": "gallery", "input": [925, 759], "target": "action"},
+          {"id": "close-gallery", "screen": "flight", "input": [925, 759], "target": "action"},
+          {"id": "fly-east", "screen": "flight", "input": "KP_Right"},
+          {"id": "request-away-turn", "screen": "prompt", "input": [890, 584], "target": "turn-button", "focus": 0},
+          {"id": "focus-away-yes", "screen": "prompt", "input": "Down", "focus": 1},
+          {"id": "confirm-away-turn", "screen": "flight", "input": "Return"}
+        ]
+      }
+    }
+  ]
+}
