@@ -224,7 +224,8 @@ jobs:
           test_crossfire_commlink_viewport test_ai_spartan_expansion_reference
           test_crossfire_map_production test_crossfire_council_viewport
           test_crossfire_workshop_named_save test_crossfire_ordered_travel
-          test_crossfire_first_contact_viewport test_crossfire_workshop_context_help -v
+          test_crossfire_first_contact_viewport test_crossfire_workshop_context_help
+          test_ai_spartan_colony_population_reference -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v

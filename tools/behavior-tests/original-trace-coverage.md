@@ -3804,6 +3804,20 @@ after the initial highlight varied across exploratory runs.
 [Alien Crossfire compact design Help and scrolling](ui/crossfire-workshop-context-help.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-crossfire-workshop-context-help.json)
 
+The separate original Spartan population fixture adds six
+checkpoints, 13 native call edges and ten painted warning
+rectangles. Actual No dismisses the editor warning, then the
+declared fixture changes one population byte from one to two.
+The first ordinary original production returns zero at size
+two and 49 minerals. Original growth then lowers size to one.
+On the next turn the original compares 50 stored minerals to
+a requirement of 33 and production returns zero. Colony Pod
+stays active through MY2170. All seven factions and both
+Spartan Scout positions are captured. The completion gate
+remains open beyond the observed comparison.
+[Original Spartan population fixture](state_trace/ai-spartan-colony-population-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-spartan-colony-population.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
