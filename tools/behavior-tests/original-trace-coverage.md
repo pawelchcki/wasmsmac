@@ -3962,6 +3962,31 @@ founding remain open at this boundary.
 [Original Spartan Colony Pod completion](state_trace/ai-spartan-colony-completion-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-spartan-colony-completion.json)
 
+The original Alien Crossfire compact grid route adds nine
+checkpoints and 1,853 exact pixel-row rectangles. The Map
+cascade shows both controls and measured keyboard captions.
+Clicking Toggle Map Grid closes the cascade and leaves the
+root Menu open. The HUD Menu button restores the map. The
+native bits and paint distinguish all four settings. The
+shared map grid contains 1,363 measured pixels, and the red
+base grid contains 477 or 473 depending on the map-grid state.
+A separately located 379-pixel patch varies near the city
+and remains outside the repeat contract.
+[Original compact map and base grids](ui/crossfire-map-grid.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-map-grid.json)
+
+The original Alien Crossfire Workshop audio route adds 12
+shared checkpoints and 260 viewport rectangles. Two original
+paired sessions capture 48 fixed windows. With SFX enabled,
+opening Workshop and moving onto Apply, Done or Cancel
+produce measurable PCM. Held-pointer controls and subsequent
+in-place clicks are quiet throughout the recorded windows.
+The same inputs under SFX Off also produce zero PCM. Apply
+selects the original stock Scout Patrol and Done or Cancel
+returns to the same map and city queue.
+[Original Workshop control audio](ui/workshop-control-audio.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-workshop-control-audio.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
