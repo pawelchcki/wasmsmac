@@ -157,6 +157,8 @@ def point_space(key, parent_key, node, value):
     if (key in ('asset_origin', 'forecast_marker_start') or key.endswith('_viewport_point')
             or (key == 'xy' and 'gray' in node)):
         return VIEWPORT_SPACE
+    if key.endswith('_local_point') and node.get('space') == LOCAL:
+        return LOCAL
     if ((key == 'projected_center' and 'tile_xy' in node and 'after_terrain_pixels' in node)
             or (key == 'selection_origin' and parent_key == 'initial_name')):
         return VIEWPORT_SPACE
