@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "name": "Original Alien Crossfire compact Scenario Editor and Edit Base navigation",
+  "cases": [
+    {
+      "id": "crossfire-scenario-editor-viewport-800",
+      "algorithm": "ui.crossfire_scenario_editor_viewport.v1",
+      "input": {
+        "viewport": [
+          800,
+          600
+        ],
+        "video_mode": 800,
+        "seed": 1,
+        "steps": [
+          {"id": "map", "view": "map", "flags": 0, "modal": 0},
+          {"id": "menu", "view": "menu", "flags": 0, "modal": 0, "input": {"control": "menu"}},
+          {"id": "scenario", "view": "scenario", "flags": 0, "modal": 1, "input": {"control": "scenario"}},
+          {"id": "warning-default", "view": "warning", "flags": 0, "modal": 1, "input": {"control": "activate"}},
+          {"id": "decline", "view": "menu", "flags": 0, "modal": 0, "input": {"key": "Return"}},
+          {"id": "scenario-again", "view": "scenario", "flags": 0, "modal": 1, "input": {"control": "scenario"}},
+          {"id": "warning-again", "view": "warning", "flags": 0, "modal": 1, "input": {"control": "activate"}},
+          {"id": "consent-focused", "view": "warning", "flags": 0, "modal": 1, "input": {"key": "Down"}, "selected": "yes"},
+          {"id": "editor-enabled", "view": "editor-menu", "flags": 224, "modal": 0, "input": {"control": "ok"}},
+          {"id": "editor-map", "view": "editor-map", "flags": 224, "modal": 0, "input": {"control": "menu"}},
+          {"id": "city-tutorial", "view": "city-tutorial", "flags": 224, "modal": 0, "input": {"key": "Return"}},
+          {"id": "editor-city", "view": "editor-city", "flags": 224, "modal": 0, "input": {"control": "tutorial-close"}},
+          {"id": "edit-base-menu", "view": "edit-base-menu", "flags": 224, "modal": 1, "input": {"control": "edit-base"}},
+          {"id": "minerals", "view": "minerals", "flags": 224, "modal": 1, "input": {"control": "edit-minerals"}},
+          {"id": "minerals-draft", "view": "minerals", "flags": 224, "modal": 1, "input": {"digits": "12"}, "value": 12},
+          {"id": "minerals-cancelled", "view": "editor-city", "flags": 224, "modal": 0, "input": {"control": "cancel"}},
+          {"id": "edit-base-reopen", "view": "edit-base-menu", "flags": 224, "modal": 1, "input": {"control": "edit-base"}},
+          {"id": "minerals-reread", "view": "minerals", "flags": 224, "modal": 1, "input": {"control": "edit-minerals"}},
+          {"id": "minerals-reread-cancelled", "view": "editor-city", "flags": 224, "modal": 0, "input": {"control": "cancel"}},
+          {"id": "edit-base-project", "view": "edit-base-menu", "flags": 224, "modal": 1, "input": {"control": "edit-base"}},
+          {"id": "project-picker", "view": "projects", "flags": 224, "modal": 1, "input": {"control": "edit-secret-projects"}, "selected": 0},
+          {"id": "project-one-down", "view": "projects", "flags": 224, "modal": 1, "input": {"key": "Down"}, "selected": 1},
+          {"id": "project-focused", "view": "projects", "flags": 224, "modal": 1, "input": {"key": "Down"}, "selected": 2},
+          {"id": "project-cancelled", "view": "editor-city", "flags": 224, "modal": 0, "input": {"control": "cancel"}},
+          {"id": "editor-map-return", "view": "editor-map", "flags": 224, "modal": 0, "input": {"control": "city-ok"}},
+          {"id": "deactivated", "view": "disabled-map", "flags": 32, "modal": 0, "input": {"key": "ctrl+k"}},
+          {"id": "city-disabled", "view": "city-disabled", "flags": 32, "modal": 0, "input": {"key": "Return"}},
+          {"id": "map-restored", "view": "disabled-map", "flags": 32, "modal": 0, "input": {"control": "city-ok"}}
+        ]
+      }
+    }
+  ]
+}

@@ -213,7 +213,7 @@ jobs:
           test_crossfire_workshop_obsolete test_crossfire_ingame_menu_viewport
           test_ai_crawler_resource_loss_reference test_crossfire_workshop_tour
           test_crossfire_workshop_retirement test_ai_original_unit_design_reference
-          test_crossfire_city_citizen -v
+          test_crossfire_city_citizen test_crossfire_scenario_editor_viewport -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v

@@ -3553,6 +3553,18 @@ fixed. The final map restores the city and painted Formers caption.
 [Alien Crossfire compact Citizen chooser](ui/crossfire-city-citizen.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-crossfire-city-citizen.json)
 
+The original compact Scenario Editor adds 28 checkpoints and
+857 viewport rectangles. Declining the score warning preserves
+editor flags 0x00. Accepting sets 0xE0 and exposes the foreign
+U.N. Headquarters caption. Edit Base opens the mineral draft and
+Secret Project picker. Cancel retains nine minerals and all 64
+project assignments after the observed draft and focus moves.
+Ctrl+K deactivates to 0x20, removing both the foreign caption and
+the Edit Base control on return. All seven factions, queues,
+facilities, treasuries and the camera are guarded throughout.
+[Alien Crossfire compact Scenario Editor](ui/crossfire-scenario-editor-viewport.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-scenario-editor-viewport.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
