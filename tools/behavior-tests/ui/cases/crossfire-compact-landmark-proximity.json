@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "name": "Original Alien Crossfire compact landmark proximity and slot compaction",
+  "cases": [{
+    "id": "crossfire-compact-landmark-near-rename-distant-create-and-compact-800",
+    "algorithm": "ui.crossfire_compact_landmark_proximity.v1",
+    "input": {
+      "viewport": [800, 600],
+      "prefix_sha256": "7b2809139e161fbc5ed00b7ac8eeb7c0e3499b2c9eeebffa542238c49f9e03d3",
+      "markers": {
+        "peak": {"label":"TRACE PEAK", "tile":[21,67]},
+        "hollow": {"label":"TRACE HOLLOW", "tile":[21,67]},
+        "basin": {"label":"TRACE BASIN", "tile":[16,68]}
+      },
+      "steps": [
+        {"id":"adjacent-map", "view":"map", "click":[480,192], "cursor":[22,66], "markers":["peak"]},
+        {"id":"adjacent-parent", "view":"parent", "action":"menu", "cursor":[22,66], "markers":["peak"]},
+        {"id":"adjacent-commands", "view":"commands", "action":"header", "cursor":[22,66], "markers":["peak"]},
+        {"id":"adjacent-prefilled", "view":"name", "action":"name", "draft":"TRACE PEAK", "selected":true, "cursor":[22,66], "markers":["peak"]},
+        {"id":"adjacent-renamed-parent", "view":"parent", "type":"TRACE HOLLOW", "action":"ok", "cursor":[22,66], "markers":["hollow"]},
+        {"id":"adjacent-renamed-map", "view":"map", "action":"menu", "cursor":[22,66], "markers":["hollow"]},
+        {"id":"distant-map", "view":"map", "click":[144,264], "cursor":[16,68], "markers":["hollow"]},
+        {"id":"distant-parent", "view":"parent", "action":"menu", "cursor":[16,68], "markers":["hollow"]},
+        {"id":"distant-commands", "view":"commands", "action":"header", "cursor":[16,68], "markers":["hollow"]},
+        {"id":"distant-blank", "view":"name", "action":"name", "cursor":[16,68], "markers":["hollow"]},
+        {"id":"distant-created-parent", "view":"parent", "type":"TRACE BASIN", "action":"ok", "cursor":[16,68], "markers":["hollow","basin"]},
+        {"id":"distant-two-labels", "view":"map", "action":"menu", "cursor":[16,68], "markers":["hollow","basin"]},
+        {"id":"return-to-first", "view":"map", "click":[672,192], "cursor":[21,67], "markers":["hollow","basin"]},
+        {"id":"erase-parent", "view":"parent", "action":"menu", "cursor":[21,67], "markers":["hollow","basin"]},
+        {"id":"erase-commands", "view":"commands", "action":"header", "cursor":[21,67], "markers":["hollow","basin"]},
+        {"id":"erase-default-no", "view":"confirm", "action":"erase", "choice":"NO", "cursor":[21,67], "markers":["hollow","basin"]},
+        {"id":"erase-selected-yes", "view":"confirm", "key":"Down", "choice":"YES", "cursor":[21,67], "markers":["hollow","basin"]},
+        {"id":"erase-compacted-parent", "view":"parent", "key":"Return", "cursor":[21,67], "markers":["basin"]},
+        {"id":"remaining-map-label", "view":"map", "action":"menu", "cursor":[21,67], "markers":["basin"]}
+      ]
+    }
+  }]
+}
