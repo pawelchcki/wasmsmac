@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "name": "Original workshop design reuse, Field Gun birth and failed first bombardment",
+  "cases": [
+    {
+      "id": "workshop-heavy-artillery-reuse-hurry-and-bombardment",
+      "algorithm": "ui.workshop_heavy_artillery.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS", "difficulty": "Citizen", "seed": 1,
+          "map": "flat-arid-40-by-80", "viewport": [1024, 768],
+          "added_starting_technologies": ["Physic", "Poly"],
+          "added_starting_energy_bonus": 100
+        },
+        "steps": [
+          {"id": "native-ready", "screen": "map", "input": null},
+          {"id": "open-artillery-workshop", "screen": "workshop", "input": "u", "name": "LASER SQUAD"},
+          {"id": "open-initial-abilities", "screen": "ability", "input": [727, 309], "target": "ability-1", "focus": 0},
+          {"id": "focus-heavy-artillery", "screen": "ability", "input": "Down", "focus": 1},
+          {"id": "choose-heavy-artillery", "screen": "workshop", "input": "Return", "name": "LASER BATTERY"},
+          {"id": "open-artillery-name", "screen": "name", "input": [403, 524], "target": "rename", "value": ""},
+          {"id": "type-first-artillery-letter", "screen": "name", "input": "F", "value": "F"},
+          {"id": "typed-artillery-name", "screen": "name", "input": ["keys", "i", "e", "l", "d", "space", "G", "u", "n"], "value": "FIELD GUN"},
+          {"id": "confirm-artillery-name", "screen": "workshop", "input": "Return", "name": "FIELD GUN"},
+          {"id": "apply-artillery-design", "screen": "workshop", "input": [295, 500], "target": "apply", "name": "FIELD GUN"},
+          {"id": "done-artillery-workshop", "screen": "map", "input": [295, 524], "target": "done"},
+          {"id": "open-artillery-city", "screen": "city", "input": "Return"},
+          {"id": "open-artillery-production", "screen": "production-picker", "input": [187, 724], "target": "change", "focus": 3},
+          {"id": "focus-field-gun-production", "screen": "production-picker", "input": [242, 117], "target": "option-0", "focus": 0},
+          {"id": "confirm-field-gun-production", "screen": "city", "input": [561, 516], "target": "ok"},
+          {"id": "open-field-gun-hurry", "screen": "quote", "input": [189, 743], "target": "hurry", "focus": 0},
+          {"id": "focus-full-field-gun-payment", "screen": "quote", "input": "Down", "focus": 1},
+          {"id": "pay-field-gun-hurry", "screen": "city", "input": "Return"},
+          {"id": "close-field-gun-city", "screen": "map", "input": "Escape"},
+          {"id": "hold-original-scout", "screen": "map", "input": "hold-units"},
+          {"id": "produce-field-gun", "screen": "field", "input": "turn-to-my2102"},
+          {"id": "open-field-gun-map-menu", "screen": "menu", "input": [60, 539], "target": "map-menu"},
+          {"id": "open-field-gun-action", "screen": "action", "input": [27, 427], "target": "menu-4"},
+          {"id": "aim-field-gun", "screen": "aim-blocked", "input": [200, 31], "target": "action-row-1"},
+          {"id": "aim-empty-neighbor", "screen": "aim-map", "input": ["move", 625, 313]},
+          {"id": "attempt-empty-neighbor", "screen": "result", "input": [625, 313], "target": "target-reticle"}
+        ]
+      }
+    }
+  ]
+}
