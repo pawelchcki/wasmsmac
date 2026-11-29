@@ -7,7 +7,7 @@ from pathlib import Path
 import unittest
 
 from compare import read_json, validate_observations
-from original_locations import MAP_TILE, VIEWPORT_SPACE, walk_geometry
+from original_locations import MAP_TILE, VIEWPORT_SPACE, element_metadata, walk_geometry
 
 
 UI = Path(__file__).with_name("ui")
@@ -141,6 +141,15 @@ class WorkshopArtilleryTargetTests(unittest.TestCase):
         self.assertEqual(counts[("point", MAP_TILE)], 644)
         self.assertTrue(any(row[4] == MAP_TILE and row[5] == [21, 67] for row in indexed))
         self.assertTrue(any(row[4] == VIEWPORT_SPACE and row[2] == "Artillery aim on Hive Scout" for row in indexed))
+
+    def test_projected_point_dimensions_are_available_to_the_location_index(self):
+        points = [row for row in walk_geometry(self.record, ("point",))
+                  if row[1][-1] == "target_viewport_point"]
+        self.assertEqual(len(points), len(self.trace))
+        for _, path, _, checkpoint, space, position in points:
+            self.assertEqual(space, VIEWPORT_SPACE)
+            self.assertEqual(position, self.trace[checkpoint]["target_viewport_point"])
+            self.assertEqual(element_metadata(self.record, path, space).get("viewport_size"), [1024, 768])
 
 
 if __name__ == "__main__":

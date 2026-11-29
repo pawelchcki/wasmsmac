@@ -412,7 +412,11 @@ def capture(args, directory, spec):
         metadata = dict(driver.metadata, **map_source, gaian_composed_fixture=gaia_source,
                         artillery_birth_prefix_sha256=PRIOR_SHA, ocr_version=vision.vision.version,
                         ocr_model_sha256=vision.vision.model_sha256)
-    return metadata, {"verified_birth_prefix": [point["id"] for point in prefix], "trace": trace}
+    return metadata, {
+        "verified_birth_prefix": [point["id"] for point in prefix],
+        "viewport_size": trace[0]["locations"]["size"],
+        "trace": trace,
+    }
 
 
 def main():

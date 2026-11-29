@@ -43,7 +43,7 @@ formations, and editor changes to negotiated terms remain unverified.
 The 31 additional checkpoints index 661 viewport rectangles and 644 native
 map points. Measured viewport bounds use an upper-left origin and exclusive
 right and bottom edges. The native geometry captures both tiles and the camera
-projection. A private framebuffer sampler captures the transient combat cards
+projection. The recorded frame size also qualifies every projected viewport point. A private framebuffer sampler captures the transient combat cards
 during the confirmation keypress. The recorder reads the native result after
 the keypress and separately verifies the restored map. Animation phases,
 raw sprites, sound and combat timing are outside this case.
