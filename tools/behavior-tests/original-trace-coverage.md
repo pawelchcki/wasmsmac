@@ -3530,6 +3530,18 @@ without Laser Infantry.
 [Alien Crossfire compact Workshop Retire](ui/crossfire-workshop-retirement.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-crossfire-workshop-retirement.json)
 
+The original AI design lifecycle adds ten checkpoints and 44 native
+events. Original setup creates Morgan's Synthmetal Sentinels at
+slot 256 and the Spartan Scout Rover at slot 320. Morgan Base selects
+the Sentinels in MY2103 and retains them on reevaluation. The original
+produces the new Morgan unit in slot 9 at (37,53) in MY2109. The
+University's Applied Physics proposal returns the existing Scout Patrol
+and leaves its registry unchanged. The trace covers all seven factions,
+25 active designs, city queues, native units and measured Gaian HUD
+positions. Morgan's new unit is outside the rendered viewport.
+[Original AI unit design](state_trace/ai-original-unit-design-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-original-unit-design.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
