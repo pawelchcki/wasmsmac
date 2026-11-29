@@ -3916,6 +3916,39 @@ nutrients remains open.
 [Stock observations](state_trace/observations/smacx-gog-2.0-ai-spartan-completion-gate-stock.json) ·
 [Population observations](state_trace/observations/smacx-gog-2.0-ai-spartan-completion-gate-population.json)
 
+The original Alien Crossfire compact pointer route adds ten
+checkpoints with pointer image, hotspot, bitmap origin and
+visible bounds. The X server returns a 24×24 image with local
+hotspot (3,1). Over Skip Turn, 230 of 272 nontransparent pixels
+remain in the visible rectangle ending at the bottom edge.
+The hovered HUD Menu tooltip paints a complete frame flush
+with the left edge. Original camera, map selection and
+all-player state hold through Escape.
+[Original Alien Crossfire pointer](ui/crossfire-cursor-viewport.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-cursor-viewport.json)
+
+The original Classic compact Workshop tooltip route adds 24
+checkpoints and 683 viewport rectangles. Apply, Done and Cancel
+show separate measured tooltips, which replace each other and
+clear on departure. The labeled and unlabeled Weapon cells paint
+measured hover fills, with no tooltip in the seven sampled frames
+per cell. An actual in-place Cancel clears the tooltip on the
+returned chooser by the first sampled frame. Bunker 118 keeps
+its Scout Patrol project throughout.
+[Original Classic compact Workshop tooltips](ui/classic-workshop-compact-tooltips.md) ·
+[Original observations](ui/observations/smac-gog-classic-workshop-compact-tooltips.json)
+
+The original Classic compact Planetary Datalinks route adds 13
+checkpoints and 1,075 viewport rectangles. The HQ menu opens all
+sixteen categories. The technology chart link selects Fusion
+Power and scrolls to its list row. Back, the list arrows and a
+second history step restore the observed articles and focus.
+The inline Probe teams link opens the Probe Team card and its
+article scrollbar. Exit returns to the original Conquer world,
+with a measured minimap water redraw.
+[Original Classic compact Planetary Datalinks](ui/classic-datalinks-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-datalinks-viewport.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
