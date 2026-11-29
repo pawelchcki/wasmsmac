@@ -4000,6 +4000,18 @@ deactivation restore the guarded Conquer actor positions.
 [Original Classic compact Vehicle Data](ui/classic-scenario-vehicle-viewport.md) ·
 [Original observations](ui/observations/smac-gog-classic-scenario-vehicle-viewport.json)
 
+The original Spartan Colony Pod continuation adds eight
+all-player checkpoints and 48 native edges. The first Pod
+follows 16 observed AI actions through MY2137, reaching
+(16,2), (18,2) and (17,3). Eight original vehicle removals
+shift its native slot from 18 to 10 without changing its
+owner, design or home. The recorded compaction sequence
+keeps it distinct from a second Spartan Pod. All seven
+cities persist through the observed endpoint, and founding
+by the tracked Pod remains open.
+[Original Spartan Colony Pod continuation](state_trace/ai-spartan-colony-continuation-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-spartan-colony-continuation.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
