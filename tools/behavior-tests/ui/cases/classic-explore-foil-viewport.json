@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "cases": [{
+    "id": "classic-field-rover-recovers-unity-foil-at-800-by-600",
+    "algorithm": "ui.classic_explore_foil_viewport.v1",
+    "input": {
+      "viewport": [800, 600],
+      "source_case": "classic-conquer-rover-fresh-save-resume",
+      "source_checkpoints": 5,
+      "rng_seed_before_explore": 7937,
+      "route": "Select the original unspent Ironholm Rover, set both declared RNG inputs, use Explore Automatically, acknowledge the Foil notice and close the original terrain guide to read the recovered unit on the map"
+    }
+  }]
+}
