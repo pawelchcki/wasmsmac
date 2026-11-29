@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "name": "Original Alien Crossfire Workshop opens, hover and click audio with paired SFX",
+  "cases": [
+    {
+      "id": "workshop-opening-hover-and-held-pointer-clicks-with-sfx-pair",
+      "algorithm": "ui.workshop_control_audio.v1",
+      "input": {
+        "seed": 1,
+        "viewport": [1024, 768],
+        "neutral": [975, 540],
+        "branches": [
+          {"id": "sfx-on", "turn_off": ["MUSIC", "VOICE"], "committed_on": ["MAIN", "SFX"]},
+          {"id": "sfx-off", "turn_off": ["SFX"], "committed_on": []}
+        ],
+        "sample": {
+          "window_ms": 2200,
+          "input_delay_ms": 700,
+          "quiet_lead_ms": 650,
+          "quiet_tail_ms": 120,
+          "map_washout_ms": 1500,
+          "opening_span_ms": [400, 550],
+          "hover_span_ms": [80, 160]
+        },
+        "steps": [
+          {"id": "quiet-map", "input": "idle"},
+          {"id": "open-workshop", "input": "u", "screen_after": "workshop", "sfx_on": "opening-burst"},
+          {"id": "enter-apply", "input": "hover", "target": "apply", "sfx_on": "hover-burst"},
+          {"id": "hold-apply", "input": "idle", "target": "apply"},
+          {"id": "click-apply", "input": "click", "target": "apply", "screen_after": "workshop"},
+          {"id": "enter-done", "input": "hover", "target": "done", "sfx_on": "hover-burst"},
+          {"id": "hold-done", "input": "idle", "target": "done"},
+          {"id": "click-done", "input": "click", "target": "done", "screen_after": "map"},
+          {"id": "reopen-workshop", "input": "u", "screen_after": "workshop", "sfx_on": "opening-burst"},
+          {"id": "enter-cancel", "input": "hover", "target": "cancel", "sfx_on": "hover-burst"},
+          {"id": "hold-cancel", "input": "idle", "target": "cancel"},
+          {"id": "click-cancel", "input": "click", "target": "cancel", "screen_after": "map"}
+        ]
+      }
+    }
+  ]
+}

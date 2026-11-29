@@ -1,0 +1,4659 @@
+{
+  "captured_at": "2026-11-29T12:58:58.418135+00:00",
+  "observations": [
+    {
+      "case_sha256": "db149c56740a5e2e38cb0bf9d025886e0b196e37862d65c8e6783f670344df26",
+      "id": "workshop-opening-hover-and-held-pointer-clicks-with-sfx-pair",
+      "output": {
+        "audio": {
+          "branches": [
+            {
+              "id": "sfx-on",
+              "trace": [
+                {
+                  "id": "quiet-map",
+                  "original_playback_streams": 1,
+                  "pcm": "silence"
+                },
+                {
+                  "id": "open-workshop",
+                  "original_playback_streams": 1,
+                  "pcm": "opening-burst",
+                  "qualified_span_band_ms": [
+                    400,
+                    550
+                  ],
+                  "quiet_lead_ms": 650,
+                  "quiet_tail_ms": 120
+                },
+                {
+                  "id": "enter-apply",
+                  "original_playback_streams": 1,
+                  "pcm": "hover-burst",
+                  "qualified_span_band_ms": [
+                    80,
+                    160
+                  ],
+                  "quiet_lead_ms": 650,
+                  "quiet_tail_ms": 120
+                },
+                {
+                  "id": "hold-apply",
+                  "original_playback_streams": 1,
+                  "pcm": "silence"
+                },
+                {
+                  "id": "click-apply",
+                  "original_playback_streams": 1,
+                  "pcm": "silence"
+                },
+                {
+                  "id": "enter-done",
+                  "original_playback_streams": 1,
+                  "pcm": "hover-burst",
+                  "qualified_span_band_ms": [
+                    80,
+                    160
+                  ],
+                  "quiet_lead_ms": 650,
+                  "quiet_tail_ms": 120
+                },
+                {
+                  "id": "hold-done",
+                  "original_playback_streams": 1,
+                  "pcm": "silence"
+                },
+                {
+                  "id": "click-done",
+                  "original_playback_streams": 1,
+                  "pcm": "silence"
+                },
+                {
+                  "id": "reopen-workshop",
+                  "original_playback_streams": 1,
+                  "pcm": "opening-burst",
+                  "qualified_span_band_ms": [
+                    400,
+                    550
+                  ],
+                  "quiet_lead_ms": 650,
+                  "quiet_tail_ms": 120
+                },
+                {
+                  "id": "enter-cancel",
+                  "original_playback_streams": 1,
+                  "pcm": "hover-burst",
+                  "qualified_span_band_ms": [
+                    80,
+                    160
+                  ],
+                  "quiet_lead_ms": 650,
+                  "quiet_tail_ms": 120
+                },
+                {
+                  "id": "hold-cancel",
+                  "original_playback_streams": 1,
+                  "pcm": "silence"
+                },
+                {
+                  "id": "click-cancel",
+                  "original_playback_streams": 1,
+                  "pcm": "silence"
+                }
+              ]
+            },
+            {
+              "id": "sfx-off",
+              "trace": [
+                {
+                  "id": "quiet-map",
+                  "original_playback_streams": 1,
+                  "pcm": "silence"
+                },
+                {
+                  "id": "open-workshop",
+                  "original_playback_streams": 1,
+                  "pcm": "silence"
+                },
+                {
+                  "id": "enter-apply",
+                  "original_playback_streams": 1,
+                  "pcm": "silence"
+                },
+                {
+                  "id": "hold-apply",
+                  "original_playback_streams": 1,
+                  "pcm": "silence"
+                },
+                {
+                  "id": "click-apply",
+                  "original_playback_streams": 1,
+                  "pcm": "silence"
+                },
+                {
+                  "id": "enter-done",
+                  "original_playback_streams": 1,
+                  "pcm": "silence"
+                },
+                {
+                  "id": "hold-done",
+                  "original_playback_streams": 1,
+                  "pcm": "silence"
+                },
+                {
+                  "id": "click-done",
+                  "original_playback_streams": 1,
+                  "pcm": "silence"
+                },
+                {
+                  "id": "reopen-workshop",
+                  "original_playback_streams": 1,
+                  "pcm": "silence"
+                },
+                {
+                  "id": "enter-cancel",
+                  "original_playback_streams": 1,
+                  "pcm": "silence"
+                },
+                {
+                  "id": "hold-cancel",
+                  "original_playback_streams": 1,
+                  "pcm": "silence"
+                },
+                {
+                  "id": "click-cancel",
+                  "original_playback_streams": 1,
+                  "pcm": "silence"
+                }
+              ]
+            }
+          ],
+          "channels": 2,
+          "format": "s16le",
+          "sample_rate": 44100,
+          "source": "isolated-virtual-sink-monitor"
+        },
+        "prototype_table": [
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 0,
+            "name": "Colony Pod",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 0,
+            "stored_cost": 3,
+            "weapon_id": 17
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 0,
+            "name": "Formers",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 1,
+            "stored_cost": 2,
+            "weapon_id": 18
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 0,
+            "name": "Scout Patrol",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 2,
+            "stored_cost": 1,
+            "weapon_id": 0
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 3,
+            "name": "Transport Foil",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 3,
+            "stored_cost": 3,
+            "weapon_id": 19
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 3,
+            "name": "*Sea Formers",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 4,
+            "stored_cost": 4,
+            "weapon_id": 18
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 0,
+            "name": "Supply Crawler",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 5,
+            "stored_cost": 3,
+            "weapon_id": 20
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 1,
+            "name": "Probe Team",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 6,
+            "stored_cost": 3,
+            "weapon_id": 21
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 0,
+            "name": "Alien Artifact",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 7,
+            "stored_cost": 10,
+            "weapon_id": 22
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 9,
+            "chassis_id": 0,
+            "name": "Mind Worms",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 8,
+            "stored_cost": 5,
+            "weapon_id": 15
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 9,
+            "chassis_id": 3,
+            "name": "Isle of the Deep",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 9,
+            "stored_cost": 8,
+            "weapon_id": 15
+          },
+          {
+            "ability_flags": 32,
+            "armor_id": 9,
+            "chassis_id": 7,
+            "name": "Locusts of Chiron",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 10,
+            "stored_cost": 10,
+            "weapon_id": 15
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 1,
+            "name": "Unity Rover",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 11,
+            "stored_cost": 2,
+            "weapon_id": 0
+          },
+          {
+            "ability_flags": 32,
+            "armor_id": 0,
+            "chassis_id": 6,
+            "name": "Unity Scout Chopper",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 12,
+            "stored_cost": 3,
+            "weapon_id": 0
+          },
+          {
+            "ability_flags": 8388608,
+            "armor_id": 0,
+            "chassis_id": 3,
+            "name": "Unity Foil",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 13,
+            "stored_cost": 3,
+            "weapon_id": 19
+          },
+          {
+            "ability_flags": 64,
+            "armor_id": 9,
+            "chassis_id": 3,
+            "name": "Sealurk",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 14,
+            "stored_cost": 6,
+            "weapon_id": 15
+          },
+          {
+            "ability_flags": 32768,
+            "armor_id": 9,
+            "chassis_id": 0,
+            "name": "Spore Launcher",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 15,
+            "stored_cost": 5,
+            "weapon_id": 15
+          },
+          {
+            "ability_flags": 4194304,
+            "armor_id": 11,
+            "chassis_id": 0,
+            "name": "Battle Ogre MK1",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 16,
+            "stored_cost": 10,
+            "weapon_id": 12
+          },
+          {
+            "ability_flags": 37748736,
+            "armor_id": 13,
+            "chassis_id": 0,
+            "name": "Battle Ogre MK2",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 2,
+            "slot": 17,
+            "stored_cost": 15,
+            "weapon_id": 13
+          },
+          {
+            "ability_flags": 37748736,
+            "armor_id": 8,
+            "chassis_id": 1,
+            "name": "Battle Ogre MK3",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 3,
+            "slot": 18,
+            "stored_cost": 20,
+            "weapon_id": 14
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 9,
+            "chassis_id": 0,
+            "name": "Fungal Tower",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 19,
+            "stored_cost": 11,
+            "weapon_id": 15
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 0,
+            "name": "Unity Mining Laser",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 20,
+            "stored_cost": 2,
+            "weapon_id": 1
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 3,
+            "name": "Sea Escape Pod",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 21,
+            "stored_cost": 7,
+            "weapon_id": 17
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 3,
+            "name": "Unity Gunship",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 22,
+            "stored_cost": 2,
+            "weapon_id": 0
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 1,
+            "chassis_id": 0,
+            "name": "Synthmetal Sentinels",
+            "obsolete_for_player": false,
+            "prototyped": true,
+            "reactor_id": 1,
+            "slot": 256,
+            "stored_cost": 2,
+            "weapon_id": 0
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 1,
+            "name": "Scout Rover",
+            "obsolete_for_player": false,
+            "prototyped": true,
+            "reactor_id": 1,
+            "slot": 320,
+            "stored_cost": 2,
+            "weapon_id": 0
+          }
+        ],
+        "settings": [
+          {
+            "id": "sfx-on",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    421,
+                    440,
+                    541,
+                    460
+                  ],
+                  "id": "main",
+                  "label": "MAIN ON",
+                  "measurement": "native-state-and-painted-control",
+                  "parent": null,
+                  "role": "audio-toggle",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    421,
+                    484,
+                    541,
+                    504
+                  ],
+                  "id": "sfx",
+                  "label": "SFX ON",
+                  "measurement": "native-state-and-painted-control",
+                  "parent": null,
+                  "role": "audio-toggle",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    421,
+                    462,
+                    541,
+                    482
+                  ],
+                  "id": "voice",
+                  "label": "VOICE OFF",
+                  "measurement": "native-state-and-painted-control",
+                  "parent": null,
+                  "role": "audio-toggle",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    421,
+                    506,
+                    541,
+                    526
+                  ],
+                  "id": "music",
+                  "label": "MUSIC OFF",
+                  "measurement": "native-state-and-painted-control",
+                  "parent": null,
+                  "role": "audio-toggle",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    195,
+                    487,
+                    409,
+                    507
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            }
+          },
+          {
+            "id": "sfx-off",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    421,
+                    440,
+                    541,
+                    460
+                  ],
+                  "id": "main",
+                  "label": "MAIN OFF",
+                  "measurement": "native-state-and-painted-control",
+                  "parent": null,
+                  "role": "audio-toggle",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    421,
+                    484,
+                    541,
+                    504
+                  ],
+                  "id": "sfx",
+                  "label": "SFX OFF",
+                  "measurement": "native-state-and-painted-control",
+                  "parent": null,
+                  "role": "audio-toggle",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    421,
+                    462,
+                    541,
+                    482
+                  ],
+                  "id": "voice",
+                  "label": "VOICE OFF",
+                  "measurement": "native-state-and-painted-control",
+                  "parent": null,
+                  "role": "audio-toggle",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    421,
+                    506,
+                    541,
+                    526
+                  ],
+                  "id": "music",
+                  "label": "MUSIC OFF",
+                  "measurement": "native-state-and-painted-control",
+                  "parent": null,
+                  "role": "audio-toggle",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    195,
+                    487,
+                    409,
+                    507
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            }
+          }
+        ],
+        "size": [
+          1024,
+          768
+        ],
+        "space": "viewport-pixels-top-left",
+        "trace": [
+          {
+            "id": "quiet-map",
+            "input": "idle",
+            "native": {
+              "draft": null,
+              "picker": null,
+              "queue": {
+                "current": 1,
+                "waiting": []
+              }
+            },
+            "screen_after": "map",
+            "screen_before": "map"
+          },
+          {
+            "id": "open-workshop",
+            "input": "u",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    216,
+                    168,
+                    839,
+                    555
+                  ],
+                  "id": "workshop",
+                  "label": "Design Workshop",
+                  "measurement": "native-rect",
+                  "parent": null,
+                  "role": "window"
+                },
+                {
+                  "bounds": [
+                    243,
+                    172,
+                    348,
+                    263
+                  ],
+                  "id": "chassis",
+                  "label": "CHASSIS",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    243,
+                    266,
+                    348,
+                    357
+                  ],
+                  "id": "weapon-slot",
+                  "label": "WEAPON SLOT",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    243,
+                    360,
+                    348,
+                    451
+                  ],
+                  "id": "armor",
+                  "label": "ARMOR",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    675,
+                    172,
+                    780,
+                    263
+                  ],
+                  "id": "reactor",
+                  "label": "REACTOR",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    675,
+                    266,
+                    780,
+                    357
+                  ],
+                  "id": "ability-1",
+                  "label": "ABILITY 1",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    675,
+                    360,
+                    780,
+                    451
+                  ],
+                  "id": "ability-2",
+                  "label": "ABILITY 2",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    703,
+                    494,
+                    751,
+                    504
+                  ],
+                  "id": "retire-label",
+                  "label": "RETIRE",
+                  "measurement": "glyph-pixels",
+                  "parent": "retire",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    675,
+                    489,
+                    780,
+                    509
+                  ],
+                  "id": "retire",
+                  "label": "RETIRE",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    272,
+                    494,
+                    316,
+                    504
+                  ],
+                  "id": "apply-label",
+                  "label": "APPLY",
+                  "measurement": "glyph-pixels",
+                  "parent": "apply",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    243,
+                    489,
+                    348,
+                    509
+                  ],
+                  "id": "apply",
+                  "label": "APPLY",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    276,
+                    520,
+                    314,
+                    530
+                  ],
+                  "id": "done-label",
+                  "label": "DONE",
+                  "measurement": "glyph-pixels",
+                  "parent": "done",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    243,
+                    515,
+                    348,
+                    535
+                  ],
+                  "id": "done",
+                  "label": "DONE",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    374,
+                    520,
+                    432,
+                    530
+                  ],
+                  "id": "rename-label",
+                  "label": "RENAME",
+                  "measurement": "glyph-pixels",
+                  "parent": "rename",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    351,
+                    515,
+                    456,
+                    535
+                  ],
+                  "id": "rename",
+                  "label": "RENAME",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    474,
+                    520,
+                    547,
+                    530
+                  ],
+                  "id": "obsolete-label",
+                  "label": "OBSOLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": "obsolete",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    459,
+                    515,
+                    564,
+                    535
+                  ],
+                  "id": "obsolete",
+                  "label": "OBSOLETE",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    586,
+                    520,
+                    652,
+                    530
+                  ],
+                  "id": "upgrade-label",
+                  "label": "UPGRADE",
+                  "measurement": "glyph-pixels",
+                  "parent": "upgrade",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    567,
+                    515,
+                    672,
+                    535
+                  ],
+                  "id": "upgrade",
+                  "label": "UPGRADE",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    699,
+                    520,
+                    754,
+                    530
+                  ],
+                  "id": "cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cancel",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    675,
+                    515,
+                    780,
+                    535
+                  ],
+                  "id": "cancel",
+                  "label": "CANCEL",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    440,
+                    209,
+                    581,
+                    221
+                  ],
+                  "id": "draft-name",
+                  "label": "SCOUT INFANTRY",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    486,
+                    229,
+                    536,
+                    238
+                  ],
+                  "id": "draft-cost",
+                  "label": "COST: &",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    492,
+                    426,
+                    528,
+                    438
+                  ],
+                  "id": "draft-stats",
+                  "label": "1-1-1",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    422,
+                    592,
+                    602,
+                    604
+                  ],
+                  "id": "workshop-caption",
+                  "label": "DESIGN WORKSHOP",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    371,
+                    653,
+                    654,
+                    670
+                  ],
+                  "id": "draft-status",
+                  "label": "DESIGNING NEW UNIT (SLOT #1)",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    13,
+                    712,
+                    24,
+                    749
+                  ],
+                  "id": "roster-scroll-left",
+                  "label": null,
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    748,
+                    712,
+                    759,
+                    750
+                  ],
+                  "id": "roster-scroll-right",
+                  "label": null,
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    27,
+                    706,
+                    97,
+                    756
+                  ],
+                  "id": "roster-0",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "occupied": false,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    36,
+                    709,
+                    87,
+                    727
+                  ],
+                  "id": "roster-0-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    99,
+                    706,
+                    169,
+                    756
+                  ],
+                  "id": "roster-1",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "occupied": false,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    108,
+                    709,
+                    159,
+                    727
+                  ],
+                  "id": "roster-1-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    194,
+                    745,
+                    217,
+                    752
+                  ],
+                  "id": "roster-2-stats",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-2",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    171,
+                    706,
+                    241,
+                    756
+                  ],
+                  "id": "roster-2",
+                  "label": "* COLONY",
+                  "measurement": "painted-frame",
+                  "occupied": true,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    176,
+                    710,
+                    216,
+                    719
+                  ],
+                  "id": "roster-2-label",
+                  "label": "* COLONY",
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-2",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    266,
+                    745,
+                    289,
+                    752
+                  ],
+                  "id": "roster-3-stats",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-3",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    243,
+                    706,
+                    313,
+                    756
+                  ],
+                  "id": "roster-3",
+                  "label": "* FORMERS",
+                  "measurement": "painted-frame",
+                  "occupied": true,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    248,
+                    710,
+                    292,
+                    717
+                  ],
+                  "id": "roster-3-label",
+                  "label": "* FORMERS",
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-3",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    339,
+                    745,
+                    361,
+                    752
+                  ],
+                  "id": "roster-4-stats",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-4",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    315,
+                    706,
+                    385,
+                    756
+                  ],
+                  "id": "roster-4",
+                  "label": "* SCOUT",
+                  "measurement": "painted-frame",
+                  "occupied": true,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    320,
+                    710,
+                    355,
+                    717
+                  ],
+                  "id": "roster-4-label",
+                  "label": "* SCOUT",
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-4",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    387,
+                    706,
+                    457,
+                    756
+                  ],
+                  "id": "roster-5",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "occupied": false,
+                  "parent": null,
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    390,
+                    709,
+                    454,
+                    718
+                  ],
+                  "id": "roster-5-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-5",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    459,
+                    706,
+                    529,
+                    756
+                  ],
+                  "id": "roster-6",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "occupied": false,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    462,
+                    709,
+                    526,
+                    718
+                  ],
+                  "id": "roster-6-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-6",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    531,
+                    706,
+                    601,
+                    756
+                  ],
+                  "id": "roster-7",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "occupied": false,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    534,
+                    709,
+                    598,
+                    718
+                  ],
+                  "id": "roster-7-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-7",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    603,
+                    706,
+                    673,
+                    756
+                  ],
+                  "id": "roster-8",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "occupied": false,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    606,
+                    709,
+                    670,
+                    718
+                  ],
+                  "id": "roster-8-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-8",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    675,
+                    706,
+                    745,
+                    756
+                  ],
+                  "id": "roster-9",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "occupied": false,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    678,
+                    709,
+                    742,
+                    718
+                  ],
+                  "id": "roster-9-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-9",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    786,
+                    598,
+                    898,
+                    619
+                  ],
+                  "id": "preset-0-0",
+                  "label": "GARRISON",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    805,
+                    604,
+                    877,
+                    614
+                  ],
+                  "id": "preset-0-0-label",
+                  "label": "GARRISON",
+                  "measurement": "glyph-pixels",
+                  "parent": "preset-0-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    901,
+                    598,
+                    1013,
+                    619
+                  ],
+                  "id": "preset-0-1",
+                  "label": "AIR ASSAULT",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    910,
+                    604,
+                    999,
+                    614
+                  ],
+                  "id": "preset-0-1-label",
+                  "label": "AIR ASSAULT",
+                  "measurement": "glyph-pixels",
+                  "parent": "preset-0-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    786,
+                    621,
+                    898,
+                    642
+                  ],
+                  "id": "preset-1-0",
+                  "label": "INFANTRY",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    807,
+                    627,
+                    875,
+                    637
+                  ],
+                  "id": "preset-1-0-label",
+                  "label": "INFANTRY",
+                  "measurement": "glyph-pixels",
+                  "parent": "preset-1-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    901,
+                    621,
+                    1013,
+                    642
+                  ],
+                  "id": "preset-1-1",
+                  "label": "AIR DEFENSE",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    910,
+                    627,
+                    1001,
+                    637
+                  ],
+                  "id": "preset-1-1-label",
+                  "label": "AIR DEFENSE",
+                  "measurement": "glyph-pixels",
+                  "parent": "preset-1-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    786,
+                    644,
+                    898,
+                    665
+                  ],
+                  "id": "preset-2-0",
+                  "label": "ARTILLERY",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    802,
+                    650,
+                    877,
+                    660
+                  ],
+                  "id": "preset-2-0-label",
+                  "label": "ARTILLERY",
+                  "measurement": "glyph-pixels",
+                  "parent": "preset-2-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    901,
+                    644,
+                    1013,
+                    665
+                  ],
+                  "id": "preset-2-1",
+                  "label": "CHOPPER",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    924,
+                    650,
+                    990,
+                    660
+                  ],
+                  "id": "preset-2-1-label",
+                  "label": "CHOPPER",
+                  "measurement": "glyph-pixels",
+                  "parent": "preset-2-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    786,
+                    667,
+                    898,
+                    688
+                  ],
+                  "id": "preset-3-0",
+                  "label": "TANK",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    822,
+                    673,
+                    858,
+                    683
+                  ],
+                  "id": "preset-3-0-label",
+                  "label": "TANK",
+                  "measurement": "glyph-pixels",
+                  "parent": "preset-3-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    901,
+                    667,
+                    1013,
+                    688
+                  ],
+                  "id": "preset-3-1",
+                  "label": "MISSILE",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    930,
+                    673,
+                    984,
+                    683
+                  ],
+                  "id": "preset-3-1-label",
+                  "label": "MISSILE",
+                  "measurement": "glyph-pixels",
+                  "parent": "preset-3-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    786,
+                    690,
+                    898,
+                    711
+                  ],
+                  "id": "preset-4-0",
+                  "label": "SCOUT",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    817,
+                    696,
+                    865,
+                    706
+                  ],
+                  "id": "preset-4-0-label",
+                  "label": "SCOUT",
+                  "measurement": "glyph-pixels",
+                  "parent": "preset-4-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    901,
+                    690,
+                    1013,
+                    711
+                  ],
+                  "id": "preset-4-1",
+                  "label": "BUSTER",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    929,
+                    696,
+                    983,
+                    706
+                  ],
+                  "id": "preset-4-1-label",
+                  "label": "BUSTER",
+                  "measurement": "glyph-pixels",
+                  "parent": "preset-4-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    786,
+                    713,
+                    898,
+                    734
+                  ],
+                  "id": "preset-5-0",
+                  "label": "NAVAL",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    819,
+                    719,
+                    863,
+                    729
+                  ],
+                  "id": "preset-5-0-label",
+                  "label": "NAVAL",
+                  "measurement": "glyph-pixels",
+                  "parent": "preset-5-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    901,
+                    713,
+                    1013,
+                    734
+                  ],
+                  "id": "preset-5-1",
+                  "label": "PARADROP",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    918,
+                    719,
+                    994,
+                    729
+                  ],
+                  "id": "preset-5-1-label",
+                  "label": "PARADROP",
+                  "measurement": "glyph-pixels",
+                  "parent": "preset-5-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    786,
+                    736,
+                    898,
+                    757
+                  ],
+                  "id": "preset-6-0",
+                  "label": "TRANSPORT",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    798,
+                    742,
+                    882,
+                    752
+                  ],
+                  "id": "preset-6-0-label",
+                  "label": "TRANSPORT",
+                  "measurement": "glyph-pixels",
+                  "parent": "preset-6-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    901,
+                    736,
+                    1013,
+                    757
+                  ],
+                  "id": "preset-6-1",
+                  "label": "AMPHIBIOUS",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    912,
+                    742,
+                    1000,
+                    752
+                  ],
+                  "id": "preset-6-1-label",
+                  "label": "AMPHIBIOUS",
+                  "measurement": "glyph-pixels",
+                  "parent": "preset-6-1",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "native": {
+              "draft": {
+                "ability_flags": 0,
+                "armor_id": 0,
+                "chassis_id": 0,
+                "custom_name": "",
+                "reactor_id": 1,
+                "slot": 64,
+                "weapon_id": 0
+              },
+              "picker": null,
+              "queue": {
+                "current": 1,
+                "waiting": []
+              }
+            },
+            "screen_after": "workshop",
+            "screen_before": "map",
+            "workshop_quote": {
+              "cost_minerals": 8,
+              "preview_name": "SCOUT INFANTRY",
+              "status": "DESIGNING NEW UNIT (SLOT #1)"
+            }
+          },
+          {
+            "control": {
+              "bounds": [
+                243,
+                489,
+                348,
+                509
+              ],
+              "id": "apply",
+              "label": "APPLY",
+              "measurement": "native-rect-and-paint",
+              "parent": "workshop",
+              "role": "button"
+            },
+            "id": "enter-apply",
+            "input": "hover",
+            "native": {
+              "draft": {
+                "ability_flags": 0,
+                "armor_id": 0,
+                "chassis_id": 0,
+                "custom_name": "",
+                "reactor_id": 1,
+                "slot": 64,
+                "weapon_id": 0
+              },
+              "picker": null,
+              "queue": {
+                "current": 1,
+                "waiting": []
+              }
+            },
+            "pointer_viewport_point": [
+              295,
+              499
+            ],
+            "screen_after": "workshop",
+            "screen_before": "workshop"
+          },
+          {
+            "control": {
+              "bounds": [
+                243,
+                489,
+                348,
+                509
+              ],
+              "id": "apply",
+              "label": "APPLY",
+              "measurement": "native-rect-and-paint",
+              "parent": "workshop",
+              "role": "button"
+            },
+            "id": "hold-apply",
+            "input": "idle",
+            "native": {
+              "draft": {
+                "ability_flags": 0,
+                "armor_id": 0,
+                "chassis_id": 0,
+                "custom_name": "",
+                "reactor_id": 1,
+                "slot": 64,
+                "weapon_id": 0
+              },
+              "picker": null,
+              "queue": {
+                "current": 1,
+                "waiting": []
+              }
+            },
+            "pointer_viewport_point": [
+              295,
+              499
+            ],
+            "screen_after": "workshop",
+            "screen_before": "workshop"
+          },
+          {
+            "control": {
+              "bounds": [
+                243,
+                489,
+                348,
+                509
+              ],
+              "id": "apply",
+              "label": "APPLY",
+              "measurement": "native-rect-and-paint",
+              "parent": "workshop",
+              "role": "button"
+            },
+            "id": "click-apply",
+            "input": "click",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    216,
+                    168,
+                    839,
+                    555
+                  ],
+                  "id": "workshop",
+                  "label": "Design Workshop",
+                  "measurement": "native-rect",
+                  "parent": null,
+                  "role": "window"
+                },
+                {
+                  "bounds": [
+                    243,
+                    172,
+                    348,
+                    263
+                  ],
+                  "id": "chassis",
+                  "label": "CHASSIS",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    243,
+                    266,
+                    348,
+                    357
+                  ],
+                  "id": "weapon-slot",
+                  "label": "WEAPON SLOT",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    243,
+                    360,
+                    348,
+                    451
+                  ],
+                  "id": "armor",
+                  "label": "ARMOR",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    675,
+                    172,
+                    780,
+                    263
+                  ],
+                  "id": "reactor",
+                  "label": "REACTOR",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    675,
+                    266,
+                    780,
+                    357
+                  ],
+                  "id": "ability-1",
+                  "label": "ABILITY 1",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    675,
+                    360,
+                    780,
+                    451
+                  ],
+                  "id": "ability-2",
+                  "label": "ABILITY 2",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    703,
+                    494,
+                    751,
+                    504
+                  ],
+                  "id": "retire-label",
+                  "label": "RETIRE",
+                  "measurement": "glyph-pixels",
+                  "parent": "retire",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    675,
+                    489,
+                    780,
+                    509
+                  ],
+                  "id": "retire",
+                  "label": "RETIRE",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    272,
+                    494,
+                    316,
+                    504
+                  ],
+                  "id": "apply-label",
+                  "label": "APPLY",
+                  "measurement": "glyph-pixels",
+                  "parent": "apply",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    243,
+                    489,
+                    348,
+                    509
+                  ],
+                  "id": "apply",
+                  "label": "APPLY",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    276,
+                    520,
+                    314,
+                    530
+                  ],
+                  "id": "done-label",
+                  "label": "DONE",
+                  "measurement": "glyph-pixels",
+                  "parent": "done",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    243,
+                    515,
+                    348,
+                    535
+                  ],
+                  "id": "done",
+                  "label": "DONE",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    374,
+                    520,
+                    432,
+                    530
+                  ],
+                  "id": "rename-label",
+                  "label": "RENAME",
+                  "measurement": "glyph-pixels",
+                  "parent": "rename",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    351,
+                    515,
+                    456,
+                    535
+                  ],
+                  "id": "rename",
+                  "label": "RENAME",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    474,
+                    520,
+                    547,
+                    530
+                  ],
+                  "id": "obsolete-label",
+                  "label": "OBSOLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": "obsolete",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    459,
+                    515,
+                    564,
+                    535
+                  ],
+                  "id": "obsolete",
+                  "label": "OBSOLETE",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    586,
+                    520,
+                    652,
+                    530
+                  ],
+                  "id": "upgrade-label",
+                  "label": "UPGRADE",
+                  "measurement": "glyph-pixels",
+                  "parent": "upgrade",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    567,
+                    515,
+                    672,
+                    535
+                  ],
+                  "id": "upgrade",
+                  "label": "UPGRADE",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    699,
+                    520,
+                    754,
+                    530
+                  ],
+                  "id": "cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cancel",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    675,
+                    515,
+                    780,
+                    535
+                  ],
+                  "id": "cancel",
+                  "label": "CANCEL",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    448,
+                    209,
+                    574,
+                    221
+                  ],
+                  "id": "draft-name",
+                  "label": "SCOUT PATROL",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    486,
+                    229,
+                    536,
+                    238
+                  ],
+                  "id": "draft-cost",
+                  "label": "COST: &",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    492,
+                    426,
+                    528,
+                    438
+                  ],
+                  "id": "draft-stats",
+                  "label": "1-1-1",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    422,
+                    592,
+                    602,
+                    604
+                  ],
+                  "id": "workshop-caption",
+                  "label": "DESIGN WORKSHOP",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    408,
+                    654,
+                    617,
+                    666
+                  ],
+                  "id": "draft-status",
+                  "label": "EXAMINING BASIC UNIT",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    13,
+                    712,
+                    24,
+                    749
+                  ],
+                  "id": "roster-scroll-left",
+                  "label": null,
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    748,
+                    712,
+                    759,
+                    750
+                  ],
+                  "id": "roster-scroll-right",
+                  "label": null,
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    27,
+                    706,
+                    97,
+                    756
+                  ],
+                  "id": "roster-0",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "occupied": false,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    36,
+                    709,
+                    87,
+                    727
+                  ],
+                  "id": "roster-0-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    99,
+                    706,
+                    169,
+                    756
+                  ],
+                  "id": "roster-1",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "occupied": false,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    108,
+                    709,
+                    159,
+                    727
+                  ],
+                  "id": "roster-1-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    171,
+                    706,
+                    241,
+                    756
+                  ],
+                  "id": "roster-2",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "occupied": false,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    180,
+                    709,
+                    231,
+                    727
+                  ],
+                  "id": "roster-2-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-2",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    266,
+                    745,
+                    289,
+                    752
+                  ],
+                  "id": "roster-3-stats",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-3",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    243,
+                    706,
+                    313,
+                    756
+                  ],
+                  "id": "roster-3",
+                  "label": "* COLONY",
+                  "measurement": "painted-frame",
+                  "occupied": true,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    248,
+                    710,
+                    288,
+                    719
+                  ],
+                  "id": "roster-3-label",
+                  "label": "* COLONY",
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-3",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    338,
+                    745,
+                    361,
+                    752
+                  ],
+                  "id": "roster-4-stats",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-4",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    315,
+                    706,
+                    385,
+                    756
+                  ],
+                  "id": "roster-4",
+                  "label": "* FORMERS",
+                  "measurement": "painted-frame",
+                  "occupied": true,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    320,
+                    710,
+                    364,
+                    717
+                  ],
+                  "id": "roster-4-label",
+                  "label": "* FORMERS",
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-4",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    411,
+                    745,
+                    433,
+                    752
+                  ],
+                  "id": "roster-5-stats",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-5",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    387,
+                    706,
+                    457,
+                    756
+                  ],
+                  "id": "roster-5",
+                  "label": "* SCOUT",
+                  "measurement": "painted-frame",
+                  "occupied": true,
+                  "parent": null,
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    392,
+                    710,
+                    427,
+                    717
+                  ],
+                  "id": "roster-5-label",
+                  "label": "* SCOUT",
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-5",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    459,
+                    706,
+                    529,
+                    756
+                  ],
+                  "id": "roster-6",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "occupied": false,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    462,
+                    709,
+                    526,
+                    718
+                  ],
+                  "id": "roster-6-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-6",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    531,
+                    706,
+                    601,
+                    756
+                  ],
+                  "id": "roster-7",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "occupied": false,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    534,
+                    709,
+                    598,
+                    718
+                  ],
+                  "id": "roster-7-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-7",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    603,
+                    706,
+                    673,
+                    756
+                  ],
+                  "id": "roster-8",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "occupied": false,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    606,
+                    709,
+                    670,
+                    718
+                  ],
+                  "id": "roster-8-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-8",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    675,
+                    706,
+                    745,
+                    756
+                  ],
+                  "id": "roster-9",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "occupied": false,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    678,
+                    709,
+                    742,
+                    718
+                  ],
+                  "id": "roster-9-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-9",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    786,
+                    598,
+                    898,
+                    619
+                  ],
+                  "id": "preset-0-0",
+                  "label": "GARRISON",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    805,
+                    604,
+                    877,
+                    614
+                  ],
+                  "id": "preset-0-0-label",
+                  "label": "GARRISON",
+                  "measurement": "glyph-pixels",
+                  "parent": "preset-0-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    901,
+                    598,
+                    1013,
+                    619
+                  ],
+                  "id": "preset-0-1",
+                  "label": "AIR ASSAULT",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    910,
+                    604,
+                    999,
+                    614
+                  ],
+                  "id": "preset-0-1-label",
+                  "label": "AIR ASSAULT",
+                  "measurement": "glyph-pixels",
+                  "parent": "preset-0-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    786,
+                    621,
+                    898,
+                    642
+                  ],
+                  "id": "preset-1-0",
+                  "label": "INFANTRY",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    807,
+                    627,
+                    875,
+                    637
+                  ],
+                  "id": "preset-1-0-label",
+                  "label": "INFANTRY",
+                  "measurement": "glyph-pixels",
+                  "parent": "preset-1-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    901,
+                    621,
+                    1013,
+                    642
+                  ],
+                  "id": "preset-1-1",
+                  "label": "AIR DEFENSE",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    910,
+                    627,
+                    1001,
+                    637
+                  ],
+                  "id": "preset-1-1-label",
+                  "label": "AIR DEFENSE",
+                  "measurement": "glyph-pixels",
+                  "parent": "preset-1-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    786,
+                    644,
+                    898,
+                    665
+                  ],
+                  "id": "preset-2-0",
+                  "label": "ARTILLERY",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    802,
+                    650,
+                    877,
+                    660
+                  ],
+                  "id": "preset-2-0-label",
+                  "label": "ARTILLERY",
+                  "measurement": "glyph-pixels",
+                  "parent": "preset-2-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    901,
+                    644,
+                    1013,
+                    665
+                  ],
+                  "id": "preset-2-1",
+                  "label": "CHOPPER",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    924,
+                    650,
+                    990,
+                    660
+                  ],
+                  "id": "preset-2-1-label",
+                  "label": "CHOPPER",
+                  "measurement": "glyph-pixels",
+                  "parent": "preset-2-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    786,
+                    667,
+                    898,
+                    688
+                  ],
+                  "id": "preset-3-0",
+                  "label": "TANK",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    822,
+                    673,
+                    858,
+                    683
+                  ],
+                  "id": "preset-3-0-label",
+                  "label": "TANK",
+                  "measurement": "glyph-pixels",
+                  "parent": "preset-3-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    901,
+                    667,
+                    1013,
+                    688
+                  ],
+                  "id": "preset-3-1",
+                  "label": "MISSILE",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    930,
+                    673,
+                    984,
+                    683
+                  ],
+                  "id": "preset-3-1-label",
+                  "label": "MISSILE",
+                  "measurement": "glyph-pixels",
+                  "parent": "preset-3-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    786,
+                    690,
+                    898,
+                    711
+                  ],
+                  "id": "preset-4-0",
+                  "label": "SCOUT",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    817,
+                    696,
+                    865,
+                    706
+                  ],
+                  "id": "preset-4-0-label",
+                  "label": "SCOUT",
+                  "measurement": "glyph-pixels",
+                  "parent": "preset-4-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    901,
+                    690,
+                    1013,
+                    711
+                  ],
+                  "id": "preset-4-1",
+                  "label": "BUSTER",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    929,
+                    696,
+                    983,
+                    706
+                  ],
+                  "id": "preset-4-1-label",
+                  "label": "BUSTER",
+                  "measurement": "glyph-pixels",
+                  "parent": "preset-4-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    786,
+                    713,
+                    898,
+                    734
+                  ],
+                  "id": "preset-5-0",
+                  "label": "NAVAL",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    819,
+                    719,
+                    863,
+                    729
+                  ],
+                  "id": "preset-5-0-label",
+                  "label": "NAVAL",
+                  "measurement": "glyph-pixels",
+                  "parent": "preset-5-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    901,
+                    713,
+                    1013,
+                    734
+                  ],
+                  "id": "preset-5-1",
+                  "label": "PARADROP",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    918,
+                    719,
+                    994,
+                    729
+                  ],
+                  "id": "preset-5-1-label",
+                  "label": "PARADROP",
+                  "measurement": "glyph-pixels",
+                  "parent": "preset-5-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    786,
+                    736,
+                    898,
+                    757
+                  ],
+                  "id": "preset-6-0",
+                  "label": "TRANSPORT",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    798,
+                    742,
+                    882,
+                    752
+                  ],
+                  "id": "preset-6-0-label",
+                  "label": "TRANSPORT",
+                  "measurement": "glyph-pixels",
+                  "parent": "preset-6-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    901,
+                    736,
+                    1013,
+                    757
+                  ],
+                  "id": "preset-6-1",
+                  "label": "AMPHIBIOUS",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    912,
+                    742,
+                    1000,
+                    752
+                  ],
+                  "id": "preset-6-1-label",
+                  "label": "AMPHIBIOUS",
+                  "measurement": "glyph-pixels",
+                  "parent": "preset-6-1",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "native": {
+              "draft": {
+                "ability_flags": 0,
+                "armor_id": 0,
+                "chassis_id": 0,
+                "custom_name": "",
+                "reactor_id": 1,
+                "slot": 2,
+                "weapon_id": 0
+              },
+              "picker": null,
+              "queue": {
+                "current": 1,
+                "waiting": []
+              }
+            },
+            "pointer_viewport_point": [
+              295,
+              499
+            ],
+            "screen_after": "workshop",
+            "screen_before": "workshop",
+            "workshop_quote": {
+              "cost_minerals": 8,
+              "preview_name": "SCOUT PATROL",
+              "status": "EXAMINING BASIC UNIT"
+            }
+          },
+          {
+            "control": {
+              "bounds": [
+                243,
+                515,
+                348,
+                535
+              ],
+              "id": "done",
+              "label": "DONE",
+              "measurement": "native-rect-and-paint",
+              "parent": "workshop",
+              "role": "button"
+            },
+            "id": "enter-done",
+            "input": "hover",
+            "native": {
+              "draft": {
+                "ability_flags": 0,
+                "armor_id": 0,
+                "chassis_id": 0,
+                "custom_name": "",
+                "reactor_id": 1,
+                "slot": 2,
+                "weapon_id": 0
+              },
+              "picker": null,
+              "queue": {
+                "current": 1,
+                "waiting": []
+              }
+            },
+            "pointer_viewport_point": [
+              295,
+              525
+            ],
+            "screen_after": "workshop",
+            "screen_before": "workshop"
+          },
+          {
+            "control": {
+              "bounds": [
+                243,
+                515,
+                348,
+                535
+              ],
+              "id": "done",
+              "label": "DONE",
+              "measurement": "native-rect-and-paint",
+              "parent": "workshop",
+              "role": "button"
+            },
+            "id": "hold-done",
+            "input": "idle",
+            "native": {
+              "draft": {
+                "ability_flags": 0,
+                "armor_id": 0,
+                "chassis_id": 0,
+                "custom_name": "",
+                "reactor_id": 1,
+                "slot": 2,
+                "weapon_id": 0
+              },
+              "picker": null,
+              "queue": {
+                "current": 1,
+                "waiting": []
+              }
+            },
+            "pointer_viewport_point": [
+              295,
+              525
+            ],
+            "screen_after": "workshop",
+            "screen_before": "workshop"
+          },
+          {
+            "control": {
+              "bounds": [
+                243,
+                515,
+                348,
+                535
+              ],
+              "id": "done",
+              "label": "DONE",
+              "measurement": "native-rect-and-paint",
+              "parent": "workshop",
+              "role": "button"
+            },
+            "id": "click-done",
+            "input": "click",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    488,
+                    331,
+                    569,
+                    342
+                  ],
+                  "id": "map-city",
+                  "label": "GAIA'S LANDING",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    790,
+                    579,
+                    1007,
+                    595
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "native": {
+              "draft": null,
+              "picker": null,
+              "queue": {
+                "current": 1,
+                "waiting": []
+              }
+            },
+            "pointer_viewport_point": [
+              295,
+              525
+            ],
+            "screen_after": "map",
+            "screen_before": "workshop",
+            "workshop_quote": null
+          },
+          {
+            "id": "reopen-workshop",
+            "input": "u",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    216,
+                    168,
+                    839,
+                    555
+                  ],
+                  "id": "workshop",
+                  "label": "Design Workshop",
+                  "measurement": "native-rect",
+                  "parent": null,
+                  "role": "window"
+                },
+                {
+                  "bounds": [
+                    243,
+                    172,
+                    348,
+                    263
+                  ],
+                  "id": "chassis",
+                  "label": "CHASSIS",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    243,
+                    266,
+                    348,
+                    357
+                  ],
+                  "id": "weapon-slot",
+                  "label": "WEAPON SLOT",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    243,
+                    360,
+                    348,
+                    451
+                  ],
+                  "id": "armor",
+                  "label": "ARMOR",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    675,
+                    172,
+                    780,
+                    263
+                  ],
+                  "id": "reactor",
+                  "label": "REACTOR",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    675,
+                    266,
+                    780,
+                    357
+                  ],
+                  "id": "ability-1",
+                  "label": "ABILITY 1",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    675,
+                    360,
+                    780,
+                    451
+                  ],
+                  "id": "ability-2",
+                  "label": "ABILITY 2",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    703,
+                    494,
+                    751,
+                    504
+                  ],
+                  "id": "retire-label",
+                  "label": "RETIRE",
+                  "measurement": "glyph-pixels",
+                  "parent": "retire",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    675,
+                    489,
+                    780,
+                    509
+                  ],
+                  "id": "retire",
+                  "label": "RETIRE",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    272,
+                    494,
+                    316,
+                    504
+                  ],
+                  "id": "apply-label",
+                  "label": "APPLY",
+                  "measurement": "glyph-pixels",
+                  "parent": "apply",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    243,
+                    489,
+                    348,
+                    509
+                  ],
+                  "id": "apply",
+                  "label": "APPLY",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    276,
+                    520,
+                    314,
+                    530
+                  ],
+                  "id": "done-label",
+                  "label": "DONE",
+                  "measurement": "glyph-pixels",
+                  "parent": "done",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    243,
+                    515,
+                    348,
+                    535
+                  ],
+                  "id": "done",
+                  "label": "DONE",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    374,
+                    520,
+                    432,
+                    530
+                  ],
+                  "id": "rename-label",
+                  "label": "RENAME",
+                  "measurement": "glyph-pixels",
+                  "parent": "rename",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    351,
+                    515,
+                    456,
+                    535
+                  ],
+                  "id": "rename",
+                  "label": "RENAME",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    474,
+                    520,
+                    547,
+                    530
+                  ],
+                  "id": "obsolete-label",
+                  "label": "OBSOLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": "obsolete",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    459,
+                    515,
+                    564,
+                    535
+                  ],
+                  "id": "obsolete",
+                  "label": "OBSOLETE",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    586,
+                    520,
+                    652,
+                    530
+                  ],
+                  "id": "upgrade-label",
+                  "label": "UPGRADE",
+                  "measurement": "glyph-pixels",
+                  "parent": "upgrade",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    567,
+                    515,
+                    672,
+                    535
+                  ],
+                  "id": "upgrade",
+                  "label": "UPGRADE",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    699,
+                    520,
+                    754,
+                    530
+                  ],
+                  "id": "cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cancel",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    675,
+                    515,
+                    780,
+                    535
+                  ],
+                  "id": "cancel",
+                  "label": "CANCEL",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    440,
+                    209,
+                    581,
+                    221
+                  ],
+                  "id": "draft-name",
+                  "label": "SCOUT INFANTRY",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    486,
+                    229,
+                    536,
+                    238
+                  ],
+                  "id": "draft-cost",
+                  "label": "COST: &",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    492,
+                    426,
+                    528,
+                    438
+                  ],
+                  "id": "draft-stats",
+                  "label": "1-1-1",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    422,
+                    592,
+                    602,
+                    604
+                  ],
+                  "id": "workshop-caption",
+                  "label": "DESIGN WORKSHOP",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    371,
+                    653,
+                    654,
+                    670
+                  ],
+                  "id": "draft-status",
+                  "label": "DESIGNING NEW UNIT (SLOT #1)",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    13,
+                    712,
+                    24,
+                    749
+                  ],
+                  "id": "roster-scroll-left",
+                  "label": null,
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    748,
+                    712,
+                    759,
+                    750
+                  ],
+                  "id": "roster-scroll-right",
+                  "label": null,
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    27,
+                    706,
+                    97,
+                    756
+                  ],
+                  "id": "roster-0",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "occupied": false,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    36,
+                    709,
+                    87,
+                    727
+                  ],
+                  "id": "roster-0-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    99,
+                    706,
+                    169,
+                    756
+                  ],
+                  "id": "roster-1",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "occupied": false,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    108,
+                    709,
+                    159,
+                    727
+                  ],
+                  "id": "roster-1-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    194,
+                    745,
+                    217,
+                    752
+                  ],
+                  "id": "roster-2-stats",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-2",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    171,
+                    706,
+                    241,
+                    756
+                  ],
+                  "id": "roster-2",
+                  "label": "* COLONY",
+                  "measurement": "painted-frame",
+                  "occupied": true,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    176,
+                    710,
+                    216,
+                    719
+                  ],
+                  "id": "roster-2-label",
+                  "label": "* COLONY",
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-2",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    266,
+                    745,
+                    289,
+                    752
+                  ],
+                  "id": "roster-3-stats",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-3",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    243,
+                    706,
+                    313,
+                    756
+                  ],
+                  "id": "roster-3",
+                  "label": "* FORMERS",
+                  "measurement": "painted-frame",
+                  "occupied": true,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    248,
+                    710,
+                    292,
+                    717
+                  ],
+                  "id": "roster-3-label",
+                  "label": "* FORMERS",
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-3",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    339,
+                    745,
+                    361,
+                    752
+                  ],
+                  "id": "roster-4-stats",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-4",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    315,
+                    706,
+                    385,
+                    756
+                  ],
+                  "id": "roster-4",
+                  "label": "* SCOUT",
+                  "measurement": "painted-frame",
+                  "occupied": true,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    320,
+                    710,
+                    355,
+                    717
+                  ],
+                  "id": "roster-4-label",
+                  "label": "* SCOUT",
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-4",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    387,
+                    706,
+                    457,
+                    756
+                  ],
+                  "id": "roster-5",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "occupied": false,
+                  "parent": null,
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    390,
+                    709,
+                    454,
+                    718
+                  ],
+                  "id": "roster-5-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-5",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    459,
+                    706,
+                    529,
+                    756
+                  ],
+                  "id": "roster-6",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "occupied": false,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    462,
+                    709,
+                    526,
+                    718
+                  ],
+                  "id": "roster-6-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-6",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    531,
+                    706,
+                    601,
+                    756
+                  ],
+                  "id": "roster-7",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "occupied": false,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    534,
+                    709,
+                    598,
+                    718
+                  ],
+                  "id": "roster-7-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-7",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    603,
+                    706,
+                    673,
+                    756
+                  ],
+                  "id": "roster-8",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "occupied": false,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    606,
+                    709,
+                    670,
+                    718
+                  ],
+                  "id": "roster-8-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-8",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    675,
+                    706,
+                    745,
+                    756
+                  ],
+                  "id": "roster-9",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "occupied": false,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    678,
+                    709,
+                    742,
+                    718
+                  ],
+                  "id": "roster-9-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-9",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    786,
+                    598,
+                    898,
+                    619
+                  ],
+                  "id": "preset-0-0",
+                  "label": "GARRISON",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    805,
+                    604,
+                    877,
+                    614
+                  ],
+                  "id": "preset-0-0-label",
+                  "label": "GARRISON",
+                  "measurement": "glyph-pixels",
+                  "parent": "preset-0-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    901,
+                    598,
+                    1013,
+                    619
+                  ],
+                  "id": "preset-0-1",
+                  "label": "AIR ASSAULT",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    910,
+                    604,
+                    999,
+                    614
+                  ],
+                  "id": "preset-0-1-label",
+                  "label": "AIR ASSAULT",
+                  "measurement": "glyph-pixels",
+                  "parent": "preset-0-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    786,
+                    621,
+                    898,
+                    642
+                  ],
+                  "id": "preset-1-0",
+                  "label": "INFANTRY",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    807,
+                    627,
+                    875,
+                    637
+                  ],
+                  "id": "preset-1-0-label",
+                  "label": "INFANTRY",
+                  "measurement": "glyph-pixels",
+                  "parent": "preset-1-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    901,
+                    621,
+                    1013,
+                    642
+                  ],
+                  "id": "preset-1-1",
+                  "label": "AIR DEFENSE",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    910,
+                    627,
+                    1001,
+                    637
+                  ],
+                  "id": "preset-1-1-label",
+                  "label": "AIR DEFENSE",
+                  "measurement": "glyph-pixels",
+                  "parent": "preset-1-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    786,
+                    644,
+                    898,
+                    665
+                  ],
+                  "id": "preset-2-0",
+                  "label": "ARTILLERY",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    802,
+                    650,
+                    877,
+                    660
+                  ],
+                  "id": "preset-2-0-label",
+                  "label": "ARTILLERY",
+                  "measurement": "glyph-pixels",
+                  "parent": "preset-2-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    901,
+                    644,
+                    1013,
+                    665
+                  ],
+                  "id": "preset-2-1",
+                  "label": "CHOPPER",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    924,
+                    650,
+                    990,
+                    660
+                  ],
+                  "id": "preset-2-1-label",
+                  "label": "CHOPPER",
+                  "measurement": "glyph-pixels",
+                  "parent": "preset-2-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    786,
+                    667,
+                    898,
+                    688
+                  ],
+                  "id": "preset-3-0",
+                  "label": "TANK",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    822,
+                    673,
+                    858,
+                    683
+                  ],
+                  "id": "preset-3-0-label",
+                  "label": "TANK",
+                  "measurement": "glyph-pixels",
+                  "parent": "preset-3-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    901,
+                    667,
+                    1013,
+                    688
+                  ],
+                  "id": "preset-3-1",
+                  "label": "MISSILE",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    930,
+                    673,
+                    984,
+                    683
+                  ],
+                  "id": "preset-3-1-label",
+                  "label": "MISSILE",
+                  "measurement": "glyph-pixels",
+                  "parent": "preset-3-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    786,
+                    690,
+                    898,
+                    711
+                  ],
+                  "id": "preset-4-0",
+                  "label": "SCOUT",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    817,
+                    696,
+                    865,
+                    706
+                  ],
+                  "id": "preset-4-0-label",
+                  "label": "SCOUT",
+                  "measurement": "glyph-pixels",
+                  "parent": "preset-4-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    901,
+                    690,
+                    1013,
+                    711
+                  ],
+                  "id": "preset-4-1",
+                  "label": "BUSTER",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    929,
+                    696,
+                    983,
+                    706
+                  ],
+                  "id": "preset-4-1-label",
+                  "label": "BUSTER",
+                  "measurement": "glyph-pixels",
+                  "parent": "preset-4-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    786,
+                    713,
+                    898,
+                    734
+                  ],
+                  "id": "preset-5-0",
+                  "label": "NAVAL",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    819,
+                    719,
+                    863,
+                    729
+                  ],
+                  "id": "preset-5-0-label",
+                  "label": "NAVAL",
+                  "measurement": "glyph-pixels",
+                  "parent": "preset-5-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    901,
+                    713,
+                    1013,
+                    734
+                  ],
+                  "id": "preset-5-1",
+                  "label": "PARADROP",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    918,
+                    719,
+                    994,
+                    729
+                  ],
+                  "id": "preset-5-1-label",
+                  "label": "PARADROP",
+                  "measurement": "glyph-pixels",
+                  "parent": "preset-5-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    786,
+                    736,
+                    898,
+                    757
+                  ],
+                  "id": "preset-6-0",
+                  "label": "TRANSPORT",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    798,
+                    742,
+                    882,
+                    752
+                  ],
+                  "id": "preset-6-0-label",
+                  "label": "TRANSPORT",
+                  "measurement": "glyph-pixels",
+                  "parent": "preset-6-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    901,
+                    736,
+                    1013,
+                    757
+                  ],
+                  "id": "preset-6-1",
+                  "label": "AMPHIBIOUS",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    912,
+                    742,
+                    1000,
+                    752
+                  ],
+                  "id": "preset-6-1-label",
+                  "label": "AMPHIBIOUS",
+                  "measurement": "glyph-pixels",
+                  "parent": "preset-6-1",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "native": {
+              "draft": {
+                "ability_flags": 0,
+                "armor_id": 0,
+                "chassis_id": 0,
+                "custom_name": "",
+                "reactor_id": 1,
+                "slot": 64,
+                "weapon_id": 0
+              },
+              "picker": null,
+              "queue": {
+                "current": 1,
+                "waiting": []
+              }
+            },
+            "screen_after": "workshop",
+            "screen_before": "map",
+            "workshop_quote": {
+              "cost_minerals": 8,
+              "preview_name": "SCOUT INFANTRY",
+              "status": "DESIGNING NEW UNIT (SLOT #1)"
+            }
+          },
+          {
+            "control": {
+              "bounds": [
+                675,
+                515,
+                780,
+                535
+              ],
+              "id": "cancel",
+              "label": "CANCEL",
+              "measurement": "native-rect-and-paint",
+              "parent": "workshop",
+              "role": "button"
+            },
+            "id": "enter-cancel",
+            "input": "hover",
+            "native": {
+              "draft": {
+                "ability_flags": 0,
+                "armor_id": 0,
+                "chassis_id": 0,
+                "custom_name": "",
+                "reactor_id": 1,
+                "slot": 64,
+                "weapon_id": 0
+              },
+              "picker": null,
+              "queue": {
+                "current": 1,
+                "waiting": []
+              }
+            },
+            "pointer_viewport_point": [
+              727,
+              525
+            ],
+            "screen_after": "workshop",
+            "screen_before": "workshop"
+          },
+          {
+            "control": {
+              "bounds": [
+                675,
+                515,
+                780,
+                535
+              ],
+              "id": "cancel",
+              "label": "CANCEL",
+              "measurement": "native-rect-and-paint",
+              "parent": "workshop",
+              "role": "button"
+            },
+            "id": "hold-cancel",
+            "input": "idle",
+            "native": {
+              "draft": {
+                "ability_flags": 0,
+                "armor_id": 0,
+                "chassis_id": 0,
+                "custom_name": "",
+                "reactor_id": 1,
+                "slot": 64,
+                "weapon_id": 0
+              },
+              "picker": null,
+              "queue": {
+                "current": 1,
+                "waiting": []
+              }
+            },
+            "pointer_viewport_point": [
+              727,
+              525
+            ],
+            "screen_after": "workshop",
+            "screen_before": "workshop"
+          },
+          {
+            "control": {
+              "bounds": [
+                675,
+                515,
+                780,
+                535
+              ],
+              "id": "cancel",
+              "label": "CANCEL",
+              "measurement": "native-rect-and-paint",
+              "parent": "workshop",
+              "role": "button"
+            },
+            "id": "click-cancel",
+            "input": "click",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    488,
+                    331,
+                    569,
+                    342
+                  ],
+                  "id": "map-city",
+                  "label": "GAIA'S LANDING",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    790,
+                    579,
+                    1007,
+                    595
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "native": {
+              "draft": null,
+              "picker": null,
+              "queue": {
+                "current": 1,
+                "waiting": []
+              }
+            },
+            "pointer_viewport_point": [
+              727,
+              525
+            ],
+            "screen_after": "map",
+            "screen_before": "workshop",
+            "workshop_quote": null
+          }
+        ],
+        "world": {
+          "bases": [
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 1,
+              "population": 1,
+              "project_id": 1,
+              "raw_minerals": 9,
+              "raw_nutrients": 0,
+              "runtime_id": 0,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 19,
+              "y": 67
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 2,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 1,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 1,
+              "y": 3
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 3,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 2,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 12,
+              "y": 8
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 4,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 3,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 37,
+              "y": 53
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 5,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 4,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 32,
+              "y": 20
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 6,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 5,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 9,
+              "y": 13
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 7,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 6,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 14,
+              "y": 60
+            }
+          ],
+          "map": {
+            "height": 80,
+            "width": 40
+          },
+          "players": [
+            {
+              "alive": true,
+              "faction_filename": "GAIANS",
+              "id": 1,
+              "identity": {
+                "adjective": "Gaian",
+                "formal_name": "Gaia's Stepdaughters",
+                "leader_description": "beautiful",
+                "leader_name": "Deirdre",
+                "leader_title": "Lady",
+                "noun": "Gaians"
+              },
+              "is_human": true,
+              "owned_tech_ids": [
+                6
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "HIVE",
+              "id": 2,
+              "identity": {
+                "adjective": "Hive",
+                "formal_name": "Human Hive",
+                "leader_description": "ruthless",
+                "leader_name": "Yang",
+                "leader_title": "Chairman",
+                "noun": "Hive"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                43
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "UNIV",
+              "id": 3,
+              "identity": {
+                "adjective": "University",
+                "formal_name": "University of Planet",
+                "leader_description": "brilliant",
+                "leader_name": "Zakharov",
+                "leader_title": "Provost",
+                "noun": "University"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                2
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "MORGAN",
+              "id": 4,
+              "identity": {
+                "adjective": "Morganic",
+                "formal_name": "Morgan Industries",
+                "leader_description": "shrewd",
+                "leader_name": "Morgan",
+                "leader_title": "CEO",
+                "noun": "Morganites"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                1
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "SPARTANS",
+              "id": 5,
+              "identity": {
+                "adjective": "Spartan",
+                "formal_name": "Spartan Federation",
+                "leader_description": "vigilant",
+                "leader_name": "Santiago",
+                "leader_title": "Colonel",
+                "noun": "Spartans"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                5
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "BELIEVE",
+              "id": 6,
+              "identity": {
+                "adjective": "Believing",
+                "formal_name": "The Lord's Believers",
+                "leader_description": "pious",
+                "leader_name": "Miriam",
+                "leader_title": "Sister",
+                "noun": "Believers"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                4
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "PEACE",
+              "id": 7,
+              "identity": {
+                "adjective": "Peacekeeper",
+                "formal_name": "Peacekeeping Forces",
+                "leader_description": "humane",
+                "leader_name": "Lal",
+                "leader_title": "Brother",
+                "noun": "Peacekeepers"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                0
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            }
+          ],
+          "turn": 1,
+          "units": [
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 1,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 0,
+              "work": 0,
+              "x": 19,
+              "y": 67
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 2,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 1,
+              "work": 0,
+              "x": 1,
+              "y": 3
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 3,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 2,
+              "work": 0,
+              "x": 12,
+              "y": 8
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 4,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 3,
+              "work": 0,
+              "x": 37,
+              "y": 53
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 5,
+              "prototype_id": 320,
+              "prototype_name": "Scout Rover",
+              "runtime_id": 4,
+              "work": 0,
+              "x": 32,
+              "y": 20
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 6,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 5,
+              "work": 0,
+              "x": 9,
+              "y": 13
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 7,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 6,
+              "work": 0,
+              "x": 14,
+              "y": 60
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "e576b18392ad7d1e8de3d9b19690ed17fb423887072b78b633d04d684bfe9f43",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "ui.workshop_control_audio.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "map_sha256": "b561f828c7bb1108cb02732d2e9ffcfcc9e920f93e48356dcca7ec85e37c7628",
+    "name": "smacx-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "554c8d3b8b15834525060118de7ee4a0c535660db372598f6d5635d0f4b2284f",
+  "version": 1
+}
