@@ -3427,6 +3427,29 @@ view-cursor bounds at both positions.
 [Alien Crossfire compact Map zoom and pick](ui/crossfire-map-zoom.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-crossfire-map-zoom.json)
 
+The original compact Standard and Full Zoom route adds thirteen
+checkpoints, 642 viewport rectangles, thirteen native rectangles and
+69 location points. Standard In sets zoom 0, Standard Out sets -6,
+Full In sets 16 and Full Out sets -14. At Full Out, an 8×4 tile pitch
+produces a small centered grid and a four-pixel green square. The
+normal city name and unit highlight disappear. Standard In restores
+the original camera fields and both anchors. Each command keeps the
+parent menu open and the seven factions' observed state stays fixed.
+[Alien Crossfire compact zoom presets](ui/crossfire-map-zoom-presets.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-map-zoom-presets.json)
+
+The original Hive Crawler energy convoy adds seven checkpoints. A
+declared Solar Collector and energy bonus on the existing route
+produce a genuine energy convoy on (5,3). The original action returns
+with selector 2, corroborated through the human Convoy dialog.
+At MY2105 adjusted energy intake is four rather than the one observed
+in the earlier nutrient and mineral paths. The Hive treasury has
+thirteen credits and accumulated research three. The previous routes
+have eleven and two. The trace observes all seven factions and the
+painted Gaian HUD while the Crawler stays offscreen.
+[Original Hive Crawler energy convoy](state_trace/ai-crawler-energy-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-crawler-energy.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
