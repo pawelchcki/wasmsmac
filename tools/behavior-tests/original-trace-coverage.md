@@ -3609,6 +3609,17 @@ at MY2101. The original next year restores one ready move and has
 [Alien Crossfire compact individual Upgrade](ui/crossfire-individual-upgrade.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-crossfire-individual-upgrade.json)
 
+The original compact Secret Project confirmation adds 37
+checkpoints and 1,188 viewport rectangles. The location picker lists
+two status choices and all seven named cities. Two Down inputs
+move from Reset to Gaia's Landing. The measured OK assigns only The
+Weather Paradigm's slot to base 0 at (19,67). Facilities paints the
+project name. Reopening the project list shows Gaia's Landing while
+its location dialog still focuses Reset. Cancel and editor
+deactivation preserve the native assignment and the city label.
+[Alien Crossfire compact Secret Project confirmation](ui/crossfire-scenario-project-apply.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-scenario-project-apply.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

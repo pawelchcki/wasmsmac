@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "name": "Original Alien Crossfire compact Secret Project location assignment",
+  "cases": [
+    {
+      "id": "crossfire-scenario-project-apply-800",
+      "algorithm": "ui.crossfire_scenario_project_apply.v1",
+      "input": {
+        "viewport": [
+          800,
+          600
+        ],
+        "video_mode": 800,
+        "seed": 1,
+        "steps": [
+          {"id": "map", "view": "map", "flags": 0, "modal": 0},
+          {"id": "menu", "view": "menu", "flags": 0, "modal": 0, "input": {"control": "menu"}},
+          {"id": "scenario", "view": "scenario", "flags": 0, "modal": 1, "input": {"control": "scenario"}},
+          {"id": "warning-default", "view": "warning", "flags": 0, "modal": 1, "input": {"control": "activate"}},
+          {"id": "decline", "view": "menu", "flags": 0, "modal": 0, "input": {"key": "Return"}},
+          {"id": "scenario-again", "view": "scenario", "flags": 0, "modal": 1, "input": {"control": "scenario"}},
+          {"id": "warning-again", "view": "warning", "flags": 0, "modal": 1, "input": {"control": "activate"}},
+          {"id": "consent-focused", "view": "warning", "flags": 0, "modal": 1, "input": {"key": "Down"}, "selected": "yes"},
+          {"id": "editor-enabled", "view": "editor-menu", "flags": 224, "modal": 0, "input": {"control": "ok"}},
+          {"id": "editor-map", "view": "editor-map", "flags": 224, "modal": 0, "input": {"control": "menu"}},
+          {"id": "city-tutorial", "view": "city-tutorial", "flags": 224, "modal": 0, "input": {"key": "Return"}},
+          {"id": "editor-city", "view": "editor-city", "flags": 224, "modal": 0, "input": {"control": "tutorial-close"}},
+          {"id": "edit-base-menu", "view": "edit-base-menu", "flags": 224, "modal": 1, "input": {"control": "edit-base"}},
+          {"id": "minerals", "view": "minerals", "flags": 224, "modal": 1, "input": {"control": "edit-minerals"}},
+          {"id": "minerals-draft", "view": "minerals", "flags": 224, "modal": 1, "input": {"digits": "12"}, "value": 12},
+          {"id": "minerals-cancelled", "view": "editor-city", "flags": 224, "modal": 0, "input": {"control": "cancel"}},
+          {"id": "edit-base-reopen", "view": "edit-base-menu", "flags": 224, "modal": 1, "input": {"control": "edit-base"}},
+          {"id": "minerals-reread", "view": "minerals", "flags": 224, "modal": 1, "input": {"control": "edit-minerals"}},
+          {"id": "minerals-reread-cancelled", "view": "editor-city", "flags": 224, "modal": 0, "input": {"control": "cancel"}},
+          {"id": "edit-base-project", "view": "edit-base-menu", "flags": 224, "modal": 1, "input": {"control": "edit-base"}},
+          {"id": "project-picker", "view": "projects", "flags": 224, "modal": 1, "input": {"control": "edit-secret-projects"}, "selected": 0},
+          {"id": "project-one-down", "view": "projects", "flags": 224, "modal": 1, "input": {"key": "Down"}, "selected": 1},
+          {"id": "project-focused", "view": "projects", "flags": 224, "modal": 1, "input": {"key": "Down"}, "selected": 2},
+          {"id": "location-picker", "view": "location", "flags": 224, "modal": 1, "input": {"control": "ok"}, "assigned": false, "selected": 0},
+          {"id": "destroyed-focused", "view": "location", "flags": 224, "modal": 1, "input": {"key": "Down"}, "assigned": false, "selected": 1},
+          {"id": "gaia-focused", "view": "location", "flags": 224, "modal": 1, "input": {"key": "Down"}, "assigned": false, "selected": 2},
+          {"id": "project-assigned", "view": "editor-city", "flags": 224, "modal": 0, "input": {"control": "ok"}, "assigned": true},
+          {"id": "edit-base-after-assignment", "view": "edit-base-menu", "flags": 224, "modal": 1, "input": {"control": "edit-base"}, "assigned": true},
+          {"id": "project-after-reopen", "view": "assigned-picker", "flags": 224, "modal": 1, "input": {"control": "edit-secret-projects"}, "assigned": true, "selected": 0},
+          {"id": "reopen-focus-1", "view": "assigned-picker", "flags": 224, "modal": 1, "input": {"key": "Down"}, "assigned": true, "selected": 1},
+          {"id": "reopen-focus-2", "view": "assigned-picker", "flags": 224, "modal": 1, "input": {"key": "Down"}, "assigned": true, "selected": 2},
+          {"id": "location-after-assignment", "view": "location", "flags": 224, "modal": 1, "input": {"control": "ok"}, "assigned": true, "selected": 0},
+          {"id": "location-cancelled", "view": "editor-city", "flags": 224, "modal": 0, "input": {"control": "cancel"}, "assigned": true},
+          {"id": "editor-map-after", "view": "editor-map", "flags": 224, "modal": 0, "input": {"control": "city-ok"}, "assigned": true},
+          {"id": "deactivated", "view": "disabled-map", "flags": 32, "modal": 0, "input": {"key": "ctrl+k"}, "assigned": true},
+          {"id": "city-reopened", "view": "city-disabled", "flags": 32, "modal": 0, "input": {"key": "Return"}, "assigned": true},
+          {"id": "map-restored", "view": "disabled-map", "flags": 32, "modal": 0, "input": {"control": "city-ok"}, "assigned": true}
+        ]
+      }
+    }
+  ]
+}
