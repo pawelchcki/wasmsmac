@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "name": "Original Alien Crossfire compact named Laser draft with Workshop Cancel and Done",
+  "cases": [
+    {
+      "id": "crossfire-workshop-named-done-cancel-800",
+      "algorithm": "ui.crossfire_workshop_named_done_cancel.v1",
+      "input": {
+        "fixture": {"viewport": [800, 600], "video_mode": 800, "seed": 1, "pointer_park": [20, 20]},
+        "prefix_through": "laser",
+        "name": "Ray Scout",
+        "steps": [
+          {"id": "cancel-editor", "view": "selected", "action": [283, 357], "draft": [66, 1, false], "published": false},
+          {"id": "cancel-typed", "view": "typed", "action": "type-name", "draft": [66, 1, false], "published": false},
+          {"id": "cancel-named", "view": "workshop", "action": [286, 332], "draft": [66, 1, true], "name": "RAY SCOUT", "published": false},
+          {"id": "cancel-workshop", "view": "map", "action": [617, 358], "published": false},
+          {"id": "cancel-city-tour", "view": "city-tour", "action": "Return", "published": false},
+          {"id": "cancel-city", "view": "city", "action": [326, 567], "name": "COLONY POD", "published": false},
+          {"id": "cancel-offers", "view": "picker", "action": [189, 555], "selected": 3, "published": false},
+          {"id": "cancel-close-change", "view": "city", "action": "Escape", "name": "COLONY POD", "published": false},
+          {"id": "cancel-close-city", "view": "map", "action": [499, 362], "published": false},
+          {"id": "done-workshop", "view": "workshop", "action": "u", "draft": [66, 0, false], "name": "SCOUT INFANTRY", "published": false},
+          {"id": "done-weapon", "view": "weapon", "action": [184, 139], "draft": [66, 0, false], "published": false},
+          {"id": "done-laser", "view": "workshop", "action": [288, 51], "draft": [66, 1, false], "name": "LASER INFANTRY", "published": false},
+          {"id": "done-editor", "view": "selected", "action": [283, 357], "draft": [66, 1, false], "published": false},
+          {"id": "done-typed", "view": "typed", "action": "type-name", "draft": [66, 1, false], "published": false},
+          {"id": "done-named", "view": "workshop", "action": [286, 332], "draft": [66, 1, true], "name": "RAY SCOUT", "published": false},
+          {"id": "publish", "view": "map", "action": [177, 357], "published": true},
+          {"id": "published-city", "view": "city", "action": "Return", "name": "COLONY POD", "published": true},
+          {"id": "published-offers", "view": "picker", "action": [189, 555], "selected": 4, "published": true},
+          {"id": "published-focus", "view": "picker", "action": [100, 49], "selected": 0, "published": true},
+          {"id": "published-close-change", "view": "city", "action": "Escape", "name": "COLONY POD", "published": true},
+          {"id": "published-close-city", "view": "map", "action": [499, 362], "published": true},
+          {"id": "published-roster", "view": "workshop", "action": "u", "draft": [67, 0, false], "name": "SCOUT INFANTRY", "roster_column": 4, "published": true},
+          {"id": "published-select-roster", "view": "workshop", "action": [246, 560], "draft": [66, 1, true], "name": "RAY SCOUT", "roster_column": 4, "published": true},
+          {"id": "published-finish", "view": "map", "action": [617, 358], "published": true}
+        ]
+      }
+    }
+  ]
+}
