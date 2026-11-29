@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "name": "Original Workshop Copter chassis, ability reset, and city production",
+  "cases": [
+    {
+      "id": "workshop-copter-drops-land-ability-and-commits-trained-design",
+      "algorithm": "ui.workshop_copter.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS", "difficulty": "Citizen", "map": "flat-arid-40-by-80",
+          "seed": 1, "viewport": [1024, 768],
+          "added_starting_technologies": ["DocAir", "MindMac", "Integ"]
+        },
+        "steps": [
+          {"id": "native-ready", "view": "map", "input": null},
+          {"id": "open-workshop", "view": "workshop", "input": "u", "draft": "drop"},
+          {"id": "open-chassis", "view": "chassis", "input": [295, 215], "target": "chassis", "draft": "drop", "focus": "cell-0-0"},
+          {"id": "choose-copter", "view": "workshop", "input": [402, 312], "target": "cell-1-1", "draft": "copter"},
+          {"id": "copter-ability", "view": "ability", "input": [727, 309], "target": "ability-1", "draft": "copter", "focus": 0},
+          {"id": "cancel-copter-ability", "view": "workshop", "input": "Escape", "draft": "copter"},
+          {"id": "copter-chassis", "view": "chassis", "input": [295, 215], "target": "chassis", "draft": "copter", "focus": "cell-1-1"},
+          {"id": "hover-needlejet", "view": "chassis", "input": ["move", 295, 312], "target": "cell-1-0", "draft": "copter", "focus": "cell-1-0"},
+          {"id": "cancel-needlejet-hover", "view": "workshop", "input": "Escape", "draft": "copter"},
+          {"id": "reopen-copter-chassis", "view": "chassis", "input": [295, 215], "target": "chassis", "draft": "copter", "focus": "cell-1-1"},
+          {"id": "return-infantry", "view": "workshop", "input": [295, 219], "target": "cell-0-0", "draft": "infantry"},
+          {"id": "infantry-ability", "view": "ability", "input": [727, 309], "target": "ability-1", "draft": "infantry", "focus": 0},
+          {"id": "focus-drop-pods", "view": "ability", "input": "Down", "draft": "infantry", "focus": 1},
+          {"id": "restore-drop-pods", "view": "workshop", "input": "Return", "draft": "drop"},
+          {"id": "reopen-drop-chassis", "view": "chassis", "input": [295, 215], "target": "chassis", "draft": "drop", "focus": "cell-0-0"},
+          {"id": "choose-copter-again", "view": "workshop", "input": [402, 312], "target": "cell-1-1", "draft": "copter"},
+          {"id": "reopen-copter-ability", "view": "ability", "input": [727, 309], "target": "ability-1", "draft": "copter", "focus": 0},
+          {"id": "focus-air-superiority", "view": "ability", "input": "Down", "draft": "copter", "focus": 1},
+          {"id": "focus-high-morale", "view": "ability", "input": "Down", "draft": "copter", "focus": 2},
+          {"id": "choose-high-morale", "view": "workshop", "input": "Return", "draft": "trained"},
+          {"id": "apply-copter", "view": "workshop", "input": [295, 500], "target": "apply", "draft": "trained", "commit_design": true},
+          {"id": "done-copter", "view": "map", "input": [295, 524], "target": "done"},
+          {"id": "workshop-reopen", "view": "workshop", "input": "u", "draft": "next-drop"},
+          {"id": "reselect-trained-copter", "view": "workshop", "input": [349, 728], "target": "roster-4", "draft": "trained"},
+          {"id": "close-workshop", "view": "map", "input": "Escape"},
+          {"id": "open-city", "view": "city", "input": "Return"},
+          {"id": "open-production", "view": "production", "input": [187, 724], "target": "change", "focus": 5},
+          {"id": "focus-copter-cancel", "view": "production", "input": [512, 117], "target": "option-2", "focus": 2},
+          {"id": "cancel-production", "view": "city", "input": [667, 516], "target": "cancel"},
+          {"id": "reopen-production", "view": "production", "input": [187, 724], "target": "change", "focus": 5},
+          {"id": "focus-copter-confirm", "view": "production", "input": [512, 117], "target": "option-2", "focus": 2},
+          {"id": "confirm-production", "view": "city", "input": [561, 516], "target": "ok", "commit_project": true},
+          {"id": "close-city", "view": "map", "input": "Escape"}
+        ]
+      }
+    }
+  ]
+}
