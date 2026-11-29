@@ -3728,6 +3728,19 @@ seven factions and 56 relationship slots.
 [Alien Crossfire compact Hive Commlink](ui/crossfire-commlink-viewport.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-crossfire-commlink-viewport.json)
 
+The original Spartan Colony Pod stock route adds five public
+checkpoints and 62 native events through MY2168. Thirty production
+calls increase the sole Spartan city's mineral stock from 19 to 49.
+Population stays at one and stored nutrients stay at zero at each
+public checkpoint. The final selector chooses Colony Pod again.
+The scoped observer sees no Spartan allocation or upgrade during
+this interval. Each checkpoint records the locations of both
+Scout Rovers and the sole Spartan city. Full live tile censuses
+agree with the stored baseline and exact native changes. The
+reason for the stalled production remains open.
+[Original Spartan Colony Pod stock](state_trace/ai-spartan-expansion-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-spartan-expansion.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
