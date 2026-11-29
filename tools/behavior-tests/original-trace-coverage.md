@@ -3507,6 +3507,17 @@ All seven original factions and the Gaian HUD remain in the trace.
 [Original Hive Crawler energy bonus comparison](state_trace/ai-crawler-resource-loss-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-crawler-resource-loss.json)
 
+The original compact Workshop Tour adds 30 checkpoints across
+completion and early End Tour. The original guide moves from left
+to right in the viewport. Three of its seventeen lessons reach
+the top edge, with independently measured button and line bounds.
+The last Continue and first-page End Tour both return to the same
+stock draft. Done and reopen lead straight to the editor. The trace
+holds all seven factions and records 579 painted rectangles, 480
+native and local rectangles, and 420 actor locations.
+[Alien Crossfire compact Workshop Tour](ui/crossfire-workshop-tour.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-workshop-tour.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
