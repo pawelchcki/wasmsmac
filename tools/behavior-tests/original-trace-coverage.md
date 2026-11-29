@@ -3542,6 +3542,17 @@ positions. Morgan's new unit is outside the rendered viewport.
 [Original AI unit design](state_trace/ai-original-unit-design-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-original-unit-design.json)
 
+The original compact Citizen chooser adds eighteen checkpoints,
+570 painted rectangles, 112 registered rectangles and fourteen actor
+points. The Doctor starts focused with +2 Psych. Up and a separate
+mouse selection move the original paint to Worker. Cancel restores
+the Doctor. Mouse OK and, with the Governor disabled, Return both
+close the chooser with the Doctor retained in the seeded arid city.
+The observed stock, worked mask, queues and seven-player world stay
+fixed. The final map restores the city and painted Formers caption.
+[Alien Crossfire compact Citizen chooser](ui/crossfire-city-citizen.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-city-citizen.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
