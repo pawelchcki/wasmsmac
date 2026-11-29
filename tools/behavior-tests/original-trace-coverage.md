@@ -3431,7 +3431,7 @@ The original compact Standard and Full Zoom route adds thirteen
 checkpoints, 642 viewport rectangles, thirteen native rectangles and
 69 location points. Standard In sets zoom 0, Standard Out sets -6,
 Full In sets 16 and Full Out sets -14. At Full Out, an 8×4 tile pitch
-produces a small centered grid and a four-pixel green square. The
+produces a small centered grid and a 4×4 green square. The
 normal city name and unit highlight disappear. Standard In restores
 the original camera fields and both anchors. Each command keeps the
 parent menu open and the seven factions' observed state stays fixed.
@@ -3449,6 +3449,17 @@ have eleven and two. The trace observes all seven factions and the
 painted Gaian HUD while the Crawler stays offscreen.
 [Original Hive Crawler energy convoy](state_trace/ai-crawler-energy-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-crawler-energy.json)
+
+The location index now exposes the original Hunter-Seeker editor
+warning and consent OK positions and the Edit Base control before
+and after installation. It also exposes both sides of the original
+Pact and Battle Plans map-share records, with 21 tile points per
+faction in each case. These locations use the existing repeat-verified
+source observations.
+[Original location index](original_locations.py) ·
+[Hunter-Seeker observations](state_trace/observations/smacx-gog-2.0-ai-hive-probe-hunter-seeker.json) ·
+[Pact observations](state_trace/observations/smacx-gog-2.0-ai-hive-gift-pact.json) ·
+[Battle Plans observations](state_trace/observations/smacx-gog-2.0-ai-hive-battle-plans.json)
 
 ## Other gameplay and presentation domains
 

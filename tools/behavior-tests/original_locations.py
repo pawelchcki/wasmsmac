@@ -61,6 +61,7 @@ MEASURED_FIELDS = {
         'production-pane', 'production_grid', 'psych-tab', 'rename', 'resource-tab', 'support-tab',
         'second_row', 'title_bar', 'vote',
     },
+    'presentation': {'edit_base', 'ok'},
     'production': {'grid', 'illustration'},
     'rover': {'turn_complete'},
     'row': {'citizen_portrait'},
@@ -78,8 +79,11 @@ TILE_FIELDS = {
 }
 ACTOR_GROUPS = {'bases': 'base', 'units': 'unit'}
 TILE_TABLES = {'tiles', 'changed_tiles_before', 'changed_tiles_after'}
-TILE_POINT_LISTS = {('events', 'tiles'), ('initial_tile_census', 'mineral_sites_xy'), ('terrain', 'fungus_tiles'),
-                   ('terrain', 'land_to_water'), ('terrain', 'water_to_land')}
+TILE_POINT_LISTS = {
+    ('events', 'tiles'), ('initial_tile_census', 'mineral_sites_xy'),
+    ('maps_shared', 'gaia'), ('maps_shared', 'hive'), ('shared_tiles', 'gaia'), ('shared_tiles', 'hive'),
+    ('terrain', 'fungus_tiles'), ('terrain', 'land_to_water'), ('terrain', 'water_to_land'),
+}
 ELEMENT_FLAGS = (
     'local_visible', 'subtree_visible', 'visible', 'selected', 'highlighted', 'checked',
     'focused', 'locked', 'enabled', 'disabled', 'clipped',

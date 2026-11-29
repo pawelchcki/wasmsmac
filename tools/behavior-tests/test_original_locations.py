@@ -84,6 +84,27 @@ class OriginalLocationsTests(unittest.TestCase):
         native_tile = next(row for row in rows if row['space'] == MAP_TILE)
         self.assertNotIn('viewport_size', native_tile)
 
+    def test_existing_editor_controls_and_original_exchange_tiles_are_searchable(self):
+        targets = {
+            'original-hunter-seeker-capital-rival-probe-route',
+            'gaian-original-hive-gift-pact-and-map-share',
+            'gaian-original-hive-battle-plans-map-exchange-and-round',
+        }
+        rows = [row for row in locations(ROOT, ('rectangle', 'point')) if row['case'] in targets]
+        controls = [row for row in rows if row['pointer'].endswith(('/presentation/ok', '/presentation/edit_base'))]
+        self.assertEqual({(row['checkpoint'], tuple(row['bounds'])) for row in controls}, {
+            ('editor-warning', (212, 392, 809, 412)), ('editor-consent', (212, 392, 809, 412)),
+            ('editor-city', (718, 296, 842, 316)), ('project-installed', (718, 296, 842, 316)),
+        })
+        self.assertTrue(all((row['space'], row['viewport_size']) == (VIEWPORT_SPACE, [1024, 768])
+                            for row in controls))
+        for path in ('shared_tiles', 'maps_shared'):
+            for faction, first in (('gaia', [0, 0]), ('hive', [18, 64])):
+                points = [row for row in rows if f'/{path}/{faction}/' in row['pointer']]
+                self.assertEqual(len(points), 21)
+                self.assertEqual((points[0]['point'], points[0]['space']), (first, MAP_TILE))
+                self.assertTrue(all('viewport_size' not in row for row in points))
+
     def test_original_fixed_display_menu_and_projection_retain_viewport_dimensions(self):
         expected = {
             ('smacx-gog-2.0-design-workshop-fungicide-tanks.json', '/trace/4/menu/headers/0/bounds'),
