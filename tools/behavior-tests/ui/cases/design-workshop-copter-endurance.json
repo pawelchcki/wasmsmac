@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "name": "Original Workshop Copter consecutive away damage and loss",
+  "cases": [
+    {
+      "id": "workshop-copter-stationary-away-years-and-actor-loss",
+      "algorithm": "ui.workshop_copter_endurance.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "seed": 1,
+          "map": "flat-arid-40-by-80",
+          "viewport": [
+            1024,
+            768
+          ],
+          "added_starting_technologies": [
+            "DocAir",
+            "MindMac",
+            "Integ"
+          ],
+          "added_starting_energy_bonus": 100
+        },
+        "steps": [
+          {
+            "id": "request-second-away-year",
+            "screen": "turn-confirmation",
+            "input": [
+              890,
+              584
+            ],
+            "target": "turn-button",
+            "focus": "cancel"
+          },
+          {
+            "id": "focus-second-away-yes",
+            "screen": "turn-confirmation",
+            "input": "Down",
+            "focus": "yes"
+          },
+          {
+            "id": "settle-second-away-year",
+            "screen": "flight",
+            "input": "Return"
+          },
+          {
+            "id": "request-third-away-year",
+            "screen": "turn-confirmation",
+            "input": [
+              890,
+              584
+            ],
+            "target": "turn-button",
+            "focus": "cancel"
+          },
+          {
+            "id": "focus-third-away-yes",
+            "screen": "turn-confirmation",
+            "input": "Down",
+            "focus": "yes"
+          },
+          {
+            "id": "settle-third-away-year",
+            "screen": "research",
+            "input": "Return"
+          },
+          {
+            "id": "dismiss-away-research",
+            "screen": "flight",
+            "input": "Return"
+          },
+          {
+            "id": "request-fourth-away-year",
+            "screen": "turn-confirmation",
+            "input": [
+              890,
+              584
+            ],
+            "target": "turn-button",
+            "focus": "cancel"
+          },
+          {
+            "id": "focus-fourth-away-yes",
+            "screen": "turn-confirmation",
+            "input": "Down",
+            "focus": "yes"
+          },
+          {
+            "id": "settle-fourth-away-year",
+            "screen": "map-empty",
+            "input": "Return"
+          }
+        ]
+      }
+    }
+  ]
+}
