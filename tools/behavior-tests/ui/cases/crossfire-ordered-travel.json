@@ -1,0 +1,237 @@
+{
+  "version": 1,
+  "name": "Original Alien Crossfire compact destination menus and assigned home",
+  "cases": [
+    {
+      "id": "crossfire-ordered-base-and-home-travel-800",
+      "algorithm": "ui.crossfire_ordered_travel.v1",
+      "input": {
+        "viewport": [
+          800,
+          600
+        ],
+        "video_mode": 800,
+        "seed": 1,
+        "steps": [
+          {
+            "id": "map",
+            "view": "map"
+          },
+          {
+            "id": "solo-menu",
+            "view": "context",
+            "menu": "near",
+            "left": 529,
+            "right_click": [
+              528,
+              216
+            ]
+          },
+          {
+            "id": "solo-hover",
+            "view": "context",
+            "menu": "near",
+            "left": 529,
+            "focus": 3,
+            "menu_row": "ACTION...",
+            "point": [
+              552,
+              263
+            ],
+            "hover": true
+          },
+          {
+            "id": "solo-action",
+            "view": "context",
+            "menu": "action",
+            "left": 573,
+            "menu_row": "ACTION...",
+            "point": [
+              572,
+              266
+            ]
+          },
+          {
+            "id": "destination-dist",
+            "view": "destination",
+            "preview": true,
+            "menu_row": "GO TO BASE...",
+            "point": [
+              620,
+              389
+            ],
+            "marker_frames": true
+          },
+          {
+            "id": "destination-name",
+            "view": "destination",
+            "sort": "name",
+            "button": "sort-name",
+            "point": [
+              204,
+              163
+            ]
+          },
+          {
+            "id": "destination-size",
+            "view": "destination",
+            "sort": "size",
+            "button": "sort-size",
+            "point": [
+              308,
+              163
+            ]
+          },
+          {
+            "id": "destination-back-dist",
+            "view": "destination",
+            "sort": "distance",
+            "button": "sort-distance",
+            "point": [
+              405,
+              163
+            ]
+          },
+          {
+            "id": "destination-cancel",
+            "view": "map",
+            "button": "cancel",
+            "point": [
+              596,
+              162
+            ]
+          },
+          {
+            "id": "group-menu",
+            "view": "context",
+            "menu": "near",
+            "left": 529,
+            "right_click": [
+              528,
+              216
+            ]
+          },
+          {
+            "id": "group-hover",
+            "view": "context",
+            "menu": "near",
+            "left": 529,
+            "focus": 3,
+            "menu_row": "ACTION...",
+            "point": [
+              552,
+              263
+            ],
+            "hover": true
+          },
+          {
+            "id": "group-action",
+            "view": "context",
+            "menu": "action",
+            "left": 573,
+            "menu_row": "ACTION...",
+            "point": [
+              572,
+              266
+            ]
+          },
+          {
+            "id": "group-destination",
+            "view": "group",
+            "preview": true,
+            "menu_row": "GROUP GO TO...",
+            "point": [
+              624,
+              402
+            ],
+            "marker_frames": true
+          },
+          {
+            "id": "group-cancel",
+            "view": "map",
+            "button": "cancel",
+            "point": [
+              596,
+              162
+            ]
+          },
+          {
+            "id": "home-menu",
+            "view": "context",
+            "menu": "near",
+            "left": 529,
+            "right_click": [
+              528,
+              216
+            ]
+          },
+          {
+            "id": "home-hover",
+            "view": "context",
+            "menu": "near",
+            "left": 529,
+            "focus": 3,
+            "menu_row": "ACTION...",
+            "point": [
+              552,
+              263
+            ],
+            "hover": true
+          },
+          {
+            "id": "home-action",
+            "view": "context",
+            "menu": "action",
+            "left": 573,
+            "menu_row": "ACTION...",
+            "point": [
+              572,
+              266
+            ]
+          },
+          {
+            "id": "set-home",
+            "view": "map",
+            "status": "assigned",
+            "menu_row": "SET HOME BASE",
+            "point": [
+              614,
+              430
+            ]
+          },
+          {
+            "id": "outbound-menu",
+            "view": "context",
+            "menu": "near",
+            "left": 529,
+            "status": "assigned",
+            "right_click": [
+              528,
+              216
+            ]
+          },
+          {
+            "id": "outbound",
+            "view": "map",
+            "status": "outbound",
+            "tile": [
+              21,
+              67
+            ],
+            "menu_row": "MOVE UNIT TO HERE",
+            "point": [
+              610,
+              253
+            ]
+          },
+          {
+            "id": "return-home",
+            "view": "map",
+            "status": "returned",
+            "key": "ctrl+h"
+          }
+        ]
+      }
+    }
+  ]
+}
