@@ -3643,6 +3643,17 @@ visible Gaian HUD and four intervening dialogs.
 [Original Spartan Rover lifecycle](state_trace/ai-spartan-rover-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-spartan-rover.json)
 
+The original compact individual Upgrade shortfall adds nineteen
+checkpoints, 565 viewport rectangles, 28 native rectangles and 266
+actor points. The matched source leaves eleven credits available.
+All three chooser rows remain selectable. Each opens the original
+single-OK shortfall with its displayed price of 30, 50 or 30 credits.
+Down leaves the notice in place. The measured OK and Return return
+to the original game without changing Scout 0, the ready move,
+any of the seven treasuries, or the observed world and designs.
+[Alien Crossfire compact individual Upgrade shortfall](ui/crossfire-individual-upgrade-shortfall.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-individual-upgrade-shortfall.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

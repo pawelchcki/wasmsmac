@@ -217,7 +217,7 @@ jobs:
           test_ai_unit_design_unlock_reference test_crossfire_scenario_mineral_apply
           test_crossfire_social_tour test_crossfire_individual_upgrade
           test_crossfire_scenario_project_apply test_crossfire_workshop_tour_pointers
-          test_ai_spartan_rover_reference -v
+          test_ai_spartan_rover_reference test_crossfire_individual_upgrade_shortfall -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v
