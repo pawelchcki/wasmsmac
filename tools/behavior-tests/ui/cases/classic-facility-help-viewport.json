@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "name": "Original Classic compact Headquarters Consult Datalinks",
+  "cases": [{
+    "id": "classic-conquer-headquarters-consult-datalinks-and-return-800",
+    "algorithm": "ui.classic_facility_help_viewport.v1",
+    "input": {
+      "viewport": [800, 600],
+      "prefix_checkpoints": 6,
+      "steps": [
+        {"id": "facility-in-city"},
+        {"id": "facility-menu", "action": "facility"},
+        {"id": "consult-focused", "action": "consult"},
+        {"id": "headquarters-datalinks", "action": "confirm"},
+        {"id": "city-returned", "action": "exit"}
+      ]
+    }
+  }]
+}
