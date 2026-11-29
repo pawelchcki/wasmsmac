@@ -4510,6 +4510,54 @@ to Gaia's Landing with Hardened morale.
 [Original Algorithmic Enhancement](ui/design-workshop-algorithmic-enhancement.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-design-workshop-algorithmic-enhancement.json)
 
+The original compact Base Operations Governor sequence adds nine
+checkpoints. Set to Build on Ironholm changes the current Scout
+Patrol project to Recycling Tanks. Turning Governor off keeps the
+new project and its six minerals. The independently reopened
+original Ironholm city shows the same project.
+[Original Base Operations Governor](ui/classic-baseops-governor-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-baseops-governor-viewport.json)
+
+The original late stock Morgan rollover adds four checkpoints
+and 41 native events. Morgan replaces Colony Pod with Synthmetal
+Sentinels, builds the second actor for 20 minerals and queues
+Recycling Tanks. The original facility bit stays clear at the
+settled boundaries. The new defender holds its birth tile.
+[Original late Morgan production rollover](state_trace/ai-morgan-rollover-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-morgan-rollover.json)
+
+The original local sale allowance adds 12 checkpoints across
+an actual next-year boundary. The matched Bunker 118 refusal leaves
+Recreation Commons installed at 111 energy. In MY2170 its local
+sale is available again. Confirming clears the facility bit and
+credits 20 energy while preserving the recorded new-year actors.
+[Original Classic next-year sale](ui/classic-facility-sale-reset.md) ·
+[Original observations](ui/observations/smac-gog-classic-facility-sale-reset.json)
+
+The original two-city Hive production adds three settled checkpoints
+and 50 native events. Proletarian Knot produces a Scout at (8,68)
+one turn before the capital's new Scout at (4,68). Each city uses
+nine minerals and queues Colony Pod. Complete native site records
+match. Background contour bytes varied between captured launches.
+[Original two-city Hive production](state_trace/ai-new-hive-city-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-new-hive-city.json)
+
+The original Unity Foil Explore branch adds seven seeded
+checkpoints. The original creates a Spartan Unity Foil at (29,17)
+with Bunker 118 as home. The notice and nutrient guide lead to its
+unspent selected state. The exploring Rover retains its order
+through the original handoff.
+[Original Classic Unity Foil discovery](ui/classic-explore-foil-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-explore-foil-viewport.json)
+
+The original Explore Monolith outcome adds three checkpoints
+after four matched opening stages. The Rover takes the measured
+route to (28,18), and the original dialog and tile panel identify
+the Monolith. The native tile words remain stable after the notice.
+Reselecting the Rover clears its exploration flag.
+[Original Classic Monolith discovery](ui/classic-explore-monolith.md) ·
+[Original observations](ui/observations/smac-gog-classic-explore-monolith.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
