@@ -1,0 +1,275 @@
+{
+  "version": 1,
+  "name": "Original armored Sea Formers Workshop authoring, normal production and Kelp Farm",
+  "cases": [
+    {
+      "id": "workshop-armored-sea-formers-produced-and-cultivate-kelp",
+      "algorithm": "ui.workshop_sea_former.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "seed": 1,
+          "viewport": [
+            1024,
+            768
+          ],
+          "map": "coastal-31-tile-shelf-40-by-80",
+          "added_starting_technologies": [
+            "DocFlex",
+            "Indust"
+          ],
+          "added_starting_energy_bonus": 250
+        },
+        "steps": [
+          {
+            "id": "native-ready",
+            "input": null,
+            "screen": "map",
+            "turn": 1,
+            "modal": 0
+          },
+          {
+            "id": "open-workshop",
+            "input": "u",
+            "screen": "workshop",
+            "turn": 1,
+            "modal": 1
+          },
+          {
+            "id": "open-equipment",
+            "input": [
+              295,
+              305
+            ],
+            "screen": "weapon",
+            "turn": 1,
+            "modal": 2,
+            "target": "equipment"
+          },
+          {
+            "id": "choose-terraforming-unit",
+            "input": [
+              617,
+              501
+            ],
+            "screen": "workshop",
+            "turn": 1,
+            "modal": 1,
+            "target": "cell-3-3"
+          },
+          {
+            "id": "open-armor",
+            "input": [
+              295,
+              401
+            ],
+            "screen": "armor",
+            "turn": 1,
+            "modal": 2,
+            "target": "armor"
+          },
+          {
+            "id": "choose-synthmetal",
+            "input": [
+              402,
+              219
+            ],
+            "screen": "workshop",
+            "turn": 1,
+            "modal": 1,
+            "target": "cell-0-1"
+          },
+          {
+            "id": "apply-sea-former",
+            "input": [
+              295,
+              500
+            ],
+            "screen": "workshop",
+            "turn": 1,
+            "modal": 1,
+            "target": "apply"
+          },
+          {
+            "id": "done-workshop",
+            "input": [
+              295,
+              524
+            ],
+            "screen": "map",
+            "turn": 1,
+            "modal": 0,
+            "target": "done"
+          },
+          {
+            "id": "open-city",
+            "input": "Return",
+            "screen": "city",
+            "turn": 1,
+            "modal": 0
+          },
+          {
+            "id": "open-production",
+            "input": [
+              187,
+              724
+            ],
+            "screen": "picker",
+            "turn": 1,
+            "modal": 1,
+            "target": "change"
+          },
+          {
+            "id": "focus-authored-former",
+            "input": [
+              512,
+              225
+            ],
+            "screen": "picker",
+            "turn": 1,
+            "modal": 1,
+            "target": "option-7"
+          },
+          {
+            "id": "confirm-authored-former",
+            "input": [
+              561,
+              516
+            ],
+            "screen": "city",
+            "turn": 1,
+            "modal": 0,
+            "target": "ok"
+          },
+          {
+            "id": "open-former-hurry",
+            "input": [
+              189,
+              743
+            ],
+            "screen": "quote",
+            "turn": 1,
+            "modal": 1,
+            "target": "hurry"
+          },
+          {
+            "id": "focus-full-former-payment",
+            "input": "Down",
+            "screen": "quote",
+            "turn": 1,
+            "modal": 1
+          },
+          {
+            "id": "pay-former-hurry",
+            "input": "Return",
+            "screen": "city",
+            "turn": 1,
+            "modal": 0
+          },
+          {
+            "id": "close-funded-city",
+            "input": "Escape",
+            "screen": "map",
+            "turn": 1,
+            "modal": 0
+          },
+          {
+            "id": "hold-scout",
+            "input": "hold",
+            "screen": "map",
+            "turn": 1,
+            "modal": 0
+          },
+          {
+            "id": "produce-sea-former",
+            "input": "turn2",
+            "screen": "former-map",
+            "turn": 2,
+            "modal": 0
+          },
+          {
+            "id": "launch-sea-former",
+            "input": "KP_Right",
+            "screen": "former-map",
+            "turn": 2,
+            "modal": 0
+          },
+          {
+            "id": "open-map-menu",
+            "input": [
+              60,
+              539
+            ],
+            "screen": "former-menu",
+            "turn": 2,
+            "modal": 0,
+            "target": "menu-button"
+          },
+          {
+            "id": "open-sea-terraform",
+            "input": [
+              27,
+              445
+            ],
+            "screen": "terraform-menu",
+            "turn": 2,
+            "modal": 1,
+            "target": "menu-5"
+          },
+          {
+            "id": "start-kelp-farm",
+            "input": [
+              182,
+              463
+            ],
+            "screen": "work-menu",
+            "turn": 2,
+            "modal": 0,
+            "target": "terrain-row-0"
+          },
+          {
+            "id": "work-year-2103",
+            "input": [
+              890,
+              584
+            ],
+            "screen": "work-menu",
+            "turn": 3,
+            "modal": 0,
+            "target": "turn-button"
+          },
+          {
+            "id": "work-year-2104",
+            "input": [
+              890,
+              584
+            ],
+            "screen": "work-menu",
+            "turn": 4,
+            "modal": 0,
+            "target": "turn-button"
+          },
+          {
+            "id": "work-year-2105",
+            "input": [
+              890,
+              584
+            ],
+            "screen": "research",
+            "turn": 5,
+            "modal": 1,
+            "target": "turn-button"
+          },
+          {
+            "id": "dismiss-sea-research",
+            "input": "Return",
+            "screen": "kelp-complete",
+            "turn": 5,
+            "modal": 0
+          }
+        ]
+      }
+    }
+  ]
+}
