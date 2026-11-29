@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "cases": [{
+    "id": "classic-dogpile-human-commlink-energy-offer-at-800-by-600",
+    "algorithm": "ui.classic_commlink_viewport.v1",
+    "input": {
+      "viewport": [800, 600],
+      "source": "classic-hotseat-dogpile-first-local-handoff-800",
+      "source_boundary": "hive-map-ready",
+      "partner": "Colonel Santiago",
+      "energy_offer": 10,
+      "scope": "Cancel the draft, then confirm an offer and observe local Decline, End Transmission and same-turn reopening"
+    }
+  }]
+}
