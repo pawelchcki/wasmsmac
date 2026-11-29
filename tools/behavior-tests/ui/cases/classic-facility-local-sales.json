@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "Original Classic compact separate local Recycling Tanks sales in the same turn",
+  "cases": [{
+    "id": "classic-conquer-two-local-recycling-tanks-sales-same-turn-800",
+    "algorithm": "ui.classic_facility_local_sales.v1",
+    "input": {
+      "viewport": [800, 600],
+      "matched_bulk_checkpoints": 25,
+      "steps": [
+        {"id": "bunker-context", "action": "recycling-tanks", "view": "context", "focus": 0, "city": 3, "installed": [2, 3]},
+        {"id": "bunker-local-focused", "action": "choice-2", "view": "context", "focus": 2, "city": 3, "installed": [2, 3]},
+        {"id": "bunker-local-offer", "action": "ok", "view": "offer", "focus": 0, "city": 3, "installed": [2, 3]},
+        {"id": "bunker-sale-focused", "action": "choice-1", "view": "offer", "focus": 1, "city": 3, "installed": [2, 3]},
+        {"id": "bunker-sold", "action": "ok", "view": "city", "city": 3, "installed": [2]},
+        {"id": "ironholm-still-installed", "action": "next-base", "view": "city", "city": 2, "installed": [2]},
+        {"id": "ironholm-context", "action": "recycling-tanks", "view": "context", "focus": 0, "city": 2, "installed": [2]},
+        {"id": "ironholm-local-focused", "action": "choice-2", "view": "context", "focus": 2, "city": 2, "installed": [2]},
+        {"id": "ironholm-local-offer", "action": "ok", "view": "offer", "focus": 0, "city": 2, "installed": [2]},
+        {"id": "ironholm-sale-focused", "action": "choice-1", "view": "offer", "focus": 1, "city": 2, "installed": [2]},
+        {"id": "ironholm-sold", "action": "ok", "view": "city", "city": 2, "installed": []},
+        {"id": "map-credited", "action": "close-city", "view": "map", "city": 3, "energy": 131, "installed": []}
+      ]
+    }
+  }]
+}
