@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "name": "Original Alien Crossfire compact City Change Help and contextual Workshop inspection",
+  "cases": [
+    {
+      "id": "crossfire-workshop-context-help-800",
+      "algorithm": "ui.crossfire_workshop_context_help.v1",
+      "input": {
+        "fixture": {"viewport": [800, 600], "video_mode": 800, "seed": 1, "pointer_park": [20, 20]},
+        "name": "Ray Scout",
+        "matched_route": [
+          "done-editor", "done-typed", "done-named", "publish",
+          "cancel-city-tour", "cancel-city", "published-offers", "published-focus"
+        ],
+        "steps": [
+          {"id": "ray-help", "view": "workshop", "action": [244, 342], "design": "ray"},
+          {"id": "ray-weapon", "view": "weapon", "action": [184, 139], "hover": [291, 45], "design": "ray", "scroll": "initial"},
+          {"id": "weapon-scroll-down", "view": "weapon", "action": [695, 321], "design": "ray", "scroll": "down"},
+          {"id": "weapon-scroll-up", "view": "weapon", "action": [695, 34], "design": "ray", "scroll": "up"},
+          {"id": "ray-weapon-return", "view": "workshop", "action": "Escape", "design": "ray"},
+          {"id": "ray-help-close", "view": "picker", "action": [617, 358], "selected": 4},
+          {"id": "refocus-ray", "view": "picker", "action": [100, 49], "selected": 0},
+          {"id": "ray-workshop-button", "view": "workshop", "action": [347, 342], "design": "ray"},
+          {"id": "workshop-button-close", "view": "picker", "action": [617, 358], "selected": 4},
+          {"id": "scout-focus", "view": "picker", "action": [532, 54], "selected": 3},
+          {"id": "scout-help", "view": "workshop", "action": [244, 342], "design": "scout"},
+          {"id": "scout-help-close", "view": "picker", "action": [617, 358], "selected": 4},
+          {"id": "return-city", "view": "city", "action": "Escape"},
+          {"id": "return-map", "view": "map", "action": [499, 362]}
+        ]
+      }
+    }
+  ]
+}
