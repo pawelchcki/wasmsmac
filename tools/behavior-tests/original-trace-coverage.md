@@ -3818,6 +3818,46 @@ remains open beyond the observed comparison.
 [Original Spartan population fixture](state_trace/ai-spartan-colony-population-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-spartan-colony-population.json)
 
+The original Classic compact map context route adds 12
+checkpoints and 381 painted rectangles. The two eastern menus
+open to the left. The active and other rover menus differ by
+the Action row. The Bunker 118 context opens its Resource
+view through Zoom to Base, and measured OK restores the map.
+The full original scenario records seven faction slots, six
+cities and nine units during every action.
+[Original Classic compact map contexts](ui/classic-map-context-viewport.md) ·
+[Original observations](ui/observations/smac-gog-2.0-classic-map-context-viewport.json)
+
+The original Classic native camera route adds six checkpoints
+and 139 painted rectangles. Zoom changes native pitch from
+96×48 to 112×56 while retaining target (28,22). The return
+restores the camera and records the small minimap water paint
+change. Move Cursor to Here selects (32,20) and shows the
+Ocean Shelf, depth and Minerals Bonus. The lit view cursor,
+minimap outline and Bunker 118 glyphs are measured separately.
+[Original Classic compact camera](ui/classic-map-camera.md) ·
+[Original observations](ui/observations/smac-gog-2.0-classic-map-camera.json)
+
+The original Classic compact Workshop commit route adds 23
+checkpoints and 1,485 painted rectangles. Applying the Colony
+Module draft selects the stock Colony Pod. Actual Done and
+the paired Cancel preserve Scout Patrol until City Change OK
+commits Colony Pod at Bunker 118. The city estimate changes
+from nine to 27 turns. The original actors, stocks and queues
+are guarded through the change.
+[Original Classic compact Workshop production](ui/classic-workshop-compact-stock-commit.md) ·
+[Original observations](ui/observations/smac-gog-classic-workshop-compact-stock-commit.json)
+
+The original Classic compact Dogpile route adds 31
+checkpoints and 575 viewport rectangles. A real Hive turn
+handoff mounts a Spartan shield with its password field, OK
+and a masked Mission Year 0. Acknowledging it restores the
+active Spartan MY2251 scene and measured objective review.
+Native boundaries capture all seven factions, 21 bases,
+64 vehicles and 2,048 tiles, including verified unit homes.
+[Original Classic compact Dogpile handoff](ui/classic-hotseat-dogpile-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-hotseat-dogpile-viewport.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
