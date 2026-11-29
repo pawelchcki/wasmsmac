@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "cases": [{
+    "id": "classic-group-rovers-reach-sparta-next-year-at-800-by-600",
+    "algorithm": "ui.classic_group_go_turn_viewport.v1",
+    "input": {
+      "viewport": [800, 600],
+      "source_case": "classic-conquer-rover-fresh-save-resume",
+      "source_checkpoints": 5,
+      "home_prefix_case": "classic-unspent-rover-go-to-ironholm-home-at-800-by-600",
+      "dispatch_case": "classic-ironholm-rovers-group-dispatch-to-sparta-at-800-by-600",
+      "rng_seed_before_end_turn": 1,
+      "route": "From the verified Conquer scenario and actual Group Go To dispatch, set both original RNG seeds at the focused End Turn warning, then confirm the original end-turn warning and Tab through the next year's unit cycle until both Rovers arrive at Sparta Command"
+    }
+  }]
+}
