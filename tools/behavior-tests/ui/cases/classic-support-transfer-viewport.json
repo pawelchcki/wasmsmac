@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "cases": [{
+    "id": "classic-bunker-stationed-rover-support-transfer-at-800-by-600",
+    "algorithm": "ui.classic_support_transfer_viewport.v1",
+    "input": {
+      "viewport": [800, 600],
+      "source_case": "classic-conquer-rover-fresh-save-resume",
+      "source_checkpoints": 5,
+      "initial_bunker_pick": [529, 171],
+      "bunker_arrival_pick": [665, 145],
+      "stationed_unit_pick": [266, 558],
+      "bunker_return_pick": [432, 205],
+      "ironholm_return_pick": [96, 226],
+      "route": "Move the stock Spartan Rover east twice into Bunker 118. Use its stationed card to visit Ironholm with Zoom to Home Base and then assign it to Bunker 118 with Support From Here. Reread both cities at the current year."
+    }
+  }]
+}
