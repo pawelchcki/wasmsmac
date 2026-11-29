@@ -4012,6 +4012,25 @@ by the tracked Pod remains open.
 [Original Spartan Colony Pod continuation](state_trace/ai-spartan-colony-continuation-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-spartan-colony-continuation.json)
 
+The original Alien Crossfire compact Terrain Survey adds
+seven checkpoints and 449 exact changed-paint row rectangles.
+The Gaia’s Landing name, its Formers caption and the Scout
+highlight disappear. Another survey key and Center keep them
+hidden at the same camera. The Flattened Terrain command
+restores the measured bounds while Show Base Names stays set.
+The camera, actors and all 1,600 native tiles remain guarded.
+[Original compact Terrain Survey](ui/crossfire-terrain-survey.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-terrain-survey.json)
+
+The original Classic compact Commlink adds 14 checkpoints
+and 428 viewport rectangles. The Hive opens a local negotiation with Santiago. Cancel drops a 10-energy draft
+and OK publishes the pending offer. Decline and the pending
+amount remain visible after ending and reopening the link.
+The actual Hive map returns at MY2251 with 449 energy and
+its complete guarded Dogpile world.
+[Original Classic compact Commlink](ui/classic-commlink-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-commlink-viewport.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
