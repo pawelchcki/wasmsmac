@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "name": "Original authored Sea Former Tidal Harness and city energy delivery",
+  "cases": [
+    {
+      "id": "workshop-sea-former-tidal-harness-worker-and-income",
+      "algorithm": "ui.workshop_tidal_harness.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "seed": 1,
+          "viewport": [
+            1024,
+            768
+          ],
+          "map": "coastal-31-tile-shelf-40-by-80",
+          "added_starting_technologies": [
+            "DocFlex",
+            "Indust"
+          ],
+          "added_starting_energy_bonus": 250
+        },
+        "steps": [
+          {
+            "id": "start-tidal-harness",
+            "input": [
+              182,
+              503
+            ],
+            "screen": "work-menu",
+            "turn": 2,
+            "modal": 0,
+            "target": "terrain-row-2"
+          },
+          {
+            "id": "tidal-year-2103",
+            "input": [
+              890,
+              584
+            ],
+            "screen": "work-menu",
+            "turn": 3,
+            "modal": 0,
+            "target": "turn-button"
+          },
+          {
+            "id": "tidal-year-2104",
+            "input": [
+              890,
+              584
+            ],
+            "screen": "work-menu",
+            "turn": 4,
+            "modal": 0,
+            "target": "turn-button"
+          },
+          {
+            "id": "tidal-research-2105",
+            "input": [
+              890,
+              584
+            ],
+            "screen": "research",
+            "turn": 5,
+            "modal": 1,
+            "target": "turn-button"
+          },
+          {
+            "id": "finish-tidal-harness",
+            "input": "Return",
+            "screen": "tidal-complete",
+            "turn": 5,
+            "modal": 0
+          },
+          {
+            "id": "open-city-after-tidal",
+            "input": [
+              528,
+              303
+            ],
+            "screen": "city",
+            "turn": 5,
+            "modal": 0
+          },
+          {
+            "id": "release-plain-shelf-worker",
+            "input": [
+              571,
+              172
+            ],
+            "screen": "city",
+            "turn": 5,
+            "modal": 0,
+            "target": "plain-worker"
+          },
+          {
+            "id": "assign-tidal-shelf-worker",
+            "input": [
+              611,
+              198
+            ],
+            "screen": "city",
+            "turn": 5,
+            "modal": 0,
+            "target": "tidal-harness-control"
+          },
+          {
+            "id": "close-producing-city",
+            "input": [
+              650,
+              524
+            ],
+            "screen": "map-city-cursor",
+            "turn": 5,
+            "modal": 0,
+            "target": "city-ok"
+          },
+          {
+            "id": "harvest-tidal-income",
+            "input": [
+              890,
+              584
+            ],
+            "screen": "map-ready",
+            "turn": 6,
+            "modal": 0,
+            "target": "turn-button"
+          }
+        ]
+      }
+    }
+  ]
+}
