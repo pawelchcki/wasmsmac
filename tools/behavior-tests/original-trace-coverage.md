@@ -4235,6 +4235,40 @@ the program clears the order and paints Kelp Farm at the same tile.
 [Original armored Sea Former](ui/design-workshop-sea-former.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-design-workshop-sea-former.json)
 
+The original compact Landmark proximity route adds 19 checkpoints.
+Opening the naming dialog from (22,66) selects the existing landmark at
+(21,67). The replacement changes its name and keeps its original anchor.
+Naming from (16,68) opens a blank field and adds another native slot.
+Erasing the first landmark moves the surviving entry to slot 0 and
+keeps its measured map tile and painted caption at the same positions.
+[Original compact Landmark proximity](ui/crossfire-compact-landmark-proximity.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-compact-landmark-proximity.json)
+
+The original Pirates sea-port Rover route adds two all-player
+checkpoints and 53 native events. Port Svensgaard selects Rover 448,
+later pays 20 of 22 minerals, allocates it at (37,75) and queues a Sea
+Colony Pod. The new Rover receives destination words (39,71), stays
+on the port tile through 17 action pairs, and then a separate native
+write changes its spent movement to six.
+[Original Pirates sea-port Rover](state_trace/ai-pirate-seaport-rover-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-pirate-seaport-rover.json)
+
+The original authored Sea Former Tidal Harness adds ten checkpoints.
+The original work order changes the shelf at (21,67). The city assigns
+a worker to the improved shelf and its observed energy intake rises
+from two to four. On the next ordinary turn the native treasury rises
+from 45 to 47 and research from one to three at the same assignment.
+[Original Tidal Harness and city income](ui/design-workshop-tidal-harness.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-tidal-harness.json)
+
+The original Classic compact Disband route adds 20 checkpoints.
+Cancel preserves the field Rover. In Ironholm, Cancel reopens the
+original Hold guide. Confirming the city Rover's Disband removes its
+native slot and selects the nearby Rover. Ironholm gains nine minerals,
+support falls from three to two, and the surviving Former compacts.
+[Original compact field and city Disband](ui/classic-disband-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-disband-viewport.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
