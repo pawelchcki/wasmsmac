@@ -3631,6 +3631,18 @@ original sessions.
 [Alien Crossfire compact Workshop guide pointers](ui/crossfire-workshop-tour-pointers.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-crossfire-workshop-tour-pointers.json)
 
+The original Spartan Rover lifecycle adds 24 checkpoints and 56
+native events. Sparta Command selects its startup Scout Rover design
+in MY2103. Original Applied Physics prompts the AI to create its
+armed Recon Rover design and keep the current Scout production.
+MY2119 produces the new Scout Rover at (32,20), then selects Colony
+Pod. The new unit stays at the capital on its first action. The
+older Rover moves through (36,24) and (38,24). The trace records
+original native design, queue and actor locations alongside the
+visible Gaian HUD and four intervening dialogs.
+[Original Spartan Rover lifecycle](state_trace/ai-spartan-rover-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-spartan-rover.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
