@@ -4303,6 +4303,40 @@ ordinary turn delivers two minerals and one credit to the measured state.
 [Original Mining Platform replacement](ui/design-workshop-mining-platform.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-design-workshop-mining-platform.json)
 
+Two original compact neighboring-landmark routes add 44 checkpoints.
+They place the same labels in opposite orders. At cursor (20,66) the
+original prefills and erases Trace Peak at (21,67) in either order. The
+native slot differs between the two routes, and Trace Basin stays on
+its original tile and at its measured viewport position after erasure.
+[Original neighboring landmark selection](ui/crossfire-compact-landmark-neighbors.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-compact-landmark-neighbors.json)
+
+The original Classic compact Go to Home Base route adds eight
+checkpoints. The Rover moves from (26,20) through (24,20) and arrives
+at its Ironholm home (23,21) in the same year. The original order
+clears at arrival. The destination menu exposes Set Home Base, which
+reaffirms the recorded home and keeps the measured support intact.
+[Original compact Go to Home Base](ui/classic-go-home-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-go-home-viewport.json)
+
+The original healthy-target Hive Scout route adds three all-player
+checkpoints and 144 native events. The adjacent Scout is evaluated 17
+times and both retain their positions and health. A separate native
+original write sets spent movement to three. The matched injured-target
+route records a committed attack under its declared starting damage.
+[Original Hive Scout healthy-target choice](state_trace/ai-hive-scout-healthy-target-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-scout-healthy-target.json)
+
+The original Workshop Heavy Artillery route adds 26 checkpoints. In the
+declared starting scenario, applying the renamed Field Gun design reuses
+the existing Laser Battery prototype slot. Gaia’s Landing builds the
+runtime unit after the actual Hurry interaction. Its first observed Long
+Range Fire attempt spends the move, displays the failure notice and
+leaves the recorded actor coordinates and damage intact. The original
+Workshop, city, map, target cursor and failure presentation are indexed.
+[Original Workshop Heavy Artillery](ui/design-workshop-heavy-artillery.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-heavy-artillery.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
