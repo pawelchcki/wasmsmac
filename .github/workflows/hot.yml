@@ -247,7 +247,9 @@ jobs:
           test_ai_pirate_delivery_return_reference test_classic_live_load_viewport
           test_workshop_sea_former test_crossfire_compact_landmark_proximity
           test_ai_pirate_seaport_rover_reference test_workshop_tidal_harness
-          test_classic_disband_viewport -v
+          test_classic_disband_viewport test_classic_upgrade_eligibility_viewport
+          test_ai_coastal_recruitment_reference test_crossfire_research_voice
+          test_workshop_mining_platform -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v

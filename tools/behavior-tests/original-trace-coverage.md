@@ -4269,6 +4269,40 @@ support falls from three to two, and the surviving Former compacts.
 [Original compact field and city Disband](ui/classic-disband-viewport.md) ·
 [Original observations](ui/observations/smac-gog-classic-disband-viewport.json)
 
+The original Classic compact stock Upgrade route adds 14 checkpoints.
+The partly spent field Rover produces the movement warning. Unspent
+field and home units produce the no-superior-prototype notice. The
+city and field Action menus have different rows and Upgrade positions.
+All measured actors and the treasury remain fixed through these inputs.
+[Original compact Upgrade eligibility](ui/classic-upgrade-eligibility-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-upgrade-eligibility-viewport.json)
+
+The original coastal recruitment route adds two all-player checkpoints
+and 96 native events. Five rivals build at their capitals in a single
+round, including Morgan's native Synthmetal Sentinels and four Scout
+Patrols. The native mineral checks and allocations are recorded for
+each. The five new units all hold in place on their first action.
+[Original coastal recruitment](state_trace/ai-coastal-recruitment-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-coastal-recruitment.json)
+
+Three original Applied Physics audio routes add 40 checkpoints. The
+original plays a virtual-audio signal with Voice alone and the matched
+muted branch is silent. An early OK still leaves signal in a separate
+sample taken after the next original chooser is visible. In both quiet
+routes the left quote-area control stays silent through the clicked
+sample. The switch faces, chooser, breakthrough and controls are indexed.
+[Original Applied Physics audio](ui/crossfire-research-voice.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-research-voice.json)
+
+The original Mining Platform replacement route adds 23 checkpoints.
+Cancel preserves the Tidal Harness. The actual Continue choice starts
+order 6. Tidal remains through the work and two original science prompts.
+Completion swaps its tile flag for the platform flag. The same worked
+shelf changes displayed intake to two minerals and two energy. The next
+ordinary turn delivers two minerals and one credit to the measured state.
+[Original Mining Platform replacement](ui/design-workshop-mining-platform.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-mining-platform.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
