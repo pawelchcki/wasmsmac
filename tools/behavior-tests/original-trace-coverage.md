@@ -3741,6 +3741,37 @@ reason for the stalled production remains open.
 [Original Spartan Colony Pod stock](state_trace/ai-spartan-expansion-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-spartan-expansion.json)
 
+The original compact capital map context adds two production and
+Hurry cases with 29 checkpoints and 583 painted rectangles. The
+top-edge picker focuses Colony Pod and Cancel preserves Formers.
+The original confirms a zero payment with 11 credits and nine minerals
+unchanged. A second partial attempt in MY2101 opens the one-payment
+notice. In the paired route, Cancel of a seven-credit draft leaves
+the next attempt available. Confirming ten credits leaves one credit
+and 11 minerals. The input field, caret and dialog controls are located.
+[Alien Crossfire compact map production and Hurry](ui/crossfire-map-production.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-map-production.json)
+
+The original compact Council election adds nine checkpoints and 232
+painted rectangles. All seven seats are visible while the registered
+board extends 22 pixels past the viewport's right edge. The candidate
+highlight moves from Abstain to Deirdre. Lal wins the original vote
+and the result OK restores the six-row Commlink. Eight full native
+checkpoints match the 1024×768 source. Candidate focus is observed
+from paint and the Council's native board stays mounted during it.
+[Alien Crossfire compact Council election](ui/crossfire-council-viewport.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-council-viewport.json)
+
+The original compact named-design cold Load adds 19 checkpoints and
+403 painted rectangles. Original Save writes the named design,
+normal Quit ends the process and a fresh original reaches Load.
+Ray Scout and the full guarded world are restored by the original
+summary. Workshop reopens the named slot 66 and City Change again
+offers the same recipe at three turns. The keyboard and measured
+file controls, filename selection and load summary are captured.
+[Alien Crossfire compact named-design cold Load](ui/crossfire-workshop-named-save.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-workshop-named-save.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
