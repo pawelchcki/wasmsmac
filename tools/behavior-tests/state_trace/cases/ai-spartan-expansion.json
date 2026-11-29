@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-original-spartan-colony-pod-stock-boundary",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "original-hive-capital-with-declared-bilateral-relationship",
+          "profile": "ai-spartan-expansion-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "gaian_tile": [
+            19,
+            67
+          ],
+          "hive_capital": [
+            1,
+            3
+          ],
+          "bilateral_flags": 24,
+          "next_turn": 3,
+          "guard_first_case": "gaian-original-hive-capital-guard-vendetta",
+          "guard_second_case": "gaian-original-hive-guard-second-round-vendetta",
+          "prior_case": "gaian-original-university-applied-physics-completion",
+          "registry_through_turn": 68,
+          "observer_phase": "before-world-generation"
+        },
+        "actions": [
+          {
+            "id": "resolved-2138",
+            "kind": "replay-frozen-stock-opening"
+          },
+          {
+            "id": "resolved-2151",
+            "kind": "advance-original-stock-rounds"
+          },
+          {
+            "id": "resolved-2152",
+            "kind": "advance-original-stock-rounds"
+          },
+          {
+            "id": "resolved-2163",
+            "kind": "advance-original-stock-rounds"
+          },
+          {
+            "id": "resolved-2168",
+            "kind": "advance-original-stock-rounds"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "resolved-2138",
+            "after_action": "resolved-2138"
+          },
+          {
+            "id": "resolved-2151",
+            "after_action": "resolved-2151"
+          },
+          {
+            "id": "resolved-2152",
+            "after_action": "resolved-2152"
+          },
+          {
+            "id": "resolved-2163",
+            "after_action": "resolved-2163"
+          },
+          {
+            "id": "resolved-2168",
+            "after_action": "resolved-2168"
+          }
+        ]
+      }
+    }
+  ]
+}
