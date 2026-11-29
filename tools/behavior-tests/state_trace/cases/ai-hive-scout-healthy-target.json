@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-original-healthy-scout-survives-hive-evaluations-without-attack",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "natural-startup-with-adjacent-scout-input",
+          "profile": "ai-hive-scout-healthy-target-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "attacker_tile": [
+            1,
+            5
+          ],
+          "defender_tile": [
+            2,
+            6
+          ],
+          "defender_damage": 0,
+          "added_relationship_flags": 24
+        },
+        "actions": [
+          {
+            "id": "human-held",
+            "kind": "snapshot"
+          },
+          {
+            "id": "prepared",
+            "kind": "stage-encounter"
+          },
+          {
+            "id": "resolved",
+            "kind": "end-turn",
+            "args": {
+              "click": [
+                890,
+                584
+              ]
+            }
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "human-held",
+            "after_action": "human-held"
+          },
+          {
+            "id": "prepared",
+            "after_action": "prepared"
+          },
+          {
+            "id": "resolved",
+            "after_action": "resolved"
+          }
+        ]
+      }
+    }
+  ]
+}
