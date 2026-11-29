@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "name": "Original compact landmark selection with two neighboring labels",
+  "cases": [
+    {
+      "id": "crossfire-compact-landmark-two-neighbors-east-placed-first",
+      "algorithm": "ui.crossfire_compact_landmark_neighbors.v1",
+      "input": {
+        "viewport": [800,600],
+        "placements": [
+          {"label":"TRACE PEAK", "tile":[21,67], "click":[528,216]},
+          {"label":"TRACE BASIN", "tile":[18,66], "click":[288,192]}
+        ],
+        "shared_cursor": [20,66],
+        "shared_cursor_click": [528,216]
+      }
+    },
+    {
+      "id": "crossfire-compact-landmark-two-neighbors-west-placed-first",
+      "algorithm": "ui.crossfire_compact_landmark_neighbors.v1",
+      "input": {
+        "viewport": [800,600],
+        "placements": [
+          {"label":"TRACE BASIN", "tile":[18,66], "click":[384,192]},
+          {"label":"TRACE PEAK", "tile":[21,67], "click":[576,240]}
+        ],
+        "shared_cursor": [20,66],
+        "shared_cursor_click": [384,192]
+      }
+    }
+  ]
+}
