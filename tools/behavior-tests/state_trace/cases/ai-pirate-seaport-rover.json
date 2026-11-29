@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "pirates-original-port-svensgaard-scout-rover-production-and-first-action",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "original-pirate-boarded-scout",
+          "profile": "ai-pirate-seaport-rover-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "coastal-ridge-farm-resource",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "mineral_resource_input_sites": [
+            [
+              1,
+              3
+            ],
+            [
+              9,
+              13
+            ],
+            [
+              12,
+              8
+            ],
+            [
+              14,
+              60
+            ],
+            [
+              19,
+              67
+            ],
+            [
+              32,
+              20
+            ],
+            [
+              37,
+              53
+            ]
+          ],
+          "roster_substitution": {
+            "slot": 7,
+            "before": "PEACE",
+            "after": "PIRATES"
+          },
+          "transport_mineral_input": {
+            "turn": 3,
+            "capital": [
+              2,
+              76
+            ],
+            "project_id": 3,
+            "before": 1,
+            "after": 29
+          },
+          "initial_foil_placement": [
+            1,
+            75
+          ],
+          "initial_cargo": {
+            "scout_slot": 7,
+            "foil_slot": 8,
+            "order": 1,
+            "link": 8
+          },
+          "ordinary_continuation_turns": 2
+        },
+        "actions": [
+          {
+            "id": "built",
+            "kind": "build-original-pirates-transport-from-established-prefix"
+          },
+          {
+            "id": "prepared",
+            "kind": "declare-boarded-scout-at-foil-start"
+          },
+          {
+            "id": "settled",
+            "kind": "end-original-turn",
+            "args": {
+              "click": [
+                890,
+                584
+              ]
+            }
+          },
+          {
+            "id": "foil-returned",
+            "kind": "hold-gaian-unit-and-end-original-turn",
+            "args": {
+              "click": [
+                890,
+                584
+              ]
+            }
+          },
+          {
+            "id": "scout-advanced",
+            "kind": "hold-gaian-unit-and-end-original-turn",
+            "args": {
+              "click": [
+                890,
+                584
+              ]
+            }
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "foil-returned",
+            "after_action": "foil-returned"
+          },
+          {
+            "id": "scout-advanced",
+            "after_action": "scout-advanced"
+          }
+        ]
+      }
+    }
+  ]
+}
