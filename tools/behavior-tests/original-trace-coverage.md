@@ -4085,6 +4085,18 @@ All original actors and the other five cities stay fixed.
 [Original Classic compact citizen assignment](ui/classic-city-citizen-viewport.md) ·
 [Original observations](ui/observations/smac-gog-classic-city-citizen-viewport.json)
 
+The original Spartan late-unit route adds five all-player
+checkpoints and 31 native edges. Six native rounds compare
+the queued Laser Squad against its 33-mineral requirement.
+Sparta then returns to Synthmetal Garrison, compares 29 to
+22, spends 22 and creates the defender at (32,20). Its
+first AI action changes native order 24 to 2. A second
+action retains order 2 and the same tile alongside the
+already present Scout Rover. Both original Pod timelines
+and all previous scoped edges remain guarded.
+[Original Spartan late-unit production](state_trace/ai-spartan-late-unit-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-spartan-late-unit.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

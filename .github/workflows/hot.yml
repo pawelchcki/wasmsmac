@@ -237,7 +237,7 @@ jobs:
           test_crossfire_terrain_survey test_classic_commlink_viewport
           test_workshop_copter test_ai_spartan_second_colony_reference
           test_crossfire_compact_patrol test_classic_military_nexus_viewport
-          test_classic_city_citizen_viewport -v
+          test_classic_city_citizen_viewport test_ai_spartan_late_unit_reference -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v
