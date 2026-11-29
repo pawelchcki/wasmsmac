@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "name": "Original Alien Crossfire compact named Workshop design through Save and cold Load",
+  "cases": [
+    {
+      "id": "crossfire-workshop-ray-scout-save-and-cold-load-800",
+      "algorithm": "ui.crossfire_workshop_named_save.v1",
+      "input": {
+        "fixture": {"viewport": [800, 600], "video_mode": 800, "seed": 1, "pointer_park": [20, 20]},
+        "name": "Ray Scout",
+        "author_steps": ["done-editor", "done-typed", "done-named", "publish"],
+        "filename": "RAYTRACE.SAV",
+        "after_load": [
+          {"id": "loaded-map", "route": "publish"},
+          {"id": "loaded-workshop", "route": "published-roster"},
+          {"id": "loaded-select-roster", "route": "published-select-roster"},
+          {"id": "loaded-close-workshop", "route": "published-finish"},
+          {"id": "loaded-open-city", "route": "cancel-city-tour"},
+          {"id": "loaded-dismiss-tour", "route": "cancel-city"},
+          {"id": "loaded-offers", "route": "published-offers"},
+          {"id": "loaded-focus", "route": "published-focus"},
+          {"id": "loaded-close-change", "route": "published-close-change"},
+          {"id": "loaded-close-city", "route": "published-close-city"}
+        ]
+      }
+    }
+  ]
+}
