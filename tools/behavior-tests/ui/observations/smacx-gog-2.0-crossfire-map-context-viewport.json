@@ -1,0 +1,5068 @@
+{
+  "captured_at": "2026-11-29T10:47:29.664350+00:00",
+  "observations": [
+    {
+      "case_sha256": "6b477d8183e1c558cbe1dd810ce5b1e6b84ff6b8bc741bd1114ecf3b42f36586",
+      "id": "crossfire-map-right-click-menu-contexts-800",
+      "output": {
+        "desktop": {
+          "current": [
+            800,
+            600
+          ],
+          "maximum": [
+            800,
+            600
+          ]
+        },
+        "energy": {
+          "1": 11,
+          "2": 10,
+          "3": 10,
+          "4": 110,
+          "5": 10,
+          "6": 10,
+          "7": 10
+        },
+        "size": [
+          800,
+          600
+        ],
+        "space": "viewport-pixels-top-left",
+        "trace": [
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                10,
+                58
+              ],
+              "zoom_factor": 0
+            },
+            "id": "map",
+            "native_context_modal": 0,
+            "native_selection": {
+              "mode": 1,
+              "unit_runtime_id": 0
+            },
+            "paint": {
+              "base_label": {
+                "bounds": [
+                  392,
+                  235,
+                  473,
+                  246
+                ],
+                "label": "GAIA'S LANDING"
+              },
+              "controls": {
+                "menu": {
+                  "bounds": [
+                    43,
+                    365,
+                    83,
+                    375
+                  ],
+                  "label": "MENU"
+                },
+                "turn_complete": {
+                  "bounds": [
+                    615,
+                    412,
+                    733,
+                    422
+                  ],
+                  "label": "TURN COMPLETE"
+                }
+              },
+              "production_label": {
+                "bounds": [
+                  393,
+                  249,
+                  473,
+                  260
+                ],
+                "label": "(GOV: FORMERS)"
+              }
+            },
+            "view": "map"
+          },
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                10,
+                58
+              ],
+              "zoom_factor": 0
+            },
+            "id": "capital",
+            "input_viewport_point": [
+              432,
+              205
+            ],
+            "native_context_modal": 1,
+            "native_selection": {
+              "mode": 1,
+              "unit_runtime_id": 0
+            },
+            "paint": {
+              "bounds": [
+                433,
+                207,
+                635,
+                501
+              ],
+              "frame_bounds": [
+                433,
+                206,
+                635,
+                502
+              ],
+              "heading": "capital",
+              "row_pitch_pixels": 14,
+              "rows": [
+                {
+                  "bounds": [
+                    433,
+                    207,
+                    635,
+                    221
+                  ],
+                  "caption_sha256": "8edb8aa020cb87d88124374454dad415805d490d20afed816b9d0b898263b394",
+                  "glyph_bounds": [
+                    445,
+                    210,
+                    550,
+                    219
+                  ],
+                  "index": 0,
+                  "label": "MOVE CURSOR TO HERE",
+                  "selected": false,
+                  "shortcut": "SHIFT+RIGHT",
+                  "shortcut_bounds": [
+                    565,
+                    210,
+                    624,
+                    221
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "ce2093cc5ef34cf07b2c71feff65e75ecfe5963494cc3fb51e4173c38f5f43a8",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    433,
+                    221,
+                    635,
+                    235
+                  ],
+                  "caption_sha256": "a7f3e28586f5ad468d7f181138d0fd7eab12ca475608805f53571527c177873e",
+                  "glyph_bounds": [
+                    444,
+                    224,
+                    535,
+                    233
+                  ],
+                  "index": 1,
+                  "label": "ACTIVATE UNIT HERE",
+                  "selected": false,
+                  "shortcut": "A",
+                  "shortcut_bounds": [
+                    616,
+                    224,
+                    623,
+                    233
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "3f9533eff5792f2ae0aac5aa6164ea6dadf36d4dd284327d9d5a66dfddd9625e",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    433,
+                    235,
+                    635,
+                    249
+                  ],
+                  "index": 2,
+                  "separator": true
+                },
+                {
+                  "bounds": [
+                    433,
+                    249,
+                    635,
+                    263
+                  ],
+                  "caption_sha256": "c2e0affcd8ac52c81d0f77f548446306541cd9dc31788f50a4450ebaf1f033aa",
+                  "glyph_bounds": [
+                    444,
+                    252,
+                    522,
+                    261
+                  ],
+                  "index": 3,
+                  "label": "ZOOM TO BASE",
+                  "selected": false,
+                  "shortcut": null,
+                  "shortcut_bounds": null,
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": null,
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    433,
+                    263,
+                    635,
+                    277
+                  ],
+                  "caption_sha256": "99f15a96f3643cdb060997da50f2d5e88233937bf745391a456d67ec71dd6b85",
+                  "glyph_bounds": [
+                    448,
+                    266,
+                    551,
+                    277
+                  ],
+                  "index": 4,
+                  "label": "CHANGE PRODUCTION",
+                  "selected": false,
+                  "shortcut": null,
+                  "shortcut_bounds": null,
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": null,
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    433,
+                    277,
+                    635,
+                    291
+                  ],
+                  "caption_sha256": "2c126c4cecdca723cd6622947390047eb26a4589b7f3518c8f01fd30daf8b859",
+                  "glyph_bounds": [
+                    448,
+                    280,
+                    525,
+                    291
+                  ],
+                  "index": 5,
+                  "label": "HURRY FORMERS",
+                  "selected": false,
+                  "shortcut": null,
+                  "shortcut_bounds": null,
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": null,
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    433,
+                    291,
+                    635,
+                    305
+                  ],
+                  "caption_sha256": "d9353f2b6dd505e97d93bbab5ac81325966cc91a5d44d2b126fdccbb3c674edd",
+                  "glyph_bounds": [
+                    448,
+                    294,
+                    536,
+                    303
+                  ],
+                  "index": 6,
+                  "label": "SET TO EXPLORE",
+                  "selected": false,
+                  "shortcut": null,
+                  "shortcut_bounds": null,
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": null,
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    433,
+                    305,
+                    635,
+                    319
+                  ],
+                  "caption_sha256": "29b3665e63148b0867473ddde3c195020cdb6862cdacd8c2b32fb9f2cf625040",
+                  "glyph_bounds": [
+                    448,
+                    308,
+                    542,
+                    317
+                  ],
+                  "index": 7,
+                  "label": "SET TO DISCOVER",
+                  "selected": false,
+                  "shortcut": null,
+                  "shortcut_bounds": null,
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": null,
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    433,
+                    319,
+                    635,
+                    333
+                  ],
+                  "caption_sha256": "cf1aaac8df919d0add0cb7e8404fb065178810695ac76b94d2011f86140a36e7",
+                  "glyph_bounds": [
+                    448,
+                    322,
+                    516,
+                    331
+                  ],
+                  "index": 8,
+                  "label": "SET TO BUILD",
+                  "selected": false,
+                  "shortcut": null,
+                  "shortcut_bounds": null,
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": null,
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    433,
+                    333,
+                    635,
+                    347
+                  ],
+                  "caption_sha256": "0253959df9689f479cfb04b26966f09d4086204c783c3d629fa6c88ccf79b164",
+                  "glyph_bounds": [
+                    448,
+                    336,
+                    542,
+                    347
+                  ],
+                  "index": 9,
+                  "label": "SET TO CONQUER",
+                  "selected": false,
+                  "shortcut": null,
+                  "shortcut_bounds": null,
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": null,
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    433,
+                    347,
+                    635,
+                    361
+                  ],
+                  "index": 10,
+                  "separator": true
+                },
+                {
+                  "bounds": [
+                    433,
+                    361,
+                    635,
+                    375
+                  ],
+                  "caption_sha256": "6abca252c46c9b39fd3d733f9a8c6fbca91565aae7106ca169cbb0cf9a24fd29",
+                  "glyph_bounds": [
+                    445,
+                    364,
+                    535,
+                    373
+                  ],
+                  "index": 11,
+                  "label": "MOVE UNIT TO HERE",
+                  "selected": false,
+                  "shortcut": null,
+                  "shortcut_bounds": null,
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": null,
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    433,
+                    375,
+                    635,
+                    389
+                  ],
+                  "caption_sha256": "768f46ecd955e98762a592911357ccd28f66a62cefbd7a56a6466d343a094e19",
+                  "glyph_bounds": [
+                    444,
+                    378,
+                    485,
+                    387
+                  ],
+                  "index": 12,
+                  "label": "ACTION...",
+                  "selected": false,
+                  "shortcut": null,
+                  "shortcut_bounds": null,
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": null,
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    433,
+                    389,
+                    635,
+                    403
+                  ],
+                  "caption_sha256": "3cbaeb77651896cc5d56e116b45bff0cd4fd3a50e280b78d5a69dc8d8ca2d740",
+                  "glyph_bounds": [
+                    445,
+                    392,
+                    540,
+                    401
+                  ],
+                  "index": 13,
+                  "label": "DISBAND/DESTRUCT",
+                  "selected": false,
+                  "shortcut": "SHIFT+D",
+                  "shortcut_bounds": [
+                    585,
+                    392,
+                    623,
+                    401
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "a4536d012b857d4c9bd718908e6c8061b5646c3f8d77ec4caca78eceef03a162",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    433,
+                    403,
+                    635,
+                    417
+                  ],
+                  "caption_sha256": "0b5836de2e66f7267712464c9549077d52ee4659d423eed15c0d478b57c39f66",
+                  "glyph_bounds": [
+                    445,
+                    406,
+                    566,
+                    417
+                  ],
+                  "index": 14,
+                  "label": "DESTROY ENHANCEMENT",
+                  "selected": false,
+                  "shortcut": "D",
+                  "shortcut_bounds": [
+                    616,
+                    406,
+                    623,
+                    415
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "5eda64e740ca9ccf6609fcc5e5ea98694595f15f071c23a08404b64717fcf7f9",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    433,
+                    417,
+                    635,
+                    431
+                  ],
+                  "index": 15,
+                  "separator": true
+                },
+                {
+                  "bounds": [
+                    433,
+                    431,
+                    635,
+                    445
+                  ],
+                  "caption_sha256": "fe4d16c8bd062f6c775ba45fcf59a4a7b6db4eb0ea76fb54a0c998c2a4cd4cc6",
+                  "glyph_bounds": [
+                    445,
+                    434,
+                    555,
+                    443
+                  ],
+                  "index": 16,
+                  "label": "CENTER ON ACTIVE UNIT",
+                  "selected": false,
+                  "shortcut": "C",
+                  "shortcut_bounds": [
+                    616,
+                    434,
+                    623,
+                    443
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "5c49c9b5887c13975e91b203a9d0b8ee0fe87b1d5628b5a5d37544c2acbe4264",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    433,
+                    445,
+                    635,
+                    459
+                  ],
+                  "caption_sha256": "b0a01e324c5761346a99f141ffd2d2d0201e0321161de253941d0205c3959e01",
+                  "glyph_bounds": [
+                    445,
+                    448,
+                    509,
+                    457
+                  ],
+                  "index": 17,
+                  "label": "END THE TURN",
+                  "selected": false,
+                  "shortcut": "CTRL+ENTER",
+                  "shortcut_bounds": [
+                    558,
+                    448,
+                    623,
+                    457
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "0fd109061ecaec69debaa367738b7fd5f3e9e7cc85450b61dc3c35e60a667242",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    433,
+                    459,
+                    635,
+                    473
+                  ],
+                  "index": 18,
+                  "separator": true
+                },
+                {
+                  "bounds": [
+                    433,
+                    473,
+                    635,
+                    487
+                  ],
+                  "caption_sha256": "e3d043abbd35ea68ba71e5e6396bbea41b92ad15e8eb9bc209a8b66a7349edfd",
+                  "glyph_bounds": [
+                    445,
+                    476,
+                    545,
+                    487
+                  ],
+                  "index": 19,
+                  "label": "INFO ON THIS SQUARE",
+                  "selected": false,
+                  "shortcut": "SHIFT+RIGHT",
+                  "shortcut_bounds": [
+                    565,
+                    476,
+                    624,
+                    487
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "ce2093cc5ef34cf07b2c71feff65e75ecfe5963494cc3fb51e4173c38f5f43a8",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    433,
+                    487,
+                    635,
+                    501
+                  ],
+                  "caption_sha256": "daef03d030bdb194cae664e749a13ad6c55b654d37761bcedbf598845e87ec5f",
+                  "glyph_bounds": [
+                    445,
+                    490,
+                    469,
+                    501
+                  ],
+                  "index": 20,
+                  "label": "HELP",
+                  "selected": false,
+                  "shortcut": null,
+                  "shortcut_bounds": null,
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": null,
+                  "tone": "light"
+                }
+              ],
+              "viewport_edges": []
+            },
+            "view": "context"
+          },
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                10,
+                58
+              ],
+              "zoom_factor": 0
+            },
+            "id": "city-tutorial",
+            "input_viewport_point": [
+              486,
+              256
+            ],
+            "native_context_modal": 0,
+            "native_selection": {
+              "mode": 1,
+              "unit_runtime_id": 0
+            },
+            "paint": {
+              "native": {
+                "base_id": 0,
+                "city_visible": true,
+                "name": "Gaia's Landing",
+                "native_city_bounds": [
+                  37,
+                  0,
+                  795,
+                  387
+                ],
+                "queue_picker_visible": false,
+                "queues": {
+                  "1": {
+                    "base_id": 0,
+                    "current_project": 1,
+                    "size": 0,
+                    "waiting": []
+                  },
+                  "2": {
+                    "base_id": 1,
+                    "current_project": 2,
+                    "size": 0,
+                    "waiting": []
+                  },
+                  "3": {
+                    "base_id": 2,
+                    "current_project": 2,
+                    "size": 0,
+                    "waiting": []
+                  },
+                  "4": {
+                    "base_id": 3,
+                    "current_project": 2,
+                    "size": 0,
+                    "waiting": []
+                  },
+                  "5": {
+                    "base_id": 4,
+                    "current_project": 2,
+                    "size": 0,
+                    "waiting": []
+                  },
+                  "6": {
+                    "base_id": 5,
+                    "current_project": 2,
+                    "size": 0,
+                    "waiting": []
+                  },
+                  "7": {
+                    "base_id": 6,
+                    "current_project": 2,
+                    "size": 0,
+                    "waiting": []
+                  }
+                },
+                "stock_minerals": 9,
+                "tab_index": 0,
+                "upper_controls": [
+                  {
+                    "native_bounds": [
+                      67,
+                      7,
+                      179,
+                      27
+                    ],
+                    "registry_index": 8
+                  },
+                  {
+                    "native_bounds": [
+                      181,
+                      7,
+                      293,
+                      27
+                    ],
+                    "registry_index": 7
+                  },
+                  {
+                    "native_bounds": [
+                      206,
+                      234,
+                      334,
+                      254
+                    ],
+                    "registry_index": 11
+                  },
+                  {
+                    "native_bounds": [
+                      206,
+                      263,
+                      227,
+                      283
+                    ],
+                    "registry_index": 0
+                  },
+                  {
+                    "native_bounds": [
+                      228,
+                      354,
+                      406,
+                      374
+                    ],
+                    "registry_index": 12
+                  },
+                  {
+                    "native_bounds": [
+                      295,
+                      7,
+                      315,
+                      27
+                    ],
+                    "registry_index": 6
+                  },
+                  {
+                    "native_bounds": [
+                      317,
+                      7,
+                      483,
+                      27
+                    ],
+                    "registry_index": 5
+                  },
+                  {
+                    "native_bounds": [
+                      336,
+                      234,
+                      464,
+                      254
+                    ],
+                    "registry_index": 10
+                  },
+                  {
+                    "native_bounds": [
+                      410,
+                      354,
+                      588,
+                      374
+                    ],
+                    "registry_index": 13
+                  },
+                  {
+                    "native_bounds": [
+                      466,
+                      234,
+                      594,
+                      254
+                    ],
+                    "registry_index": 9
+                  },
+                  {
+                    "native_bounds": [
+                      485,
+                      7,
+                      505,
+                      27
+                    ],
+                    "registry_index": 4
+                  },
+                  {
+                    "native_bounds": [
+                      507,
+                      7,
+                      619,
+                      27
+                    ],
+                    "registry_index": 3
+                  },
+                  {
+                    "native_bounds": [
+                      621,
+                      7,
+                      733,
+                      27
+                    ],
+                    "registry_index": 2
+                  }
+                ]
+              },
+              "paint": {
+                "controls": {
+                  "tutorial-close": {
+                    "bounds": [
+                      226,
+                      557,
+                      424,
+                      577
+                    ],
+                    "glyph_bounds": [
+                      307,
+                      561,
+                      345,
+                      573
+                    ],
+                    "label": "CLOSE",
+                    "partly_covered": false
+                  },
+                  "tutorial-tour": {
+                    "bounds": [
+                      24,
+                      557,
+                      222,
+                      577
+                    ],
+                    "glyph_bounds": [
+                      103,
+                      561,
+                      142,
+                      573
+                    ],
+                    "label": "TOUR",
+                    "partly_covered": false
+                  }
+                },
+                "frame_bounds": [
+                  10,
+                  474,
+                  444,
+                  591
+                ],
+                "message_glyphs": [
+                  24,
+                  499,
+                  404,
+                  544
+                ]
+              },
+              "view": "tutorial"
+            },
+            "view": "tutorial"
+          },
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                10,
+                58
+              ],
+              "zoom_factor": 0
+            },
+            "id": "city-ready",
+            "native_context_modal": 0,
+            "native_selection": {
+              "mode": 1,
+              "unit_runtime_id": 0
+            },
+            "paint": {
+              "native": {
+                "base_id": 0,
+                "city_visible": true,
+                "name": "Gaia's Landing",
+                "native_city_bounds": [
+                  37,
+                  0,
+                  795,
+                  387
+                ],
+                "queue_picker_visible": false,
+                "queues": {
+                  "1": {
+                    "base_id": 0,
+                    "current_project": 1,
+                    "size": 0,
+                    "waiting": []
+                  },
+                  "2": {
+                    "base_id": 1,
+                    "current_project": 2,
+                    "size": 0,
+                    "waiting": []
+                  },
+                  "3": {
+                    "base_id": 2,
+                    "current_project": 2,
+                    "size": 0,
+                    "waiting": []
+                  },
+                  "4": {
+                    "base_id": 3,
+                    "current_project": 2,
+                    "size": 0,
+                    "waiting": []
+                  },
+                  "5": {
+                    "base_id": 4,
+                    "current_project": 2,
+                    "size": 0,
+                    "waiting": []
+                  },
+                  "6": {
+                    "base_id": 5,
+                    "current_project": 2,
+                    "size": 0,
+                    "waiting": []
+                  },
+                  "7": {
+                    "base_id": 6,
+                    "current_project": 2,
+                    "size": 0,
+                    "waiting": []
+                  }
+                },
+                "stock_minerals": 9,
+                "tab_index": 0
+              },
+              "paint": {
+                "frames": {
+                  "central-pane": [
+                    203,
+                    33,
+                    597,
+                    257
+                  ],
+                  "city-title-frame": [
+                    265,
+                    413,
+                    536,
+                    454
+                  ],
+                  "commerce-pane": [
+                    64,
+                    146,
+                    200,
+                    296
+                  ],
+                  "facilities-pane": [
+                    600,
+                    33,
+                    736,
+                    257
+                  ],
+                  "forces-supported-pane": [
+                    552,
+                    404,
+                    799,
+                    595
+                  ],
+                  "inhabitants-frame": [
+                    265,
+                    457,
+                    536,
+                    519
+                  ],
+                  "mission-pane": [
+                    64,
+                    299,
+                    200,
+                    346
+                  ],
+                  "nutrients-pane": [
+                    64,
+                    33,
+                    200,
+                    143
+                  ],
+                  "production-pane": [
+                    8,
+                    403,
+                    137,
+                    591
+                  ],
+                  "queue-pane": [
+                    140,
+                    403,
+                    241,
+                    539
+                  ],
+                  "resources-pane": [
+                    203,
+                    260,
+                    736,
+                    344
+                  ],
+                  "unit-stack-frame": [
+                    244,
+                    530,
+                    548,
+                    591
+                  ]
+                },
+                "lower": {
+                  "content": {
+                    "citizen-portrait": {
+                      "bounds": [
+                        268,
+                        460,
+                        306,
+                        508
+                      ]
+                    },
+                    "garrison-flag": {
+                      "bounds": [
+                        252,
+                        543,
+                        268,
+                        566
+                      ]
+                    },
+                    "governor-portrait": {
+                      "bounds": [
+                        486,
+                        461,
+                        532,
+                        506
+                      ]
+                    },
+                    "production-grid": {
+                      "bounds": [
+                        17,
+                        491,
+                        127,
+                        559
+                      ]
+                    },
+                    "production-illustration": {
+                      "bounds": [
+                        49,
+                        422,
+                        98,
+                        456
+                      ]
+                    }
+                  },
+                  "controls": {
+                    "change": {
+                      "bounds": [
+                        139,
+                        546,
+                        237,
+                        566
+                      ],
+                      "glyph_bounds": [
+                        159,
+                        551,
+                        216,
+                        561
+                      ],
+                      "label": "CHANGE",
+                      "partly_covered": false
+                    },
+                    "hurry": {
+                      "bounds": [
+                        139,
+                        568,
+                        237,
+                        588
+                      ],
+                      "glyph_bounds": [
+                        164,
+                        573,
+                        212,
+                        583
+                      ],
+                      "label": "HURRY",
+                      "partly_covered": false
+                    },
+                    "next-base": {
+                      "bounds": [
+                        514,
+                        417,
+                        532,
+                        450
+                      ]
+                    },
+                    "previous-base": {
+                      "bounds": [
+                        269,
+                        417,
+                        287,
+                        450
+                      ]
+                    },
+                    "queue": {
+                      "bounds": [
+                        143,
+                        406,
+                        238,
+                        426
+                      ],
+                      "glyph_bounds": [
+                        167,
+                        411,
+                        214,
+                        424
+                      ],
+                      "label": "QUEUE",
+                      "partly_covered": false
+                    }
+                  },
+                  "forces_supported": {
+                    "bounds": [
+                      602,
+                      412,
+                      747,
+                      422
+                    ],
+                    "label": "FORCES SUPPORTED"
+                  },
+                  "project": {
+                    "bounds": [
+                      43,
+                      475,
+                      98,
+                      484
+                    ],
+                    "label": "FORMERS"
+                  },
+                  "queue_rows": [
+                    {
+                      "glyph_bounds": [
+                        149,
+                        436,
+                        212,
+                        443
+                      ],
+                      "label": "1. EMPTY SLOT",
+                      "selected": false,
+                      "slot": 1
+                    },
+                    {
+                      "glyph_bounds": [
+                        149,
+                        443,
+                        212,
+                        455
+                      ],
+                      "label": "2. EMPTY SLOT",
+                      "selected": false,
+                      "slot": 2
+                    },
+                    {
+                      "glyph_bounds": [
+                        148,
+                        455,
+                        212,
+                        467
+                      ],
+                      "label": "3. EMPTY SLOT",
+                      "selected": false,
+                      "slot": 3
+                    },
+                    {
+                      "glyph_bounds": [
+                        148,
+                        467,
+                        212,
+                        479
+                      ],
+                      "label": "4. EMPTY SLOT",
+                      "selected": false,
+                      "slot": 4
+                    },
+                    {
+                      "glyph_bounds": [
+                        149,
+                        479,
+                        212,
+                        491
+                      ],
+                      "label": "5. EMPTY SLOT",
+                      "selected": false,
+                      "slot": 5
+                    },
+                    {
+                      "glyph_bounds": [
+                        149,
+                        491,
+                        212,
+                        503
+                      ],
+                      "label": "6. EMPTY SLOT",
+                      "selected": false,
+                      "slot": 6
+                    },
+                    {
+                      "glyph_bounds": [
+                        149,
+                        503,
+                        212,
+                        515
+                      ],
+                      "label": "7. EMPTY SLOT",
+                      "selected": false,
+                      "slot": 7
+                    },
+                    {
+                      "glyph_bounds": [
+                        149,
+                        515,
+                        212,
+                        527
+                      ],
+                      "label": "8. EMPTY SLOT",
+                      "selected": false,
+                      "slot": 8
+                    }
+                  ],
+                  "title": {
+                    "bounds": [
+                      317,
+                      424,
+                      481,
+                      442
+                    ],
+                    "label": "GAIA'S LANDING"
+                  }
+                },
+                "upper": {
+                  "central_content": {
+                    "bounds": [
+                      210,
+                      38,
+                      592,
+                      229
+                    ],
+                    "kind": "worked-tile-paint"
+                  },
+                  "controls": {
+                    "build": {
+                      "bounds": [
+                        508,
+                        8,
+                        618,
+                        26
+                      ],
+                      "native_bounds": [
+                        507,
+                        7,
+                        619,
+                        27
+                      ],
+                      "registry_index": 3
+                    },
+                    "city-ok": {
+                      "bounds": [
+                        410,
+                        354,
+                        588,
+                        374
+                      ],
+                      "glyph_bounds": [
+                        489,
+                        359,
+                        508,
+                        369
+                      ],
+                      "label": "OK",
+                      "native_bounds": [
+                        410,
+                        354,
+                        588,
+                        374
+                      ],
+                      "partly_covered": false,
+                      "registry_index": 13
+                    },
+                    "conquer": {
+                      "bounds": [
+                        622,
+                        8,
+                        732,
+                        26
+                      ],
+                      "native_bounds": [
+                        621,
+                        7,
+                        733,
+                        27
+                      ],
+                      "registry_index": 2
+                    },
+                    "discover": {
+                      "bounds": [
+                        182,
+                        8,
+                        292,
+                        26
+                      ],
+                      "native_bounds": [
+                        181,
+                        7,
+                        293,
+                        27
+                      ],
+                      "registry_index": 7
+                    },
+                    "explore": {
+                      "bounds": [
+                        68,
+                        8,
+                        178,
+                        26
+                      ],
+                      "native_bounds": [
+                        67,
+                        7,
+                        179,
+                        27
+                      ],
+                      "registry_index": 8
+                    },
+                    "governor": {
+                      "bounds": [
+                        318,
+                        8,
+                        482,
+                        26
+                      ],
+                      "native_bounds": [
+                        317,
+                        7,
+                        483,
+                        27
+                      ],
+                      "registry_index": 5
+                    },
+                    "governor-next": {
+                      "bounds": [
+                        485,
+                        7,
+                        505,
+                        27
+                      ],
+                      "native_bounds": [
+                        485,
+                        7,
+                        505,
+                        27
+                      ],
+                      "registry_index": 4
+                    },
+                    "governor-previous": {
+                      "bounds": [
+                        295,
+                        7,
+                        315,
+                        27
+                      ],
+                      "native_bounds": [
+                        295,
+                        7,
+                        315,
+                        27
+                      ],
+                      "registry_index": 6
+                    },
+                    "psych": {
+                      "bounds": [
+                        466,
+                        234,
+                        594,
+                        254
+                      ],
+                      "glyph_bounds": [
+                        507,
+                        239,
+                        553,
+                        249
+                      ],
+                      "label": "PSYCH",
+                      "native_bounds": [
+                        466,
+                        234,
+                        594,
+                        254
+                      ],
+                      "partly_covered": false,
+                      "registry_index": 9,
+                      "selected": false
+                    },
+                    "rename": {
+                      "bounds": [
+                        228,
+                        354,
+                        406,
+                        374
+                      ],
+                      "glyph_bounds": [
+                        288,
+                        359,
+                        346,
+                        369
+                      ],
+                      "label": "RENAME",
+                      "native_bounds": [
+                        228,
+                        354,
+                        406,
+                        374
+                      ],
+                      "partly_covered": false,
+                      "registry_index": 12
+                    },
+                    "resource": {
+                      "bounds": [
+                        206,
+                        234,
+                        334,
+                        254
+                      ],
+                      "glyph_bounds": [
+                        232,
+                        239,
+                        308,
+                        249
+                      ],
+                      "label": "RESOURCE",
+                      "native_bounds": [
+                        206,
+                        234,
+                        334,
+                        254
+                      ],
+                      "partly_covered": false,
+                      "registry_index": 11,
+                      "selected": true
+                    },
+                    "resource-details": {
+                      "bounds": [
+                        210,
+                        266,
+                        223,
+                        280
+                      ],
+                      "native_bounds": [
+                        206,
+                        263,
+                        227,
+                        283
+                      ],
+                      "registry_index": 0
+                    },
+                    "support": {
+                      "bounds": [
+                        336,
+                        234,
+                        464,
+                        254
+                      ],
+                      "glyph_bounds": [
+                        366,
+                        239,
+                        432,
+                        249
+                      ],
+                      "label": "SUPPORT",
+                      "native_bounds": [
+                        336,
+                        234,
+                        464,
+                        254
+                      ],
+                      "partly_covered": false,
+                      "registry_index": 10,
+                      "selected": false
+                    }
+                  },
+                  "headings": {
+                    "commerce-heading": {
+                      "bounds": [
+                        91,
+                        154,
+                        174,
+                        164
+                      ],
+                      "label": "COMMERCE"
+                    },
+                    "facilities-heading": {
+                      "bounds": [
+                        609,
+                        41,
+                        722,
+                        51
+                      ],
+                      "label": "BASE FACILITIES"
+                    },
+                    "headquarters": {
+                      "bounds": [
+                        608,
+                        61,
+                        669,
+                        70
+                      ],
+                      "label": "HEADQUARTERS"
+                    },
+                    "nutrients-heading": {
+                      "bounds": [
+                        93,
+                        41,
+                        169,
+                        51
+                      ],
+                      "label": "NUTRIENTS"
+                    }
+                  },
+                  "nutrient_grid_bounds": [
+                    73,
+                    61,
+                    191,
+                    113
+                  ],
+                  "resource_bars": [
+                    {
+                      "bounds": [
+                        402,
+                        268,
+                        596,
+                        278
+                      ],
+                      "label": "nutrients"
+                    },
+                    {
+                      "bounds": [
+                        402,
+                        289,
+                        596,
+                        299
+                      ],
+                      "label": "minerals"
+                    },
+                    {
+                      "bounds": [
+                        402,
+                        310,
+                        596,
+                        320
+                      ],
+                      "label": "energy"
+                    }
+                  ]
+                }
+              },
+              "view": "city"
+            },
+            "view": "city"
+          },
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                10,
+                58
+              ],
+              "zoom_factor": 0
+            },
+            "id": "city-closed",
+            "native_context_modal": 0,
+            "native_selection": {
+              "mode": 1,
+              "unit_runtime_id": 0
+            },
+            "paint": {
+              "base_label": {
+                "bounds": [
+                  392,
+                  235,
+                  473,
+                  246
+                ],
+                "label": "GAIA'S LANDING"
+              },
+              "controls": {
+                "menu": {
+                  "bounds": [
+                    43,
+                    365,
+                    83,
+                    375
+                  ],
+                  "label": "MENU"
+                },
+                "turn_complete": {
+                  "bounds": [
+                    615,
+                    412,
+                    733,
+                    422
+                  ],
+                  "label": "TURN COMPLETE"
+                }
+              },
+              "production_label": {
+                "bounds": [
+                  393,
+                  249,
+                  473,
+                  260
+                ],
+                "label": "(GOV: FORMERS)"
+              }
+            },
+            "view": "map"
+          },
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                10,
+                58
+              ],
+              "zoom_factor": 0
+            },
+            "id": "scout",
+            "input_viewport_point": [
+              430,
+              188
+            ],
+            "native_context_modal": 1,
+            "native_selection": {
+              "mode": 1,
+              "unit_runtime_id": 0
+            },
+            "paint": {
+              "bounds": [
+                431,
+                190,
+                633,
+                358
+              ],
+              "frame_bounds": [
+                431,
+                189,
+                633,
+                359
+              ],
+              "heading": "near",
+              "row_pitch_pixels": 14,
+              "rows": [
+                {
+                  "bounds": [
+                    431,
+                    190,
+                    633,
+                    204
+                  ],
+                  "caption_sha256": "8edb8aa020cb87d88124374454dad415805d490d20afed816b9d0b898263b394",
+                  "glyph_bounds": [
+                    443,
+                    193,
+                    548,
+                    202
+                  ],
+                  "index": 0,
+                  "label": "MOVE CURSOR TO HERE",
+                  "selected": false,
+                  "shortcut": "SHIFT+RIGHT",
+                  "shortcut_bounds": [
+                    563,
+                    193,
+                    622,
+                    204
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "ce2093cc5ef34cf07b2c71feff65e75ecfe5963494cc3fb51e4173c38f5f43a8",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    431,
+                    204,
+                    633,
+                    218
+                  ],
+                  "index": 1,
+                  "separator": true
+                },
+                {
+                  "bounds": [
+                    431,
+                    218,
+                    633,
+                    232
+                  ],
+                  "caption_sha256": "6abca252c46c9b39fd3d733f9a8c6fbca91565aae7106ca169cbb0cf9a24fd29",
+                  "glyph_bounds": [
+                    443,
+                    221,
+                    533,
+                    230
+                  ],
+                  "index": 2,
+                  "label": "MOVE UNIT TO HERE",
+                  "selected": false,
+                  "shortcut": null,
+                  "shortcut_bounds": null,
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": null,
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    431,
+                    232,
+                    633,
+                    246
+                  ],
+                  "caption_sha256": "768f46ecd955e98762a592911357ccd28f66a62cefbd7a56a6466d343a094e19",
+                  "glyph_bounds": [
+                    442,
+                    235,
+                    483,
+                    244
+                  ],
+                  "index": 3,
+                  "label": "ACTION...",
+                  "selected": false,
+                  "shortcut": null,
+                  "shortcut_bounds": null,
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": null,
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    431,
+                    246,
+                    633,
+                    260
+                  ],
+                  "caption_sha256": "3cbaeb77651896cc5d56e116b45bff0cd4fd3a50e280b78d5a69dc8d8ca2d740",
+                  "glyph_bounds": [
+                    443,
+                    249,
+                    538,
+                    258
+                  ],
+                  "index": 4,
+                  "label": "DISBAND/DESTRUCT",
+                  "selected": false,
+                  "shortcut": "SHIFT+D",
+                  "shortcut_bounds": [
+                    583,
+                    249,
+                    621,
+                    258
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "a4536d012b857d4c9bd718908e6c8061b5646c3f8d77ec4caca78eceef03a162",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    431,
+                    260,
+                    633,
+                    274
+                  ],
+                  "caption_sha256": "0b5836de2e66f7267712464c9549077d52ee4659d423eed15c0d478b57c39f66",
+                  "glyph_bounds": [
+                    443,
+                    263,
+                    564,
+                    274
+                  ],
+                  "index": 5,
+                  "label": "DESTROY ENHANCEMENT",
+                  "selected": false,
+                  "shortcut": "D",
+                  "shortcut_bounds": [
+                    614,
+                    263,
+                    621,
+                    272
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "5eda64e740ca9ccf6609fcc5e5ea98694595f15f071c23a08404b64717fcf7f9",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    431,
+                    274,
+                    633,
+                    288
+                  ],
+                  "index": 6,
+                  "separator": true
+                },
+                {
+                  "bounds": [
+                    431,
+                    288,
+                    633,
+                    302
+                  ],
+                  "caption_sha256": "fe4d16c8bd062f6c775ba45fcf59a4a7b6db4eb0ea76fb54a0c998c2a4cd4cc6",
+                  "glyph_bounds": [
+                    443,
+                    291,
+                    553,
+                    300
+                  ],
+                  "index": 7,
+                  "label": "CENTER ON ACTIVE UNIT",
+                  "selected": false,
+                  "shortcut": "C",
+                  "shortcut_bounds": [
+                    614,
+                    291,
+                    621,
+                    300
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "5c49c9b5887c13975e91b203a9d0b8ee0fe87b1d5628b5a5d37544c2acbe4264",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    431,
+                    302,
+                    633,
+                    316
+                  ],
+                  "caption_sha256": "b0a01e324c5761346a99f141ffd2d2d0201e0321161de253941d0205c3959e01",
+                  "glyph_bounds": [
+                    443,
+                    305,
+                    507,
+                    314
+                  ],
+                  "index": 8,
+                  "label": "END THE TURN",
+                  "selected": false,
+                  "shortcut": "CTRL+ENTER",
+                  "shortcut_bounds": [
+                    556,
+                    305,
+                    621,
+                    314
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "0fd109061ecaec69debaa367738b7fd5f3e9e7cc85450b61dc3c35e60a667242",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    431,
+                    316,
+                    633,
+                    330
+                  ],
+                  "index": 9,
+                  "separator": true
+                },
+                {
+                  "bounds": [
+                    431,
+                    330,
+                    633,
+                    344
+                  ],
+                  "caption_sha256": "e3d043abbd35ea68ba71e5e6396bbea41b92ad15e8eb9bc209a8b66a7349edfd",
+                  "glyph_bounds": [
+                    443,
+                    333,
+                    543,
+                    344
+                  ],
+                  "index": 10,
+                  "label": "INFO ON THIS SQUARE",
+                  "selected": false,
+                  "shortcut": "SHIFT+RIGHT",
+                  "shortcut_bounds": [
+                    563,
+                    333,
+                    622,
+                    344
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "ce2093cc5ef34cf07b2c71feff65e75ecfe5963494cc3fb51e4173c38f5f43a8",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    431,
+                    344,
+                    633,
+                    358
+                  ],
+                  "caption_sha256": "daef03d030bdb194cae664e749a13ad6c55b654d37761bcedbf598845e87ec5f",
+                  "glyph_bounds": [
+                    443,
+                    347,
+                    467,
+                    358
+                  ],
+                  "index": 11,
+                  "label": "HELP",
+                  "selected": false,
+                  "shortcut": null,
+                  "shortcut_bounds": null,
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": null,
+                  "tone": "light"
+                }
+              ],
+              "viewport_edges": []
+            },
+            "view": "context"
+          },
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                10,
+                58
+              ],
+              "zoom_factor": 0
+            },
+            "id": "scout-closed",
+            "native_context_modal": 0,
+            "native_selection": {
+              "mode": 1,
+              "unit_runtime_id": 0
+            },
+            "paint": {
+              "base_label": {
+                "bounds": [
+                  392,
+                  235,
+                  473,
+                  246
+                ],
+                "label": "GAIA'S LANDING"
+              },
+              "controls": {
+                "menu": {
+                  "bounds": [
+                    43,
+                    365,
+                    83,
+                    375
+                  ],
+                  "label": "MENU"
+                },
+                "turn_complete": {
+                  "bounds": [
+                    615,
+                    412,
+                    733,
+                    422
+                  ],
+                  "label": "TURN COMPLETE"
+                }
+              },
+              "production_label": {
+                "bounds": [
+                  393,
+                  249,
+                  473,
+                  260
+                ],
+                "label": "(GOV: FORMERS)"
+              }
+            },
+            "view": "map"
+          },
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                10,
+                58
+              ],
+              "zoom_factor": 0
+            },
+            "id": "east-edge",
+            "input_viewport_point": [
+              773,
+              245
+            ],
+            "native_context_modal": 1,
+            "native_selection": {
+              "mode": 1,
+              "unit_runtime_id": 0
+            },
+            "paint": {
+              "bounds": [
+                572,
+                247,
+                774,
+                401
+              ],
+              "frame_bounds": [
+                572,
+                246,
+                774,
+                402
+              ],
+              "heading": "far",
+              "row_pitch_pixels": 14,
+              "rows": [
+                {
+                  "bounds": [
+                    572,
+                    247,
+                    774,
+                    261
+                  ],
+                  "caption_sha256": "8edb8aa020cb87d88124374454dad415805d490d20afed816b9d0b898263b394",
+                  "glyph_bounds": [
+                    584,
+                    250,
+                    689,
+                    259
+                  ],
+                  "index": 0,
+                  "label": "MOVE CURSOR TO HERE",
+                  "selected": false,
+                  "shortcut": "SHIFT+RIGHT",
+                  "shortcut_bounds": [
+                    704,
+                    250,
+                    763,
+                    261
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "ce2093cc5ef34cf07b2c71feff65e75ecfe5963494cc3fb51e4173c38f5f43a8",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    572,
+                    261,
+                    774,
+                    275
+                  ],
+                  "index": 1,
+                  "separator": true
+                },
+                {
+                  "bounds": [
+                    572,
+                    275,
+                    774,
+                    289
+                  ],
+                  "caption_sha256": "6abca252c46c9b39fd3d733f9a8c6fbca91565aae7106ca169cbb0cf9a24fd29",
+                  "glyph_bounds": [
+                    584,
+                    278,
+                    674,
+                    287
+                  ],
+                  "index": 2,
+                  "label": "MOVE UNIT TO HERE",
+                  "selected": false,
+                  "shortcut": null,
+                  "shortcut_bounds": null,
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": null,
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    572,
+                    289,
+                    774,
+                    303
+                  ],
+                  "caption_sha256": "3cbaeb77651896cc5d56e116b45bff0cd4fd3a50e280b78d5a69dc8d8ca2d740",
+                  "glyph_bounds": [
+                    584,
+                    292,
+                    679,
+                    301
+                  ],
+                  "index": 3,
+                  "label": "DISBAND/DESTRUCT",
+                  "selected": false,
+                  "shortcut": "SHIFT+D",
+                  "shortcut_bounds": [
+                    724,
+                    292,
+                    762,
+                    301
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "a4536d012b857d4c9bd718908e6c8061b5646c3f8d77ec4caca78eceef03a162",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    572,
+                    303,
+                    774,
+                    317
+                  ],
+                  "caption_sha256": "0b5836de2e66f7267712464c9549077d52ee4659d423eed15c0d478b57c39f66",
+                  "glyph_bounds": [
+                    584,
+                    306,
+                    705,
+                    317
+                  ],
+                  "index": 4,
+                  "label": "DESTROY ENHANCEMENT",
+                  "selected": false,
+                  "shortcut": "D",
+                  "shortcut_bounds": [
+                    755,
+                    306,
+                    762,
+                    315
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "5eda64e740ca9ccf6609fcc5e5ea98694595f15f071c23a08404b64717fcf7f9",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    572,
+                    317,
+                    774,
+                    331
+                  ],
+                  "index": 5,
+                  "separator": true
+                },
+                {
+                  "bounds": [
+                    572,
+                    331,
+                    774,
+                    345
+                  ],
+                  "caption_sha256": "fe4d16c8bd062f6c775ba45fcf59a4a7b6db4eb0ea76fb54a0c998c2a4cd4cc6",
+                  "glyph_bounds": [
+                    584,
+                    334,
+                    694,
+                    343
+                  ],
+                  "index": 6,
+                  "label": "CENTER ON ACTIVE UNIT",
+                  "selected": false,
+                  "shortcut": "C",
+                  "shortcut_bounds": [
+                    755,
+                    334,
+                    762,
+                    343
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "5c49c9b5887c13975e91b203a9d0b8ee0fe87b1d5628b5a5d37544c2acbe4264",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    572,
+                    345,
+                    774,
+                    359
+                  ],
+                  "caption_sha256": "b0a01e324c5761346a99f141ffd2d2d0201e0321161de253941d0205c3959e01",
+                  "glyph_bounds": [
+                    584,
+                    348,
+                    648,
+                    357
+                  ],
+                  "index": 7,
+                  "label": "END THE TURN",
+                  "selected": false,
+                  "shortcut": "CTRL+ENTER",
+                  "shortcut_bounds": [
+                    697,
+                    348,
+                    762,
+                    357
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "0fd109061ecaec69debaa367738b7fd5f3e9e7cc85450b61dc3c35e60a667242",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    572,
+                    359,
+                    774,
+                    373
+                  ],
+                  "index": 8,
+                  "separator": true
+                },
+                {
+                  "bounds": [
+                    572,
+                    373,
+                    774,
+                    387
+                  ],
+                  "caption_sha256": "e3d043abbd35ea68ba71e5e6396bbea41b92ad15e8eb9bc209a8b66a7349edfd",
+                  "glyph_bounds": [
+                    584,
+                    376,
+                    684,
+                    387
+                  ],
+                  "index": 9,
+                  "label": "INFO ON THIS SQUARE",
+                  "selected": false,
+                  "shortcut": "SHIFT+RIGHT",
+                  "shortcut_bounds": [
+                    704,
+                    376,
+                    763,
+                    387
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "ce2093cc5ef34cf07b2c71feff65e75ecfe5963494cc3fb51e4173c38f5f43a8",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    572,
+                    387,
+                    774,
+                    401
+                  ],
+                  "caption_sha256": "daef03d030bdb194cae664e749a13ad6c55b654d37761bcedbf598845e87ec5f",
+                  "glyph_bounds": [
+                    584,
+                    390,
+                    608,
+                    401
+                  ],
+                  "index": 10,
+                  "label": "HELP",
+                  "selected": false,
+                  "shortcut": null,
+                  "shortcut_bounds": null,
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": null,
+                  "tone": "light"
+                }
+              ],
+              "viewport_edges": []
+            },
+            "view": "context"
+          },
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                10,
+                58
+              ],
+              "zoom_factor": 0
+            },
+            "id": "east-edge-closed",
+            "native_context_modal": 0,
+            "native_selection": {
+              "mode": 1,
+              "unit_runtime_id": 0
+            },
+            "paint": {
+              "base_label": {
+                "bounds": [
+                  392,
+                  235,
+                  473,
+                  246
+                ],
+                "label": "GAIA'S LANDING"
+              },
+              "controls": {
+                "menu": {
+                  "bounds": [
+                    43,
+                    365,
+                    83,
+                    375
+                  ],
+                  "label": "MENU"
+                },
+                "turn_complete": {
+                  "bounds": [
+                    615,
+                    412,
+                    733,
+                    422
+                  ],
+                  "label": "TURN COMPLETE"
+                }
+              },
+              "production_label": {
+                "bounds": [
+                  393,
+                  249,
+                  473,
+                  260
+                ],
+                "label": "(GOV: FORMERS)"
+              }
+            },
+            "view": "map"
+          },
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                10,
+                58
+              ],
+              "zoom_factor": 0
+            },
+            "id": "west",
+            "input_viewport_point": [
+              210,
+              190
+            ],
+            "native_context_modal": 1,
+            "native_selection": {
+              "mode": 1,
+              "unit_runtime_id": 0
+            },
+            "paint": {
+              "bounds": [
+                211,
+                192,
+                413,
+                346
+              ],
+              "frame_bounds": [
+                211,
+                191,
+                413,
+                347
+              ],
+              "heading": "far",
+              "row_pitch_pixels": 14,
+              "rows": [
+                {
+                  "bounds": [
+                    211,
+                    192,
+                    413,
+                    206
+                  ],
+                  "caption_sha256": "8edb8aa020cb87d88124374454dad415805d490d20afed816b9d0b898263b394",
+                  "glyph_bounds": [
+                    223,
+                    195,
+                    328,
+                    204
+                  ],
+                  "index": 0,
+                  "label": "MOVE CURSOR TO HERE",
+                  "selected": false,
+                  "shortcut": "SHIFT+RIGHT",
+                  "shortcut_bounds": [
+                    343,
+                    195,
+                    402,
+                    206
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "ce2093cc5ef34cf07b2c71feff65e75ecfe5963494cc3fb51e4173c38f5f43a8",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    211,
+                    206,
+                    413,
+                    220
+                  ],
+                  "index": 1,
+                  "separator": true
+                },
+                {
+                  "bounds": [
+                    211,
+                    220,
+                    413,
+                    234
+                  ],
+                  "caption_sha256": "6abca252c46c9b39fd3d733f9a8c6fbca91565aae7106ca169cbb0cf9a24fd29",
+                  "glyph_bounds": [
+                    223,
+                    223,
+                    313,
+                    232
+                  ],
+                  "index": 2,
+                  "label": "MOVE UNIT TO HERE",
+                  "selected": false,
+                  "shortcut": null,
+                  "shortcut_bounds": null,
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": null,
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    211,
+                    234,
+                    413,
+                    248
+                  ],
+                  "caption_sha256": "3cbaeb77651896cc5d56e116b45bff0cd4fd3a50e280b78d5a69dc8d8ca2d740",
+                  "glyph_bounds": [
+                    223,
+                    237,
+                    318,
+                    246
+                  ],
+                  "index": 3,
+                  "label": "DISBAND/DESTRUCT",
+                  "selected": false,
+                  "shortcut": "SHIFT+D",
+                  "shortcut_bounds": [
+                    363,
+                    237,
+                    401,
+                    246
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "a4536d012b857d4c9bd718908e6c8061b5646c3f8d77ec4caca78eceef03a162",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    211,
+                    248,
+                    413,
+                    262
+                  ],
+                  "caption_sha256": "0b5836de2e66f7267712464c9549077d52ee4659d423eed15c0d478b57c39f66",
+                  "glyph_bounds": [
+                    223,
+                    251,
+                    344,
+                    262
+                  ],
+                  "index": 4,
+                  "label": "DESTROY ENHANCEMENT",
+                  "selected": false,
+                  "shortcut": "D",
+                  "shortcut_bounds": [
+                    394,
+                    251,
+                    401,
+                    260
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "5eda64e740ca9ccf6609fcc5e5ea98694595f15f071c23a08404b64717fcf7f9",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    211,
+                    262,
+                    413,
+                    276
+                  ],
+                  "index": 5,
+                  "separator": true
+                },
+                {
+                  "bounds": [
+                    211,
+                    276,
+                    413,
+                    290
+                  ],
+                  "caption_sha256": "fe4d16c8bd062f6c775ba45fcf59a4a7b6db4eb0ea76fb54a0c998c2a4cd4cc6",
+                  "glyph_bounds": [
+                    223,
+                    279,
+                    333,
+                    288
+                  ],
+                  "index": 6,
+                  "label": "CENTER ON ACTIVE UNIT",
+                  "selected": false,
+                  "shortcut": "C",
+                  "shortcut_bounds": [
+                    394,
+                    279,
+                    401,
+                    288
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "5c49c9b5887c13975e91b203a9d0b8ee0fe87b1d5628b5a5d37544c2acbe4264",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    211,
+                    290,
+                    413,
+                    304
+                  ],
+                  "caption_sha256": "b0a01e324c5761346a99f141ffd2d2d0201e0321161de253941d0205c3959e01",
+                  "glyph_bounds": [
+                    223,
+                    293,
+                    287,
+                    302
+                  ],
+                  "index": 7,
+                  "label": "END THE TURN",
+                  "selected": false,
+                  "shortcut": "CTRL+ENTER",
+                  "shortcut_bounds": [
+                    336,
+                    293,
+                    401,
+                    302
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "0fd109061ecaec69debaa367738b7fd5f3e9e7cc85450b61dc3c35e60a667242",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    211,
+                    304,
+                    413,
+                    318
+                  ],
+                  "index": 8,
+                  "separator": true
+                },
+                {
+                  "bounds": [
+                    211,
+                    318,
+                    413,
+                    332
+                  ],
+                  "caption_sha256": "e3d043abbd35ea68ba71e5e6396bbea41b92ad15e8eb9bc209a8b66a7349edfd",
+                  "glyph_bounds": [
+                    223,
+                    321,
+                    323,
+                    332
+                  ],
+                  "index": 9,
+                  "label": "INFO ON THIS SQUARE",
+                  "selected": false,
+                  "shortcut": "SHIFT+RIGHT",
+                  "shortcut_bounds": [
+                    343,
+                    321,
+                    402,
+                    332
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "ce2093cc5ef34cf07b2c71feff65e75ecfe5963494cc3fb51e4173c38f5f43a8",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    211,
+                    332,
+                    413,
+                    346
+                  ],
+                  "caption_sha256": "daef03d030bdb194cae664e749a13ad6c55b654d37761bcedbf598845e87ec5f",
+                  "glyph_bounds": [
+                    223,
+                    335,
+                    247,
+                    346
+                  ],
+                  "index": 10,
+                  "label": "HELP",
+                  "selected": false,
+                  "shortcut": null,
+                  "shortcut_bounds": null,
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": null,
+                  "tone": "light"
+                }
+              ],
+              "viewport_edges": []
+            },
+            "view": "context"
+          },
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                10,
+                58
+              ],
+              "zoom_factor": 0
+            },
+            "id": "west-closed",
+            "native_context_modal": 0,
+            "native_selection": {
+              "mode": 1,
+              "unit_runtime_id": 0
+            },
+            "paint": {
+              "base_label": {
+                "bounds": [
+                  392,
+                  235,
+                  473,
+                  246
+                ],
+                "label": "GAIA'S LANDING"
+              },
+              "controls": {
+                "menu": {
+                  "bounds": [
+                    43,
+                    365,
+                    83,
+                    375
+                  ],
+                  "label": "MENU"
+                },
+                "turn_complete": {
+                  "bounds": [
+                    615,
+                    412,
+                    733,
+                    422
+                  ],
+                  "label": "TURN COMPLETE"
+                }
+              },
+              "production_label": {
+                "bounds": [
+                  393,
+                  249,
+                  473,
+                  260
+                ],
+                "label": "(GOV: FORMERS)"
+              }
+            },
+            "view": "map"
+          },
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                10,
+                58
+              ],
+              "zoom_factor": 0
+            },
+            "id": "east",
+            "input_viewport_point": [
+              528,
+              216
+            ],
+            "native_context_modal": 1,
+            "native_selection": {
+              "mode": 1,
+              "unit_runtime_id": 0
+            },
+            "paint": {
+              "bounds": [
+                529,
+                218,
+                731,
+                386
+              ],
+              "frame_bounds": [
+                529,
+                217,
+                731,
+                387
+              ],
+              "heading": "near",
+              "row_pitch_pixels": 14,
+              "rows": [
+                {
+                  "bounds": [
+                    529,
+                    218,
+                    731,
+                    232
+                  ],
+                  "caption_sha256": "8edb8aa020cb87d88124374454dad415805d490d20afed816b9d0b898263b394",
+                  "glyph_bounds": [
+                    541,
+                    221,
+                    646,
+                    230
+                  ],
+                  "index": 0,
+                  "label": "MOVE CURSOR TO HERE",
+                  "selected": false,
+                  "shortcut": "SHIFT+RIGHT",
+                  "shortcut_bounds": [
+                    661,
+                    221,
+                    720,
+                    232
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "ce2093cc5ef34cf07b2c71feff65e75ecfe5963494cc3fb51e4173c38f5f43a8",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    529,
+                    232,
+                    731,
+                    246
+                  ],
+                  "index": 1,
+                  "separator": true
+                },
+                {
+                  "bounds": [
+                    529,
+                    246,
+                    731,
+                    260
+                  ],
+                  "caption_sha256": "6abca252c46c9b39fd3d733f9a8c6fbca91565aae7106ca169cbb0cf9a24fd29",
+                  "glyph_bounds": [
+                    541,
+                    249,
+                    631,
+                    258
+                  ],
+                  "index": 2,
+                  "label": "MOVE UNIT TO HERE",
+                  "selected": false,
+                  "shortcut": null,
+                  "shortcut_bounds": null,
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": null,
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    529,
+                    260,
+                    731,
+                    274
+                  ],
+                  "caption_sha256": "768f46ecd955e98762a592911357ccd28f66a62cefbd7a56a6466d343a094e19",
+                  "glyph_bounds": [
+                    540,
+                    263,
+                    581,
+                    272
+                  ],
+                  "index": 3,
+                  "label": "ACTION...",
+                  "selected": false,
+                  "shortcut": null,
+                  "shortcut_bounds": null,
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": null,
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    529,
+                    274,
+                    731,
+                    288
+                  ],
+                  "caption_sha256": "3cbaeb77651896cc5d56e116b45bff0cd4fd3a50e280b78d5a69dc8d8ca2d740",
+                  "glyph_bounds": [
+                    541,
+                    277,
+                    636,
+                    286
+                  ],
+                  "index": 4,
+                  "label": "DISBAND/DESTRUCT",
+                  "selected": false,
+                  "shortcut": "SHIFT+D",
+                  "shortcut_bounds": [
+                    681,
+                    277,
+                    719,
+                    286
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "a4536d012b857d4c9bd718908e6c8061b5646c3f8d77ec4caca78eceef03a162",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    529,
+                    288,
+                    731,
+                    302
+                  ],
+                  "caption_sha256": "0b5836de2e66f7267712464c9549077d52ee4659d423eed15c0d478b57c39f66",
+                  "glyph_bounds": [
+                    541,
+                    291,
+                    662,
+                    302
+                  ],
+                  "index": 5,
+                  "label": "DESTROY ENHANCEMENT",
+                  "selected": false,
+                  "shortcut": "D",
+                  "shortcut_bounds": [
+                    712,
+                    291,
+                    719,
+                    300
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "5eda64e740ca9ccf6609fcc5e5ea98694595f15f071c23a08404b64717fcf7f9",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    529,
+                    302,
+                    731,
+                    316
+                  ],
+                  "index": 6,
+                  "separator": true
+                },
+                {
+                  "bounds": [
+                    529,
+                    316,
+                    731,
+                    330
+                  ],
+                  "caption_sha256": "fe4d16c8bd062f6c775ba45fcf59a4a7b6db4eb0ea76fb54a0c998c2a4cd4cc6",
+                  "glyph_bounds": [
+                    541,
+                    319,
+                    651,
+                    328
+                  ],
+                  "index": 7,
+                  "label": "CENTER ON ACTIVE UNIT",
+                  "selected": false,
+                  "shortcut": "C",
+                  "shortcut_bounds": [
+                    712,
+                    319,
+                    719,
+                    328
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "5c49c9b5887c13975e91b203a9d0b8ee0fe87b1d5628b5a5d37544c2acbe4264",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    529,
+                    330,
+                    731,
+                    344
+                  ],
+                  "caption_sha256": "b0a01e324c5761346a99f141ffd2d2d0201e0321161de253941d0205c3959e01",
+                  "glyph_bounds": [
+                    541,
+                    333,
+                    605,
+                    342
+                  ],
+                  "index": 8,
+                  "label": "END THE TURN",
+                  "selected": false,
+                  "shortcut": "CTRL+ENTER",
+                  "shortcut_bounds": [
+                    654,
+                    333,
+                    719,
+                    342
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "0fd109061ecaec69debaa367738b7fd5f3e9e7cc85450b61dc3c35e60a667242",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    529,
+                    344,
+                    731,
+                    358
+                  ],
+                  "index": 9,
+                  "separator": true
+                },
+                {
+                  "bounds": [
+                    529,
+                    358,
+                    731,
+                    372
+                  ],
+                  "caption_sha256": "e3d043abbd35ea68ba71e5e6396bbea41b92ad15e8eb9bc209a8b66a7349edfd",
+                  "glyph_bounds": [
+                    541,
+                    361,
+                    641,
+                    372
+                  ],
+                  "index": 10,
+                  "label": "INFO ON THIS SQUARE",
+                  "selected": false,
+                  "shortcut": "SHIFT+RIGHT",
+                  "shortcut_bounds": [
+                    661,
+                    361,
+                    720,
+                    372
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "ce2093cc5ef34cf07b2c71feff65e75ecfe5963494cc3fb51e4173c38f5f43a8",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    529,
+                    372,
+                    731,
+                    386
+                  ],
+                  "caption_sha256": "daef03d030bdb194cae664e749a13ad6c55b654d37761bcedbf598845e87ec5f",
+                  "glyph_bounds": [
+                    541,
+                    375,
+                    565,
+                    386
+                  ],
+                  "index": 11,
+                  "label": "HELP",
+                  "selected": false,
+                  "shortcut": null,
+                  "shortcut_bounds": null,
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": null,
+                  "tone": "light"
+                }
+              ],
+              "viewport_edges": []
+            },
+            "view": "context"
+          },
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                10,
+                58
+              ],
+              "zoom_factor": 0
+            },
+            "id": "action-hover",
+            "input_viewport_point": [
+              552,
+              263
+            ],
+            "native_context_modal": 1,
+            "native_selection": {
+              "mode": 1,
+              "unit_runtime_id": 0
+            },
+            "paint": {
+              "bounds": [
+                529,
+                218,
+                731,
+                386
+              ],
+              "frame_bounds": [
+                529,
+                217,
+                731,
+                387
+              ],
+              "heading": "near",
+              "row_pitch_pixels": 14,
+              "rows": [
+                {
+                  "bounds": [
+                    529,
+                    218,
+                    731,
+                    232
+                  ],
+                  "caption_sha256": "8edb8aa020cb87d88124374454dad415805d490d20afed816b9d0b898263b394",
+                  "glyph_bounds": [
+                    541,
+                    221,
+                    646,
+                    230
+                  ],
+                  "index": 0,
+                  "label": "MOVE CURSOR TO HERE",
+                  "selected": false,
+                  "shortcut": "SHIFT+RIGHT",
+                  "shortcut_bounds": [
+                    661,
+                    221,
+                    720,
+                    232
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "ce2093cc5ef34cf07b2c71feff65e75ecfe5963494cc3fb51e4173c38f5f43a8",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    529,
+                    232,
+                    731,
+                    246
+                  ],
+                  "index": 1,
+                  "separator": true
+                },
+                {
+                  "bounds": [
+                    529,
+                    246,
+                    731,
+                    260
+                  ],
+                  "caption_sha256": "6abca252c46c9b39fd3d733f9a8c6fbca91565aae7106ca169cbb0cf9a24fd29",
+                  "glyph_bounds": [
+                    541,
+                    249,
+                    631,
+                    258
+                  ],
+                  "index": 2,
+                  "label": "MOVE UNIT TO HERE",
+                  "selected": false,
+                  "shortcut": null,
+                  "shortcut_bounds": null,
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": null,
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    529,
+                    260,
+                    731,
+                    274
+                  ],
+                  "caption_sha256": "768f46ecd955e98762a592911357ccd28f66a62cefbd7a56a6466d343a094e19",
+                  "glyph_bounds": [
+                    540,
+                    263,
+                    581,
+                    272
+                  ],
+                  "index": 3,
+                  "label": "ACTION...",
+                  "selected": true,
+                  "shortcut": null,
+                  "shortcut_bounds": null,
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": null,
+                  "tone": "highlight"
+                },
+                {
+                  "bounds": [
+                    529,
+                    274,
+                    731,
+                    288
+                  ],
+                  "caption_sha256": "3cbaeb77651896cc5d56e116b45bff0cd4fd3a50e280b78d5a69dc8d8ca2d740",
+                  "glyph_bounds": [
+                    541,
+                    277,
+                    636,
+                    286
+                  ],
+                  "index": 4,
+                  "label": "DISBAND/DESTRUCT",
+                  "selected": false,
+                  "shortcut": "SHIFT+D",
+                  "shortcut_bounds": [
+                    681,
+                    277,
+                    719,
+                    286
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "a4536d012b857d4c9bd718908e6c8061b5646c3f8d77ec4caca78eceef03a162",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    529,
+                    288,
+                    731,
+                    302
+                  ],
+                  "caption_sha256": "0b5836de2e66f7267712464c9549077d52ee4659d423eed15c0d478b57c39f66",
+                  "glyph_bounds": [
+                    541,
+                    291,
+                    662,
+                    302
+                  ],
+                  "index": 5,
+                  "label": "DESTROY ENHANCEMENT",
+                  "selected": false,
+                  "shortcut": "D",
+                  "shortcut_bounds": [
+                    712,
+                    291,
+                    719,
+                    300
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "5eda64e740ca9ccf6609fcc5e5ea98694595f15f071c23a08404b64717fcf7f9",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    529,
+                    302,
+                    731,
+                    316
+                  ],
+                  "index": 6,
+                  "separator": true
+                },
+                {
+                  "bounds": [
+                    529,
+                    316,
+                    731,
+                    330
+                  ],
+                  "caption_sha256": "fe4d16c8bd062f6c775ba45fcf59a4a7b6db4eb0ea76fb54a0c998c2a4cd4cc6",
+                  "glyph_bounds": [
+                    541,
+                    319,
+                    651,
+                    328
+                  ],
+                  "index": 7,
+                  "label": "CENTER ON ACTIVE UNIT",
+                  "selected": false,
+                  "shortcut": "C",
+                  "shortcut_bounds": [
+                    712,
+                    319,
+                    719,
+                    328
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "5c49c9b5887c13975e91b203a9d0b8ee0fe87b1d5628b5a5d37544c2acbe4264",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    529,
+                    330,
+                    731,
+                    344
+                  ],
+                  "caption_sha256": "b0a01e324c5761346a99f141ffd2d2d0201e0321161de253941d0205c3959e01",
+                  "glyph_bounds": [
+                    541,
+                    333,
+                    605,
+                    342
+                  ],
+                  "index": 8,
+                  "label": "END THE TURN",
+                  "selected": false,
+                  "shortcut": "CTRL+ENTER",
+                  "shortcut_bounds": [
+                    654,
+                    333,
+                    719,
+                    342
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "0fd109061ecaec69debaa367738b7fd5f3e9e7cc85450b61dc3c35e60a667242",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    529,
+                    344,
+                    731,
+                    358
+                  ],
+                  "index": 9,
+                  "separator": true
+                },
+                {
+                  "bounds": [
+                    529,
+                    358,
+                    731,
+                    372
+                  ],
+                  "caption_sha256": "e3d043abbd35ea68ba71e5e6396bbea41b92ad15e8eb9bc209a8b66a7349edfd",
+                  "glyph_bounds": [
+                    541,
+                    361,
+                    641,
+                    372
+                  ],
+                  "index": 10,
+                  "label": "INFO ON THIS SQUARE",
+                  "selected": false,
+                  "shortcut": "SHIFT+RIGHT",
+                  "shortcut_bounds": [
+                    661,
+                    361,
+                    720,
+                    372
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "ce2093cc5ef34cf07b2c71feff65e75ecfe5963494cc3fb51e4173c38f5f43a8",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    529,
+                    372,
+                    731,
+                    386
+                  ],
+                  "caption_sha256": "daef03d030bdb194cae664e749a13ad6c55b654d37761bcedbf598845e87ec5f",
+                  "glyph_bounds": [
+                    541,
+                    375,
+                    565,
+                    386
+                  ],
+                  "index": 11,
+                  "label": "HELP",
+                  "selected": false,
+                  "shortcut": null,
+                  "shortcut_bounds": null,
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": null,
+                  "tone": "light"
+                }
+              ],
+              "viewport_edges": []
+            },
+            "view": "context"
+          },
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                10,
+                58
+              ],
+              "zoom_factor": 0
+            },
+            "id": "action-menu",
+            "input_viewport_point": [
+              572,
+              266
+            ],
+            "native_context_modal": 1,
+            "native_selection": {
+              "mode": 1,
+              "unit_runtime_id": 0
+            },
+            "paint": {
+              "bounds": [
+                573,
+                268,
+                795,
+                590
+              ],
+              "frame_bounds": [
+                573,
+                267,
+                795,
+                591
+              ],
+              "heading": "action",
+              "row_pitch_pixels": 14,
+              "rows": [
+                {
+                  "bounds": [
+                    573,
+                    268,
+                    795,
+                    282
+                  ],
+                  "caption_sha256": "4d75163163b98b94513ec147500f043c9620e99d005fe591595601117e303582",
+                  "glyph_bounds": [
+                    585,
+                    271,
+                    668,
+                    282
+                  ],
+                  "index": 0,
+                  "label": "OBLITERATE BASE",
+                  "selected": false,
+                  "shortcut": "B",
+                  "shortcut_bounds": [
+                    777,
+                    271,
+                    783,
+                    280
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "3a44f672b11388a372640e722e6c39aedbde6a0cae4d8c8a4039e1db62a0d65a",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    573,
+                    282,
+                    795,
+                    296
+                  ],
+                  "caption_sha256": "eb0126803f960e41093728e7be03567760dcdc78d4f7eebb5390bbce70d81264",
+                  "glyph_bounds": [
+                    584,
+                    285,
+                    712,
+                    296
+                  ],
+                  "index": 1,
+                  "label": "DESTROY ENHANCEMENTS",
+                  "selected": false,
+                  "shortcut": "D",
+                  "shortcut_bounds": [
+                    776,
+                    285,
+                    783,
+                    294
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "5eda64e740ca9ccf6609fcc5e5ea98694595f15f071c23a08404b64717fcf7f9",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    573,
+                    296,
+                    795,
+                    310
+                  ],
+                  "caption_sha256": "9166e044b4932b41873f9cbed28875873778b9da56b40cd3cd80bf23350d8e81",
+                  "glyph_bounds": [
+                    585,
+                    299,
+                    656,
+                    308
+                  ],
+                  "index": 2,
+                  "label": "DISBAND UNIT",
+                  "selected": false,
+                  "shortcut": "SHIFT+D",
+                  "shortcut_bounds": [
+                    745,
+                    299,
+                    783,
+                    308
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "a4536d012b857d4c9bd718908e6c8061b5646c3f8d77ec4caca78eceef03a162",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    573,
+                    310,
+                    795,
+                    324
+                  ],
+                  "index": 3,
+                  "separator": true
+                },
+                {
+                  "bounds": [
+                    573,
+                    324,
+                    795,
+                    338
+                  ],
+                  "caption_sha256": "643c15cd8d9894de19592b3a2356867aa49f0ce52f54156c9f7d5f2b146aaf2e",
+                  "glyph_bounds": [
+                    584,
+                    327,
+                    661,
+                    336
+                  ],
+                  "index": 4,
+                  "label": "AUTOMATE UNIT",
+                  "selected": false,
+                  "shortcut": "SHIFT+A",
+                  "shortcut_bounds": [
+                    746,
+                    327,
+                    783,
+                    336
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "f27c45b092d936482890f8b5d27de0f80bd9aaf18dcbb3aec72394de0068c5ec",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    573,
+                    338,
+                    795,
+                    352
+                  ],
+                  "caption_sha256": "8882896f395e619887ae446f41574740e39aecaf5983428e395edea94ff9f87b",
+                  "glyph_bounds": [
+                    584,
+                    341,
+                    700,
+                    352
+                  ],
+                  "index": 5,
+                  "label": "EXPLORE AUTOMATICALLY",
+                  "selected": false,
+                  "shortcut": "/",
+                  "shortcut_bounds": [
+                    781,
+                    341,
+                    784,
+                    350
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "643dc5fc2862f1d2c0041ef774819f810a3e490798e4a1343da1c34782b1ad84",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    573,
+                    352,
+                    795,
+                    366
+                  ],
+                  "caption_sha256": "21a86035daf4fb6589d2830460e42593803248015b65d364c518e792a0236911",
+                  "glyph_bounds": [
+                    584,
+                    355,
+                    615,
+                    366
+                  ],
+                  "index": 6,
+                  "label": "PATROL",
+                  "selected": false,
+                  "shortcut": "P",
+                  "shortcut_bounds": [
+                    777,
+                    355,
+                    783,
+                    364
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "ba18eb3b49492ab4491481bcb994d93ddad3fe0e0b79d2af73860c5602bbf3aa",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    573,
+                    366,
+                    795,
+                    380
+                  ],
+                  "index": 7,
+                  "separator": true
+                },
+                {
+                  "bounds": [
+                    573,
+                    380,
+                    795,
+                    394
+                  ],
+                  "caption_sha256": "740a5438a4a9bab7fc154b550cb6f84db7fd3b8b1a3f153d4ac34596e9afb3a0",
+                  "glyph_bounds": [
+                    584,
+                    383,
+                    653,
+                    394
+                  ],
+                  "index": 8,
+                  "label": "GO TO BASE...",
+                  "selected": false,
+                  "shortcut": "G",
+                  "shortcut_bounds": [
+                    776,
+                    383,
+                    783,
+                    392
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "fcef60db9b38f39113577f535cbff57a0c62375ccdf4ea38245bc47aa767554e",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    573,
+                    394,
+                    795,
+                    408
+                  ],
+                  "caption_sha256": "427720373a9c51b3b7b0d575e76e62d1f58ff914cbafb524fbe53770ccfa65a1",
+                  "glyph_bounds": [
+                    584,
+                    397,
+                    656,
+                    408
+                  ],
+                  "index": 9,
+                  "label": "GROUP GO TO...",
+                  "selected": false,
+                  "shortcut": "J",
+                  "shortcut_bounds": [
+                    778,
+                    397,
+                    783,
+                    406
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "5e4d690eeaff8c79207ddd9c71495a5cf23cce3a43e005e2fc79189e6556a164",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    573,
+                    408,
+                    795,
+                    422
+                  ],
+                  "caption_sha256": "ee755f98501f5c84225595a2d32ac9db0125bdc723d36f54a3be98f3a04b79bc",
+                  "glyph_bounds": [
+                    584,
+                    411,
+                    676,
+                    422
+                  ],
+                  "index": 10,
+                  "label": "ASSEMBLE GROUP",
+                  "selected": false,
+                  "shortcut": "SHIFT+J",
+                  "shortcut_bounds": [
+                    748,
+                    411,
+                    783,
+                    420
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "f154a31cab476c5329b8403679b35715618bc1f7defa6adb9f49cb30654ff43c",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    573,
+                    422,
+                    795,
+                    436
+                  ],
+                  "caption_sha256": "71fa617de1f6f6d82107514a9be759a9b3b7e5bbcf6f74d0a9eb9dbcde081ed3",
+                  "glyph_bounds": [
+                    585,
+                    425,
+                    670,
+                    436
+                  ],
+                  "index": 11,
+                  "label": "SET HOME BASE",
+                  "selected": false,
+                  "shortcut": "CTRL+H",
+                  "shortcut_bounds": [
+                    750,
+                    425,
+                    783,
+                    434
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "0111e4815effe2108e150cf74fe19f457d9c7dc93d2a83bd2b15e5dcecd10e5a",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    573,
+                    436,
+                    795,
+                    450
+                  ],
+                  "index": 12,
+                  "separator": true
+                },
+                {
+                  "bounds": [
+                    573,
+                    450,
+                    795,
+                    464
+                  ],
+                  "caption_sha256": "3f5182d27fade6724a0c3e64ddd138ecf8757c8b0e7d1b23d1d0370762f8632b",
+                  "glyph_bounds": [
+                    584,
+                    453,
+                    691,
+                    464
+                  ],
+                  "index": 13,
+                  "label": "ACTIVATE (MOVE NOW)",
+                  "selected": false,
+                  "shortcut": "A",
+                  "shortcut_bounds": [
+                    776,
+                    453,
+                    783,
+                    462
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "3f9533eff5792f2ae0aac5aa6164ea6dadf36d4dd284327d9d5a66dfddd9625e",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    573,
+                    464,
+                    795,
+                    478
+                  ],
+                  "caption_sha256": "6f22692b6e4a458cc8140ef1902eb837874dd959a0f7b132f2bfe9d2cd6fa702",
+                  "glyph_bounds": [
+                    584,
+                    467,
+                    677,
+                    478
+                  ],
+                  "index": 14,
+                  "label": "WAIT (MOVE LATER)",
+                  "selected": false,
+                  "shortcut": "W",
+                  "shortcut_bounds": [
+                    773,
+                    467,
+                    784,
+                    476
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "5584e3cd01ec92e2ede762981324d0430779be4bfb4c12937a3be7e7544187a7",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    573,
+                    478,
+                    795,
+                    492
+                  ],
+                  "caption_sha256": "433d31134f807d99468402f9e08e55c2f4ad68160837ca1b8e1a0b71079b6b1a",
+                  "glyph_bounds": [
+                    585,
+                    481,
+                    657,
+                    492
+                  ],
+                  "index": 15,
+                  "label": "UPGRADE UNIT",
+                  "selected": false,
+                  "shortcut": "CTRL+U",
+                  "shortcut_bounds": [
+                    750,
+                    481,
+                    783,
+                    490
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "bb814665dfbc7e912584d25a6ac1fa3a8ea0ddeeafafa5db223983528a36e984",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    573,
+                    492,
+                    795,
+                    506
+                  ],
+                  "caption_sha256": "9d4eea48091ee7c45f0c1565fbaca997606c93a03cfc8ee6f25892e467c4c568",
+                  "glyph_bounds": [
+                    585,
+                    495,
+                    695,
+                    506
+                  ],
+                  "index": 16,
+                  "label": "DESIGNATE DEFENDER",
+                  "selected": false,
+                  "shortcut": "CTRL+D",
+                  "shortcut_bounds": [
+                    750,
+                    495,
+                    783,
+                    504
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "00f7e6357b6c6cec7a24a7dcc48d7a4ece179b09e61e016d7ee8b7ab1103f749",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    573,
+                    506,
+                    795,
+                    520
+                  ],
+                  "index": 17,
+                  "separator": true
+                },
+                {
+                  "bounds": [
+                    573,
+                    520,
+                    795,
+                    534
+                  ],
+                  "caption_sha256": "6fe345ecb099f89739692727e9bfc036befb4ad5f0362fb427e390121a64a8f1",
+                  "glyph_bounds": [
+                    585,
+                    523,
+                    710,
+                    534
+                  ],
+                  "index": 18,
+                  "label": "SENTRY/BOARD TRANSPORT",
+                  "selected": false,
+                  "shortcut": "L",
+                  "shortcut_bounds": [
+                    778,
+                    523,
+                    784,
+                    532
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "027c79a85cbd4404b7365190fffa17042fcf20bf3057922c419acc4da9247be6",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    573,
+                    534,
+                    795,
+                    548
+                  ],
+                  "caption_sha256": "6889daa9927b8396ac6049a8cf58d7fbfbb97c035060f5b80038ef14878260d1",
+                  "glyph_bounds": [
+                    585,
+                    537,
+                    694,
+                    546
+                  ],
+                  "index": 19,
+                  "label": "PLACE UNIT \"ON ALERT\"",
+                  "selected": false,
+                  "shortcut": "SHIFT+L",
+                  "shortcut_bounds": [
+                    747,
+                    537,
+                    784,
+                    546
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "4e9e890885dbc4ac7f956fbe0a3336bdc08b6602235730cb379dbffa8ae6dab9",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    573,
+                    548,
+                    795,
+                    562
+                  ],
+                  "caption_sha256": "06509ab5478c7fe40de0b89f1eb9cdda3d599d1db07d0eb1fb6daec6fe0df478",
+                  "glyph_bounds": [
+                    585,
+                    551,
+                    661,
+                    560
+                  ],
+                  "index": 20,
+                  "label": "HOLD 10 TURNS",
+                  "selected": false,
+                  "shortcut": "SHIFT+H",
+                  "shortcut_bounds": [
+                    745,
+                    551,
+                    783,
+                    560
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "3f5b81b28798e25e4d3d02d6a43c9c94f91395347f5b37032329b1663a76f15d",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    573,
+                    562,
+                    795,
+                    576
+                  ],
+                  "caption_sha256": "30bda4ba281a649bce5e3f40e6d125e7d17c89bd6ec79116ef50adf89e176721",
+                  "glyph_bounds": [
+                    584,
+                    565,
+                    684,
+                    576
+                  ],
+                  "index": 21,
+                  "label": "HOLD THIS POSITION",
+                  "selected": false,
+                  "shortcut": "H",
+                  "shortcut_bounds": [
+                    776,
+                    565,
+                    783,
+                    574
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "0ae85f8c91c5f4f34e40d71a1a036839f612588241b9b67265643f94def9e01a",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    573,
+                    576,
+                    795,
+                    590
+                  ],
+                  "caption_sha256": "5fc65e162775a8409de2bd068ad55a604d8467b3e8914bc03a9cd06e406b0f32",
+                  "glyph_bounds": [
+                    585,
+                    579,
+                    635,
+                    590
+                  ],
+                  "index": 22,
+                  "label": "SKIP TURN",
+                  "selected": false,
+                  "shortcut": "SPACE",
+                  "shortcut_bounds": [
+                    750,
+                    579,
+                    783,
+                    590
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "87982491fff82d4358e4fb0f6d293c14f04863557222fa15277a2933fb80c31a",
+                  "tone": "light"
+                }
+              ],
+              "viewport_edges": []
+            },
+            "view": "context"
+          },
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                10,
+                58
+              ],
+              "zoom_factor": 0
+            },
+            "id": "action-closed",
+            "native_context_modal": 0,
+            "native_selection": {
+              "mode": 1,
+              "unit_runtime_id": 0
+            },
+            "paint": {
+              "base_label": {
+                "bounds": [
+                  392,
+                  235,
+                  473,
+                  246
+                ],
+                "label": "GAIA'S LANDING"
+              },
+              "controls": {
+                "menu": {
+                  "bounds": [
+                    43,
+                    365,
+                    83,
+                    375
+                  ],
+                  "label": "MENU"
+                },
+                "turn_complete": {
+                  "bounds": [
+                    615,
+                    412,
+                    733,
+                    422
+                  ],
+                  "label": "TURN COMPLETE"
+                }
+              },
+              "production_label": {
+                "bounds": [
+                  393,
+                  249,
+                  473,
+                  260
+                ],
+                "label": "(GOV: FORMERS)"
+              }
+            },
+            "view": "map"
+          },
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                10,
+                58
+              ],
+              "zoom_factor": 0
+            },
+            "id": "east-reopen",
+            "input_viewport_point": [
+              528,
+              216
+            ],
+            "native_context_modal": 1,
+            "native_selection": {
+              "mode": 1,
+              "unit_runtime_id": 0
+            },
+            "paint": {
+              "bounds": [
+                529,
+                218,
+                731,
+                386
+              ],
+              "frame_bounds": [
+                529,
+                217,
+                731,
+                387
+              ],
+              "heading": "near",
+              "row_pitch_pixels": 14,
+              "rows": [
+                {
+                  "bounds": [
+                    529,
+                    218,
+                    731,
+                    232
+                  ],
+                  "caption_sha256": "8edb8aa020cb87d88124374454dad415805d490d20afed816b9d0b898263b394",
+                  "glyph_bounds": [
+                    541,
+                    221,
+                    646,
+                    230
+                  ],
+                  "index": 0,
+                  "label": "MOVE CURSOR TO HERE",
+                  "selected": false,
+                  "shortcut": "SHIFT+RIGHT",
+                  "shortcut_bounds": [
+                    661,
+                    221,
+                    720,
+                    232
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "ce2093cc5ef34cf07b2c71feff65e75ecfe5963494cc3fb51e4173c38f5f43a8",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    529,
+                    232,
+                    731,
+                    246
+                  ],
+                  "index": 1,
+                  "separator": true
+                },
+                {
+                  "bounds": [
+                    529,
+                    246,
+                    731,
+                    260
+                  ],
+                  "caption_sha256": "6abca252c46c9b39fd3d733f9a8c6fbca91565aae7106ca169cbb0cf9a24fd29",
+                  "glyph_bounds": [
+                    541,
+                    249,
+                    631,
+                    258
+                  ],
+                  "index": 2,
+                  "label": "MOVE UNIT TO HERE",
+                  "selected": false,
+                  "shortcut": null,
+                  "shortcut_bounds": null,
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": null,
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    529,
+                    260,
+                    731,
+                    274
+                  ],
+                  "caption_sha256": "768f46ecd955e98762a592911357ccd28f66a62cefbd7a56a6466d343a094e19",
+                  "glyph_bounds": [
+                    540,
+                    263,
+                    581,
+                    272
+                  ],
+                  "index": 3,
+                  "label": "ACTION...",
+                  "selected": false,
+                  "shortcut": null,
+                  "shortcut_bounds": null,
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": null,
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    529,
+                    274,
+                    731,
+                    288
+                  ],
+                  "caption_sha256": "3cbaeb77651896cc5d56e116b45bff0cd4fd3a50e280b78d5a69dc8d8ca2d740",
+                  "glyph_bounds": [
+                    541,
+                    277,
+                    636,
+                    286
+                  ],
+                  "index": 4,
+                  "label": "DISBAND/DESTRUCT",
+                  "selected": false,
+                  "shortcut": "SHIFT+D",
+                  "shortcut_bounds": [
+                    681,
+                    277,
+                    719,
+                    286
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "a4536d012b857d4c9bd718908e6c8061b5646c3f8d77ec4caca78eceef03a162",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    529,
+                    288,
+                    731,
+                    302
+                  ],
+                  "caption_sha256": "0b5836de2e66f7267712464c9549077d52ee4659d423eed15c0d478b57c39f66",
+                  "glyph_bounds": [
+                    541,
+                    291,
+                    662,
+                    302
+                  ],
+                  "index": 5,
+                  "label": "DESTROY ENHANCEMENT",
+                  "selected": false,
+                  "shortcut": "D",
+                  "shortcut_bounds": [
+                    712,
+                    291,
+                    719,
+                    300
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "5eda64e740ca9ccf6609fcc5e5ea98694595f15f071c23a08404b64717fcf7f9",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    529,
+                    302,
+                    731,
+                    316
+                  ],
+                  "index": 6,
+                  "separator": true
+                },
+                {
+                  "bounds": [
+                    529,
+                    316,
+                    731,
+                    330
+                  ],
+                  "caption_sha256": "fe4d16c8bd062f6c775ba45fcf59a4a7b6db4eb0ea76fb54a0c998c2a4cd4cc6",
+                  "glyph_bounds": [
+                    541,
+                    319,
+                    651,
+                    328
+                  ],
+                  "index": 7,
+                  "label": "CENTER ON ACTIVE UNIT",
+                  "selected": false,
+                  "shortcut": "C",
+                  "shortcut_bounds": [
+                    712,
+                    319,
+                    719,
+                    328
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "5c49c9b5887c13975e91b203a9d0b8ee0fe87b1d5628b5a5d37544c2acbe4264",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    529,
+                    330,
+                    731,
+                    344
+                  ],
+                  "caption_sha256": "b0a01e324c5761346a99f141ffd2d2d0201e0321161de253941d0205c3959e01",
+                  "glyph_bounds": [
+                    541,
+                    333,
+                    605,
+                    342
+                  ],
+                  "index": 8,
+                  "label": "END THE TURN",
+                  "selected": false,
+                  "shortcut": "CTRL+ENTER",
+                  "shortcut_bounds": [
+                    654,
+                    333,
+                    719,
+                    342
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "0fd109061ecaec69debaa367738b7fd5f3e9e7cc85450b61dc3c35e60a667242",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    529,
+                    344,
+                    731,
+                    358
+                  ],
+                  "index": 9,
+                  "separator": true
+                },
+                {
+                  "bounds": [
+                    529,
+                    358,
+                    731,
+                    372
+                  ],
+                  "caption_sha256": "e3d043abbd35ea68ba71e5e6396bbea41b92ad15e8eb9bc209a8b66a7349edfd",
+                  "glyph_bounds": [
+                    541,
+                    361,
+                    641,
+                    372
+                  ],
+                  "index": 10,
+                  "label": "INFO ON THIS SQUARE",
+                  "selected": false,
+                  "shortcut": "SHIFT+RIGHT",
+                  "shortcut_bounds": [
+                    661,
+                    361,
+                    720,
+                    372
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "ce2093cc5ef34cf07b2c71feff65e75ecfe5963494cc3fb51e4173c38f5f43a8",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    529,
+                    372,
+                    731,
+                    386
+                  ],
+                  "caption_sha256": "daef03d030bdb194cae664e749a13ad6c55b654d37761bcedbf598845e87ec5f",
+                  "glyph_bounds": [
+                    541,
+                    375,
+                    565,
+                    386
+                  ],
+                  "index": 11,
+                  "label": "HELP",
+                  "selected": false,
+                  "shortcut": null,
+                  "shortcut_bounds": null,
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": null,
+                  "tone": "light"
+                }
+              ],
+              "viewport_edges": []
+            },
+            "view": "context"
+          },
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                21,
+                67
+              ],
+              "top_left_tile_xy": [
+                12,
+                58
+              ],
+              "zoom_factor": 0
+            },
+            "id": "move-cursor",
+            "input_viewport_point": [
+              583,
+              224
+            ],
+            "native_context_modal": 0,
+            "native_selection": {
+              "mode": 0,
+              "unit_runtime_id": 0
+            },
+            "paint": {
+              "base_label": {
+                "bounds": [
+                  296,
+                  235,
+                  377,
+                  246
+                ],
+                "id": "base:player:1:19:67:0",
+                "label": "GAIA'S LANDING",
+                "tile_offset_bytes": 59356,
+                "tile_xy": [
+                  19,
+                  67
+                ],
+                "visible": true
+              },
+              "hud": {
+                "cursor_coordinates": {
+                  "bounds": [
+                    194,
+                    516,
+                    232,
+                    525
+                  ],
+                  "label": "(21, 67)"
+                },
+                "menu": {
+                  "bounds": [
+                    43,
+                    365,
+                    83,
+                    375
+                  ],
+                  "label": "MENU"
+                },
+                "turn_complete": {
+                  "bounds": [
+                    615,
+                    412,
+                    733,
+                    422
+                  ],
+                  "label": "TURN COMPLETE"
+                }
+              },
+              "production_label": {
+                "bounds": [
+                  297,
+                  249,
+                  377,
+                  260
+                ],
+                "label": "(GOV: FORMERS)"
+              },
+              "scout_highlight": {
+                "bounds": null,
+                "id": "unit:player:1:scout-patrol:19:67:0",
+                "label": "Scout Patrol highlight",
+                "sampled": true,
+                "tile_offset_bytes": 59356,
+                "tile_xy": [
+                  19,
+                  67
+                ],
+                "visible": false
+              },
+              "view_cursor": {
+                "bounds": [
+                  388,
+                  194,
+                  479,
+                  239
+                ],
+                "label": "View-mode cursor lit stroke"
+              }
+            },
+            "view": "map"
+          },
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                21,
+                67
+              ],
+              "top_left_tile_xy": [
+                12,
+                58
+              ],
+              "zoom_factor": 0
+            },
+            "id": "centered",
+            "native_context_modal": 0,
+            "native_selection": {
+              "mode": 0,
+              "unit_runtime_id": 0
+            },
+            "paint": {
+              "base_label": {
+                "bounds": [
+                  296,
+                  235,
+                  377,
+                  246
+                ],
+                "id": "base:player:1:19:67:0",
+                "label": "GAIA'S LANDING",
+                "tile_offset_bytes": 59356,
+                "tile_xy": [
+                  19,
+                  67
+                ],
+                "visible": true
+              },
+              "hud": {
+                "cursor_coordinates": {
+                  "bounds": [
+                    194,
+                    516,
+                    232,
+                    525
+                  ],
+                  "label": "(21, 67)"
+                },
+                "menu": {
+                  "bounds": [
+                    43,
+                    365,
+                    83,
+                    375
+                  ],
+                  "label": "MENU"
+                },
+                "turn_complete": {
+                  "bounds": [
+                    615,
+                    412,
+                    733,
+                    422
+                  ],
+                  "label": "TURN COMPLETE"
+                }
+              },
+              "production_label": {
+                "bounds": [
+                  297,
+                  249,
+                  377,
+                  260
+                ],
+                "label": "(GOV: FORMERS)"
+              },
+              "scout_highlight": {
+                "bounds": null,
+                "id": "unit:player:1:scout-patrol:19:67:0",
+                "label": "Scout Patrol highlight",
+                "sampled": true,
+                "tile_offset_bytes": 59356,
+                "tile_xy": [
+                  19,
+                  67
+                ],
+                "visible": false
+              },
+              "view_cursor": {
+                "bounds": [
+                  388,
+                  194,
+                  479,
+                  239
+                ],
+                "label": "View-mode cursor lit stroke"
+              }
+            },
+            "view": "map"
+          }
+        ],
+        "world": {
+          "bases": [
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 1,
+              "population": 1,
+              "project_id": 1,
+              "raw_minerals": 9,
+              "raw_nutrients": 0,
+              "runtime_id": 0,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 19,
+              "y": 67
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 2,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 1,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 1,
+              "y": 3
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 3,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 2,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 12,
+              "y": 8
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 4,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 3,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 37,
+              "y": 53
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 5,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 4,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 32,
+              "y": 20
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 6,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 5,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 9,
+              "y": 13
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 7,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 6,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 14,
+              "y": 60
+            }
+          ],
+          "map": {
+            "height": 80,
+            "width": 40
+          },
+          "players": [
+            {
+              "alive": true,
+              "faction_filename": "GAIANS",
+              "id": 1,
+              "identity": {
+                "adjective": "Gaian",
+                "formal_name": "Gaia's Stepdaughters",
+                "leader_description": "beautiful",
+                "leader_name": "Deirdre",
+                "leader_title": "Lady",
+                "noun": "Gaians"
+              },
+              "is_human": true,
+              "owned_tech_ids": [
+                6
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "HIVE",
+              "id": 2,
+              "identity": {
+                "adjective": "Hive",
+                "formal_name": "Human Hive",
+                "leader_description": "ruthless",
+                "leader_name": "Yang",
+                "leader_title": "Chairman",
+                "noun": "Hive"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                43
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "UNIV",
+              "id": 3,
+              "identity": {
+                "adjective": "University",
+                "formal_name": "University of Planet",
+                "leader_description": "brilliant",
+                "leader_name": "Zakharov",
+                "leader_title": "Provost",
+                "noun": "University"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                2
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "MORGAN",
+              "id": 4,
+              "identity": {
+                "adjective": "Morganic",
+                "formal_name": "Morgan Industries",
+                "leader_description": "shrewd",
+                "leader_name": "Morgan",
+                "leader_title": "CEO",
+                "noun": "Morganites"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                1
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "SPARTANS",
+              "id": 5,
+              "identity": {
+                "adjective": "Spartan",
+                "formal_name": "Spartan Federation",
+                "leader_description": "vigilant",
+                "leader_name": "Santiago",
+                "leader_title": "Colonel",
+                "noun": "Spartans"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                5
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "BELIEVE",
+              "id": 6,
+              "identity": {
+                "adjective": "Believing",
+                "formal_name": "The Lord's Believers",
+                "leader_description": "pious",
+                "leader_name": "Miriam",
+                "leader_title": "Sister",
+                "noun": "Believers"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                4
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "PEACE",
+              "id": 7,
+              "identity": {
+                "adjective": "Peacekeeper",
+                "formal_name": "Peacekeeping Forces",
+                "leader_description": "humane",
+                "leader_name": "Lal",
+                "leader_title": "Brother",
+                "noun": "Peacekeepers"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                0
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            }
+          ],
+          "turn": 1,
+          "units": [
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 1,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 0,
+              "work": 0,
+              "x": 19,
+              "y": 67
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 2,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 1,
+              "work": 0,
+              "x": 1,
+              "y": 3
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 3,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 2,
+              "work": 0,
+              "x": 12,
+              "y": 8
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 4,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 3,
+              "work": 0,
+              "x": 37,
+              "y": 53
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 5,
+              "prototype_id": 320,
+              "prototype_name": "Scout Rover",
+              "runtime_id": 4,
+              "work": 0,
+              "x": 32,
+              "y": 20
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 6,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 5,
+              "work": 0,
+              "x": 9,
+              "y": 13
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 7,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 6,
+              "work": 0,
+              "x": 14,
+              "y": 60
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "a67a5d73ea1d7096915b717fadf79cfae9eaf6a351ade2aa92b24d31a36f020c",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "ui.crossfire_map_context_viewport.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "map_sha256": "b561f828c7bb1108cb02732d2e9ffcfcc9e920f93e48356dcca7ec85e37c7628",
+    "name": "smacx-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "e053d0c5073ef19f22b5717daee0b5f9be339080dd001e77efc4bc8e01d87e34",
+  "version": 1
+}
