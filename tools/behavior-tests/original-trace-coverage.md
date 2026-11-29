@@ -4053,6 +4053,38 @@ turn. The settled size alone would omit that transition.
 [Original second Spartan Colony Pod](state_trace/ai-spartan-second-colony-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-spartan-second-colony.json)
 
+The original Alien Crossfire compact Patrol route adds
+five checkpoints. It records the transparent X server
+cursor, separate yellow game-painted targeting cursor,
+original drag arrow and two observed committed dashed
+frames. Releasing with Pause at End of Turn off advances
+to the same MY2102 world and diplomacy as the earlier
+wide Patrol endpoint. The compact camera stays fixed.
+[Original compact Patrol](ui/crossfire-compact-patrol.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-compact-patrol.json)
+
+The original Classic compact Hive Security Nexus adds
+18 checkpoints and 1,277 viewport rectangles. Scrolling
+shows all 11 designs while five filters preserve the
+tested Probe Team selection. Select All extends to rows
+off screen. The scrollbar clamps at the final observed
+AAA Plasma Garrison row. The report's 24 active units
+match the Hive roster. The displayed production totals
+remain literal report observations.
+[Original Classic compact Security Nexus](ui/classic-military-nexus-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-military-nexus-viewport.json)
+
+The original Classic compact citizen route adds 18
+checkpoints and 478 viewport rectangles. Cancel keeps
+the original Worker. Applying Doctor removes the painted
+worked-tile marker and lowers nutrient intake. Reopening
+Bunker 118 assigns a Worker with a different marker.
+Explicit reassignment after a second Doctor selection
+produces another measured marker and mineral surplus.
+All original actors and the other five cities stay fixed.
+[Original Classic compact citizen assignment](ui/classic-city-citizen-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-city-citizen-viewport.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
