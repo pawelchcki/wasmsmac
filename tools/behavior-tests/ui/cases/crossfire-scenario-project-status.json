@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "name": "Original Alien Crossfire compact Secret Project reset and destruction",
+  "cases": [
+    {
+      "id": "crossfire-scenario-project-status-800",
+      "algorithm": "ui.crossfire_scenario_project_status.v1",
+      "input": {
+        "viewport": [
+          800,
+          600
+        ],
+        "video_mode": 800,
+        "seed": 1,
+        "prefix": ["map", "menu", "scenario", "warning-default", "decline", "scenario-again", "warning-again", "consent-focused", "editor-enabled", "editor-map", "city-tutorial", "editor-city", "edit-base-menu", "minerals", "minerals-draft", "minerals-cancelled", "edit-base-reopen", "minerals-reread", "minerals-reread-cancelled", "edit-base-project", "project-picker", "project-one-down", "project-focused", "location-picker", "destroyed-focused", "gaia-focused", "project-assigned"],
+        "steps": [
+          {"id": "reset-base-menu", "view": "edit-base-menu", "project_slot": 0, "input": {"control": "edit-base"}},
+          {"id": "reset-projects", "view": "projects", "project_slot": 0, "input": {"control": "edit-secret-projects"}, "selected": 0},
+          {"id": "reset-command-focus", "view": "projects", "project_slot": 0, "input": {"key": "Down"}, "selected": 1},
+          {"id": "reset-weather-focus", "view": "projects", "project_slot": 0, "input": {"key": "Down"}, "selected": 2},
+          {"id": "reset-location", "view": "location", "project_slot": 0, "input": {"control": "ok"}, "selected": 0},
+          {"id": "reset-confirmed", "view": "editor-city", "project_slot": -1, "input": {"control": "ok"}},
+          {"id": "reassign-reset-base-menu", "view": "edit-base-menu", "project_slot": -1, "input": {"control": "edit-base"}},
+          {"id": "reassign-reset-projects", "view": "projects", "project_slot": -1, "input": {"control": "edit-secret-projects"}, "selected": 0},
+          {"id": "reassign-reset-command-focus", "view": "projects", "project_slot": -1, "input": {"key": "Down"}, "selected": 1},
+          {"id": "reassign-reset-weather-focus", "view": "projects", "project_slot": -1, "input": {"key": "Down"}, "selected": 2},
+          {"id": "reassign-reset-location", "view": "location", "project_slot": -1, "input": {"control": "ok"}, "selected": 0},
+          {"id": "reassign-reset-destroyed-focus", "view": "location", "project_slot": -1, "input": {"key": "Down"}, "selected": 1},
+          {"id": "reassign-reset-gaia-focus", "view": "location", "project_slot": -1, "input": {"key": "Down"}, "selected": 2},
+          {"id": "reset-reversed", "view": "editor-city", "project_slot": 0, "input": {"control": "ok"}},
+          {"id": "destroy-base-menu", "view": "edit-base-menu", "project_slot": 0, "input": {"control": "edit-base"}},
+          {"id": "destroy-projects", "view": "projects", "project_slot": 0, "input": {"control": "edit-secret-projects"}, "selected": 0},
+          {"id": "destroy-command-focus", "view": "projects", "project_slot": 0, "input": {"key": "Down"}, "selected": 1},
+          {"id": "destroy-weather-focus", "view": "projects", "project_slot": 0, "input": {"key": "Down"}, "selected": 2},
+          {"id": "destroy-location", "view": "location", "project_slot": 0, "input": {"control": "ok"}, "selected": 0},
+          {"id": "destroy-focused", "view": "location", "project_slot": 0, "input": {"key": "Down"}, "selected": 1},
+          {"id": "destroy-confirmed", "view": "editor-city", "project_slot": -2, "input": {"control": "ok"}},
+          {"id": "reassign-destroyed-base-menu", "view": "edit-base-menu", "project_slot": -2, "input": {"control": "edit-base"}},
+          {"id": "reassign-destroyed-projects", "view": "projects", "project_slot": -2, "input": {"control": "edit-secret-projects"}, "selected": 0},
+          {"id": "reassign-destroyed-command-focus", "view": "projects", "project_slot": -2, "input": {"key": "Down"}, "selected": 1},
+          {"id": "reassign-destroyed-weather-focus", "view": "projects", "project_slot": -2, "input": {"key": "Down"}, "selected": 2},
+          {"id": "reassign-destroyed-location", "view": "location", "project_slot": -2, "input": {"control": "ok"}, "selected": 0},
+          {"id": "reassign-destroyed-destroyed-focus", "view": "location", "project_slot": -2, "input": {"key": "Down"}, "selected": 1},
+          {"id": "reassign-destroyed-gaia-focus", "view": "location", "project_slot": -2, "input": {"key": "Down"}, "selected": 2},
+          {"id": "destroy-reversed", "view": "editor-city", "project_slot": 0, "input": {"control": "ok"}}
+        ]
+      }
+    }
+  ]
+}
