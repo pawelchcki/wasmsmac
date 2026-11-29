@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "name": "Original Classic compact Workshop preview motion and observed locations",
+  "cases": [
+    {
+      "id": "classic-workshop-scout-and-colony-preview-motion-at-800-by-600",
+      "algorithm": "ui.classic_workshop_preview_locations.v1",
+      "input": {
+        "executable": "terran.exe",
+        "viewport": [800, 600],
+        "source_case": "classic-conquer-rover-fresh-save-resume",
+        "source_checkpoints": 5,
+        "foreground_search": [299, 78, 533, 252],
+        "poll_pause_ms": 12,
+        "minimum_polls_per_second": 45,
+        "steps": [
+          {"id": "map-loaded", "view": "map", "action": "Enter"},
+          {"id": "city-open", "view": "city", "action": {"double": [528, 163]}},
+          {"id": "production-open", "view": "picker", "focus": 0, "action": [186, 556], "target": "change-production"},
+          {"id": "scout-preview", "view": "scout", "action": [347, 341], "target": "workshop", "park_pointer": [780, 370], "sampling": {"window_ms": 1900, "quiet_before_ms": 0, "witness_bounds": [[386, 144, 431, 202], [390, 150, 422, 212], [391, 151, 413, 217]]}},
+          {"id": "weapon-open", "view": "weapon", "action": [184, 139], "target": "weapon"},
+          {"id": "colony-preview", "view": "colony-draft", "action": [615, 240], "target": "weapon-2-4", "park_pointer": [780, 370], "sampling": {"window_ms": 6000, "quiet_before_ms": 2300, "require_static_tail_ms": 5000}},
+          {"id": "workshop-cancel", "view": "picker", "focus": 0, "action": [617, 358], "target": "cancel", "park_pointer": [780, 370]},
+          {"id": "city-picker-cancel", "view": "city", "action": [551, 342], "target": "cancel"}
+        ]
+      }
+    }
+  ]
+}
