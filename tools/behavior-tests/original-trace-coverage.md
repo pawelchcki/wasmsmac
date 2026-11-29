@@ -3565,6 +3565,17 @@ facilities, treasuries and the camera are guarded throughout.
 [Alien Crossfire compact Scenario Editor](ui/crossfire-scenario-editor-viewport.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-crossfire-scenario-editor-viewport.json)
 
+The original University design-unlock comparison adds ten
+checkpoints across two scenarios. Granting Applied Physics at
+startup adds one genuine University design proposal. It returns
+stock Scout Patrol. All 25 active designs and the University
+city's stock project and later Colony Pod match the control.
+The University's next research changes to Social Psych. The
+recorder retains the original proposal arguments, all seven
+factions, city queues and measured Gaian HUD.
+[Original University design unlock](state_trace/ai-unit-design-unlock-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-unit-design-unlock.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
