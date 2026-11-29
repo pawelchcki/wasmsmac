@@ -1,0 +1,212 @@
+{
+  "version": 1,
+  "name": "Original Classic compact Preferences and Gamma reopening",
+  "cases": [
+    {
+      "id": "classic-compact-preferences-gamma-and-reopen-800",
+      "algorithm": "ui.classic_preferences_compact_gamma.v1",
+      "input": {
+        "viewport": [
+          800,
+          600
+        ],
+        "source_case": "classic-conquer-rover-fresh-save-resume",
+        "source_checkpoints": 5,
+        "steps": [
+          {
+            "id": "map",
+            "view": "map"
+          },
+          {
+            "id": "basic",
+            "view": "basic",
+            "key": "ctrl+p"
+          },
+          {
+            "id": "advanced",
+            "view": "advanced",
+            "control": "ADV. PREFERENCES",
+            "point": [
+              190,
+              42
+            ]
+          },
+          {
+            "id": "automation",
+            "view": "automation",
+            "control": "AUTOMATION PREFERENCES",
+            "point": [
+              190,
+              86
+            ]
+          },
+          {
+            "id": "audio",
+            "view": "audio-visual",
+            "control": "AUDIO/VISUAL PREFERENCES",
+            "point": [
+              190,
+              108
+            ]
+          },
+          {
+            "id": "gamma-opening",
+            "view": "gamma",
+            "control": "GAMMA CORRECTION",
+            "point": [
+              190,
+              174
+            ],
+            "value": "1.000000"
+          },
+          {
+            "id": "draft-raised",
+            "view": "gamma",
+            "control": "right-arrow",
+            "point": [
+              507,
+              334
+            ],
+            "value": "1.010000"
+          },
+          {
+            "id": "cancel-raised",
+            "view": "audio-visual",
+            "control": "CANCEL",
+            "point": [
+              460,
+              361
+            ]
+          },
+          {
+            "id": "cancel-reopen",
+            "view": "gamma",
+            "control": "GAMMA CORRECTION",
+            "point": [
+              190,
+              174
+            ],
+            "value": "1.000000"
+          },
+          {
+            "id": "single-again",
+            "view": "gamma",
+            "control": "right-arrow",
+            "point": [
+              507,
+              334
+            ],
+            "value": "1.010000"
+          },
+          {
+            "id": "single-ok",
+            "view": "audio-visual",
+            "control": "OK",
+            "point": [
+              340,
+              361
+            ],
+            "applied_gamma": "1.010000"
+          },
+          {
+            "id": "single-reopen",
+            "view": "gamma",
+            "control": "GAMMA CORRECTION",
+            "point": [
+              190,
+              174
+            ],
+            "value": "1.000000"
+          },
+          {
+            "id": "draft-again",
+            "view": "gamma",
+            "control": "right-arrow",
+            "point": [
+              507,
+              334
+            ],
+            "value": "1.010000"
+          },
+          {
+            "id": "draft-twice",
+            "view": "gamma",
+            "control": "right-arrow",
+            "point": [
+              507,
+              334
+            ],
+            "value": "1.020000"
+          },
+          {
+            "id": "commit-raised",
+            "view": "audio-visual",
+            "control": "OK",
+            "point": [
+              340,
+              361
+            ],
+            "applied_gamma": "1.020000"
+          },
+          {
+            "id": "committed-reopen",
+            "view": "gamma",
+            "control": "GAMMA CORRECTION",
+            "point": [
+              190,
+              174
+            ],
+            "value": "1.010000"
+          },
+          {
+            "id": "lower-draft",
+            "view": "gamma",
+            "control": "left-arrow",
+            "point": [
+              293,
+              334
+            ],
+            "value": "1.000000"
+          },
+          {
+            "id": "lower-ok",
+            "view": "audio-visual",
+            "control": "OK",
+            "point": [
+              340,
+              361
+            ]
+          },
+          {
+            "id": "lower-reopen",
+            "view": "gamma",
+            "control": "GAMMA CORRECTION",
+            "point": [
+              190,
+              174
+            ],
+            "value": "1.000000"
+          },
+          {
+            "id": "gamma-close",
+            "view": "audio-visual",
+            "control": "CANCEL",
+            "point": [
+              460,
+              361
+            ]
+          },
+          {
+            "id": "pref-close",
+            "view": "map",
+            "control": "CANCEL",
+            "point": [
+              190,
+              321
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
