@@ -3902,6 +3902,20 @@ native world and camera remain fixed.
 [Original Classic compact Warning and Map Preferences](ui/classic-compact-map-preferences.md) ·
 [Original observations](ui/observations/smac-gog-2.0-classic-compact-map-preferences.json)
 
+The original Spartan Colony Pod completion-gate follow-through adds
+nine all-player checkpoints and 60 native edges. With stock at 50 and
+51 minerals against the requirement of 33, the original reads the
+selected design class, population one, an owner-relative value and the
+AI-owner mask before returning through the size-one path. No mineral
+debit or unit allocation follows. At population two the separately
+declared fixture reaches the negative nutrient exit before checking
+minerals. Original growth returns population to one, and the next turn
+follows the observed size-one path. Size two with nonnegative stored
+nutrients remains open.
+[Original Spartan completion branches](state_trace/ai-spartan-completion-gate-contract.md) ·
+[Stock observations](state_trace/observations/smacx-gog-2.0-ai-spartan-completion-gate-stock.json) ·
+[Population observations](state_trace/observations/smacx-gog-2.0-ai-spartan-completion-gate-population.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

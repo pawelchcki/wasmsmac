@@ -229,7 +229,7 @@ jobs:
           test_classic_map_camera test_classic_workshop_compact_stock_commit
           test_classic_hotseat_dogpile_viewport test_classic_preferences_compact_gamma
           test_classic_hotseat_password_viewport test_classic_workshop_preview_locations
-          test_classic_compact_map_preferences -v
+          test_classic_compact_map_preferences test_ai_spartan_completion_gate_reference -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v
