@@ -3987,6 +3987,19 @@ returns to the same map and city queue.
 [Original Workshop control audio](ui/workshop-control-audio.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-workshop-control-audio.json)
 
+The original Classic compact Vehicle Data route adds 26
+checkpoints and 1,398 viewport rectangles. It measures the
+Scenario Editor enable notice, seven Edit Unit flags, six
+buttons and the numeric field focus. Cancel discards damage
+05. Confirming changes only the Unity Rover’s damage field
+from zero to five, with spent moves staying at three. The
+actual change selects the Scout. Picking the original Rover
+opens the illustrated damage tutorial and returns to the
+yellow 50% bar. The original zero apply and editor
+deactivation restore the guarded Conquer actor positions.
+[Original Classic compact Vehicle Data](ui/classic-scenario-vehicle-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-scenario-vehicle-viewport.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
