@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "name": "Original damaged Workshop Copter lands, repairs at home, and redeploys",
+  "cases": [
+    {
+      "id": "workshop-copter-lands-parks-repairs-and-redeploys",
+      "algorithm": "ui.workshop_copter_recovery.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "seed": 1,
+          "map": "flat-arid-40-by-80",
+          "viewport": [
+            1024,
+            768
+          ],
+          "added_starting_technologies": [
+            "DocAir",
+            "MindMac",
+            "Integ"
+          ],
+          "added_starting_energy_bonus": 100
+        },
+        "steps": [
+          {
+            "id": "return-home",
+            "screen": "landed",
+            "input": "KP_Left"
+          },
+          {
+            "id": "settle-first-home-year",
+            "screen": "selected",
+            "input": [
+              890,
+              584
+            ],
+            "target": "turn-button"
+          },
+          {
+            "id": "request-still-home-year",
+            "screen": "turn-confirmation",
+            "input": [
+              890,
+              584
+            ],
+            "target": "turn-button",
+            "focus": "cancel"
+          },
+          {
+            "id": "focus-still-home-yes",
+            "screen": "turn-confirmation",
+            "input": "Down",
+            "focus": "yes"
+          },
+          {
+            "id": "settle-still-home-year",
+            "screen": "research",
+            "input": "Return"
+          },
+          {
+            "id": "dismiss-research-priorities",
+            "screen": "selected",
+            "input": "Return"
+          },
+          {
+            "id": "redeploy-repaired-copter",
+            "screen": "selected",
+            "input": "KP_Right"
+          }
+        ]
+      }
+    }
+  ]
+}
