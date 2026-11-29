@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "Original Alien Crossfire Applied Physics audio and quote-area controls",
+  "cases": [
+    {
+      "id": "crossfire-applied-physics-voice-only",
+      "algorithm": "ui.crossfire_research_voice.v1",
+      "input": {"voice_enabled": true, "viewport": [1024,768], "capture": "quiet-control"}
+    },
+    {
+      "id": "crossfire-applied-physics-all-audio-off",
+      "algorithm": "ui.crossfire_research_voice.v1",
+      "input": {"voice_enabled": false, "viewport": [1024,768], "capture": "quiet-control"}
+    },
+    {
+      "id": "crossfire-applied-physics-voice-accept-into-chooser",
+      "algorithm": "ui.crossfire_research_voice.v1",
+      "input": {"voice_enabled": true, "viewport": [1024,768], "capture": "early-confirm"}
+    }
+  ]
+}
