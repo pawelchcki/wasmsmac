@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "name": "Original Classic compact Base Locator with three owned cities",
+  "cases": [{
+    "id": "classic-conquer-three-city-locator-sorts-cancel-ok-and-zoom-800",
+    "algorithm": "ui.classic_multibase_locator_viewport.v1",
+    "input": {
+      "viewport": [800, 600],
+      "source_case": "classic-conquer-rover-fresh-save-resume",
+      "source_checkpoints": 5,
+      "profiles": {
+        "initial": {"slots": [3, 2, 0], "distances": [2, 3, 5]},
+        "size": {"slots": [0, 2, 3], "distances": [5, 3, 2], "show_size": true},
+        "capital-name": {"slots": [3, 2, 0], "distances": [7, 3, 0]},
+        "capital-distance": {"slots": [0, 2, 3], "distances": [0, 3, 7]}
+      },
+      "steps": [
+        {"id":"map-loaded","view":"map","key":"Enter","camera":[28,22]},
+        {"id":"locator-default","view":"locator","key":"ctrl+b","camera":[28,22],"profile":"initial","selected":3},
+        {"id":"locator-ironholm","view":"locator","key":"ArrowDown","camera":[28,22],"profile":"initial","selected":2},
+        {"id":"sort-size","view":"locator","control":"sort-size","camera":[28,22],"profile":"size","selected":2},
+        {"id":"sort-distance","view":"locator","control":"sort-distance","camera":[28,22],"profile":"initial","selected":2},
+        {"id":"sort-name","view":"locator","control":"sort-name","camera":[28,22],"profile":"initial","selected":2},
+        {"id":"map-canceled","view":"map","control":"cancel","camera":[28,22]},
+        {"id":"locator-reopened","view":"locator","key":"ctrl+b","camera":[28,22],"profile":"initial","selected":2},
+        {"id":"locator-sparta-selected","view":"locator","select_slot":0,"camera":[28,22],"profile":"initial","selected":0},
+        {"id":"map-sparta-confirmed","view":"map","control":"ok","camera":[22,26],"caption_slot":0},
+        {"id":"locator-from-sparta","view":"locator","key":"ctrl+b","camera":[22,26],"profile":"capital-name","selected":0},
+        {"id":"locator-distance-from-sparta","view":"locator","control":"sort-distance","camera":[22,26],"profile":"capital-distance","selected":0},
+        {"id":"locator-bunker-selected","view":"locator","select_slot":3,"camera":[22,26],"profile":"capital-distance","selected":3},
+        {"id":"city-bunker-zoom","view":"city","control":"zoom","camera":[30,20]},
+        {"id":"map-bunker-closed","view":"map","key":"Escape","camera":[30,20],"caption_slot":3}
+      ]
+    }
+  }]
+}
