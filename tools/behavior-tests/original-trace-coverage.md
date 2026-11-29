@@ -3772,6 +3772,38 @@ file controls, filename selection and load summary are captured.
 [Alien Crossfire compact named-design cold Load](ui/crossfire-workshop-named-save.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-crossfire-workshop-named-save.json)
 
+The original compact destination and home-order route adds 21
+checkpoints and 561 painted rectangles. Go to Base and Group Go
+to both expose Gaia's Landing and their original sort controls.
+Both minimap previews alternate between the same two measured
+marker rectangles. Sort Size adds the city size to the row.
+Actual Set Home Base associates the Scout with Gaia's Landing.
+After the east move, Ctrl+H returns the same unit to the home tile.
+[Alien Crossfire compact destination and home orders](ui/crossfire-ordered-travel.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-ordered-travel.json)
+
+The original compact Scout first contact adds seven checkpoints
+and 92 painted rectangles. Actual movement reveals the Hive
+Scout and opens Channel 4. Down moves focus to Close the Channel.
+Return settles in MY2102 and writes the original bilateral contact.
+Commlink shows Yang with Truce. The first four guarded native
+snapshots match the wide source, which records a distinct calendar
+boundary on the later route. All original actors remain traceable.
+[Alien Crossfire compact first contact](ui/crossfire-first-contact-viewport.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-first-contact-viewport.json)
+
+The original compact production Help and Workshop scroll route
+adds 15 checkpoints and 1,089 painted rectangles. City Change
+Help opens Workshop on the focused Ray Scout or Scout Patrol.
+The original grounds the titles Examining Previous Design and
+Examining Basic Unit in the actual draft slots. Scrolling Weapon
+moves the thumb and reveals another row while the draft retains
+Laser. Escape returns to Workshop and Cancel restores City
+Change on Colony Pod. A real pointer hover anchors the sample
+after the initial highlight varied across exploratory runs.
+[Alien Crossfire compact design Help and scrolling](ui/crossfire-workshop-context-help.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-workshop-context-help.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
