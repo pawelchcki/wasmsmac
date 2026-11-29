@@ -4199,6 +4199,42 @@ and other actors agree across the two routes after slot compaction.
 [Original Hive Needlejet capital return](state_trace/ai-hive-needlejet-return-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-needlejet-return.json)
 
+The original Classic compact Base Locator adds 15 checkpoints. It
+measures all three Spartan city rows, every control and each focus
+change. Sort Size puts Sparta Command first and keeps Ironholm selected.
+Cancel preserves the camera and reopening restores the selected city.
+After OK centers Sparta Command, Sort Distance shows 0, 3 and 7 and
+reorders the rows. Zoom opens Bunker 118 and leaves its tile centered.
+[Original compact multi-city Base Locator](ui/classic-multibase-locator-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-multibase-locator-viewport.json)
+
+The original Pirates delivery continuation adds three all-player
+checkpoints. After releasing its Scout, the Foil changes the native
+destination to Safe Haven at (2,76), reaches it and holds through MY2107.
+The Scout moves inland independently to (4,70). The later settled
+world shows a land Scout Rover and a queued Sea Colony Pod at Port
+Svensgaard. Four Pirate actor locations are indexed at that boundary.
+[Original Pirates delivery return](state_trace/ai-pirate-delivery-return-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-pirate-delivery-return.json)
+
+The original Classic compact in-game Load route adds 13 checkpoints.
+Cancel preserves the moved Conquer Rover and reopening restores the
+original Classic file selection. Loading it in the same process restores
+the saved Rover and the measured world. Confirming the original Crossfire
+file opens the Classic Load Error. Live dimensions reach zero at that
+last sampled boundary.
+[Original compact in-game Load](ui/classic-live-load-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-live-load-viewport.json)
+
+The original authored armored Sea Former route adds 26 checkpoints.
+The city selects design slot 68 over the same-name design and pays
+220 credits for its Hurry. The built unit sails to the 488 m shelf at
+(21,67) and starts the actual Cultivate Kelp Farm order. Native work
+reaches two, four and six. After the original Research confirmation,
+the program clears the order and paints Kelp Farm at the same tile.
+[Original armored Sea Former](ui/design-workshop-sea-former.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-sea-former.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

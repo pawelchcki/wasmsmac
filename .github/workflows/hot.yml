@@ -243,7 +243,9 @@ jobs:
           test_classic_conquer_ending_viewport test_workshop_copter_recovery
           test_ai_hive_needlejet_loss_reference test_crossfire_compact_landmark_erase
           test_workshop_copter_endurance test_classic_conquer_victory_viewport
-          test_ai_hive_needlejet_return_reference -v
+          test_ai_hive_needlejet_return_reference test_classic_multibase_locator_viewport
+          test_ai_pirate_delivery_return_reference test_classic_live_load_viewport
+          test_workshop_sea_former -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v

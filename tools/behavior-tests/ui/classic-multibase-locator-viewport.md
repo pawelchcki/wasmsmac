@@ -18,7 +18,7 @@ The capture guards the saved world at each checkpoint and measures 15 boundaries
 
 [Declared case](cases/classic-multibase-locator-viewport.json) · [Paired observations](observations/smac-gog-classic-multibase-locator-viewport.json) · [Tests](../test_classic_multibase_locator_viewport.py)
 
-From the repository root with the [original capture environment](../README.md#capture-or-compare-with-the-original):
+Run from the repository root with the [original capture environment](../README.md#capture-or-compare-with-the-original).
 
 ```sh
 PYTHONPATH=tools/behavior-tests python3 tools/behavior-tests/compare.py record \
