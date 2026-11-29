@@ -4432,6 +4432,42 @@ target at its recorded position with zero damage.
 [Original Field Gun occupied targeting](ui/design-workshop-artillery-target.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-design-workshop-artillery-target.json)
 
+The original compact Headquarters restrictions add ten checkpoints.
+The ordinary local and all-bases choices open the same notice and
+keep Headquarters present. After both attempts, Sparta Command
+retains its Support view and the original map shows 91 energy.
+[Original Headquarters restrictions](ui/classic-headquarters-scrap-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-headquarters-scrap-viewport.json)
+
+The original two-city Classic Recycling Tanks sale adds 32 checkpoints.
+The original Scenario Editor establishes both installations and is
+closed before the sale. Cancel preserves both. Confirm clears both
+native facility bits and credits 40 energy on the same turn.
+[Original two-city Recycling Tanks sale](ui/classic-facility-bulk-sale.md) ·
+[Original observations](ui/observations/smac-gog-classic-facility-bulk-sale.json)
+
+The original compact Explore Automatically route adds seven checkpoints
+using the declared seed. The Rover spends all its movement and reaches
+the discovered supplies. Dismissing the notice credits 150 energy.
+Reselecting the Rover clears its exploration flag and keeps its tile.
+[Original Classic Explore Automatically](ui/classic-explore-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-explore-viewport.json)
+
+The original compact Military Nexus automation route adds nine
+checkpoints. Automate Units sets the measured flag on three Spartan
+Rovers. Repeating it leaves all unit records equal. Cancel Orders
+restores every byte across the nine records, including the unaffected
+Gaian Rover. The closed report restores the original map selection.
+[Original Military Nexus automation](ui/classic-nexus-automate-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-nexus-automate-viewport.json)
+
+The original stock arid Scout removals add three settled checkpoints
+and 38 native events. Five rivals lose their original Scout Patrols
+during their own processing, before their movement dispatch. The
+record guards the shared original call and exact survivor compaction.
+[Original stock Scout removals](state_trace/ai-stock-scout-removals-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-stock-scout-removals.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
