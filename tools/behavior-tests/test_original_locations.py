@@ -73,6 +73,18 @@ class OriginalLocationsTests(unittest.TestCase):
         self.assertEqual(element_metadata({'size': [20, 15], 'bounds': [1, 2, 21, 17]},
                                           ('bounds',), VIEWPORT_SPACE), {})
 
+    def test_original_corpus_has_coordinate_spaces_and_physical_viewport_sizes(self):
+        unspecified = []
+        missing_size = []
+        for row in locations(ROOT, ('rectangle', 'point')):
+            location = (row['source'], row['pointer'])
+            if row['space'] == UNSPECIFIED:
+                unspecified.append(location)
+            elif row['space'] == VIEWPORT_SPACE and 'viewport_size' not in row:
+                missing_size.append(location)
+        self.assertFalse(unspecified, unspecified[:10])
+        self.assertFalse(missing_size, missing_size[:10])
+
     def test_hunter_seeker_editor_picklist_uses_captured_viewport_size(self):
         case = 'original-hunter-seeker-capital-rival-probe-route'
         rows = [row for row in locations(ROOT, ('rectangle', 'point')) if row['case'] == case]
