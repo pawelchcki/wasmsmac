@@ -1,0 +1,1021 @@
+{
+  "version": 1,
+  "name": "Original Algorithmic Enhancement in a matched Hive headquarters sabotage",
+  "cases": [
+    {
+      "id": "workshop-algorithmic-hive-hq-stock",
+      "algorithm": "ui.workshop_algorithmic_hive_hq.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "seed": 1,
+          "map": "flat-arid-40-by-80",
+          "viewport": [
+            1024,
+            768
+          ],
+          "technologies": [
+            "PlaNets",
+            "Mobile",
+            "NanoMin"
+          ],
+          "source_unit_bonus": 6,
+          "city": [
+            1,
+            3
+          ],
+          "staging_tile": [
+            1,
+            5
+          ]
+        },
+        "variant": 6,
+        "steps": [
+          {
+            "id": "opening",
+            "view": "map",
+            "input": null,
+            "selection": 0
+          },
+          {
+            "id": "open-workshop",
+            "view": "workshop",
+            "input": "u",
+            "draft": [
+              65,
+              2,
+              0,
+              0
+            ],
+            "preview": [
+              "SCOUT TANK"
+            ],
+            "quote": 16
+          },
+          {
+            "id": "choose-stock-probe",
+            "view": "workshop",
+            "input": [
+              267,
+              731
+            ],
+            "target": "roster-3",
+            "draft": [
+              6,
+              1,
+              21,
+              0
+            ],
+            "preview": [
+              "PROBE TEAM"
+            ],
+            "quote": 24
+          },
+          {
+            "id": "open-algorithmic",
+            "view": "ability",
+            "input": [
+              727,
+              309
+            ],
+            "target": "ability-1",
+            "draft": [
+              6,
+              1,
+              21,
+              0
+            ],
+            "focus": 0
+          },
+          {
+            "id": "focus-algorithmic",
+            "view": "ability",
+            "input": "Down",
+            "draft": [
+              6,
+              1,
+              21,
+              0
+            ],
+            "focus": 1
+          },
+          {
+            "id": "choose-algorithmic",
+            "view": "workshop",
+            "input": "Return",
+            "draft": [
+              6,
+              1,
+              21,
+              268435456
+            ],
+            "preview": [
+              "ENHANCED ROVER PROBE",
+              "TEAM"
+            ],
+            "quote": 32
+          },
+          {
+            "id": "apply-algorithmic",
+            "view": "workshop",
+            "input": [
+              295,
+              500
+            ],
+            "target": "apply",
+            "draft": [
+              127,
+              1,
+              21,
+              268435456
+            ],
+            "preview": [
+              "ENHANCED ROVER PROBE",
+              "TEAM"
+            ],
+            "quote": 32
+          },
+          {
+            "id": "done-workshop",
+            "view": "map",
+            "input": [
+              295,
+              524
+            ],
+            "target": "done",
+            "selection": 0
+          },
+          {
+            "id": "editor-warning",
+            "view": "warning",
+            "input": "ctrl+k",
+            "focus": 0
+          },
+          {
+            "id": "editor-consent",
+            "view": "warning",
+            "input": [
+              229,
+              373
+            ],
+            "target": "option-1",
+            "focus": 1
+          },
+          {
+            "id": "editor-on",
+            "view": "map",
+            "input": [
+              510,
+              402
+            ],
+            "target": "ok",
+            "editor": true,
+            "editor_used": true
+          },
+          {
+            "id": "map-view",
+            "view": "map",
+            "input": "v",
+            "minimap": true,
+            "editor": true,
+            "editor_used": true
+          },
+          {
+            "id": "center-near-hive",
+            "view": "map",
+            "input": [
+              784,
+              602
+            ],
+            "target": "minimap",
+            "tile": [
+              0,
+              2
+            ],
+            "editor": true,
+            "editor_used": true
+          },
+          {
+            "id": "locate-staging-tile",
+            "view": "map",
+            "input": [
+              625,
+              169
+            ],
+            "tile": [
+              1,
+              5
+            ],
+            "hud_tile": [
+              1,
+              5
+            ],
+            "editor": true,
+            "editor_used": true
+          },
+          {
+            "id": "open-map-menu",
+            "view": "root",
+            "input": [
+              24,
+              538
+            ],
+            "target": "map-menu",
+            "editor": true,
+            "editor_used": true
+          },
+          {
+            "id": "open-scenario",
+            "view": "scenario",
+            "input": [
+              26,
+              466
+            ],
+            "target": "menu-6",
+            "editor": true,
+            "editor_used": true
+          },
+          {
+            "id": "open-create-unit",
+            "view": "creator",
+            "input": [
+              192,
+              70
+            ],
+            "target": "scenario-row-3",
+            "editor": true,
+            "editor_used": true
+          },
+          {
+            "id": "focus-probe",
+            "view": "creator",
+            "input": [
+              300,
+              392
+            ],
+            "target": "create-option-6",
+            "selected": "PROBE TEAM",
+            "editor": true,
+            "editor_used": true
+          },
+          {
+            "id": "place-original-probe",
+            "view": "contact",
+            "input": [
+              654,
+              520
+            ],
+            "target": "create-ok",
+            "probe_tile": [
+              1,
+              5
+            ],
+            "selection": 0,
+            "focus": 0,
+            "editor": true,
+            "editor_used": true
+          },
+          {
+            "id": "focus-close-channel",
+            "view": "contact",
+            "input": "Down",
+            "probe_tile": [
+              1,
+              5
+            ],
+            "selection": 0,
+            "focus": 1,
+            "editor": true,
+            "editor_used": true
+          },
+          {
+            "id": "close-channel",
+            "view": "map",
+            "input": "Return",
+            "hud_tile": [
+              1,
+              5
+            ],
+            "editor": true,
+            "editor_used": true,
+            "probe_tile": [
+              1,
+              5
+            ],
+            "selection": 7
+          },
+          {
+            "id": "editor-off",
+            "view": "map",
+            "input": "ctrl+k",
+            "hud_tile": [
+              1,
+              5
+            ],
+            "editor_used": true,
+            "probe_tile": [
+              1,
+              5
+            ],
+            "selection": 7
+          },
+          {
+            "id": "active-probe",
+            "view": "map",
+            "input": "Tab",
+            "hud_tile": [
+              1,
+              5
+            ],
+            "editor_used": true,
+            "probe_tile": [
+              1,
+              5
+            ],
+            "selection": 7
+          },
+          {
+            "id": "open-hq-operations",
+            "view": "mission",
+            "input": "KP_Up",
+            "focus": 0,
+            "message": [
+              "LINKED TO THE HIVE NETWORK",
+              "INSTRUCTIONS"
+            ],
+            "editor_used": true,
+            "probe_tile": [
+              1,
+              5
+            ],
+            "selection": 7
+          },
+          {
+            "id": "focus-sabotage",
+            "view": "mission",
+            "input": [
+              400,
+              401
+            ],
+            "target": "mission-option-2",
+            "focus": 2,
+            "message": [
+              "LINKED TO THE HIVE NETWORK",
+              "INSTRUCTIONS"
+            ],
+            "editor_used": true,
+            "probe_tile": [
+              1,
+              5
+            ],
+            "selection": 7
+          },
+          {
+            "id": "detection-warning",
+            "view": "caution",
+            "input": "Return",
+            "focus": 0,
+            "message": [
+              "IF OUR PROBE TEAM IS DETECTED",
+              "JUSTIFICATION TO MOVE AGAINST US"
+            ],
+            "editor_used": true,
+            "probe_tile": [
+              1,
+              5
+            ],
+            "selection": 7
+          },
+          {
+            "id": "focus-accept-risk",
+            "view": "caution",
+            "input": [
+              410,
+              451
+            ],
+            "target": "mission-option-1",
+            "focus": 1,
+            "message": [
+              "IF OUR PROBE TEAM IS DETECTED",
+              "JUSTIFICATION TO MOVE AGAINST US"
+            ],
+            "editor_used": true,
+            "probe_tile": [
+              1,
+              5
+            ],
+            "selection": 7
+          },
+          {
+            "id": "sabotage-scope",
+            "view": "scope",
+            "input": "Return",
+            "focus": 0,
+            "message": [
+              "DO YOU REQUIRE A TARGETTED VIRUS",
+              "SUFFICIENT"
+            ],
+            "percentages": [
+              [
+                100,
+                50
+              ],
+              [
+                50,
+                0
+              ]
+            ],
+            "editor_used": true,
+            "probe_tile": [
+              1,
+              5
+            ],
+            "selection": 7
+          },
+          {
+            "id": "virus-activated",
+            "view": "virus",
+            "input": "Return",
+            "message": [
+              "PERIMETER DEFENSE DISABLED AT THE HIVE"
+            ],
+            "editor_used": true,
+            "probe_tile": [
+              1,
+              5
+            ],
+            "selection": 7,
+            "disabled_facility": 4
+          },
+          {
+            "id": "probe-promoted",
+            "view": "promotion",
+            "input": "Return",
+            "message": [
+              "HAS RETURNED TO GAIA",
+              "PROMOTED TO HARDENED STATUS"
+            ],
+            "editor_used": true,
+            "disabled_facility": 4,
+            "probe_tile": [
+              19,
+              67
+            ],
+            "movement_spent": 6,
+            "selection": 7
+          },
+          {
+            "id": "hive-vendetta",
+            "view": "vendetta",
+            "input": "Return",
+            "message": [
+              "VENDETTA UPON YOU",
+              "MEDDLING"
+            ],
+            "editor_used": true,
+            "disabled_facility": 4,
+            "probe_tile": [
+              19,
+              67
+            ],
+            "movement_spent": 6,
+            "selection": 7
+          },
+          {
+            "id": "resolved",
+            "view": "map",
+            "input": "Return",
+            "editor_used": true,
+            "disabled_facility": 4,
+            "probe_tile": [
+              19,
+              67
+            ],
+            "movement_spent": 6,
+            "selection": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "workshop-algorithmic-hive-hq-enhanced",
+      "algorithm": "ui.workshop_algorithmic_hive_hq.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "seed": 1,
+          "map": "flat-arid-40-by-80",
+          "viewport": [
+            1024,
+            768
+          ],
+          "technologies": [
+            "PlaNets",
+            "Mobile",
+            "NanoMin"
+          ],
+          "source_unit_bonus": 6,
+          "city": [
+            1,
+            3
+          ],
+          "staging_tile": [
+            1,
+            5
+          ]
+        },
+        "variant": 127,
+        "steps": [
+          {
+            "id": "opening",
+            "view": "map",
+            "input": null,
+            "selection": 0
+          },
+          {
+            "id": "open-workshop",
+            "view": "workshop",
+            "input": "u",
+            "draft": [
+              65,
+              2,
+              0,
+              0
+            ],
+            "preview": [
+              "SCOUT TANK"
+            ],
+            "quote": 16
+          },
+          {
+            "id": "choose-stock-probe",
+            "view": "workshop",
+            "input": [
+              267,
+              731
+            ],
+            "target": "roster-3",
+            "draft": [
+              6,
+              1,
+              21,
+              0
+            ],
+            "preview": [
+              "PROBE TEAM"
+            ],
+            "quote": 24
+          },
+          {
+            "id": "open-algorithmic",
+            "view": "ability",
+            "input": [
+              727,
+              309
+            ],
+            "target": "ability-1",
+            "draft": [
+              6,
+              1,
+              21,
+              0
+            ],
+            "focus": 0
+          },
+          {
+            "id": "focus-algorithmic",
+            "view": "ability",
+            "input": "Down",
+            "draft": [
+              6,
+              1,
+              21,
+              0
+            ],
+            "focus": 1
+          },
+          {
+            "id": "choose-algorithmic",
+            "view": "workshop",
+            "input": "Return",
+            "draft": [
+              6,
+              1,
+              21,
+              268435456
+            ],
+            "preview": [
+              "ENHANCED ROVER PROBE",
+              "TEAM"
+            ],
+            "quote": 32
+          },
+          {
+            "id": "apply-algorithmic",
+            "view": "workshop",
+            "input": [
+              295,
+              500
+            ],
+            "target": "apply",
+            "draft": [
+              127,
+              1,
+              21,
+              268435456
+            ],
+            "preview": [
+              "ENHANCED ROVER PROBE",
+              "TEAM"
+            ],
+            "quote": 32
+          },
+          {
+            "id": "done-workshop",
+            "view": "map",
+            "input": [
+              295,
+              524
+            ],
+            "target": "done",
+            "selection": 0
+          },
+          {
+            "id": "editor-warning",
+            "view": "warning",
+            "input": "ctrl+k",
+            "focus": 0
+          },
+          {
+            "id": "editor-consent",
+            "view": "warning",
+            "input": [
+              229,
+              373
+            ],
+            "target": "option-1",
+            "focus": 1
+          },
+          {
+            "id": "editor-on",
+            "view": "map",
+            "input": [
+              510,
+              402
+            ],
+            "target": "ok",
+            "editor": true,
+            "editor_used": true
+          },
+          {
+            "id": "map-view",
+            "view": "map",
+            "input": "v",
+            "minimap": true,
+            "editor": true,
+            "editor_used": true
+          },
+          {
+            "id": "center-near-hive",
+            "view": "map",
+            "input": [
+              784,
+              602
+            ],
+            "target": "minimap",
+            "tile": [
+              0,
+              2
+            ],
+            "editor": true,
+            "editor_used": true
+          },
+          {
+            "id": "locate-staging-tile",
+            "view": "map",
+            "input": [
+              625,
+              169
+            ],
+            "tile": [
+              1,
+              5
+            ],
+            "hud_tile": [
+              1,
+              5
+            ],
+            "editor": true,
+            "editor_used": true
+          },
+          {
+            "id": "open-map-menu",
+            "view": "root",
+            "input": [
+              24,
+              538
+            ],
+            "target": "map-menu",
+            "editor": true,
+            "editor_used": true
+          },
+          {
+            "id": "open-scenario",
+            "view": "scenario",
+            "input": [
+              26,
+              466
+            ],
+            "target": "menu-6",
+            "editor": true,
+            "editor_used": true
+          },
+          {
+            "id": "open-create-unit",
+            "view": "creator",
+            "input": [
+              192,
+              70
+            ],
+            "target": "scenario-row-3",
+            "editor": true,
+            "editor_used": true
+          },
+          {
+            "id": "first-creator-scroll",
+            "view": "creator",
+            "input": [
+              839,
+              465
+            ],
+            "target": "scroll-track",
+            "editor": true,
+            "editor_used": true
+          },
+          {
+            "id": "final-creator-scroll",
+            "view": "creator",
+            "input": [
+              839,
+              465
+            ],
+            "target": "scroll-track",
+            "editor": true,
+            "editor_used": true
+          },
+          {
+            "id": "focus-probe",
+            "view": "creator",
+            "input": [
+              300,
+              316
+            ],
+            "target": "create-option-2",
+            "selected": "ENHANCED ROVER PROBE TEAM",
+            "editor": true,
+            "editor_used": true
+          },
+          {
+            "id": "place-original-probe",
+            "view": "contact",
+            "input": [
+              654,
+              520
+            ],
+            "target": "create-ok",
+            "probe_tile": [
+              1,
+              5
+            ],
+            "selection": 0,
+            "focus": 0,
+            "editor": true,
+            "editor_used": true
+          },
+          {
+            "id": "focus-close-channel",
+            "view": "contact",
+            "input": "Down",
+            "probe_tile": [
+              1,
+              5
+            ],
+            "selection": 0,
+            "focus": 1,
+            "editor": true,
+            "editor_used": true
+          },
+          {
+            "id": "close-channel",
+            "view": "map",
+            "input": "Return",
+            "hud_tile": [
+              1,
+              5
+            ],
+            "editor": true,
+            "editor_used": true,
+            "probe_tile": [
+              1,
+              5
+            ],
+            "selection": 7
+          },
+          {
+            "id": "editor-off",
+            "view": "map",
+            "input": "ctrl+k",
+            "hud_tile": [
+              1,
+              5
+            ],
+            "editor_used": true,
+            "probe_tile": [
+              1,
+              5
+            ],
+            "selection": 7
+          },
+          {
+            "id": "active-probe",
+            "view": "map",
+            "input": "Tab",
+            "hud_tile": [
+              1,
+              5
+            ],
+            "editor_used": true,
+            "probe_tile": [
+              1,
+              5
+            ],
+            "selection": 7
+          },
+          {
+            "id": "open-hq-operations",
+            "view": "mission",
+            "input": "KP_Up",
+            "focus": 0,
+            "message": [
+              "LINKED TO THE HIVE NETWORK",
+              "INSTRUCTIONS"
+            ],
+            "editor_used": true,
+            "probe_tile": [
+              1,
+              5
+            ],
+            "selection": 7
+          },
+          {
+            "id": "focus-sabotage",
+            "view": "mission",
+            "input": [
+              400,
+              401
+            ],
+            "target": "mission-option-2",
+            "focus": 2,
+            "message": [
+              "LINKED TO THE HIVE NETWORK",
+              "INSTRUCTIONS"
+            ],
+            "editor_used": true,
+            "probe_tile": [
+              1,
+              5
+            ],
+            "selection": 7
+          },
+          {
+            "id": "detection-warning",
+            "view": "caution",
+            "input": "Return",
+            "focus": 0,
+            "message": [
+              "IF OUR PROBE TEAM IS DETECTED",
+              "JUSTIFICATION TO MOVE AGAINST US"
+            ],
+            "editor_used": true,
+            "probe_tile": [
+              1,
+              5
+            ],
+            "selection": 7
+          },
+          {
+            "id": "focus-accept-risk",
+            "view": "caution",
+            "input": [
+              410,
+              451
+            ],
+            "target": "mission-option-1",
+            "focus": 1,
+            "message": [
+              "IF OUR PROBE TEAM IS DETECTED",
+              "JUSTIFICATION TO MOVE AGAINST US"
+            ],
+            "editor_used": true,
+            "probe_tile": [
+              1,
+              5
+            ],
+            "selection": 7
+          },
+          {
+            "id": "sabotage-scope",
+            "view": "scope",
+            "input": "Return",
+            "focus": 0,
+            "message": [
+              "DO YOU REQUIRE A TARGETTED VIRUS",
+              "SUFFICIENT"
+            ],
+            "percentages": [
+              [
+                100,
+                75
+              ],
+              [
+                75,
+                50
+              ]
+            ],
+            "editor_used": true,
+            "probe_tile": [
+              1,
+              5
+            ],
+            "selection": 7
+          },
+          {
+            "id": "virus-activated",
+            "view": "virus",
+            "input": "Return",
+            "message": [
+              "PERIMETER DEFENSE DISABLED AT THE HIVE"
+            ],
+            "editor_used": true,
+            "probe_tile": [
+              1,
+              5
+            ],
+            "selection": 7,
+            "disabled_facility": 4
+          },
+          {
+            "id": "probe-promoted",
+            "view": "promotion",
+            "input": "Return",
+            "message": [
+              "HAS RETURNED TO GAIA",
+              "PROMOTED TO HARDENED",
+              "STATUS"
+            ],
+            "editor_used": true,
+            "disabled_facility": 4,
+            "probe_tile": [
+              19,
+              67
+            ],
+            "movement_spent": 6,
+            "selection": 7
+          },
+          {
+            "id": "hive-vendetta",
+            "view": "vendetta",
+            "input": "Return",
+            "message": [
+              "VENDETTA UPON YOU",
+              "MEDDLING"
+            ],
+            "editor_used": true,
+            "disabled_facility": 4,
+            "probe_tile": [
+              19,
+              67
+            ],
+            "movement_spent": 6,
+            "selection": 7
+          },
+          {
+            "id": "resolved",
+            "view": "map",
+            "input": "Return",
+            "editor_used": true,
+            "disabled_facility": 4,
+            "probe_tile": [
+              19,
+              67
+            ],
+            "movement_spent": 6,
+            "selection": 0
+          }
+        ]
+      }
+    }
+  ]
+}
