@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "name": "Original Classic compact Workshop component hover and action tooltips",
+  "cases": [
+    {
+      "id": "classic-workshop-component-hover-and-tooltip-lifecycle-at-800-by-600",
+      "algorithm": "ui.classic_workshop_compact_tooltips.v1",
+      "input": {
+        "executable": "terran.exe",
+        "viewport": [800, 600],
+        "source_case": "classic-conquer-rover-fresh-save-resume",
+        "source_checkpoints": 5,
+        "neutral": [780, 370],
+        "samples": {"initial_wait_ms": 210, "between_samples_ms": 180, "count": 7},
+        "steps": [
+          {"id": "map-loaded", "view": "map", "action": "Enter"},
+          {"id": "city-open", "view": "city", "action": {"double": [528, 163]}},
+          {"id": "production-open", "view": "picker", "focus": 0, "action": [186, 556], "target": "change-production"},
+          {"id": "workshop-open", "view": "scout", "action": [347, 341], "target": "workshop", "park": true},
+          {"id": "hover-chassis", "baseline": "workshop-open", "pointer": [185, 46], "target": "chassis"},
+          {"id": "hover-weapon", "baseline": "workshop-open", "pointer": [184, 139], "target": "weapon"},
+          {"id": "hover-shielding", "baseline": "workshop-open", "pointer": [185, 237], "target": "armor"},
+          {"id": "hover-apply", "baseline": "workshop-open", "pointer": [182, 330], "target": "apply", "tooltip": "APPLY: APPLY CHANGES BUT DO NOT EXIT SCREEN."},
+          {"id": "move-apply-to-done", "baseline": "workshop-open", "pointer": [178, 357], "target": "done", "tooltip": "ACCEPT THIS UNIT DESIGN"},
+          {"id": "move-done-to-cancel", "baseline": "workshop-open", "pointer": [617, 358], "target": "cancel", "tooltip": "CANCEL UNIT DESIGN"},
+          {"id": "leave-action-controls", "baseline": "workshop-open", "pointer": [780, 370]},
+          {"id": "weapon-picker", "view": "weapon", "action": [184, 139], "target": "weapon", "park": true},
+          {"id": "hover-laser", "baseline": "weapon-picker", "pointer": [290, 47], "target": "weapon-0-1"},
+          {"id": "hover-unlabeled", "baseline": "weapon-picker", "pointer": [505, 145], "target": "weapon-1-3"},
+          {"id": "hover-colony", "baseline": "weapon-picker", "pointer": [615, 240], "target": "weapon-2-4"},
+          {"id": "select-colony", "view": "colony-draft", "action": [615, 240], "target": "weapon-2-4", "park": true},
+          {"id": "hover-draft-weapon", "baseline": "select-colony", "pointer": [184, 140], "target": "weapon"},
+          {"id": "hover-draft-cancel", "baseline": "select-colony", "pointer": [617, 358], "target": "cancel", "tooltip": "CANCEL UNIT DESIGN"},
+          {"id": "cancel-at-pointer", "baseline": "production-open", "pointer": [617, 358], "click_in_place": true},
+          {"id": "workshop-reopen", "view": "scout", "action": [347, 341], "target": "workshop", "park": true},
+          {"id": "reopened-clear", "baseline": "workshop-open", "pointer": [780, 370]}
+        ]
+      }
+    }
+  ]
+}
