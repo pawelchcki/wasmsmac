@@ -4696,6 +4696,34 @@ tile, and its displayed Unload command issues a refusal.
 [Original Carrier Deck relocation](state_trace/design-workshop-carrier-relocation.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-carrier-relocation.json)
 
+The original Pirates Commlink refusal adds seven checkpoints. Two
+hails open the original Communications Officer refusal. Each OK
+returns to the still-open list before the original toggle retracts it.
+The trace measures painted controls, native windows and actor locations.
+[Original Pirates postbattle hail refusal](state_trace/ai-pirate-parley-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-pirate-parley.json)
+
+The original second Monolith visit adds nine checkpoints. The Bunker
+Rover reaches the same tile at (28,18) in both branches. The original
+upgrades it on entry with Always Investigate, or after the observed
+confirmation with the option unchecked. Both final raw states match.
+[Original second Monolith visit](ui/classic-second-monolith.md) ·
+[Original observations](ui/observations/smac-gog-classic-second-monolith.json)
+
+The original Artifact project contribution adds 16 checkpoints. The
+original configured city offers The Human Genome Project. Confirming
+consumes the Artifact and adds 50 minerals to the same project.
+The reopened city shows the shorter forecast and the linked Node.
+[Original Artifact Secret Project contribution](ui/classic-artifact-project-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-artifact-project-viewport.json)
+
+The original Hive loan comparison adds ten checkpoints. Accepting
+transfers 83 energy credits. Both original paths preserve the Treaty.
+An ordinary next turn shows a two-credit repayment relative to the
+refusal control, with all other measured campaign state matching.
+[Original Hive loan and first repayment](state_trace/ai-hive-loan-followup-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-loan-followup.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
