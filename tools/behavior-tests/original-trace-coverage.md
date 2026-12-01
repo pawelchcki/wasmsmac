@@ -5417,6 +5417,12 @@ and terrain points, the physical stack rows, and actual control inputs.
 [Turn 680 campaign](state_trace/post-retirement-t680.md) ·
 [Turn 690 campaign](state_trace/post-retirement-t690.md)
 
+Two fresh Turn 680 runs reproduce the original Colony Pod movement
+and founding of Resplendent Oak with stable paint and measured inputs.
+The post-turn native Pod slot and some terrain rows differ from the
+uninterrupted run, while both reach the same founding at (4,38).
+[Fresh second-city replays](state_trace/children-of-earth-second-city-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
