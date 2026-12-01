@@ -78,3 +78,32 @@ Save, research, report and Turn Complete controls at 1024×768. One
 original continuation produced both saves. Full native snapshots, raw
 frames and original save bytes are owner-only.
 [OAK030 and OAK040 normalized locations and states](original-campaign-observations/gaian-oak-original-production-turn-040.json)
+
+## Original turns 41 to 60
+
+Same-process play from OAK040 reaches OAK050 at MY3181. Oak
+still has project 72, 101 accumulated minerals, two surplus minerals
+and zero credits. The original shows the Hive Space Elevator build
+notice during the MY3174 transition. Sparta Command's queue and
+stock read −97/393 before, −97/52 during the notice, and 181/52
+at settlement. A measured OK [182,462,840,482] is acknowledged at
+[511,472]. This record does not read the project registry.
+
+A strictly guarded fresh original Load of OAK050 starts a separate
+continuation. It agrees with the prior recorded actors, tiles, queues,
+design registry and selection at MY3181. The transient dialogue peer
+resets to zero, and this continuation later diverges in the all-faction
+world. For instance, the two MY3189 checkpoints hold 1,952 and 1,950
+actors while both have Oak project 72 at 117 minerals. The paired
+samples preserve the equality fields, distinct actor counts and private
+source receipt digests. The first run ended on the observer's decision
+file permission check during the following pending turn.
+
+On the fresh route, genuine OAK060 at MY3191 preserves the same project,
+121 minerals, two surplus minerals and zero credits. There are 1,954
+actors and 40 cities. The design is still unprototyped and there is no
+Gaian design-72 actor. The mounted shadow keeps all four earlier
+checkpoints read-only. The observed Save adds only OAK060 and returns
+to the identical native world. Original save bytes, full worlds and
+raw images remain owner-only.
+[OAK050 and OAK060 normalized locations and states](original-campaign-observations/gaian-oak-original-production-turn-060.json)

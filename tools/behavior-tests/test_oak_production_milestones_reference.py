@@ -10,7 +10,7 @@ from compare import read_json
 from original import EXECUTABLE_SHA256
 from original_locations import campaign_locations
 from protocol import ProtocolError
-from state_trace.oak_production_milestones_contract import validate, validate_onward
+from state_trace.oak_production_milestones_contract import validate, validate_onward, validate_sixty
 
 
 FILE = (Path(__file__).with_name('state_trace') / 'original-campaign-observations' /
@@ -104,6 +104,44 @@ class OriginalOakOnwardTests(unittest.TestCase):
         changed=deepcopy(self.package)
         changed['saved_milestones'][1]['preserved_earlier_saves'].pop('OAK030.SAV')
         self.assertRaises(ProtocolError,validate_onward,changed,self.previous)
+
+
+class OriginalOakSixtyTests(unittest.TestCase):
+    def setUp(self):
+        prior = FILE.with_name('gaian-oak-original-production-turn-040.json')
+        self.previous = read_json(prior)
+        self.predecessor_digest = sha256(prior.read_bytes()).hexdigest()
+        self.path = FILE.with_name('gaian-oak-original-production-turn-060.json')
+        self.package = read_json(self.path)
+
+    def test_exact_reloaded_source_and_retained_variant(self):
+        self.assertEqual(self.package['provenance']['prior_batch_observation_sha256'], self.predecessor_digest)
+        validate_sixty(self.package, self.previous)
+        comparison = self.package['original_reload_comparison']
+        self.assertNotEqual(comparison[-1]['first_actor_count'], comparison[-1]['reload_actor_count'])
+
+    def test_original_spatial_index_includes_space_elevator_and_oak(self):
+        with TemporaryDirectory() as scratch:
+            directory = Path(scratch)
+            path = directory/'state_trace/original-campaign-observations'/self.path.name
+            path.parent.mkdir(parents=True)
+            copyfile(self.path,path)
+            records = list(campaign_locations(directory,('rectangle','point')))
+        self.assertTrue(any(row['checkpoint']=='MY3191' and row.get('point')==[4,38] and
+                            row.get('actor',{}).get('kind')=='base' for row in records))
+        self.assertTrue(any(row['checkpoint']=='pending-1074-1' and row.get('bounds')==[182,462,840,482] and
+                            row.get('viewport_size')==[1024,768] for row in records))
+        self.assertTrue(any(row['checkpoint']=='save-1091-named' and row.get('bounds')==[364,502,510,522]
+                            for row in records))
+
+    def test_rejects_erased_variant_and_foreign_build_city(self):
+        changed=deepcopy(self.package)
+        for row in changed['original_reload_comparison']:
+            row['reload_actor_count']=row['first_actor_count']
+        self.assertRaises(ProtocolError,validate_sixty,changed,self.previous)
+        changed=deepcopy(self.package)
+        changed['rival_project']['samples'][1]['city']['tile_xy']=[4,38]
+        self.assertRaises(ProtocolError,validate_sixty,changed,self.previous)
 
 
 if __name__=='__main__':
