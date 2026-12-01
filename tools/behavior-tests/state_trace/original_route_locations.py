@@ -74,6 +74,8 @@ def stage_locations(source, document, path, stage, kinds):
             state = {'element_state': flags} if flags else {}
             if role := control.get('role'):
                 state['role'] = role
+            if measurement := control.get('measurement'):
+                state['measurement'] = measurement
             if crop_hash := control.get('crop_rgb_sha256'):
                 source_frames = stage['source']
                 measurement = (source_frames['control_frame_sha256'] if 'control_frame_sha256' in source_frames
@@ -910,22 +912,30 @@ def named_project_queue_locations(source, document, stage_lookup):
                    actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
 
 
-def original_event_queue_locations(source, document, stage_lookup):
-    audit = document.get('audit', {}).get('events')
-    if not audit or 'society_grid' not in audit:
-        return
-    stem = ('audit', 'events')
-    for i, observation in enumerate(audit['society_grid']):
-        _, builder = stage_lookup[observation['stage']]
+def society_grid_queue_locations(source, stages, observations, stem):
+    for i, observation in enumerate(observations):
+        _, builder = stages[observation['stage']]
         name = builder['original_builders']['current_original_cities'][0]['city_name']
         for j, (identity, queue) in enumerate(zip(observation['stages'], observation['native_queues'], strict=True)):
-            path, stage = stage_lookup[identity]
+            path, stage = stages[identity]
             yield dict(stage_metadata(source, path, stage),
-                       pointer=pointer((*stem, 'society_grid', i, 'native_queues', j, 'tile')),
+                       pointer=pointer((*stem, i, 'native_queues', j, 'tile')),
                        kind='point', space=MAP_TILE, label=name, point=queue['tile'],
                        production_project=queue['project'], production_minerals=queue['minerals'],
                        source_receipt_sha256=observation['original_checkpoints'][j]['sha256'],
                        actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
+
+
+def original_event_queue_locations(source, document, stage_lookup):
+    audits = document.get('audit', {})
+    if current := audits.get('society_grid'):
+        yield from society_grid_queue_locations(source, stage_lookup, current['observations'],
+                                                ('audit', 'society_grid', 'observations'))
+    audit = audits.get('events', {})
+    if 'society_grid' not in audit:
+        return
+    stem = ('audit', 'events')
+    yield from society_grid_queue_locations(source, stage_lookup, audit['society_grid'], (*stem, 'society_grid'))
     observation = audit['discipline_tubes']
     _, builder = stage_lookup[observation['stage']]
     name = builder['original_builders']['current_original_cities'][0]['city_name']
@@ -938,6 +948,42 @@ def original_event_queue_locations(source, document, stage_lookup):
                    production_project=queue['project'], production_minerals=queue['minerals'],
                    source_receipt_sha256=sample['checkpoint_sha256'],
                    actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
+
+
+def capital_nutrient_locations(source, document, stage_lookup):
+    audit = document.get('audit', {}).get('capital_nutrient')
+    if not audit:
+        return
+    stem = ('audit', 'capital_nutrient')
+    previous, pending = audit['stages'][:2]
+    metadata = stage_metadata(source, *stage_lookup[previous])
+    columns = audit['tile_columns']
+    xy = [columns.index(axis) for axis in ('x', 'y')]
+    items = columns.index('items')
+    for i, site in enumerate(audit['previous_radius_rows']):
+        native = site['row']
+        yield dict(metadata, pointer=pointer((*stem, 'previous_radius_rows', i, 'row')),
+                   kind='point', space=MAP_TILE, label='Children of Earth native radius',
+                   point=[native[j] for j in xy], fields=xy, worked=site['worked'], workforce_bit=site['bit'],
+                   items=native[items], source_receipt_sha256=audit['native_radius_source']['sha256'])
+    metadata = stage_metadata(source, *stage_lookup[pending])
+    for i, site in enumerate(audit['lost_bit_1024_sites_in_radius']):
+        yield dict(metadata, pointer=pointer((*stem, 'lost_bit_1024_sites_in_radius', i)),
+                   kind='point', space=MAP_TILE, label='Observed nutrient resource loss',
+                   point=site, previous_checkpoint=previous, lost_item_bit=1024,
+                   source_receipt_sha256=audit['source_sha256'])
+    intakes = {entry['native_turn']: entry for entry in audit['settled_intakes']}
+    for i, (identity, sample) in enumerate(zip(audit['stages'], audit['observed_worlds_and_site_rows'], strict=True)):
+        path, stage = stage_lookup[identity]
+        native = sample['tile']
+        intake = intakes[stage['native']['turn']] if identity.startswith('MY') else None
+        fields = ({'intake': intake['actual_intake']['Children of Earth'],
+                   'intake_source_receipt_sha256': intake['source']['sha256']} if intake else {})
+        yield dict(stage_metadata(source, path, stage),
+                   pointer=pointer((*stem, 'observed_worlds_and_site_rows', i, 'tile')),
+                   kind='point', space=MAP_TILE, label='Children of Earth center',
+                   point=[native[j] for j in xy], fields=xy, items=native[items],
+                   source_receipt_sha256=sample['world']['sha256'], **fields)
 
 
 def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
@@ -1264,6 +1310,7 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
             yield from hail_radius_locations(source, document, stage_lookup)
             yield from asteroid_boundary_locations(source, document, stage_lookup)
             yield from dust_intake_locations(source, document, stage_lookup)
+            yield from capital_nutrient_locations(source, document, stage_lookup)
             yield from keyboard_movement_locations(source, document, stage_lookup)
             yield from worked_city_locations(source, document, stage_lookup)
             yield from original_city_phase_locations(source, document, stage_lookup)
