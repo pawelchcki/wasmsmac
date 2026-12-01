@@ -58,23 +58,32 @@ class WorkshopRepairBayTests(unittest.TestCase):
             self.assertEqual(items["option-3-cost"]["label"], "COST: 1")
 
     def test_original_editor_places_the_selected_ship_and_uninjured_scout(self):
-        for output, prototype, name in ((self.stock, 3, "TRANSPORT FOIL"),
-                                        (self.repair, 127, "REPAIR TRANSPORT")):
+        branches = ((self.stock, 3, "TRANSPORT FOIL"), (self.repair, 127, "REPAIR TRANSPORT"))
+        for (output, prototype, name), inputs in zip(branches, self.inputs, strict=True):
+            staged = output["trace"][0]
+            self.assertEqual(staged["phase"], "damaged-passenger")
+            damage = inputs["fixture"]["passenger_damage"]
+            live_units = staged["world"]["units"]
             for phase, slot, design, expected in (("ship", 7, prototype, name), ("passenger", 8, 2, "SCOUT PATROL")):
                 record = output["placement"][phase]
                 actor = record["unit"]
                 self.assertEqual((actor["runtime_id"], actor["owner"], actor["x"], actor["y"],
-                                  actor["home_base_id"], actor["prototype_id"], actor["damage"]),
-                                 (slot, 1, 19, 67, 0, design, 0))
+                                  actor["home_base_id"], actor["prototype_id"]),
+                                 (slot, 1, 19, 67, 0, design))
+                self.assertEqual(actor["damage"], 0)
+                live_actor, = (unit for unit in live_units if unit["runtime_id"] == slot)
+                if phase == "passenger":
+                    self.assertEqual(live_actor["damage"], damage)
+                    self.assertEqual(live_actor, dict(actor, damage=damage))
+                else:
+                    self.assertEqual(live_actor, actor)
                 options = [item["label"] for item in record["focused"]["elements"]
                            if item["role"] == "option" and item["selected"]]
                 self.assertEqual(options, [expected])
             for focus, warning in enumerate(output["editor_warnings"]):
                 items = {item["id"]: item for item in warning["elements"]}
                 self.assertTrue(items[("editor-no", "editor-yes")[focus]]["selected"])
-            staged = self.phases(output)["damaged-passenger"]
             self.assertEqual(staged["editor"], {"active": False, "used": True})
-            self.assertEqual(staged["world"]["units"][8]["damage"], 6)
             self.assertEqual(staged["boarding_words"], {"7": -1, "8": -1})
             damage = self.elements(staged)["damage-percent"]
             self.assertEqual((damage["label"], damage["bounds"]), ("60%", [75, 712, 99, 721]))
