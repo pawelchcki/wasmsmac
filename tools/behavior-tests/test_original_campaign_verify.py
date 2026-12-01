@@ -137,7 +137,8 @@ class OriginalCampaignExtractTests(unittest.TestCase):
             validate(record)
 
     def test_location_catalogue_exposes_native_actor_viewport_and_camera(self):
-        entries = list(campaign_locations(Path(__file__).parent, ('rectangle', 'point')))
+        entries = [entry for entry in campaign_locations(Path(__file__).parent, ('rectangle', 'point'))
+                   if entry['case'] == 'citizen-gaian-farm-turn-070']
         rover, = [entry for entry in entries if entry['checkpoint'] == 'MY2156' and entry['label'] == 'Recon Rover']
         self.assertEqual((rover['space'], rover['point'], rover['actor']['owner_slot']), (MAP_TILE, [19, 67], 1))
         hud, = [entry for entry in entries if entry['checkpoint'] == 'MY2151' and entry['label'] == 'turn-complete']
