@@ -158,6 +158,7 @@ TRACE_CLICK_CONTRACTS = {
     'reference.workshop_t910_algorithmic_probe.v1',
     'reference.workshop_t910_algorithmic_funded_production.v1',
     'reference.workshop_t920_photon_hovertank.v1',
+    'reference.workshop_t920_photon_hovertank_production.v1',
     'game.children_of_earth_aerospace_replay.v1',
     'game.ai_late_recycling_tanks.v1',
     'game.ai_late_hab_complex.v1',

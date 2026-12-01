@@ -1,10 +1,11 @@
 """Check actual original TRACE920 Photon Evasive production and movement."""
 
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
 from compare import read_json, validate_observations
-from original_locations import MAP_TILE, UNSPECIFIED, VIEWPORT_SPACE, element_metadata, walk_geometry
+from original_locations import MAP_TILE, UNSPECIFIED, VIEWPORT_SPACE, element_metadata, locations, walk_geometry
 
 ROOT = Path(__file__).resolve().parent / 'state_trace'
 SLUG = 'workshop-t920-photon-hovertank-production'
@@ -121,6 +122,27 @@ class WorkshopT920PhotonHovertankProductionTests(unittest.TestCase):
         self.assertEqual(projections['birth-settled', 'stack_destination_viewport_point'], [624, 312])
         self.assertTrue(any(kind == 'point' and phase == 'first-east-move' and space == MAP_TILE and value == [6, 38]
                             for kind, _, _, phase, space, value in entries))
+
+    def test_pointer_locations_bind_to_actual_controls_and_exclude_keyboard(self):
+        source = ROOT / f'observations/smacx-gog-2.0-{SLUG}.json'
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'state_trace' / 'observations' / source.name
+            path.parent.mkdir(parents=True)
+            path.symlink_to(source)
+            clicks = [row for row in locations(Path(tmp), ('point',)) if row['pointer'].endswith('/click_viewport_point')]
+
+        self.assertEqual(len(clicks), 8)
+        expected = []
+        for stage in self.output['trace']:
+            action = stage.get('input', {})
+            if 'click_viewport_point' not in action:
+                continue
+            control, point = action['control'], action['click_viewport_point']
+            (element,) = [row for row in stage['locations']['elements'] if row['id'] == control]
+            left, top, right, bottom = element['bounds']
+            self.assertTrue(left <= point[0] < right and top <= point[1] < bottom)
+            expected.append((stage['id'], control, point, VIEWPORT_SPACE))
+        self.assertEqual([(row['checkpoint'], row['label'], row['point'], row['space']) for row in clicks], expected)
 
 
 if __name__ == '__main__':

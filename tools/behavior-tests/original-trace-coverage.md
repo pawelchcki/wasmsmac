@@ -5832,6 +5832,14 @@ same map and year. The trace retains the three original click locations
 and measured controls through quit cancellation.
 [Fresh Commlink quit cancellation](state_trace/sunspot-commlink-quit-replay-contract.md)
 
+Two fresh Turn 920 originals queue Photon Evasive with 42 stored minerals.
+One ordinary turn pauses at the Hive Lab and Sunspot notices, then
+produces the unit at Resplendent Oak. Design 72 becomes prototyped. Its
+first east movement enters a friendly stack with the Recon Speeder
+unchanged. The trace retains all eight original pointer inputs and both
+native and viewport locations for the new unit.
+[Fresh Photon Evasive birth and movement](state_trace/workshop-t920-photon-hovertank-production-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
