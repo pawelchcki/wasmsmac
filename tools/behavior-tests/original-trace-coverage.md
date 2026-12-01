@@ -5738,6 +5738,14 @@ focus, the full payment, next-turn launch and first changed satellite
 counter. All 22 original clicks retain their coordinates.
 [Fresh transmitter decline and launch](state_trace/children-of-earth-orbital-hurry-contract.md)
 
+The Turn 890 through Turn 900 archive locates the original Former and
+the Terraform menus at the sampled farm. Building a road adds one raw
+terrain bit. The later Mag Tube order completes after three work
+samples and adds a second terrain bit. The trace retains both
+original order clicks, the native terrain, eight camera projections
+and the two Formers’ final home locations.
+[Turn 900 campaign](state_trace/post-retirement-t900.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

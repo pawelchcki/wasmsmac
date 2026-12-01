@@ -505,9 +505,17 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                                    point=[unit['x'], unit['y']], home_base_id=unit['home_base_id'],
                                    actor={'kind': 'unit', 'owner_slot': unit['owner'], 'native_slot': unit['runtime_id']})
                 if mouse := stage.get('secondary_mouse'):
-                    yield dict(metadata, pointer=pointer((*stage_path, 'secondary_mouse', 'viewport_point')),
-                               kind='point', space=VIEWPORT_SPACE, label='Map context menu',
-                               point=mouse['viewport_point'], viewport_size=document['coordinates']['viewport_size'])
+                    position = dict(metadata, pointer=pointer((*stage_path, 'secondary_mouse', 'viewport_point')),
+                                    kind='point', space=VIEWPORT_SPACE, label='Map context menu',
+                                    point=mouse['viewport_point'], viewport_size=document['coordinates']['viewport_size'])
+                    if receipt := stage['source'].get('secondary-mouse_sha256'):
+                        position['source_receipt_sha256'] = receipt
+                    yield position
+                if center := stage.get('site_canvas_center'):
+                    yield dict(metadata, pointer=pointer((*stage_path, 'site_canvas_center')), kind='point',
+                               space=VIEWPORT_SPACE, label='Terrain work site projection', point=center,
+                               viewport_size=document['coordinates']['viewport_size'],
+                               geometry_source='original-native-map-projection')
                 if former := stage.get('fungicidal_former'):
                     yield dict(metadata, pointer=pointer((*stage_path, 'fungicidal_former')), fields=['x', 'y'],
                                kind='point', space=MAP_TILE, label=former['prototype_name'],
