@@ -5643,6 +5643,12 @@ Hive queue sites. It locates the original Hercules recession and the
 changed native city census through the next numbered save.
 [Turn 830 campaign](state_trace/post-retirement-t830.md)
 
+Two fresh Turn 820 replays reproduce the Hive’s Living Refinery
+authorization and the first settled Proletarian Knot queue. They
+retain the same project registry and native research readings, with
+the original actor and city differences preserved across runs.
+[Fresh Living Refinery authorization](state_trace/ai-hive-living-refinery-replay-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
