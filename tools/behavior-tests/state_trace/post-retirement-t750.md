@@ -2,9 +2,8 @@
 
 The extractor is scoped to 18 stages, including all 11 settled
 years MY2841–MY2851, 22 settled HUD glyphs and both Save Game
-receipts. The intended immutable archive is
-`state_trace/post-retirement-campaign-observations/citizen-gaian-my2851.json`.
-Its SHA-256 and exact distinct-world count are pending owner extraction.
+receipts. The [normalized archive](post-retirement-campaign-observations/citizen-gaian-my2851.json)
+contains 14 distinct native worlds and 36 measured rectangles.
 
 The T740 verified map is a source anchor. Actions 2208 and 2209
 open and close Oak Base Control in the preceding T740 package.
@@ -80,7 +79,6 @@ The normalized archive covers 18 stages, 14 distinct native worlds,
 and 36 measured rectangles. Use
 `--expected-sha256 40a740be87c8c2b7d9f009d4024cea2e8c9b9d76efe647d41cb91b77b3bacdf1`
 to check a fresh reproduction.
-The full archive test runs once the owner adds the JSON.
 
 ```sh
 python3 -B -m unittest test_post_retirement_t750 test_original_campaign_verify
