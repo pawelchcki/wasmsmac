@@ -4,6 +4,7 @@ from copy import deepcopy
 import hashlib
 import unittest
 
+from original_locations import LOCAL, VIEWPORT_SPACE, element_metadata, walk_geometry
 from protocol import ProtocolError
 from state_trace import ai_pirate_combat_contract as battle
 from state_trace import ai_pirate_parley_contract as contract
@@ -98,6 +99,23 @@ class OriginalPiratesParleyTests(unittest.TestCase):
                 name = 'contact' if action == 'hail-original-svensgaard' else 'ok'
                 x0, y0, x1, y1 = ui['paint']['elements'][name]['bounds']
             self.assertTrue(x0 <= x < x1 and y0 <= y < y1)
+
+    def test_native_widget_locations_use_the_paired_screenshot_viewport(self):
+        output = self.record['observations'][0]['output']
+        council_bounds = [('commlink_widgets', 1, key) for key in ('viewport_bounds', 'local_bounds')]
+        council_rows = [row for row in walk_geometry(output, ('rectangle',)) if row[1][-3:] in council_bounds]
+        self.assertEqual(len(council_rows), 2 * len(self.points))
+        for _, path, _, phase, space, bounds in council_rows:
+            with self.subTest(phase=phase, space=space):
+                metadata = element_metadata(output, path, space)
+                self.assertEqual(metadata['element_state']['subtree_visible'], phase in contract.LIST_VISIBLE)
+                if space == VIEWPORT_SPACE:
+                    self.assertEqual(metadata['viewport_size'], [1024, 768])
+                    self.assertEqual(bounds, [896, 474, 1017, 492])
+                else:
+                    self.assertEqual(space, LOCAL)
+                    self.assertNotIn('viewport_size', metadata)
+                    self.assertEqual(bounds, [10, 117, 131, 135])
 
     def test_guards_reject_an_extra_relation_mutation_or_unobserved_choice(self):
         for mutation in ('modal', 'unrelated-faction', 'choice-list', 'acknowledgment'):

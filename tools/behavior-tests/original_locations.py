@@ -284,6 +284,9 @@ def element_metadata(output, path, space):
             owner = node
             if space == VIEWPORT_SPACE:
                 viewport_size = recorded_viewport_size(node) or viewport_size
+                if part == 'native_geometry' and isinstance(node.get('paint'), dict):
+                    # The paired screenshot and native widget tree share one viewport.
+                    viewport_size = recorded_viewport_size(node['paint']) or viewport_size
         node = node[part]
     if isinstance(node, dict):
         owner = node
