@@ -6239,6 +6239,13 @@ the five measured same-year availability actions and the previous save
 confirmation. The primary game verifies its 109th scheduled save.
 [Original MY3171–3181 campaign](state_trace/post-retirement-t1080.md)
 
+The original MY3181–3191 campaign records a severe hail notice at Hole
+of Aspiration [1,7] and 21 measured native radius tiles. Two original
+Solar Collector bits disappear at [0,6] and [3,5]. The whole-grid count
+moves from nine to seven and holds through the last sample. The original
+primary game verifies its 110th scheduled save.
+[Original MY3181–3191 campaign](state_trace/post-retirement-t1090.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

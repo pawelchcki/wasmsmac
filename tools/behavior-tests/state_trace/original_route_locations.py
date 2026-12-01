@@ -780,6 +780,32 @@ def theory_queue_locations(source, document, stage_lookup):
                    actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['base_slot']})
 
 
+def hail_radius_locations(source, document, stage_lookup):
+    audit = document.get('audit', {}).get('hail', {})
+    if 'radius_tiles' not in audit:
+        return
+    stem = ('audit', 'hail')
+    name = audit['city_name']
+    items_column = audit['tile_columns'].index('items')
+    for i, phase in enumerate(audit['ordered_sources']):
+        path, stage = stage_lookup[phase['stage']]
+        metadata = stage_metadata(source, path, stage)
+        city = phase['city']
+        yield dict(metadata, pointer=pointer((*stem, 'ordered_sources', i, 'city')),
+                   kind='point', space=MAP_TILE, label=name, point=[city['x'], city['y']], fields=['x', 'y'],
+                   source_receipt_sha256=phase['world']['sha256'],
+                   actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['runtime_id']})
+        if 'hail_site_sha256' in stage['source']:
+            for j, tile in enumerate(audit['radius_tiles']):
+                yield dict(metadata, pointer=pointer((*stem, 'radius_tiles', j)),
+                           kind='point', space=MAP_TILE, label=f'{name} radius tile', point=tile,
+                           source_receipt_sha256=audit['native_radius_source']['sha256'])
+        for j, tile in enumerate(phase['radius_rows']):
+            yield dict(metadata, pointer=pointer((*stem, 'ordered_sources', i, 'radius_rows', j)),
+                       kind='point', space=MAP_TILE, label=f'{name} observed radius tile', point=tile[1:3], fields=[1, 2],
+                       items=tile[items_column], source_receipt_sha256=phase['world']['sha256'])
+
+
 def named_project_queue_locations(source, document, stage_lookup):
     audit = document.get('audit', {}).get('events', {})
     for i, reading in enumerate(audit.get('elevator_readings', ())):
@@ -1021,7 +1047,7 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                     builder_metadata = dict(metadata)
                     source_fields = stage['source']
                     if receipt := (source_fields.get('original-builders_sha256') or source_fields.get('survey_pod_audit_sha256')
-                                   or source_fields.get('original_events_audit_sha256')):
+                                   or source_fields.get('original_events_audit_sha256') or source_fields.get('hail_site_sha256')):
                         builder_metadata['source_receipt_sha256'] = receipt
                     for i, record in enumerate(builders['current_original_cities']):
                         city = record['city']
@@ -1147,6 +1173,7 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
             yield from theory_queue_locations(source, document, stage_lookup)
             yield from original_event_queue_locations(source, document, stage_lookup)
             yield from named_project_queue_locations(source, document, stage_lookup)
+            yield from hail_radius_locations(source, document, stage_lookup)
             yield from keyboard_movement_locations(source, document, stage_lookup)
             yield from worked_city_locations(source, document, stage_lookup)
             yield from original_city_phase_locations(source, document, stage_lookup)
