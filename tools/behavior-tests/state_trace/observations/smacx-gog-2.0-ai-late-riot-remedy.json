@@ -1,0 +1,2313 @@
+{
+  "captured_at": "2026-12-01T11:19:05.789046+00:00",
+  "observations": [
+    {
+      "case_sha256": "ae3e89c2a6abe1ecb5963c4ba0ff38c72c212d6cdce50641467a634a745dc88c",
+      "id": "citizen-gaian-farm-my2733-doctor-riot-remedy",
+      "output": {
+        "prefix": {
+          "checkpoint_count": 16,
+          "sha256": "76389632ab343f8feb34f9e00eec4402791dc85c01127fdb51876dc5354b592f"
+        },
+        "size": [
+          1024,
+          768
+        ],
+        "space": "viewport-pixels-top-left",
+        "trace": [
+          {
+            "factions": [
+              {
+                "alive": true,
+                "is_human": true,
+                "native_slot": 1
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 2
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 3
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 4
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 5
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 6
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 7
+              }
+            ],
+            "gaian_cities": [
+              {
+                "current_project": -69,
+                "doctor_codes": [],
+                "facilities": [
+                  1,
+                  3,
+                  24
+                ],
+                "minerals": 0,
+                "native_slot": 0,
+                "nutrients": 10,
+                "owner_slot": 1,
+                "population": 8,
+                "specialists": 0,
+                "tile_xy": [
+                  19,
+                  67
+                ],
+                "worked_mask": 511,
+                "workers": 8
+              },
+              {
+                "current_project": 65,
+                "doctor_codes": [
+                  1
+                ],
+                "facilities": [],
+                "minerals": 1,
+                "native_slot": 6,
+                "nutrients": 46,
+                "owner_slot": 1,
+                "population": 7,
+                "specialists": 1,
+                "tile_xy": [
+                  13,
+                  67
+                ],
+                "worked_mask": 239,
+                "workers": 6
+              }
+            ],
+            "gaian_credits": 257,
+            "gaian_units": [
+              {
+                "count": 1,
+                "design_id": 1,
+                "owner_slot": 1,
+                "tile_xy": [
+                  17,
+                  67
+                ]
+              },
+              {
+                "count": 1,
+                "design_id": 2,
+                "owner_slot": 1,
+                "tile_xy": [
+                  19,
+                  67
+                ]
+              },
+              {
+                "count": 2,
+                "design_id": 65,
+                "owner_slot": 1,
+                "tile_xy": [
+                  13,
+                  67
+                ]
+              },
+              {
+                "count": 2,
+                "design_id": 67,
+                "owner_slot": 1,
+                "tile_xy": [
+                  19,
+                  67
+                ]
+              },
+              {
+                "count": 1,
+                "design_id": 67,
+                "owner_slot": 1,
+                "tile_xy": [
+                  23,
+                  67
+                ]
+              },
+              {
+                "count": 1,
+                "design_id": 127,
+                "owner_slot": 1,
+                "tile_xy": [
+                  17,
+                  67
+                ]
+              }
+            ],
+            "id": "before-worker",
+            "input": {
+              "click_viewport_point": [
+                289,
+                652
+              ]
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    401,
+                    590,
+                    623,
+                    614
+                  ],
+                  "id": "title",
+                  "label": "GAIA\u2019S LANDING",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    139,
+                    714,
+                    237,
+                    734
+                  ],
+                  "id": "change",
+                  "label": "CHANGE",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    159,
+                    719,
+                    216,
+                    729
+                  ],
+                  "id": "change-label",
+                  "label": "CHANGE",
+                  "measurement": "glyph-pixels",
+                  "parent": "change",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    139,
+                    736,
+                    237,
+                    756
+                  ],
+                  "id": "hurry",
+                  "label": "HURRY",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    164,
+                    741,
+                    212,
+                    751
+                  ],
+                  "id": "hurry-label",
+                  "label": "HURRY",
+                  "measurement": "glyph-pixels",
+                  "parent": "hurry",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    720,
+                    126,
+                    794,
+                    137
+                  ],
+                  "id": "headquarters",
+                  "label": "HEADQUARTERS",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    720,
+                    140,
+                    808,
+                    151
+                  ],
+                  "id": "recycling-tanks",
+                  "label": "RECYCLING TANKS",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    720,
+                    154,
+                    794,
+                    165
+                  ],
+                  "id": "hab-complex-installed",
+                  "label": "HAB COMPLEX",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    36,
+                    643,
+                    101,
+                    652
+                  ],
+                  "id": "current-project-label",
+                  "label": "STOCKPILE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 0,
+            "native_turn": 633,
+            "watched_tile": {
+              "tile_xy": [
+                5,
+                29
+              ],
+              "unit_counts": []
+            }
+          },
+          {
+            "factions": [
+              {
+                "alive": true,
+                "is_human": true,
+                "native_slot": 1
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 2
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 3
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 4
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 5
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 6
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 7
+              }
+            ],
+            "gaian_cities": [
+              {
+                "current_project": -69,
+                "doctor_codes": [],
+                "facilities": [
+                  1,
+                  3,
+                  24
+                ],
+                "minerals": 0,
+                "native_slot": 0,
+                "nutrients": 10,
+                "owner_slot": 1,
+                "population": 8,
+                "specialists": 0,
+                "tile_xy": [
+                  19,
+                  67
+                ],
+                "worked_mask": 511,
+                "workers": 8
+              },
+              {
+                "current_project": 65,
+                "doctor_codes": [
+                  1
+                ],
+                "facilities": [],
+                "minerals": 1,
+                "native_slot": 6,
+                "nutrients": 46,
+                "owner_slot": 1,
+                "population": 7,
+                "specialists": 1,
+                "tile_xy": [
+                  13,
+                  67
+                ],
+                "worked_mask": 239,
+                "workers": 6
+              }
+            ],
+            "gaian_credits": 257,
+            "gaian_units": [
+              {
+                "count": 1,
+                "design_id": 1,
+                "owner_slot": 1,
+                "tile_xy": [
+                  17,
+                  67
+                ]
+              },
+              {
+                "count": 1,
+                "design_id": 2,
+                "owner_slot": 1,
+                "tile_xy": [
+                  19,
+                  67
+                ]
+              },
+              {
+                "count": 2,
+                "design_id": 65,
+                "owner_slot": 1,
+                "tile_xy": [
+                  13,
+                  67
+                ]
+              },
+              {
+                "count": 2,
+                "design_id": 67,
+                "owner_slot": 1,
+                "tile_xy": [
+                  19,
+                  67
+                ]
+              },
+              {
+                "count": 1,
+                "design_id": 67,
+                "owner_slot": 1,
+                "tile_xy": [
+                  23,
+                  67
+                ]
+              },
+              {
+                "count": 1,
+                "design_id": 127,
+                "owner_slot": 1,
+                "tile_xy": [
+                  17,
+                  67
+                ]
+              }
+            ],
+            "id": "jobs",
+            "input": {
+              "click_viewport_point": [
+                260,
+                392
+              ],
+              "control": "doctor"
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    396,
+                    311,
+                    620,
+                    321
+                  ],
+                  "id": "title",
+                  "label": "SELECT A JOB FOR THIS CITIZEN",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    212,
+                    339,
+                    809,
+                    359
+                  ],
+                  "id": "worker",
+                  "label": "WORKER",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    215,
+                    343,
+                    264,
+                    355
+                  ],
+                  "id": "worker-label",
+                  "label": "WORKER",
+                  "measurement": "glyph-pixels",
+                  "parent": "worker",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    212,
+                    361,
+                    809,
+                    381
+                  ],
+                  "id": "technician",
+                  "label": "TECHNICIAN",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    215,
+                    365,
+                    287,
+                    377
+                  ],
+                  "id": "technician-label",
+                  "label": "TECHNICIAN",
+                  "measurement": "glyph-pixels",
+                  "parent": "technician",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    212,
+                    383,
+                    809,
+                    403
+                  ],
+                  "id": "doctor",
+                  "label": "DOCTOR",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    216,
+                    387,
+                    260,
+                    399
+                  ],
+                  "id": "doctor-label",
+                  "label": "DOCTOR",
+                  "measurement": "glyph-pixels",
+                  "parent": "doctor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    212,
+                    405,
+                    809,
+                    425
+                  ],
+                  "id": "librarian",
+                  "label": "LIBRARIAN",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    214,
+                    403,
+                    302,
+                    419
+                  ],
+                  "id": "librarian-label",
+                  "label": "LIBRARIAN",
+                  "measurement": "glyph-pixels",
+                  "parent": "librarian",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    745,
+                    387,
+                    807,
+                    399
+                  ],
+                  "id": "doctor-effect",
+                  "label": "+2 PSYCH",
+                  "measurement": "glyph-pixels",
+                  "parent": "doctor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    213,
+                    441,
+                    508,
+                    461
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    351,
+                    445,
+                    370,
+                    457
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    514,
+                    441,
+                    809,
+                    461
+                  ],
+                  "id": "cancel",
+                  "label": "CANCEL",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    633,
+                    445,
+                    690,
+                    457
+                  ],
+                  "id": "cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cancel",
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 1,
+            "native_turn": 633,
+            "watched_tile": {
+              "tile_xy": [
+                5,
+                29
+              ],
+              "unit_counts": []
+            }
+          },
+          {
+            "factions": [
+              {
+                "alive": true,
+                "is_human": true,
+                "native_slot": 1
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 2
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 3
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 4
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 5
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 6
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 7
+              }
+            ],
+            "gaian_cities": [
+              {
+                "current_project": -69,
+                "doctor_codes": [],
+                "facilities": [
+                  1,
+                  3,
+                  24
+                ],
+                "minerals": 0,
+                "native_slot": 0,
+                "nutrients": 10,
+                "owner_slot": 1,
+                "population": 8,
+                "specialists": 0,
+                "tile_xy": [
+                  19,
+                  67
+                ],
+                "worked_mask": 511,
+                "workers": 8
+              },
+              {
+                "current_project": 65,
+                "doctor_codes": [
+                  1
+                ],
+                "facilities": [],
+                "minerals": 1,
+                "native_slot": 6,
+                "nutrients": 46,
+                "owner_slot": 1,
+                "population": 7,
+                "specialists": 1,
+                "tile_xy": [
+                  13,
+                  67
+                ],
+                "worked_mask": 239,
+                "workers": 6
+              }
+            ],
+            "gaian_credits": 257,
+            "gaian_units": [
+              {
+                "count": 1,
+                "design_id": 1,
+                "owner_slot": 1,
+                "tile_xy": [
+                  17,
+                  67
+                ]
+              },
+              {
+                "count": 1,
+                "design_id": 2,
+                "owner_slot": 1,
+                "tile_xy": [
+                  19,
+                  67
+                ]
+              },
+              {
+                "count": 2,
+                "design_id": 65,
+                "owner_slot": 1,
+                "tile_xy": [
+                  13,
+                  67
+                ]
+              },
+              {
+                "count": 2,
+                "design_id": 67,
+                "owner_slot": 1,
+                "tile_xy": [
+                  19,
+                  67
+                ]
+              },
+              {
+                "count": 1,
+                "design_id": 67,
+                "owner_slot": 1,
+                "tile_xy": [
+                  23,
+                  67
+                ]
+              },
+              {
+                "count": 1,
+                "design_id": 127,
+                "owner_slot": 1,
+                "tile_xy": [
+                  17,
+                  67
+                ]
+              }
+            ],
+            "id": "doctor-selected",
+            "input": {
+              "click_viewport_point": [
+                360,
+                449
+              ],
+              "control": "ok"
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    396,
+                    311,
+                    620,
+                    321
+                  ],
+                  "id": "title",
+                  "label": "SELECT A JOB FOR THIS CITIZEN",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    212,
+                    339,
+                    809,
+                    359
+                  ],
+                  "id": "worker",
+                  "label": "WORKER",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    215,
+                    343,
+                    264,
+                    355
+                  ],
+                  "id": "worker-label",
+                  "label": "WORKER",
+                  "measurement": "glyph-pixels",
+                  "parent": "worker",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    212,
+                    361,
+                    809,
+                    381
+                  ],
+                  "id": "technician",
+                  "label": "TECHNICIAN",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    215,
+                    365,
+                    287,
+                    377
+                  ],
+                  "id": "technician-label",
+                  "label": "TECHNICIAN",
+                  "measurement": "glyph-pixels",
+                  "parent": "technician",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    212,
+                    383,
+                    809,
+                    403
+                  ],
+                  "id": "doctor",
+                  "label": "DOCTOR",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    216,
+                    387,
+                    260,
+                    399
+                  ],
+                  "id": "doctor-label",
+                  "label": "DOCTOR",
+                  "measurement": "glyph-pixels",
+                  "parent": "doctor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    212,
+                    405,
+                    809,
+                    425
+                  ],
+                  "id": "librarian",
+                  "label": "LIBRARIAN",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    214,
+                    403,
+                    302,
+                    419
+                  ],
+                  "id": "librarian-label",
+                  "label": "LIBRARIAN",
+                  "measurement": "glyph-pixels",
+                  "parent": "librarian",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    745,
+                    387,
+                    807,
+                    399
+                  ],
+                  "id": "doctor-effect",
+                  "label": "+2 PSYCH",
+                  "measurement": "glyph-pixels",
+                  "parent": "doctor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    213,
+                    441,
+                    508,
+                    461
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    351,
+                    445,
+                    370,
+                    457
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    514,
+                    441,
+                    809,
+                    461
+                  ],
+                  "id": "cancel",
+                  "label": "CANCEL",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    633,
+                    445,
+                    690,
+                    457
+                  ],
+                  "id": "cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cancel",
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 1,
+            "native_turn": 633,
+            "watched_tile": {
+              "tile_xy": [
+                5,
+                29
+              ],
+              "unit_counts": []
+            }
+          },
+          {
+            "factions": [
+              {
+                "alive": true,
+                "is_human": true,
+                "native_slot": 1
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 2
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 3
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 4
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 5
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 6
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 7
+              }
+            ],
+            "gaian_cities": [
+              {
+                "current_project": -69,
+                "doctor_codes": [
+                  1
+                ],
+                "facilities": [
+                  1,
+                  3,
+                  24
+                ],
+                "minerals": 0,
+                "native_slot": 0,
+                "nutrients": 10,
+                "owner_slot": 1,
+                "population": 8,
+                "specialists": 1,
+                "tile_xy": [
+                  19,
+                  67
+                ],
+                "worked_mask": 255,
+                "workers": 7
+              },
+              {
+                "current_project": 65,
+                "doctor_codes": [
+                  1
+                ],
+                "facilities": [],
+                "minerals": 1,
+                "native_slot": 6,
+                "nutrients": 46,
+                "owner_slot": 1,
+                "population": 7,
+                "specialists": 1,
+                "tile_xy": [
+                  13,
+                  67
+                ],
+                "worked_mask": 239,
+                "workers": 6
+              }
+            ],
+            "gaian_credits": 257,
+            "gaian_units": [
+              {
+                "count": 1,
+                "design_id": 1,
+                "owner_slot": 1,
+                "tile_xy": [
+                  17,
+                  67
+                ]
+              },
+              {
+                "count": 1,
+                "design_id": 2,
+                "owner_slot": 1,
+                "tile_xy": [
+                  19,
+                  67
+                ]
+              },
+              {
+                "count": 2,
+                "design_id": 65,
+                "owner_slot": 1,
+                "tile_xy": [
+                  13,
+                  67
+                ]
+              },
+              {
+                "count": 2,
+                "design_id": 67,
+                "owner_slot": 1,
+                "tile_xy": [
+                  19,
+                  67
+                ]
+              },
+              {
+                "count": 1,
+                "design_id": 67,
+                "owner_slot": 1,
+                "tile_xy": [
+                  23,
+                  67
+                ]
+              },
+              {
+                "count": 1,
+                "design_id": 127,
+                "owner_slot": 1,
+                "tile_xy": [
+                  17,
+                  67
+                ]
+              }
+            ],
+            "id": "doctor-confirmed",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    401,
+                    590,
+                    623,
+                    614
+                  ],
+                  "id": "title",
+                  "label": "GAIA\u2019S LANDING",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    139,
+                    714,
+                    237,
+                    734
+                  ],
+                  "id": "change",
+                  "label": "CHANGE",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    159,
+                    719,
+                    216,
+                    729
+                  ],
+                  "id": "change-label",
+                  "label": "CHANGE",
+                  "measurement": "glyph-pixels",
+                  "parent": "change",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    139,
+                    736,
+                    237,
+                    756
+                  ],
+                  "id": "hurry",
+                  "label": "HURRY",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    164,
+                    741,
+                    212,
+                    751
+                  ],
+                  "id": "hurry-label",
+                  "label": "HURRY",
+                  "measurement": "glyph-pixels",
+                  "parent": "hurry",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    720,
+                    126,
+                    794,
+                    137
+                  ],
+                  "id": "headquarters",
+                  "label": "HEADQUARTERS",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    720,
+                    140,
+                    808,
+                    151
+                  ],
+                  "id": "recycling-tanks",
+                  "label": "RECYCLING TANKS",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    720,
+                    154,
+                    794,
+                    165
+                  ],
+                  "id": "hab-complex-installed",
+                  "label": "HAB COMPLEX",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    36,
+                    643,
+                    101,
+                    652
+                  ],
+                  "id": "current-project-label",
+                  "label": "STOCKPILE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 0,
+            "native_turn": 633,
+            "watched_tile": {
+              "tile_xy": [
+                5,
+                29
+              ],
+              "unit_counts": []
+            }
+          },
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                8,
+                54
+              ],
+              "zoom_factor": 0
+            },
+            "factions": [
+              {
+                "alive": true,
+                "is_human": true,
+                "native_slot": 1
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 2
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 3
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 4
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 5
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 6
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 7
+              }
+            ],
+            "gaian_cities": [
+              {
+                "current_project": -69,
+                "doctor_codes": [
+                  1
+                ],
+                "facilities": [
+                  1,
+                  3,
+                  24
+                ],
+                "minerals": 0,
+                "native_slot": 0,
+                "nutrients": 10,
+                "owner_slot": 1,
+                "population": 8,
+                "specialists": 1,
+                "tile_xy": [
+                  19,
+                  67
+                ],
+                "worked_mask": 255,
+                "workers": 7
+              },
+              {
+                "current_project": 65,
+                "doctor_codes": [
+                  1
+                ],
+                "facilities": [],
+                "minerals": 1,
+                "native_slot": 6,
+                "nutrients": 52,
+                "owner_slot": 1,
+                "population": 7,
+                "specialists": 1,
+                "tile_xy": [
+                  13,
+                  67
+                ],
+                "worked_mask": 239,
+                "workers": 6
+              }
+            ],
+            "gaian_credits": 257,
+            "gaian_units": [
+              {
+                "count": 1,
+                "design_id": 1,
+                "owner_slot": 1,
+                "tile_xy": [
+                  17,
+                  67
+                ]
+              },
+              {
+                "count": 1,
+                "design_id": 2,
+                "owner_slot": 1,
+                "tile_xy": [
+                  19,
+                  67
+                ]
+              },
+              {
+                "count": 2,
+                "design_id": 65,
+                "owner_slot": 1,
+                "tile_xy": [
+                  13,
+                  67
+                ]
+              },
+              {
+                "count": 2,
+                "design_id": 67,
+                "owner_slot": 1,
+                "tile_xy": [
+                  19,
+                  67
+                ]
+              },
+              {
+                "count": 1,
+                "design_id": 67,
+                "owner_slot": 1,
+                "tile_xy": [
+                  23,
+                  67
+                ]
+              },
+              {
+                "count": 1,
+                "design_id": 127,
+                "owner_slot": 1,
+                "tile_xy": [
+                  17,
+                  67
+                ]
+              }
+            ],
+            "id": "doctor-return-map",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2733",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 0,
+            "native_turn": 633,
+            "watched_tile": {
+              "tile_xy": [
+                5,
+                29
+              ],
+              "unit_counts": []
+            }
+          },
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                12,
+                46
+              ],
+              "top_left_tile_xy": [
+                1,
+                33
+              ],
+              "zoom_factor": 0
+            },
+            "factions": [
+              {
+                "alive": true,
+                "is_human": true,
+                "native_slot": 1
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 2
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 3
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 4
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 5
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 6
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 7
+              }
+            ],
+            "gaian_cities": [
+              {
+                "current_project": -69,
+                "doctor_codes": [
+                  1
+                ],
+                "facilities": [
+                  1,
+                  3,
+                  24
+                ],
+                "minerals": 0,
+                "native_slot": 0,
+                "nutrients": 17,
+                "owner_slot": 1,
+                "population": 8,
+                "specialists": 1,
+                "tile_xy": [
+                  19,
+                  67
+                ],
+                "worked_mask": 255,
+                "workers": 7
+              },
+              {
+                "current_project": 65,
+                "doctor_codes": [
+                  1
+                ],
+                "facilities": [],
+                "minerals": 1,
+                "native_slot": 6,
+                "nutrients": 58,
+                "owner_slot": 1,
+                "population": 7,
+                "specialists": 1,
+                "tile_xy": [
+                  13,
+                  67
+                ],
+                "worked_mask": 239,
+                "workers": 6
+              }
+            ],
+            "gaian_credits": 258,
+            "gaian_units": [
+              {
+                "count": 1,
+                "design_id": 1,
+                "owner_slot": 1,
+                "tile_xy": [
+                  17,
+                  67
+                ]
+              },
+              {
+                "count": 1,
+                "design_id": 2,
+                "owner_slot": 1,
+                "tile_xy": [
+                  19,
+                  67
+                ]
+              },
+              {
+                "count": 2,
+                "design_id": 65,
+                "owner_slot": 1,
+                "tile_xy": [
+                  13,
+                  67
+                ]
+              },
+              {
+                "count": 2,
+                "design_id": 67,
+                "owner_slot": 1,
+                "tile_xy": [
+                  19,
+                  67
+                ]
+              },
+              {
+                "count": 1,
+                "design_id": 67,
+                "owner_slot": 1,
+                "tile_xy": [
+                  23,
+                  67
+                ]
+              },
+              {
+                "count": 1,
+                "design_id": 127,
+                "owner_slot": 1,
+                "tile_xy": [
+                  17,
+                  67
+                ]
+              }
+            ],
+            "id": "MY2734",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    890,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2734",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    293,
+                    589,
+                    551,
+                    599
+                  ],
+                  "id": "riot-ended",
+                  "label": "THE DRONE RIOTS AT GAIA'S LANDING HAVE ENDED.",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 0,
+            "native_turn": 634,
+            "watched_tile": {
+              "tile_xy": [
+                5,
+                29
+              ],
+              "unit_counts": []
+            }
+          },
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                12,
+                46
+              ],
+              "top_left_tile_xy": [
+                1,
+                33
+              ],
+              "zoom_factor": 0
+            },
+            "factions": [
+              {
+                "alive": true,
+                "is_human": true,
+                "native_slot": 1
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 2
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 3
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 4
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 5
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 6
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 7
+              }
+            ],
+            "gaian_cities": [
+              {
+                "current_project": -69,
+                "doctor_codes": [
+                  1
+                ],
+                "facilities": [
+                  1,
+                  3,
+                  24
+                ],
+                "minerals": 0,
+                "native_slot": 0,
+                "nutrients": 24,
+                "owner_slot": 1,
+                "population": 8,
+                "specialists": 1,
+                "tile_xy": [
+                  19,
+                  67
+                ],
+                "worked_mask": 255,
+                "workers": 7
+              },
+              {
+                "current_project": 65,
+                "doctor_codes": [
+                  1
+                ],
+                "facilities": [],
+                "minerals": 1,
+                "native_slot": 6,
+                "nutrients": 34,
+                "owner_slot": 1,
+                "population": 7,
+                "specialists": 1,
+                "tile_xy": [
+                  13,
+                  67
+                ],
+                "worked_mask": 239,
+                "workers": 6
+              }
+            ],
+            "gaian_credits": 259,
+            "gaian_units": [
+              {
+                "count": 1,
+                "design_id": 1,
+                "owner_slot": 1,
+                "tile_xy": [
+                  17,
+                  67
+                ]
+              },
+              {
+                "count": 1,
+                "design_id": 2,
+                "owner_slot": 1,
+                "tile_xy": [
+                  19,
+                  67
+                ]
+              },
+              {
+                "count": 2,
+                "design_id": 65,
+                "owner_slot": 1,
+                "tile_xy": [
+                  13,
+                  67
+                ]
+              },
+              {
+                "count": 2,
+                "design_id": 67,
+                "owner_slot": 1,
+                "tile_xy": [
+                  19,
+                  67
+                ]
+              },
+              {
+                "count": 1,
+                "design_id": 67,
+                "owner_slot": 1,
+                "tile_xy": [
+                  23,
+                  67
+                ]
+              },
+              {
+                "count": 1,
+                "design_id": 127,
+                "owner_slot": 1,
+                "tile_xy": [
+                  17,
+                  67
+                ]
+              }
+            ],
+            "id": "MY2735",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2735",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 0,
+            "native_turn": 635,
+            "watched_tile": {
+              "tile_xy": [
+                5,
+                29
+              ],
+              "unit_counts": []
+            }
+          },
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                13,
+                67
+              ],
+              "top_left_tile_xy": [
+                2,
+                54
+              ],
+              "zoom_factor": 0
+            },
+            "factions": [
+              {
+                "alive": true,
+                "is_human": true,
+                "native_slot": 1
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 2
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 3
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 4
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 5
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 6
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 7
+              }
+            ],
+            "gaian_cities": [
+              {
+                "current_project": -69,
+                "doctor_codes": [
+                  1
+                ],
+                "facilities": [
+                  1,
+                  3,
+                  24
+                ],
+                "minerals": 0,
+                "native_slot": 0,
+                "nutrients": 31,
+                "owner_slot": 1,
+                "population": 8,
+                "specialists": 1,
+                "tile_xy": [
+                  19,
+                  67
+                ],
+                "worked_mask": 255,
+                "workers": 7
+              },
+              {
+                "current_project": 65,
+                "doctor_codes": [
+                  1
+                ],
+                "facilities": [],
+                "minerals": 1,
+                "native_slot": 6,
+                "nutrients": 40,
+                "owner_slot": 1,
+                "population": 7,
+                "specialists": 1,
+                "tile_xy": [
+                  13,
+                  67
+                ],
+                "worked_mask": 239,
+                "workers": 6
+              }
+            ],
+            "gaian_credits": 260,
+            "gaian_units": [
+              {
+                "count": 1,
+                "design_id": 1,
+                "owner_slot": 1,
+                "tile_xy": [
+                  17,
+                  67
+                ]
+              },
+              {
+                "count": 1,
+                "design_id": 2,
+                "owner_slot": 1,
+                "tile_xy": [
+                  19,
+                  67
+                ]
+              },
+              {
+                "count": 2,
+                "design_id": 65,
+                "owner_slot": 1,
+                "tile_xy": [
+                  13,
+                  67
+                ]
+              },
+              {
+                "count": 2,
+                "design_id": 67,
+                "owner_slot": 1,
+                "tile_xy": [
+                  19,
+                  67
+                ]
+              },
+              {
+                "count": 1,
+                "design_id": 67,
+                "owner_slot": 1,
+                "tile_xy": [
+                  23,
+                  67
+                ]
+              },
+              {
+                "count": 1,
+                "design_id": 127,
+                "owner_slot": 1,
+                "tile_xy": [
+                  17,
+                  67
+                ]
+              }
+            ],
+            "id": "MY2736",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2736",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 0,
+            "native_turn": 636,
+            "watched_tile": {
+              "tile_xy": [
+                5,
+                29
+              ],
+              "unit_counts": []
+            }
+          },
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                12,
+                46
+              ],
+              "top_left_tile_xy": [
+                1,
+                33
+              ],
+              "zoom_factor": 0
+            },
+            "factions": [
+              {
+                "alive": true,
+                "is_human": true,
+                "native_slot": 1
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 2
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 3
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 4
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 5
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 6
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 7
+              }
+            ],
+            "gaian_cities": [
+              {
+                "current_project": -69,
+                "doctor_codes": [
+                  1
+                ],
+                "facilities": [
+                  1,
+                  3,
+                  24
+                ],
+                "minerals": 0,
+                "native_slot": 0,
+                "nutrients": 38,
+                "owner_slot": 1,
+                "population": 8,
+                "specialists": 1,
+                "tile_xy": [
+                  19,
+                  67
+                ],
+                "worked_mask": 255,
+                "workers": 7
+              },
+              {
+                "current_project": 65,
+                "doctor_codes": [
+                  1
+                ],
+                "facilities": [],
+                "minerals": 1,
+                "native_slot": 6,
+                "nutrients": 46,
+                "owner_slot": 1,
+                "population": 7,
+                "specialists": 1,
+                "tile_xy": [
+                  13,
+                  67
+                ],
+                "worked_mask": 239,
+                "workers": 6
+              }
+            ],
+            "gaian_credits": 261,
+            "gaian_units": [
+              {
+                "count": 1,
+                "design_id": 1,
+                "owner_slot": 1,
+                "tile_xy": [
+                  17,
+                  67
+                ]
+              },
+              {
+                "count": 1,
+                "design_id": 2,
+                "owner_slot": 1,
+                "tile_xy": [
+                  19,
+                  67
+                ]
+              },
+              {
+                "count": 2,
+                "design_id": 65,
+                "owner_slot": 1,
+                "tile_xy": [
+                  13,
+                  67
+                ]
+              },
+              {
+                "count": 2,
+                "design_id": 67,
+                "owner_slot": 1,
+                "tile_xy": [
+                  19,
+                  67
+                ]
+              },
+              {
+                "count": 1,
+                "design_id": 67,
+                "owner_slot": 1,
+                "tile_xy": [
+                  23,
+                  67
+                ]
+              },
+              {
+                "count": 1,
+                "design_id": 127,
+                "owner_slot": 1,
+                "tile_xy": [
+                  17,
+                  67
+                ]
+              }
+            ],
+            "id": "MY2737",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2737",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 0,
+            "native_turn": 637,
+            "watched_tile": {
+              "tile_xy": [
+                5,
+                29
+              ],
+              "unit_counts": []
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "26d232b08b3b17c56bd4f68a7b9e8d4f987df4ae149bb7fef53e295675113ae0",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "game.ai_late_riot_remedy.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "name": "smacx-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2",
+    "primary_seal": {
+      "name": "manifest.private.json",
+      "sha256": "fd6bea3aacb2f0820879c5468d52dfe1c4aa6e4614caeb19e26d28dc24a5c419"
+    },
+    "replay_source": {
+      "byte_count": 237292,
+      "name": "TRACE630.SAV",
+      "native_turn": 631,
+      "receipt_sha256": "c3c30222271022c9ad2621eacb0ae4e5e6038de576e412bc4e54fa19df779045",
+      "sha256": "7033b9e8a4d2d1826ee135cb6e2cccb389b42de0b71b70ed96360eeb9255ec68"
+    }
+  },
+  "repeat": 2,
+  "suite_sha256": "705380fce86761bdb038a139697d76e29287245124cbf8954c80a2e38b80afbb",
+  "version": 1
+}
