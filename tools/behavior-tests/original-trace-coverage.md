@@ -4848,6 +4848,28 @@ and the warning on another move attempt that turn.
 [Original Needlejet sortie movement limits](state_trace/design-workshop-nanocell-sortie-limit.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-nanocell-sortie-limit.json)
 
+The original Human Genome Project citizen effect adds 22 checkpoints.
+After completion, each of the three Spartan cities displays one new
+Talent and the Secret Projects Psych modifier. The observed Gaian city
+keeps its two Content portraits. The trace measures the original
+modifier, citizen rows, Base Locator and each city's native position.
+[Original Human Genome Project effect on citizens](ui/classic-genome-citizen-effect-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-genome-citizen-effect-viewport.json)
+
+The original Classic Drone Riot Details route adds six checkpoints.
+It locates all 27 Help rows, opening the tour on Sparta Command’s
+Resource tab. The trace measures five tutorial lines and their
+highlights, Continue and End Tour, then the return to the city and map.
+[Original compact Drone Riot Details](ui/classic-compact-drone-riot-help.md) ·
+[Original observations](ui/observations/smac-gog-classic-compact-drone-riot-help.json)
+
+The original Classic production-caption route adds seven checkpoints.
+Turning its Map Preferences option off removes the measured project
+captions for Bunker 118 and Ironholm while preserving the name glyphs
+for three cities. Turning it on restores the measured project paint.
+[Original compact production captions](ui/classic-compact-production-captions.md) ·
+[Original observations](ui/observations/smac-gog-classic-compact-production-captions.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
