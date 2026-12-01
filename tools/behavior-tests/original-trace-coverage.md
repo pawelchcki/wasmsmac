@@ -5484,6 +5484,12 @@ Its native route matches the uninterrupted campaign at the measured
 gameplay checkpoints.
 [Fresh Recon Speeder deployment](state_trace/recon-speeder-deployment-contract.md)
 
+Two fresh Turn 700 runs accept the separate paid field refit. The
+original debits 150 energy and changes exactly five standing Rovers
+to the new Recon Speeder design in place. The former Rover design
+slot is then reused by the original registry for a Fusion Needlejet.
+[Fresh paid Recon Speeder refits](state_trace/workshop-t700-paid-upgrade-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
