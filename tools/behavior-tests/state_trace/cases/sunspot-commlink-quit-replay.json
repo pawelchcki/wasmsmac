@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "citizen-gaian-my3031-commlink-escape-quit-cancel",
+      "algorithm": "game.sunspot_commlink_quit_replay.v1",
+      "input": {
+        "save": {
+          "name": "TRACE930.SAV",
+          "sha256": "78ecbdd985edcf58148820771f52ddc4490fa3d1848d2e01f3711b1979bc6045",
+          "byte_count": 244580,
+          "native_turn": 931,
+          "receipt_sha256": "607213167e92c8cc6934a88a1ab83624eee6a199d35b26994974af21b1d4acac"
+        },
+        "campaign": {
+          "source_sha256": "e372999aa1c884b152d8918722c6567108bc5b4ae923ac2bc6aec5107b2e662f",
+          "map_sha256": "8019d86073c0bc370b110dc19524c8a567a47d628ab4f734c08d5d70e60f1c29",
+          "seed": 1,
+          "viewport": [
+            1024,
+            768
+          ],
+          "width": 40,
+          "height": 80,
+          "session_sha256": "9640403d1475ff82f1a76a35454953b23857ed83894a7e723ea33addc8c48090"
+        },
+        "years": [
+          3031
+        ],
+        "source_seal": {
+          "name": "manifest.private.json",
+          "sha256": "0d9f0fd957305d4f9facca5b80bd997752f9fedbddf5af1ea4b889a4b80b0abb"
+        },
+        "source_at_save": {
+          "name": "my3031.private.json",
+          "sha256": "671034fa1d43fbbf0c9bb5997e005ce81c25dbd90845cfd85d22be979a2b7c22"
+        },
+        "uninterrupted_audit": {
+          "name": "campaign-my3023-original-sunspot-commlink-quit-cancellation-audit.private.json",
+          "sha256": "aaf141d94b2d94cd07bf3834b69a8dfdfc0f5d0092a35092041ada284144eef6"
+        },
+        "input_controls": {
+          "commlink": [
+            961,
+            539
+          ],
+          "cancel-default-no": [
+            510,
+            482
+          ]
+        }
+      }
+    }
+  ]
+}
