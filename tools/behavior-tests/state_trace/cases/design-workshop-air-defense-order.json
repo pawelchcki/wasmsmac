@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "name": "Original Automate Air Defense at Gaia's Landing",
+  "cases": [
+    {
+      "id": "workshop-air-defense-order-needlejet",
+      "algorithm": "reference.workshop_air_defense_order.v1",
+      "input": {
+        "fixture": {"reference_rng_seed": 1, "gaian_added_technologies": ["DocAir"], "home": [19, 67], "scout_destination": [21, 67]},
+        "workshop_controls": ["u", [350, 731], [727, 309], "Down", "Return", [295, 500]],
+        "aircraft_prototype": 64
+      }
+    },
+    {
+      "id": "workshop-air-defense-order-tactical",
+      "algorithm": "reference.workshop_air_defense_order.v1",
+      "input": {
+        "fixture": {"reference_rng_seed": 1, "gaian_added_technologies": ["DocAir"], "home": [19, 67], "scout_destination": [21, 67]},
+        "workshop_controls": ["u", [350, 731], [727, 309], "Down", "Return", [295, 500]],
+        "aircraft_prototype": 65
+      }
+    }
+  ]
+}
