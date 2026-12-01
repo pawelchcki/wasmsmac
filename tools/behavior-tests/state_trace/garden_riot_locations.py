@@ -82,9 +82,10 @@ def widgets(paint, path, metadata):
 
 
 def camera_points(camera, path, metadata):
+    tile_origin = "top_left_tile" if "top_left_tile" in camera else "origin_tile"
     for key, label, space in (
         ("target_tile", "Camera target tile", MAP_TILE),
-        ("top_left_tile", "Camera top left tile", MAP_TILE),
+        (tile_origin, "Camera top left tile", MAP_TILE),
         ("pixel_origin", "Camera pixel origin", CAMERA_PIXEL),
     ):
         yield dict(metadata, pointer=pointer((*path, key)), kind="point", space=space,

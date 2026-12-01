@@ -343,6 +343,37 @@ def project_readback_locations(project, stage_path, metadata, selected_project=N
                        actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
 
 
+def named_project_locations(project, stage_path, metadata):
+    label = project['original_catalogue_label']
+    installed = project['installed_at']
+    stem = (*stage_path, 'named_project_readback')
+    observed = [(installed['state'], (*stem, 'installed_at', 'state'), True)]
+    observed.extend((city, (*stem, 'all_queued_sites', i), False)
+                    for i, city in enumerate(project['all_queued_sites']))
+    for city, path, is_installed in observed:
+        detail = {'city_name': installed['name']} if is_installed else {}
+        yield dict(metadata, pointer=pointer(path), kind='point', space=MAP_TILE, fields=['x', 'y'],
+                   label=label if is_installed else f'{label} production', point=[city['x'], city['y']],
+                   project_id=project['original_catalogue_id'], installed=is_installed,
+                   production_project=city['project_id'], production_minerals=city['raw_minerals'],
+                   actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['runtime_id']}, **detail)
+
+
+def worked_city_locations(source, document, stage_lookup):
+    growth = document.get('audit', {}).get('growth', {})
+    for index, observed in enumerate(growth.get('worked_tiles', ())):
+        stage_path, stage = stage_lookup[observed['stage']]
+        metadata = stage_metadata(source, stage_path, stage)
+        city = observed['native_city']
+        for position, tile in enumerate(observed['worked']):
+            stem = ('audit', 'growth', 'worked_tiles', index, 'worked', position)
+            yield dict(metadata, pointer=pointer((*stem, 'tile')), kind='point', space=MAP_TILE,
+                       label='Worked city tile', point=tile['tile'], worked_tile_bit=tile['bit'],
+                       worked_base_slot=city['runtime_id'], owner_slot=city['owner'],
+                       terrain_pointer=pointer((*stem, 'terrain')),
+                       source_receipt_sha256=growth['worked_source_sha256'])
+
+
 def keyboard_movement_locations(source, document, stage_lookup):
     moves = document.get('movement_inputs', ())
     if not moves:
@@ -616,6 +647,9 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                         if facility_id := location.get('facility_id'):
                             indexed_facilities.add((location['actor']['native_slot'], facility_id))
                         yield location
+                if project := stage.get('named_project_readback'):
+                    yield from named_project_locations(
+                        project, stage_path, dict(metadata, source_receipt_sha256=stage['source']['named-project_sha256']))
                 if city := stage.get('city_witness'):
                     base = city['base']
                     for position, facility in enumerate(city['installed_facility_ids']):
@@ -628,6 +662,12 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                                                                            'installed_facility_ids', position)),
                                        actor={'kind': 'base', 'owner_slot': base['owner'],
                                               'native_slot': base['runtime_id']})
+                if tile := stage.get('newly_worked_tile'):
+                    stem = (*stage_path, 'newly_worked_tile')
+                    yield dict(metadata, pointer=pointer((*stem, 'tile')), kind='point', space=MAP_TILE,
+                               label='Newly worked city tile', point=tile['tile'], worked_tile_bit=tile['bit'],
+                               terrain_pointer=pointer((*stem, 'terrain')),
+                               source_receipt_sha256=stage['source']['worked_tiles_sha256'])
                 for field in ('intake_witness', 'dust_cloud'):
                     if intake := stage.get(field):
                         for position, city in enumerate(intake['city_stored_intakes']):
@@ -651,6 +691,7 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
         if 'point' in kinds:
             yield from environmental_change_locations(source, document, stage_lookup)
             yield from keyboard_movement_locations(source, document, stage_lookup)
+            yield from worked_city_locations(source, document, stage_lookup)
             linked_inputs = {link['index']: link for link in document.get('input_control_links', ())}
             transitions = {link['index']: link for link in document.get('transition_inputs', ())}
             for index, action in enumerate(document['original_inputs']):

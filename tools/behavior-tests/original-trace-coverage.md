@@ -5847,6 +5847,15 @@ replay. Commlink closes to the same map and year. The trace retains
 the actual hover, clicks, and measured highlighted row.
 [Fresh Yang Commlink hail](state_trace/t930-yang-commlink-hail-contract.md)
 
+The Turn 930 through Turn 940 archive records the original 252-credit
+Hab Complex payment, native completion, and growth from seven to eight
+at Children of Earth. It locates the newly worked tile at (38,38), all
+three original Hive mining launches, four Lab launches, and the original
+Nano Factory installation at The Colony. The report shows Hive Nessus
+Mining Stations rising from zero to three. All seven original faction
+slots retain their annual research and map observations.
+[Turn 940 campaign](state_trace/post-retirement-t940.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
