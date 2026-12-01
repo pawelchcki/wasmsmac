@@ -36,8 +36,9 @@ factions' sampled treasuries, actors and positions stay unchanged.
 The recording ends at the original MY3021 map after Cancel.
 
 Original 1024×768 painted and native geometry uses a top-left origin and
-exclusive right and bottom edges. Viewport projections and native tile
-coordinates are recorded separately. Private saves, frames and raw
+exclusive right and bottom edges. Twelve original mouse inputs retain
+their positions and source stages. Viewport projections and native tile
+coordinates retain their own spaces. Private saves, frames and raw
 original receipts stay outside the repository.
 
 ## Re-record

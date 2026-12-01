@@ -22,6 +22,7 @@ class OriginalLocationsTests(unittest.TestCase):
             ('workshop-t880-photon-funded-production', 7, '9772db38dc095d2ed577827ec7094307dab1e267b176aafc89f34e120e3ebde5'),
             ('workshop-t910-algorithmic-probe', 14, '8dc6ea0ae71344ee5e18aead8199de01ddce3ef171015d1b9b5599ab923aa221'),
             ('workshop-t910-algorithmic-funded-production', 7, 'a112f2c01e4653c7188379b0ab1bf4e91cd696ad5a1fbfb0f7f5f36749fe3e68'),
+            ('workshop-t920-photon-hovertank', 12, '0b9d30831032374243ee444f46d5c27c8dd69cf5ba1bd083b29740e2b6c12884'),
         ):
             source = f'state_trace/observations/smacx-gog-2.0-{name}.json'
             archive = read_json(ROOT / source)
@@ -41,7 +42,7 @@ class OriginalLocationsTests(unittest.TestCase):
         sources = {source for source, _ in expected}
         rows = [row for row in locations(ROOT, ('point',))
                 if row['source'] in sources and '/input/' in row['pointer']]
-        self.assertEqual(len(rows), 78)
+        self.assertEqual(len(rows), 90)
         self.assertEqual({(row['source'], row['pointer']): (
             row['checkpoint'], row['label'], row['point'], row['case'],
         ) for row in rows}, expected)

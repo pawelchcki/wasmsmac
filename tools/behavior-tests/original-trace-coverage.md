@@ -5806,6 +5806,13 @@ world state. The trace retains all eleven original clicks and 35
 satellite values before and after the attempt.
 [Fresh Orbital Attack refusal](state_trace/orbital-defense-zero-pod-replay-contract.md)
 
+Two fresh Turn 920 originals add Photon Wall to the existing Recon Tank
+recipe, creating Photon Evasive with the Hovertank chassis and a
+40-mineral prototype quote. The original Oak picker shows zero turns
+with 42 stock. The first pair records the two designs and twelve original
+clicks through the actual Cancel.
+[Fresh Photon Wall Hovertank offer](state_trace/workshop-t920-photon-hovertank-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
