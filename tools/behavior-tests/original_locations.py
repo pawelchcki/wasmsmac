@@ -141,7 +141,13 @@ FIXED_VIEWPORT_CONTRACTS = {
 }
 
 
-WORKSHOP_TRACE_CLICK_CONTRACTS = {'reference.workshop_cityless.v1', 'reference.workshop_plasma_probe.v1'}
+WORKSHOP_TRACE_CLICK_CONTRACTS = {
+    'reference.workshop_cityless.v1',
+    'reference.workshop_plasma_probe.v1',
+    'reference.workshop_t700_free_upgrade.v1',
+    'reference.workshop_t700_paid_upgrade.v1',
+    'reference.workshop_t700_needlejet_production.v1',
+}
 
 
 # This adapter checks every captured presentation frame before measuring it.

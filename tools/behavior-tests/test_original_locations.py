@@ -48,6 +48,56 @@ class OriginalLocationsTests(unittest.TestCase):
         self.assertIn(('production-focused', 'ok', [561, 515], 'workshop-plasma-probe-production'),
                       expected.values())
 
+    def test_t700_workshop_indexes_only_measured_input_points(self):
+        expected = {}
+        for suffix, input_indices, digest in (
+            ('free-upgrade', (3, 4, 5, 6, 7),
+             '89e325ab0d5797b135a5e473f9a48b945ee78d9fc6504bded1263f30a0789fba'),
+            ('paid-upgrade', (0, 1, 2, 3),
+             'ccb879cf2ea79d3eb2d90f3bd59d2bed5c07ee8061a087f2cf00a5b4e8636538'),
+            ('needlejet-production', (0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12),
+             '55c696755bdea5eb84e5f688769d9c15ee18019601090233e66ed9d16de33aa5'),
+        ):
+            name = f'workshop-t700-{suffix}'
+            source = f'state_trace/observations/smacx-gog-2.0-{name}.json'
+            archive = read_json(ROOT / source)
+            case = read_json(ROOT / f'state_trace/cases/{name}.json')
+            output, = validate_observations(archive, case).values()
+            self.assertEqual(archive['reference']['adapter_sha256'], digest)
+            self.assertEqual(archive['reference']['kind'], 'original-executable')
+            self.assertEqual(archive['repeat'], 2)
+            trace = output['trace']
+            self.assertEqual(tuple(index for index, stage in enumerate(trace)
+                                   if 'click_viewport_point' in stage.get('input', {})), input_indices)
+            expected[source] = {
+                f'/observations/0/output/trace/{index}/input/click_viewport_point': (
+                    trace[index]['id'], trace[index]['input']['control'], trace[index]['input']['click_viewport_point'],
+                ) for index in input_indices
+            }
+            if suffix == 'needlejet-production':
+                self.assertEqual(trace[3]['input'], {'control': 'base-locator', 'key': 'ctrl+b'})
+
+        rows = [row for row in locations(ROOT, ('point',)) if row['source'] in expected]
+        self.assertEqual(len(rows), len({(row['source'], row['pointer']) for row in rows}))
+        clicks = [row for row in rows if '/input/' in row['pointer']]
+        self.assertEqual(len(clicks), 21)
+        for source, pointers in expected.items():
+            found = {row['pointer']: (row['checkpoint'], row['label'], row['point'])
+                     for row in clicks if row['source'] == source}
+            self.assertEqual(found, pointers)
+        for row in clicks:
+            self.assertEqual((row['space'], row['viewport_size'], row['repeat']), (VIEWPORT_SPACE, [1024, 768], 2))
+            self.assertNotIn('actor', row)
+        measured = [(row['source'].rsplit('/', 1)[1], row['checkpoint'], row['label'], row['point']) for row in clicks]
+        self.assertIn(('smacx-gog-2.0-workshop-t700-free-upgrade.json', 'first-offer', 'no', [224, 372]), measured)
+        self.assertIn(('smacx-gog-2.0-workshop-t700-paid-upgrade.json', 'paid-offer', 'field-yes', [405, 451]), measured)
+        self.assertIn(('smacx-gog-2.0-workshop-t700-needlejet-production.json', 'catalogue-open',
+                       'option-1', [377, 119]), measured)
+        primary = next(row for row in rows if row['pointer'].endswith('/yes_to_all_viewport_point'))
+        self.assertEqual((primary['space'], primary['point']), (VIEWPORT_SPACE, [224, 394]))
+        self.assertTrue(any(row['space'] == MAP_TILE and row.get('actor') for row in rows))
+        self.assertTrue(any(row['space'] == CAMERA_PIXEL for row in rows))
+
     def test_native_local_tiles_worked_tiles_and_painted_readouts_are_locatable(self):
         case = 'workshop-armored-sea-former-height-refusal-and-lower'
         entries = [row for row in locations(ROOT, ('point',))

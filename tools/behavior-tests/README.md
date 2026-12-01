@@ -33,10 +33,14 @@ origin, local and unqualified original locations retain their own spaces.
 Repeated elements at different checkpoints appear as separate records. See
 the coverage ledger for behavior and location gaps.
 
-The original cityless Workshop and Plasma Probe traces expose 22 recorded
-clicks from `trace[*].input.click_viewport_point`. The point label is the
-recorded control ID and the checkpoint is the stage where the input was
-issued. The coverage ledger lists scenario families to trace next.
+The original cityless Workshop, Plasma Probe and TRACE700 Workshop traces
+expose explicit clicks from `trace[*].input.click_viewport_point`. The point
+label is the recorded control ID and the checkpoint is the stage where the
+input was issued. TRACE700 contributes 5 free-refusal, 4 paid-refit and
+12 Laser Needlejet production clicks. Opening Base Locator via Ctrl+B,
+earlier advances without click receipts and other steps without a recorded
+point have no added viewport input location. Existing contract-specific
+pointers retain their own routes and coordinate spaces.
 
 Eight recorded Load Map source-control profiles now match the bounded
 [first-city native production projection](ui/startup-production-transfer.md):
