@@ -37,6 +37,7 @@ GAIAN_RELOCATION_ACTIONS = {
     },
 }
 PACT_BREAK_SOURCE = Path('state_trace/pact-break-campaign-observations/citizen-gaian-my2738-pact-break.json')
+DATALINKS_CAPTURE_SOURCE = Path('state_trace/datalinks-capture-campaign-observations/citizen-gaian-my2746-datalinks-and-capture.json')
 TRADE_CHECKPOINT = 'barter-confirmed-and-treaty-offered'
 
 
@@ -66,6 +67,8 @@ def stage_locations(source, document, path, stage, kinds):
         viewport = document['coordinates']['viewport_size']
         for index, control in enumerate(stage['paint']):
             state = {'element_state': {'selected': control['selected']}} if 'selected' in control else {}
+            if crop_hash := control.get('crop_rgb_sha256'):
+                state.update(crop_rgb_sha256=crop_hash, measurement_frame_sha256=stage['source']['paint_frame_sha256'])
             yield rectangle(metadata, (*path, 'paint', index, 'bounds'), control['label'], control['bounds'],
                             viewport_size=viewport, **state)
 
@@ -374,13 +377,16 @@ def asteroid_campaign_locations(directory, kinds=('rectangle',)):
 
 
 def acknowledged_campaign_locations(directory, kinds=('rectangle',)):
-    for source in (COMMAND_NEXUS_SOURCE, PERIHELION_SOURCE):
+    for source in (COMMAND_NEXUS_SOURCE, PERIHELION_SOURCE, DATALINKS_CAPTURE_SOURCE):
         if not (directory / source).is_file():
             continue
         document = route_document(directory / source, 'provenance')
+        columns = {key: index for index, key in enumerate(document.get('tile_columns', ()))}
         for index, stage in enumerate(document['route']):
             path = ('route', index)
             yield from stage_locations(source, document, path, stage, kinds)
+            if 'point' in kinds and 'scoped_tiles' in stage:
+                yield from stage_tile_locations(source, path, stage, 'scoped_tiles', columns)
             if 'point' in kinds and (action := stage['original_acknowledgment']):
                 metadata = stage_metadata(source, path, stage)
                 yield dict(metadata, pointer=pointer((*path, 'original_acknowledgment', 'point')), kind='point',
