@@ -300,7 +300,7 @@ jobs:
           test_workshop_probe_campaign_record test_new_jerusalem_campaign_record
           test_classic_compact_landmark_save_load_pilot test_colony_founding_audio_measurement
           test_ai_believer_reload_reference test_classic_compact_map_messages_pilot
-          test_ai_late_campaign_replay_reference -v
+          test_ai_late_campaign_replay_reference test_classic_compact_message_actions_pilot -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v

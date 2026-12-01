@@ -5077,6 +5077,15 @@ variation in other late native actor and research states.
 [Original late-campaign replay](state_trace/ai-late-campaign-replay-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-late-campaign-replay.json)
 
+Two original Compact Classic message action routes add five new checkpoints
+and recheck the accepted popup prefix. Erase Message clears the notice in
+place. Zoom and Erase opens Bunker 118’s Resource tab, then the original OK
+returns to the map. Selecting M again leaves the notice erased in both cases.
+The original world and camera remain at the measured locations, including all
+1,152 native terrain cells in the matched census.
+[Original Classic message actions](ui/classic-compact-message-actions-pilot.md) ·
+[Original observations](ui/observations/smac-gog-classic-compact-message-actions.json)
+
 ## Consecutive original campaign
 
 The recorded original Alien Crossfire campaign covers 71 settled mission
