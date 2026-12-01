@@ -3,9 +3,8 @@
 The extractor is scoped to 15 stages, all 11 settled maps MY2851–MY2861,
 22 settled HUD glyphs and both Save Game receipts. It retains all seven
 faction slots, two living factions and the same 46 native city sites.
-The intended immutable archive is
-`state_trace/post-retirement-campaign-observations/citizen-gaian-my2861.json`.
-Its SHA-256 and exact distinct-world count are pending owner extraction.
+The [normalized archive](post-retirement-campaign-observations/citizen-gaian-my2861.json)
+contains 12 distinct native worlds and 40 measured rectangles.
 
 ## Original research choice
 
@@ -66,7 +65,6 @@ The normalized archive covers 15 stages, 12 distinct native worlds,
 and 40 measured rectangles. Use
 `--expected-sha256 d8911b23e594497a99efbe61390f51a320a28ca131fbdd1fd893af0958f74089`
 to check a fresh reproduction.
-The full archive test runs once the owner adds the JSON.
 
 ```sh
 python3 -B -m unittest test_post_retirement_t760 test_original_campaign_verify
