@@ -5036,6 +5036,16 @@ one continuous original campaign and has a separate observation count.
 [Consecutive original campaign](state_trace/original-campaign-longitudinal.md) ·
 [Original observations](state_trace/original-campaign-observations/citizen-gaian-farm-turn-070.json)
 
+The same consecutive original campaign extends through 280 completed turns
+and MY2381, retaining the first 71 normalized world checkpoints exactly.
+The archive has 281 settled worlds and 29 Save Game receipts, including
+all seven living factions, research and queues, map positions and measured
+HUD paint. An observed Believer city alternates the current build project
+and specialist allocation over five mission years. The record carries the
+settled values and does not infer a dependency between the decisions.
+[Extended original campaign](state_trace/original-campaign-longitudinal.md) ·
+[Original observations](state_trace/original-campaign-observations/citizen-gaian-farm-turn-280.json)
+
 The original Garden of Paradise riot and Doctor assignment adds 13
 primary campaign observations and five from a fresh Save Game continuation.
 The original Doctor adds two Psych. The next settled year paints the end

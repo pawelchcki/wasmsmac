@@ -28,6 +28,34 @@ The human selected Applied Physics, Doctrine: Mobility, Industrial Base, Social 
 
 From a checkout with no original assets, run `python3 tools/behavior-tests/state_trace/original_campaign_extract.py validate tools/behavior-tests/state_trace/original-campaign-observations/citizen-gaian-farm-turn-070.json`. The validator checks the pinned recorder, scenario provenance, native year and action order, faction and entity layout, project and research attribution, registry references and Save Game receipt order. Running extraction again from the same raw observations checks projection reproducibility. Independent original playthroughs remain open.
 
+## The first 280 completed turns
+
+The [extended normalized record](original-campaign-observations/citizen-gaian-farm-turn-280.json)
+contains all 281 settled worlds from MY2101 through MY2381 and the original
+opening save plus 28 ten-turn Save Game receipts. Its SHA-256 is
+`072c2ee05739d7ed862cd431161d1c931e39fa16a640aa85da970802a7998415`.
+Independent projection from the same raw captures reproduced the file
+byte for byte and verified the original 71 early world checkpoints and
+eight receipts exactly. All 281 frames have measured Mission Year and
+Turn Complete paint. At MY2381, seven factions, eight cities and 47 units
+are present. The suite validates fixture provenance and complete actors,
+city queues, research, terrain hashes and measured actor and HUD locations.
+
+New Jerusalem, Believer city slot 5 at `(9,13)`, remains at population seven
+from MY2377 through MY2381. Its original selected project alternates
+Research Hospital and Hab Complex. Its workforce alternates six and seven,
+with one Doctor when there are six workers. Stored minerals are 27, 27, 34,
+34 and 41. These are settled original values. The native decision order and
+causal relation between projects and workforce were outside this record.
+
+A [fresh original Load record](original-campaign-reload-observations/citizen-gaian-farm-reload-280.json)
+starts at native turn 1 then restores native turn 281. The original shows the
+MY2381 summary and retains the saved world, queues, prototypes, native tiles,
+entity positions and relationships. The last-dialog peer changes from 7 to 0.
+The normalized receipt includes the measured Load and summary controls with
+separate original viewport frame hashes. Its raw private receipt SHA-256 is
+`442b83bee94628a5e72c1ee8664c13a604423f6fa284ef294d830290bcebec4b`.
+
 ## Looking up locations
 
 Use the location catalogue to look up original native tiles, viewport bounds,
@@ -38,4 +66,12 @@ the original local and subtree visibility flags where recorded.
 ```sh
 python3 tools/behavior-tests/original_locations.py --campaigns --checkpoint MY2156 --owner-slot 1 --match 'Recon Rover'
 python3 tools/behavior-tests/original_locations.py --campaigns --checkpoint campaign-fifty-map --kind all
+```
+
+The extended archive carries the early checkpoints from the same original
+campaign. Filter by case to choose a single archive or its separate reload.
+
+```sh
+python3 tools/behavior-tests/original_locations.py --campaigns --case citizen-gaian-farm-turn-280 --checkpoint MY2381 --kind all
+python3 tools/behavior-tests/original_locations.py --campaigns --case citizen-gaian-farm-reload-280
 ```

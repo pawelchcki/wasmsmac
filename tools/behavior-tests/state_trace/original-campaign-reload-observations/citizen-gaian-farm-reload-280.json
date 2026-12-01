@@ -1,0 +1,163 @@
+{
+  "native_turn": 281,
+  "year": 2381,
+  "save_sha256": "91cb3e60b601564d783cc3eee091924a3134f6293201df036c2ff00dec06aa69",
+  "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+  "fresh_process": true,
+  "exact_native_fields": {
+    "turn": true,
+    "map": true,
+    "players": true,
+    "units": true,
+    "bases": true
+  },
+  "exact_extended_fields": {
+    "queues": true,
+    "prototype_registry": true,
+    "world_tiles": true,
+    "entity_locations": true,
+    "all_faction_diplomacy": false
+  },
+  "exact_diplomacy_fields": {
+    "modal": true,
+    "commlink": true,
+    "session": true,
+    "peer_slot": false,
+    "relationships": true
+  },
+  "dialog_peer_slot_before_after": [
+    7,
+    0
+  ],
+  "original_summary_year": "MISSION YEAR 2381",
+  "fresh_native_turn": 1,
+  "schema_version": 1,
+  "observation_mode": "fresh-save-replay",
+  "viewport_size": [
+    1024,
+    768
+  ],
+  "provenance": {
+    "receipt_sha256": "442b83bee94628a5e72c1ee8664c13a604423f6fa284ef294d830290bcebec4b",
+    "primary_checkpoint_sha256": "192fa556dac7497aa9f6b8dd81a54f19a449fa086029aac93f902c939ed31888",
+    "loaded_frame_sha256": "e0294cc95d6e95b8f8cda46e08f919db5e0a5b0a494f2fb7b5ea9c02d7530a8b"
+  },
+  "stages": [
+    {
+      "id": "load-file-selected",
+      "viewport_frame_sha256": "c068cbc3096d58801aedb686eb6c024ad4ee02ce7fbf3957d61b9a277ef279f5",
+      "controls": [
+        {
+          "id": "ok",
+          "role": "button",
+          "label": "OK",
+          "bounds": [
+            364,
+            502,
+            510,
+            522
+          ],
+          "measurement": "painted-control",
+          "parent": "visible-outline"
+        },
+        {
+          "id": "ok-label",
+          "role": "text",
+          "label": "OK",
+          "bounds": [
+            427,
+            508,
+            446,
+            518
+          ],
+          "measurement": "glyph-pixels",
+          "parent": "ok"
+        },
+        {
+          "id": "cancel",
+          "role": "button",
+          "label": "CANCEL",
+          "bounds": [
+            513,
+            502,
+            660,
+            522
+          ],
+          "measurement": "painted-control",
+          "parent": "visible-outline"
+        },
+        {
+          "id": "cancel-label",
+          "role": "text",
+          "label": "CANCEL",
+          "bounds": [
+            558,
+            508,
+            613,
+            518
+          ],
+          "measurement": "glyph-pixels",
+          "parent": "cancel"
+        }
+      ]
+    },
+    {
+      "id": "load-world-summary",
+      "viewport_frame_sha256": "731ed3bf39e9b6ec606bdbff44294ffbbf93cf60b3315cb2b81049c4bad4b4ca",
+      "controls": [
+        {
+          "id": "ok",
+          "role": "button",
+          "label": "OK",
+          "bounds": [
+            206,
+            459,
+            508,
+            479
+          ],
+          "measurement": "painted-control",
+          "parent": "visible-outline"
+        },
+        {
+          "id": "ok-label",
+          "role": "text",
+          "label": "OK",
+          "bounds": [
+            347,
+            463,
+            366,
+            475
+          ],
+          "measurement": "glyph-pixels",
+          "parent": "ok"
+        },
+        {
+          "id": "cancel",
+          "role": "button",
+          "label": "CANCEL",
+          "bounds": [
+            514,
+            459,
+            816,
+            479
+          ],
+          "measurement": "painted-control",
+          "parent": "visible-outline"
+        },
+        {
+          "id": "cancel-label",
+          "role": "text",
+          "label": "CANCEL",
+          "bounds": [
+            637,
+            463,
+            694,
+            475
+          ],
+          "measurement": "glyph-pixels",
+          "parent": "cancel"
+        }
+      ]
+    }
+  ]
+}

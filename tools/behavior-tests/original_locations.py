@@ -486,6 +486,19 @@ def campaign_locations(directory, kinds=('rectangle',)):
             path = ('human_measured_geometry', index, 'observed_elements')
             yield from campaign_geometry(measured['observed_elements'], path, measured['checkpoint'],
                                          viewport, metadata, kinds)
+    if 'rectangle' in kinds:
+        reload_directory = directory / 'state_trace' / 'original-campaign-reload-observations'
+        for source in sorted(reload_directory.glob('*.json')):
+            data = read_json(source)
+            executable, mode = data['executable_sha256'], data['observation_mode']
+            if executable not in ORIGINALS or data['schema_version'] != 1 or mode != 'fresh-save-replay':
+                continue
+            metadata = {'source': source.relative_to(directory).as_posix(), 'edition': ORIGINALS[executable],
+                        'executable_sha256': executable, 'case': source.stem, 'observation_mode': mode}
+            for index, stage in enumerate(data['stages']):
+                yield from campaign_geometry(stage['controls'], ('stages', index, 'controls'), stage['id'],
+                                             data['viewport_size'], dict(metadata, viewport_sha256=stage['viewport_frame_sha256']),
+                                             ('rectangle',))
     yield from garden_riot_locations(directory, kinds)
     yield from lal_organic_council_locations(directory, kinds)
     yield from lal_barter_campaign_locations(directory, kinds)
