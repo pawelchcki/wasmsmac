@@ -6099,6 +6099,15 @@ Cancel preserves the original post-queue state. The trace keeps all 13
 measured physical clicks and the original Oak map site.
 [Fresh Probability Sheath Apply and zero-reserve Hurry](state_trace/t980-probability-rover-apply-contract.md)
 
+Two fresh Turn 1000 originals load the exact post-Nanometallurgy original
+save and expose six eligible abilities for a Foil Transport draft. Repair
+Bay sets the original ability field and raises the displayed quote from
+24 to 32. Apply adds one original Repair Fusion Transport in vacant slot
+72 and preserves the other 183 designs. All eight physical clicks link
+to measured original controls, and the five focus changes have their
+own original rectangles.
+[Fresh Repair Bay Workshop eligibility and Apply](state_trace/t1000-repair-bay-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

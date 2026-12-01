@@ -53,6 +53,17 @@ class Trace1000RepairBayTests(unittest.TestCase):
         self.assertTrue(any(row['checkpoint'] == focus['id'] and row.get('bounds') == ok for row in index))
         self.assertTrue(any(row['checkpoint'] == 'workshop-closed' and row.get('point') == [4, 38] and
                             row['space'] == 'original-map-tile' for row in index))
+        pointers = {row['pointer']: row for row in index}
+        clicks = [row for row in index if row['pointer'].endswith('/click_viewport_point')]
+        expected = [stage['id'] for stage in self.points.values() if 'pointer_input' in stage]
+        self.assertEqual(len(clicks), 8)
+        self.assertEqual([row['checkpoint'] for row in clicks], expected)
+        for row in clicks:
+            control = pointers[row['control_pointer']]
+            self.assertEqual(control['checkpoint'], row['checkpoint'])
+            x, y = row['point']
+            left, top, right, bottom = control['bounds']
+            self.assertTrue(left <= x < right and top <= y < bottom)
 
     def test_contract_rejects_replaced_native_design(self):
         output = deepcopy(self.output)
