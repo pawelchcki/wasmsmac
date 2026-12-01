@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "citizen-gaian-farm-my2451-project-and-elimination-replay",
+      "algorithm": "game.ai_late_campaign_replay.v1",
+      "input": {
+        "save": {
+          "name": "TRACE350.SAV",
+          "byte_count": 222656,
+          "sha256": "389d096b7eec7b76d6e123c62294163428a8209b0cadc8a84223e949f8fa7255",
+          "receipt_sha256": "f871d72b4cdc8c4eb89c26ec80392578677a85a7b9e02f588bc198dafed8c8ef",
+          "native_turn": 351
+        },
+        "campaign": {
+          "session_sha256": "9640403d1475ff82f1a76a35454953b23857ed83894a7e723ea33addc8c48090",
+          "source_sha256": "e372999aa1c884b152d8918722c6567108bc5b4ae923ac2bc6aec5107b2e662f",
+          "map_sha256": "8019d86073c0bc370b110dc19524c8a567a47d628ab4f734c08d5d70e60f1c29",
+          "seed": 1,
+          "width": 40,
+          "height": 80,
+          "viewport": [
+            1024,
+            768
+          ]
+        },
+        "years": [
+          2451,
+          2452,
+          2453,
+          2454,
+          2455,
+          2456,
+          2457,
+          2458,
+          2459,
+          2460,
+          2461
+        ],
+        "primary_receipt_sha256": {
+          "2451": "8b20dc465152188eb5153ef0871fc63ffb0099a86055cb1a197682ec69e6453d",
+          "2452": "abdcf124737defd1d74452745ae42a56deebc5fc4aff5b7a1bc4151c17ad5f30",
+          "2453": "05a363c591e292b7bb1ee286e23d2bda98bb9f91eff96d29785093047a9cd998",
+          "2454": "a1014c20d78fcaed87390c70348d55cedba124599ffcd003f6ea5bc0f76dc20e",
+          "2455": "8c03a083b3921a592f178b4c49cf89df89672802401622a9d032ae8c6d002bf4",
+          "2456": "4d41c9cbfcba9d80995911364faf944b56e76c42a87c8e8fcd3b5e8e7bc65b19",
+          "2457": "c3d5a88efecc150b71a891d6eba0b20233a90f1f04c7e577c228d12e538d9e86",
+          "2458": "caf1766c306aeefaa93e53cb26b5883b5cd491862a266b14d2b6be06bbc7f30c",
+          "2459": "1a48eb421c3055fbc66e845393f2a5fa28a2e4a2ae2ebe766c3e076bc92608f6",
+          "2460": "0ffe49d53ad107b6f42bfd356d62b4eb5f4dca75df04a04758e03ba431e48fbb",
+          "2461": "b39e25ec0e8dd055652c1953dfee008aeeb5bb6d751e1829a66230c39b627f4e"
+        },
+        "primary_events": {
+          "weather-paradigm": {
+            "receipt": "campaign-my2457-lal-weather-authorization.private.json",
+            "sha256": "e6d088403a143495e75de53b379ad31e8dc1ac824b5ee8ba80a2dc441e85b54f"
+          },
+          "university-elimination": {
+            "receipt": "campaign-my2461-university-eradication.private.json",
+            "sha256": "2774afccfda48a7c4d530a69ecbadef8bda351cb43c73dcc6c1e40a1d006bc0e"
+          }
+        },
+        "research_goal": "POLYMORPHIC SOFTWARE"
+      }
+    }
+  ]
+}
