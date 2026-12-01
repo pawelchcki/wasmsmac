@@ -5456,6 +5456,12 @@ and the actual Fusion Power award, next research choice and new Speeder
 build. The Hive simultaneously begins an economic countdown, with both
 native headquarters and all seven stakes located in the original trace.
 [Turn 710 campaign](state_trace/post-retirement-t710.md)
+Two fresh Turn 690 runs match across the outbreak, Secret Project,
+Peacekeeper elimination, and communication restoration checkpoints.
+The Hive garrison at the captured Peacekeeper city differs from the
+uninterrupted original. Earlier fresh runs had different late production
+at House of Martyrs, retained in the private evidence.
+[Fresh Hive project and communications replays](state_trace/hive-hunter-seeker-communications-contract.md)
 
 ## Other gameplay and presentation domains
 
