@@ -17,6 +17,7 @@ class CrossfireDroneRiotStapleDenialTests(TestCase):
         record = read_json(archive)
         self.assertEqual(record['repeat'], 2)
         output, = validate_observations(record, suite).values()
+        self.assertEqual((output['space'], output['size']), ('viewport-pixels-top-left', [1024, 768]))
         contract.validate_output(output)
         trace = output['trace']
         self.assertEqual([(row['native']['world']['turn'], row['native']['modal_state']) for row in trace],
@@ -28,8 +29,8 @@ class CrossfireDroneRiotStapleDenialTests(TestCase):
         for index, identity, bounds in ((5, 'ok', [182, 422, 840, 442]),
                                         (7, 'tooltip', [683, 614, 780, 628]),
                                         (8, 'ok', [182, 454, 840, 474])):
-            object_, = [item for item in trace[index]['locations'] if item['id'] == identity]
-            self.assertEqual(object_['bounds'], bounds)
+            location, = [item for item in trace[index]['locations'] if item['id'] == identity]
+            self.assertEqual(location['bounds'], bounds)
         edited = deepcopy(output)
         edited['trace'][-1]['native']['world']['bases'][0]['raw_nutrients'] = 7
         with self.assertRaisesRegex(ProtocolError, 'Denial or dismissal changed the world census'):

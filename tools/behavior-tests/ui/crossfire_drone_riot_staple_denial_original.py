@@ -336,7 +336,7 @@ class Recorder:
         self.stage("staple-denied", lambda image: dialog_paint(image, self.ocr, "staple-denied"))
         self.click((510, 465))
         self.stage("denial-closed", self.psych)
-        return {"trace": self.trace}
+        return {"space": "viewport-pixels-top-left", "size": list(contract.SIZE), "trace": self.trace}
 
 
 def main():
