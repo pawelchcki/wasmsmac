@@ -194,7 +194,7 @@ def retirement_campaign_locations(directory, kinds=('rectangle',)):
         1443: ('last-ordinary', 'TURN COMPLETE'),
         1445: ('retirement', 'OK'),
         1446: ('score', 'CLOSE'),
-        1447: ('highest-score', 'CLOSE'),
+        1447: ('archives', 'CLOSE'),
         1448: ('replay-final', 'CLOSE'),
         1449: ('game-over-before-choice', 'WAIT, LEMME JUST PLAY A COUPLE MORE TURNS...'),
         1450: ('choose-wait', 'OK'),
