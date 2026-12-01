@@ -11,3 +11,9 @@ The initial original quote is 144 from a reserve of 119. Acknowledging the highl
 The Support panel immediately before birth paints `003 - 001 = +002`. The first postbirth opening retains the Support tab and paints `003 - 002 = +001`. The original mineral readback likewise changes surplus from two to one with the same intake fields. The portrait group adds a fourth unit and a second paid-support marker. These are native and painted results of the observed city lifecycle. The route stops before any Terraforming action, and it provides no experimental measurement of the Clean Reactor ability.
 
 Each accepted checkpoint preserves the complete native roster, actor locations, city queues and seven faction states alongside measured relevant original controls. Physical rectangles use top-left viewport pixels with exclusive right and bottom boundaries at `1024×768`. City/tile points use original map coordinates. A native slot can be reused after a unit leaves the table. Raw original saves, frames, duplicated installations and original runtime logs stay private. The public archive is produced by `compare.py record --repeat 2` with a fresh original process per run and exact normalized agreement.
+
+The asset-free location index lists 36 physical clicks at their original
+checkpoints and viewport coordinates. Each painted control click is
+inside its measured rectangle. The two Oak map clicks also match the
+original viewport projection of Oak. The journal separately records the
+Workshop and Base Locator keyboard actions.

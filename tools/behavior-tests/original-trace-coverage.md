@@ -5970,6 +5970,15 @@ orbital build sites, and the 12 measured turn and acknowledgment
 clicks.
 [Fresh Hive market through Load](state_trace/t960-market-load-contract.md)
 
+Two fresh Turn 950 originals design a Super Former, change Oak's
+active production, decline an unaffordable 144-credit Hurry quote,
+and pay the later 96-credit full quote after three ordinary turns.
+The original next turn produces the unit at Oak (4,38), native home
+slot 39. The city Support view advances from one to two paid support
+markers while mineral surplus drops from two to one. The trace keeps
+39 checkpoints and 36 original clicks, including both Oak map picks.
+[Fresh Super Former birth and support](state_trace/workshop-t950-super-former-stock-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

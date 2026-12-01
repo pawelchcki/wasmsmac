@@ -162,6 +162,7 @@ TRACE_CLICK_CONTRACTS = {
     'reference.workshop_t930_paradrop_artillery_presets.v1',
     'reference.workshop_t930_shard_battery_targeting.v1',
     'reference.workshop_t930_shard_battery_recovery.v1',
+    'reference.workshop_t950_super_former_stock.v1',
     'game.children_of_earth_aerospace_replay.v1',
     'game.ai_late_recycling_tanks.v1',
     'game.ai_late_hab_complex.v1',
@@ -432,7 +433,8 @@ def at_path(output, path):
 
 
 def actor_details(output, path):
-    actor_path = path[:-1] if path and path[-1] in ('position', 'xy') else path
+    projected_tile = len(path) >= 4 and path[-4] == 'entity_locations' and path[-1] == 'tile'
+    actor_path = path[:-1] if projected_tile or path and path[-1] in ('position', 'xy') else path
     if len(actor_path) < 2 or actor_path[-2] not in ACTOR_GROUPS:
         return None
     row = at_path(output, actor_path)
@@ -444,7 +446,7 @@ def actor_details(output, path):
     if type(owner) is not int:
         return None
     actor = {'kind': ACTOR_GROUPS[actor_path[-2]], 'owner_slot': owner}
-    slot = row.get('runtime_id', row.get('slot'))
+    slot = row.get('native_slot') if projected_tile else row.get('runtime_id', row.get('slot'))
     if type(slot) is int:
         actor['native_slot'] = slot
     if isinstance(row.get('id'), str):

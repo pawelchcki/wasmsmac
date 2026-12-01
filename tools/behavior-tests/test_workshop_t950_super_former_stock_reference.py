@@ -1,10 +1,11 @@
 """Check original TRACE950 Workshop production and city mineral support."""
 
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
 from compare import read_json, validate_observations
-from original_locations import MAP_TILE, UNSPECIFIED, VIEWPORT_SPACE, element_metadata, walk_geometry
+from original_locations import MAP_TILE, UNSPECIFIED, VIEWPORT_SPACE, element_metadata, locations, walk_geometry
 
 ROOT = Path(__file__).resolve().parent / 'state_trace'
 SLUG = 'workshop-t950-super-former-stock'
@@ -30,7 +31,8 @@ class WorkshopT950SuperFormerStockTests(unittest.TestCase):
     def setUpClass(cls):
         suite = read_json(ROOT / f'cases/{SLUG}.json')
         cls.case, = suite['cases']
-        cls.archive = read_json(ROOT / f'observations/smacx-gog-2.0-{SLUG}.json')
+        cls.path = ROOT / f'observations/smacx-gog-2.0-{SLUG}.json'
+        cls.archive = read_json(cls.path)
         cls.output = validate_observations(cls.archive, suite)[SLUG]
         cls.phases = {point['id']: point for point in cls.output['trace']}
 
@@ -125,11 +127,35 @@ class WorkshopT950SuperFormerStockTests(unittest.TestCase):
         self.assertEqual(elements(self.phases['postbirth-support'])['support']['bounds'], [448, 299, 576, 319])
         self.assertEqual(elements(self.phases['full-hurry-focused'])['hurry']['bounds'], [200, 289, 823, 480])
         self.assertEqual(elements(self.phases['chassis-picker'])['cell-0-0']['bounds'], [243, 172, 348, 263])
-        for name, point in self.phases.items():
-            action = point.get('input', {})
-            if 'click_viewport_point' in action and action['control'] != 'oak-map-site':
-                left, top, right, bottom = elements(point)[action['control']]['bounds']
-                x, y = action['click_viewport_point']
+        with TemporaryDirectory() as scratch:
+            directory = Path(scratch)
+            path = directory / 'state_trace/observations' / self.path.name
+            path.parent.mkdir(parents=True)
+            path.symlink_to(self.path.resolve())
+            rows = list(locations(directory, ('point',)))
+        indexed = [row for row in rows if row['pointer'].endswith('/input/click_viewport_point')]
+        birth = self.phases['super-birth']['world']
+        for domain, actor_kind in (('units', 'unit'), ('bases', 'base')):
+            indexed_actors = [row for row in rows if row['checkpoint'] == 'super-birth' and
+                              f'/world/entity_locations/{domain}/' in row['pointer']]
+            self.assertEqual([(row['actor'], row['point']) for row in indexed_actors], [(
+                {'kind': actor_kind, 'native_slot': actor['native_slot'], 'owner_slot': actor['owner']},
+                actor['tile']) for actor in birth['entity_locations'][domain]])
+        (new_unit,) = [row for row in rows if row['checkpoint'] == 'super-birth' and
+                       row['pointer'].endswith('/world/native/units/395')]
+        self.assertEqual((new_unit['point'], new_unit['actor']), ([4, 38], {
+            'kind': 'unit', 'native_slot': 395, 'owner_slot': 1, 'prototype_name': 'Super Formers',
+        }))
+        clicks = [(name, point['input']['control'], point['input']['click_viewport_point'])
+                  for name, point in self.phases.items() if 'click_viewport_point' in point.get('input', {})]
+        self.assertEqual(len(clicks), 36)
+        self.assertEqual([(row['checkpoint'], row['label'], row['point']) for row in indexed], clicks)
+        for name, control, (x, y) in clicks:
+            point = self.phases[name]
+            if control == 'oak-map-site':
+                self.assertEqual([x, y], point['oak_viewport_point'])
+            else:
+                left, top, right, bottom = elements(point)[control]['bounds']
                 self.assertTrue(left <= x < right and top <= y < bottom, name)
 
 
