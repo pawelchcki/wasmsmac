@@ -1,0 +1,1214 @@
+{
+  "captured_at": "2026-12-01T08:27:59.758547+00:00",
+  "observations": [
+    {
+      "case_sha256": "f89d7786c7cbbfa6e145cfb06034fa2395f31d1168f3624503ee515aa3b88cd6",
+      "id": "citizen-gaian-farm-my2501-planetary-transit-replay",
+      "output": {
+        "load": {
+          "fresh_native_turn": 1,
+          "requested_year": 2501,
+          "selector": {
+            "id": "load-selected",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    331,
+                    154,
+                    693,
+                    555
+                  ],
+                  "id": "selector",
+                  "label": "Load",
+                  "measurement": "painted-composite-difference",
+                  "parent": null,
+                  "role": "dialog"
+                },
+                {
+                  "bounds": [
+                    495,
+                    164,
+                    528,
+                    175
+                  ],
+                  "id": "selector-title",
+                  "label": "LOAD",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    359,
+                    230,
+                    664,
+                    246
+                  ],
+                  "id": "file-row",
+                  "label": "TRACE400.SAV",
+                  "measurement": "painted-highlight",
+                  "parent": "selector",
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    384,
+                    234,
+                    470,
+                    243
+                  ],
+                  "id": "filename",
+                  "label": "TRACE400.SAV",
+                  "measurement": "glyph-pixels",
+                  "parent": "file-row",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    364,
+                    502,
+                    510,
+                    522
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    427,
+                    508,
+                    446,
+                    518
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    513,
+                    502,
+                    660,
+                    522
+                  ],
+                  "id": "cancel",
+                  "label": "CANCEL",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    558,
+                    508,
+                    613,
+                    518
+                  ],
+                  "id": "cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cancel",
+                  "role": "text"
+                }
+              ]
+            }
+          },
+          "summary": {
+            "id": "load-summary",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    172,
+                    255,
+                    851,
+                    555
+                  ],
+                  "id": "dialog",
+                  "label": "DIFFICULTY LEVEL: CITIZEN",
+                  "measurement": "painted-composite-difference",
+                  "parent": null,
+                  "role": "dialog"
+                },
+                {
+                  "bounds": [
+                    195,
+                    255,
+                    828,
+                    531
+                  ],
+                  "id": "visible-outline",
+                  "label": "Visible outline",
+                  "measurement": "contiguous-visible-frame",
+                  "parent": "dialog",
+                  "role": "frame"
+                },
+                {
+                  "bounds": [
+                    199,
+                    259,
+                    824,
+                    283
+                  ],
+                  "id": "title-panel",
+                  "label": "Title panel",
+                  "measurement": "painted-frame",
+                  "parent": "visible-outline",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    414,
+                    266,
+                    602,
+                    276
+                  ],
+                  "id": "caption",
+                  "label": "DIFFICULTY LEVEL: CITIZEN",
+                  "measurement": "glyph-pixels",
+                  "parent": "title-panel",
+                  "role": "caption"
+                },
+                {
+                  "bounds": [
+                    200,
+                    287,
+                    331,
+                    444
+                  ],
+                  "id": "portrait",
+                  "label": "Leader portrait",
+                  "measurement": "painted-frame",
+                  "parent": "visible-outline",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    336,
+                    287,
+                    824,
+                    336
+                  ],
+                  "id": "summary-info",
+                  "label": "Loaded game details",
+                  "measurement": "painted-frame",
+                  "parent": "visible-outline",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    489,
+                    293,
+                    672,
+                    308
+                  ],
+                  "id": "leader-and-faction",
+                  "label": "LADY DEIRDRE OF THE GAIANS",
+                  "measurement": "glyph-pixels",
+                  "parent": "summary-info",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    517,
+                    313,
+                    640,
+                    325
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2501",
+                  "measurement": "glyph-pixels",
+                  "parent": "summary-info",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    206,
+                    459,
+                    508,
+                    479
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    347,
+                    463,
+                    366,
+                    475
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    514,
+                    459,
+                    816,
+                    479
+                  ],
+                  "id": "cancel",
+                  "label": "CANCEL",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    637,
+                    463,
+                    694,
+                    475
+                  ],
+                  "id": "cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cancel",
+                  "role": "text"
+                }
+              ]
+            }
+          }
+        },
+        "size": [
+          1024,
+          768
+        ],
+        "space": "viewport-pixels-top-left",
+        "trace": [
+          {
+            "city": {
+              "minerals": 220,
+              "native_slot": 6,
+              "owner_slot": 7,
+              "project": -77,
+              "project_name": "The Planetary Transit System",
+              "tile_xy": [
+                14,
+                60
+              ],
+              "waiting": []
+            },
+            "id": "MY2501",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2501",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal": 0,
+            "native_turn": 401,
+            "pending_toward": null,
+            "project_locations": {
+              "merchant": 6,
+              "transit": -1,
+              "weather": 6
+            }
+          },
+          {
+            "city": {
+              "minerals": 234,
+              "native_slot": 6,
+              "owner_slot": 7,
+              "project": -77,
+              "project_name": "The Planetary Transit System",
+              "tile_xy": [
+                14,
+                60
+              ],
+              "waiting": []
+            },
+            "id": "MY2502",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2502",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal": 0,
+            "native_turn": 402,
+            "pending_toward": null,
+            "project_locations": {
+              "merchant": 6,
+              "transit": -1,
+              "weather": 6
+            }
+          },
+          {
+            "city": {
+              "minerals": 248,
+              "native_slot": 6,
+              "owner_slot": 7,
+              "project": -77,
+              "project_name": "The Planetary Transit System",
+              "tile_xy": [
+                14,
+                60
+              ],
+              "waiting": []
+            },
+            "id": "MY2503",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2503",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal": 0,
+            "native_turn": 403,
+            "pending_toward": null,
+            "project_locations": {
+              "merchant": 6,
+              "transit": -1,
+              "weather": 6
+            }
+          },
+          {
+            "city": {
+              "minerals": 262,
+              "native_slot": 6,
+              "owner_slot": 7,
+              "project": -77,
+              "project_name": "The Planetary Transit System",
+              "tile_xy": [
+                14,
+                60
+              ],
+              "waiting": []
+            },
+            "id": "MY2504",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    890,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2504",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal": 0,
+            "native_turn": 404,
+            "pending_toward": null,
+            "project_locations": {
+              "merchant": 6,
+              "transit": -1,
+              "weather": 6
+            }
+          },
+          {
+            "city": {
+              "minerals": 276,
+              "native_slot": 6,
+              "owner_slot": 7,
+              "project": -77,
+              "project_name": "The Planetary Transit System",
+              "tile_xy": [
+                14,
+                60
+              ],
+              "waiting": []
+            },
+            "id": "MY2505",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2505",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal": 0,
+            "native_turn": 405,
+            "pending_toward": null,
+            "project_locations": {
+              "merchant": 6,
+              "transit": -1,
+              "weather": 6
+            }
+          },
+          {
+            "city": {
+              "minerals": 290,
+              "native_slot": 6,
+              "owner_slot": 7,
+              "project": -77,
+              "project_name": "The Planetary Transit System",
+              "tile_xy": [
+                14,
+                60
+              ],
+              "waiting": []
+            },
+            "id": "MY2506",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2506",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal": 0,
+            "native_turn": 406,
+            "pending_toward": null,
+            "project_locations": {
+              "merchant": 6,
+              "transit": -1,
+              "weather": 6
+            }
+          },
+          {
+            "city": {
+              "minerals": 306,
+              "native_slot": 6,
+              "owner_slot": 7,
+              "project": -77,
+              "project_name": "The Planetary Transit System",
+              "tile_xy": [
+                14,
+                60
+              ],
+              "waiting": []
+            },
+            "id": "MY2507",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2507",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal": 0,
+            "native_turn": 407,
+            "pending_toward": null,
+            "project_locations": {
+              "merchant": 6,
+              "transit": -1,
+              "weather": 6
+            }
+          },
+          {
+            "city": {
+              "minerals": 322,
+              "native_slot": 6,
+              "owner_slot": 7,
+              "project": -77,
+              "project_name": "The Planetary Transit System",
+              "tile_xy": [
+                14,
+                60
+              ],
+              "waiting": []
+            },
+            "id": "transit-nearing",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    454,
+                    266,
+                    569,
+                    276
+                  ],
+                  "id": "caption",
+                  "label": "SECURITY CHIEF",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    389,
+                    313,
+                    610,
+                    328
+                  ],
+                  "id": "message",
+                  "label": "IS NEARING A MAJOR BREAKTHROUGH!",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    388,
+                    293,
+                    831,
+                    308
+                  ],
+                  "id": "context",
+                  "label": "THE PEACEKEEPER SECRET PROJECT",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    182,
+                    422,
+                    840,
+                    442
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    501,
+                    426,
+                    520,
+                    438
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 1,
+            "native_turn": 407,
+            "pending_toward": 2508,
+            "project_locations": {
+              "merchant": 6,
+              "transit": -1,
+              "weather": 6
+            }
+          },
+          {
+            "city": {
+              "minerals": 322,
+              "native_slot": 6,
+              "owner_slot": 7,
+              "project": -77,
+              "project_name": "The Planetary Transit System",
+              "tile_xy": [
+                14,
+                60
+              ],
+              "waiting": []
+            },
+            "id": "MY2508",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2508",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal": 0,
+            "native_turn": 408,
+            "pending_toward": null,
+            "project_locations": {
+              "merchant": 6,
+              "transit": -1,
+              "weather": 6
+            }
+          },
+          {
+            "city": {
+              "minerals": 7,
+              "native_slot": 6,
+              "owner_slot": 7,
+              "project": -77,
+              "project_name": "The Planetary Transit System",
+              "tile_xy": [
+                14,
+                60
+              ],
+              "waiting": []
+            },
+            "id": "transit-completed",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    428,
+                    192,
+                    592,
+                    202
+                  ],
+                  "id": "caption",
+                  "label": "OPERATIONS DIRECTOR",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    389,
+                    439,
+                    819,
+                    454
+                  ],
+                  "id": "message",
+                  "label": "U.N. HEADQUARTERS (PEACEKEEPER) BUILDS THE PLANETARY TRANSIT",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    389,
+                    459,
+                    442,
+                    474
+                  ],
+                  "id": "message-continuation",
+                  "label": "SYSTEM.",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    388,
+                    219,
+                    843,
+                    408
+                  ],
+                  "id": "description",
+                  "label": "Project description",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    182,
+                    488,
+                    840,
+                    508
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    501,
+                    492,
+                    520,
+                    504
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 1,
+            "native_turn": 408,
+            "pending_toward": 2509,
+            "project_locations": {
+              "merchant": 6,
+              "transit": 6,
+              "weather": 6
+            }
+          },
+          {
+            "city": {
+              "minerals": 7,
+              "native_slot": 6,
+              "owner_slot": 7,
+              "project": 467,
+              "project_name": "Chaos Artillery",
+              "tile_xy": [
+                14,
+                60
+              ],
+              "waiting": []
+            },
+            "id": "MY2509",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2509",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal": 0,
+            "native_turn": 409,
+            "pending_toward": null,
+            "project_locations": {
+              "merchant": 6,
+              "transit": 6,
+              "weather": 6
+            }
+          },
+          {
+            "city": {
+              "minerals": 22,
+              "native_slot": 6,
+              "owner_slot": 7,
+              "project": 467,
+              "project_name": "Chaos Artillery",
+              "tile_xy": [
+                14,
+                60
+              ],
+              "waiting": []
+            },
+            "id": "perihelion",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    430,
+                    266,
+                    590,
+                    276
+                  ],
+                  "id": "caption",
+                  "label": "CHIEF PLANETOLOGIST",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    389,
+                    313,
+                    768,
+                    328
+                  ],
+                  "id": "message",
+                  "label": "NEXT 20 YEARS, WE EXPECT NATIVE LIFE ACTIVITY TO INCREASE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    389,
+                    293,
+                    817,
+                    308
+                  ],
+                  "id": "context",
+                  "label": "APPROACHING PERIHELION!",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    389,
+                    333,
+                    473,
+                    348
+                  ],
+                  "id": "message-continuation",
+                  "label": "DRAMATICALLY.",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    182,
+                    422,
+                    840,
+                    442
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    501,
+                    426,
+                    520,
+                    438
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 1,
+            "native_turn": 410,
+            "pending_toward": 2510,
+            "project_locations": {
+              "merchant": 6,
+              "transit": 6,
+              "weather": 6
+            }
+          },
+          {
+            "city": {
+              "minerals": 22,
+              "native_slot": 6,
+              "owner_slot": 7,
+              "project": 467,
+              "project_name": "Chaos Artillery",
+              "tile_xy": [
+                14,
+                60
+              ],
+              "waiting": []
+            },
+            "id": "MY2510",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    890,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2510",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal": 0,
+            "native_turn": 410,
+            "pending_toward": null,
+            "project_locations": {
+              "merchant": 6,
+              "transit": 6,
+              "weather": 6
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "8572cd37df7735dfec71b48b1ba2b06944e70f161052cbfe89062c5860d25c43",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "game.ai_planetary_transit_replay.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "name": "smacx-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2",
+    "replay_source": {
+      "byte_count": 224356,
+      "name": "TRACE400.SAV",
+      "native_turn": 401,
+      "receipt_sha256": "e5876586374fab64e4d7513bbc1c7402b0f3f1fd5fc8b9143954c028dbdf258e",
+      "sha256": "a5d278fc1d16495d641a3474fc124f7300ae76beae65f45f696f6fa3726c6b49"
+    },
+    "uninterrupted_source": {
+      "height": 80,
+      "map_sha256": "8019d86073c0bc370b110dc19524c8a567a47d628ab4f734c08d5d70e60f1c29",
+      "seed": 1,
+      "session_sha256": "9640403d1475ff82f1a76a35454953b23857ed83894a7e723ea33addc8c48090",
+      "source_sha256": "e372999aa1c884b152d8918722c6567108bc5b4ae923ac2bc6aec5107b2e662f",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 40
+    }
+  },
+  "repeat": 2,
+  "suite_sha256": "11542e5c6912e3cedd5c674468eb3fc9f12f6099f0ab49e6b12fffac1c84b373",
+  "version": 1
+}
