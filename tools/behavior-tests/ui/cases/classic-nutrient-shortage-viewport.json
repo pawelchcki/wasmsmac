@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "name": "Original Classic starvation and stored nutrient warning at 800×600",
+  "cases": [
+    {
+      "id": "classic-bunker-empty-nutrients-starvation-at-800-by-600",
+      "algorithm": "ui.classic_nutrient_shortage_viewport.v1",
+      "input": {"viewport": [800, 600], "population_increases": 5, "reserve_edit": null, "rng_seed": 2}
+    },
+    {
+      "id": "classic-bunker-stored-nutrients-low-warning-at-800-by-600",
+      "algorithm": "ui.classic_nutrient_shortage_viewport.v1",
+      "input": {"viewport": [800, 600], "population_increases": 5, "reserve_edit": 8, "rng_seed": 2}
+    }
+  ]
+}
