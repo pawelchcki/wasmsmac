@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from state_trace.garden_riot_locations import EXECUTABLE, MAP_TILE, actors, pointer, rectangle
+from state_trace.garden_riot_locations import EXECUTABLE, MAP_TILE, actors, camera_points, pointer, rectangle
 from ui.spatial import VIEWPORT_SPACE
 
 
@@ -66,7 +66,8 @@ def stage_locations(source, document, path, stage, kinds):
     if 'rectangle' in kinds:
         viewport = document['coordinates']['viewport_size']
         for index, control in enumerate(stage['paint']):
-            state = {'element_state': {'selected': control['selected']}} if 'selected' in control else {}
+            flags = {key: control[key] for key in ('selected', 'focused') if key in control}
+            state = {'element_state': flags} if flags else {}
             if crop_hash := control.get('crop_rgb_sha256'):
                 state.update(crop_rgb_sha256=crop_hash, measurement_frame_sha256=stage['source']['paint_frame_sha256'])
             yield rectangle(metadata, (*path, 'paint', index, 'bounds'), control['label'], control['bounds'],
@@ -290,6 +291,19 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
         1647: ('campaign-my2658-research-chooser', 'Doctrine: Loyalty'),
         1797: ('campaign-my2717-intellectual-integrity-breakthrough', 'OK'),
         1798: ('campaign-my2717-research-chooser', 'Cyberethics'),
+        1935: ('campaign-my2751-relocated-stack-activation', 'Activate stack'),
+        1936: ('campaign-my2751-relocated-stack-click', 'First Colony Pod'),
+        1937: ('campaign-my2751-relocated-pod-highlighted', 'OK'),
+        1939: ('campaign-my2751-defensive-resettlement-base-name', 'OK'),
+        1940: ('campaign-my2751-children-of-earth-founded', 'OK'),
+        1942: ('campaign-my2751-frontier-defense-picker', 'Perimeter Defense'),
+        1943: ('campaign-my2751-frontier-defense-highlighted', 'OK'),
+        1944: ('campaign-my2751-frontier-defense-project', 'Hurry'),
+        1945: ('campaign-my2751-frontier-defense-hurry-quote', 'Full payment'),
+        1946: ('campaign-my2751-frontier-defense-spend-highlighted', 'OK'),
+        1948: ('campaign-my2751-frontier-defense-before-turn', 'Turn Complete'),
+        1950: ('campaign-my2752-frontier-defense-completion', 'Zoom to Base Control'),
+        1951: ('campaign-my2752-frontier-defense-completion', 'OK'),
     }
     for path in sorted((directory / FOLLOW_ON_DIRECTORY).glob('*.json')):
         source = path.relative_to(directory)
@@ -315,6 +329,8 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                         entry['element_state'] = flags
                     yield entry
             if 'point' in kinds:
+                if camera := stage.get('native_camera'):
+                    yield from camera_points(camera, (*stage_path, 'native_camera'), metadata)
                 for field, label in (('road_target', 'Road target'), ('solar_target', 'Solar Collector target')):
                     if field in stage:
                         yield dict(metadata, pointer=pointer((*stage_path, field)), fields=[1, 2],
