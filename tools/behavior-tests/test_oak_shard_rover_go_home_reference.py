@@ -29,6 +29,8 @@ class OakShardRoverGoHomeTests(unittest.TestCase):
         }
 
     def test_exact_read_only_source_and_native_repeat(self):
+        self.assertEqual(sha256(OBSERVATION.read_bytes()).hexdigest(),
+                         '13a28e5400a79cf7b58528729839801f3c0e1ef02ee7aa71b4edbe5ef00af0ec')
         source = self.trace['provenance']
         self.assertEqual(self.trace['repeat'],2)
         self.assertEqual(source['prior_movement_observation_sha256'],sha256(PREDECESSOR.read_bytes()).hexdigest())
@@ -103,3 +105,20 @@ class OakShardRoverGoHomeTests(unittest.TestCase):
                             row.get('actor',{}).get('prototype_name')=='Shard Rover' for row in records))
         self.assertTrue(any(row['checkpoint']=='live-06' and row.get('bounds')==[140,201,418,221] and
                             row.get('viewport_size')==[1024,768] for row in records))
+        by_pointer = {r['pointer']: r for r in records}
+        clicks = [r for r in records if r['kind'] == 'point' and r['pointer'].startswith('/actual_inputs/')]
+        self.assertEqual(len(clicks), 6)
+        city_pick, = [r for r in clicks if 'target_tile_pointer' in r]
+        self.assertEqual(by_pointer[city_pick['target_tile_pointer']]['point'], [4, 38])
+        controls = [r for r in clicks if 'control_pointer' in r]
+        self.assertEqual(len(controls), 5)
+        for entry in controls:
+            control = by_pointer[entry['control_pointer']]
+            self.assertEqual(control['viewport_sha256'], entry['viewport_sha256'])
+            self.assertTrue(contains(control['bounds'], entry['point']))
+        transit = [r for r in records if '/native_transition_common_samples/' in r['pointer']]
+        self.assertEqual([r['point'] for r in transit], [[2, 38], [-2, -2], [0, 38], [0, 38]])
+        self.assertEqual([r['order_code'] for r in transit], [0, 24, 24, 0])
+        self.assertEqual(transit[1]['space'], 'original-native-unqualified')
+        self.assertEqual(by_pointer['/command_result/actual_arrival_city/tile']['point'], [0, 38])
+        self.assertEqual(by_pointer['/command_result/assigned_home_city/tile']['point'], [4, 38])

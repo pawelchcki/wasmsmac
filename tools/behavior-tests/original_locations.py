@@ -849,7 +849,8 @@ def oak_campaign_event_locations(document, metadata):
 
 def rover_campaign_locations(document, metadata, viewport, kinds):
     rehome = 'support_paint' in document
-    if not rehome and 'route_tile_occupants' not in document:
+    go_home = document.get('command_result', {}).get('native_transition_common_samples')
+    if not rehome and not go_home and 'route_tile_occupants' not in document:
         return
     if rehome and 'rectangle' in kinds:
         menu_index, menu = next((i, action) for i, action in enumerate(document['actual_inputs'])
@@ -859,7 +860,7 @@ def rover_campaign_locations(document, metadata, viewport, kinds):
                    space=VIEWPORT_SPACE, label='MENU', role='text', measurement='glyph-pixels', bounds=menu['bounds'])
     if 'point' not in kinds:
         return
-    city_pick_stages = {'live-00', 'live-08', 'live-10', 'live-17'} if rehome else {'live-02'}
+    city_pick_stages = {'live-00', 'live-08', 'live-10', 'live-17'} if rehome else {'live-00' if go_home else 'live-02'}
     geometry = {row['checkpoint']: (i, row) for i, row in enumerate(document['human_measured_geometry'])}
     stage_inputs = {row['stage']: row for row in document['actual_inputs']}
     actor_paths = {}
@@ -902,7 +903,25 @@ def rover_campaign_locations(document, metadata, viewport, kinds):
             entry['control_pointer'] = json_pointer(('human_measured_geometry', j, 'observed_elements', controls[0], 'bounds'))
         yield dict(entry, pointer=json_pointer(('actual_inputs', i, 'point')), kind='point',
                    space=VIEWPORT_SPACE, point=action['point'])
-    if rehome:
+    if go_home:
+        result = document['command_result']
+        command = document['actual_inputs'][-1]
+        for i, sample in enumerate(go_home):
+            yield dict(metadata, checkpoint=command['stage'], native_turn=result['native_turn'],
+                       source_receipt_sha256=result['original_telemetry_receipts'][0],
+                       pointer=json_pointer(('command_result', 'native_transition_common_samples', i, 'tile_xy')),
+                       kind='point', label='Shard Rover', point=sample['tile_xy'],
+                       space=MAP_TILE if min(sample['tile_xy']) >= 0 else NATIVE,
+                       order_code=sample['order'], movement_spent=sample['movement_spent'],
+                       home_base_id=sample['home_base_id'])
+        for name in ('actual_arrival_city', 'assigned_home_city'):
+            site = result[name]
+            yield dict(metadata, checkpoint=document['stages'][-1]['stage'],
+                       source_receipt_sha256=document['stages'][-1]['first']['native_receipt_sha256'],
+                       pointer=json_pointer(('command_result', name, 'tile')), kind='point', space=MAP_TILE,
+                       label=site['name'], point=site['tile'],
+                       actor={'kind': 'base', 'owner_slot': 1, 'native_slot': site['slot']})
+    if rehome or go_home:
         return
     for phase, stage in zip(('before', 'after'), document['stages'][-2:], strict=True):
         checkpoint = stage['stage']

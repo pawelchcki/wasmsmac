@@ -6311,6 +6311,13 @@ The normalized record preserves the campaign journal’s missing rows and
 verifies 112 scheduled primary saves.
 [Original MY3201–3211 campaign](state_trace/post-retirement-t1110.md)
 
+Two fresh originals match the sampled Shard Rover Go To Home Base
+route from [2,38]. The enabled original action immediately uses the
+remaining movement. The observed destination is Children of Earth
+[0,38] while the assigned home still resolves to Oak [4,38]. The route
+preserves the original transient coordinates and order before it clears.
+[Original Shard Rover Go To Home Base](state_trace/oak-shard-rover-go-home.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
