@@ -5619,6 +5619,11 @@ Fungicidal Fusion Formers birth. The original Hercules notice has its own
 viewport measurement and two transient neutral unit locations.
 [Turn 810 campaign](state_trace/post-retirement-t810.md)
 
+Two fresh Turn 800 replays reproduce both the second Formers birth and
+Cultivate Farm on the original owned plot. All eight direct checkpoints
+retain both home sites and the complete restored native tile row.
+[Fresh Farm restoration and second birth](state_trace/gaian-restore-farm-replay-contract.md)
+
 The original Turn 810 through Turn 820 archive records the Aerospace
 Complex catalogue and queue change, Advanced Spaceflight award and
 Silksteel Alloys choice. One original Hive city snapshot retains population
