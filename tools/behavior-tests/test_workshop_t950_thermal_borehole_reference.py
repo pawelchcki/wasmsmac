@@ -2,10 +2,11 @@
 
 from hashlib import sha256
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
 from compare import read_json, validate_observations
-from original_locations import MAP_TILE, UNSPECIFIED, VIEWPORT_SPACE, element_metadata, walk_geometry
+from original_locations import MAP_TILE, UNSPECIFIED, VIEWPORT_SPACE, element_metadata, locations, walk_geometry
 
 ROOT = Path(__file__).resolve().parent / 'state_trace'
 SLUG = 'workshop-t950-thermal-borehole'
@@ -27,13 +28,14 @@ def elements(point):
 class WorkshopT950ThermalBoreholeTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.case, cls.archive, cls.output, _ = reference(SLUG)
+        cls.case, cls.archive, cls.output, cls.digest = reference(SLUG)
         cls.points = {point['id']: point for point in cls.output['trace']}
 
     def test_exact_copied_original_preserves_birth_and_initial_field_route(self):
         _, old_archive, old, digest = reference(SOIL)
         spec = self.case['input']
         self.assertEqual(self.archive['repeat'], 2)
+        self.assertEqual(self.digest, '3d3c2b3f2fca499b17472c664efe2310552a5d5d0840019b350d96448088d5a2')
         self.assertEqual(self.archive['reference']['executable_sha256'], old_archive['reference']['executable_sha256'])
         self.assertEqual(self.archive['reference']['source_save_sha256'], spec['source_save_sha256'])
         self.assertEqual(digest, spec['soil_archive_sha256'])
@@ -165,6 +167,20 @@ class WorkshopT950ThermalBoreholeTests(unittest.TestCase):
                 x, y = control['click_viewport_point']
                 x0, y0, x1, y1 = elements(point)[control['control']]['bounds']
                 self.assertTrue(x0 <= x < x1 and y0 <= y < y1, point['id'])
+        source = ROOT / f'observations/smacx-gog-2.0-{SLUG}.json'
+        with TemporaryDirectory() as work:
+            directory = Path(work)
+            archive = directory / 'state_trace' / 'observations' / source.name
+            archive.parent.mkdir(parents=True)
+            archive.symlink_to(source.resolve())
+            rows = list(locations(directory, ('rectangle', 'point')))
+        by_pointer = {r['pointer']: r for r in rows}
+        bound_inputs = [r for r in rows if r['kind'] == 'point' and 'control_pointer' in r]
+        expected = [(p['id'], p['input']['click_viewport_point']) for p in self.points.values() if 'input' in p]
+        self.assertEqual([(r['checkpoint'], r['point']) for r in bound_inputs], expected)
+        for row in bound_inputs:
+            control = by_pointer[row['control_pointer']]
+            self.assertEqual(row['checkpoint'], control['checkpoint'])
 
 
 if __name__ == '__main__':

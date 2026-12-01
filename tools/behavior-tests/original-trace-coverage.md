@@ -6207,6 +6207,15 @@ Hive headquarters in both observed authorization samples. The original
 primary game verifies its 108th scheduled save.
 [Original MY3161–3171 campaign](state_trace/post-retirement-t1070.md)
 
+Two fresh originals match the scoped Thermal Borehole route through
+MY3067. The trace preserves the original Farm replacement warning,
+Cancel and Continue, worker progress through eleven ordinary turns,
+completed terrain at [5,37], and five original nearby climate changes.
+The local work and terrain match while late rival activity varies. Four
+strict late workforce reads remain unsupported, with exact affected
+native cities and supported local readings retained.
+[Original Thermal Borehole work and completion](state_trace/workshop-t950-thermal-borehole-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
