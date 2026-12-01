@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "cases": [{
+    "id": "classic-conquer-map-reload-reverts-single-road-at-800-by-600",
+    "algorithm": "ui.classic_map_terrain_interchange.v1",
+    "input": {
+      "viewport": [800, 600],
+      "source_case": "classic-conquer-rover-fresh-save-resume",
+      "source_checkpoints": 5,
+      "tile": [27, 19],
+      "save_name": "TRCLOC.MP",
+      "resave_name": "TRCLOC2.MP",
+      "route": "Save the original Conquer map into the private Maps directory, place one Road using the original Single Square brush, cancel one original Load Map, confirm the next load, then export the loaded map again."
+    }
+  }]
+}
