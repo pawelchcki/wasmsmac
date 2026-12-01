@@ -5,11 +5,49 @@ from pathlib import Path
 import tempfile
 import unittest
 
+from compare import read_json, validate_observations
 from original_locations import CAMERA_PIXEL, HUD_LOCAL, LOCAL, MAP_TILE, NATIVE, ROOT, UNSPECIFIED, VIEWPORT_SPACE
 from original_locations import actor_details, element_metadata, json_pointer, locations, main, walk_geometry, walk_rectangles
 
 
 class OriginalLocationsTests(unittest.TestCase):
+    def test_original_workshop_clicks_resolve_to_their_recorded_source_stage(self):
+        expected = {}
+        for name, count, fingerprint in (
+            ('workshop-cityless', 9, 'b4d2df046ea210397a115f1a50c9a0fd60784bb58e5245e710d955d496b85fb9'),
+            ('workshop-plasma-probe', 13, 'dab2442c5a07e1411593285d90dd59bbbf2d18b14f3e548208b935c671086053'),
+        ):
+            source = f'state_trace/observations/smacx-gog-2.0-{name}.json'
+            archive = read_json(ROOT / source)
+            case = read_json(ROOT / f'state_trace/cases/{name}.json')
+            output, = validate_observations(archive, case).values()
+            self.assertEqual(archive['reference']['adapter_sha256'], fingerprint)
+            self.assertEqual(archive['repeat'], 2)
+            self.assertEqual(archive['reference']['kind'], 'original-executable')
+            self.assertEqual(sum('click_viewport_point' in stage.get('input', {}) for stage in output['trace']), count)
+            for index, stage in enumerate(output['trace']):
+                if 'click_viewport_point' in stage.get('input', {}):
+                    expected[(source, f'/observations/0/output/trace/{index}/input/click_viewport_point')] = (
+                        stage['id'], stage['input']['control'], stage['input']['click_viewport_point'],
+                        archive['observations'][0]['id'],
+                    )
+
+        sources = {source for source, _ in expected}
+        rows = [row for row in locations(ROOT, ('point',))
+                if row['source'] in sources and '/input/' in row['pointer']]
+        self.assertEqual(len(rows), 22)
+        self.assertEqual({(row['source'], row['pointer']): (
+            row['checkpoint'], row['label'], row['point'], row['case'],
+        ) for row in rows}, expected)
+        for row in rows:
+            self.assertEqual(row['space'], VIEWPORT_SPACE)
+            self.assertEqual(row['viewport_size'], [1024, 768])
+            self.assertEqual(row['repeat'], 2)
+            self.assertNotIn('actor', row)
+        self.assertIn(('armor-picker', 'cell-0-2', [511, 216], 'workshop-cityless-gaian-stack'), expected.values())
+        self.assertIn(('production-focused', 'ok', [561, 515], 'workshop-plasma-probe-production'),
+                      expected.values())
+
     def test_native_local_tiles_worked_tiles_and_painted_readouts_are_locatable(self):
         case = 'workshop-armored-sea-former-height-refusal-and-lower'
         entries = [row for row in locations(ROOT, ('point',))

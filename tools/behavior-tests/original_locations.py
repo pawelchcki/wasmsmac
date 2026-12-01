@@ -141,6 +141,9 @@ FIXED_VIEWPORT_CONTRACTS = {
 }
 
 
+WORKSHOP_TRACE_CLICK_CONTRACTS = {'reference.workshop_cityless.v1', 'reference.workshop_plasma_probe.v1'}
+
+
 # This adapter checks every captured presentation frame before measuring it.
 RECORDED_PRESENTATION_VIEWPORTS = {
     ('ai-hive-probe-hunter-seeker-v1', 'original-hunter-seeker-capital-rival-probe-route'): (1024, 768),
@@ -411,6 +414,21 @@ def sunspot_contact_checkpoint(output, path):
             'open_input': 'open-commlink', 'click': 'select-lal'}[path[0]]
 
 
+def trace_input_clicks(output):
+    """Index explicit original click receipts attached to the measured source stage."""
+    for index, stage in enumerate(output['trace']):
+        action = stage.get('input')
+        if not isinstance(action, dict):
+            continue
+        control, point = action.get('control'), action.get('click_viewport_point')
+        viewport = recorded_viewport_size(stage)
+        if (isinstance(stage.get('id'), str) and isinstance(control, str) and control and viewport
+                and point_space('click_viewport_point', 'input', action, point) == VIEWPORT_SPACE
+                and all(0 <= pixel < extent for pixel, extent in zip(point, viewport, strict=True))):
+            yield ('point', ('trace', index, 'input', 'click_viewport_point'), control,
+                   stage['id'], VIEWPORT_SPACE, point)
+
+
 def compact_minimap_geometry(output, kinds):
     for index, stage in enumerate(output['trace']):
         checkpoint = stage['id']
@@ -556,6 +574,8 @@ def locations(directory, kinds=('rectangle',)):
                     hits = (('point', (field, 'point'), label, None, VIEWPORT_SPACE, output[field]['point'])
                             for field, label in (('open_input', 'COMMLINK'), ('click', 'Lal')))
                     geometry = chain(geometry, hits)
+                if contract in WORKSHOP_TRACE_CLICK_CONTRACTS and 'point' in kinds:
+                    geometry = chain(geometry, trace_input_clicks(output))
                 if contract == 'ui.classic_compact_minimap_seam_pilot.v1':
                     geometry = chain(geometry, compact_minimap_geometry(output, kinds))
                 if contract in ('ui.classic_compact_map_toolbar_pilot.v3',
