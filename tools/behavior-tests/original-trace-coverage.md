@@ -4817,6 +4817,37 @@ offset before returning the original tile point and its archive pointer.
 [Location index](original_locations.py) ·
 [Location regression checks](test_original_locations.py)
 
+The original Classic orbital attack adds 13 checkpoints. An ordinary
+attack destroys an editor-staged Gaian Sky Hydroponics Lab after the
+editor is deactivated. The original shows the selected target, Attack
+button and result notice. Its seven-faction report loses the target and
+spends the Spartan Defense Pod’s available attack.
+[Original Classic Orbital Attack View](ui/classic-orbital-attack-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-orbital-attack-viewport.json)
+
+The original compact Fog of War route adds nine checkpoints. The checked
+state changes 11 measured upper-map regions. Turning it off restores the
+sampled pixels. The trace locates both checkbox bounds and the original
+Apply and Cancel controls while tracking the native camera and world.
+[Original compact Show Fog of War](ui/classic-compact-fog.md) ·
+[Original observations](ui/observations/smac-gog-classic-compact-fog.json)
+
+The original Classic Info on This Square route adds three checkpoints.
+The measured context command opens the tile HUD for Ocean Shelf at
+(32,20), including depth 844 m and a mineral bonus. The camera target
+remains at (28,22). The trace locates the menu rows and tile HUD glyphs.
+[Original compact Info on This Square](ui/classic-compact-tile-info.md) ·
+[Original observations](ui/observations/smac-gog-classic-compact-tile-info.json)
+
+The original Needlejet sortie comparison adds 54 checkpoints across
+stock and Fuel Nanocells. The two designs accept ten and twelve ordinary
+tile moves respectively before the original sets a Move to Gaia’s
+Landing order. The trace locates the automatic order dialog and its
+Never Mind and Cancel branches, the separately inspected aircraft tile,
+and the warning on another move attempt that turn.
+[Original Needlejet sortie movement limits](state_trace/design-workshop-nanocell-sortie-limit.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-nanocell-sortie-limit.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

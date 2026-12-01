@@ -280,7 +280,8 @@ jobs:
           test_classic_secret_project_completion_viewport test_classic_artifact_voice
           test_workshop_mixed_carrier test_ai_university_probe_tactics_reference
           test_classic_sky_hydroponics_launch_viewport test_ai_hive_needlejet_repair_reference
-          test_classic_nutrient_shortage_viewport -v
+          test_classic_nutrient_shortage_viewport test_classic_orbital_attack_viewport
+          test_classic_compact_fog test_classic_compact_tile_info test_workshop_nanocell_sortie_limit -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v
