@@ -4558,6 +4558,40 @@ Reselecting the Rover clears its exploration flag.
 [Original Classic Monolith discovery](ui/classic-explore-monolith.md) ·
 [Original observations](ui/observations/smac-gog-classic-explore-monolith.json)
 
+The original targeted Probe production comparison adds 15
+checkpoints across stock and Algorithmic Enhancement designs.
+The original shows stock odds of 0 and −50 percent and enhanced
+odds of 50 and 25 percent. The stock team is removed when the
+mission report closes. The repeat-backed enhanced trace ends at
+Proceed because repeated terminal outcomes varied.
+[Original targeted Probe production](ui/design-workshop-algorithmic-target.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-algorithmic-target.json)
+
+The original compact Survey Pod outcome adds three checkpoints.
+The gold status message marks a mineral deposit and the reselected
+original tile panel locates the bonus at (28,18). The native item
+word and each actor's map position are recorded.
+[Original Survey Pod mineral deposit](ui/classic-survey-deposit-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-survey-deposit-viewport.json)
+
+The original University Secrets sequence adds three checkpoints
+and 13 native events. The University reaches 24 labs, receives
+Secrets of the Human Brain and shows the original notice.
+Dismissing the notice precedes the Ethical Calculus bonus and
+selection of Industrial Base. The trace measures the notice frame,
+caption, body and OK control.
+[Original University Secrets tech bonus](state_trace/ai-university-bonus-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-university-bonus.json)
+
+The original Monolith and Unity supplies continuations add 26
+checkpoints. Two Gaian dialogs pause human maintenance. The Rover
+recovers its movement and the original Zone of Control guide blocks
+a west attempt. South and north movements return the Rover to its
+starting tile in both branches. The trace records the guide and
+map sprite locations and the distinct native item words.
+[Original Rover year and movement](ui/classic-explore-rover-return.md) ·
+[Original observations](ui/observations/smac-gog-classic-explore-rover-return.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

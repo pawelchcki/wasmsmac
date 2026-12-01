@@ -265,7 +265,9 @@ jobs:
           test_workshop_algorithmic_enhancement test_classic_baseops_governor_viewport
           test_ai_morgan_rollover_reference test_classic_facility_sale_reset
           test_ai_new_hive_city_reference test_classic_explore_foil_viewport
-          test_classic_explore_monolith -v
+          test_classic_explore_monolith test_workshop_algorithmic_target
+          test_classic_survey_deposit_viewport test_ai_university_bonus_reference
+          test_classic_explore_rover_return -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v
