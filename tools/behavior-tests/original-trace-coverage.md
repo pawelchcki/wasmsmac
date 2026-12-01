@@ -5067,6 +5067,16 @@ paint stays consistent with the earlier viewport.
 [Original Classic message window](ui/classic-compact-map-messages-pilot.md) ·
 [Original observations](ui/observations/smac-gog-classic-compact-map-messages.json)
 
+Two fresh original replays from MY2451 match eleven settled city and
+faction checkpoints and four original modal observations. The Weather
+Paradigm authorization matches the primary transition. The Security Chief
+eradication notice appears one turn earlier in the replay. On opening the
+notice, the University’s native alive field has already cleared and its last
+city is Spartan-owned at `(17,1)`. Full private source records preserve
+variation in other late native actor and research states.
+[Original late-campaign replay](state_trace/ai-late-campaign-replay-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-late-campaign-replay.json)
+
 ## Consecutive original campaign
 
 The recorded original Alien Crossfire campaign covers 71 settled mission
