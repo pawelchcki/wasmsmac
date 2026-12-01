@@ -5540,6 +5540,13 @@ follow-on Hive research and city production choices differ from the
 uninterrupted original.
 [Fresh Hive Supercollider completion](state_trace/ai-hive-supercollider-replay-contract.md)
 
+The original Turn 750 through Turn 760 archive traces the Progenitor
+Psych award and Organic Superlubricant card and click. The Hive keeps
+research target 88 while stored labs fluctuate. Its installed Supercollider,
+the pending market fields and both Gaian Recon Speeder locations are
+retained at measured stages.
+[Turn 760 campaign](state_trace/post-retirement-t760.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
