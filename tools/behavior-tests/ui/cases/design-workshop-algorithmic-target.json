@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "name": "Original matched Probe Teams target Hive Scout Patrol production",
+  "cases": [
+    {
+      "id": "workshop-algorithmic-hive-hq-stock-targeted-production",
+      "algorithm": "ui.workshop_algorithmic_hive_hq_target.v1",
+      "input": {
+        "prefix_case": "workshop-algorithmic-hive-hq-stock",
+        "prototype_slot": 6,
+        "activation_rng": {
+          "after_checkpoint": "select-proceed",
+          "seed": 1
+        },
+        "steps": [
+          {
+            "id": "select-specific-target",
+            "view": "scope",
+            "input": [
+              410,
+              451
+            ],
+            "target": "mission-option-1",
+            "focus": 1,
+            "probe_action": 2
+          },
+          {
+            "id": "open-target-chooser",
+            "view": "target",
+            "input": "Return",
+            "focus": 0,
+            "probe_action": 10
+          },
+          {
+            "id": "select-scout-patrol-production",
+            "view": "target",
+            "input": [
+              420,
+              372
+            ],
+            "target": "target-option-1",
+            "focus": 1,
+            "probe_action": 10
+          },
+          {
+            "id": "headquarters-security-warning",
+            "view": "security",
+            "input": "Return",
+            "focus": 0,
+            "percentages": [
+              0,
+              -50
+            ],
+            "probe_action": 10
+          },
+          {
+            "id": "select-proceed",
+            "view": "security",
+            "input": [
+              430,
+              451
+            ],
+            "target": "target-option-1",
+            "focus": 1,
+            "percentages": [
+              0,
+              -50
+            ],
+            "probe_action": 10
+          },
+          {
+            "id": "team-compromised",
+            "view": "compromised",
+            "input": "Return",
+            "probe_action": 10
+          },
+          {
+            "id": "hive-vendetta",
+            "view": "vendetta",
+            "input": "Return",
+            "selection": -1
+          },
+          {
+            "id": "resolved",
+            "view": "map",
+            "input": "Return",
+            "selection": 0,
+            "camera_tile": [
+              19,
+              67
+            ],
+            "hud_tile": [
+              19,
+              67
+            ],
+            "peer_relationship": 3355443480
+          }
+        ]
+      }
+    },
+    {
+      "id": "workshop-algorithmic-hive-hq-enhanced-targeted-production-quote",
+      "algorithm": "ui.workshop_algorithmic_hive_hq_target.v1",
+      "input": {
+        "prefix_case": "workshop-algorithmic-hive-hq-enhanced",
+        "prototype_slot": 127,
+        "steps": [
+          {
+            "id": "select-specific-target",
+            "view": "scope",
+            "input": [
+              410,
+              451
+            ],
+            "target": "mission-option-1",
+            "focus": 1,
+            "probe_action": 2
+          },
+          {
+            "id": "open-target-chooser",
+            "view": "target",
+            "input": "Return",
+            "focus": 0,
+            "probe_action": 10
+          },
+          {
+            "id": "select-scout-patrol-production",
+            "view": "target",
+            "input": [
+              420,
+              372
+            ],
+            "target": "target-option-1",
+            "focus": 1,
+            "probe_action": 10
+          },
+          {
+            "id": "headquarters-security-warning",
+            "view": "security",
+            "input": "Return",
+            "focus": 0,
+            "percentages": [
+              50,
+              25
+            ],
+            "probe_action": 10
+          },
+          {
+            "id": "select-proceed",
+            "view": "security",
+            "input": [
+              430,
+              451
+            ],
+            "target": "target-option-1",
+            "focus": 1,
+            "percentages": [
+              50,
+              25
+            ],
+            "probe_action": 10
+          }
+        ]
+      }
+    }
+  ]
+}
