@@ -5775,6 +5775,13 @@ original mouse actions, work progression, terrain and recovery of
 movement on the same tile.
 [Fresh road and Mag Tube construction](state_trace/gaian-road-mag-tube-replay-contract.md)
 
+The Turn 910 through Turn 920 archive records the original Hovertank
+chassis, Recon Tank design, paid production, next-turn appearance and
+first movement. Three original Hive launches raise the report’s Sky
+Hydroponics Lab count from two to five. Their builder locations and the
+separate Locusts of Chiron queue and actor observations remain visible.
+[Turn 920 campaign](state_trace/post-retirement-t920.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

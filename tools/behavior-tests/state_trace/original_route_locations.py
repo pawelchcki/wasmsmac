@@ -550,11 +550,12 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                                    label=record['city_name'], point=[city['x'], city['y']],
                                    production_project=city['project_id'], production_minerals=city['raw_minerals'],
                                    actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['runtime_id']})
-                if former := stage.get('fungicidal_former'):
-                    yield dict(metadata, pointer=pointer((*stage_path, 'fungicidal_former')), fields=['x', 'y'],
-                               kind='point', space=MAP_TILE, label=former['prototype_name'],
-                               point=[former['x'], former['y']], home_base_id=former['home_base_id'],
-                               actor={'kind': 'unit', 'owner_slot': former['owner'], 'native_slot': former['runtime_id']})
+                for field in ('fungicidal_former', 'recon_tank'):
+                    if unit := stage.get(field):
+                        yield dict(metadata, pointer=pointer((*stage_path, field)), fields=['x', 'y'],
+                                   kind='point', space=MAP_TILE, label=unit['prototype_name'],
+                                   point=[unit['x'], unit['y']], home_base_id=unit['home_base_id'],
+                                   actor={'kind': 'unit', 'owner_slot': unit['owner'], 'native_slot': unit['runtime_id']})
                 if survey := stage.get('fungus_survey'):
                     for position, (distance, tile) in enumerate(survey['nearest_fungus']):
                         yield dict(metadata, pointer=pointer((*stage_path, 'fungus_survey', 'nearest_fungus', position, 1)),
