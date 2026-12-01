@@ -5798,6 +5798,14 @@ both cities’ native production and intake, and the 31 original mouse
 inputs. The companion notes retain genuine late replay differences.
 [Fresh Hive Hydroponics launches](state_trace/ai-hive-hydroponics-replay-contract.md)
 
+Two fresh Turn 920 originals select the Hive and its Sky Hydroponics Lab
+in Orbital Attack View. Pressing Attack opens the original notice that
+Gaia has zero Orbital Defense Pods. Acknowledgment preserves both
+selections through the tab round trip and the report closes to the same
+world state. The trace retains all eleven original clicks and 35
+satellite values before and after the attempt.
+[Fresh Orbital Attack refusal](state_trace/orbital-defense-zero-pod-replay-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
