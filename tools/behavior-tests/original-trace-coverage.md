@@ -4870,6 +4870,35 @@ for three cities. Turning it on restores the measured project paint.
 [Original compact production captions](ui/classic-compact-production-captions.md) ·
 [Original observations](ui/observations/smac-gog-classic-compact-production-captions.json)
 
+The original Classic Activate Unit Here route adds three checkpoints. The
+context command selects Ironholm’s Unity Rover at native tile (26,20),
+with two moves available. The previously selected Rover and the camera
+stay at (28,22). The trace measures the original context menu, selection
+label, and unit panel against the complete original roster.
+[Original Classic Activate Unit Here](ui/classic-compact-activate-rover.md) ·
+[Original observations](ui/observations/smac-gog-classic-compact-activate-rover.json)
+
+The original Classic Secret Project capture adds 23 checkpoints. The
+Spartan Rover enters Gaia’s High Garden at (28,12) while the Gaians still
+own the city. Acknowledging the original project-seizure notice transfers
+ownership and opens a separate city-capture notice awarding 87 energy
+credits. The original report and Facilities pane show The Weather Paradigm
+under Spartan control at the captured base. These records use stable
+interior unit-paint anchors and retain the actual sprite-edge variation
+in the private runs.
+[Original Classic Secret Project capture](ui/classic-conquer-project-capture.md) ·
+[Original observations](ui/observations/smac-gog-classic-conquer-project-capture.json)
+
+The original Infantry Air Superiority comparison adds 12 Workshop and
+16 gameplay checkpoints. The original refuses the stock Scout’s attack
+without spending movement. The SAM Infantry gets 14:7 odds, regains its
+movement on Cancel, and destroys the Needlejet when the attack is
+confirmed. The original promotion panel reports Disciplined. The visible
+milestone and seven-faction world agree across repeats. The battle HUD
+behind the full-screen milestone varies between native modes 0 and 10.
+[Original Infantry Air Superiority](state_trace/design-workshop-ground-sam.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-ground-sam.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
