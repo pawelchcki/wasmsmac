@@ -5760,6 +5760,14 @@ spawns at Children of Earth and the design becomes prototyped. The
 trace retains the seven original clicks and the birth location.
 [Fresh funded Photon Garrison birth](state_trace/workshop-t880-photon-funded-production-contract.md)
 
+The Turn 900 through Turn 910 archive records the same Former crossing
+the same two tiles before and after the second Mag Tube is installed.
+The matched round trip spends two movement points before the connection
+and zero afterwards. The trace locates both Hive Sky Hydroponics Lab
+launches at U.N. Headquarters and the Gaian Nanominiaturization award
+and Industrial Nanorobotics choice.
+[Turn 910 campaign](state_trace/post-retirement-t910.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

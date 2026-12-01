@@ -320,6 +320,26 @@ def project_readback_locations(project, stage_path, metadata, selected_project=N
                        actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
 
 
+def keyboard_movement_locations(source, document, stage_lookup):
+    moves = document.get('movement_inputs', ())
+    if not moves:
+        return
+    inputs = {action['index']: (i, action) for i, action in enumerate(document['original_inputs'])}
+    for i, motion in enumerate(moves):
+        action_index, action = inputs[motion['index']]
+        for boundary, tile, spent, label in (
+            ('before', 'start_tile', 'spent_before', 'Original keyboard movement origin'),
+            ('after', 'end_tile', 'spent_after', 'Original keyboard movement destination'),
+        ):
+            path, stage = stage_lookup[motion[boundary]]
+            metadata = stage_metadata(source, path, stage)
+            yield dict(metadata, pointer=pointer(('movement_inputs', i, tile)), kind='point',
+                       space=MAP_TILE, label=label, point=motion[tile], original_key=action['key'],
+                       input_pointer=pointer(('original_inputs', action_index, 'key')),
+                       movement_spent=motion[spent], actor={'kind': 'unit', 'owner_slot': motion['owner_slot'],
+                                                           'native_slot': motion['native_slot']})
+
+
 def environmental_change_locations(source, document, stage_lookup):
     audit = document.get('audit', {})
     if 'terrain_boundaries' not in audit or 'environmental_notice' not in audit:
@@ -516,6 +536,20 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                                space=VIEWPORT_SPACE, label='Terrain work site projection', point=center,
                                viewport_size=document['coordinates']['viewport_size'],
                                geometry_source='original-native-map-projection')
+                for i, projected in enumerate(stage.get('pair_canvas_centers', ())):
+                    yield dict(metadata, pointer=pointer((*stage_path, 'pair_canvas_centers', i, 'site_canvas_center')),
+                               kind='point', space=VIEWPORT_SPACE, label='Terrain work site projection',
+                               point=projected['site_canvas_center'], native_tile=projected['tile'],
+                               viewport_size=document['coordinates']['viewport_size'],
+                               geometry_source='original-native-map-projection')
+                if builders := stage.get('original_builders'):
+                    for i, record in enumerate(builders['current_original_cities']):
+                        city = record['city']
+                        yield dict(metadata, pointer=pointer((*stage_path, 'original_builders', 'current_original_cities',
+                                                             i, 'city')), kind='point', fields=['x', 'y'], space=MAP_TILE,
+                                   label=record['city_name'], point=[city['x'], city['y']],
+                                   production_project=city['project_id'], production_minerals=city['raw_minerals'],
+                                   actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['runtime_id']})
                 if former := stage.get('fungicidal_former'):
                     yield dict(metadata, pointer=pointer((*stage_path, 'fungicidal_former')), fields=['x', 'y'],
                                kind='point', space=MAP_TILE, label=former['prototype_name'],
@@ -573,6 +607,7 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                                    kind='point', space=MAP_TILE, label=label, point=stage[field][1:3])
         if 'point' in kinds:
             yield from environmental_change_locations(source, document, stage_lookup)
+            yield from keyboard_movement_locations(source, document, stage_lookup)
             linked_inputs = {link['index']: link for link in document.get('input_control_links', ())}
             for index, action in enumerate(document['original_inputs']):
                 if 'point' not in action:
