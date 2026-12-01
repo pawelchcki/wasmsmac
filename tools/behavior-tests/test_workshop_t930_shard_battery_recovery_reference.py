@@ -146,6 +146,9 @@ class WorkshopT930ShardBatteryRecoveryTests(unittest.TestCase):
             self.assertEqual({row['checkpoint']: row['point'] for row in rows}, {
                 stage['id']: stage['input'][field] for stage in self.output['trace'] if field in stage.get('input', {})
             })
+        origins = [row for row in entries if row['pointer'].endswith('/source_tile_xy')]
+        self.assertEqual([(row['checkpoint'], row['space'], row['point']) for row in origins],
+                         [(phase, MAP_TILE, [4, 38]) for phase in PHASES])
 
 
 if __name__ == '__main__':

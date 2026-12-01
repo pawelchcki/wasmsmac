@@ -88,7 +88,7 @@ MEASURED_FIELDS = {
 SPACE_FIELDS = ('coordinate_space', 'bounds_space', 'pixel_space', 'space')
 TILE_FIELDS = {
     'base_tile', 'bloom_tile', 'facility_location', 'hive_scout_tile', 'native_encounter_xy', 'native_tile',
-    'painted_tile', 'scout_tile', 'shore_tile', 'target_tile', 'target_tile_xy', 'tile', 'tile_xy',
+    'painted_tile', 'scout_tile', 'shore_tile', 'source_tile_xy', 'target_tile', 'target_tile_xy', 'tile', 'tile_xy',
     'top_left_tile_xy', 'xy',
 }
 ACTOR_GROUPS = {'bases': 'base', 'units': 'unit'}
