@@ -411,6 +411,32 @@ def sunspot_contact_checkpoint(output, path):
             'open_input': 'open-commlink', 'click': 'select-lal'}[path[0]]
 
 
+def compact_minimap_geometry(output, kinds):
+    for index, stage in enumerate(output['trace']):
+        checkpoint = stage['id']
+        path = ('trace', index)
+        minimap = stage['minimap']
+        if 'rectangle' in kinds:
+            for name, bounds in stage['map_anchors'].items():
+                yield 'rectangle', (*path, 'map_anchors', name), name, checkpoint, VIEWPORT_SPACE, bounds
+            for axis, strokes in minimap['white_strokes'].items():
+                for position, bounds in enumerate(strokes):
+                    yield ('rectangle', (*path, 'minimap', 'white_strokes', axis, position),
+                           f'{axis.capitalize()} minimap stroke', checkpoint, VIEWPORT_SPACE, bounds)
+        if 'point' in kinds:
+            if action := stage.get('input'):
+                yield ('point', (*path, 'input', 'point'), f"{action['edge'].capitalize()} minimap click",
+                       checkpoint, VIEWPORT_SPACE, action['point'])
+            for direction, witness in (minimap['edge_witnesses'] or {}).items():
+                stem = (*path, 'minimap', 'edge_witnesses', direction)
+                yield ('point', (*stem, 'point'), f'{direction.capitalize()} minimap terrain',
+                       checkpoint, VIEWPORT_SPACE, witness['point'])
+                for field in ('inward_stroke_points', 'adjacent_stroke_points'):
+                    for position, point in enumerate(witness[field]):
+                        yield ('point', (*stem, field, position), f'{direction.capitalize()} minimap terrain stroke',
+                               checkpoint, VIEWPORT_SPACE, point)
+
+
 def locations(directory, kinds=('rectangle',)):
     for domain in ('ui', 'state_trace'):
         for source in sorted((directory / domain / 'observations').glob('smac*.json')):
@@ -434,6 +460,8 @@ def locations(directory, kinds=('rectangle',)):
                     hits = (('point', (field, 'point'), label, None, VIEWPORT_SPACE, output[field]['point'])
                             for field, label in (('open_input', 'COMMLINK'), ('click', 'Lal')))
                     geometry = chain(geometry, hits)
+                if contract == 'ui.classic_compact_minimap_seam_pilot.v1':
+                    geometry = chain(geometry, compact_minimap_geometry(output, kinds))
                 for kind, path, label, checkpoint, space, value in geometry:
                     presentation_frame = (presentation_viewport and len(path) >= 5 and path[0] == 'checkpoints'
                                           and type(path[1]) is int and path[2:4] == ('state', 'presentation'))

@@ -327,7 +327,8 @@ jobs:
           test_classic_compact_message_warm_save_pilot test_classic_compact_message_warm_save_reference
           test_classic_compact_message_save_cancel_pilot test_classic_compact_message_save_cancel_reference
           test_classic_compact_save_overwrite_refusal_pilot test_classic_compact_save_overwrite_refusal_reference
-          test_classic_compact_save_overwrite_acceptance_pilot test_classic_compact_save_overwrite_acceptance_reference -v
+          test_classic_compact_save_overwrite_acceptance_pilot test_classic_compact_save_overwrite_acceptance_reference
+          test_classic_compact_minimap_seam_pilot test_classic_compact_minimap_recenter -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v
