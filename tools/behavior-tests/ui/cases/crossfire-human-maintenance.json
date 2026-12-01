@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-recreation-commons-annual-budget",
+      "algorithm": "ui.crossfire_human_maintenance.v1",
+      "input": {
+        "seed": 1,
+        "size": [1024, 768],
+        "base": {"name": "Gaia's Landing", "owner_slot": 1, "native_slot": 0, "x": 19, "y": 67},
+        "fixture_facility": {"id": 6, "name": "Recreation Commons"},
+        "stock_control": "first-city-energy-banks-first-turn",
+        "checkpoints": [
+          "stock-budget", "editor-warning", "facility-unselected", "facility-selected",
+          "facility-installed", "city-with-facility", "editor-off", "quoted-budget",
+          "hold-ready", "ordinary-new-year", "paid-budget", "report-closed"
+        ]
+      }
+    }
+  ]
+}
