@@ -1,0 +1,1366 @@
+{
+  "captured_at": "2026-12-01T08:13:46.296733+00:00",
+  "observations": [
+    {
+      "case_sha256": "acd6936503db80c2bb834fa0ca1f7777e83942b6ed5f1b666d50abf25b7a2be4",
+      "id": "citizen-gaian-farm-my2481-merchant-exchange-replay",
+      "output": {
+        "load": {
+          "fresh_native_turn": 1,
+          "requested_year": 2481,
+          "selector": {
+            "id": "load-selected",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    331,
+                    154,
+                    693,
+                    555
+                  ],
+                  "id": "selector",
+                  "label": "Load",
+                  "measurement": "painted-composite-difference",
+                  "parent": null,
+                  "role": "dialog"
+                },
+                {
+                  "bounds": [
+                    495,
+                    164,
+                    528,
+                    175
+                  ],
+                  "id": "selector-title",
+                  "label": "LOAD",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    359,
+                    230,
+                    664,
+                    246
+                  ],
+                  "id": "file-row",
+                  "label": "TRACE380.SAV",
+                  "measurement": "painted-highlight",
+                  "parent": "selector",
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    384,
+                    234,
+                    470,
+                    243
+                  ],
+                  "id": "filename",
+                  "label": "TRACE380.SAV",
+                  "measurement": "glyph-pixels",
+                  "parent": "file-row",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    364,
+                    502,
+                    510,
+                    522
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    427,
+                    508,
+                    446,
+                    518
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    513,
+                    502,
+                    660,
+                    522
+                  ],
+                  "id": "cancel",
+                  "label": "CANCEL",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    558,
+                    508,
+                    613,
+                    518
+                  ],
+                  "id": "cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cancel",
+                  "role": "text"
+                }
+              ]
+            }
+          },
+          "summary": {
+            "id": "load-summary",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    172,
+                    255,
+                    851,
+                    555
+                  ],
+                  "id": "dialog",
+                  "label": "DIFFICULTY LEVEL: CITIZEN",
+                  "measurement": "painted-composite-difference",
+                  "parent": null,
+                  "role": "dialog"
+                },
+                {
+                  "bounds": [
+                    195,
+                    255,
+                    828,
+                    531
+                  ],
+                  "id": "visible-outline",
+                  "label": "Visible outline",
+                  "measurement": "contiguous-visible-frame",
+                  "parent": "dialog",
+                  "role": "frame"
+                },
+                {
+                  "bounds": [
+                    199,
+                    259,
+                    824,
+                    283
+                  ],
+                  "id": "title-panel",
+                  "label": "Title panel",
+                  "measurement": "painted-frame",
+                  "parent": "visible-outline",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    414,
+                    266,
+                    602,
+                    276
+                  ],
+                  "id": "caption",
+                  "label": "DIFFICULTY LEVEL: CITIZEN",
+                  "measurement": "glyph-pixels",
+                  "parent": "title-panel",
+                  "role": "caption"
+                },
+                {
+                  "bounds": [
+                    200,
+                    287,
+                    331,
+                    444
+                  ],
+                  "id": "portrait",
+                  "label": "Leader portrait",
+                  "measurement": "painted-frame",
+                  "parent": "visible-outline",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    336,
+                    287,
+                    824,
+                    336
+                  ],
+                  "id": "summary-info",
+                  "label": "Loaded game details",
+                  "measurement": "painted-frame",
+                  "parent": "visible-outline",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    489,
+                    293,
+                    672,
+                    308
+                  ],
+                  "id": "leader-and-faction",
+                  "label": "LADY DEIRDRE OF THE GAIANS",
+                  "measurement": "glyph-pixels",
+                  "parent": "summary-info",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    517,
+                    313,
+                    640,
+                    325
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2481",
+                  "measurement": "glyph-pixels",
+                  "parent": "summary-info",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    206,
+                    459,
+                    508,
+                    479
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    347,
+                    463,
+                    366,
+                    475
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    514,
+                    459,
+                    816,
+                    479
+                  ],
+                  "id": "cancel",
+                  "label": "CANCEL",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    637,
+                    463,
+                    694,
+                    475
+                  ],
+                  "id": "cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cancel",
+                  "role": "text"
+                }
+              ]
+            }
+          }
+        },
+        "size": [
+          1024,
+          768
+        ],
+        "space": "viewport-pixels-top-left",
+        "trace": [
+          {
+            "city": {
+              "minerals": 134,
+              "native_slot": 6,
+              "owner_slot": 7,
+              "project": -73,
+              "tile_xy": [
+                14,
+                60
+              ],
+              "waiting": []
+            },
+            "id": "MY2481",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2481",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal": 0,
+            "native_turn": 381,
+            "pending_toward": null,
+            "project_locations": {
+              "merchant": -1,
+              "weather": 6
+            },
+            "research": [
+              {
+                "accumulated": 88,
+                "observed_owned_tech_ids": [],
+                "owner_slot": 1,
+                "target_id": 22
+              },
+              {
+                "accumulated": 514,
+                "observed_owned_tech_ids": [
+                  22
+                ],
+                "owner_slot": 7,
+                "target_id": 79
+              }
+            ]
+          },
+          {
+            "city": {
+              "minerals": 150,
+              "native_slot": 6,
+              "owner_slot": 7,
+              "project": -73,
+              "tile_xy": [
+                14,
+                60
+              ],
+              "waiting": []
+            },
+            "id": "MY2482",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2482",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal": 0,
+            "native_turn": 382,
+            "pending_toward": null,
+            "project_locations": {
+              "merchant": -1,
+              "weather": 6
+            },
+            "research": [
+              {
+                "accumulated": 92,
+                "observed_owned_tech_ids": [],
+                "owner_slot": 1,
+                "target_id": 22
+              },
+              {
+                "accumulated": 548,
+                "observed_owned_tech_ids": [
+                  22
+                ],
+                "owner_slot": 7,
+                "target_id": 79
+              }
+            ]
+          },
+          {
+            "city": {
+              "minerals": 166,
+              "native_slot": 6,
+              "owner_slot": 7,
+              "project": -73,
+              "tile_xy": [
+                14,
+                60
+              ],
+              "waiting": []
+            },
+            "id": "MY2483",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2483",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal": 0,
+            "native_turn": 383,
+            "pending_toward": null,
+            "project_locations": {
+              "merchant": -1,
+              "weather": 6
+            },
+            "research": [
+              {
+                "accumulated": 96,
+                "observed_owned_tech_ids": [],
+                "owner_slot": 1,
+                "target_id": 22
+              },
+              {
+                "accumulated": 582,
+                "observed_owned_tech_ids": [
+                  22
+                ],
+                "owner_slot": 7,
+                "target_id": 79
+              }
+            ]
+          },
+          {
+            "city": {
+              "minerals": 182,
+              "native_slot": 6,
+              "owner_slot": 7,
+              "project": -73,
+              "tile_xy": [
+                14,
+                60
+              ],
+              "waiting": []
+            },
+            "id": "MY2484",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    890,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2484",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal": 0,
+            "native_turn": 384,
+            "pending_toward": null,
+            "project_locations": {
+              "merchant": -1,
+              "weather": 6
+            },
+            "research": [
+              {
+                "accumulated": 100,
+                "observed_owned_tech_ids": [],
+                "owner_slot": 1,
+                "target_id": 22
+              },
+              {
+                "accumulated": 7,
+                "observed_owned_tech_ids": [
+                  22,
+                  79
+                ],
+                "owner_slot": 7,
+                "target_id": 39
+              }
+            ]
+          },
+          {
+            "city": {
+              "minerals": 198,
+              "native_slot": 6,
+              "owner_slot": 7,
+              "project": -73,
+              "tile_xy": [
+                14,
+                60
+              ],
+              "waiting": []
+            },
+            "id": "MY2485",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2485",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal": 0,
+            "native_turn": 385,
+            "pending_toward": null,
+            "project_locations": {
+              "merchant": -1,
+              "weather": 6
+            },
+            "research": [
+              {
+                "accumulated": 104,
+                "observed_owned_tech_ids": [],
+                "owner_slot": 1,
+                "target_id": 22
+              },
+              {
+                "accumulated": 40,
+                "observed_owned_tech_ids": [
+                  22,
+                  79
+                ],
+                "owner_slot": 7,
+                "target_id": 39
+              }
+            ]
+          },
+          {
+            "city": {
+              "minerals": 214,
+              "native_slot": 6,
+              "owner_slot": 7,
+              "project": -73,
+              "tile_xy": [
+                14,
+                60
+              ],
+              "waiting": []
+            },
+            "id": "MY2486",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2486",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal": 0,
+            "native_turn": 386,
+            "pending_toward": null,
+            "project_locations": {
+              "merchant": -1,
+              "weather": 6
+            },
+            "research": [
+              {
+                "accumulated": 108,
+                "observed_owned_tech_ids": [],
+                "owner_slot": 1,
+                "target_id": 22
+              },
+              {
+                "accumulated": 74,
+                "observed_owned_tech_ids": [
+                  22,
+                  79
+                ],
+                "owner_slot": 7,
+                "target_id": 39
+              }
+            ]
+          },
+          {
+            "city": {
+              "minerals": 10,
+              "native_slot": 6,
+              "owner_slot": 7,
+              "project": -73,
+              "tile_xy": [
+                14,
+                60
+              ],
+              "waiting": []
+            },
+            "id": "merchant-completed",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    428,
+                    212,
+                    592,
+                    222
+                  ],
+                  "id": "caption",
+                  "label": "OPERATIONS DIRECTOR",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    389,
+                    459,
+                    843,
+                    474
+                  ],
+                  "id": "build-message",
+                  "label": "U.N. HEADQUARTERS (PEACEKEEPER) BUILDS THE MERCHANT EXCHANGE.",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    388,
+                    242,
+                    843,
+                    428
+                  ],
+                  "id": "description",
+                  "label": "Project description",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    182,
+                    488,
+                    840,
+                    508
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    501,
+                    492,
+                    520,
+                    504
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 1,
+            "native_turn": 386,
+            "pending_toward": 2487,
+            "project_locations": {
+              "merchant": 6,
+              "weather": 6
+            },
+            "research": [
+              {
+                "accumulated": 108,
+                "observed_owned_tech_ids": [],
+                "owner_slot": 1,
+                "target_id": 22
+              },
+              {
+                "accumulated": 74,
+                "observed_owned_tech_ids": [
+                  22,
+                  79
+                ],
+                "owner_slot": 7,
+                "target_id": 39
+              }
+            ]
+          },
+          {
+            "city": {
+              "minerals": 10,
+              "native_slot": 6,
+              "owner_slot": 7,
+              "project": -77,
+              "tile_xy": [
+                14,
+                60
+              ],
+              "waiting": []
+            },
+            "id": "research-breakthrough",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    321,
+                    104,
+                    701,
+                    116
+                  ],
+                  "id": "headline",
+                  "label": "OUR RESEARCHERS HAVE MADE A BREAKTHROUGH!",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    346,
+                    136,
+                    680,
+                    174
+                  ],
+                  "id": "title",
+                  "label": "POLYMORPHIC SOFTWARE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    252,
+                    649,
+                    772,
+                    669
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    502,
+                    654,
+                    521,
+                    664
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 1,
+            "native_turn": 387,
+            "pending_toward": 2487,
+            "project_locations": {
+              "merchant": 6,
+              "weather": 6
+            },
+            "research": [
+              {
+                "accumulated": 111,
+                "observed_owned_tech_ids": [
+                  22
+                ],
+                "owner_slot": 1,
+                "target_id": -1
+              },
+              {
+                "accumulated": 117,
+                "observed_owned_tech_ids": [
+                  22,
+                  79
+                ],
+                "owner_slot": 7,
+                "target_id": 39
+              }
+            ]
+          },
+          {
+            "city": {
+              "minerals": 10,
+              "native_slot": 6,
+              "owner_slot": 7,
+              "project": -77,
+              "tile_xy": [
+                14,
+                60
+              ],
+              "waiting": []
+            },
+            "id": "research-choice",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    407,
+                    31,
+                    615,
+                    45
+                  ],
+                  "id": "caption",
+                  "label": "SELECT RESEARCH GOAL",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    41,
+                    54,
+                    270,
+                    395
+                  ],
+                  "chosen": false,
+                  "id": "card-0-0",
+                  "label": "DOCTRINE: INITIATIVE",
+                  "measurement": "painted-frame",
+                  "parent": null,
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    79,
+                    64,
+                    227,
+                    79
+                  ],
+                  "id": "card-0-0-label",
+                  "label": "DOCTRINE: INITIATIVE",
+                  "measurement": "glyph-pixels",
+                  "parent": "card-0-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    276,
+                    54,
+                    507,
+                    395
+                  ],
+                  "chosen": true,
+                  "id": "card-0-1",
+                  "label": "DOCTRINE: AIR POWER",
+                  "measurement": "painted-frame",
+                  "parent": null,
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    311,
+                    64,
+                    470,
+                    79
+                  ],
+                  "id": "card-0-1-label",
+                  "label": "DOCTRINE: AIR POWER",
+                  "measurement": "glyph-pixels",
+                  "parent": "card-0-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    513,
+                    54,
+                    744,
+                    395
+                  ],
+                  "chosen": false,
+                  "id": "card-0-2",
+                  "label": "PROGENITOR PSYCH",
+                  "measurement": "painted-frame",
+                  "parent": null,
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    558,
+                    64,
+                    696,
+                    83
+                  ],
+                  "id": "card-0-2-label",
+                  "label": "PROGENITOR PSYCH",
+                  "measurement": "glyph-pixels",
+                  "parent": "card-0-2",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    750,
+                    54,
+                    981,
+                    395
+                  ],
+                  "chosen": false,
+                  "id": "card-0-3",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": null,
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    775,
+                    64,
+                    948,
+                    100
+                  ],
+                  "id": "card-0-3-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "card-0-3",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    41,
+                    399,
+                    270,
+                    740
+                  ],
+                  "chosen": false,
+                  "id": "card-1-0",
+                  "label": "SECRETS OF THE HUMAN RRAIN",
+                  "measurement": "painted-frame",
+                  "parent": null,
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    62,
+                    409,
+                    241,
+                    445
+                  ],
+                  "id": "card-1-0-label",
+                  "label": "SECRETS OF THE HUMAN RRAIN",
+                  "measurement": "glyph-pixels",
+                  "parent": "card-1-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    276,
+                    399,
+                    507,
+                    740
+                  ],
+                  "chosen": false,
+                  "id": "card-1-1",
+                  "label": "OPTICAL COMPUTERS",
+                  "measurement": "painted-frame",
+                  "parent": null,
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    314,
+                    409,
+                    465,
+                    428
+                  ],
+                  "id": "card-1-1-label",
+                  "label": "OPTICAL COMPUTERS",
+                  "measurement": "glyph-pixels",
+                  "parent": "card-1-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    513,
+                    399,
+                    744,
+                    740
+                  ],
+                  "chosen": false,
+                  "id": "card-1-2",
+                  "label": "DOCTRINE: LOYALTY",
+                  "measurement": "painted-frame",
+                  "parent": null,
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    558,
+                    409,
+                    696,
+                    428
+                  ],
+                  "id": "card-1-2-label",
+                  "label": "DOCTRINE: LOYALTY",
+                  "measurement": "glyph-pixels",
+                  "parent": "card-1-2",
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 1,
+            "native_turn": 387,
+            "pending_toward": 2487,
+            "project_locations": {
+              "merchant": 6,
+              "weather": 6
+            },
+            "research": [
+              {
+                "accumulated": 111,
+                "observed_owned_tech_ids": [
+                  22
+                ],
+                "owner_slot": 1,
+                "target_id": -1
+              },
+              {
+                "accumulated": 117,
+                "observed_owned_tech_ids": [
+                  22,
+                  79
+                ],
+                "owner_slot": 7,
+                "target_id": 39
+              }
+            ]
+          },
+          {
+            "city": {
+              "minerals": 10,
+              "native_slot": 6,
+              "owner_slot": 7,
+              "project": -77,
+              "tile_xy": [
+                14,
+                60
+              ],
+              "waiting": []
+            },
+            "id": "MY2487",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2487",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal": 0,
+            "native_turn": 387,
+            "pending_toward": null,
+            "project_locations": {
+              "merchant": 6,
+              "weather": 6
+            },
+            "research": [
+              {
+                "accumulated": 1,
+                "observed_owned_tech_ids": [
+                  22
+                ],
+                "owner_slot": 1,
+                "target_id": 39
+              },
+              {
+                "accumulated": 117,
+                "observed_owned_tech_ids": [
+                  22,
+                  79
+                ],
+                "owner_slot": 7,
+                "target_id": 39
+              }
+            ]
+          },
+          {
+            "city": {
+              "minerals": 26,
+              "native_slot": 6,
+              "owner_slot": 7,
+              "project": -77,
+              "tile_xy": [
+                14,
+                60
+              ],
+              "waiting": []
+            },
+            "id": "MY2488",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2488",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal": 0,
+            "native_turn": 388,
+            "pending_toward": null,
+            "project_locations": {
+              "merchant": 6,
+              "weather": 6
+            },
+            "research": [
+              {
+                "accumulated": 5,
+                "observed_owned_tech_ids": [
+                  22
+                ],
+                "owner_slot": 1,
+                "target_id": 39
+              },
+              {
+                "accumulated": 162,
+                "observed_owned_tech_ids": [
+                  22,
+                  79
+                ],
+                "owner_slot": 7,
+                "target_id": 39
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "644305a63371a348043c3e5f4ec5e797394dd78f76f177ca701b15505ccf85d0",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "game.ai_merchant_exchange_replay.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "name": "smacx-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2",
+    "replay_source": {
+      "byte_count": 223600,
+      "name": "TRACE380.SAV",
+      "native_turn": 381,
+      "receipt_sha256": "41d6aae345b424726735b9ca8d4532d211816391b9be360f57e658e07cad005a",
+      "sha256": "a9bf215f37327bc6f441c92495933f8566aa824420fd9844a16e822ac455c434"
+    },
+    "uninterrupted_source": {
+      "height": 80,
+      "map_sha256": "8019d86073c0bc370b110dc19524c8a567a47d628ab4f734c08d5d70e60f1c29",
+      "seed": 1,
+      "session_sha256": "9640403d1475ff82f1a76a35454953b23857ed83894a7e723ea33addc8c48090",
+      "source_sha256": "e372999aa1c884b152d8918722c6567108bc5b4ae923ac2bc6aec5107b2e662f",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 40
+    }
+  },
+  "repeat": 2,
+  "suite_sha256": "8cd7bc10755d7cf8a1ad69f5b76948e3f8f331d119efbaf0a74ce7d7a4e79659",
+  "version": 1
+}
