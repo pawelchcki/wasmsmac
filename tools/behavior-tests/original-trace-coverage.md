@@ -4984,6 +4984,15 @@ rival policy and treasury records and all observed world locations agree.
 [Original paid Social Engineering](ui/crossfire-paid-upheaval.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-crossfire-paid-upheaval.json)
 
+The original Human Social Engineering refusal and reversal cases add
+twenty checkpoints. With 11 credits, the original refuses the 40-credit
+switch. Dismissing its warning preserves the draft. After actual payment,
+Cancel preserves 71 credits and pending Police State. Confirming the
+original Frontier reversal restores 111 credits and clears the paid ledger
+within MY2101. The native actor and city locations agree across both cases.
+[Original refusal and refund](ui/crossfire-upheaval-limits.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-upheaval-limits.json)
+
 ## Consecutive original campaign
 
 The recorded original Alien Crossfire campaign covers 71 settled mission
