@@ -110,8 +110,8 @@ class WorkshopAirCampaignRecordTest(unittest.TestCase):
 class WorkshopAirLocationTest(unittest.TestCase):
     def test_exact_fuel_paint_and_same_flight_actor_at_each_observed_site(self):
         rows = list(workshop_air_campaign_locations(Path(__file__).parent, ('rectangle', 'point')))
-        self.assertEqual(Counter(row['kind'] for row in rows), {'point': 1166, 'rectangle': 49})
-        self.assertEqual(len({(r['checkpoint_pointer'], r['pointer']) for r in rows}), 1215)
+        self.assertEqual(Counter(row['kind'] for row in rows), {'point': 1182, 'rectangle': 49})
+        self.assertEqual(len({(r['checkpoint_pointer'], r['pointer']) for r in rows}), 1231)
         phases = ('aircraft-present', 'sortie-east', 'sortie-return')
         fuel = [r for r in rows if r['label'] in ('20/20', '19/20', '18/20')]
         self.assertEqual([(r['checkpoint'], r['label'], r['bounds']) for r in fuel],

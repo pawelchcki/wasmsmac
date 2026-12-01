@@ -75,6 +75,14 @@ actions. Hive Datalinks Morgan contributes 5 Turn Complete clicks.
 Each uses its own recorded 1024×768 scope and stage. Geometry without
 an explicit executed input remains outside this coverage.
 
+The single original campaign audit covers 207 explicit mouse pointers
+across 28 archives from `original_inputs[*].point` and
+`secondary_mouse.viewport_point`. Workshop Air and Sunspot Commlink
+account for 16 and 13 newly indexed journal clicks. These points carry
+the journal checkpoint, native year and input frame checksum. The input
+frame can differ from a measured route frame. Keyboard entries and
+projected anchors are outside this audit.
+
 Eight recorded Load Map source-control profiles now match the bounded
 [first-city native production projection](ui/startup-production-transfer.md):
 project, actual native mineral stock, source-derived recipe price, population and

@@ -96,8 +96,8 @@ class SunspotCampaignRecordTest(unittest.TestCase):
 class SunspotCampaignLocationTest(unittest.TestCase):
     def test_notice_geometry_and_same_original_contact_row(self):
         rows = list(sunspot_campaign_locations(Path(__file__).parent, ('rectangle', 'point')))
-        self.assertEqual(Counter(row['kind'] for row in rows), {'point': 1083, 'rectangle': 36})
-        self.assertEqual(len({(r['checkpoint_pointer'], r['pointer']) for r in rows}), 1119)
+        self.assertEqual(Counter(row['kind'] for row in rows), {'point': 1096, 'rectangle': 36})
+        self.assertEqual(len({(r['checkpoint_pointer'], r['pointer']) for r in rows}), 1132)
         notices = [r for r in rows if r['label'] == 'OK' and r['checkpoint'].endswith('-notice')]
         self.assertEqual([(r['checkpoint'], r['bounds'], r['viewport_size']) for r in notices],
                          [('disruption-notice', [182, 422, 840, 442], [1024, 768]),

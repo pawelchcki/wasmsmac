@@ -323,6 +323,40 @@ class OriginalLocationsTests(unittest.TestCase):
             self.assertEqual((row['space'], row['viewport_size'], row['repeat']), (VIEWPORT_SPACE, [1024, 768], 2))
             self.assertNotIn('actor', row)
 
+    def test_single_campaign_mouse_points_keep_original_journal_provenance(self):
+        from state_trace.original_route_locations import AIR_SOURCE, SUNSPOT_SOURCE
+        from original_locations import campaign_locations
+
+        expected = {}
+        for source, indices in (
+            (AIR_SOURCE, (1197, 1198, 1199, 1200, 1201, 1202, 1204, 1205, 1206, 1207, 1208,
+                          1209, 1210, 1211, 1215, 1216)),
+            (SUNSPOT_SOURCE, (1072, 1079, 1080, 1081, 1082, 1117, 1133, 1134, 1135, 1136, 1137, 1138, 1139)),
+        ):
+            original = read_json(ROOT / source)
+            self.assertEqual(original['mode'], 'one consecutive original campaign')
+            self.assertEqual(original['coordinates']['viewport_size'], [1024, 768])
+            self.assertEqual(tuple(row['index'] for row in original['original_inputs']
+                                   if row['action'] == 'click'), indices)
+            for i, row in enumerate(original['original_inputs']):
+                if row['action'] == 'click':
+                    expected[(source.as_posix(), f'/original_inputs/{i}/point')] = (
+                        f"input-{row['index']}", f'/original_inputs/{i}', row['point'],
+                        row['frame_sha256'], row['native_year'], original['provenance']['executable_sha256'],
+                    )
+
+        names = {source for source, _ in expected}
+        rows = [row for row in campaign_locations(ROOT, ('point',))
+                if row['source'] in names and row['pointer'].startswith('/original_inputs/')]
+        self.assertEqual(len(rows), 29)
+        self.assertEqual({(row['source'], row['pointer']): (
+            row['checkpoint'], row['checkpoint_pointer'], row['point'], row['viewport_sha256'],
+            row['native_year'], row['executable_sha256'],
+        ) for row in rows}, expected)
+        for row in rows:
+            self.assertEqual((row['space'], row['viewport_size']), (VIEWPORT_SPACE, [1024, 768]))
+            self.assertNotIn('actor', row)
+
     def test_native_local_tiles_worked_tiles_and_painted_readouts_are_locatable(self):
         case = 'workshop-armored-sea-former-height-refusal-and-lower'
         entries = [row for row in locations(ROOT, ('point',))

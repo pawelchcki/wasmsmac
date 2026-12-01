@@ -1,6 +1,7 @@
 """Index native locations and measured paint from original campaign routes."""
 
 import json
+import re
 from pathlib import Path
 
 from state_trace.garden_riot_locations import EXECUTABLE, MAP_TILE, actors, camera_points, pointer, rectangle
@@ -173,6 +174,28 @@ def weather_paradigm_campaign_locations(directory, kinds=('rectangle',)):
             yield entry
 
 
+def campaign_journal_clicks(source, document):
+    """Use the original journal checkpoint and its own frame receipt."""
+    viewport = document['coordinates']['viewport_size']
+    for index, row in enumerate(document['original_inputs']):
+        if row.get('action') != 'click':
+            continue
+        point, frame = row.get('point'), row.get('frame_sha256')
+        if (not isinstance(point, list) or len(point) != 2
+                or not all(type(pixel) is int and 0 <= pixel < extent
+                           for pixel, extent in zip(point, viewport, strict=True))
+                or type(row.get('index')) is not int or type(row.get('native_year')) is not int
+                or not isinstance(frame, str) or not re.fullmatch(r'[0-9a-f]{64}', frame)):
+            continue
+        path = ('original_inputs', index)
+        yield dict(source=source.as_posix(), edition='alien-crossfire', executable_sha256=EXECUTABLE,
+                   case=source.stem, observation_mode='one-consecutive-original-campaign',
+                   checkpoint=f"input-{row['index']}", checkpoint_pointer=pointer(path),
+                   viewport_sha256=frame, viewport_size=viewport, native_year=row['native_year'],
+                   pointer=pointer((*path, 'point')), kind='point', space=VIEWPORT_SPACE,
+                   label='Original pointer input', point=point)
+
+
 def sunspot_campaign_locations(directory, kinds=('rectangle',)):
     source = directory / SUNSPOT_SOURCE
     if not source.is_file():
@@ -180,6 +203,8 @@ def sunspot_campaign_locations(directory, kinds=('rectangle',)):
     document = route_document(source, 'provenance')
     for index, stage in enumerate(document['route']):
         yield from stage_locations(SUNSPOT_SOURCE, document, ('route', index), stage, kinds)
+    if 'point' in kinds:
+        yield from campaign_journal_clicks(SUNSPOT_SOURCE, document)
 
 
 def workshop_air_campaign_locations(directory, kinds=('rectangle',)):
@@ -190,6 +215,7 @@ def workshop_air_campaign_locations(directory, kinds=('rectangle',)):
     for index, stage in enumerate(document['route']):
         yield from stage_locations(AIR_SOURCE, document, ('route', index), stage, kinds)
     if 'point' in kinds:
+        yield from campaign_journal_clicks(AIR_SOURCE, document)
         later = document['later_home']
         for index, actor in enumerate(later['actors']):
             yield dict(source=AIR_SOURCE.as_posix(), edition='alien-crossfire', executable_sha256=EXECUTABLE,
