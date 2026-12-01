@@ -77,6 +77,9 @@ class OriginalT1040Tests(unittest.TestCase):
         hud = [p for p in stage['paint'] if p['id'].startswith('population-hud')]
         self.assertEqual([(p['role'], p['bounds']) for p in hud],
                          [('text', [294, 588, 723, 599]), ('text', [294, 602, 331, 611])])
+        indexed = [r for r in self.locations if r['checkpoint'] == stage['id']
+                   and r.get('bounds') in [p['bounds'] for p in hud]]
+        self.assertEqual([(r['role'], r['bounds']) for r in indexed], [(p['role'], p['bounds']) for p in hud])
         by_key = {r['pointer']: r for r in self.locations}
         control_bounds = [by_key[r['control_pointer']]['bounds'] for r in self.locations if 'control_pointer' in r]
         self.assertTrue(all(p['bounds'] not in control_bounds for p in hud))

@@ -72,6 +72,8 @@ def stage_locations(source, document, path, stage, kinds):
         for index, control in enumerate(stage['paint']):
             flags = {key: control[key] for key in ('selected', 'focused', 'visually_focused') if key in control}
             state = {'element_state': flags} if flags else {}
+            if role := control.get('role'):
+                state['role'] = role
             if crop_hash := control.get('crop_rgb_sha256'):
                 source_frames = stage['source']
                 measurement = (source_frames['control_frame_sha256'] if 'control_frame_sha256' in source_frames
