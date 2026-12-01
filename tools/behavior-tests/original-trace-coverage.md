@@ -4975,6 +4975,15 @@ reserves and the measured actor, city, and research states match the control.
 [Original human facility maintenance](ui/crossfire-human-maintenance.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-crossfire-human-maintenance.json)
 
+The original human Social Engineering cases add eighteen checkpoints
+on Transcend. The Police State quote is 40 credits with 111 in reserve.
+Paying leaves 71 credits and records Police State as pending. The next
+ordinary turn activates it, clears the paid ledger, and leaves 72 credits.
+Declining leads to Frontier and 112 credits after the same turn. The six
+rival policy and treasury records and all observed world locations agree.
+[Original paid Social Engineering](ui/crossfire-paid-upheaval.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-paid-upheaval.json)
+
 ## Consecutive original campaign
 
 The recorded original Alien Crossfire campaign covers 71 settled mission
@@ -4998,6 +5007,15 @@ actor locations. The location catalogue carries each observed world and
 camera with its own provenance.
 [Original Garden riot and Doctor recovery](state_trace/garden-riot-campaign-original.md) ·
 [Original observations](state_trace/garden-riot-campaign-observations/citizen-gaian-garden-doctor.json)
+
+The original campaign records six stages of Lal’s Council election and a
+later native Governor readback. The original seats and ballot expose all
+seven voting weights. The human chooses Deirdre and the original result
+shows Lal winning 25 to 21. Native Governor slot 7 stays active after the
+result closes and at MY2291. The campaign catalogue exposes the measured
+seats, choices, result, and all original unit and base locations.
+[Original Lal Council election](state_trace/lal-organic-council-original.md) ·
+[Original observations](state_trace/lal-organic-council-observations/citizen-gaian-lal-governor.json)
 
 ## Other gameplay and presentation domains
 
