@@ -1,0 +1,371 @@
+{
+  "version": 1,
+  "name": "Original armored Supply assignment to The Weather Paradigm",
+  "cases": [
+    {
+      "id": "workshop-supply-handoff-weather-paradigm",
+      "algorithm": "ui.workshop_supply_project.v1",
+      "input": {
+        "fixture": {
+          "seed": 1,
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "viewport": [
+            1024,
+            768
+          ],
+          "map": "flat-arid-40-by-80",
+          "added_starting_technologies": [
+            "IndAuto",
+            "Indust"
+          ],
+          "base_tile": [
+            19,
+            67
+          ],
+          "placement": "original-scenario-create-unit",
+          "target_project": "The Weather Paradigm"
+        },
+        "steps": [
+          {
+            "id": "initial",
+            "view": "map",
+            "input": null
+          },
+          {
+            "id": "open-workshop",
+            "view": "workshop",
+            "input": "u",
+            "draft": [
+              65,
+              0,
+              0
+            ],
+            "preview": "SCOUT INFANTRY",
+            "quote": 8
+          },
+          {
+            "id": "select-stock-crawler",
+            "view": "workshop",
+            "input": [
+              275,
+              730
+            ],
+            "target": "roster-3",
+            "draft": [
+              5,
+              20,
+              0
+            ],
+            "preview": "SUPPLY CRAWLER",
+            "quote": 24
+          },
+          {
+            "id": "open-armor",
+            "view": "armor",
+            "input": [
+              295,
+              401
+            ],
+            "target": "armor",
+            "draft": [
+              5,
+              20,
+              0
+            ]
+          },
+          {
+            "id": "choose-synthmetal",
+            "view": "workshop",
+            "input": [
+              402,
+              219
+            ],
+            "target": "cell-0-1",
+            "draft": [
+              5,
+              20,
+              1
+            ],
+            "preview": "SUPPLY",
+            "quote": 40
+          },
+          {
+            "id": "apply-crawler",
+            "view": "workshop",
+            "input": [
+              295,
+              500
+            ],
+            "target": "apply",
+            "draft": [
+              127,
+              20,
+              1
+            ],
+            "preview": "SUPPLY",
+            "quote": 40
+          },
+          {
+            "id": "done-workshop",
+            "view": "map",
+            "input": [
+              295,
+              524
+            ],
+            "target": "done"
+          },
+          {
+            "id": "open-city",
+            "view": "city",
+            "input": "Return",
+            "project": "FORMERS",
+            "turns": 7
+          },
+          {
+            "id": "open-change",
+            "view": "production",
+            "input": [
+              187,
+              724
+            ],
+            "target": "change",
+            "focus": 3
+          },
+          {
+            "id": "focus-weather",
+            "view": "production",
+            "input": [
+              644,
+              228
+            ],
+            "target": "option-8",
+            "focus": 8
+          },
+          {
+            "id": "commit-weather",
+            "view": "city",
+            "input": [
+              561,
+              515
+            ],
+            "target": "ok",
+            "project": "THE WEATHER PARADIGM",
+            "turns": 151
+          },
+          {
+            "id": "close-city",
+            "view": "map",
+            "input": "Escape"
+          },
+          {
+            "id": "editor-warning",
+            "view": "warning",
+            "input": "ctrl+k",
+            "focus": 0
+          },
+          {
+            "id": "focus-consent",
+            "view": "warning",
+            "input": [
+              229,
+              373
+            ],
+            "target": "option-1",
+            "focus": 1
+          },
+          {
+            "id": "editor-on",
+            "view": "map",
+            "input": [
+              510,
+              402
+            ],
+            "target": "ok"
+          },
+          {
+            "id": "map-view",
+            "view": "map",
+            "input": "v",
+            "selection": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "open-map-menu",
+            "view": "root",
+            "input": [
+              24,
+              538
+            ],
+            "target": "map-menu",
+            "selection": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "open-scenario",
+            "view": "scenario",
+            "input": [
+              26,
+              466
+            ],
+            "target": "menu-6",
+            "selection": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "open-create-unit",
+            "view": "creator",
+            "input": [
+              192,
+              70
+            ],
+            "target": "scenario-row-3",
+            "selection": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "first-creator-scroll",
+            "view": "creator",
+            "input": [
+              839,
+              465
+            ],
+            "target": "scroll-track",
+            "selection": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "final-creator-scroll",
+            "view": "creator",
+            "input": [
+              839,
+              465
+            ],
+            "target": "scroll-track",
+            "selection": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "focus-supply",
+            "view": "creator",
+            "input": [
+              300,
+              316
+            ],
+            "target": "create-option-2",
+            "selection": [
+              0,
+              0
+            ],
+            "selected": "SUPPLY"
+          },
+          {
+            "id": "place-supply",
+            "view": "map",
+            "input": [
+              654,
+              520
+            ],
+            "target": "create-ok",
+            "selection": [
+              0,
+              7
+            ]
+          },
+          {
+            "id": "editor-off",
+            "view": "map",
+            "input": "ctrl+k",
+            "selection": [
+              0,
+              7
+            ]
+          },
+          {
+            "id": "active-supply",
+            "view": "map",
+            "input": "Tab",
+            "selection": [
+              1,
+              7
+            ],
+            "supply_hud": true
+          },
+          {
+            "id": "open-contribution",
+            "view": "offer",
+            "input": "o",
+            "selection": [
+              1,
+              7
+            ],
+            "focus": 0
+          },
+          {
+            "id": "decline-contribution",
+            "view": "map",
+            "input": "Return",
+            "selection": [
+              1,
+              7
+            ],
+            "supply_hud": true
+          },
+          {
+            "id": "reopen-contribution",
+            "view": "offer",
+            "input": "o",
+            "selection": [
+              1,
+              7
+            ],
+            "focus": 0
+          },
+          {
+            "id": "focus-contribution",
+            "view": "offer",
+            "input": [
+              415,
+              449
+            ],
+            "target": "assign",
+            "selection": [
+              1,
+              7
+            ],
+            "focus": 1
+          },
+          {
+            "id": "assign-supply",
+            "view": "map",
+            "input": "Return"
+          },
+          {
+            "id": "verify-delivered-city",
+            "view": "city",
+            "input": "Return",
+            "project": "THE WEATHER PARADIGM",
+            "turns": 111
+          },
+          {
+            "id": "close-delivered-city",
+            "view": "map",
+            "input": "Escape"
+          }
+        ]
+      }
+    }
+  ]
+}
