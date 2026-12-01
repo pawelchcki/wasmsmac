@@ -489,6 +489,50 @@ def compact_detail_map_geometry(output, kinds, geometry):
                     yield ('rectangle', (*path, 'toolbar_glyph_bounds', icon), icon, checkpoint, VIEWPORT_SPACE, bounds)
 
 
+def economic_deadline_geometry(output, kinds, geometry):
+    trace = output['trace']
+    research = output['research_events']
+    for kind, path, label, checkpoint, space, bounds in geometry:
+        if path[0] == 'load':
+            checkpoint = 'load-summary' if path[1] == 'summary' else 'load-selector'
+            if path[1] == 'filename_bounds':
+                label = output['load']['selected_save']
+            elif path[1] == 'selector_input' or path[2:3] == ('input',):
+                label = 'OK'
+        elif path[0] == 'trace':
+            checkpoint = f"MY{2100 + trace[path[1]]['native_turn']}"
+            if path[2] == 'input':
+                label = 'Turn Complete'
+        elif path[0] == 'research_events':
+            event = research[path[1]]
+            checkpoint = event['stage']
+            if path[2] == 'input':
+                label = 'OK' if event['input']['control'] == 'award-ok' else 'Advanced Ecological Engineering'
+            elif path[2] == 'paint':
+                parent = at_path(output, path[:-1])
+                label = parent.get('painted_label', label)
+                if path[-1] == 'card_bounds':
+                    title = parent['title']
+                    label = title.get('painted_label') or ' '.join(
+                        line['painted_label'] for line in title.get('lines', ()) if line['painted_label']
+                    ) or label
+        yield kind, path, label, checkpoint, space, bounds
+    if 'point' not in kinds:
+        return
+    summary = output['load']['summary']['input']
+    yield ('point', ('load', 'summary', 'input', 'click_viewport_point'), 'OK', 'load-summary',
+           VIEWPORT_SPACE, summary['click_viewport_point'])
+    for index, stage in enumerate(trace):
+        if action := stage.get('input'):
+            yield ('point', ('trace', index, 'input', 'click_viewport_point'), 'Turn Complete',
+                   f"MY{2100 + stage['native_turn']}", VIEWPORT_SPACE, action['click_viewport_point'])
+    for index, event in enumerate(research):
+        action = event['input']
+        label = 'OK' if action['control'] == 'award-ok' else 'Advanced Ecological Engineering'
+        yield ('point', ('research_events', index, 'input', 'click_viewport_point'), label,
+               event['stage'], VIEWPORT_SPACE, action['click_viewport_point'])
+
+
 def locations(directory, kinds=('rectangle',)):
     for domain in ('ui', 'state_trace'):
         for source in sorted((directory / domain / 'observations').glob('smac*.json')):
@@ -520,6 +564,8 @@ def locations(directory, kinds=('rectangle',)):
                 if contract in ('ui.classic_compact_detail_map_round_trip_pilot.v1',
                                 'ui.classic_compact_detail_map_second_click_pilot.v2'):
                     geometry = compact_detail_map_geometry(output, kinds, geometry)
+                if contract == 'game.alien_crossfire_late_economic_terminal_pilot.v4':
+                    geometry = economic_deadline_geometry(output, kinds, geometry)
                 for kind, path, label, checkpoint, space, value in geometry:
                     presentation_frame = (presentation_viewport and len(path) >= 5 and path[0] == 'checkpoints'
                                           and type(path[1]) is int and path[2:4] == ('state', 'presentation'))

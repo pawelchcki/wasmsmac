@@ -1,0 +1,1383 @@
+{
+  "captured_at": "2026-12-01T13:12:36.789817+00:00",
+  "observations": [
+    {
+      "case_sha256": "45bd6217cb802fea3b40da99e09ca24edc8a30bd89283d75a7f63cc2cf827c0b",
+      "id": "crossfire-trace720-economic-terminal-pilot",
+      "output": {
+        "boundary": null,
+        "input_bytes_preserved": true,
+        "load": {
+          "filename_bounds": [
+            393,
+            243,
+            479,
+            252
+          ],
+          "selected_save": "TRACE720.SAV",
+          "selector_input": {
+            "click_viewport_point": [
+              442,
+              521
+            ],
+            "control": "ok",
+            "control_bounds": [
+              373,
+              511,
+              511,
+              531
+            ]
+          },
+          "summary": {
+            "bounds": [
+              517,
+              322,
+              640,
+              334
+            ],
+            "input": {
+              "click_viewport_point": [
+                357,
+                478
+              ],
+              "control": "ok",
+              "control_bounds": [
+                206,
+                468,
+                508,
+                488
+              ]
+            },
+            "label": "MISSION YEAR 2821"
+          }
+        },
+        "opening_guard_verified": true,
+        "research_events": [
+          {
+            "guard": {
+              "gaian_has_tech_9": true,
+              "gaian_labs": 87,
+              "gaian_research_target": -1,
+              "headquarters": [
+                {
+                  "base_slot": 0,
+                  "owner_slot": 2,
+                  "tile_xy": [
+                    1,
+                    3
+                  ]
+                },
+                {
+                  "base_slot": 45,
+                  "owner_slot": 1,
+                  "tile_xy": [
+                    0,
+                    38
+                  ]
+                }
+              ]
+            },
+            "input": {
+              "click_viewport_point": [
+                512,
+                658
+              ],
+              "control": "award-ok",
+              "control_bounds": [
+                252,
+                649,
+                772,
+                669
+              ]
+            },
+            "modal_context": {
+              "alive_mask": 7,
+              "human_mask": 2,
+              "modal_flag": 1,
+              "turn": 726
+            },
+            "paint": {
+              "headline": {
+                "bounds": [
+                  321,
+                  104,
+                  701,
+                  116
+                ],
+                "painted_label": "OUR RESEARCHERS HAVE MADE A BREAKTHROUGH!"
+              },
+              "ok": {
+                "bounds": [
+                  502,
+                  654,
+                  521,
+                  664
+                ],
+                "control_bounds": [
+                  252,
+                  649,
+                  772,
+                  669
+                ],
+                "painted_label": "OK"
+              },
+              "title": {
+                "bounds": [
+                  379,
+                  136,
+                  645,
+                  174
+                ],
+                "painted_label": "APPLIED RELATIVITY"
+              },
+              "view": "breakthrough"
+            },
+            "stage": "applied-relativity-award"
+          },
+          {
+            "guard": {
+              "gaian_has_tech_9": true,
+              "gaian_labs": 87,
+              "gaian_research_target": -1,
+              "headquarters": [
+                {
+                  "base_slot": 0,
+                  "owner_slot": 2,
+                  "tile_xy": [
+                    1,
+                    3
+                  ]
+                },
+                {
+                  "base_slot": 45,
+                  "owner_slot": 1,
+                  "tile_xy": [
+                    0,
+                    38
+                  ]
+                }
+              ]
+            },
+            "input": {
+              "click_viewport_point": [
+                696,
+                275
+              ],
+              "control": "adv-ecological-engineering-card",
+              "control_bounds": [
+                606,
+                206,
+                785,
+                587
+              ]
+            },
+            "modal_context": {
+              "alive_mask": 7,
+              "human_mask": 2,
+              "modal_flag": 1,
+              "turn": 726
+            },
+            "paint": {
+              "caption": {
+                "bounds": [
+                  408,
+                  183,
+                  616,
+                  197
+                ],
+                "painted_label": "SELECT RESEARCH GOAL"
+              },
+              "cards": [
+                {
+                  "card_bounds": [
+                    53,
+                    206,
+                    230,
+                    587
+                  ],
+                  "column": 0,
+                  "row": 0,
+                  "title": {
+                    "bounds": [
+                      71,
+                      216,
+                      209,
+                      235
+                    ],
+                    "painted_label": "PROGENITOR PSYCH"
+                  }
+                },
+                {
+                  "card_bounds": [
+                    236,
+                    206,
+                    415,
+                    587
+                  ],
+                  "column": 1,
+                  "row": 0,
+                  "title": {
+                    "bounds": [
+                      248,
+                      216,
+                      397,
+                      235
+                    ],
+                    "painted_label": "ORBITAL SPACEFLIGHT"
+                  }
+                },
+                {
+                  "card_bounds": [
+                    421,
+                    206,
+                    600,
+                    587
+                  ],
+                  "column": 2,
+                  "row": 0,
+                  "title": {
+                    "bounds": [
+                      447,
+                      216,
+                      568,
+                      235
+                    ],
+                    "painted_label": "SILKSTEEL ALLOYS"
+                  }
+                },
+                {
+                  "card_bounds": [
+                    606,
+                    206,
+                    785,
+                    587
+                  ],
+                  "column": 3,
+                  "row": 0,
+                  "title": {
+                    "lines": [
+                      {
+                        "bounds": [
+                          627,
+                          216,
+                          752,
+                          235
+                        ],
+                        "painted_label": "ADV. ECOLOGICAL"
+                      },
+                      {
+                        "bounds": [
+                          646,
+                          240,
+                          740,
+                          258
+                        ],
+                        "painted_label": "ENGINEERING"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "card_bounds": [
+                    791,
+                    206,
+                    970,
+                    587
+                  ],
+                  "column": 4,
+                  "row": 0,
+                  "title": {
+                    "bounds": [
+                      821,
+                      216,
+                      936,
+                      252
+                    ],
+                    "lines": [
+                      {
+                        "bounds": [
+                          845,
+                          216,
+                          906,
+                          235
+                        ],
+                        "painted_label": "ORGANIC"
+                      },
+                      {
+                        "bounds": [
+                          821,
+                          240,
+                          936,
+                          252
+                        ],
+                        "painted_label": null
+                      }
+                    ],
+                    "painted_label": null
+                  }
+                }
+              ],
+              "view": "research-chooser"
+            },
+            "stage": "advanced-ecological-engineering-chooser"
+          }
+        ],
+        "size": [
+          1024,
+          768
+        ],
+        "space": "viewport-pixels-top-left",
+        "stop": "native-turn-limit-reached",
+        "trace": [
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                6,
+                38
+              ],
+              "top_left_tile_xy": [
+                35,
+                25
+              ],
+              "zoom_factor": 0
+            },
+            "controls": {
+              "menu": {
+                "glyph_bounds": [
+                  44,
+                  533,
+                  84,
+                  543
+                ],
+                "label": "MENU"
+              },
+              "mission_year": {
+                "glyph_bounds": [
+                  789,
+                  729,
+                  889,
+                  738
+                ],
+                "label": "MISSION YEAR 2821"
+              },
+              "turn_complete": {
+                "glyph_bounds": [
+                  839,
+                  579,
+                  957,
+                  589
+                ],
+                "label": "TURN COMPLETE"
+              }
+            },
+            "faction_slots": [
+              {
+                "alive": true,
+                "id": 1,
+                "is_human": true
+              },
+              {
+                "alive": true,
+                "id": 2,
+                "is_human": false
+              },
+              {
+                "alive": false,
+                "id": 3,
+                "is_human": false
+              },
+              {
+                "alive": false,
+                "id": 4,
+                "is_human": false
+              },
+              {
+                "alive": false,
+                "id": 5,
+                "is_human": false
+              },
+              {
+                "alive": false,
+                "id": 6,
+                "is_human": false
+              },
+              {
+                "alive": false,
+                "id": 7,
+                "is_human": false
+              }
+            ],
+            "input": {
+              "click_viewport_point": [
+                890,
+                584
+              ],
+              "control": "turn-complete",
+              "control_glyph_bounds": [
+                839,
+                579,
+                957,
+                589
+              ],
+              "from_native_turn": 721
+            },
+            "markets": {
+              "player:1": {
+                "deadline_turn": 0,
+                "stake": 0
+              },
+              "player:2": {
+                "deadline_turn": 726,
+                "stake": 1000
+              },
+              "player:3": {
+                "deadline_turn": 0,
+                "stake": 0
+              },
+              "player:4": {
+                "deadline_turn": 0,
+                "stake": 0
+              },
+              "player:5": {
+                "deadline_turn": 0,
+                "stake": 0
+              },
+              "player:6": {
+                "deadline_turn": 0,
+                "stake": 0
+              },
+              "player:7": {
+                "deadline_turn": 0,
+                "stake": 0
+              }
+            },
+            "modal_context": {
+              "alive_mask": 7,
+              "human_mask": 2,
+              "modal_flag": 0,
+              "turn": 721
+            },
+            "native_turn": 721,
+            "selection": {
+              "mode": 0,
+              "selected_native_slot": -1
+            }
+          },
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                6,
+                38
+              ],
+              "top_left_tile_xy": [
+                35,
+                25
+              ],
+              "zoom_factor": 0
+            },
+            "controls": {
+              "menu": {
+                "glyph_bounds": [
+                  44,
+                  533,
+                  84,
+                  543
+                ],
+                "label": "MENU"
+              },
+              "mission_year": {
+                "glyph_bounds": [
+                  789,
+                  729,
+                  889,
+                  738
+                ],
+                "label": "MISSION YEAR 2822"
+              },
+              "turn_complete": {
+                "glyph_bounds": [
+                  839,
+                  579,
+                  957,
+                  589
+                ],
+                "label": "TURN COMPLETE"
+              }
+            },
+            "faction_slots": [
+              {
+                "alive": true,
+                "id": 1,
+                "is_human": true
+              },
+              {
+                "alive": true,
+                "id": 2,
+                "is_human": false
+              },
+              {
+                "alive": false,
+                "id": 3,
+                "is_human": false
+              },
+              {
+                "alive": false,
+                "id": 4,
+                "is_human": false
+              },
+              {
+                "alive": false,
+                "id": 5,
+                "is_human": false
+              },
+              {
+                "alive": false,
+                "id": 6,
+                "is_human": false
+              },
+              {
+                "alive": false,
+                "id": 7,
+                "is_human": false
+              }
+            ],
+            "input": {
+              "click_viewport_point": [
+                890,
+                584
+              ],
+              "control": "turn-complete",
+              "control_glyph_bounds": [
+                839,
+                579,
+                957,
+                589
+              ],
+              "from_native_turn": 722
+            },
+            "markets": {
+              "player:1": {
+                "deadline_turn": 0,
+                "stake": 0
+              },
+              "player:2": {
+                "deadline_turn": 726,
+                "stake": 1000
+              },
+              "player:3": {
+                "deadline_turn": 0,
+                "stake": 0
+              },
+              "player:4": {
+                "deadline_turn": 0,
+                "stake": 0
+              },
+              "player:5": {
+                "deadline_turn": 0,
+                "stake": 0
+              },
+              "player:6": {
+                "deadline_turn": 0,
+                "stake": 0
+              },
+              "player:7": {
+                "deadline_turn": 0,
+                "stake": 0
+              }
+            },
+            "modal_context": {
+              "alive_mask": 7,
+              "human_mask": 2,
+              "modal_flag": 0,
+              "turn": 722
+            },
+            "native_turn": 722,
+            "selection": {
+              "mode": 0,
+              "selected_native_slot": -1
+            }
+          },
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                6,
+                38
+              ],
+              "top_left_tile_xy": [
+                35,
+                25
+              ],
+              "zoom_factor": 0
+            },
+            "controls": {
+              "menu": {
+                "glyph_bounds": [
+                  44,
+                  533,
+                  84,
+                  543
+                ],
+                "label": "MENU"
+              },
+              "mission_year": {
+                "glyph_bounds": [
+                  789,
+                  729,
+                  889,
+                  738
+                ],
+                "label": "MISSION YEAR 2823"
+              },
+              "turn_complete": {
+                "glyph_bounds": [
+                  839,
+                  579,
+                  957,
+                  589
+                ],
+                "label": "TURN COMPLETE"
+              }
+            },
+            "faction_slots": [
+              {
+                "alive": true,
+                "id": 1,
+                "is_human": true
+              },
+              {
+                "alive": true,
+                "id": 2,
+                "is_human": false
+              },
+              {
+                "alive": false,
+                "id": 3,
+                "is_human": false
+              },
+              {
+                "alive": false,
+                "id": 4,
+                "is_human": false
+              },
+              {
+                "alive": false,
+                "id": 5,
+                "is_human": false
+              },
+              {
+                "alive": false,
+                "id": 6,
+                "is_human": false
+              },
+              {
+                "alive": false,
+                "id": 7,
+                "is_human": false
+              }
+            ],
+            "input": {
+              "click_viewport_point": [
+                890,
+                584
+              ],
+              "control": "turn-complete",
+              "control_glyph_bounds": [
+                839,
+                579,
+                957,
+                589
+              ],
+              "from_native_turn": 723
+            },
+            "markets": {
+              "player:1": {
+                "deadline_turn": 0,
+                "stake": 0
+              },
+              "player:2": {
+                "deadline_turn": 726,
+                "stake": 1000
+              },
+              "player:3": {
+                "deadline_turn": 0,
+                "stake": 0
+              },
+              "player:4": {
+                "deadline_turn": 0,
+                "stake": 0
+              },
+              "player:5": {
+                "deadline_turn": 0,
+                "stake": 0
+              },
+              "player:6": {
+                "deadline_turn": 0,
+                "stake": 0
+              },
+              "player:7": {
+                "deadline_turn": 0,
+                "stake": 0
+              }
+            },
+            "modal_context": {
+              "alive_mask": 7,
+              "human_mask": 2,
+              "modal_flag": 0,
+              "turn": 723
+            },
+            "native_turn": 723,
+            "selection": {
+              "mode": 0,
+              "selected_native_slot": -1
+            }
+          },
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                6,
+                38
+              ],
+              "top_left_tile_xy": [
+                35,
+                25
+              ],
+              "zoom_factor": 0
+            },
+            "controls": {
+              "menu": {
+                "glyph_bounds": [
+                  44,
+                  533,
+                  84,
+                  543
+                ],
+                "label": "MENU"
+              },
+              "mission_year": {
+                "glyph_bounds": [
+                  789,
+                  729,
+                  890,
+                  738
+                ],
+                "label": "MISSION YEAR 2824"
+              },
+              "turn_complete": {
+                "glyph_bounds": [
+                  839,
+                  579,
+                  957,
+                  589
+                ],
+                "label": "TURN COMPLETE"
+              }
+            },
+            "faction_slots": [
+              {
+                "alive": true,
+                "id": 1,
+                "is_human": true
+              },
+              {
+                "alive": true,
+                "id": 2,
+                "is_human": false
+              },
+              {
+                "alive": false,
+                "id": 3,
+                "is_human": false
+              },
+              {
+                "alive": false,
+                "id": 4,
+                "is_human": false
+              },
+              {
+                "alive": false,
+                "id": 5,
+                "is_human": false
+              },
+              {
+                "alive": false,
+                "id": 6,
+                "is_human": false
+              },
+              {
+                "alive": false,
+                "id": 7,
+                "is_human": false
+              }
+            ],
+            "input": {
+              "click_viewport_point": [
+                890,
+                584
+              ],
+              "control": "turn-complete",
+              "control_glyph_bounds": [
+                839,
+                579,
+                957,
+                589
+              ],
+              "from_native_turn": 724
+            },
+            "markets": {
+              "player:1": {
+                "deadline_turn": 0,
+                "stake": 0
+              },
+              "player:2": {
+                "deadline_turn": 726,
+                "stake": 1000
+              },
+              "player:3": {
+                "deadline_turn": 0,
+                "stake": 0
+              },
+              "player:4": {
+                "deadline_turn": 0,
+                "stake": 0
+              },
+              "player:5": {
+                "deadline_turn": 0,
+                "stake": 0
+              },
+              "player:6": {
+                "deadline_turn": 0,
+                "stake": 0
+              },
+              "player:7": {
+                "deadline_turn": 0,
+                "stake": 0
+              }
+            },
+            "modal_context": {
+              "alive_mask": 7,
+              "human_mask": 2,
+              "modal_flag": 0,
+              "turn": 724
+            },
+            "native_turn": 724,
+            "selection": {
+              "mode": 0,
+              "selected_native_slot": -1
+            }
+          },
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                6,
+                38
+              ],
+              "top_left_tile_xy": [
+                35,
+                25
+              ],
+              "zoom_factor": 0
+            },
+            "controls": {
+              "menu": {
+                "glyph_bounds": [
+                  44,
+                  533,
+                  84,
+                  543
+                ],
+                "label": "MENU"
+              },
+              "mission_year": {
+                "glyph_bounds": [
+                  789,
+                  729,
+                  889,
+                  738
+                ],
+                "label": "MISSION YEAR 2825"
+              },
+              "turn_complete": {
+                "glyph_bounds": [
+                  839,
+                  579,
+                  957,
+                  589
+                ],
+                "label": "TURN COMPLETE"
+              }
+            },
+            "faction_slots": [
+              {
+                "alive": true,
+                "id": 1,
+                "is_human": true
+              },
+              {
+                "alive": true,
+                "id": 2,
+                "is_human": false
+              },
+              {
+                "alive": false,
+                "id": 3,
+                "is_human": false
+              },
+              {
+                "alive": false,
+                "id": 4,
+                "is_human": false
+              },
+              {
+                "alive": false,
+                "id": 5,
+                "is_human": false
+              },
+              {
+                "alive": false,
+                "id": 6,
+                "is_human": false
+              },
+              {
+                "alive": false,
+                "id": 7,
+                "is_human": false
+              }
+            ],
+            "input": {
+              "click_viewport_point": [
+                890,
+                584
+              ],
+              "control": "turn-complete",
+              "control_glyph_bounds": [
+                839,
+                579,
+                957,
+                589
+              ],
+              "from_native_turn": 725
+            },
+            "markets": {
+              "player:1": {
+                "deadline_turn": 0,
+                "stake": 0
+              },
+              "player:2": {
+                "deadline_turn": 726,
+                "stake": 1000
+              },
+              "player:3": {
+                "deadline_turn": 0,
+                "stake": 0
+              },
+              "player:4": {
+                "deadline_turn": 0,
+                "stake": 0
+              },
+              "player:5": {
+                "deadline_turn": 0,
+                "stake": 0
+              },
+              "player:6": {
+                "deadline_turn": 0,
+                "stake": 0
+              },
+              "player:7": {
+                "deadline_turn": 0,
+                "stake": 0
+              }
+            },
+            "modal_context": {
+              "alive_mask": 7,
+              "human_mask": 2,
+              "modal_flag": 0,
+              "turn": 725
+            },
+            "native_turn": 725,
+            "selection": {
+              "mode": 0,
+              "selected_native_slot": -1
+            }
+          },
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                6,
+                38
+              ],
+              "top_left_tile_xy": [
+                35,
+                25
+              ],
+              "zoom_factor": 0
+            },
+            "controls": {
+              "menu": {
+                "glyph_bounds": [
+                  44,
+                  533,
+                  84,
+                  543
+                ],
+                "label": "MENU"
+              },
+              "mission_year": {
+                "glyph_bounds": [
+                  789,
+                  729,
+                  889,
+                  738
+                ],
+                "label": "MISSION YEAR 2826"
+              },
+              "turn_complete": {
+                "glyph_bounds": [
+                  839,
+                  579,
+                  957,
+                  589
+                ],
+                "label": "TURN COMPLETE"
+              }
+            },
+            "faction_slots": [
+              {
+                "alive": true,
+                "id": 1,
+                "is_human": true
+              },
+              {
+                "alive": true,
+                "id": 2,
+                "is_human": false
+              },
+              {
+                "alive": false,
+                "id": 3,
+                "is_human": false
+              },
+              {
+                "alive": false,
+                "id": 4,
+                "is_human": false
+              },
+              {
+                "alive": false,
+                "id": 5,
+                "is_human": false
+              },
+              {
+                "alive": false,
+                "id": 6,
+                "is_human": false
+              },
+              {
+                "alive": false,
+                "id": 7,
+                "is_human": false
+              }
+            ],
+            "input": {
+              "click_viewport_point": [
+                890,
+                584
+              ],
+              "control": "turn-complete",
+              "control_glyph_bounds": [
+                839,
+                579,
+                957,
+                589
+              ],
+              "from_native_turn": 726
+            },
+            "markets": {
+              "player:1": {
+                "deadline_turn": 0,
+                "stake": 0
+              },
+              "player:2": {
+                "deadline_turn": 726,
+                "stake": 1000
+              },
+              "player:3": {
+                "deadline_turn": 0,
+                "stake": 0
+              },
+              "player:4": {
+                "deadline_turn": 0,
+                "stake": 0
+              },
+              "player:5": {
+                "deadline_turn": 0,
+                "stake": 0
+              },
+              "player:6": {
+                "deadline_turn": 0,
+                "stake": 0
+              },
+              "player:7": {
+                "deadline_turn": 0,
+                "stake": 0
+              }
+            },
+            "modal_context": {
+              "alive_mask": 7,
+              "human_mask": 2,
+              "modal_flag": 0,
+              "turn": 726
+            },
+            "native_turn": 726,
+            "research_result": {
+              "gaian_has_tech_9": true,
+              "gaian_labs": 0,
+              "gaian_research_target": 62,
+              "headquarters": [
+                {
+                  "base_slot": 0,
+                  "owner_slot": 2,
+                  "tile_xy": [
+                    1,
+                    3
+                  ]
+                },
+                {
+                  "base_slot": 45,
+                  "owner_slot": 1,
+                  "tile_xy": [
+                    0,
+                    38
+                  ]
+                }
+              ]
+            },
+            "selection": {
+              "mode": 0,
+              "selected_native_slot": -1
+            }
+          },
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                6,
+                38
+              ],
+              "top_left_tile_xy": [
+                35,
+                25
+              ],
+              "zoom_factor": 0
+            },
+            "controls": {
+              "menu": {
+                "glyph_bounds": [
+                  44,
+                  533,
+                  84,
+                  543
+                ],
+                "label": "MENU"
+              },
+              "mission_year": {
+                "glyph_bounds": [
+                  789,
+                  729,
+                  889,
+                  738
+                ],
+                "label": "MISSION YEAR 2827"
+              },
+              "turn_complete": {
+                "glyph_bounds": [
+                  839,
+                  579,
+                  957,
+                  589
+                ],
+                "label": "TURN COMPLETE"
+              }
+            },
+            "faction_slots": [
+              {
+                "alive": true,
+                "id": 1,
+                "is_human": true
+              },
+              {
+                "alive": true,
+                "id": 2,
+                "is_human": false
+              },
+              {
+                "alive": false,
+                "id": 3,
+                "is_human": false
+              },
+              {
+                "alive": false,
+                "id": 4,
+                "is_human": false
+              },
+              {
+                "alive": false,
+                "id": 5,
+                "is_human": false
+              },
+              {
+                "alive": false,
+                "id": 6,
+                "is_human": false
+              },
+              {
+                "alive": false,
+                "id": 7,
+                "is_human": false
+              }
+            ],
+            "markets": {
+              "player:1": {
+                "deadline_turn": 0,
+                "stake": 0
+              },
+              "player:2": {
+                "deadline_turn": 726,
+                "stake": 1000
+              },
+              "player:3": {
+                "deadline_turn": 0,
+                "stake": 0
+              },
+              "player:4": {
+                "deadline_turn": 0,
+                "stake": 0
+              },
+              "player:5": {
+                "deadline_turn": 0,
+                "stake": 0
+              },
+              "player:6": {
+                "deadline_turn": 0,
+                "stake": 0
+              },
+              "player:7": {
+                "deadline_turn": 0,
+                "stake": 0
+              }
+            },
+            "modal_context": {
+              "alive_mask": 7,
+              "human_mask": 2,
+              "modal_flag": 0,
+              "turn": 727
+            },
+            "native_turn": 727,
+            "selection": {
+              "mode": 0,
+              "selected_native_slot": -1
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "fb915735aad0c828d2f7aeabd468fbc1f38ada0d1ea23b85f8a97d0f8974c306",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "game.alien_crossfire_late_economic_terminal_pilot.v4",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "name": "smacx-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "e4c212e96b5de1cf00a8d421d03ea740821b3f50f7ea5d7cf78e5171bd01feb3",
+  "version": 1
+}

@@ -5516,6 +5516,11 @@ card and build one aircraft by ordinary production at Resplendent Oak.
 The original city queue and mineral stock, aircraft design and home,
 and the five earlier converted Recon Speeders remain attributable.
 [Fresh Fusion Laser Needlejet production](state_trace/workshop-t700-needlejet-production-contract.md)
+Two fresh Turn 720 runs reproduce the original title Load, the
+deadline-turn Applied Relativity award and Advanced Ecological Engineering
+choice, and the next ordinary map at MY2827. They retain the same
+native market fields while later original actor and treasury counts vary.
+[Fresh economic deadline replays](state_trace/alien-crossfire-economic-deadline-trace720.md)
 
 ## Other gameplay and presentation domains
 
