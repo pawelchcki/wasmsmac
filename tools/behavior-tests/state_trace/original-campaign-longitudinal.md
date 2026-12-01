@@ -116,7 +116,16 @@ research target. Each row points to its before and after original records.
 Optional actor rows show the raw native slot at both moments. Through MY2461,
 the original audit observes 730 city, project, faction and research events.
 
+Optional design rows show a registry slot at two settled boundaries and the
+recipe or status fields that changed. The original slot block identifies its
+faction, with block 0 reserved for shared designs. Through MY2981 the query
+found 1,135 changed rows, including 533 in the Hive block. For example, in
+MY2932 Hive slot 148 reads ECM Stasis Sentinels with armor 8 and reactor 4.
+The previous settled record reads ECM Photon Garrison with armor 4 and
+reactor 2. Both rows link to their native source fields.
+
 ```sh
 PYTHONPATH=tools/behavior-tests python3 -m state_trace.original_campaign_events --root /owner/capture --checkpoint MY2445 --event city-owner-changed
 PYTHONPATH=tools/behavior-tests python3 -m state_trace.original_campaign_events --root /owner/capture --through MY2461 --summary
+PYTHONPATH=tools/behavior-tests python3 -m state_trace.original_campaign_events --root /owner/capture --through MY2981 --event raw-design-slot-change
 ```

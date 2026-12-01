@@ -5703,6 +5703,19 @@ payment controls, and the original Oak Fusion Speeder Probe Team birth
 and home location.
 [Turn 880 campaign](state_trace/post-retirement-t880.md)
 
+Two fresh Turn 860 replays record both sides of the actual Aerospace
+Complex installation. The pre-installation catalogue has 23 native
+options. The later catalogue has 24 and offers both orbital projects.
+The trace binds the actual transmitter selection and its unchanged
+zero mineral stock to 16 recorded mouse inputs.
+[Fresh Aerospace installation and orbital choice](state_trace/children-of-earth-aerospace-replay-contract.md)
+
+The original campaign event query now locates design registry changes
+by source and native slot. The original records through MY2981 include
+1,135 changes across global and faction blocks, with 533 in the Hive
+block.
+[Original campaign events](state_trace/original-campaign-longitudinal.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
