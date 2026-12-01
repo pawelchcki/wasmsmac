@@ -5511,6 +5511,12 @@ and the two surviving Gaian city slots compact. The verified save and
 the later Base Control specialist readback retain separate sources.
 [Turn 740 campaign](state_trace/post-retirement-t740.md)
 
+Two fresh post-Fusion Workshop runs choose the original Laser Needlejet
+card and build one aircraft by ordinary production at Resplendent Oak.
+The original city queue and mineral stock, aircraft design and home,
+and the five earlier converted Recon Speeders remain attributable.
+[Fresh Fusion Laser Needlejet production](state_trace/workshop-t700-needlejet-production-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
