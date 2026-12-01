@@ -140,3 +140,93 @@ def validate(package):
             shadow['private_shadow_inode'] != shadow['primary_save_directory_inode'] and shadow['private_shadow_mode']=='0700' and
             shadow['primary_game_hidden'] and shadow['old_parked_game_hidden'] and 'rw' in shadow['mount'].split(',') and
             digest(shadow['actual_wine_sentinel_sha256']), 'writable shadow or primary protection proof differs')
+
+
+def validate_onward(package, previous):
+    source = package['provenance']
+    viewport = source['viewport']
+    require(package['schema_version'] == 1 and package['observation_mode'] == 'one-consecutive-original-campaign' and
+            {key:source[key] for key in ('executable_sha256','engine_version','viewport')} ==
+            {key:previous['provenance'][key] for key in ('executable_sha256','engine_version','viewport')} and
+            all(digest(value) for key,value in source.items() if key.endswith('_sha256')),
+            'onward original source fingerprint differs')
+    require([(r['native_from'],r['native_through'],r['independent_native_matches'],r['input_save'],r['output_save'])
+             for r in package['segments']] ==
+            [(1051,1061,1,'OAK020.SAV','OAK030.SAV'),(1061,1071,1,None,'OAK040.SAV')],
+            'onward replay or same-process scope differs')
+
+    settled = package['settled_turns']
+    require([point['native_turn'] for point in settled] == list(range(1051,1072)), 'omits an onward settled year')
+    baseline = previous['settled_turns'][-1]
+    require(all(settled[0][field] == baseline[field] for field in ('all_factions','world_counts','oak')),
+            'reloaded original native projection differs from OAK020')
+    original_design = {'slot':72,'name':'Shard Rover','chassis':1,'weapon':8,'armor':6,'reactor':2,
+                       'capacity':0,'cost':18,'abilities':0,'obsolete':0,'flags':1,'prototyped':False}
+    for point in settled:
+        native = point['native_turn']
+        require(point['year'] == 2100+native and point['batch'] == (3 if native <= 1061 else 4) and
+                point['design'] == original_design and all(digest(value) for value in point['provenance'].values()) and
+                'exact_independent_native_receipt_sha256' not in point['provenance'],
+                'onward source or recorded draft state differs')
+        validate_world(point)
+    require([settled[i]['world_counts']['actors'] for i in (0,10,20)] == [1363,1508,1650],
+            'onward milestone actor counts differ')
+
+    turns = package['original_turn_inputs']
+    require([(row['from_native'],row['to_native']) for row in turns] ==
+            [(n,n+1) for n in range(1051,1071)], 'onward inputs omit an ordinary year')
+    for action, point in zip(turns, settled):
+        label, = (element for element in point['settled_hud'] if element['id'] == 'turn-complete-label')
+        require(action['viewport_point'] == [890,584] and action['painted_bounds'] == label['bounds'] and
+                physical_bounds(label['bounds'],viewport) and contains(label['bounds'],action['viewport_point']) and
+                action['frame_sha256'] == point['provenance']['frame_sha256'],
+                'onward Turn Complete click lacks its original measured control')
+    observed = {}
+    for geometry in package['human_measured_geometry']:
+        key = geometry['checkpoint']
+        require(key not in observed and digest(geometry['viewport_frame_sha256']), 'duplicates an onward control frame')
+        items = geometry['observed_elements']
+        for item in items:
+            require(physical_bounds(item['bounds'],viewport) and
+                    ('label_bounds' not in item or physical_bounds(item['label_bounds'],viewport)) and
+                    ('input_xy' not in item or contains(item['bounds'],item['input_xy'])),
+                    'onward measured control or actual click lies outside its viewport')
+        observed[key] = items
+    require(all(key in observed for key in ('load-selector','load-summary','save-1061-named','save-1071-named',
+                                            'pending-1070-2','pending-1070-4','pending-1070-5','pending-1071-1')),
+            'onward original dialogs are missing')
+    chooser = observed['pending-1070-5']
+    require(chooser[0]['input_xy'] == [153,312] and chooser[0]['bounds'] == [40,206,271,587] and
+            [(item['label'],item['focused']) for item in chooser if item['role'] == 'option'] ==
+            [('FRICTIONLESS SURFACES',True),('SECRETS OF THE HUMAN BRAIN',False),
+             ('PLANETARY ECONOMICS',False),('FIELD MODULATION',False)],
+            'onward chooser does not bind focus and actual research choice')
+    research = package['research']
+    require(research['awarded']['id'] == 31 and research['new_target']['id'] == 14 and
+            [(r['native_turn'],r['modal'],r['target'],r['accumulated'],r['owns_award']) for r in research['samples']] ==
+            [(1069,0,31,259,False),(1070,1,-1,270,True),(1070,1,-1,270,True),(1070,0,14,0,True),(1071,0,14,11,True)],
+            'onward research award or subsequent choice differs')
+    rival = package['rival_project']
+    require(rival['name'] == 'The Space Elevator' and rival['authorization_stage'] == 'pending-1071-1' and
+            all(row['city'] == {'native_slot':1,'owner_slot':2,'name':'Sparta Command','tile_xy':[32,20]}
+                for row in rival['samples']) and
+            [(r['native_turn'],r['modal'],r['project'],r['minerals']) for r in rival['samples']] ==
+            [(1070,0,181,92),(1070,1,-97,51),(1071,0,-97,60)], 'onward Space Elevator authorization differs')
+
+    a,b = package['saved_milestones']
+    source_save = previous['saved_milestones'][-1]
+    require((a['name'],a['native_turn'],a['bytes'],b['name'],b['native_turn'],b['bytes']) ==
+            ('OAK030.SAV',1061,306420,'OAK040.SAV',1071,313804) and
+            a['preserved_earlier_saves'] == {'OAK020.SAV':source_save['sha256']} and
+            b['preserved_earlier_saves'] == a['preserved_earlier_saves'] | {a['name']:a['sha256']} and
+            all(save['original_world_equal_before_and_after_save'] and save['previous_save_sha256'] == source_save['sha256']
+                and all(digest(save[key]) for key in ('receipt_sha256','native_world_sha256','sha256'))
+                for save in (a,b)), 'onward original Save chain changes earlier bytes or native world')
+    shadow = package['isolation']
+    require(shadow['source_sha256'] == source_save['sha256'] and
+            shadow['private_shadow_inode'] == previous['isolation']['private_shadow_inode'] and
+            all(shadow[field] for field in ('primary_hidden','old_parked_hidden','previous_milestone_read_only')) and
+            digest(shadow['write_proof_sha256']) and shadow['load_diplomacy_peer_slots'] == [2,0] and
+            shadow['loaded_original_ground_fields'] ==
+            ['native','queues','prototype_registry','world_tiles','entity_locations','active_selection'],
+            'onward shadow and original load proof differs')

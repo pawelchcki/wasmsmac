@@ -10,7 +10,7 @@ from compare import read_json
 from original import EXECUTABLE_SHA256
 from original_locations import campaign_locations
 from protocol import ProtocolError
-from state_trace.oak_production_milestones_contract import validate
+from state_trace.oak_production_milestones_contract import validate, validate_onward
 
 
 FILE = (Path(__file__).with_name('state_trace') / 'original-campaign-observations' /
@@ -61,6 +61,40 @@ class OriginalOakMilestonesTests(unittest.TestCase):
             else:
                 changed['isolation']['private_shadow_inode']=changed['isolation']['primary_save_directory_inode']
             self.assertRaises(ProtocolError,validate,changed)
+
+
+class OriginalOakOnwardTests(unittest.TestCase):
+    def setUp(self):
+        self.previous = read_json(FILE)
+        self.path = FILE.with_name('gaian-oak-original-production-turn-040.json')
+        self.package = read_json(self.path)
+
+    def test_onward_source_matches_frozen_predecessor_and_original_world(self):
+        self.assertEqual(self.package['provenance']['prior_batch_observation_sha256'],sha256(FILE.read_bytes()).hexdigest())
+        validate_onward(self.package,self.previous)
+
+    def test_original_spatial_index_finds_source_actor_city_and_new_controls(self):
+        with TemporaryDirectory() as scratch:
+            directory = Path(scratch)
+            path = directory/'state_trace/original-campaign-observations'/self.path.name
+            path.parent.mkdir(parents=True)
+            copyfile(self.path,path)
+            records = list(campaign_locations(directory,('rectangle','point')))
+        self.assertTrue(any(row['checkpoint']=='MY3171' and row.get('point')==[4,38] and
+                            row.get('actor',{}).get('kind')=='base' for row in records))
+        self.assertTrue(any(row['checkpoint']=='pending-1070-5' and row.get('bounds')==[40,206,271,587] and
+                            row.get('element_state',{}).get('focused') and row.get('viewport_size')==[1024,768]
+                            for row in records))
+        self.assertTrue(any(row['checkpoint']=='save-1071-named' and row.get('bounds')==[364,502,510,522]
+                            for row in records))
+
+    def test_onward_rejects_false_prototype_and_nonexclusive_save(self):
+        changed=deepcopy(self.package)
+        changed['settled_turns'][-1]['design']['prototyped']=True
+        self.assertRaises(ProtocolError,validate_onward,changed,self.previous)
+        changed=deepcopy(self.package)
+        changed['saved_milestones'][1]['preserved_earlier_saves'].pop('OAK030.SAV')
+        self.assertRaises(ProtocolError,validate_onward,changed,self.previous)
 
 
 if __name__=='__main__':

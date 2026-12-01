@@ -38,3 +38,43 @@ native world, and preserves the earlier source bytes. The primary save
 inventory contains no OAK020.SAV, and its OAK010.SAV remains byte-exact.
 At MY3151 there are 1,363 actors, 40 cities and no new Shard Rover.
 [Normalized locations and states](original-campaign-observations/gaian-oak-original-production-turn-020.json)
+
+## Original turns 21 to 40
+
+One fresh original Load of the immutable OAK020.SAV matches the preceding
+native actors, terrain, queues, design registry and selected actor.
+The transient dialog peer again resets from slot 2 to slot 0. The next
+twenty original turns then run in one process. Its separate mount
+namespace hides both earlier live game trees, grants the embedded guest
+path only the verified writable shadow, and protects OAK020 as read-only.
+Both newly named Save actions return to their unchanged native worlds
+and preserve all earlier checkpoint bytes.
+
+| Actual save | Mission year | Oak project | Oak minerals | World actors |
+| --- | ---: | ---: | ---: | ---: |
+| OAK020.SAV, source | 3151 | 72 | 41 | 1,363 |
+| OAK030.SAV | 3161 | 72 | 61 | 1,508 |
+| OAK040.SAV | 3171 | 72 | 81 | 1,650 |
+
+Oak gains two minerals each year. Credits remain zero, the waiting
+queue is empty, the native Shard Rover design remains unprototyped, and
+the world contains no Gaian design-72 actor through MY3171.
+
+The MY3170 Super Tensile Solids award gives the Gaians technology 31.
+The actual four-card research chooser starts focused on Frictionless
+Surfaces at [40,206,271,587]. The observed [153,312] click selects
+research target 14, which has 11 accumulated labs at MY3171. The game
+also displays the Chief Planetologist's Hercules recession notice.
+The next ordinary turn displays the Hive's Space Elevator authorization.
+The pending original still reads native 1070 while Sparta Command
+(owner 2, city slot 1, tile [32,20]) changes active project from 181 to
+−97. Its measured mineral stock is 92 before the notice, 51 while it is
+open, and 60 at settled MY3171. This bounded package ends at a queued
+Space Elevator.
+
+The recorded continuation includes all seven factions' reserves and
+research, all city tiles, local Oak actors, and measured original Load,
+Save, research, report and Turn Complete controls at 1024×768. One
+original continuation produced both saves. Full native snapshots, raw
+frames and original save bytes are owner-only.
+[OAK030 and OAK040 normalized locations and states](original-campaign-observations/gaian-oak-original-production-turn-040.json)
