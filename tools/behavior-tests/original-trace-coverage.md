@@ -5327,6 +5327,23 @@ control, and the adjacent original city and unit locations. The nearby
 native censuses are observed samples of those years.
 [Original Hercules perihelion observations](state_trace/perihelion-campaign.md)
 
+Two original Classic runs at 800×600 click the measured western and
+eastern terrain paint on the minimap. The native camera target advances
+from (28,22) to (18,26) to (33,23). The viewport catalogue retains the
+physical click points and changed minimap-outline strokes. Native camera
+locations are indexed separately.
+[Compact minimap recenter](ui/classic-compact-minimap-recenter.md)
+
+The original MY2737 snapshots retain both missing Gaian city sites and
+the new stack at (5,29). Two fresh loads of the recovery save consume
+the same native Pod and found Chiron Preserve at the same tile. The
+uninterrupted original later observes the Hive ending its Pact, two Hive
+units moving out of Gaian territory, and the next Gaian research choice
+after Cyberethics. The preceding city loss remains a separate observation.
+[Gaian relocation campaign](state_trace/gaian-relocation-campaign.md) ·
+[Chiron Preserve founding reloads](state_trace/chiron-preserve-founding-contract.md) ·
+[Pact termination and Cyberethics](state_trace/pact-break-campaign.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
