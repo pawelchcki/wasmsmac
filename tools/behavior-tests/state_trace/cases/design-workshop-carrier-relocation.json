@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "name": "Original Carrier Deck ship relocation after the aircraft Board command",
+  "cases": [
+    {
+      "id": "workshop-carrier-relocation-stock-transport",
+      "algorithm": "reference.workshop_carrier_relocation.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "map": "40x80 arid with coastal shallows",
+          "reference_rng_seed": 1,
+          "home": [
+            19,
+            67
+          ],
+          "water": [
+            20,
+            66
+          ],
+          "gaian_added_technologies": [
+            "DocFlex",
+            "DocAir",
+            "Metal"
+          ]
+        },
+        "workshop_controls": [
+          "u",
+          [
+            59,
+            731
+          ],
+          [
+            727,
+            309
+          ],
+          "Down",
+          "Down",
+          "Return",
+          [
+            295,
+            500
+          ]
+        ],
+        "ship_prototype": 3,
+        "ship_selection": [
+          307,
+          727
+        ],
+        "sea_move": "KP_Prior",
+        "water_preview": [
+          575,
+          286
+        ],
+        "destination_tile": [
+          22,
+          66
+        ],
+        "ship_relocation": "KP_Right",
+        "unload_shortcut": "shift+u",
+        "aircraft_departure": "KP_Left"
+      }
+    },
+    {
+      "id": "workshop-carrier-relocation-carrier-transport",
+      "algorithm": "reference.workshop_carrier_relocation.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "map": "40x80 arid with coastal shallows",
+          "reference_rng_seed": 1,
+          "home": [
+            19,
+            67
+          ],
+          "water": [
+            20,
+            66
+          ],
+          "gaian_added_technologies": [
+            "DocFlex",
+            "DocAir",
+            "Metal"
+          ]
+        },
+        "workshop_controls": [
+          "u",
+          [
+            59,
+            731
+          ],
+          [
+            727,
+            309
+          ],
+          "Down",
+          "Down",
+          "Return",
+          [
+            295,
+            500
+          ]
+        ],
+        "ship_prototype": 127,
+        "ship_selection": [
+          307,
+          727
+        ],
+        "sea_move": "KP_Prior",
+        "water_preview": [
+          575,
+          286
+        ],
+        "destination_tile": [
+          22,
+          66
+        ],
+        "ship_relocation": "KP_Right",
+        "unload_shortcut": "shift+u",
+        "aircraft_departure": "KP_Left"
+      }
+    }
+  ]
+}
