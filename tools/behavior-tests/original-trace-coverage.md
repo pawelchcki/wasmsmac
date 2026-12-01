@@ -5042,7 +5042,7 @@ The archive has 281 settled worlds and 29 Save Game receipts, including
 all seven living factions, research and queues, map positions and measured
 HUD paint. An observed Believer city alternates the current build project
 and specialist allocation over five mission years. The record carries the
-settled values and does not infer a dependency between the decisions.
+settled values. Decision order and any dependency remain open.
 [Extended original campaign](state_trace/original-campaign-longitudinal.md) ·
 [Original observations](state_trace/original-campaign-observations/citizen-gaian-farm-turn-280.json)
 
