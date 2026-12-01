@@ -440,13 +440,38 @@ def named_project_locations(project, stage_path, metadata):
 
 def city_facility_locations(city, path, metadata, indexed_facilities=()):
     base = city['base']
+    labels = city.get('labels')
     for position, facility in enumerate(city['installed_facility_ids']):
-        if ((base['runtime_id'], facility) not in indexed_facilities
-                and (label := city['labels'].get(str(facility)))):
+        label = f'Installed facility {facility}' if labels is None else labels.get(str(facility))
+        if (base['runtime_id'], facility) not in indexed_facilities and label:
             yield dict(metadata, pointer=pointer((*path, 'base')), kind='point', fields=['x', 'y'],
                        space=MAP_TILE, label=label, point=[base['x'], base['y']], facility_id=facility,
                        installed=True, installed_facility_pointer=pointer((*path, 'installed_facility_ids', position)),
                        actor={'kind': 'base', 'owner_slot': base['owner'], 'native_slot': base['runtime_id']})
+
+
+def historical_hercules_locations(source, document, kinds):
+    audit = document.get('audit', {}).get('hercules')
+    if not audit:
+        return
+    notice = audit['notices'][0]
+    path = ('audit', 'hercules', 'notices', 0)
+    checkpoint = notice['all_seven_world']['name'].removesuffix('.private.json')
+    viewport = document['coordinates']['viewport_size']
+    metadata = dict(source=source.as_posix(), edition='alien-crossfire', executable_sha256=EXECUTABLE,
+                    case=source.stem, observation_mode='one-consecutive-original-campaign',
+                    checkpoint=checkpoint, checkpoint_pointer=pointer(path), viewport_sha256=notice['frame']['sha256'],
+                    source_receipt_sha256=audit['source_sha256'], native_year=notice['mission_year'])
+    if 'rectangle' in kinds:
+        for index, line in enumerate(notice['painted_lines']):
+            yield rectangle(metadata, (*path, 'painted_lines', index, 'bounds'), line['text'], line['bounds'],
+                            viewport_size=viewport)
+        yield rectangle(metadata, (*path, 'original_ok'), 'OK', notice['original_ok'], viewport_size=viewport)
+    if 'point' in kinds:
+        action = notice['original_acknowledgment']['action']
+        yield dict(metadata, pointer=pointer((*path, 'original_acknowledgment', 'action', 'point')),
+                   kind='point', space=VIEWPORT_SPACE, label='OK', point=action['point'], viewport_size=viewport,
+                   control_pointer=pointer((*path, 'original_ok')))
 
 
 def epidemic_audit_locations(source, document, stage_lookup):
@@ -724,6 +749,7 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
     for path in sorted((directory / FOLLOW_ON_DIRECTORY).glob('*.json')):
         source = path.relative_to(directory)
         document = route_document(path, 'provenance')
+        yield from historical_hercules_locations(source, document, kinds)
         selected_project = document.get('audit', {}).get('selected_original_entry', {}).get('option')
         stage_lookup = {}
         for index, stage in enumerate(document['route']):

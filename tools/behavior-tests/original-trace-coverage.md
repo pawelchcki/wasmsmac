@@ -5921,6 +5921,14 @@ covers 76 checkpoints, 78 physical inputs, 132 installed facility
 sites and the original Save Game panel. The final map has 571 units.
 [Turn 980 campaign](state_trace/post-retirement-t980.md)
 
+The Turn 980 through Turn 990 campaign preserves 99 checkpoints and
+96 journal inputs. The original Hercules recession follows the
+measured onset by 20 native years. Ten original Hive market notices
+and 93 passive native economic readings preserve the observed timing,
+balances, stakes, and deadlines. The final Save Game records 40 cities
+and 593 units with all seven original faction slots.
+[Turn 990 campaign](state_trace/post-retirement-t990.md)
+
 The original location index now includes 116 registered Turn 920
 Workshop rectangles, the Hovertank title glyph, and 24 original
 Terraform menu separators. It also exposes the named original city
