@@ -20,6 +20,7 @@ FOLLOW_ON_DIRECTORY = Path('state_trace/post-retirement-campaign-observations')
 SOLAR_FLARE_SOURCE = Path('state_trace/solar-flare-campaign-observations/citizen-gaian-my2666.json')
 ASTEROID_SOURCE = Path('state_trace/asteroid-campaign-observations/citizen-gaian-my2682.json')
 COMMAND_NEXUS_SOURCE = Path('state_trace/command-nexus-campaign-observations/citizen-gaian-command-nexus.json')
+PERIHELION_SOURCE = Path('state_trace/perihelion-campaign-observations/citizen-gaian-hercules-perihelion.json')
 TRADE_CHECKPOINT = 'barter-confirmed-and-treaty-offered'
 
 
@@ -356,16 +357,16 @@ def asteroid_campaign_locations(directory, kinds=('rectangle',)):
                            kind='point', space=MAP_TILE, label='Changed impact tile', point=impact['tile'])
 
 
-def command_nexus_campaign_locations(directory, kinds=('rectangle',)):
-    source = directory / COMMAND_NEXUS_SOURCE
-    if not source.is_file():
-        return
-    document = route_document(source, 'provenance')
-    for index, stage in enumerate(document['route']):
-        path = ('route', index)
-        yield from stage_locations(COMMAND_NEXUS_SOURCE, document, path, stage, kinds)
-        if 'point' in kinds and (action := stage['original_acknowledgment']):
-            metadata = stage_metadata(COMMAND_NEXUS_SOURCE, path, stage)
-            yield dict(metadata, pointer=pointer((*path, 'original_acknowledgment', 'point')), kind='point',
-                       space=VIEWPORT_SPACE, label='OK', point=action['point'],
-                       viewport_size=document['coordinates']['viewport_size'])
+def acknowledged_campaign_locations(directory, kinds=('rectangle',)):
+    for source in (COMMAND_NEXUS_SOURCE, PERIHELION_SOURCE):
+        if not (directory / source).is_file():
+            continue
+        document = route_document(directory / source, 'provenance')
+        for index, stage in enumerate(document['route']):
+            path = ('route', index)
+            yield from stage_locations(source, document, path, stage, kinds)
+            if 'point' in kinds and (action := stage['original_acknowledgment']):
+                metadata = stage_metadata(source, path, stage)
+                yield dict(metadata, pointer=pointer((*path, 'original_acknowledgment', 'point')), kind='point',
+                           space=VIEWPORT_SPACE, label='OK', point=action['point'],
+                           viewport_size=document['coordinates']['viewport_size'])
