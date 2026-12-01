@@ -1,0 +1,6728 @@
+{
+  "schema_version": 1,
+  "observation_mode": "one-consecutive-original-campaign",
+  "repeat": 2,
+  "public_projection": "Full original 1,600 tile rows and 1,916 actors verified privately. Native cities and identified actor locations projected.",
+  "provenance": {
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "engine_version": "wine-11.20",
+    "viewport": [
+      1024,
+      768
+    ],
+    "prior_batch_observation_sha256": "a8f6afe4ea9042cabdce0beaa2a1bbe396ae35adc6bbad7ef84b803cd644cdbf",
+    "actual_original_save_sha256": "9e06664f79997f0b156ac7d4946265432ed6d84e942d366b14aa4e080027944a",
+    "first_private_route_sha256": "0c5abb8bf636018d27b0e8f83bd03f76890e8238edccab01b400ee0698cf0710",
+    "second_private_route_sha256": "54fd312777a66f43ba8f4ce7e75a832ef8d0456eecd949b6b3a4ef0335d794bf"
+  },
+  "settled_turns": [
+    {
+      "year": 3211,
+      "native_turn": 1111,
+      "batch": 10,
+      "provenance": {
+        "native_receipt_sha256": "06ae0a36d31f878c5bd55b11391f6069783180b1f133323d268b133c67438d10",
+        "frame_sha256": "def1889b0f326171a50f5615a634ff341ca52699b592999bddab04b2527371f2"
+      },
+      "all_factions": [
+        {
+          "owner_slot": 1,
+          "alive": true,
+          "credits": 0,
+          "research_target": 48,
+          "research_accumulated": 155,
+          "owned_technology_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            22,
+            29,
+            30,
+            31,
+            32,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            42,
+            43,
+            44,
+            45,
+            46,
+            49,
+            53,
+            59,
+            60,
+            62,
+            66,
+            68,
+            72,
+            73,
+            77,
+            78,
+            80,
+            81
+          ],
+          "unit_count": 14,
+          "units": [
+            {
+              "runtime_id": 29,
+              "owner": 1,
+              "prototype_name": "Recon Speeder",
+              "tile": [
+                6,
+                38
+              ],
+              "home_slot": 36
+            },
+            {
+              "runtime_id": 40,
+              "owner": 1,
+              "prototype_name": "Recon Speeder",
+              "tile": [
+                4,
+                38
+              ],
+              "home_slot": 36
+            },
+            {
+              "runtime_id": 148,
+              "owner": 1,
+              "prototype_name": "Fusion Speeder Probe Team",
+              "tile": [
+                4,
+                38
+              ],
+              "home_slot": 36
+            },
+            {
+              "runtime_id": 1786,
+              "owner": 1,
+              "prototype_name": "Shard Rover",
+              "tile": [
+                0,
+                38
+              ],
+              "home_slot": 35
+            }
+          ],
+          "cities": [
+            {
+              "runtime_id": 35,
+              "owner": 1,
+              "name": "Children of Earth",
+              "tile": [
+                0,
+                38
+              ]
+            },
+            {
+              "runtime_id": 36,
+              "owner": 1,
+              "name": "Resplendent Oak",
+              "tile": [
+                4,
+                38
+              ]
+            }
+          ]
+        },
+        {
+          "owner_slot": 2,
+          "alive": true,
+          "credits": 199700,
+          "research_target": 88,
+          "research_accumulated": 796,
+          "owned_technology_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            88
+          ],
+          "unit_count": 1902,
+          "units": [],
+          "cities": [
+            {
+              "runtime_id": 0,
+              "owner": 2,
+              "name": "The Hive",
+              "tile": [
+                1,
+                3
+              ]
+            },
+            {
+              "runtime_id": 1,
+              "owner": 2,
+              "name": "Sparta Command",
+              "tile": [
+                32,
+                20
+              ]
+            },
+            {
+              "runtime_id": 2,
+              "owner": 2,
+              "name": "New Jerusalem",
+              "tile": [
+                9,
+                13
+              ]
+            },
+            {
+              "runtime_id": 3,
+              "owner": 2,
+              "name": "U.N. Headquarters",
+              "tile": [
+                14,
+                60
+              ]
+            },
+            {
+              "runtime_id": 4,
+              "owner": 2,
+              "name": "Morgan Antimatter",
+              "tile": [
+                4,
+                76
+              ]
+            },
+            {
+              "runtime_id": 5,
+              "owner": 2,
+              "name": "House of Martyrs",
+              "tile": [
+                14,
+                24
+              ]
+            },
+            {
+              "runtime_id": 6,
+              "owner": 2,
+              "name": "U.N. Information Agency",
+              "tile": [
+                12,
+                48
+              ]
+            },
+            {
+              "runtime_id": 7,
+              "owner": 2,
+              "name": "Buran Prospect",
+              "tile": [
+                17,
+                1
+              ]
+            },
+            {
+              "runtime_id": 8,
+              "owner": 2,
+              "name": "Morgan Collections",
+              "tile": [
+                1,
+                53
+              ]
+            },
+            {
+              "runtime_id": 9,
+              "owner": 2,
+              "name": "Bunker 118",
+              "tile": [
+                36,
+                20
+              ]
+            },
+            {
+              "runtime_id": 10,
+              "owner": 2,
+              "name": "U.N. Equality Village",
+              "tile": [
+                18,
+                60
+              ]
+            },
+            {
+              "runtime_id": 11,
+              "owner": 2,
+              "name": "Chairman's Burrow",
+              "tile": [
+                23,
+                1
+              ]
+            },
+            {
+              "runtime_id": 12,
+              "owner": 2,
+              "name": "Social Artery",
+              "tile": [
+                27,
+                5
+              ]
+            },
+            {
+              "runtime_id": 13,
+              "owner": 2,
+              "name": "People's Endeavor",
+              "tile": [
+                37,
+                5
+              ]
+            },
+            {
+              "runtime_id": 14,
+              "owner": 2,
+              "name": "The Drone Mound",
+              "tile": [
+                23,
+                5
+              ]
+            },
+            {
+              "runtime_id": 15,
+              "owner": 2,
+              "name": "Social Engineering Den",
+              "tile": [
+                29,
+                9
+              ]
+            },
+            {
+              "runtime_id": 16,
+              "owner": 2,
+              "name": "Labor Network",
+              "tile": [
+                25,
+                9
+              ]
+            },
+            {
+              "runtime_id": 17,
+              "owner": 2,
+              "name": "The Leader's Horde",
+              "tile": [
+                19,
+                5
+              ]
+            },
+            {
+              "runtime_id": 18,
+              "owner": 2,
+              "name": "Socialism Tunnels",
+              "tile": [
+                5,
+                3
+              ]
+            },
+            {
+              "runtime_id": 19,
+              "owner": 2,
+              "name": "Fecundity Tower",
+              "tile": [
+                34,
+                8
+              ]
+            },
+            {
+              "runtime_id": 20,
+              "owner": 2,
+              "name": "Seat of Proper Thought",
+              "tile": [
+                20,
+                28
+              ]
+            },
+            {
+              "runtime_id": 21,
+              "owner": 2,
+              "name": "Manufacturing Warrens",
+              "tile": [
+                29,
+                13
+              ]
+            },
+            {
+              "runtime_id": 22,
+              "owner": 2,
+              "name": "Hole of Aspiration",
+              "tile": [
+                1,
+                7
+              ]
+            },
+            {
+              "runtime_id": 23,
+              "owner": 2,
+              "name": "Society Grid",
+              "tile": [
+                17,
+                13
+              ]
+            },
+            {
+              "runtime_id": 24,
+              "owner": 2,
+              "name": "Huddling of the People",
+              "tile": [
+                13,
+                1
+              ]
+            },
+            {
+              "runtime_id": 25,
+              "owner": 2,
+              "name": "Paradise Swarming",
+              "tile": [
+                4,
+                10
+              ]
+            },
+            {
+              "runtime_id": 26,
+              "owner": 2,
+              "name": "Yang Mine",
+              "tile": [
+                21,
+                9
+              ]
+            },
+            {
+              "runtime_id": 27,
+              "owner": 2,
+              "name": "Deep Passages",
+              "tile": [
+                4,
+                14
+              ]
+            },
+            {
+              "runtime_id": 28,
+              "owner": 2,
+              "name": "Factory Maze",
+              "tile": [
+                8,
+                6
+              ]
+            },
+            {
+              "runtime_id": 29,
+              "owner": 2,
+              "name": "Discipline Tubes",
+              "tile": [
+                9,
+                1
+              ]
+            },
+            {
+              "runtime_id": 30,
+              "owner": 2,
+              "name": "Great Clustering",
+              "tile": [
+                33,
+                13
+              ]
+            },
+            {
+              "runtime_id": 31,
+              "owner": 2,
+              "name": "Worker's Nest",
+              "tile": [
+                0,
+                20
+              ]
+            },
+            {
+              "runtime_id": 32,
+              "owner": 2,
+              "name": "Sheng-ji Yang Base",
+              "tile": [
+                18,
+                24
+              ]
+            },
+            {
+              "runtime_id": 33,
+              "owner": 2,
+              "name": "Plex Anthill",
+              "tile": [
+                25,
+                13
+              ]
+            },
+            {
+              "runtime_id": 34,
+              "owner": 2,
+              "name": "Working Man Hold",
+              "tile": [
+                38,
+                14
+              ]
+            }
+          ]
+        },
+        {
+          "owner_slot": 3,
+          "alive": false,
+          "credits": 24,
+          "research_target": 17,
+          "research_accumulated": 209,
+          "owned_technology_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            12,
+            13,
+            22,
+            32,
+            36,
+            37,
+            38,
+            43,
+            44,
+            45,
+            46,
+            48,
+            49,
+            53,
+            60,
+            72,
+            80
+          ],
+          "unit_count": 0,
+          "units": [],
+          "cities": []
+        },
+        {
+          "owner_slot": 4,
+          "alive": false,
+          "credits": 110,
+          "research_target": 39,
+          "research_accumulated": 12,
+          "owned_technology_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            13,
+            16,
+            30,
+            32,
+            36,
+            37,
+            38,
+            43,
+            44,
+            45,
+            46,
+            48,
+            49,
+            53,
+            59,
+            60,
+            77,
+            78,
+            79,
+            81
+          ],
+          "unit_count": 0,
+          "units": [],
+          "cities": []
+        },
+        {
+          "owner_slot": 5,
+          "alive": false,
+          "credits": 14,
+          "research_target": 10,
+          "research_accumulated": 243,
+          "owned_technology_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            16,
+            17,
+            22,
+            30,
+            32,
+            36,
+            37,
+            38,
+            39,
+            43,
+            44,
+            45,
+            46,
+            48,
+            49,
+            53,
+            60,
+            72,
+            77,
+            78,
+            80
+          ],
+          "unit_count": 0,
+          "units": [],
+          "cities": []
+        },
+        {
+          "owner_slot": 6,
+          "alive": false,
+          "credits": 17,
+          "research_target": 60,
+          "research_accumulated": 159,
+          "owned_technology_ids": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            13,
+            32,
+            35,
+            36,
+            38,
+            39,
+            43,
+            45,
+            46,
+            49,
+            78
+          ],
+          "unit_count": 0,
+          "units": [],
+          "cities": []
+        },
+        {
+          "owner_slot": 7,
+          "alive": false,
+          "credits": 17,
+          "research_target": 73,
+          "research_accumulated": 274,
+          "owned_technology_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            15,
+            16,
+            17,
+            18,
+            20,
+            22,
+            29,
+            30,
+            32,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            58,
+            59,
+            60,
+            61,
+            66,
+            67,
+            68,
+            72,
+            74,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82
+          ],
+          "unit_count": 0,
+          "units": [],
+          "cities": []
+        }
+      ],
+      "neutral_units": [],
+      "neutral_unit_count": 0,
+      "world_counts": {
+        "factions": 7,
+        "cities": 37,
+        "actors": 1916,
+        "tiles": 1600
+      },
+      "settled_hud": [
+        {
+          "id": "city-title",
+          "label": "RESPLENDENT OAK",
+          "role": "text",
+          "bounds": [
+            377,
+            590,
+            648,
+            614
+          ]
+        },
+        {
+          "id": "support-pane",
+          "label": "Forces Supported",
+          "role": "panel",
+          "bounds": [
+            783,
+            571,
+            1016,
+            759
+          ]
+        },
+        {
+          "id": "support-ink",
+          "label": "Painted Forces Supported artwork and numbers",
+          "role": "image",
+          "bounds": [
+            823,
+            667,
+            985,
+            699
+          ]
+        },
+        {
+          "id": "next-city",
+          "label": "Next city",
+          "role": "button",
+          "bounds": [
+            737,
+            586,
+            754,
+            617
+          ]
+        },
+        {
+          "id": "previous-city",
+          "label": "Previous city",
+          "role": "button",
+          "bounds": [
+            270,
+            585,
+            288,
+            618
+          ]
+        },
+        {
+          "id": "ok",
+          "label": "OK",
+          "role": "button",
+          "bounds": [
+            530,
+            514,
+            768,
+            534
+          ]
+        }
+      ],
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          0,
+          38
+        ],
+        "top_left_tile_xy": [
+          29,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "design": {
+        "slot": 72,
+        "name": "Shard Rover",
+        "chassis": 1,
+        "weapon": 8,
+        "armor": 6,
+        "reactor": 2,
+        "capacity": 0,
+        "cost": 18,
+        "abilities": 0,
+        "obsolete": 0,
+        "flags": 5,
+        "prototyped": true
+      },
+      "oak": {
+        "native_slot": 36,
+        "name": "Resplendent Oak",
+        "owner_slot": 1,
+        "tile_xy": [
+          4,
+          38
+        ],
+        "project": 72,
+        "waiting": [],
+        "minerals": 9,
+        "facilities": [
+          3,
+          6,
+          11,
+          19,
+          24
+        ],
+        "population": 14,
+        "surplus": 2,
+        "treasury": 0,
+        "site_actors": [
+          40,
+          148
+        ],
+        "home_actors": [
+          29,
+          40,
+          148
+        ],
+        "new_design_actors": [
+          1786
+        ]
+      }
+    }
+  ],
+  "human_measured_geometry": [
+    {
+      "checkpoint": "load-selector",
+      "viewport_frame_sha256": "0d2a3c1fd118cf31850efe5e7d9fd6720fa0c7633073e1c56acc635ca68faf50",
+      "observed_elements": [
+        {
+          "id": "source-name",
+          "label": "OAK080.SAV",
+          "role": "text",
+          "bounds": [
+            385,
+            234,
+            454,
+            243
+          ]
+        },
+        {
+          "id": "ok",
+          "role": "button",
+          "label": "OK",
+          "bounds": [
+            364,
+            502,
+            510,
+            522
+          ],
+          "measurement": "painted-control",
+          "parent": "visible-outline"
+        },
+        {
+          "id": "ok-label",
+          "role": "text",
+          "label": "OK",
+          "bounds": [
+            427,
+            508,
+            446,
+            518
+          ],
+          "measurement": "glyph-pixels",
+          "parent": "ok"
+        },
+        {
+          "id": "cancel",
+          "role": "button",
+          "label": "CANCEL",
+          "bounds": [
+            513,
+            502,
+            660,
+            522
+          ],
+          "measurement": "painted-control",
+          "parent": "visible-outline"
+        },
+        {
+          "id": "cancel-label",
+          "role": "text",
+          "label": "CANCEL",
+          "bounds": [
+            558,
+            508,
+            613,
+            518
+          ],
+          "measurement": "glyph-pixels",
+          "parent": "cancel"
+        }
+      ],
+      "repeat_frame_sha256": "0d2a3c1fd118cf31850efe5e7d9fd6720fa0c7633073e1c56acc635ca68faf50"
+    },
+    {
+      "checkpoint": "load-summary",
+      "viewport_frame_sha256": "deb23b84bf2204f081e90d260652cd0f037cf7d5a6e282eef7b5399190d62c01",
+      "observed_elements": [
+        {
+          "id": "dialog",
+          "role": "dialog",
+          "label": "DIFFICULTY LEVEL: CITIZEN",
+          "bounds": [
+            172,
+            255,
+            851,
+            555
+          ],
+          "measurement": "painted-composite-difference",
+          "parent": null
+        },
+        {
+          "id": "visible-outline",
+          "role": "frame",
+          "label": "Visible outline",
+          "bounds": [
+            195,
+            255,
+            828,
+            531
+          ],
+          "measurement": "contiguous-visible-frame",
+          "parent": "dialog"
+        },
+        {
+          "id": "title-panel",
+          "role": "panel",
+          "label": "Title panel",
+          "bounds": [
+            199,
+            259,
+            824,
+            283
+          ],
+          "measurement": "painted-frame",
+          "parent": "visible-outline"
+        },
+        {
+          "id": "caption",
+          "role": "caption",
+          "label": "DIFFICULTY LEVEL: CITIZEN",
+          "bounds": [
+            414,
+            266,
+            602,
+            276
+          ],
+          "measurement": "glyph-pixels",
+          "parent": "title-panel"
+        },
+        {
+          "id": "portrait",
+          "role": "image",
+          "label": "Leader portrait",
+          "bounds": [
+            200,
+            287,
+            331,
+            444
+          ],
+          "measurement": "painted-frame",
+          "parent": "visible-outline"
+        },
+        {
+          "id": "summary-info",
+          "role": "panel",
+          "label": "Loaded game details",
+          "bounds": [
+            336,
+            287,
+            824,
+            336
+          ],
+          "measurement": "painted-frame",
+          "parent": "visible-outline"
+        },
+        {
+          "id": "leader-and-faction",
+          "role": "text",
+          "label": "LADY DEIRDRE OF THE GAIANS",
+          "bounds": [
+            489,
+            293,
+            672,
+            308
+          ],
+          "measurement": "glyph-pixels",
+          "parent": "summary-info"
+        },
+        {
+          "id": "mission-year",
+          "role": "text",
+          "label": "MISSION YEAR 3211",
+          "bounds": [
+            517,
+            313,
+            640,
+            325
+          ],
+          "measurement": "glyph-pixels",
+          "parent": "summary-info"
+        },
+        {
+          "id": "ok",
+          "role": "button",
+          "label": "OK",
+          "bounds": [
+            206,
+            459,
+            508,
+            479
+          ],
+          "measurement": "painted-control",
+          "parent": "visible-outline"
+        },
+        {
+          "id": "ok-label",
+          "role": "text",
+          "label": "OK",
+          "bounds": [
+            347,
+            463,
+            366,
+            475
+          ],
+          "measurement": "glyph-pixels",
+          "parent": "ok"
+        },
+        {
+          "id": "cancel",
+          "role": "button",
+          "label": "CANCEL",
+          "bounds": [
+            514,
+            459,
+            816,
+            479
+          ],
+          "measurement": "painted-control",
+          "parent": "visible-outline"
+        },
+        {
+          "id": "cancel-label",
+          "role": "text",
+          "label": "CANCEL",
+          "bounds": [
+            637,
+            463,
+            694,
+            475
+          ],
+          "measurement": "glyph-pixels",
+          "parent": "cancel"
+        }
+      ],
+      "repeat_frame_sha256": "1ed8c069d69533212a6bda7d9f8c7a8409f769922d465e783e390116ccb1d39e"
+    },
+    {
+      "checkpoint": "live-00",
+      "viewport_frame_sha256": "4073c903729a2f3b7798ff75decaba9e08b3980c41c0ab7d4ed169a6185b4f57",
+      "observed_elements": [
+        {
+          "id": "resplendent-oak",
+          "label": "RESPLENDENT OAK",
+          "role": "text",
+          "bounds": [
+            674,
+            331,
+            769,
+            340
+          ],
+          "city_projected_viewport_point": [
+            720,
+            312
+          ]
+        },
+        {
+          "id": "menu",
+          "label": "MENU",
+          "role": "text",
+          "bounds": [
+            44,
+            533,
+            84,
+            543
+          ]
+        }
+      ],
+      "repeat_frame_sha256": "a79a24f6e0cc6dc036417f7a966f045fdf82be3c5912b44dfdf5d8ef3786ccc2"
+    },
+    {
+      "checkpoint": "live-01",
+      "viewport_frame_sha256": "df8b05e25cd7bf65969bf06b8c6bf7420b3b78c341bbadb33a364f531030b0cb",
+      "observed_elements": [
+        {
+          "id": "row-0",
+          "label": "MOVE CURSOR TO HERE",
+          "role": "option",
+          "bounds": [
+            721,
+            313,
+            974,
+            333
+          ],
+          "label_bounds": [
+            733,
+            318,
+            871,
+            330
+          ]
+        },
+        {
+          "id": "activate-units-here",
+          "label": "ACTIVATE UNITS HERE",
+          "role": "option",
+          "bounds": [
+            721,
+            333,
+            974,
+            353
+          ],
+          "label_bounds": [
+            732,
+            338,
+            859,
+            350
+          ]
+        },
+        {
+          "id": "row-2",
+          "label": null,
+          "role": "separator",
+          "bounds": [
+            722,
+            364,
+            974,
+            366
+          ]
+        },
+        {
+          "id": "row-3",
+          "label": "ZOOM TO BASE",
+          "role": "option",
+          "bounds": [
+            721,
+            373,
+            974,
+            393
+          ],
+          "label_bounds": [
+            732,
+            378,
+            832,
+            390
+          ]
+        },
+        {
+          "id": "row-4",
+          "label": "CHANGE PRODUCTION",
+          "role": "option",
+          "bounds": [
+            721,
+            393,
+            974,
+            413
+          ],
+          "label_bounds": [
+            738,
+            398,
+            866,
+            412
+          ]
+        },
+        {
+          "id": "row-5",
+          "label": "HURRY SHARD ROVER",
+          "role": "option",
+          "bounds": [
+            721,
+            413,
+            974,
+            433
+          ],
+          "label_bounds": [
+            738,
+            418,
+            864,
+            432
+          ]
+        },
+        {
+          "id": "row-6",
+          "label": "SET TO EXPLORE",
+          "role": "option",
+          "bounds": [
+            721,
+            433,
+            974,
+            453
+          ],
+          "label_bounds": [
+            738,
+            438,
+            850,
+            450
+          ]
+        },
+        {
+          "id": "row-7",
+          "label": "SET TO DISCOVER",
+          "role": "option",
+          "bounds": [
+            721,
+            453,
+            974,
+            473
+          ],
+          "label_bounds": [
+            738,
+            458,
+            858,
+            470
+          ]
+        },
+        {
+          "id": "row-8",
+          "label": "SET TO BUILD",
+          "role": "option",
+          "bounds": [
+            721,
+            473,
+            974,
+            493
+          ],
+          "label_bounds": [
+            738,
+            478,
+            824,
+            490
+          ]
+        },
+        {
+          "id": "row-9",
+          "label": "SET TO CONQUER",
+          "role": "option",
+          "bounds": [
+            721,
+            493,
+            974,
+            513
+          ],
+          "label_bounds": [
+            738,
+            498,
+            855,
+            511
+          ]
+        },
+        {
+          "id": "row-10",
+          "label": null,
+          "role": "separator",
+          "bounds": [
+            722,
+            524,
+            974,
+            526
+          ]
+        },
+        {
+          "id": "row-11",
+          "label": "FIND A UNIT TO MOVE",
+          "role": "option",
+          "bounds": [
+            721,
+            533,
+            974,
+            553
+          ],
+          "label_bounds": [
+            733,
+            538,
+            864,
+            550
+          ]
+        },
+        {
+          "id": "row-12",
+          "label": "END THE TURN",
+          "role": "option",
+          "bounds": [
+            721,
+            553,
+            974,
+            573
+          ],
+          "label_bounds": [
+            733,
+            558,
+            814,
+            570
+          ]
+        },
+        {
+          "id": "row-13",
+          "label": null,
+          "role": "separator",
+          "bounds": [
+            722,
+            584,
+            974,
+            586
+          ]
+        },
+        {
+          "id": "row-14",
+          "label": "INFO ON THIS SQUARE",
+          "role": "option",
+          "bounds": [
+            721,
+            593,
+            974,
+            613
+          ],
+          "label_bounds": [
+            733,
+            598,
+            859,
+            612
+          ]
+        },
+        {
+          "id": "row-15",
+          "label": "HELP",
+          "role": "option",
+          "bounds": [
+            721,
+            613,
+            974,
+            633
+          ],
+          "label_bounds": [
+            733,
+            618,
+            763,
+            632
+          ]
+        }
+      ],
+      "repeat_frame_sha256": "9422cf6cebbc89c7d0e6ecc2230851cbd4cb280e9c865326fa1fe021e7a9bdae"
+    },
+    {
+      "checkpoint": "live-02",
+      "viewport_frame_sha256": "e463a514b8a5526f572eeeeb06301a3cd0fcbcdf7f2c6c6bf3ed9f98b3824099",
+      "observed_elements": [
+        {
+          "id": "activation-title",
+          "label": "SELECT UNIT TO ACTIVATE",
+          "role": "text",
+          "bounds": [
+            417,
+            294,
+            598,
+            304
+          ]
+        },
+        {
+          "id": "unit-row-0",
+          "label": "GREEN SHARD ROVER",
+          "role": "option",
+          "bounds": [
+            266,
+            336,
+            398,
+            348
+          ],
+          "focused": true
+        },
+        {
+          "id": "unit-row-1",
+          "label": "VERY GREEN (+) RECON SPEEDER",
+          "role": "option",
+          "bounds": [
+            265,
+            376,
+            482,
+            391
+          ],
+          "focused": false
+        },
+        {
+          "id": "unit-row-2",
+          "label": "HARDENED FUSION SPEEDER PROBE TEAM",
+          "role": "option",
+          "bounds": [
+            266,
+            416,
+            536,
+            431
+          ],
+          "focused": false
+        },
+        {
+          "id": "focused-icon",
+          "label": "GREEN SHARD ROVER",
+          "role": "selection-highlight",
+          "bounds": [
+            211,
+            324,
+            261,
+            362
+          ]
+        },
+        {
+          "id": "ok",
+          "label": "OK",
+          "role": "button",
+          "bounds": [
+            211,
+            459,
+            508,
+            479
+          ]
+        },
+        {
+          "id": "cancel",
+          "label": "Cancel",
+          "role": "button",
+          "bounds": [
+            514,
+            459,
+            811,
+            479
+          ]
+        }
+      ],
+      "repeat_frame_sha256": "9fb0e1553b3f18ce6ef728b7b63ee31f0d36c77130a96579fee9b42c08b99e1a"
+    },
+    {
+      "checkpoint": "live-03",
+      "viewport_frame_sha256": "35cb3dec2ab61d8f02c51f5d27a45edbfebb70f0412cf78938a353db6bff1319",
+      "observed_elements": [
+        {
+          "id": "shard-rover",
+          "label": "SHARD ROVER",
+          "role": "text",
+          "bounds": [
+            36,
+            642,
+            106,
+            651
+          ]
+        },
+        {
+          "id": "home",
+          "label": "RESPLENDENT OAK",
+          "role": "text",
+          "bounds": [
+            15,
+            684,
+            110,
+            695
+          ]
+        },
+        {
+          "id": "movement",
+          "label": "MOVES: 2",
+          "role": "text",
+          "bounds": [
+            15,
+            698,
+            61,
+            707
+          ]
+        },
+        {
+          "id": "menu",
+          "label": "MENU",
+          "role": "text",
+          "bounds": [
+            44,
+            533,
+            84,
+            543
+          ]
+        }
+      ],
+      "repeat_frame_sha256": "1fe6e04d06e7bc86d495d0be9e08044876c55f5c8d2874ef58f7eb14d25e50b7"
+    },
+    {
+      "checkpoint": "live-04",
+      "viewport_frame_sha256": "a80a9da6da75fd553379371aeeb7c104706d823694cd9832273664085672cc4f",
+      "observed_elements": [
+        {
+          "id": "shard-rover",
+          "label": "SHARD ROVER",
+          "role": "text",
+          "bounds": [
+            36,
+            642,
+            106,
+            651
+          ]
+        },
+        {
+          "id": "home",
+          "label": "RESPLENDENT OAK",
+          "role": "text",
+          "bounds": [
+            15,
+            684,
+            110,
+            695
+          ]
+        },
+        {
+          "id": "movement",
+          "label": "MOVES: 1",
+          "role": "text",
+          "bounds": [
+            15,
+            698,
+            61,
+            707
+          ]
+        },
+        {
+          "id": "menu",
+          "label": "MENU",
+          "role": "text",
+          "bounds": [
+            44,
+            533,
+            84,
+            543
+          ]
+        }
+      ],
+      "repeat_frame_sha256": "d72b9bb56de3ccf3137011712ff3230b43c6aeb9698b3b8ec2adc54dc802f6c2"
+    },
+    {
+      "checkpoint": "live-05",
+      "viewport_frame_sha256": "a37e9f405884e32ff3da1886b7c28dffa88be6e19906a52b048244f30e43fb14",
+      "observed_elements": [
+        {
+          "id": "root-menu",
+          "label": "Main Menu",
+          "role": "menu",
+          "bounds": [
+            5,
+            346,
+            133,
+            510
+          ]
+        },
+        {
+          "id": "heading-0",
+          "label": "GAME",
+          "role": "option",
+          "bounds": [
+            5,
+            349,
+            133,
+            366
+          ],
+          "label_bounds": [
+            9,
+            352,
+            50,
+            364
+          ],
+          "focused": false
+        },
+        {
+          "id": "heading-1",
+          "label": "HQ",
+          "role": "option",
+          "bounds": [
+            5,
+            367,
+            133,
+            384
+          ],
+          "label_bounds": [
+            9,
+            370,
+            28,
+            383
+          ],
+          "focused": false
+        },
+        {
+          "id": "heading-2",
+          "label": "NETWORK",
+          "role": "option",
+          "bounds": [
+            5,
+            385,
+            133,
+            402
+          ],
+          "label_bounds": [
+            9,
+            388,
+            79,
+            400
+          ],
+          "focused": false
+        },
+        {
+          "id": "heading-3",
+          "label": "MAP",
+          "role": "option",
+          "bounds": [
+            5,
+            403,
+            133,
+            420
+          ],
+          "label_bounds": [
+            9,
+            406,
+            39,
+            418
+          ],
+          "focused": false
+        },
+        {
+          "id": "heading-4",
+          "label": "ACTION",
+          "role": "option",
+          "bounds": [
+            5,
+            421,
+            133,
+            438
+          ],
+          "label_bounds": [
+            8,
+            424,
+            60,
+            436
+          ],
+          "focused": false
+        },
+        {
+          "id": "heading-5",
+          "label": "TERRAFORM",
+          "role": "option",
+          "bounds": [
+            5,
+            439,
+            133,
+            456
+          ],
+          "label_bounds": [
+            8,
+            442,
+            97,
+            454
+          ],
+          "focused": false
+        },
+        {
+          "id": "heading-6",
+          "label": "SCENARIO",
+          "role": "option",
+          "bounds": [
+            5,
+            457,
+            133,
+            474
+          ],
+          "label_bounds": [
+            9,
+            460,
+            82,
+            472
+          ],
+          "focused": false
+        },
+        {
+          "id": "heading-7",
+          "label": "EDIT MAP",
+          "role": "option",
+          "bounds": [
+            5,
+            475,
+            133,
+            492
+          ],
+          "label_bounds": [
+            9,
+            478,
+            76,
+            490
+          ],
+          "focused": false
+        },
+        {
+          "id": "heading-8",
+          "label": "HELP",
+          "role": "option",
+          "bounds": [
+            5,
+            493,
+            133,
+            510
+          ],
+          "label_bounds": [
+            9,
+            496,
+            45,
+            508
+          ],
+          "focused": false
+        }
+      ],
+      "repeat_frame_sha256": "f3c6bf8cd2956faa4f0f086044a8e6501caff29c61d4b47d44e4d9fef871784b"
+    },
+    {
+      "checkpoint": "live-06",
+      "viewport_frame_sha256": "c6a462a4643b421dcb391b2df9f186c195d0cac27d61c831cb5e1f8d80e49738",
+      "observed_elements": [
+        {
+          "id": "root-menu",
+          "label": "Main Menu",
+          "role": "menu",
+          "bounds": [
+            5,
+            346,
+            133,
+            510
+          ]
+        },
+        {
+          "id": "heading-0",
+          "label": "GAME",
+          "role": "option",
+          "bounds": [
+            5,
+            349,
+            133,
+            366
+          ],
+          "label_bounds": [
+            9,
+            352,
+            50,
+            364
+          ],
+          "focused": false
+        },
+        {
+          "id": "heading-1",
+          "label": "HQ",
+          "role": "option",
+          "bounds": [
+            5,
+            367,
+            133,
+            384
+          ],
+          "label_bounds": [
+            9,
+            370,
+            28,
+            383
+          ],
+          "focused": false
+        },
+        {
+          "id": "heading-2",
+          "label": "NETWORK",
+          "role": "option",
+          "bounds": [
+            5,
+            385,
+            133,
+            402
+          ],
+          "label_bounds": [
+            9,
+            388,
+            79,
+            400
+          ],
+          "focused": false
+        },
+        {
+          "id": "heading-3",
+          "label": "MAP",
+          "role": "option",
+          "bounds": [
+            5,
+            403,
+            133,
+            420
+          ],
+          "label_bounds": [
+            9,
+            406,
+            39,
+            418
+          ],
+          "focused": false
+        },
+        {
+          "id": "heading-4",
+          "label": "ACTION",
+          "role": "option",
+          "bounds": [
+            5,
+            421,
+            133,
+            439
+          ],
+          "label_bounds": [
+            8,
+            424,
+            60,
+            436
+          ],
+          "focused": true
+        },
+        {
+          "id": "heading-5",
+          "label": "TERRAFORM",
+          "role": "option",
+          "bounds": [
+            5,
+            439,
+            133,
+            456
+          ],
+          "label_bounds": [
+            8,
+            442,
+            97,
+            454
+          ],
+          "focused": false
+        },
+        {
+          "id": "heading-6",
+          "label": "SCENARIO",
+          "role": "option",
+          "bounds": [
+            5,
+            457,
+            133,
+            474
+          ],
+          "label_bounds": [
+            9,
+            460,
+            82,
+            472
+          ],
+          "focused": false
+        },
+        {
+          "id": "heading-7",
+          "label": "EDIT MAP",
+          "role": "option",
+          "bounds": [
+            5,
+            475,
+            133,
+            492
+          ],
+          "label_bounds": [
+            9,
+            478,
+            76,
+            490
+          ],
+          "focused": false
+        },
+        {
+          "id": "heading-8",
+          "label": "HELP",
+          "role": "option",
+          "bounds": [
+            5,
+            493,
+            133,
+            510
+          ],
+          "label_bounds": [
+            9,
+            496,
+            45,
+            508
+          ],
+          "focused": false
+        },
+        {
+          "id": "action-menu",
+          "label": "Action",
+          "role": "menu",
+          "bounds": [
+            140,
+            1,
+            418,
+            441
+          ]
+        },
+        {
+          "id": "action-0",
+          "label": "DESTROY ENHANCEMENTS",
+          "role": "option",
+          "bounds": [
+            140,
+            1,
+            418,
+            21
+          ],
+          "tone": "light",
+          "label_bounds": [
+            151,
+            5,
+            406,
+            20
+          ],
+          "shortcut_bounds": [
+            398,
+            5,
+            406,
+            17
+          ]
+        },
+        {
+          "id": "action-1",
+          "label": "DISBAND UNIT",
+          "role": "option",
+          "bounds": [
+            140,
+            21,
+            418,
+            41
+          ],
+          "tone": "light",
+          "label_bounds": [
+            152,
+            25,
+            404,
+            37
+          ],
+          "shortcut_bounds": [
+            357,
+            25,
+            404,
+            37
+          ]
+        },
+        {
+          "id": "action-2",
+          "label": null,
+          "role": "separator",
+          "bounds": [
+            140,
+            41,
+            418,
+            61
+          ]
+        },
+        {
+          "id": "action-3",
+          "label": "AUTOMATE UNIT",
+          "role": "option",
+          "bounds": [
+            140,
+            61,
+            418,
+            81
+          ],
+          "tone": "light",
+          "label_bounds": [
+            151,
+            65,
+            405,
+            77
+          ],
+          "shortcut_bounds": [
+            357,
+            65,
+            405,
+            77
+          ]
+        },
+        {
+          "id": "action-4",
+          "label": "EXPLORE AUTOMATICALLY",
+          "role": "option",
+          "bounds": [
+            140,
+            81,
+            418,
+            101
+          ],
+          "tone": "light",
+          "label_bounds": [
+            151,
+            85,
+            407,
+            100
+          ],
+          "shortcut_bounds": [
+            402,
+            85,
+            407,
+            97
+          ]
+        },
+        {
+          "id": "action-5",
+          "label": "PATROL",
+          "role": "option",
+          "bounds": [
+            140,
+            101,
+            418,
+            121
+          ],
+          "tone": "light",
+          "label_bounds": [
+            151,
+            105,
+            406,
+            118
+          ],
+          "shortcut_bounds": [
+            398,
+            105,
+            406,
+            117
+          ]
+        },
+        {
+          "id": "action-6",
+          "label": null,
+          "role": "separator",
+          "bounds": [
+            140,
+            121,
+            418,
+            141
+          ]
+        },
+        {
+          "id": "action-7",
+          "label": "GO TO BASE...",
+          "role": "option",
+          "bounds": [
+            140,
+            141,
+            418,
+            161
+          ],
+          "tone": "light",
+          "label_bounds": [
+            151,
+            145,
+            406,
+            158
+          ],
+          "shortcut_bounds": [
+            397,
+            145,
+            406,
+            157
+          ]
+        },
+        {
+          "id": "action-8",
+          "label": "GROUP GO TO...",
+          "role": "option",
+          "bounds": [
+            140,
+            161,
+            418,
+            181
+          ],
+          "tone": "light",
+          "label_bounds": [
+            151,
+            165,
+            406,
+            180
+          ],
+          "shortcut_bounds": [
+            400,
+            165,
+            406,
+            177
+          ]
+        },
+        {
+          "id": "action-9",
+          "label": "ASSEMBLE GROUP",
+          "role": "option",
+          "bounds": [
+            140,
+            181,
+            418,
+            201
+          ],
+          "tone": "light",
+          "label_bounds": [
+            151,
+            185,
+            404,
+            200
+          ],
+          "shortcut_bounds": [
+            359,
+            185,
+            404,
+            197
+          ]
+        },
+        {
+          "id": "home-command",
+          "label": "GO TO HOME BASE",
+          "role": "option",
+          "bounds": [
+            140,
+            201,
+            418,
+            221
+          ],
+          "tone": "light",
+          "label_bounds": [
+            152,
+            205,
+            404,
+            218
+          ],
+          "shortcut_bounds": [
+            356,
+            205,
+            404,
+            217
+          ],
+          "shortcut": "SHIFT+G"
+        },
+        {
+          "id": "action-11",
+          "label": null,
+          "role": "separator",
+          "bounds": [
+            140,
+            221,
+            418,
+            241
+          ]
+        },
+        {
+          "id": "action-12",
+          "label": "ACTIVATE (MOVE NOW)",
+          "role": "option",
+          "bounds": [
+            140,
+            241,
+            418,
+            261
+          ],
+          "tone": "light",
+          "label_bounds": [
+            151,
+            245,
+            407,
+            260
+          ],
+          "shortcut_bounds": [
+            397,
+            245,
+            407,
+            257
+          ]
+        },
+        {
+          "id": "action-13",
+          "label": "WAIT (MOVE LATER)",
+          "role": "option",
+          "bounds": [
+            140,
+            261,
+            418,
+            281
+          ],
+          "tone": "light",
+          "label_bounds": [
+            151,
+            265,
+            406,
+            280
+          ],
+          "shortcut_bounds": [
+            394,
+            265,
+            406,
+            277
+          ]
+        },
+        {
+          "id": "action-14",
+          "label": "UPGRADE UNIT",
+          "role": "option",
+          "bounds": [
+            140,
+            281,
+            418,
+            301
+          ],
+          "tone": "light",
+          "label_bounds": [
+            152,
+            285,
+            405,
+            300
+          ],
+          "shortcut_bounds": [
+            365,
+            285,
+            405,
+            297
+          ]
+        },
+        {
+          "id": "action-15",
+          "label": "DESIGNATE DEFENDER",
+          "role": "option",
+          "bounds": [
+            140,
+            301,
+            418,
+            321
+          ],
+          "tone": "light",
+          "label_bounds": [
+            152,
+            305,
+            405,
+            320
+          ],
+          "shortcut_bounds": [
+            365,
+            305,
+            405,
+            317
+          ]
+        },
+        {
+          "id": "action-16",
+          "label": null,
+          "role": "separator",
+          "bounds": [
+            140,
+            321,
+            418,
+            341
+          ]
+        },
+        {
+          "id": "action-17",
+          "label": "SENTRY/BOARD TRANSPORT",
+          "role": "option",
+          "bounds": [
+            140,
+            341,
+            418,
+            361
+          ],
+          "tone": "light",
+          "label_bounds": [
+            152,
+            345,
+            407,
+            360
+          ],
+          "shortcut_bounds": [
+            400,
+            345,
+            407,
+            357
+          ]
+        },
+        {
+          "id": "action-18",
+          "label": "PLACE UNIT \"ON ALERT",
+          "role": "option",
+          "bounds": [
+            140,
+            361,
+            418,
+            381
+          ],
+          "tone": "light",
+          "label_bounds": [
+            152,
+            365,
+            405,
+            377
+          ],
+          "shortcut_bounds": [
+            359,
+            365,
+            405,
+            377
+          ]
+        },
+        {
+          "id": "action-19",
+          "label": "HOLD 10 TURNS",
+          "role": "option",
+          "bounds": [
+            140,
+            381,
+            418,
+            401
+          ],
+          "tone": "light",
+          "label_bounds": [
+            152,
+            385,
+            404,
+            397
+          ],
+          "shortcut_bounds": [
+            357,
+            385,
+            404,
+            397
+          ]
+        },
+        {
+          "id": "action-20",
+          "label": "HOLD THIS POSITION",
+          "role": "option",
+          "bounds": [
+            140,
+            401,
+            418,
+            421
+          ],
+          "tone": "light",
+          "label_bounds": [
+            151,
+            405,
+            406,
+            418
+          ],
+          "shortcut_bounds": [
+            398,
+            405,
+            406,
+            417
+          ]
+        },
+        {
+          "id": "action-21",
+          "label": "SKIP TURN",
+          "role": "option",
+          "bounds": [
+            140,
+            421,
+            418,
+            441
+          ],
+          "tone": "light",
+          "label_bounds": [
+            152,
+            425,
+            408,
+            440
+          ],
+          "shortcut_bounds": [
+            366,
+            425,
+            408,
+            440
+          ]
+        }
+      ],
+      "repeat_frame_sha256": "6e92fd1bd1d66e87636e8f14c1edd0bf268310f5d9ec601bf30a11b17a88d3ef"
+    },
+    {
+      "checkpoint": "live-07",
+      "viewport_frame_sha256": "91f1b2d6c95170ab14d10c3194270f8c38474d9834701a6986e35b136be305df",
+      "observed_elements": [
+        {
+          "id": "shard-rover",
+          "label": "SHARD ROVER",
+          "role": "text",
+          "bounds": [
+            36,
+            642,
+            106,
+            651
+          ]
+        },
+        {
+          "id": "home",
+          "label": "RESPLENDENT OAK",
+          "role": "text",
+          "bounds": [
+            15,
+            684,
+            110,
+            695
+          ]
+        },
+        {
+          "id": "movement",
+          "label": "MOVES: 1",
+          "role": "text",
+          "bounds": [
+            15,
+            698,
+            61,
+            707
+          ]
+        },
+        {
+          "id": "menu",
+          "label": "MENU",
+          "role": "text",
+          "bounds": [
+            44,
+            533,
+            84,
+            543
+          ]
+        }
+      ],
+      "repeat_frame_sha256": "04583f947467194dfe93f709bfba3632019431a04ddcc6ec232a96e1bb88e417"
+    },
+    {
+      "checkpoint": "live-08",
+      "viewport_frame_sha256": "478f743884ac06b31fda089bb9beaebd3adc0d7c753c42e3fba88d6c72fab6dc",
+      "observed_elements": [
+        {
+          "id": "children-of-earth",
+          "label": "CHILDREN OF EARTH",
+          "role": "text",
+          "bounds": [
+            483,
+            331,
+            573,
+            340
+          ],
+          "city_projected_viewport_point": [
+            528,
+            312
+          ]
+        },
+        {
+          "id": "menu",
+          "label": "MENU",
+          "role": "text",
+          "bounds": [
+            44,
+            533,
+            84,
+            543
+          ]
+        }
+      ],
+      "repeat_frame_sha256": "2d7680ba361ced70e626478c8edcc353eef9d09fb24a278042797b426c02c95c"
+    },
+    {
+      "checkpoint": "live-09",
+      "viewport_frame_sha256": "57d875714fd9aab06ee414a80f90cf6eadb93eee62a8b9fbef7d71a8de26df90",
+      "observed_elements": [
+        {
+          "id": "city-title",
+          "label": "CHILDREN OF EARTH",
+          "role": "text",
+          "bounds": [
+            367,
+            590,
+            656,
+            614
+          ]
+        },
+        {
+          "id": "support-title",
+          "label": "FORCES SUPPORTED",
+          "role": "text",
+          "bounds": [
+            826,
+            579,
+            971,
+            589
+          ]
+        },
+        {
+          "id": "support-pane",
+          "label": "Forces Supported",
+          "role": "panel",
+          "bounds": [
+            783,
+            571,
+            1016,
+            759
+          ]
+        },
+        {
+          "id": "support-ink",
+          "label": "Painted Forces Supported artwork and numbers",
+          "role": "image",
+          "bounds": [
+            827,
+            663,
+            983,
+            699
+          ]
+        },
+        {
+          "id": "next-city",
+          "label": "Next city",
+          "role": "button",
+          "bounds": [
+            737,
+            585,
+            755,
+            618
+          ]
+        },
+        {
+          "id": "previous-city",
+          "label": "Previous city",
+          "role": "button",
+          "bounds": [
+            270,
+            585,
+            288,
+            618
+          ]
+        },
+        {
+          "id": "ok",
+          "label": "OK",
+          "role": "button",
+          "bounds": [
+            530,
+            514,
+            768,
+            534
+          ]
+        }
+      ],
+      "repeat_frame_sha256": "7fe5c8ab749c81ad1513ebe20d7914e0bc0ebfc3b0607e1ce66ca3294803742b"
+    },
+    {
+      "checkpoint": "live-10",
+      "viewport_frame_sha256": "e56211c0720be74064f6ea0b53808223e8a85ae9495e961f8a8efb592e220726",
+      "observed_elements": [
+        {
+          "id": "children-of-earth",
+          "label": "CHILDREN OF EARTH",
+          "role": "text",
+          "bounds": [
+            483,
+            331,
+            573,
+            340
+          ],
+          "city_projected_viewport_point": [
+            528,
+            312
+          ]
+        },
+        {
+          "id": "menu",
+          "label": "MENU",
+          "role": "text",
+          "bounds": [
+            44,
+            533,
+            84,
+            543
+          ]
+        }
+      ],
+      "repeat_frame_sha256": "1782ca290241c09ccf43005b8832da0a5673d171730351e77535c436cd208531"
+    },
+    {
+      "checkpoint": "live-11",
+      "viewport_frame_sha256": "990a4699ca264e2273e9a7cbe8be55e16e17c639c81c56c83b7f4e840fdcfbf7",
+      "observed_elements": [
+        {
+          "id": "row-0",
+          "label": "MOVE CURSOR TO HERE",
+          "role": "option",
+          "bounds": [
+            529,
+            313,
+            782,
+            333
+          ],
+          "label_bounds": [
+            541,
+            318,
+            679,
+            330
+          ]
+        },
+        {
+          "id": "activate-units-here",
+          "label": "ACTIVATE UNITS HERE",
+          "role": "option",
+          "bounds": [
+            529,
+            333,
+            782,
+            353
+          ],
+          "label_bounds": [
+            540,
+            338,
+            667,
+            350
+          ]
+        },
+        {
+          "id": "row-2",
+          "label": null,
+          "role": "separator",
+          "bounds": [
+            530,
+            364,
+            782,
+            366
+          ]
+        },
+        {
+          "id": "row-3",
+          "label": "ZOOM TO BASE",
+          "role": "option",
+          "bounds": [
+            529,
+            373,
+            782,
+            393
+          ],
+          "label_bounds": [
+            540,
+            378,
+            640,
+            390
+          ]
+        },
+        {
+          "id": "row-4",
+          "label": "CHANGE PRODUCTION",
+          "role": "option",
+          "bounds": [
+            529,
+            393,
+            782,
+            413
+          ],
+          "label_bounds": [
+            546,
+            398,
+            674,
+            412
+          ]
+        },
+        {
+          "id": "row-5",
+          "label": "HURRY STOCKPILE ENERGY",
+          "role": "option",
+          "bounds": [
+            529,
+            413,
+            782,
+            433
+          ],
+          "label_bounds": [
+            546,
+            418,
+            705,
+            432
+          ]
+        },
+        {
+          "id": "row-6",
+          "label": "SET TO EXPLORE",
+          "role": "option",
+          "bounds": [
+            529,
+            433,
+            782,
+            453
+          ],
+          "label_bounds": [
+            546,
+            438,
+            658,
+            450
+          ]
+        },
+        {
+          "id": "row-7",
+          "label": "SET TO DISCOVER",
+          "role": "option",
+          "bounds": [
+            529,
+            453,
+            782,
+            473
+          ],
+          "label_bounds": [
+            546,
+            458,
+            666,
+            470
+          ]
+        },
+        {
+          "id": "row-8",
+          "label": "SET TO BUILD",
+          "role": "option",
+          "bounds": [
+            529,
+            473,
+            782,
+            493
+          ],
+          "label_bounds": [
+            546,
+            478,
+            632,
+            490
+          ]
+        },
+        {
+          "id": "row-9",
+          "label": "SET TO CONQUER",
+          "role": "option",
+          "bounds": [
+            529,
+            493,
+            782,
+            513
+          ],
+          "label_bounds": [
+            546,
+            498,
+            663,
+            511
+          ]
+        },
+        {
+          "id": "row-10",
+          "label": null,
+          "role": "separator",
+          "bounds": [
+            530,
+            524,
+            782,
+            526
+          ]
+        },
+        {
+          "id": "row-11",
+          "label": "FIND A UNIT TO MOVE",
+          "role": "option",
+          "bounds": [
+            529,
+            533,
+            782,
+            553
+          ],
+          "label_bounds": [
+            541,
+            538,
+            672,
+            550
+          ]
+        },
+        {
+          "id": "row-12",
+          "label": "END THE TURN",
+          "role": "option",
+          "bounds": [
+            529,
+            553,
+            782,
+            573
+          ],
+          "label_bounds": [
+            541,
+            558,
+            622,
+            570
+          ]
+        },
+        {
+          "id": "row-13",
+          "label": null,
+          "role": "separator",
+          "bounds": [
+            530,
+            584,
+            782,
+            586
+          ]
+        },
+        {
+          "id": "row-14",
+          "label": "INFO ON THIS SQUARE",
+          "role": "option",
+          "bounds": [
+            529,
+            593,
+            782,
+            613
+          ],
+          "label_bounds": [
+            541,
+            598,
+            667,
+            612
+          ]
+        },
+        {
+          "id": "row-15",
+          "label": "HELP",
+          "role": "option",
+          "bounds": [
+            529,
+            613,
+            782,
+            633
+          ],
+          "label_bounds": [
+            541,
+            618,
+            571,
+            632
+          ]
+        }
+      ],
+      "repeat_frame_sha256": "2ccb1cd8a037920d6ede75e3f495137d887ae3af13eed65918abd02de0eb568b"
+    },
+    {
+      "checkpoint": "live-12",
+      "viewport_frame_sha256": "7272b9107ec4b5ee328b97b99dda1dfa4f10d77f0df686ec75e623de57b11d43",
+      "observed_elements": [
+        {
+          "id": "activation-title",
+          "label": "SELECT UNIT TO ACTIVATE",
+          "role": "text",
+          "bounds": [
+            417,
+            174,
+            598,
+            184
+          ]
+        },
+        {
+          "id": "unit-row-0",
+          "label": "VERY GREEN COLONY POD",
+          "role": "option",
+          "bounds": [
+            265,
+            216,
+            429,
+            231
+          ],
+          "focused": true
+        },
+        {
+          "id": "unit-row-1",
+          "label": "GREEN SHARD ROVER",
+          "role": "option",
+          "bounds": [
+            266,
+            256,
+            398,
+            268
+          ],
+          "focused": false
+        },
+        {
+          "id": "unit-row-2",
+          "label": "VERY GREEN (+) RECON ROVER",
+          "role": "option",
+          "bounds": [
+            265,
+            296,
+            463,
+            311
+          ],
+          "focused": false
+        },
+        {
+          "id": "unit-row-3",
+          "label": "VERY GREEN (+) RECON ROVER",
+          "role": "option",
+          "bounds": [
+            265,
+            336,
+            463,
+            351
+          ],
+          "focused": false
+        },
+        {
+          "id": "unit-row-4",
+          "label": "VERY GREEN (+) RECON ROVER",
+          "role": "option",
+          "bounds": [
+            265,
+            376,
+            463,
+            391
+          ],
+          "focused": false
+        },
+        {
+          "id": "unit-row-5",
+          "label": "VERY GREEN (+) RECON ROVER",
+          "role": "option",
+          "bounds": [
+            265,
+            416,
+            463,
+            431
+          ],
+          "focused": false
+        },
+        {
+          "id": "unit-row-6",
+          "label": "VERY GREEN (+) RECON ROVER",
+          "role": "option",
+          "bounds": [
+            265,
+            456,
+            463,
+            471
+          ],
+          "focused": false
+        },
+        {
+          "id": "unit-row-7",
+          "label": "VERY GREEN FUNGICIDAL FUSION FORMERS",
+          "role": "option",
+          "bounds": [
+            265,
+            496,
+            532,
+            511
+          ],
+          "focused": false
+        },
+        {
+          "id": "unit-row-8",
+          "label": "VERY GREEN FORMERS",
+          "role": "option",
+          "bounds": [
+            265,
+            536,
+            405,
+            551
+          ],
+          "focused": false
+        },
+        {
+          "id": "focused-icon",
+          "label": "VERY GREEN COLONY POD",
+          "role": "selection-highlight",
+          "bounds": [
+            211,
+            204,
+            261,
+            242
+          ]
+        },
+        {
+          "id": "ok",
+          "label": "OK",
+          "role": "button",
+          "bounds": [
+            211,
+            579,
+            508,
+            599
+          ]
+        },
+        {
+          "id": "cancel",
+          "label": "Cancel",
+          "role": "button",
+          "bounds": [
+            514,
+            579,
+            811,
+            599
+          ]
+        }
+      ],
+      "repeat_frame_sha256": "2b67e29fb112f1c6d5ddaf13b0a6a5f56633a4a406e0afd13493364a74d89a9b"
+    },
+    {
+      "checkpoint": "live-13",
+      "viewport_frame_sha256": "ae5cd794915e0fcad716c7103b9ba2cbf173c49f7414f773673b58afdb148138",
+      "observed_elements": [
+        {
+          "id": "activation-title",
+          "label": "SELECT UNIT TO ACTIVATE",
+          "role": "text",
+          "bounds": [
+            417,
+            174,
+            598,
+            184
+          ]
+        },
+        {
+          "id": "unit-row-0",
+          "label": "VERY GREEN COLONY POD",
+          "role": "option",
+          "bounds": [
+            265,
+            216,
+            429,
+            231
+          ],
+          "focused": false
+        },
+        {
+          "id": "unit-row-1",
+          "label": "GREEN SHARD ROVER",
+          "role": "option",
+          "bounds": [
+            266,
+            256,
+            398,
+            268
+          ],
+          "focused": true
+        },
+        {
+          "id": "unit-row-2",
+          "label": "VERY GREEN (+) RECON ROVER",
+          "role": "option",
+          "bounds": [
+            265,
+            296,
+            463,
+            311
+          ],
+          "focused": false
+        },
+        {
+          "id": "unit-row-3",
+          "label": "VERY GREEN (+) RECON ROVER",
+          "role": "option",
+          "bounds": [
+            265,
+            336,
+            463,
+            351
+          ],
+          "focused": false
+        },
+        {
+          "id": "unit-row-4",
+          "label": "VERY GREEN (+) RECON ROVER",
+          "role": "option",
+          "bounds": [
+            265,
+            376,
+            463,
+            391
+          ],
+          "focused": false
+        },
+        {
+          "id": "unit-row-5",
+          "label": "VERY GREEN (+) RECON ROVER",
+          "role": "option",
+          "bounds": [
+            265,
+            416,
+            463,
+            431
+          ],
+          "focused": false
+        },
+        {
+          "id": "unit-row-6",
+          "label": "VERY GREEN (+) RECON ROVER",
+          "role": "option",
+          "bounds": [
+            265,
+            456,
+            463,
+            471
+          ],
+          "focused": false
+        },
+        {
+          "id": "unit-row-7",
+          "label": "VERY GREEN FUNGICIDAL FUSION FORMERS",
+          "role": "option",
+          "bounds": [
+            265,
+            496,
+            532,
+            511
+          ],
+          "focused": false
+        },
+        {
+          "id": "unit-row-8",
+          "label": "VERY GREEN FORMERS",
+          "role": "option",
+          "bounds": [
+            265,
+            536,
+            405,
+            551
+          ],
+          "focused": false
+        },
+        {
+          "id": "focused-icon",
+          "label": "GREEN SHARD ROVER",
+          "role": "selection-highlight",
+          "bounds": [
+            211,
+            244,
+            261,
+            282
+          ]
+        },
+        {
+          "id": "ok",
+          "label": "OK",
+          "role": "button",
+          "bounds": [
+            211,
+            579,
+            508,
+            599
+          ]
+        },
+        {
+          "id": "cancel",
+          "label": "Cancel",
+          "role": "button",
+          "bounds": [
+            514,
+            579,
+            811,
+            599
+          ]
+        }
+      ],
+      "repeat_frame_sha256": "2a08938c7286b61f030f69a24428c399fe2aae35ac39b5a86c7807015aac57e9"
+    },
+    {
+      "checkpoint": "live-14",
+      "viewport_frame_sha256": "b91b4d201cd03a54b1edf8404e2ab102fa6672a80a0d4632d70687fb0809b433",
+      "observed_elements": [
+        {
+          "id": "shard-rover",
+          "label": "SHARD ROVER",
+          "role": "text",
+          "bounds": [
+            36,
+            642,
+            106,
+            651
+          ]
+        },
+        {
+          "id": "home",
+          "label": "RESPLENDENT OAK",
+          "role": "text",
+          "bounds": [
+            15,
+            684,
+            110,
+            695
+          ]
+        },
+        {
+          "id": "movement",
+          "label": "ALREADY MOVED",
+          "role": "text",
+          "bounds": [
+            14,
+            698,
+            112,
+            707
+          ]
+        },
+        {
+          "id": "menu",
+          "label": "MENU",
+          "role": "text",
+          "bounds": [
+            44,
+            533,
+            84,
+            543
+          ]
+        }
+      ],
+      "repeat_frame_sha256": "7241ef3ecac40ba75b4d8fe8f1281d03b7170cb558d631bb8061f1974c8e604d"
+    },
+    {
+      "checkpoint": "live-15",
+      "viewport_frame_sha256": "a6cb93d6a45e3c08059dc691003dde3a7d56f99c25251af3cb020a13c666791f",
+      "observed_elements": [
+        {
+          "id": "root-menu",
+          "label": "Main Menu",
+          "role": "menu",
+          "bounds": [
+            5,
+            346,
+            133,
+            510
+          ]
+        },
+        {
+          "id": "heading-0",
+          "label": "GAME",
+          "role": "option",
+          "bounds": [
+            5,
+            349,
+            133,
+            366
+          ],
+          "label_bounds": [
+            9,
+            352,
+            50,
+            364
+          ],
+          "focused": false
+        },
+        {
+          "id": "heading-1",
+          "label": "HQ",
+          "role": "option",
+          "bounds": [
+            5,
+            367,
+            133,
+            384
+          ],
+          "label_bounds": [
+            9,
+            370,
+            28,
+            383
+          ],
+          "focused": false
+        },
+        {
+          "id": "heading-2",
+          "label": "NETWORK",
+          "role": "option",
+          "bounds": [
+            5,
+            385,
+            133,
+            402
+          ],
+          "label_bounds": [
+            9,
+            388,
+            79,
+            400
+          ],
+          "focused": false
+        },
+        {
+          "id": "heading-3",
+          "label": "MAP",
+          "role": "option",
+          "bounds": [
+            5,
+            403,
+            133,
+            420
+          ],
+          "label_bounds": [
+            9,
+            406,
+            39,
+            418
+          ],
+          "focused": false
+        },
+        {
+          "id": "heading-4",
+          "label": "ACTION",
+          "role": "option",
+          "bounds": [
+            5,
+            421,
+            133,
+            438
+          ],
+          "label_bounds": [
+            8,
+            424,
+            60,
+            436
+          ],
+          "focused": false
+        },
+        {
+          "id": "heading-5",
+          "label": "TERRAFORM",
+          "role": "option",
+          "bounds": [
+            5,
+            439,
+            133,
+            456
+          ],
+          "label_bounds": [
+            8,
+            442,
+            97,
+            454
+          ],
+          "focused": false
+        },
+        {
+          "id": "heading-6",
+          "label": "SCENARIO",
+          "role": "option",
+          "bounds": [
+            5,
+            457,
+            133,
+            474
+          ],
+          "label_bounds": [
+            9,
+            460,
+            82,
+            472
+          ],
+          "focused": false
+        },
+        {
+          "id": "heading-7",
+          "label": "EDIT MAP",
+          "role": "option",
+          "bounds": [
+            5,
+            475,
+            133,
+            492
+          ],
+          "label_bounds": [
+            9,
+            478,
+            76,
+            490
+          ],
+          "focused": false
+        },
+        {
+          "id": "heading-8",
+          "label": "HELP",
+          "role": "option",
+          "bounds": [
+            5,
+            493,
+            133,
+            510
+          ],
+          "label_bounds": [
+            9,
+            496,
+            45,
+            508
+          ],
+          "focused": false
+        }
+      ],
+      "repeat_frame_sha256": "9234534b3d821d97d59dd17905c7fc69a7c33f24270c052291b56279c83d1b93"
+    },
+    {
+      "checkpoint": "live-16",
+      "viewport_frame_sha256": "0b52c56438cb74dcc836c8afe6af866b194049a91a11aef191fd872eaf462bb4",
+      "observed_elements": [
+        {
+          "id": "root-menu",
+          "label": "Main Menu",
+          "role": "menu",
+          "bounds": [
+            5,
+            346,
+            133,
+            510
+          ]
+        },
+        {
+          "id": "heading-0",
+          "label": "GAME",
+          "role": "option",
+          "bounds": [
+            5,
+            349,
+            133,
+            366
+          ],
+          "label_bounds": [
+            9,
+            352,
+            50,
+            364
+          ],
+          "focused": false
+        },
+        {
+          "id": "heading-1",
+          "label": "HQ",
+          "role": "option",
+          "bounds": [
+            5,
+            367,
+            133,
+            384
+          ],
+          "label_bounds": [
+            9,
+            370,
+            28,
+            383
+          ],
+          "focused": false
+        },
+        {
+          "id": "heading-2",
+          "label": "NETWORK",
+          "role": "option",
+          "bounds": [
+            5,
+            385,
+            133,
+            402
+          ],
+          "label_bounds": [
+            9,
+            388,
+            79,
+            400
+          ],
+          "focused": false
+        },
+        {
+          "id": "heading-3",
+          "label": "MAP",
+          "role": "option",
+          "bounds": [
+            5,
+            403,
+            133,
+            420
+          ],
+          "label_bounds": [
+            9,
+            406,
+            39,
+            418
+          ],
+          "focused": false
+        },
+        {
+          "id": "heading-4",
+          "label": "ACTION",
+          "role": "option",
+          "bounds": [
+            5,
+            421,
+            133,
+            439
+          ],
+          "label_bounds": [
+            8,
+            424,
+            60,
+            436
+          ],
+          "focused": true
+        },
+        {
+          "id": "heading-5",
+          "label": "TERRAFORM",
+          "role": "option",
+          "bounds": [
+            5,
+            439,
+            133,
+            456
+          ],
+          "label_bounds": [
+            8,
+            442,
+            97,
+            454
+          ],
+          "focused": false
+        },
+        {
+          "id": "heading-6",
+          "label": "SCENARIO",
+          "role": "option",
+          "bounds": [
+            5,
+            457,
+            133,
+            474
+          ],
+          "label_bounds": [
+            9,
+            460,
+            82,
+            472
+          ],
+          "focused": false
+        },
+        {
+          "id": "heading-7",
+          "label": "EDIT MAP",
+          "role": "option",
+          "bounds": [
+            5,
+            475,
+            133,
+            492
+          ],
+          "label_bounds": [
+            9,
+            478,
+            76,
+            490
+          ],
+          "focused": false
+        },
+        {
+          "id": "heading-8",
+          "label": "HELP",
+          "role": "option",
+          "bounds": [
+            5,
+            493,
+            133,
+            510
+          ],
+          "label_bounds": [
+            9,
+            496,
+            45,
+            508
+          ],
+          "focused": false
+        },
+        {
+          "id": "action-menu",
+          "label": "Action",
+          "role": "menu",
+          "bounds": [
+            140,
+            1,
+            418,
+            461
+          ]
+        },
+        {
+          "id": "action-0",
+          "label": "OBLITERATE BASE",
+          "role": "option",
+          "bounds": [
+            140,
+            1,
+            418,
+            21
+          ],
+          "tone": "light",
+          "label_bounds": [
+            152,
+            5,
+            406,
+            18
+          ],
+          "shortcut_bounds": [
+            398,
+            5,
+            406,
+            17
+          ]
+        },
+        {
+          "id": "action-1",
+          "label": "DESTROY ENHANCEMENTS",
+          "role": "option",
+          "bounds": [
+            140,
+            21,
+            418,
+            41
+          ],
+          "tone": "light",
+          "label_bounds": [
+            151,
+            25,
+            406,
+            40
+          ],
+          "shortcut_bounds": [
+            398,
+            25,
+            406,
+            37
+          ]
+        },
+        {
+          "id": "action-2",
+          "label": "DISBAND UNIT",
+          "role": "option",
+          "bounds": [
+            140,
+            41,
+            418,
+            61
+          ],
+          "tone": "light",
+          "label_bounds": [
+            152,
+            45,
+            404,
+            57
+          ],
+          "shortcut_bounds": [
+            357,
+            45,
+            404,
+            57
+          ]
+        },
+        {
+          "id": "action-3",
+          "label": null,
+          "role": "separator",
+          "bounds": [
+            140,
+            61,
+            418,
+            81
+          ]
+        },
+        {
+          "id": "action-4",
+          "label": "AUTOMATE UNIT",
+          "role": "option",
+          "bounds": [
+            140,
+            81,
+            418,
+            101
+          ],
+          "tone": "light",
+          "label_bounds": [
+            151,
+            85,
+            405,
+            97
+          ],
+          "shortcut_bounds": [
+            357,
+            85,
+            405,
+            97
+          ]
+        },
+        {
+          "id": "action-5",
+          "label": "EXPLORE AUTOMATICALLY",
+          "role": "option",
+          "bounds": [
+            140,
+            101,
+            418,
+            121
+          ],
+          "tone": "light",
+          "label_bounds": [
+            151,
+            105,
+            407,
+            120
+          ],
+          "shortcut_bounds": [
+            402,
+            105,
+            407,
+            117
+          ]
+        },
+        {
+          "id": "action-6",
+          "label": "PATROL",
+          "role": "option",
+          "bounds": [
+            140,
+            121,
+            418,
+            141
+          ],
+          "tone": "light",
+          "label_bounds": [
+            151,
+            125,
+            406,
+            138
+          ],
+          "shortcut_bounds": [
+            398,
+            125,
+            406,
+            137
+          ]
+        },
+        {
+          "id": "action-7",
+          "label": null,
+          "role": "separator",
+          "bounds": [
+            140,
+            141,
+            418,
+            161
+          ]
+        },
+        {
+          "id": "action-8",
+          "label": "GO TO BASE...",
+          "role": "option",
+          "bounds": [
+            140,
+            161,
+            418,
+            181
+          ],
+          "tone": "light",
+          "label_bounds": [
+            151,
+            165,
+            406,
+            178
+          ],
+          "shortcut_bounds": [
+            397,
+            165,
+            406,
+            177
+          ]
+        },
+        {
+          "id": "action-9",
+          "label": "GROUP GO TO...",
+          "role": "option",
+          "bounds": [
+            140,
+            181,
+            418,
+            201
+          ],
+          "tone": "light",
+          "label_bounds": [
+            151,
+            185,
+            406,
+            200
+          ],
+          "shortcut_bounds": [
+            400,
+            185,
+            406,
+            197
+          ]
+        },
+        {
+          "id": "action-10",
+          "label": "ASSEMBLE GROUP",
+          "role": "option",
+          "bounds": [
+            140,
+            201,
+            418,
+            221
+          ],
+          "tone": "light",
+          "label_bounds": [
+            151,
+            205,
+            404,
+            220
+          ],
+          "shortcut_bounds": [
+            359,
+            205,
+            404,
+            217
+          ]
+        },
+        {
+          "id": "home-command",
+          "label": "SET HOME BASE",
+          "role": "option",
+          "bounds": [
+            140,
+            221,
+            418,
+            241
+          ],
+          "tone": "light",
+          "label_bounds": [
+            152,
+            225,
+            405,
+            238
+          ],
+          "shortcut_bounds": [
+            365,
+            225,
+            405,
+            237
+          ],
+          "shortcut": "CTRL+H"
+        },
+        {
+          "id": "action-12",
+          "label": null,
+          "role": "separator",
+          "bounds": [
+            140,
+            241,
+            418,
+            261
+          ]
+        },
+        {
+          "id": "action-13",
+          "label": "ACTIVATE (MOVE NOW)",
+          "role": "option",
+          "bounds": [
+            140,
+            261,
+            418,
+            281
+          ],
+          "tone": "light",
+          "label_bounds": [
+            151,
+            265,
+            407,
+            280
+          ],
+          "shortcut_bounds": [
+            397,
+            265,
+            407,
+            277
+          ]
+        },
+        {
+          "id": "action-14",
+          "label": "WAIT (MOVE LATER)",
+          "role": "option",
+          "bounds": [
+            140,
+            281,
+            418,
+            301
+          ],
+          "tone": "light",
+          "label_bounds": [
+            151,
+            285,
+            406,
+            300
+          ],
+          "shortcut_bounds": [
+            394,
+            285,
+            406,
+            297
+          ]
+        },
+        {
+          "id": "action-15",
+          "label": "UPGRADE UNIT",
+          "role": "option",
+          "bounds": [
+            140,
+            301,
+            418,
+            321
+          ],
+          "tone": "light",
+          "label_bounds": [
+            152,
+            305,
+            405,
+            320
+          ],
+          "shortcut_bounds": [
+            365,
+            305,
+            405,
+            317
+          ]
+        },
+        {
+          "id": "action-16",
+          "label": "DESIGNATE DEFENDER",
+          "role": "option",
+          "bounds": [
+            140,
+            321,
+            418,
+            341
+          ],
+          "tone": "light",
+          "label_bounds": [
+            152,
+            325,
+            405,
+            340
+          ],
+          "shortcut_bounds": [
+            365,
+            325,
+            405,
+            337
+          ]
+        },
+        {
+          "id": "action-17",
+          "label": null,
+          "role": "separator",
+          "bounds": [
+            140,
+            341,
+            418,
+            361
+          ]
+        },
+        {
+          "id": "action-18",
+          "label": "SENTRY/BOARD TRANSPORT",
+          "role": "option",
+          "bounds": [
+            140,
+            361,
+            418,
+            381
+          ],
+          "tone": "light",
+          "label_bounds": [
+            152,
+            365,
+            407,
+            380
+          ],
+          "shortcut_bounds": [
+            400,
+            365,
+            407,
+            377
+          ]
+        },
+        {
+          "id": "action-19",
+          "label": "PLACE UNIT \"ON ALERT",
+          "role": "option",
+          "bounds": [
+            140,
+            381,
+            418,
+            401
+          ],
+          "tone": "light",
+          "label_bounds": [
+            152,
+            385,
+            405,
+            397
+          ],
+          "shortcut_bounds": [
+            359,
+            385,
+            405,
+            397
+          ]
+        },
+        {
+          "id": "action-20",
+          "label": "HOLD 10 TURNS",
+          "role": "option",
+          "bounds": [
+            140,
+            401,
+            418,
+            421
+          ],
+          "tone": "light",
+          "label_bounds": [
+            152,
+            405,
+            404,
+            417
+          ],
+          "shortcut_bounds": [
+            357,
+            405,
+            404,
+            417
+          ]
+        },
+        {
+          "id": "action-21",
+          "label": "HOLD THIS POSITION",
+          "role": "option",
+          "bounds": [
+            140,
+            421,
+            418,
+            441
+          ],
+          "tone": "light",
+          "label_bounds": [
+            151,
+            425,
+            406,
+            438
+          ],
+          "shortcut_bounds": [
+            398,
+            425,
+            406,
+            437
+          ]
+        },
+        {
+          "id": "action-22",
+          "label": "SKIP TURN",
+          "role": "option",
+          "bounds": [
+            140,
+            441,
+            418,
+            461
+          ],
+          "tone": "light",
+          "label_bounds": [
+            152,
+            445,
+            408,
+            460
+          ],
+          "shortcut_bounds": [
+            366,
+            445,
+            408,
+            460
+          ]
+        }
+      ],
+      "repeat_frame_sha256": "a5bc42c59c9e05914de6eca43fb613168664e6b4d8ec1a790669cf836b5926be"
+    },
+    {
+      "checkpoint": "live-17",
+      "viewport_frame_sha256": "e7c21ab6cb6b0c2251ed9924a53f449501b9e1b3f7d0fdc4d8ea896f5794f41c",
+      "observed_elements": [
+        {
+          "id": "children-of-earth",
+          "label": "CHILDREN OF EARTH",
+          "role": "text",
+          "bounds": [
+            483,
+            331,
+            573,
+            340
+          ],
+          "city_projected_viewport_point": [
+            528,
+            312
+          ]
+        },
+        {
+          "id": "shard-rover",
+          "label": "SHARD ROVER",
+          "role": "text",
+          "bounds": [
+            36,
+            642,
+            106,
+            651
+          ]
+        },
+        {
+          "id": "home",
+          "label": "CHILDREN OF EARTH",
+          "role": "text",
+          "bounds": [
+            15,
+            684,
+            105,
+            693
+          ]
+        },
+        {
+          "id": "movement",
+          "label": "ALREADY MOVED",
+          "role": "text",
+          "bounds": [
+            14,
+            698,
+            112,
+            707
+          ]
+        },
+        {
+          "id": "menu",
+          "label": "MENU",
+          "role": "text",
+          "bounds": [
+            44,
+            533,
+            84,
+            543
+          ]
+        }
+      ],
+      "repeat_frame_sha256": "58c80e6ae7d534156808023c6a186f8d8c31e7faee521e505c699b4aaac0760d"
+    },
+    {
+      "checkpoint": "live-18",
+      "viewport_frame_sha256": "5b919155548b833b0eaebb1417bf820d0157cd74f8b8e6151d3b3eb52f1d1c54",
+      "observed_elements": [
+        {
+          "id": "city-title",
+          "label": "CHILDREN OF EARTH",
+          "role": "text",
+          "bounds": [
+            367,
+            590,
+            656,
+            614
+          ]
+        },
+        {
+          "id": "support-title",
+          "label": "FORCES SUPPORTED",
+          "role": "text",
+          "bounds": [
+            826,
+            579,
+            971,
+            589
+          ]
+        },
+        {
+          "id": "support-pane",
+          "label": "Forces Supported",
+          "role": "panel",
+          "bounds": [
+            783,
+            571,
+            1016,
+            759
+          ]
+        },
+        {
+          "id": "support-ink",
+          "label": "Painted Forces Supported artwork and numbers",
+          "role": "image",
+          "bounds": [
+            806,
+            640,
+            983,
+            722
+          ]
+        },
+        {
+          "id": "next-city",
+          "label": "Next city",
+          "role": "button",
+          "bounds": [
+            737,
+            585,
+            755,
+            618
+          ]
+        },
+        {
+          "id": "previous-city",
+          "label": "Previous city",
+          "role": "button",
+          "bounds": [
+            270,
+            585,
+            288,
+            618
+          ]
+        },
+        {
+          "id": "ok",
+          "label": "OK",
+          "role": "button",
+          "bounds": [
+            530,
+            514,
+            768,
+            534
+          ]
+        }
+      ],
+      "repeat_frame_sha256": "5fe4f1e36065deda80d2be47435ecc2586e21f40516cd27e97661e0a26f46628"
+    },
+    {
+      "checkpoint": "live-19",
+      "viewport_frame_sha256": "def1889b0f326171a50f5615a634ff341ca52699b592999bddab04b2527371f2",
+      "observed_elements": [
+        {
+          "id": "city-title",
+          "label": "RESPLENDENT OAK",
+          "role": "text",
+          "bounds": [
+            377,
+            590,
+            648,
+            614
+          ]
+        },
+        {
+          "id": "support-pane",
+          "label": "Forces Supported",
+          "role": "panel",
+          "bounds": [
+            783,
+            571,
+            1016,
+            759
+          ]
+        },
+        {
+          "id": "support-ink",
+          "label": "Painted Forces Supported artwork and numbers",
+          "role": "image",
+          "bounds": [
+            823,
+            667,
+            985,
+            699
+          ]
+        },
+        {
+          "id": "next-city",
+          "label": "Next city",
+          "role": "button",
+          "bounds": [
+            737,
+            586,
+            754,
+            617
+          ]
+        },
+        {
+          "id": "previous-city",
+          "label": "Previous city",
+          "role": "button",
+          "bounds": [
+            270,
+            585,
+            288,
+            618
+          ]
+        },
+        {
+          "id": "ok",
+          "label": "OK",
+          "role": "button",
+          "bounds": [
+            530,
+            514,
+            768,
+            534
+          ]
+        }
+      ],
+      "repeat_frame_sha256": "4a8fd30aa9d7722ea41ace645f6f2cdf08c591ab3f18ec6f7c00f9db7ad735fd"
+    }
+  ],
+  "stages": [
+    {
+      "stage": "live-00",
+      "native_modal": 0,
+      "selection": {
+        "mode": 0,
+        "selected_native_slot": -1
+      },
+      "actor": [
+        {
+          "runtime_id": 1786,
+          "owner": 1,
+          "x": 4,
+          "y": 38,
+          "prototype_id": 72,
+          "prototype_name": "Shard Rover",
+          "damage": 0,
+          "order_code": 2,
+          "movement_spent": 0,
+          "work": 0,
+          "home_base_id": 36
+        }
+      ],
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          0,
+          38
+        ],
+        "top_left_tile_xy": [
+          29,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "support": [
+        {
+          "native_slot": 35,
+          "name": "Children of Earth",
+          "tile": [
+            0,
+            38
+          ],
+          "project": -69,
+          "mineral_fields": {
+            "minerals_stored": 0,
+            "mineral_intake": 2,
+            "mineral_intake_2": 2,
+            "mineral_surplus": 0
+          },
+          "supported": [
+            73,
+            82,
+            192
+          ]
+        },
+        {
+          "native_slot": 36,
+          "name": "Resplendent Oak",
+          "tile": [
+            4,
+            38
+          ],
+          "project": 72,
+          "mineral_fields": {
+            "minerals_stored": 9,
+            "mineral_intake": 2,
+            "mineral_intake_2": 3,
+            "mineral_surplus": 1
+          },
+          "supported": [
+            29,
+            40,
+            148,
+            1786
+          ]
+        }
+      ],
+      "first": {
+        "native_receipt_sha256": "407715619c4e7064bb8b43743f91487413577a42fd4dba8cbe860b6fbb8014e7",
+        "frame_sha256": "4073c903729a2f3b7798ff75decaba9e08b3980c41c0ab7d4ed169a6185b4f57"
+      },
+      "second": {
+        "native_receipt_sha256": "407715619c4e7064bb8b43743f91487413577a42fd4dba8cbe860b6fbb8014e7",
+        "frame_sha256": "a79a24f6e0cc6dc036417f7a966f045fdf82be3c5912b44dfdf5d8ef3786ccc2"
+      }
+    },
+    {
+      "stage": "live-01",
+      "native_modal": 1,
+      "selection": {
+        "mode": 0,
+        "selected_native_slot": -1
+      },
+      "actor": [
+        {
+          "runtime_id": 1786,
+          "owner": 1,
+          "x": 4,
+          "y": 38,
+          "prototype_id": 72,
+          "prototype_name": "Shard Rover",
+          "damage": 0,
+          "order_code": 2,
+          "movement_spent": 0,
+          "work": 0,
+          "home_base_id": 36
+        }
+      ],
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          0,
+          38
+        ],
+        "top_left_tile_xy": [
+          29,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "support": [
+        {
+          "native_slot": 35,
+          "name": "Children of Earth",
+          "tile": [
+            0,
+            38
+          ],
+          "project": -69,
+          "mineral_fields": {
+            "minerals_stored": 0,
+            "mineral_intake": 2,
+            "mineral_intake_2": 2,
+            "mineral_surplus": 0
+          },
+          "supported": [
+            73,
+            82,
+            192
+          ]
+        },
+        {
+          "native_slot": 36,
+          "name": "Resplendent Oak",
+          "tile": [
+            4,
+            38
+          ],
+          "project": 72,
+          "mineral_fields": {
+            "minerals_stored": 9,
+            "mineral_intake": 2,
+            "mineral_intake_2": 3,
+            "mineral_surplus": 1
+          },
+          "supported": [
+            29,
+            40,
+            148,
+            1786
+          ]
+        }
+      ],
+      "first": {
+        "native_receipt_sha256": "df52b610d3451fb94145e378787fb8d308a94fbd0aefa8796cd8748d805c77e3",
+        "frame_sha256": "df8b05e25cd7bf65969bf06b8c6bf7420b3b78c341bbadb33a364f531030b0cb"
+      },
+      "second": {
+        "native_receipt_sha256": "df52b610d3451fb94145e378787fb8d308a94fbd0aefa8796cd8748d805c77e3",
+        "frame_sha256": "9422cf6cebbc89c7d0e6ecc2230851cbd4cb280e9c865326fa1fe021e7a9bdae"
+      }
+    },
+    {
+      "stage": "live-02",
+      "native_modal": 1,
+      "selection": {
+        "mode": 0,
+        "selected_native_slot": -1
+      },
+      "actor": [
+        {
+          "runtime_id": 1786,
+          "owner": 1,
+          "x": 4,
+          "y": 38,
+          "prototype_id": 72,
+          "prototype_name": "Shard Rover",
+          "damage": 0,
+          "order_code": 2,
+          "movement_spent": 0,
+          "work": 0,
+          "home_base_id": 36
+        }
+      ],
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          0,
+          38
+        ],
+        "top_left_tile_xy": [
+          29,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "support": [
+        {
+          "native_slot": 35,
+          "name": "Children of Earth",
+          "tile": [
+            0,
+            38
+          ],
+          "project": -69,
+          "mineral_fields": {
+            "minerals_stored": 0,
+            "mineral_intake": 2,
+            "mineral_intake_2": 2,
+            "mineral_surplus": 0
+          },
+          "supported": [
+            73,
+            82,
+            192
+          ]
+        },
+        {
+          "native_slot": 36,
+          "name": "Resplendent Oak",
+          "tile": [
+            4,
+            38
+          ],
+          "project": 72,
+          "mineral_fields": {
+            "minerals_stored": 9,
+            "mineral_intake": 2,
+            "mineral_intake_2": 3,
+            "mineral_surplus": 1
+          },
+          "supported": [
+            29,
+            40,
+            148,
+            1786
+          ]
+        }
+      ],
+      "first": {
+        "native_receipt_sha256": "266809ceaab3f7746f6306abf34577313a6a5042f7cafab37465e070e595573b",
+        "frame_sha256": "e463a514b8a5526f572eeeeb06301a3cd0fcbcdf7f2c6c6bf3ed9f98b3824099"
+      },
+      "second": {
+        "native_receipt_sha256": "266809ceaab3f7746f6306abf34577313a6a5042f7cafab37465e070e595573b",
+        "frame_sha256": "9fb0e1553b3f18ce6ef728b7b63ee31f0d36c77130a96579fee9b42c08b99e1a"
+      }
+    },
+    {
+      "stage": "live-03",
+      "native_modal": 0,
+      "selection": {
+        "mode": 1,
+        "selected_native_slot": 1786
+      },
+      "actor": [
+        {
+          "runtime_id": 1786,
+          "owner": 1,
+          "x": 4,
+          "y": 38,
+          "prototype_id": 72,
+          "prototype_name": "Shard Rover",
+          "damage": 0,
+          "order_code": 0,
+          "movement_spent": 0,
+          "work": 0,
+          "home_base_id": 36
+        }
+      ],
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          0,
+          38
+        ],
+        "top_left_tile_xy": [
+          29,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "support": [
+        {
+          "native_slot": 35,
+          "name": "Children of Earth",
+          "tile": [
+            0,
+            38
+          ],
+          "project": -69,
+          "mineral_fields": {
+            "minerals_stored": 0,
+            "mineral_intake": 2,
+            "mineral_intake_2": 2,
+            "mineral_surplus": 0
+          },
+          "supported": [
+            73,
+            82,
+            192
+          ]
+        },
+        {
+          "native_slot": 36,
+          "name": "Resplendent Oak",
+          "tile": [
+            4,
+            38
+          ],
+          "project": 72,
+          "mineral_fields": {
+            "minerals_stored": 9,
+            "mineral_intake": 2,
+            "mineral_intake_2": 3,
+            "mineral_surplus": 1
+          },
+          "supported": [
+            29,
+            40,
+            148,
+            1786
+          ]
+        }
+      ],
+      "first": {
+        "native_receipt_sha256": "fef10bb91a7fab7ff9ec99691687a4083c6bc4991d4f7ee986b3e1b5c9949aa6",
+        "frame_sha256": "35cb3dec2ab61d8f02c51f5d27a45edbfebb70f0412cf78938a353db6bff1319"
+      },
+      "second": {
+        "native_receipt_sha256": "fef10bb91a7fab7ff9ec99691687a4083c6bc4991d4f7ee986b3e1b5c9949aa6",
+        "frame_sha256": "1fe6e04d06e7bc86d495d0be9e08044876c55f5c8d2874ef58f7eb14d25e50b7"
+      }
+    },
+    {
+      "stage": "live-04",
+      "native_modal": 0,
+      "selection": {
+        "mode": 1,
+        "selected_native_slot": 1786
+      },
+      "actor": [
+        {
+          "runtime_id": 1786,
+          "owner": 1,
+          "x": 2,
+          "y": 38,
+          "prototype_id": 72,
+          "prototype_name": "Shard Rover",
+          "damage": 0,
+          "order_code": 0,
+          "movement_spent": 3,
+          "work": 0,
+          "home_base_id": 36
+        }
+      ],
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          0,
+          38
+        ],
+        "top_left_tile_xy": [
+          29,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "support": [
+        {
+          "native_slot": 35,
+          "name": "Children of Earth",
+          "tile": [
+            0,
+            38
+          ],
+          "project": -69,
+          "mineral_fields": {
+            "minerals_stored": 0,
+            "mineral_intake": 2,
+            "mineral_intake_2": 2,
+            "mineral_surplus": 0
+          },
+          "supported": [
+            73,
+            82,
+            192
+          ]
+        },
+        {
+          "native_slot": 36,
+          "name": "Resplendent Oak",
+          "tile": [
+            4,
+            38
+          ],
+          "project": 72,
+          "mineral_fields": {
+            "minerals_stored": 9,
+            "mineral_intake": 2,
+            "mineral_intake_2": 3,
+            "mineral_surplus": 1
+          },
+          "supported": [
+            29,
+            40,
+            148,
+            1786
+          ]
+        }
+      ],
+      "first": {
+        "native_receipt_sha256": "5857e16c7a69755a6353a6d2de41261499f69e5feb95946f368531390015830e",
+        "frame_sha256": "a80a9da6da75fd553379371aeeb7c104706d823694cd9832273664085672cc4f"
+      },
+      "second": {
+        "native_receipt_sha256": "5857e16c7a69755a6353a6d2de41261499f69e5feb95946f368531390015830e",
+        "frame_sha256": "d72b9bb56de3ccf3137011712ff3230b43c6aeb9698b3b8ec2adc54dc802f6c2"
+      }
+    },
+    {
+      "stage": "live-05",
+      "native_modal": 0,
+      "selection": {
+        "mode": 1,
+        "selected_native_slot": 1786
+      },
+      "actor": [
+        {
+          "runtime_id": 1786,
+          "owner": 1,
+          "x": 2,
+          "y": 38,
+          "prototype_id": 72,
+          "prototype_name": "Shard Rover",
+          "damage": 0,
+          "order_code": 0,
+          "movement_spent": 3,
+          "work": 0,
+          "home_base_id": 36
+        }
+      ],
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          0,
+          38
+        ],
+        "top_left_tile_xy": [
+          29,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "support": [
+        {
+          "native_slot": 35,
+          "name": "Children of Earth",
+          "tile": [
+            0,
+            38
+          ],
+          "project": -69,
+          "mineral_fields": {
+            "minerals_stored": 0,
+            "mineral_intake": 2,
+            "mineral_intake_2": 2,
+            "mineral_surplus": 0
+          },
+          "supported": [
+            73,
+            82,
+            192
+          ]
+        },
+        {
+          "native_slot": 36,
+          "name": "Resplendent Oak",
+          "tile": [
+            4,
+            38
+          ],
+          "project": 72,
+          "mineral_fields": {
+            "minerals_stored": 9,
+            "mineral_intake": 2,
+            "mineral_intake_2": 3,
+            "mineral_surplus": 1
+          },
+          "supported": [
+            29,
+            40,
+            148,
+            1786
+          ]
+        }
+      ],
+      "first": {
+        "native_receipt_sha256": "b6d992af870a425355ee4f379c9fc89f90965b87cad9d33b2f737a7fac48f6cb",
+        "frame_sha256": "a37e9f405884e32ff3da1886b7c28dffa88be6e19906a52b048244f30e43fb14"
+      },
+      "second": {
+        "native_receipt_sha256": "b6d992af870a425355ee4f379c9fc89f90965b87cad9d33b2f737a7fac48f6cb",
+        "frame_sha256": "f3c6bf8cd2956faa4f0f086044a8e6501caff29c61d4b47d44e4d9fef871784b"
+      }
+    },
+    {
+      "stage": "live-06",
+      "native_modal": 1,
+      "selection": {
+        "mode": 1,
+        "selected_native_slot": 1786
+      },
+      "actor": [
+        {
+          "runtime_id": 1786,
+          "owner": 1,
+          "x": 2,
+          "y": 38,
+          "prototype_id": 72,
+          "prototype_name": "Shard Rover",
+          "damage": 0,
+          "order_code": 0,
+          "movement_spent": 3,
+          "work": 0,
+          "home_base_id": 36
+        }
+      ],
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          0,
+          38
+        ],
+        "top_left_tile_xy": [
+          29,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "support": [
+        {
+          "native_slot": 35,
+          "name": "Children of Earth",
+          "tile": [
+            0,
+            38
+          ],
+          "project": -69,
+          "mineral_fields": {
+            "minerals_stored": 0,
+            "mineral_intake": 2,
+            "mineral_intake_2": 2,
+            "mineral_surplus": 0
+          },
+          "supported": [
+            73,
+            82,
+            192
+          ]
+        },
+        {
+          "native_slot": 36,
+          "name": "Resplendent Oak",
+          "tile": [
+            4,
+            38
+          ],
+          "project": 72,
+          "mineral_fields": {
+            "minerals_stored": 9,
+            "mineral_intake": 2,
+            "mineral_intake_2": 3,
+            "mineral_surplus": 1
+          },
+          "supported": [
+            29,
+            40,
+            148,
+            1786
+          ]
+        }
+      ],
+      "first": {
+        "native_receipt_sha256": "60ab5e331b0931d35dfeb19e9f2e970c83a587481eeba32ed60958ce04f35f78",
+        "frame_sha256": "c6a462a4643b421dcb391b2df9f186c195d0cac27d61c831cb5e1f8d80e49738"
+      },
+      "second": {
+        "native_receipt_sha256": "60ab5e331b0931d35dfeb19e9f2e970c83a587481eeba32ed60958ce04f35f78",
+        "frame_sha256": "6e92fd1bd1d66e87636e8f14c1edd0bf268310f5d9ec601bf30a11b17a88d3ef"
+      }
+    },
+    {
+      "stage": "live-07",
+      "native_modal": 0,
+      "selection": {
+        "mode": 1,
+        "selected_native_slot": 1786
+      },
+      "actor": [
+        {
+          "runtime_id": 1786,
+          "owner": 1,
+          "x": 2,
+          "y": 38,
+          "prototype_id": 72,
+          "prototype_name": "Shard Rover",
+          "damage": 0,
+          "order_code": 0,
+          "movement_spent": 3,
+          "work": 0,
+          "home_base_id": 36
+        }
+      ],
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          0,
+          38
+        ],
+        "top_left_tile_xy": [
+          29,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "support": [
+        {
+          "native_slot": 35,
+          "name": "Children of Earth",
+          "tile": [
+            0,
+            38
+          ],
+          "project": -69,
+          "mineral_fields": {
+            "minerals_stored": 0,
+            "mineral_intake": 2,
+            "mineral_intake_2": 2,
+            "mineral_surplus": 0
+          },
+          "supported": [
+            73,
+            82,
+            192
+          ]
+        },
+        {
+          "native_slot": 36,
+          "name": "Resplendent Oak",
+          "tile": [
+            4,
+            38
+          ],
+          "project": 72,
+          "mineral_fields": {
+            "minerals_stored": 9,
+            "mineral_intake": 2,
+            "mineral_intake_2": 3,
+            "mineral_surplus": 1
+          },
+          "supported": [
+            29,
+            40,
+            148,
+            1786
+          ]
+        }
+      ],
+      "first": {
+        "native_receipt_sha256": "2aa368b22dc3a30a98c2e17f4294b2b4312a1fe15b5a10d4b8bb809ea229ddc8",
+        "frame_sha256": "91f1b2d6c95170ab14d10c3194270f8c38474d9834701a6986e35b136be305df"
+      },
+      "second": {
+        "native_receipt_sha256": "2aa368b22dc3a30a98c2e17f4294b2b4312a1fe15b5a10d4b8bb809ea229ddc8",
+        "frame_sha256": "04583f947467194dfe93f709bfba3632019431a04ddcc6ec232a96e1bb88e417"
+      }
+    },
+    {
+      "stage": "live-08",
+      "native_modal": 0,
+      "selection": {
+        "mode": 0,
+        "selected_native_slot": -1
+      },
+      "actor": [
+        {
+          "runtime_id": 1786,
+          "owner": 1,
+          "x": 0,
+          "y": 38,
+          "prototype_id": 72,
+          "prototype_name": "Shard Rover",
+          "damage": 0,
+          "order_code": 0,
+          "movement_spent": 6,
+          "work": 0,
+          "home_base_id": 36
+        }
+      ],
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          0,
+          38
+        ],
+        "top_left_tile_xy": [
+          29,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "support": [
+        {
+          "native_slot": 35,
+          "name": "Children of Earth",
+          "tile": [
+            0,
+            38
+          ],
+          "project": -69,
+          "mineral_fields": {
+            "minerals_stored": 0,
+            "mineral_intake": 2,
+            "mineral_intake_2": 2,
+            "mineral_surplus": 0
+          },
+          "supported": [
+            73,
+            82,
+            192
+          ]
+        },
+        {
+          "native_slot": 36,
+          "name": "Resplendent Oak",
+          "tile": [
+            4,
+            38
+          ],
+          "project": 72,
+          "mineral_fields": {
+            "minerals_stored": 9,
+            "mineral_intake": 2,
+            "mineral_intake_2": 3,
+            "mineral_surplus": 1
+          },
+          "supported": [
+            29,
+            40,
+            148,
+            1786
+          ]
+        }
+      ],
+      "first": {
+        "native_receipt_sha256": "2beb1dcc24cd8772fe5feb726440ff0487b507f1fead65d9ee28d1b162aa2d99",
+        "frame_sha256": "478f743884ac06b31fda089bb9beaebd3adc0d7c753c42e3fba88d6c72fab6dc"
+      },
+      "second": {
+        "native_receipt_sha256": "2beb1dcc24cd8772fe5feb726440ff0487b507f1fead65d9ee28d1b162aa2d99",
+        "frame_sha256": "2d7680ba361ced70e626478c8edcc353eef9d09fb24a278042797b426c02c95c"
+      }
+    },
+    {
+      "stage": "live-09",
+      "native_modal": 0,
+      "selection": {
+        "mode": 0,
+        "selected_native_slot": -1
+      },
+      "actor": [
+        {
+          "runtime_id": 1786,
+          "owner": 1,
+          "x": 0,
+          "y": 38,
+          "prototype_id": 72,
+          "prototype_name": "Shard Rover",
+          "damage": 0,
+          "order_code": 0,
+          "movement_spent": 6,
+          "work": 0,
+          "home_base_id": 36
+        }
+      ],
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          0,
+          38
+        ],
+        "top_left_tile_xy": [
+          29,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "support": [
+        {
+          "native_slot": 35,
+          "name": "Children of Earth",
+          "tile": [
+            0,
+            38
+          ],
+          "project": -69,
+          "mineral_fields": {
+            "minerals_stored": 0,
+            "mineral_intake": 2,
+            "mineral_intake_2": 2,
+            "mineral_surplus": 0
+          },
+          "supported": [
+            73,
+            82,
+            192
+          ]
+        },
+        {
+          "native_slot": 36,
+          "name": "Resplendent Oak",
+          "tile": [
+            4,
+            38
+          ],
+          "project": 72,
+          "mineral_fields": {
+            "minerals_stored": 9,
+            "mineral_intake": 2,
+            "mineral_intake_2": 3,
+            "mineral_surplus": 1
+          },
+          "supported": [
+            29,
+            40,
+            148,
+            1786
+          ]
+        }
+      ],
+      "first": {
+        "native_receipt_sha256": "5f62a6d51c2863f11b51e68e5efb786605837b6bb6711b4db36ba0418ecdba5a",
+        "frame_sha256": "57d875714fd9aab06ee414a80f90cf6eadb93eee62a8b9fbef7d71a8de26df90"
+      },
+      "second": {
+        "native_receipt_sha256": "5f62a6d51c2863f11b51e68e5efb786605837b6bb6711b4db36ba0418ecdba5a",
+        "frame_sha256": "7fe5c8ab749c81ad1513ebe20d7914e0bc0ebfc3b0607e1ce66ca3294803742b"
+      }
+    },
+    {
+      "stage": "live-10",
+      "native_modal": 0,
+      "selection": {
+        "mode": 0,
+        "selected_native_slot": -1
+      },
+      "actor": [
+        {
+          "runtime_id": 1786,
+          "owner": 1,
+          "x": 0,
+          "y": 38,
+          "prototype_id": 72,
+          "prototype_name": "Shard Rover",
+          "damage": 0,
+          "order_code": 0,
+          "movement_spent": 6,
+          "work": 0,
+          "home_base_id": 36
+        }
+      ],
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          0,
+          38
+        ],
+        "top_left_tile_xy": [
+          29,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "support": [
+        {
+          "native_slot": 35,
+          "name": "Children of Earth",
+          "tile": [
+            0,
+            38
+          ],
+          "project": -69,
+          "mineral_fields": {
+            "minerals_stored": 0,
+            "mineral_intake": 2,
+            "mineral_intake_2": 2,
+            "mineral_surplus": 0
+          },
+          "supported": [
+            73,
+            82,
+            192
+          ]
+        },
+        {
+          "native_slot": 36,
+          "name": "Resplendent Oak",
+          "tile": [
+            4,
+            38
+          ],
+          "project": 72,
+          "mineral_fields": {
+            "minerals_stored": 9,
+            "mineral_intake": 2,
+            "mineral_intake_2": 3,
+            "mineral_surplus": 1
+          },
+          "supported": [
+            29,
+            40,
+            148,
+            1786
+          ]
+        }
+      ],
+      "first": {
+        "native_receipt_sha256": "5e34dec7749790f1c1d77e48d16ad09cd2c763ebbe455c6cd075a1c4fb9859ad",
+        "frame_sha256": "e56211c0720be74064f6ea0b53808223e8a85ae9495e961f8a8efb592e220726"
+      },
+      "second": {
+        "native_receipt_sha256": "5e34dec7749790f1c1d77e48d16ad09cd2c763ebbe455c6cd075a1c4fb9859ad",
+        "frame_sha256": "1782ca290241c09ccf43005b8832da0a5673d171730351e77535c436cd208531"
+      }
+    },
+    {
+      "stage": "live-11",
+      "native_modal": 1,
+      "selection": {
+        "mode": 0,
+        "selected_native_slot": -1
+      },
+      "actor": [
+        {
+          "runtime_id": 1786,
+          "owner": 1,
+          "x": 0,
+          "y": 38,
+          "prototype_id": 72,
+          "prototype_name": "Shard Rover",
+          "damage": 0,
+          "order_code": 0,
+          "movement_spent": 6,
+          "work": 0,
+          "home_base_id": 36
+        }
+      ],
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          0,
+          38
+        ],
+        "top_left_tile_xy": [
+          29,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "support": [
+        {
+          "native_slot": 35,
+          "name": "Children of Earth",
+          "tile": [
+            0,
+            38
+          ],
+          "project": -69,
+          "mineral_fields": {
+            "minerals_stored": 0,
+            "mineral_intake": 2,
+            "mineral_intake_2": 2,
+            "mineral_surplus": 0
+          },
+          "supported": [
+            73,
+            82,
+            192
+          ]
+        },
+        {
+          "native_slot": 36,
+          "name": "Resplendent Oak",
+          "tile": [
+            4,
+            38
+          ],
+          "project": 72,
+          "mineral_fields": {
+            "minerals_stored": 9,
+            "mineral_intake": 2,
+            "mineral_intake_2": 3,
+            "mineral_surplus": 1
+          },
+          "supported": [
+            29,
+            40,
+            148,
+            1786
+          ]
+        }
+      ],
+      "first": {
+        "native_receipt_sha256": "2818c7eb91d95d19c936ad7f5079ca75141b251686f1cabc8875a8af48e6c42a",
+        "frame_sha256": "990a4699ca264e2273e9a7cbe8be55e16e17c639c81c56c83b7f4e840fdcfbf7"
+      },
+      "second": {
+        "native_receipt_sha256": "2818c7eb91d95d19c936ad7f5079ca75141b251686f1cabc8875a8af48e6c42a",
+        "frame_sha256": "2ccb1cd8a037920d6ede75e3f495137d887ae3af13eed65918abd02de0eb568b"
+      }
+    },
+    {
+      "stage": "live-12",
+      "native_modal": 1,
+      "selection": {
+        "mode": 0,
+        "selected_native_slot": -1
+      },
+      "actor": [
+        {
+          "runtime_id": 1786,
+          "owner": 1,
+          "x": 0,
+          "y": 38,
+          "prototype_id": 72,
+          "prototype_name": "Shard Rover",
+          "damage": 0,
+          "order_code": 0,
+          "movement_spent": 6,
+          "work": 0,
+          "home_base_id": 36
+        }
+      ],
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          0,
+          38
+        ],
+        "top_left_tile_xy": [
+          29,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "support": [
+        {
+          "native_slot": 35,
+          "name": "Children of Earth",
+          "tile": [
+            0,
+            38
+          ],
+          "project": -69,
+          "mineral_fields": {
+            "minerals_stored": 0,
+            "mineral_intake": 2,
+            "mineral_intake_2": 2,
+            "mineral_surplus": 0
+          },
+          "supported": [
+            73,
+            82,
+            192
+          ]
+        },
+        {
+          "native_slot": 36,
+          "name": "Resplendent Oak",
+          "tile": [
+            4,
+            38
+          ],
+          "project": 72,
+          "mineral_fields": {
+            "minerals_stored": 9,
+            "mineral_intake": 2,
+            "mineral_intake_2": 3,
+            "mineral_surplus": 1
+          },
+          "supported": [
+            29,
+            40,
+            148,
+            1786
+          ]
+        }
+      ],
+      "first": {
+        "native_receipt_sha256": "f0333872f08bf0c58620dedd08196ddddd4fb54079367cca4a30276d229ffe2d",
+        "frame_sha256": "7272b9107ec4b5ee328b97b99dda1dfa4f10d77f0df686ec75e623de57b11d43"
+      },
+      "second": {
+        "native_receipt_sha256": "f0333872f08bf0c58620dedd08196ddddd4fb54079367cca4a30276d229ffe2d",
+        "frame_sha256": "2b67e29fb112f1c6d5ddaf13b0a6a5f56633a4a406e0afd13493364a74d89a9b"
+      }
+    },
+    {
+      "stage": "live-13",
+      "native_modal": 1,
+      "selection": {
+        "mode": 0,
+        "selected_native_slot": -1
+      },
+      "actor": [
+        {
+          "runtime_id": 1786,
+          "owner": 1,
+          "x": 0,
+          "y": 38,
+          "prototype_id": 72,
+          "prototype_name": "Shard Rover",
+          "damage": 0,
+          "order_code": 0,
+          "movement_spent": 6,
+          "work": 0,
+          "home_base_id": 36
+        }
+      ],
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          0,
+          38
+        ],
+        "top_left_tile_xy": [
+          29,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "support": [
+        {
+          "native_slot": 35,
+          "name": "Children of Earth",
+          "tile": [
+            0,
+            38
+          ],
+          "project": -69,
+          "mineral_fields": {
+            "minerals_stored": 0,
+            "mineral_intake": 2,
+            "mineral_intake_2": 2,
+            "mineral_surplus": 0
+          },
+          "supported": [
+            73,
+            82,
+            192
+          ]
+        },
+        {
+          "native_slot": 36,
+          "name": "Resplendent Oak",
+          "tile": [
+            4,
+            38
+          ],
+          "project": 72,
+          "mineral_fields": {
+            "minerals_stored": 9,
+            "mineral_intake": 2,
+            "mineral_intake_2": 3,
+            "mineral_surplus": 1
+          },
+          "supported": [
+            29,
+            40,
+            148,
+            1786
+          ]
+        }
+      ],
+      "first": {
+        "native_receipt_sha256": "273d262d8b91848f6cf7b619cb3cbee738dcd91aaa8d47d16ecc3d0a3eee8684",
+        "frame_sha256": "ae5cd794915e0fcad716c7103b9ba2cbf173c49f7414f773673b58afdb148138"
+      },
+      "second": {
+        "native_receipt_sha256": "273d262d8b91848f6cf7b619cb3cbee738dcd91aaa8d47d16ecc3d0a3eee8684",
+        "frame_sha256": "2a08938c7286b61f030f69a24428c399fe2aae35ac39b5a86c7807015aac57e9"
+      }
+    },
+    {
+      "stage": "live-14",
+      "native_modal": 0,
+      "selection": {
+        "mode": 1,
+        "selected_native_slot": 1786
+      },
+      "actor": [
+        {
+          "runtime_id": 1786,
+          "owner": 1,
+          "x": 0,
+          "y": 38,
+          "prototype_id": 72,
+          "prototype_name": "Shard Rover",
+          "damage": 0,
+          "order_code": 0,
+          "movement_spent": 6,
+          "work": 0,
+          "home_base_id": 36
+        }
+      ],
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          0,
+          38
+        ],
+        "top_left_tile_xy": [
+          29,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "support": [
+        {
+          "native_slot": 35,
+          "name": "Children of Earth",
+          "tile": [
+            0,
+            38
+          ],
+          "project": -69,
+          "mineral_fields": {
+            "minerals_stored": 0,
+            "mineral_intake": 2,
+            "mineral_intake_2": 2,
+            "mineral_surplus": 0
+          },
+          "supported": [
+            73,
+            82,
+            192
+          ]
+        },
+        {
+          "native_slot": 36,
+          "name": "Resplendent Oak",
+          "tile": [
+            4,
+            38
+          ],
+          "project": 72,
+          "mineral_fields": {
+            "minerals_stored": 9,
+            "mineral_intake": 2,
+            "mineral_intake_2": 3,
+            "mineral_surplus": 1
+          },
+          "supported": [
+            29,
+            40,
+            148,
+            1786
+          ]
+        }
+      ],
+      "first": {
+        "native_receipt_sha256": "44e01dfde8460b45337bd40c8d418c2159997c534398283ec9d662a6a7e57486",
+        "frame_sha256": "b91b4d201cd03a54b1edf8404e2ab102fa6672a80a0d4632d70687fb0809b433"
+      },
+      "second": {
+        "native_receipt_sha256": "44e01dfde8460b45337bd40c8d418c2159997c534398283ec9d662a6a7e57486",
+        "frame_sha256": "7241ef3ecac40ba75b4d8fe8f1281d03b7170cb558d631bb8061f1974c8e604d"
+      }
+    },
+    {
+      "stage": "live-15",
+      "native_modal": 0,
+      "selection": {
+        "mode": 1,
+        "selected_native_slot": 1786
+      },
+      "actor": [
+        {
+          "runtime_id": 1786,
+          "owner": 1,
+          "x": 0,
+          "y": 38,
+          "prototype_id": 72,
+          "prototype_name": "Shard Rover",
+          "damage": 0,
+          "order_code": 0,
+          "movement_spent": 6,
+          "work": 0,
+          "home_base_id": 36
+        }
+      ],
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          0,
+          38
+        ],
+        "top_left_tile_xy": [
+          29,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "support": [
+        {
+          "native_slot": 35,
+          "name": "Children of Earth",
+          "tile": [
+            0,
+            38
+          ],
+          "project": -69,
+          "mineral_fields": {
+            "minerals_stored": 0,
+            "mineral_intake": 2,
+            "mineral_intake_2": 2,
+            "mineral_surplus": 0
+          },
+          "supported": [
+            73,
+            82,
+            192
+          ]
+        },
+        {
+          "native_slot": 36,
+          "name": "Resplendent Oak",
+          "tile": [
+            4,
+            38
+          ],
+          "project": 72,
+          "mineral_fields": {
+            "minerals_stored": 9,
+            "mineral_intake": 2,
+            "mineral_intake_2": 3,
+            "mineral_surplus": 1
+          },
+          "supported": [
+            29,
+            40,
+            148,
+            1786
+          ]
+        }
+      ],
+      "first": {
+        "native_receipt_sha256": "6915165fd4721153a70176bb58825ee16f69b38b5ec0c7a9746e4b74ddd82d03",
+        "frame_sha256": "a6cb93d6a45e3c08059dc691003dde3a7d56f99c25251af3cb020a13c666791f"
+      },
+      "second": {
+        "native_receipt_sha256": "6915165fd4721153a70176bb58825ee16f69b38b5ec0c7a9746e4b74ddd82d03",
+        "frame_sha256": "9234534b3d821d97d59dd17905c7fc69a7c33f24270c052291b56279c83d1b93"
+      }
+    },
+    {
+      "stage": "live-16",
+      "native_modal": 1,
+      "selection": {
+        "mode": 1,
+        "selected_native_slot": 1786
+      },
+      "actor": [
+        {
+          "runtime_id": 1786,
+          "owner": 1,
+          "x": 0,
+          "y": 38,
+          "prototype_id": 72,
+          "prototype_name": "Shard Rover",
+          "damage": 0,
+          "order_code": 0,
+          "movement_spent": 6,
+          "work": 0,
+          "home_base_id": 36
+        }
+      ],
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          0,
+          38
+        ],
+        "top_left_tile_xy": [
+          29,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "support": [
+        {
+          "native_slot": 35,
+          "name": "Children of Earth",
+          "tile": [
+            0,
+            38
+          ],
+          "project": -69,
+          "mineral_fields": {
+            "minerals_stored": 0,
+            "mineral_intake": 2,
+            "mineral_intake_2": 2,
+            "mineral_surplus": 0
+          },
+          "supported": [
+            73,
+            82,
+            192
+          ]
+        },
+        {
+          "native_slot": 36,
+          "name": "Resplendent Oak",
+          "tile": [
+            4,
+            38
+          ],
+          "project": 72,
+          "mineral_fields": {
+            "minerals_stored": 9,
+            "mineral_intake": 2,
+            "mineral_intake_2": 3,
+            "mineral_surplus": 1
+          },
+          "supported": [
+            29,
+            40,
+            148,
+            1786
+          ]
+        }
+      ],
+      "first": {
+        "native_receipt_sha256": "6916255296c16accb44779dbdd6d3a1d3bc123feb69c918b63b86cff8c0cce01",
+        "frame_sha256": "0b52c56438cb74dcc836c8afe6af866b194049a91a11aef191fd872eaf462bb4"
+      },
+      "second": {
+        "native_receipt_sha256": "6916255296c16accb44779dbdd6d3a1d3bc123feb69c918b63b86cff8c0cce01",
+        "frame_sha256": "a5bc42c59c9e05914de6eca43fb613168664e6b4d8ec1a790669cf836b5926be"
+      }
+    },
+    {
+      "stage": "live-17",
+      "native_modal": 0,
+      "selection": {
+        "mode": 1,
+        "selected_native_slot": 1786
+      },
+      "actor": [
+        {
+          "runtime_id": 1786,
+          "owner": 1,
+          "x": 0,
+          "y": 38,
+          "prototype_id": 72,
+          "prototype_name": "Shard Rover",
+          "damage": 0,
+          "order_code": 0,
+          "movement_spent": 6,
+          "work": 0,
+          "home_base_id": 35
+        }
+      ],
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          0,
+          38
+        ],
+        "top_left_tile_xy": [
+          29,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "support": [
+        {
+          "native_slot": 35,
+          "name": "Children of Earth",
+          "tile": [
+            0,
+            38
+          ],
+          "project": -69,
+          "mineral_fields": {
+            "minerals_stored": 0,
+            "mineral_intake": 2,
+            "mineral_intake_2": 2,
+            "mineral_surplus": 0
+          },
+          "supported": [
+            73,
+            82,
+            192,
+            1786
+          ]
+        },
+        {
+          "native_slot": 36,
+          "name": "Resplendent Oak",
+          "tile": [
+            4,
+            38
+          ],
+          "project": 72,
+          "mineral_fields": {
+            "minerals_stored": 9,
+            "mineral_intake": 2,
+            "mineral_intake_2": 3,
+            "mineral_surplus": 1
+          },
+          "supported": [
+            29,
+            40,
+            148
+          ]
+        }
+      ],
+      "first": {
+        "native_receipt_sha256": "5bca512a19c67bd8079739cf4d9b6872db4220206e44c5749f629dfb2dd6d8c3",
+        "frame_sha256": "e7c21ab6cb6b0c2251ed9924a53f449501b9e1b3f7d0fdc4d8ea896f5794f41c"
+      },
+      "second": {
+        "native_receipt_sha256": "5bca512a19c67bd8079739cf4d9b6872db4220206e44c5749f629dfb2dd6d8c3",
+        "frame_sha256": "58c80e6ae7d534156808023c6a186f8d8c31e7faee521e505c699b4aaac0760d"
+      }
+    },
+    {
+      "stage": "live-18",
+      "native_modal": 0,
+      "selection": {
+        "mode": 1,
+        "selected_native_slot": 1786
+      },
+      "actor": [
+        {
+          "runtime_id": 1786,
+          "owner": 1,
+          "x": 0,
+          "y": 38,
+          "prototype_id": 72,
+          "prototype_name": "Shard Rover",
+          "damage": 0,
+          "order_code": 0,
+          "movement_spent": 6,
+          "work": 0,
+          "home_base_id": 35
+        }
+      ],
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          0,
+          38
+        ],
+        "top_left_tile_xy": [
+          29,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "support": [
+        {
+          "native_slot": 35,
+          "name": "Children of Earth",
+          "tile": [
+            0,
+            38
+          ],
+          "project": -69,
+          "mineral_fields": {
+            "minerals_stored": 0,
+            "mineral_intake": 2,
+            "mineral_intake_2": 2,
+            "mineral_surplus": -1
+          },
+          "supported": [
+            73,
+            82,
+            192,
+            1786
+          ]
+        },
+        {
+          "native_slot": 36,
+          "name": "Resplendent Oak",
+          "tile": [
+            4,
+            38
+          ],
+          "project": 72,
+          "mineral_fields": {
+            "minerals_stored": 9,
+            "mineral_intake": 2,
+            "mineral_intake_2": 3,
+            "mineral_surplus": 1
+          },
+          "supported": [
+            29,
+            40,
+            148
+          ]
+        }
+      ],
+      "first": {
+        "native_receipt_sha256": "0c80ebf5832cf7a31bc3165937fced330c98d03176d6e073899237a74fc4050b",
+        "frame_sha256": "5b919155548b833b0eaebb1417bf820d0157cd74f8b8e6151d3b3eb52f1d1c54"
+      },
+      "second": {
+        "native_receipt_sha256": "0c80ebf5832cf7a31bc3165937fced330c98d03176d6e073899237a74fc4050b",
+        "frame_sha256": "5fe4f1e36065deda80d2be47435ecc2586e21f40516cd27e97661e0a26f46628"
+      }
+    },
+    {
+      "stage": "live-19",
+      "native_modal": 0,
+      "selection": {
+        "mode": 1,
+        "selected_native_slot": 1786
+      },
+      "actor": [
+        {
+          "runtime_id": 1786,
+          "owner": 1,
+          "x": 0,
+          "y": 38,
+          "prototype_id": 72,
+          "prototype_name": "Shard Rover",
+          "damage": 0,
+          "order_code": 0,
+          "movement_spent": 6,
+          "work": 0,
+          "home_base_id": 35
+        }
+      ],
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          0,
+          38
+        ],
+        "top_left_tile_xy": [
+          29,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "support": [
+        {
+          "native_slot": 35,
+          "name": "Children of Earth",
+          "tile": [
+            0,
+            38
+          ],
+          "project": -69,
+          "mineral_fields": {
+            "minerals_stored": 0,
+            "mineral_intake": 2,
+            "mineral_intake_2": 2,
+            "mineral_surplus": -1
+          },
+          "supported": [
+            73,
+            82,
+            192,
+            1786
+          ]
+        },
+        {
+          "native_slot": 36,
+          "name": "Resplendent Oak",
+          "tile": [
+            4,
+            38
+          ],
+          "project": 72,
+          "mineral_fields": {
+            "minerals_stored": 9,
+            "mineral_intake": 2,
+            "mineral_intake_2": 3,
+            "mineral_surplus": 2
+          },
+          "supported": [
+            29,
+            40,
+            148
+          ]
+        }
+      ],
+      "first": {
+        "native_receipt_sha256": "06ae0a36d31f878c5bd55b11391f6069783180b1f133323d268b133c67438d10",
+        "frame_sha256": "def1889b0f326171a50f5615a634ff341ca52699b592999bddab04b2527371f2"
+      },
+      "second": {
+        "native_receipt_sha256": "06ae0a36d31f878c5bd55b11391f6069783180b1f133323d268b133c67438d10",
+        "frame_sha256": "4a8fd30aa9d7722ea41ace645f6f2cdf08c591ab3f18ec6f7c00f9db7ad735fd"
+      }
+    }
+  ],
+  "actual_inputs": [
+    {
+      "stage": "live-00",
+      "action": "right-click",
+      "label": "Resplendent Oak native tile center",
+      "frame_sha256": "4073c903729a2f3b7798ff75decaba9e08b3980c41c0ab7d4ed169a6185b4f57",
+      "bounds": [
+        718,
+        310,
+        723,
+        315
+      ],
+      "point": [
+        720,
+        312
+      ]
+    },
+    {
+      "stage": "live-01",
+      "action": "click",
+      "label": "ACTIVATE UNITS HERE",
+      "frame_sha256": "df8b05e25cd7bf65969bf06b8c6bf7420b3b78c341bbadb33a364f531030b0cb",
+      "bounds": [
+        721,
+        333,
+        974,
+        353
+      ],
+      "point": [
+        810,
+        343
+      ]
+    },
+    {
+      "stage": "live-02",
+      "action": "click",
+      "label": "OK on selected GREEN SHARD ROVER",
+      "frame_sha256": "e463a514b8a5526f572eeeeb06301a3cd0fcbcdf7f2c6c6bf3ed9f98b3824099",
+      "bounds": [
+        211,
+        459,
+        508,
+        479
+      ],
+      "point": [
+        360,
+        469
+      ]
+    },
+    {
+      "stage": "live-03",
+      "action": "key",
+      "label": "Active Shard Rover on Oak, move west",
+      "frame_sha256": "35cb3dec2ab61d8f02c51f5d27a45edbfebb70f0412cf78938a353db6bff1319",
+      "bounds": [
+        36,
+        642,
+        106,
+        651
+      ],
+      "key": "KP_Left"
+    },
+    {
+      "stage": "live-04",
+      "action": "click",
+      "label": "MENU on eastern field of Children of Earth",
+      "frame_sha256": "a80a9da6da75fd553379371aeeb7c104706d823694cd9832273664085672cc4f",
+      "bounds": [
+        44,
+        533,
+        84,
+        543
+      ],
+      "point": [
+        60,
+        539
+      ]
+    },
+    {
+      "stage": "live-05",
+      "action": "click",
+      "label": "ACTION",
+      "frame_sha256": "a37e9f405884e32ff3da1886b7c28dffa88be6e19906a52b048244f30e43fb14",
+      "bounds": [
+        5,
+        421,
+        133,
+        438
+      ],
+      "point": [
+        25,
+        430
+      ]
+    },
+    {
+      "stage": "live-06",
+      "action": "click",
+      "label": "MENU close after GO TO HOME BASE field availability",
+      "frame_sha256": "c6a462a4643b421dcb391b2df9f186c195d0cac27d61c831cb5e1f8d80e49738",
+      "bounds": [
+        44,
+        533,
+        84,
+        543
+      ],
+      "point": [
+        60,
+        539
+      ]
+    },
+    {
+      "stage": "live-07",
+      "action": "key",
+      "label": "Active Shard Rover on friendly western field, move to Children of Earth",
+      "frame_sha256": "91f1b2d6c95170ab14d10c3194270f8c38474d9834701a6986e35b136be305df",
+      "bounds": [
+        36,
+        642,
+        106,
+        651
+      ],
+      "key": "KP_Left"
+    },
+    {
+      "stage": "live-08",
+      "action": "click",
+      "label": "Children of Earth native tile center",
+      "frame_sha256": "478f743884ac06b31fda089bb9beaebd3adc0d7c753c42e3fba88d6c72fab6dc",
+      "bounds": [
+        526,
+        310,
+        531,
+        315
+      ],
+      "point": [
+        528,
+        312
+      ]
+    },
+    {
+      "stage": "live-09",
+      "action": "click",
+      "label": "City OK after capital support before transfer",
+      "frame_sha256": "57d875714fd9aab06ee414a80f90cf6eadb93eee62a8b9fbef7d71a8de26df90",
+      "bounds": [
+        530,
+        514,
+        768,
+        534
+      ],
+      "point": [
+        649,
+        524
+      ]
+    },
+    {
+      "stage": "live-10",
+      "action": "right-click",
+      "label": "Children of Earth native tile center",
+      "frame_sha256": "e56211c0720be74064f6ea0b53808223e8a85ae9495e961f8a8efb592e220726",
+      "bounds": [
+        526,
+        310,
+        531,
+        315
+      ],
+      "point": [
+        528,
+        312
+      ]
+    },
+    {
+      "stage": "live-11",
+      "action": "click",
+      "label": "ACTIVATE UNITS HERE at Children of Earth",
+      "frame_sha256": "990a4699ca264e2273e9a7cbe8be55e16e17c639c81c56c83b7f4e840fdcfbf7",
+      "bounds": [
+        529,
+        333,
+        782,
+        353
+      ],
+      "point": [
+        616,
+        343
+      ]
+    },
+    {
+      "stage": "live-12",
+      "action": "click",
+      "label": "GREEN SHARD ROVER second activation icon",
+      "frame_sha256": "7272b9107ec4b5ee328b97b99dda1dfa4f10d77f0df686ec75e623de57b11d43",
+      "bounds": [
+        211,
+        244,
+        261,
+        282
+      ],
+      "point": [
+        236,
+        263
+      ]
+    },
+    {
+      "stage": "live-13",
+      "action": "click",
+      "label": "OK on selected GREEN SHARD ROVER at Children of Earth",
+      "frame_sha256": "ae5cd794915e0fcad716c7103b9ba2cbf173c49f7414f773673b58afdb148138",
+      "bounds": [
+        211,
+        579,
+        508,
+        599
+      ],
+      "point": [
+        360,
+        589
+      ]
+    },
+    {
+      "stage": "live-14",
+      "action": "click",
+      "label": "MENU on activated Rover inside controlled city",
+      "frame_sha256": "b91b4d201cd03a54b1edf8404e2ab102fa6672a80a0d4632d70687fb0809b433",
+      "bounds": [
+        44,
+        533,
+        84,
+        543
+      ],
+      "point": [
+        60,
+        539
+      ]
+    },
+    {
+      "stage": "live-15",
+      "action": "click",
+      "label": "ACTION",
+      "frame_sha256": "a6cb93d6a45e3c08059dc691003dde3a7d56f99c25251af3cb020a13c666791f",
+      "bounds": [
+        5,
+        421,
+        133,
+        438
+      ],
+      "point": [
+        25,
+        430
+      ]
+    },
+    {
+      "stage": "live-16",
+      "action": "click",
+      "label": "Enabled SET HOME BASE on Shard Rover stationed at Children of Earth",
+      "frame_sha256": "0b52c56438cb74dcc836c8afe6af866b194049a91a11aef191fd872eaf462bb4",
+      "bounds": [
+        140,
+        221,
+        418,
+        241
+      ],
+      "point": [
+        275,
+        231
+      ]
+    },
+    {
+      "stage": "live-17",
+      "action": "click",
+      "label": "Children of Earth native tile center to reread support",
+      "frame_sha256": "e7c21ab6cb6b0c2251ed9924a53f449501b9e1b3f7d0fdc4d8ea896f5794f41c",
+      "bounds": [
+        526,
+        310,
+        531,
+        315
+      ],
+      "point": [
+        528,
+        312
+      ]
+    },
+    {
+      "stage": "live-18",
+      "action": "click",
+      "label": "Original next city arrow from Children of Earth",
+      "frame_sha256": "5b919155548b833b0eaebb1417bf820d0157cd74f8b8e6151d3b3eb52f1d1c54",
+      "bounds": [
+        738,
+        592,
+        758,
+        611
+      ],
+      "point": [
+        747,
+        601
+      ]
+    }
+  ],
+  "support_paint": {
+    "before": "live-09",
+    "after": "live-18",
+    "city_runtime_slot": 35,
+    "measured_viewport_difference_bounds": [
+      806,
+      640,
+      983,
+      722
+    ]
+  },
+  "world_comparison": {
+    "equal_native_checkpoint_count": 21,
+    "same_fields_across_user_actions": [
+      "all_faction_diplomacy",
+      "queues",
+      "prototype_registry",
+      "world_tiles"
+    ],
+    "changed_world_fields": [
+      "native",
+      "entity_locations",
+      "active_selection"
+    ],
+    "changed_unit_records": [
+      {
+        "before": {
+          "runtime_id": 1786,
+          "owner": 1,
+          "x": 4,
+          "y": 38,
+          "prototype_id": 72,
+          "prototype_name": "Shard Rover",
+          "damage": 0,
+          "order_code": 2,
+          "movement_spent": 0,
+          "work": 0
+        },
+        "after": {
+          "runtime_id": 1786,
+          "owner": 1,
+          "x": 0,
+          "y": 38,
+          "prototype_id": 72,
+          "prototype_name": "Shard Rover",
+          "damage": 0,
+          "order_code": 0,
+          "movement_spent": 6,
+          "work": 0
+        }
+      }
+    ]
+  },
+  "parents": {
+    "input_original_save_read_only": true,
+    "original_turn_advance_actions": 0,
+    "original_save_actions": 0
+  }
+}
