@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "name": "Original damaged Fission Scout retrofit to a Fusion Workshop design",
+  "cases": [
+    {
+      "id": "workshop-fission-to-fusion-damaged-scout",
+      "algorithm": "reference.workshop_fusion_retrofit.v1",
+      "input": {
+        "reference_rng_seed": 1,
+        "starting_technology": "Fusion",
+        "starting_energy_bonus": 100,
+        "home_tile": [19, 67],
+        "scenario_damage_input": 5,
+        "source_prototype": 2,
+        "target_prototype": 64
+      }
+    }
+  ]
+}
