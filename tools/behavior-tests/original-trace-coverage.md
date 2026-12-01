@@ -5673,6 +5673,12 @@ asteroid notice still occurs at native 840. The same city sites disappear
 and the same 25 tiles change contour, with different final values.
 [Fresh Refinery completion and asteroid](state_trace/ai-hive-refinery-asteroid-replay-contract.md)
 
+The Turn 850 through Turn 860 archive records Aerospace Complex stock
+rising by one mineral per year in Children of Earth. It also retains the
+Living Refinery location, native research and all ten observed Turn
+Complete clicks linked to measured controls in the same year.
+[Turn 860 campaign](state_trace/post-retirement-t860.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
