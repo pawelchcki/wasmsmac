@@ -5695,6 +5695,14 @@ Aerospace Complex and its 49 minerals. The trace records the Workshop
 12 original Workshop and production clicks, focus, city positions and treasury.
 [Fresh Silksteel design and production offer](state_trace/workshop-t850-silksteel-armor-contract.md)
 
+The Turn 870 through Turn 880 archive records the 364-energy hurry
+payment and the original Orbital Power Transmitter launch on the next
+turn. Four complete Satellite Summaries locate 140 faction counter
+readings. The trace preserves 533 city intake locations, the two distinct
+payment controls, and the original Oak Fusion Speeder Probe Team birth
+and home location.
+[Turn 880 campaign](state_trace/post-retirement-t880.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

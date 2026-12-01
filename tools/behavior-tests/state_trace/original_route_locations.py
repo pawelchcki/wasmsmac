@@ -498,7 +498,7 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                                kind='point', space=MAP_TILE, label=speeder['prototype_name'],
                                point=[speeder['x'], speeder['y']], home_base_id=speeder['home_base_id'],
                                actor={'kind': 'unit', 'owner_slot': speeder['owner'], 'native_slot': speeder['runtime_id']})
-                for field in ('recon_speeders', 'fungicidal_formers'):
+                for field in ('recon_speeders', 'fungicidal_formers', 'probe_home_witness'):
                     for position, unit in enumerate(stage.get(field, ())):
                         yield dict(metadata, pointer=pointer((*stage_path, field, position)), fields=['x', 'y'],
                                    kind='point', space=MAP_TILE, label=unit['prototype_name'],
@@ -588,6 +588,8 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                     metadata = stage_metadata(source, stage_path, stage)
                     if action['action'] == 'secondary-click' and (prior := stage.get('secondary_source')):
                         metadata['viewport_sha256'] = prior['source_frame_sha256']
+                if 'native_year' in action:
+                    metadata['native_year'] = action['native_year']
                 yield dict(metadata, pointer=pointer(('original_inputs', index, 'point')),
                            kind='point', space=VIEWPORT_SPACE, label=label, point=action['point'],
                            viewport_size=document['coordinates']['viewport_size'])
