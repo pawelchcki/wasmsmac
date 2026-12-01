@@ -19,6 +19,7 @@ AIR_SOURCE = Path('state_trace/workshop-air-campaign-observations/citizen-gaian-
 PROMETHEUS_SOURCE = Path('state_trace/prometheus-campaign-observations/citizen-gaian-my2534.json')
 RETIREMENT_SOURCE = Path('state_trace/retirement-campaign-observations/citizen-gaian-my2600.json')
 FOLLOW_ON_DIRECTORY = Path('state_trace/post-retirement-campaign-observations')
+NAMED_QUEUE_SITE_ARCHIVES = {f'citizen-gaian-my{year}.json' for year in (3001, 3011, 3021, 3031)}
 SOLAR_FLARE_SOURCE = Path('state_trace/solar-flare-campaign-observations/citizen-gaian-my2666.json')
 ASTEROID_SOURCE = Path('state_trace/asteroid-campaign-observations/citizen-gaian-my2682.json')
 COMMAND_NEXUS_SOURCE = Path('state_trace/command-nexus-campaign-observations/citizen-gaian-command-nexus.json')
@@ -100,6 +101,51 @@ def registered_widget_locations(stage, stage_path, metadata, viewport):
                             viewport_size=viewport)
             yield dict(observed, pointer=pointer((*stem, 'local_bounds')), kind='rectangle',
                        space='original-element-local', label=label, bounds=widget['local_bounds'])
+
+
+def workshop_locations(stage, stage_path, metadata, viewport):
+    workshop = stage.get('workshop')
+    receipt = stage['source'].get('workshop_sha256')
+    if not workshop or not receipt:
+        return
+    observed = dict(metadata, geometry_source='original-native-workshop', source_receipt_sha256=receipt)
+    stem = (*stage_path, 'workshop')
+    window = workshop['native_window']
+    yield rectangle(observed, (*stem, 'native_window', 'client_bounds'), 'Workshop window',
+                    window['client_bounds'], viewport_size=viewport)
+    yield dict(observed, pointer=pointer((*stem, 'native_window', 'local_surface')), kind='rectangle',
+               space='original-element-local', label='Workshop surface', bounds=window['local_surface'])
+    for control, bounds in workshop['native_card_bounds'].items():
+        yield dict(observed, pointer=pointer((*stem, 'native_card_bounds', control)), kind='rectangle',
+                   space='original-element-local', label=control, bounds=bounds)
+    for control, measured in (workshop.get('measured_controls') or {}).items():
+        yield rectangle(observed, (*stem, 'measured_controls', control, 'client_bounds'), control,
+                        measured['client_bounds'], viewport_size=viewport)
+
+
+def terraform_separator_locations(stage, stage_path, metadata, viewport):
+    receipt = stage['source'].get('mag-tube-menu_sha256')
+    child = stage.get('terraform_menu', {}).get('child')
+    if not receipt or not child:
+        return
+    observed = dict(metadata, source_receipt_sha256=receipt)
+    for index, row in enumerate(child['rows']):
+        if row.get('separator') is True:
+            yield rectangle(observed, (*stage_path, 'terraform_menu', 'child', 'rows', index, 'bounds'),
+                            'Terraform menu separator', row['bounds'], viewport_size=viewport)
+
+
+def hovertank_title_location(document, stage, metadata, viewport):
+    receipt = stage['source'].get('hover-option_sha256')
+    tank = document.get('audit', {}).get('tank', {})
+    title = tank.get('workshop', {}).get('chassis')
+    if (not receipt or not title
+            or tank.get('source_digests', {}).get(f"{stage['id']}.hover-option.private.json") != receipt
+            or not any(p['id'] == 'hovertank' and (p['label'], p['bounds']) == (title['label'], title['box'])
+                       for p in stage['paint'])):
+        return
+    yield rectangle(metadata, ('audit', 'tank', 'workshop', 'chassis', 'ink'), title['label'], title['ink'],
+                    viewport_size=viewport, source_receipt_sha256=receipt)
 
 
 def lal_barter_campaign_locations(directory, kinds=('rectangle',)):
@@ -301,8 +347,21 @@ def retirement_campaign_locations(directory, kinds=('rectangle',)):
 
 
 
-def project_readback_locations(project, stage_path, metadata, selected_project=None):
+def project_readback_locations(project, stage_path, metadata, selected_project=None, *, queue_receipt=None):
     labels = project['original_catalogue_labels']
+    label_counts = Counter(label.strip().casefold() for label in labels.values() if isinstance(label, str))
+
+    def named_facilities(queue):
+        facilities = queue.get('installed_facilities')
+        if not isinstance(facilities, list):
+            return
+        for index, facility in enumerate(facilities):
+            if type(facility) is not int or facility < 1 or facilities.count(facility) != 1:
+                continue
+            label = labels.get(str(facility))
+            if isinstance(label, str) and label.strip() and label_counts[label.strip().casefold()] == 1:
+                yield index, facility, label
+
     slot = project['project_location_slot']
     for position, queue in enumerate(project['city_queues_and_names']):
         installed = slot == queue['base_slot']
@@ -311,9 +370,15 @@ def project_readback_locations(project, stage_path, metadata, selected_project=N
         selected = selected_project is not None and active_id == selected_project['id']
         if selected:
             active = selected_project['label']
-        if not (installed or active):
+        unnamed = not (installed or active)
+        if unnamed and (not queue_receipt or any(named_facilities(queue))):
             continue
-        label = labels[str(project['project_id'])] if installed else f'{active} production'
+        if installed:
+            label = labels[str(project['project_id'])]
+        elif active:
+            label = f'{active} production'
+        else:
+            label = queue['city_name']
         entry = dict(metadata, pointer=pointer((*stage_path, 'project_readback', 'city_queues_and_names', position, 'tile')),
                      kind='point', space=MAP_TILE, label=label, point=queue['tile'], city_name=queue['city_name'],
                      production_project=queue['project'], production_minerals=queue['minerals'],
@@ -322,20 +387,13 @@ def project_readback_locations(project, stage_path, metadata, selected_project=N
             entry['project_location_slot'] = slot
         if selected and not installed:
             entry['production_label_pointer'] = '/audit/selected_original_entry/option/label'
+        if unnamed:
+            entry['source_receipt_sha256'] = queue_receipt
         yield entry
 
-    label_counts = Counter(label.strip().casefold() for label in labels.values() if isinstance(label, str))
     for position, queue in enumerate(project['city_queues_and_names']):
-        facilities = queue.get('installed_facilities')
-        if not isinstance(facilities, list):
-            continue
         stem = (*stage_path, 'project_readback', 'city_queues_and_names', position)
-        for index, facility in enumerate(facilities):
-            if type(facility) is not int or facility < 1 or facilities.count(facility) != 1:
-                continue
-            label = labels.get(str(facility))
-            if not isinstance(label, str) or not label.strip() or label_counts[label.strip().casefold()] != 1:
-                continue
+        for index, facility, label in named_facilities(queue):
             yield dict(metadata, pointer=pointer((*stem, 'tile')), kind='point', space=MAP_TILE,
                        label=label, point=queue['tile'], city_name=queue['city_name'],
                        facility_id=facility, installed=True,
@@ -538,6 +596,10 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
             yield from stage_locations(source, document, stage_path, stage, kinds)
             metadata = stage_metadata(source, stage_path, stage)
             if 'rectangle' in kinds:
+                viewport = document['coordinates']['viewport_size']
+                yield from workshop_locations(stage, stage_path, metadata, viewport)
+                yield from terraform_separator_locations(stage, stage_path, metadata, viewport)
+                yield from hovertank_title_location(document, stage, metadata, viewport)
                 if 'native_widgets' in stage:
                     yield from registered_widget_locations(stage, stage_path, metadata,
                                                            document['coordinates']['viewport_size'])
@@ -643,7 +705,10 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                                        actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
                 indexed_facilities = set()
                 if readback := stage.get('project_readback'):
-                    for location in project_readback_locations(readback, stage_path, metadata, selected_project):
+                    queue_receipt = (stage['source'].get('living-refinery-and-aerospace_sha256')
+                                     if source.name in NAMED_QUEUE_SITE_ARCHIVES else None)
+                    for location in project_readback_locations(readback, stage_path, metadata, selected_project,
+                                                               queue_receipt=queue_receipt):
                         if facility_id := location.get('facility_id'):
                             indexed_facilities.add((location['actor']['native_slot'], facility_id))
                         yield location
