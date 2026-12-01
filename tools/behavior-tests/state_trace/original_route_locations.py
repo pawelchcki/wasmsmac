@@ -686,6 +686,30 @@ def haze_city_locations(source, document, stage_lookup):
                    actor={'kind': 'base', 'owner_slot': 1, 'native_slot': city['slot']})
 
 
+def hive_census_locations(source, document, stage_lookup):
+    census = document.get('audit', {}).get('census')
+    if not census:
+        return
+    stem = ('audit', 'census', 'recorded_turns')
+    for i, sample in enumerate(census['recorded_turns']):
+        path, stage = stage_lookup[f"MY{2100 + sample['native_turn']}"]
+        metadata = stage_metadata(source, path, stage)
+        design = sample['original_hive_unit_design_131']
+        for j, site in enumerate(sample['original_hive_queue_sites_for_131']):
+            yield dict(metadata, pointer=pointer((*stem, i, 'original_hive_queue_sites_for_131', j, 'tile')),
+                       kind='point', space=MAP_TILE, label=f"{design['name']} production",
+                       point=site['tile'], production_project=site['project'], production_minerals=site['minerals'],
+                       source_receipt_sha256=census['source_sha256'],
+                       actor={'kind': 'base', 'owner_slot': 2, 'native_slot': site['base_slot']})
+        for j, city in enumerate(sample['original_gaian_cities']):
+            yield dict(metadata, pointer=pointer((*stem, i, 'original_gaian_cities', j, 'tile')),
+                       kind='point', space=MAP_TILE, label=city['city_name'], point=city['tile'],
+                       intake=dict(zip(('nutrients', 'minerals', 'energy'), city['stored_intakes'], strict=True)),
+                       source_receipt_sha256=sample['original_city_readback']['sha256'],
+                       actor={'kind': 'base', 'owner_slot': city['native_city']['owner'],
+                              'native_slot': city['native_city']['runtime_id']})
+
+
 def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
     inputs = {
         1459: ('optical-computers-award', 'OK'),
@@ -987,6 +1011,7 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
         if 'point' in kinds:
             yield from environmental_change_locations(source, document, stage_lookup)
             yield from haze_city_locations(source, document, stage_lookup)
+            yield from hive_census_locations(source, document, stage_lookup)
             yield from keyboard_movement_locations(source, document, stage_lookup)
             yield from worked_city_locations(source, document, stage_lookup)
             yield from original_city_phase_locations(source, document, stage_lookup)

@@ -5948,6 +5948,15 @@ raw city byte reaches zero. The final original save has 40 cities and
 772 units across all seven native faction slots.
 [Turn 1010 campaign](state_trace/post-retirement-t1010.md)
 
+The Turn 1010 through Turn 1020 campaign preserves 48 checkpoints, 44
+physical inputs and 11 settled faction and queue samples. Across those
+samples the Hive roster grows from 751 to 908, with design 131 ECM Stasis
+Garrison growing from 455 to 572. The original catalogue indexes 161
+queued city readings for that design. Three exact pending and settled
+Hive reserve pairs retain their recorded balances and active market state.
+The final original save has 40 cities and 928 units across all seven slots.
+[Turn 1020 campaign](state_trace/post-retirement-t1020.md)
+
 The original location index now includes 116 registered Turn 920
 Workshop rectangles, the Hovertank title glyph, and 24 original
 Terraform menu separators. It also exposes the named original city
