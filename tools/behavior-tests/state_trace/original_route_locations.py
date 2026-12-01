@@ -268,6 +268,8 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
         1609: ('campaign-my2641-rover-solar-terraform-menu', 'Construct Solar Collector'),
         1646: ('campaign-my2658-superconductor-breakthrough', 'OK'),
         1647: ('campaign-my2658-research-chooser', 'Doctrine: Loyalty'),
+        1797: ('campaign-my2717-intellectual-integrity-breakthrough', 'OK'),
+        1798: ('campaign-my2717-research-chooser', 'Cyberethics'),
     }
     for path in sorted((directory / FOLLOW_ON_DIRECTORY).glob('*.json')):
         source = path.relative_to(directory)
