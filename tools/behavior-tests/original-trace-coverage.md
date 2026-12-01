@@ -5998,6 +5998,15 @@ the Prometheus epidemic. The trace keeps 42 actual viewport inputs,
 readings.
 [Fresh depleted reserves and upkeep](state_trace/t960-maintenance-contract.md)
 
+Two fresh Turn 950 originals reproduce the Super Former's birth and
+follow it to farm tile (5,37). The original Terraform menu offers a
+four-turn Soil Enricher and six-turn Condenser. The Soil Enricher job
+completes after three ordinary advances from assignment. Original
+work counters, the cleared job, the terrain bit and the displayed
+improvement all match the repeats. Fourteen actual clicks resolve to
+their original controls.
+[Fresh Soil Enricher construction](state_trace/workshop-t950-soil-enricher-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

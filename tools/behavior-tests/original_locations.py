@@ -167,6 +167,7 @@ TRACE_CLICK_CONTRACTS = {
     'reference.workshop_t930_shard_battery_targeting.v1',
     'reference.workshop_t930_shard_battery_recovery.v1',
     'reference.workshop_t950_super_former_stock.v1',
+    'reference.workshop_t950_soil_enricher.v1',
     'game.children_of_earth_aerospace_replay.v1',
     'game.ai_late_recycling_tanks.v1',
     'game.ai_late_hab_complex.v1',
@@ -294,6 +295,10 @@ def packed_tile_point(row):
     return None
 
 
+def direct_worker_path(path):
+    return len(path) >= 3 and path[-3] == 'trace' and path[-1] == 'worker'
+
+
 def walk_geometry(node, kinds, path=(), space=UNSPECIFIED, label=None, checkpoint=None, *, packed_profile=None):
     parent_key = path[-1] if path else ''
     if isinstance(node, dict):
@@ -327,7 +332,9 @@ def walk_geometry(node, kinds, path=(), space=UNSPECIFIED, label=None, checkpoin
         native_tile = (len(path) >= 2 and path[-2] in NATIVE_TILE_GROUPS
                        and type(node.get('address_offset_bytes')) is int)
         worked_tile = len(path) >= 2 and path[-2] == 'worked_tiles' and type(node.get('bit')) is int
-        if recorded_points and (slotted_actor or native_tile or worked_tile):
+        direct_worker = (direct_worker_path(path) and type(node.get('runtime_id')) is int
+                         and type(node.get('prototype_id')) is int and type(node.get('owner')) is int)
+        if recorded_points and (slotted_actor or direct_worker or native_tile or worked_tile):
             point = [node.get('x'), node.get('y')]
             if all(type(coordinate) is int and coordinate >= 0 for coordinate in point):
                 point_label = label
@@ -441,10 +448,16 @@ def actor_details(output, path):
     parent = path[-2] if len(path) >= 2 else None
     container = path[-3] if len(path) >= 3 and type(parent) is int else parent
     named_city = path[-1:] == ('tile_xy',) and container in NAMED_CITY_TILE_GROUPS
+    city_tile = named_city or path[-2:] == ('oak', 'tile')
     coordinate_field = path and path[-1] in ('position', 'xy')
-    actor_path = path[:-1] if projected_tile or named_city or coordinate_field else path
+    actor_path = path[:-1] if projected_tile or city_tile or coordinate_field else path
     actor_group = actor_path[-2] if len(actor_path) >= 2 else None
-    actor_kind = 'base' if named_city else ACTOR_GROUPS.get(actor_group)
+    if city_tile:
+        actor_kind = 'base'
+    elif direct_worker_path(path):
+        actor_kind = 'unit'
+    else:
+        actor_kind = ACTOR_GROUPS.get(actor_group)
     if not actor_kind:
         return None
     row = at_path(output, actor_path)
@@ -456,7 +469,7 @@ def actor_details(output, path):
     if type(owner) is not int:
         return None
     actor = {'kind': actor_kind, 'owner_slot': owner}
-    slot = row.get('native_slot') if projected_tile or named_city else row.get('runtime_id', row.get('slot'))
+    slot = row.get('runtime_id', row.get('native_slot', row.get('slot', row.get('base_slot'))))
     if type(slot) is int:
         actor['native_slot'] = slot
     if isinstance(row.get('id'), str):
@@ -715,11 +728,11 @@ def locations(directory, kinds=('rectangle',)):
                             entry.setdefault('viewport_size', list(presentation_viewport))
                         elif fixed_viewport:
                             entry.setdefault('viewport_size', [1024, 768])
-                    if (kind == 'point' and space == VIEWPORT_SPACE
-                            and path[-2:] == ('pointer_input', 'click_viewport_point')):
+                    if (kind == 'point' and space == VIEWPORT_SPACE and len(path) >= 2
+                            and path[-1] == 'click_viewport_point' and path[-2] in ('input', 'pointer_input')):
                         stage_path = path[:-2]
                         stage = at_path(output, stage_path)
-                        control = stage['pointer_input'].get('control')
+                        control = stage[path[-2]].get('control')
                         if isinstance(control, str):
                             entry['control_id'] = control
                             if control_path := measured_control_path(stage, control, value):
@@ -731,7 +744,8 @@ def locations(directory, kinds=('rectangle',)):
                         if (type(path[-1]) is int and path[-2] in TILE_TABLES
                                 and (columns := tile_coordinate_columns(at_path(output, path[:-2]))) is not None):
                             entry['fields'] = columns
-                        elif path[-2] in ACTOR_GROUPS or path[-2] in NATIVE_TILE_GROUPS or path[-2] == 'worked_tiles':
+                        elif (path[-2] in ACTOR_GROUPS or path[-2] in NATIVE_TILE_GROUPS
+                              or path[-2] == 'worked_tiles' or direct_worker_path(path)):
                             entry['fields'] = ['x', 'y']
                         else:
                             field_path = path[:-1] if type(path[-1]) is int else path

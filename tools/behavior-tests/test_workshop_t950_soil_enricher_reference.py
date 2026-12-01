@@ -2,10 +2,11 @@
 
 from hashlib import sha256
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
 from compare import read_json, validate_observations
-from original_locations import MAP_TILE, UNSPECIFIED, VIEWPORT_SPACE, element_metadata, walk_geometry
+from original_locations import MAP_TILE, UNSPECIFIED, VIEWPORT_SPACE, element_metadata, locations, walk_geometry
 
 ROOT = Path(__file__).resolve().parent / 'state_trace'
 SLUG = 'workshop-t950-soil-enricher'
@@ -109,12 +110,39 @@ class WorkshopT950SoilEnricherTests(unittest.TestCase):
         projected = [value for kind, path, _, _, space, value in geometry if kind == 'point' and space == VIEWPORT_SPACE
                      and path[-1] == 'work_site_viewport_point']
         self.assertEqual(projected, [[576, 288]] * (len(PHASES) + 1))
-        for point in self.phases.values():
-            chosen = point.get('input', {})
-            if 'click_viewport_point' in chosen:
-                x, y = chosen['click_viewport_point']
-                left, top, right, bottom = items(point)[chosen['control']]['bounds']
-                self.assertTrue(left <= x < right and top <= y < bottom, point['id'])
+        archive = ROOT / f'observations/smacx-gog-2.0-{SLUG}.json'
+        with TemporaryDirectory() as scratch:
+            directory = Path(scratch)
+            path = directory / 'state_trace/observations' / archive.name
+            path.parent.mkdir(parents=True)
+            path.symlink_to(archive.resolve())
+            indexed = list(locations(directory, ('rectangle', 'point')))
+        workers = [row for row in indexed if row['pointer'].endswith('/worker')]
+        self.assertEqual(len(workers), 16)
+        for entry in workers:
+            worker = self.phases[entry['checkpoint']]['worker']
+            self.assertEqual((entry['point'], entry['fields']), ([worker['x'], worker['y']], ['x', 'y']))
+            self.assertEqual(entry['actor'], {'kind': 'unit', 'owner_slot': worker['owner'],
+                                              'native_slot': worker['runtime_id'], 'prototype_name': worker['prototype_name']})
+        oak = [row for row in indexed if row['pointer'].endswith('/oak/tile')]
+        self.assertEqual(len(oak), 16)
+        self.assertTrue(all(entry['point'] == HOME and entry['actor'] == {
+            'kind': 'base', 'owner_slot': 1, 'native_slot': 39,
+        } for entry in oak))
+        clicks = [row for row in indexed if row['pointer'].endswith('/input/click_viewport_point')]
+        expected = [(point['id'], point['input']['control'], point['input']['click_viewport_point'])
+                    for point in self.phases.values() if 'click_viewport_point' in point.get('input', {})]
+        self.assertEqual(len(expected), 14)
+        self.assertEqual([(row['checkpoint'], row['control_id'], row['point']) for row in clicks], expected)
+        by_pointer = {row['pointer']: row for row in indexed}
+        for entry in clicks:
+            phase = entry['checkpoint']
+            original = items(self.phases[phase])[entry['control_id']]
+            control = by_pointer[entry['control_pointer']]
+            self.assertEqual((control['checkpoint'], control['bounds']), (phase, original['bounds']))
+            x, y = entry['point']
+            left, top, right, bottom = control['bounds']
+            self.assertTrue(left <= x < right and top <= y < bottom, phase)
 
 
 if __name__ == '__main__':

@@ -9,3 +9,8 @@ The original Terraform menu paints 34 rows including separators. The Soil Enrich
 The matching owner, sole design-72 actor, work tile and home persist while its native slot changes from 395 to 384, 382 and 379 as other native actor entries change. The Gaian reserve remains zero and the city keeps design 72 as its project with an empty waiting queue. Native Oak mineral surplus remains one and stock rises from two after the original birth to six at completion. The captured menu establishes its current painted options. Condenser execution and other tiles' or designs' eligibility fall outside this route.
 
 The archive records all seven original player and actor states, sampled native terrain, the projected map anchors, physical menu and dialog controls, and the painted work and completed improvement readouts. Viewport bounds are top-left pixels with exclusive right and bottom at `1024×768`. Map tile coordinates use the original map. Two original repeats must agree exactly through the completion checkpoint. Copied saves, screenshots and game logs stay private.
+
+The location index resolves each of the 14 new physical clicks to its
+same-stage original control rectangle. The northeast input remains a
+key event. The two measured advanced Terraform rows retain their
+original bounds, enabled states and shortcut glyphs.
