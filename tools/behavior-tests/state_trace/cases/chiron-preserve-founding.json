@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "citizen-gaian-farm-my2737-chiron-preserve-founding",
+      "algorithm": "game.chiron_preserve_found.v1",
+      "input": {
+        "save": {
+          "name": "BR636.SAV",
+          "byte_count": 236656,
+          "sha256": "6036af8dcaa8908a6fcf460d36985e89f89b095a306a20663f7b18b23cc295c9",
+          "receipt_sha256": "d0475c6b05a4bf4d53010e8c3d281353f72de45da6ad10e22b28a2d46365daa6",
+          "native_turn": 637
+        },
+        "campaign": {
+          "session_sha256": "9640403d1475ff82f1a76a35454953b23857ed83894a7e723ea33addc8c48090",
+          "source_sha256": "e372999aa1c884b152d8918722c6567108bc5b4ae923ac2bc6aec5107b2e662f",
+          "map_sha256": "8019d86073c0bc370b110dc19524c8a567a47d628ab4f734c08d5d70e60f1c29",
+          "seed": 1,
+          "width": 40,
+          "height": 80,
+          "viewport": [
+            1024,
+            768
+          ]
+        },
+        "years": [
+          2737
+        ],
+        "primary_seal": {
+          "name": "save-manifest.private.json",
+          "sha256": "53d2311cd356e0baa2b9d457ec890a645b7ec751b4ed1b137da421739a7665af"
+        },
+        "pre_input_seal": {
+          "name": "pre-input-manifest.private.json",
+          "sha256": "de9fc160b35c37e3669cf774863aa3f453a258535e36c1c6a1c3c6b378cedf39"
+        },
+        "primary_records": {
+          "resettlement-636-save-confirmed.private.json": "7359878a3f7c4d326b1db9e8481a9af3d6bfd7f40378b474b167e01f746b61df",
+          "campaign-my2737-pre-next-turn-modal.terminal.private.json": "c8134fcef96a0d6c0bc1ba79d6ecc6526c478ae69ca37298eca746df188250be",
+          "campaign-my2737-resettlement-base-name.name-elements.private.json": "8becd6c5afdd2c9decfaf93c2f1fd22f49f74cddd52036751b627994547f890e",
+          "campaign-my2737-resettlement-chiron-preserve-founded.private.json": "1703cd22207f09ee35fde93baf7abdeaa9522e91fcef43b9f88dad3e4ffc6400",
+          "campaign-my2737-resettlement-chiron-preserve-founded.native-city.private.json": "1cf5dae8111199eea6388971a275d6fa58935113fc3ecf3f0f7eed6da72613ec",
+          "campaign-my2737-resettlement-map-return.private.json": "edb1b2273f18649d3f9beb362d240df75deb06d6ed6647e236335627befb3a00"
+        }
+      }
+    }
+  ]
+}
