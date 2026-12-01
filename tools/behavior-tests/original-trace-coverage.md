@@ -5582,6 +5582,12 @@ records the actual Organic Superlubricant award and Orbital Spaceflight
 choice, all seven research records and the next numbered save.
 [Turn 780 campaign](state_trace/post-retirement-t780.md)
 
+The original Turn 780 through Turn 790 archive records ordinary production
+of Fungicidal Fusion Formers and the unit's home, movement and terrain menu.
+Its native survey checks all 1,600 tiles at that boundary. The original
+also records a separate Great Clustering epidemic and acknowledgment.
+[Turn 790 campaign](state_trace/post-retirement-t790.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

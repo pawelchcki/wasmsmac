@@ -408,6 +408,17 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                                kind='point', space=MAP_TILE, label=speeder['prototype_name'],
                                point=[speeder['x'], speeder['y']], home_base_id=speeder['home_base_id'],
                                actor={'kind': 'unit', 'owner_slot': speeder['owner'], 'native_slot': speeder['runtime_id']})
+                if former := stage.get('fungicidal_former'):
+                    yield dict(metadata, pointer=pointer((*stage_path, 'fungicidal_former')), fields=['x', 'y'],
+                               kind='point', space=MAP_TILE, label=former['prototype_name'],
+                               point=[former['x'], former['y']], home_base_id=former['home_base_id'],
+                               actor={'kind': 'unit', 'owner_slot': former['owner'], 'native_slot': former['runtime_id']})
+                if survey := stage.get('fungus_survey'):
+                    for position, (distance, tile) in enumerate(survey['nearest_fungus']):
+                        yield dict(metadata, pointer=pointer((*stage_path, 'fungus_survey', 'nearest_fungus', position, 1)),
+                                   kind='point', space=MAP_TILE, label='Nearest surveyed fungus', fields=['x', 'y'],
+                                   point=[tile['x'], tile['y']], territory_owner_slot=tile['territory_owner_slot'],
+                                   distance=distance)
                 for position, city in enumerate(stage.get('city_population_changes', ())):
                     yield dict(metadata, pointer=pointer((*stage_path, 'city_population_changes', position, 'tile')),
                                kind='point', space=MAP_TILE, label=city['name'], point=city['tile'],
