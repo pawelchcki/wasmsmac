@@ -6246,6 +6246,14 @@ moves from nine to seven and holds through the last sample. The original
 primary game verifies its 110th scheduled save.
 [Original MY3181–3191 campaign](state_trace/post-retirement-t1090.md)
 
+The isolated original Workshop campaign verifies saves at fifty and
+sixty ordinary turns, with 101 and 121 minerals in the unchanged Shard
+Rover queue. The original reload restores the exact source checkpoint,
+and both later histories preserve distinct rival and actor readings.
+The original Workshop fork’s Space Elevator build notice is located at
+Sparta Command. Its two new saves are confined to the private shadow.
+[Original Oak fiftieth and sixtieth milestones](state_trace/oak-production-milestones.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

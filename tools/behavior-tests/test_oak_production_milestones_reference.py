@@ -115,6 +115,8 @@ class OriginalOakSixtyTests(unittest.TestCase):
         self.package = read_json(self.path)
 
     def test_exact_reloaded_source_and_retained_variant(self):
+        self.assertEqual(sha256(self.path.read_bytes()).hexdigest(),
+                         'b6a5ebef0fca5b9cdead5eb39c8e59e206cc532bf5154d3c2cd7628299a94260')
         self.assertEqual(self.package['provenance']['prior_batch_observation_sha256'], self.predecessor_digest)
         validate_sixty(self.package, self.previous)
         comparison = self.package['original_reload_comparison']
@@ -133,6 +135,21 @@ class OriginalOakSixtyTests(unittest.TestCase):
                             row.get('viewport_size')==[1024,768] for row in records))
         self.assertTrue(any(row['checkpoint']=='save-1091-named' and row.get('bounds')==[364,502,510,522]
                             for row in records))
+
+    def test_original_input_locations_use_the_measured_controls(self):
+        with TemporaryDirectory() as scratch:
+            directory = Path(scratch)
+            path = directory / 'state_trace' / 'original-campaign-observations' / self.path.name
+            path.parent.mkdir(parents=True)
+            path.symlink_to(self.path.resolve())
+            indexed = list(campaign_locations(directory, ('rectangle', 'point')))
+        references = {r['pointer']: r for r in indexed}
+        clicks = [r for r in indexed if r['kind'] == 'point' and 'control_pointer' in r]
+        self.assertEqual(len(clicks), 26)
+        for entry in clicks:
+            control = references[entry['control_pointer']]
+            self.assertEqual((entry['checkpoint'], entry['viewport_sha256']),
+                             (control['checkpoint'], control['viewport_sha256']))
 
     def test_rejects_erased_variant_and_foreign_build_city(self):
         changed=deepcopy(self.package)
