@@ -75,3 +75,14 @@ campaign. Filter by case to choose a single archive or its separate reload.
 python3 tools/behavior-tests/original_locations.py --campaigns --case citizen-gaian-farm-turn-280 --checkpoint MY2381 --kind all
 python3 tools/behavior-tests/original_locations.py --campaigns --case citizen-gaian-farm-reload-280
 ```
+
+For every terrain tile, the private grid reader verifies the campaign and
+Save Game hashes, then emits original tile locations and the recorded
+territory and visibility. It keeps original source files in their owner-only
+folders. The original audit through MY2451 verified 351 settled grids with
+1,600 tiles each.
+
+```sh
+PYTHONPATH=tools/behavior-tests python3 -m state_trace.original_campaign_grid --root /owner/capture --through MY2451 --summary
+PYTHONPATH=tools/behavior-tests python3 -m state_trace.original_campaign_grid --root /owner/capture --checkpoint MY2445 --xy 1 53
+```

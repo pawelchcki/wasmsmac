@@ -1,8 +1,10 @@
+from collections import Counter
 import copy
 from pathlib import Path
 import unittest
 
 from state_trace import rival_expansion_campaign_record as record
+from state_trace.original_route_locations import rival_expansion_campaign_locations
 
 
 OBSERVATION = (Path(__file__).parent / 'state_trace' / 'rival-expansion-campaign-observations'
@@ -84,6 +86,45 @@ class RivalExpansionCampaignRecordTest(unittest.TestCase):
     def test_source_save_fingerprint(self):
         self.observation['terminal_save']['sha256'] = 'a' * 64
         self.reject('Save Game provenance')
+
+
+class RivalExpansionLocationTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        root = Path(__file__).parent
+        cls.document = record.read(OBSERVATION)
+        cls.rows = list(rival_expansion_campaign_locations(root, ('point', 'rectangle')))
+
+    def resolve(self, pointer):
+        value = self.document
+        for token in pointer[1:].split('/'):
+            value = value[int(token)] if isinstance(value, list) else value[token]
+        return value
+
+    def test_exact_native_tile_actor_and_hud_locations(self):
+        self.assertEqual(Counter(row['kind'] for row in self.rows), {'point': 1537, 'rectangle': 42})
+        self.assertEqual(len({(r['checkpoint_pointer'], r['pointer']) for r in self.rows}), 1579)
+        for row in self.rows:
+            value = self.resolve(row['pointer'])
+            phase = self.resolve(row['checkpoint_pointer'])
+            receipt = phase['settled_frame_sha256'] if 'settled_frame_sha256' in phase else phase['source']['frame_sha256']
+            self.assertEqual(row['viewport_sha256'], receipt)
+            if row['kind'] == 'rectangle':
+                self.assertEqual((row['bounds'], row['viewport_size']), (value, [1024, 768]))
+            elif 'fields' in row:
+                self.assertEqual(row['point'], [value[i] for i in row['fields']])
+                self.assertEqual((row['visibility_mask'], row['territory_owner_slot']), tuple(value[5:7]))
+            else:
+                self.assertEqual(row['point'], value)
+
+    def test_ownership_change_and_later_named_city_at_same_tile(self):
+        coordinates = [row for row in self.rows if row.get('point') == [1, 53]
+                       and row.get('actor', {}).get('kind') == 'base']
+        expected = {'MY2444': 4, 'MY2445': 7, 'MY2446': 4, 'MY2451-city-names': 4}
+        self.assertEqual({row['checkpoint']: row['actor']['owner_slot'] for row in coordinates
+                          if row['checkpoint'] in expected}, expected)
+        named, = [r for r in coordinates if r['checkpoint'] == 'MY2451-city-names']
+        self.assertEqual(named['label'], 'Morgan Collections')
 
 
 if __name__ == '__main__':

@@ -5112,6 +5112,17 @@ actual city and actor positions, facility sets and original reload controls.
 [Original New Jerusalem campaign](state_trace/new-jerusalem-original-campaign.md) ·
 [Original observations](state_trace/new-jerusalem-campaign-observations/believer-new-jerusalem.json)
 
+Original MY2431–2451 records ten newly observed rival city sites and three
+later ownership transfers across 21 all-faction world checkpoints. Nine
+new sites have at least one same-faction Colony Pod on the previous settled
+tile. The original catalogue covers native city and actor positions, the
+site terrain and visibility, named city locations, and two map HUD controls
+per year. The private grid reader resolves every native original tile over
+this same campaign and keeps the full source receipts local.
+[Original rival city settlements and transfers](state_trace/rival-expansion-original-campaign.md) ·
+[Original observations](state_trace/rival-expansion-campaign-observations/citizen-gaian-rival-cities.json) ·
+[Full private grid locations](state_trace/original-campaign-longitudinal.md#looking-up-locations)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

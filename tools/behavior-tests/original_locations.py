@@ -12,7 +12,9 @@ from compare import read_json
 from state_trace.garden_riot_locations import garden_riot_locations
 from state_trace.lal_organic_council_locations import lal_organic_council_locations
 from state_trace.new_jerusalem_campaign_locations import new_jerusalem_campaign_locations
-from state_trace.original_route_locations import lal_barter_campaign_locations, workshop_probe_campaign_locations
+from state_trace.original_route_locations import (
+    lal_barter_campaign_locations, rival_expansion_campaign_locations, workshop_probe_campaign_locations,
+)
 from ui.spatial import VIEWPORT_SPACE
 
 
@@ -511,6 +513,7 @@ def campaign_locations(directory, kinds=('rectangle',)):
     yield from lal_barter_campaign_locations(directory, kinds)
     yield from workshop_probe_campaign_locations(directory, kinds)
     yield from new_jerusalem_campaign_locations(directory, kinds)
+    yield from rival_expansion_campaign_locations(directory, kinds)
 
 
 def parse_viewport_size(value):
