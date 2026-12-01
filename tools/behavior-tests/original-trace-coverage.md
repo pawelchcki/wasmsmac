@@ -5688,6 +5688,13 @@ Monopole Magnets. Fifteen original inputs link to measured controls,
 including nine of the ten recorded Turn Complete clicks.
 [Turn 870 campaign](state_trace/post-retirement-t870.md)
 
+Two fresh Turn 850 originals start from Laser Infantry, select Silksteel
+Armor and register Silksteel Sentinels in native slot 71. A real scroll
+in Children of Earth shows both designs at zero turns. Cancel preserves
+Aerospace Complex and its 49 minerals. The trace records the Workshop
+card and production pointer locations, focus, city positions and treasury.
+[Fresh Silksteel design and production offer](state_trace/workshop-t850-silksteel-armor-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

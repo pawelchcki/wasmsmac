@@ -14,7 +14,7 @@ preview costs 24 minerals and displays Prototype Complete. The Armor
 picker has 14 visible card frames. Five have names. The fourth top-row
 card displays Silksteel Armor and Shielding 4. The original highlights No
 Armor on the first opening and Silksteel Armor after the actual choice and
-reopen. The unnamed cards are measured without asserting eligibility.
+reopen. The remaining card frames retain their measured bounds.
 
 The actual choice puts Silksteel Sentinels into the native draft at slot
 71. Its only recipe change from Laser Infantry is armor 0 to 3. The
@@ -36,14 +36,13 @@ Silksteel Sentinels moves native and painted focus to index 3. Actual
 Cancel preserves Aerospace Complex (−29), its 49 minerals and empty
 waiting queue. Resplendent Oak retains its Fusion Speeder Probe Team
 project (67) with 4 minerals. All original faction treasuries, living units,
-city sites and map tiles remain unchanged during the sequence. No unit
-build, production purchase, turn advance or research action is part of
-this replay.
+city sites and map tiles remain unchanged during the sequence. The replay
+ends at the original map in the loaded year after Cancel.
 
 Painted and native rectangles use the original 1024×768 viewport with a
 top-left origin and exclusive right and bottom edges. Native tile points
-and map projections have distinct coordinate spaces. Rotating preview
-poses and other animation timing are outside the measured checkpoints.
+and map projections retain their source coordinate spaces. The trace
+samples discrete workshop and city-picker checkpoints.
 Private saves, frames and original receipts stay outside the repository.
 
 ## Re-record
