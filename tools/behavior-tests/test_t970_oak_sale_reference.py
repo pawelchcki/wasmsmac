@@ -103,6 +103,48 @@ class Trace970OakSaleTests(unittest.TestCase):
         self.assertTrue(any(row['checkpoint'] == 'sale-confirmed' and row.get('point') == [4, 38] and
                             row['space'] == 'original-map-tile' for row in index))
 
+    def test_original_sale_inputs_and_actor_locations_resolve(self):
+        with TemporaryDirectory() as scratch:
+            directory = Path(scratch)
+            path = directory / 'state_trace/observations' / OBSERVATION.name
+            path.parent.mkdir(parents=True)
+            path.symlink_to(OBSERVATION)
+            rows = list(locations(directory, ('rectangle', 'point')))
+        clicked = [row for row in rows if row['pointer'].endswith('/pointer_input/click_viewport_point')]
+        expected = [(point['id'], point['pointer_input']['click_viewport_point'])
+                    for point in self.output['trace'] if 'pointer_input' in point]
+        self.assertEqual(len(expected), 31)
+        self.assertEqual([(row['checkpoint'], row['point']) for row in clicked], expected)
+        linked = [row for row in clicked if 'control_pointer' in row]
+        self.assertEqual(len(linked), 30)
+        by_pointer = {row['pointer']: row for row in rows}
+        for entry in linked:
+            point = self.points[entry['checkpoint']]
+            control = contract.elements(point)[point['pointer_input']['control']]
+            source = by_pointer[entry['control_pointer']]
+            self.assertEqual((entry['control_id'], source['checkpoint'], source['bounds']),
+                             (control['id'], entry['checkpoint'], control['bounds']))
+        (site,) = [row for row in clicked if 'control_pointer' not in row]
+        self.assertEqual((site['checkpoint'], site['point']), ('oak-before-located', [576, 288]))
+        (projection,) = [row for row in rows if row['checkpoint'] == site['checkpoint'] and
+                         row['pointer'].endswith('/oak_center_xy')]
+        self.assertEqual((projection['space'], projection['point']), ('viewport-pixels-top-left', site['point']))
+        (target,) = [row for row in rows if row['checkpoint'] == site['checkpoint'] and
+                     row['pointer'].endswith('/pointer_input/target_tile_xy')]
+        self.assertEqual((target['space'], target['point']), ('original-map-tile', [4, 38]))
+
+        cities = [row for row in rows if row['pointer'].endswith(('/city/tile_xy', '/capital/tile_xy'))]
+        self.assertEqual(len(cities), 66)
+        self.assertEqual({(tuple(row['point']), row['actor']['native_slot']) for row in cities},
+                         {((0, 38), 38), ((4, 38), 39)})
+        units = [row for row in rows if '/nearby_actors/' in row['pointer']]
+        self.assertEqual(len(units), 132)
+        self.assertEqual([(row['checkpoint'], row['point'], row['actor']) for row in units], [
+            (point['id'], unit['tile_xy'], {'kind': 'unit', 'owner_slot': unit['owner_slot'],
+                                          'native_slot': unit['native_slot']})
+            for point in self.output['trace'] for unit in point['nearby_actors']
+        ])
+
     def test_contract_rejects_gifting_more_than_the_painted_confirmation(self):
         output = deepcopy(self.output)
         next(p for p in output['trace'] if p['id'] == 'sale-confirmed')['faction_credits']['player:1'] += 1

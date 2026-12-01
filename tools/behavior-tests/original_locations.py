@@ -93,7 +93,7 @@ TILE_FIELDS = {
 }
 ACTOR_GROUPS = {'bases': 'base', 'units': 'unit'}
 NAMED_CITY_TILE_GROUPS = {
-    'city_facilities', 'gaian_cities', 'headquarters', 'epidemic_city',
+    'city', 'capital', 'city_facilities', 'gaian_cities', 'headquarters', 'epidemic_city',
     'notice_city', 'riot_city', 'specialist_anomalies',
 }
 TILE_TABLES = {'tiles', 'changed_tiles_before', 'changed_tiles_after'}
@@ -242,7 +242,7 @@ def known_space(key, parent_key, inherited):
 def point_space(key, parent_key, node, value):
     if not isinstance(value, list) or len(value) != 2 or any(type(n) is not int for n in value):
         return None
-    if (key in ('asset_origin', 'forecast_marker_start') or key.endswith('_viewport_point')
+    if (key in ('asset_origin', 'forecast_marker_start', 'oak_center_xy') or key.endswith('_viewport_point')
             or (key == 'xy' and 'gray' in node)):
         return VIEWPORT_SPACE
     if key == 'viewport_point' and all(field in node for field in ('after', 'control', 'control_bounds')):
@@ -449,12 +449,13 @@ def actor_details(output, path):
     container = path[-3] if len(path) >= 3 and type(parent) is int else parent
     named_city = path[-1:] == ('tile_xy',) and container in NAMED_CITY_TILE_GROUPS
     city_tile = named_city or path[-2:] == ('oak', 'tile')
+    nearby_unit = path[-1:] == ('tile_xy',) and container == 'nearby_actors'
     coordinate_field = path and path[-1] in ('position', 'xy')
-    actor_path = path[:-1] if projected_tile or city_tile or coordinate_field else path
+    actor_path = path[:-1] if projected_tile or city_tile or nearby_unit or coordinate_field else path
     actor_group = actor_path[-2] if len(actor_path) >= 2 else None
     if city_tile:
         actor_kind = 'base'
-    elif direct_worker_path(path):
+    elif nearby_unit or direct_worker_path(path):
         actor_kind = 'unit'
     else:
         actor_kind = ACTOR_GROUPS.get(actor_group)

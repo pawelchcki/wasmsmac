@@ -6007,6 +6007,15 @@ improvement all match the repeats. Fourteen actual clicks resolve to
 their original controls.
 [Fresh Soil Enricher construction](state_trace/workshop-t950-soil-enricher-contract.md)
 
+Two fresh Turn 970 originals confirm that selling Oak's Robotic
+Assembly Plant pays 100 credits, clears the installed facility, and
+drops adjusted mineral intake from three to two. The original Energy
+Banks report changes projected maintenance from 16 to 12 in the
+same year. The native counter reaches 12 after an ordinary turn,
+with 99 credits left. The trace keeps 31 original physical inputs,
+including the Oak map pick and its direct native tile.
+[Fresh Oak facility sale and upkeep](state_trace/t970-oak-sale-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
