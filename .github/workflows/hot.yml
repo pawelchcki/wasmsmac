@@ -295,7 +295,8 @@ jobs:
           test_lal_organic_council_record test_lal_organic_council_locations
           test_workshop_fusion_acquisition test_crossfire_upheaval_threshold
           test_lal_barter_campaign_record test_crossfire_eudaimonic_policy
-          test_workshop_probe_campaign_record -v
+          test_workshop_probe_campaign_record test_new_jerusalem_campaign_record
+          test_classic_compact_landmark_save_load_pilot -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v

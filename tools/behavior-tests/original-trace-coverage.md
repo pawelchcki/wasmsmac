@@ -5022,6 +5022,14 @@ All original rival and actor locations are observed.
 [Original Eudaimonic policy](ui/crossfire-eudaimonic-policy.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-crossfire-eudaimonic-policy.json)
 
+The original compact Classic landmark Save and fresh Load add 20
+checkpoints. The fresh original restores the camera and native world, paints
+BLUE REEF in its original location, and opens Name Landmark showing the same
+selected field. The initial loaded view’s transient tile HUD remains
+unqualified. The Load selector and naming dialog carry measured locations.
+[Original landmark persistence](ui/classic-compact-landmark-save-load-pilot.md) ·
+[Original observations](ui/observations/smac-gog-classic-compact-landmark-save-load.json)
+
 ## Consecutive original campaign
 
 The recorded original Alien Crossfire campaign covers 71 settled mission
@@ -5085,6 +5093,15 @@ Mind Worm. The location catalogue retains the original owner, prototype,
 measured paint and selected production card at each checkpoint.
 [Original Rover Probe Team campaign](state_trace/workshop-probe-original-campaign.md) ·
 [Original observations](state_trace/workshop-probe-campaign-observations/citizen-gaian-workshop-probe.json)
+
+The original MY2372–2412 New Jerusalem trace records the Believer workforce
+and selected projects over 41 turns. Eighteen checkpoints retain the whole
+original native world. Fresh original reloads at MY2391 and MY2401 bound the
+first observed Hab Complex installation. Nine live facility readbacks include
+the disappearance of Hologram Theatre at MY2410. The catalogue exposes the
+actual city and actor positions, facility sets and original reload controls.
+[Original New Jerusalem campaign](state_trace/new-jerusalem-original-campaign.md) ·
+[Original observations](state_trace/new-jerusalem-campaign-observations/believer-new-jerusalem.json)
 
 ## Other gameplay and presentation domains
 

@@ -1,8 +1,10 @@
+from collections import Counter
 import copy
 from pathlib import Path
 import unittest
 
 from state_trace import new_jerusalem_campaign_record as record
+from state_trace.new_jerusalem_campaign_locations import new_jerusalem_campaign_locations
 
 
 OBSERVATION = (Path(__file__).parent / 'state_trace' / 'new-jerusalem-campaign-observations'
@@ -78,6 +80,45 @@ class NewJerusalemCampaignRecordTest(unittest.TestCase):
     def test_queue_and_native_minerals_conflict(self):
         self.row(2397)['queue']['minerals'] = 77
         self.reject('queue disagrees with native project and stock')
+
+
+class NewJerusalemLocationTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        root = Path(__file__).parent
+        cls.document = record.read(OBSERVATION)
+        cls.rows = list(new_jerusalem_campaign_locations(root, ('point', 'rectangle')))
+
+    def resolve(self, pointer):
+        value = self.document
+        for token in pointer[1:].split('/'):
+            value = value[int(token)] if isinstance(value, list) else value[token]
+        return value
+
+    def test_native_location_and_viewport_control_source_pointers(self):
+        self.assertEqual(Counter(row['kind'] for row in self.rows), {'point': 1077, 'rectangle': 16})
+        self.assertEqual(len({(r['checkpoint_pointer'], r['pointer']) for r in self.rows}), 1093)
+        for row in self.rows:
+            self.assertNotIn('repeat', row)
+            if row['kind'] == 'rectangle':
+                self.assertEqual((row['bounds'], row['viewport_size']), (self.resolve(row['pointer']), [1024, 768]))
+                self.assertNotIn('viewport_sha256', row)
+                expected_receipt = self.resolve(row['checkpoint_pointer'])['reload_source_sha256']
+                self.assertEqual(row['reload_receipt_sha256'], expected_receipt)
+            else:
+                self.assertEqual(row['point'], self.resolve(row['pointer']))
+                self.assertEqual(row['viewport_sha256'], self.resolve(row['checkpoint_pointer'])['frame_sha256'])
+                self.assertNotIn('viewport_size', row)
+
+    def test_new_jerusalem_facilities_and_city_tile_keep_source_scope(self):
+        positions = [row for row in self.rows if row['label'] == 'New Jerusalem'
+                     and 'installed_facility_ids' in row]
+        self.assertEqual(len(positions), 11)
+        self.assertTrue(all(r['actor'] == {'owner_slot': 6, 'native_slot': 5, 'kind': 'base'}
+                            and r['point'] == [9, 13] for r in positions))
+        reloads = [r for r in positions if r['observation_mode'] == 'fresh-save-replay']
+        self.assertEqual([(r['checkpoint'], r['installed_facility_ids']) for r in reloads],
+                         [('MY2391', [1, 4, 6, 11, 27]), ('MY2401', [1, 4, 6, 11, 24, 27])])
 
 
 if __name__ == '__main__':
