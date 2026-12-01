@@ -5030,6 +5030,15 @@ unqualified. The Load selector and naming dialog carry measured locations.
 [Original landmark persistence](ui/classic-compact-landmark-save-load-pilot.md) ·
 [Original observations](ui/observations/smac-gog-classic-compact-landmark-save-load.json)
 
+Two matched original Colony Pod founding audio cases add 16 software-monitor
+windows. Opening and reopening Name Your Settlement and confirming the new
+city produce qualified playback with SFX active. Cancel and the quiet windows
+are silent. All corresponding windows with SFX disabled are silent. Both
+branches preserve the same original native states and measure the dialog and
+Audio/Visual settings locations. Individual asset requests remain open.
+[Original founding audio](ui/colony-founding-audio-original.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-colony-founding-audio.json)
+
 ## Consecutive original campaign
 
 The recorded original Alien Crossfire campaign covers 71 settled mission

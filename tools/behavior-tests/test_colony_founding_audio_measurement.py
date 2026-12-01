@@ -3,8 +3,10 @@
 import unittest
 from copy import deepcopy
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from compare import read_json, validate_observations
+from original_locations import VIEWPORT_SPACE, locations
 from protocol import ProtocolError
 from protocol import probe_request
 from ui import colony_founding_audio_contract as contract
@@ -135,3 +137,21 @@ class ColonyFoundingAudioOriginalObservationTest(unittest.TestCase):
                                 if row['id'] not in signals[-1]))
         self.assertEqual(branch_worlds[0], branch_worlds[1])
         self.assertEqual(signals, [['naming-open', 'naming-reopen', 'founding-confirm'], []])
+
+
+    def test_audio_settings_and_action_bounds_work_in_the_original_location_catalogue(self):
+        fixture = Path(__file__).parent / 'ui/observations/smacx-gog-2.0-colony-founding-audio.json'
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            observation_directory = root / 'ui' / 'observations'
+            observation_directory.mkdir(parents=True)
+            (observation_directory / fixture.name).symlink_to(fixture.resolve())
+            indexed = list(locations(root))
+        self.assertEqual(len(indexed), 47)
+        self.assertTrue(all(r['space'] == VIEWPORT_SPACE and r['viewport_size'] == [1024, 768] for r in indexed))
+        off = next(r for r in indexed if r['case'].endswith('sfx-off') and r['pointer'].endswith('/elements/1/bounds')
+                   and r['checkpoint'] == 'audio-visual-settings')
+        self.assertEqual((off['label'], off['bounds'], off['element_state']['selected']),
+                         ('SFX', [421, 484, 541, 504], False))
+        confirm = next(r for r in indexed if r['case'].endswith('sfx-only') and r['checkpoint'] == 'founding-confirm')
+        self.assertEqual((confirm['label'], confirm['bounds']), ('OK', [271, 334, 508, 354]))
