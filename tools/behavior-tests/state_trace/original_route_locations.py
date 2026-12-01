@@ -339,6 +339,11 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
         2106: ('campaign-my2805-fusion-reactor-notice-acknowledged', 'OK'),
         2107: ('campaign-my2805-fusion-power-research-chooser', 'Advanced Subatomic Theory'),
         2113: ('campaign-my2807-hive-economic-countdown-notice', 'OK'),
+        '2123-secondary': ('campaign-my2811-recon-speeder-deployment-context', 'Resplendent Oak context menu'),
+        2124: ('campaign-my2811-recon-speeder-deployment-context', 'Activate Unit Here'),
+        2136: ('campaign-my2816-children-of-earth-heat-wave', 'OK'),
+        2140: ('campaign-my2817-advanced-subatomic-theory-breakthrough', 'OK'),
+        2141: ('campaign-my2817-advanced-subatomic-theory-research-chooser', 'Applied Relativity'),
     }
     for path in sorted((directory / FOLLOW_ON_DIRECTORY).glob('*.json')):
         source = path.relative_to(directory)
@@ -378,8 +383,9 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                                    kind='point', space=MAP_TILE, label=f"{city['name']} Headquarters",
                                    point=city['tile'], actor={'kind': 'base', 'owner_slot': city['owner'],
                                                              'native_slot': city['native_base_slot']})
-                if speeder := stage.get('recon_speeder_home'):
-                    yield dict(metadata, pointer=pointer((*stage_path, 'recon_speeder_home')), fields=['x', 'y'],
+                if speeder := stage.get('recon_speeder_home', stage.get('recon_speeder')):
+                    yield dict(metadata, pointer=pointer((*stage_path, 'recon_speeder_home' if 'recon_speeder_home' in stage else 'recon_speeder')),
+                               fields=['x', 'y'],
                                kind='point', space=MAP_TILE, label=speeder['prototype_name'],
                                point=[speeder['x'], speeder['y']], home_base_id=speeder['home_base_id'],
                                actor={'kind': 'unit', 'owner_slot': speeder['owner'], 'native_slot': speeder['runtime_id']})
@@ -394,11 +400,19 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                                                               position, 'tile')),
                                    kind='point', space=MAP_TILE, label=project['project_name'], point=queue['tile'],
                                    actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
-                for position, tile in enumerate(stage.get('expansion_tiles', ())):
-                    yield dict(metadata, pointer=pointer((*stage_path, 'expansion_tiles', position)), kind='point',
-                               fields=['x', 'y'], space=MAP_TILE, label='Colony route tile', point=[tile['x'], tile['y']],
-                               visibility_mask=tile['visibility_mask'], occupant_slot=tile['occupant_slot'],
-                               territory_owner_slot=tile['territory_owner_slot'])
+                if intake := stage.get('intake_witness'):
+                    for position, city in enumerate(intake['city_stored_intakes']):
+                        yield dict(metadata, pointer=pointer((*stage_path, 'intake_witness',
+                                                              'city_stored_intakes', position, 'tile')),
+                                   kind='point', space=MAP_TILE, label='Stored city intake', point=city['tile'],
+                                   intake=city['intake'], actor={'kind': 'base', 'owner_slot': city['owner'],
+                                                                'native_slot': city['slot']})
+                for field, label in (('expansion_tiles', 'Colony route tile'), ('scoped_tiles', 'Deployment tile')):
+                    for position, tile in enumerate(stage.get(field, ())):
+                        yield dict(metadata, pointer=pointer((*stage_path, field, position)), kind='point',
+                                   fields=['x', 'y'], space=MAP_TILE, label=label, point=[tile['x'], tile['y']],
+                                   visibility_mask=tile['visibility_mask'], occupant_slot=tile['occupant_slot'],
+                                   territory_owner_slot=tile['territory_owner_slot'])
                 for position, tile in enumerate(stage.get('pact_tiles', ())):
                     yield dict(metadata, pointer=pointer((*stage_path, 'pact_tiles', position)), kind='point',
                                space=MAP_TILE, label='Pact relocation tile', fields=[1, 2], point=tile[1:3])
@@ -420,6 +434,8 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                     checkpoint, label = target
                     stage_path, stage = stage_lookup[checkpoint]
                     metadata = stage_metadata(source, stage_path, stage)
+                    if action['action'] == 'secondary-click' and (prior := stage.get('secondary_source')):
+                        metadata['viewport_sha256'] = prior['source_frame_sha256']
                 yield dict(metadata, pointer=pointer(('original_inputs', index, 'point')),
                            kind='point', space=VIEWPORT_SPACE, label=label, point=action['point'],
                            viewport_size=document['coordinates']['viewport_size'])

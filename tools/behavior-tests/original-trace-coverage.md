@@ -5470,6 +5470,13 @@ same Chief Engineer notice with the new production queue. The original
 actor, registry, and painted prompt differences remain queryable.
 [Fresh Workshop upgrade refusals](state_trace/workshop-t700-free-upgrade-contract.md)
 
+The original Turn 710 through Turn 720 archive records the new Recon
+Speeder's deployment and movement, the local Heat Wave and stored
+energy at both Gaian cities, and the original Advanced Subatomic
+Theory award and Applied Relativity choice. All seven original faction
+slots and their continuing market state are tracked at measured stages.
+[Turn 720 campaign](state_trace/post-retirement-t720.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
