@@ -1,0 +1,362 @@
+{
+  "version": 1,
+  "name": "Original authored Sea Former height eligibility and paid lower order",
+  "cases": [
+    {
+      "id": "workshop-armored-sea-former-height-refusal-and-lower",
+      "algorithm": "ui.workshop_sea_floor.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "seed": 1,
+          "viewport": [
+            1024,
+            768
+          ],
+          "map": "coastal-31-tile-shelf-40-by-80",
+          "added_starting_technologies": [
+            "DocFlex",
+            "Indust"
+          ],
+          "added_starting_energy_bonus": 250,
+          "additional_starting_technology": "EnvEcon",
+          "work_tile": [
+            21,
+            67
+          ]
+        },
+        "steps": [
+          {
+            "id": "initial-height-menu",
+            "control": null,
+            "screen": "terraform",
+            "turn": 2,
+            "work": 0,
+            "movement_spent": 3,
+            "energy": 42,
+            "modal": 1,
+            "selected": 7
+          },
+          {
+            "id": "raise-refused",
+            "control": "raise",
+            "screen": "refusal",
+            "turn": 2,
+            "work": 0,
+            "movement_spent": 3,
+            "energy": 42,
+            "modal": 0,
+            "selected": 7
+          },
+          {
+            "id": "reopen-height-menu",
+            "control": "terraform",
+            "screen": "terraform",
+            "turn": 2,
+            "work": 0,
+            "movement_spent": 3,
+            "energy": 42,
+            "modal": 1,
+            "selected": 7
+          },
+          {
+            "id": "lower-quote",
+            "control": "lower",
+            "screen": "quote",
+            "turn": 2,
+            "work": 0,
+            "movement_spent": 3,
+            "energy": 42,
+            "modal": 1,
+            "selected": 7
+          },
+          {
+            "id": "cancel-lower",
+            "control": "Return",
+            "screen": "ready",
+            "turn": 2,
+            "work": 0,
+            "movement_spent": 3,
+            "energy": 42,
+            "modal": 0,
+            "selected": 7
+          },
+          {
+            "id": "reopen-after-cancel",
+            "control": "terraform",
+            "screen": "terraform",
+            "turn": 2,
+            "work": 0,
+            "movement_spent": 3,
+            "energy": 42,
+            "modal": 1,
+            "selected": 7
+          },
+          {
+            "id": "reopen-lower",
+            "control": "lower",
+            "screen": "quote",
+            "turn": 2,
+            "work": 0,
+            "movement_spent": 3,
+            "energy": 42,
+            "modal": 1,
+            "selected": 7
+          },
+          {
+            "id": "focus-expenditure",
+            "control": "Down",
+            "screen": "quote-pay",
+            "turn": 2,
+            "work": 0,
+            "movement_spent": 3,
+            "energy": 42,
+            "modal": 1,
+            "selected": 7
+          },
+          {
+            "id": "start-lower",
+            "control": "Return",
+            "screen": "work",
+            "turn": 2,
+            "work": 2,
+            "movement_spent": 12,
+            "energy": 6,
+            "modal": 0,
+            "selected": -1
+          },
+          {
+            "id": "work-2103",
+            "control": [
+              890,
+              584
+            ],
+            "screen": "work",
+            "turn": 3,
+            "work": 4,
+            "movement_spent": 12,
+            "energy": 7,
+            "modal": 0,
+            "selected": -1
+          },
+          {
+            "id": "work-2104",
+            "control": [
+              890,
+              584
+            ],
+            "screen": "work",
+            "turn": 4,
+            "work": 6,
+            "movement_spent": 12,
+            "energy": 8,
+            "modal": 0,
+            "selected": -1
+          },
+          {
+            "id": "research-2105",
+            "control": [
+              890,
+              584
+            ],
+            "screen": "priorities",
+            "turn": 5,
+            "work": 6,
+            "movement_spent": 0,
+            "energy": 8,
+            "modal": 1,
+            "selected": -1
+          },
+          {
+            "id": "continue-2105",
+            "control": "Return",
+            "screen": "work",
+            "turn": 5,
+            "work": 8,
+            "movement_spent": 12,
+            "energy": 9,
+            "modal": 0,
+            "selected": -1
+          },
+          {
+            "id": "work-2106",
+            "control": [
+              890,
+              584
+            ],
+            "screen": "work",
+            "turn": 6,
+            "work": 10,
+            "movement_spent": 12,
+            "energy": 10,
+            "modal": 0,
+            "selected": -1
+          },
+          {
+            "id": "work-2107",
+            "control": [
+              890,
+              584
+            ],
+            "screen": "work",
+            "turn": 7,
+            "work": 12,
+            "movement_spent": 12,
+            "energy": 11,
+            "modal": 0,
+            "selected": -1
+          },
+          {
+            "id": "work-2108",
+            "control": [
+              890,
+              584
+            ],
+            "screen": "work",
+            "turn": 8,
+            "work": 14,
+            "movement_spent": 12,
+            "energy": 12,
+            "modal": 0,
+            "selected": -1
+          },
+          {
+            "id": "work-2109",
+            "control": [
+              890,
+              584
+            ],
+            "screen": "work",
+            "turn": 9,
+            "work": 16,
+            "movement_spent": 12,
+            "energy": 13,
+            "modal": 0,
+            "selected": -1
+          },
+          {
+            "id": "work-2110",
+            "control": [
+              890,
+              584
+            ],
+            "screen": "work",
+            "turn": 10,
+            "work": 18,
+            "movement_spent": 12,
+            "energy": 14,
+            "modal": 0,
+            "selected": -1
+          },
+          {
+            "id": "work-2111",
+            "control": [
+              890,
+              584
+            ],
+            "screen": "work",
+            "turn": 11,
+            "work": 20,
+            "movement_spent": 12,
+            "energy": 15,
+            "modal": 0,
+            "selected": -1
+          },
+          {
+            "id": "biogenetics-2112",
+            "control": [
+              890,
+              584
+            ],
+            "screen": "breakthrough",
+            "turn": 12,
+            "work": 20,
+            "movement_spent": 0,
+            "energy": 15,
+            "modal": 1,
+            "selected": -1
+          },
+          {
+            "id": "accept-biogenetics",
+            "control": [
+              512,
+              659
+            ],
+            "screen": "priorities",
+            "turn": 12,
+            "work": 20,
+            "movement_spent": 0,
+            "energy": 15,
+            "modal": 1,
+            "selected": -1
+          },
+          {
+            "id": "confirm-research",
+            "control": "Return",
+            "screen": "monument",
+            "turn": 12,
+            "work": 20,
+            "movement_spent": 0,
+            "energy": 15,
+            "modal": 1,
+            "selected": -1
+          },
+          {
+            "id": "back-from-monument",
+            "control": [
+              925,
+              759
+            ],
+            "screen": "gallery",
+            "turn": 12,
+            "work": 20,
+            "movement_spent": 0,
+            "energy": 15,
+            "modal": 1,
+            "selected": -1
+          },
+          {
+            "id": "continue-2112",
+            "control": [
+              925,
+              759
+            ],
+            "screen": "work",
+            "turn": 12,
+            "work": 22,
+            "movement_spent": 12,
+            "energy": 16,
+            "modal": 0,
+            "selected": -1
+          },
+          {
+            "id": "complete-2113",
+            "control": [
+              890,
+              584
+            ],
+            "screen": "completed",
+            "turn": 13,
+            "work": 0,
+            "movement_spent": 12,
+            "energy": 17,
+            "modal": 0,
+            "selected": -1
+          },
+          {
+            "id": "inspect-lowered-site",
+            "control": "site",
+            "screen": "site",
+            "turn": 13,
+            "work": 0,
+            "movement_spent": 12,
+            "energy": 17,
+            "modal": 0,
+            "selected": 7
+          }
+        ]
+      }
+    }
+  ]
+}
