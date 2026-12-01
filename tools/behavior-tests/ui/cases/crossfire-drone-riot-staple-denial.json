@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "Original Crossfire Gaia's Landing riot and Nerve Staple denial",
+  "cases": [
+    {
+      "id": "crossfire-gaia-riot-staple-denied-at-police-minus-one",
+      "algorithm": "ui.crossfire_drone_riot_staple_denial.v1",
+      "input": {
+        "prefix": "workshop-nonlethal-methods-actual-city-policing",
+        "through": "empty-garrison",
+        "viewport": [1024, 768],
+        "reserve": 20,
+        "phases": [
+          "empty-garrison", "turn-ready", "turn-confirmation", "turn-yes",
+          "nutrient-warning", "drone-riot", "riot-psych", "staple-tooltip",
+          "staple-denied", "denial-closed"
+        ]
+      }
+    }
+  ]
+}
