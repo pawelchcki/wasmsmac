@@ -10,6 +10,7 @@ import sys
 
 from compare import read_json
 from state_trace.garden_riot_locations import garden_riot_locations
+from state_trace.lal_organic_council_locations import lal_organic_council_locations
 from ui.spatial import VIEWPORT_SPACE
 
 
@@ -485,6 +486,7 @@ def campaign_locations(directory, kinds=('rectangle',)):
             yield from campaign_geometry(measured['observed_elements'], path, measured['checkpoint'],
                                          viewport, metadata, kinds)
     yield from garden_riot_locations(directory, kinds)
+    yield from lal_organic_council_locations(directory, kinds)
 
 
 def parse_viewport_size(value):

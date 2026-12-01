@@ -16,3 +16,14 @@ python3 -m unittest discover -s tools/behavior-tests -p test_lal_organic_council
 ```
 
 `lal_organic_council_record.py extract OWNER_ONLY_SOURCE OUTPUT` regenerates the record against the private actual captures and checked original save.
+
+## Looking up locations
+
+The campaign catalogue indexes the actual seven-faction units and bases,
+Council seats, vote choices, selected candidate, and painted result. The
+later native Council window keeps its hidden flags and Governor readback.
+
+```bash
+python3 tools/behavior-tests/original_locations.py --campaigns --case citizen-gaian-lal-governor --checkpoint election-result --kind all
+python3 tools/behavior-tests/original_locations.py --campaigns --case citizen-gaian-lal-governor --checkpoint governor-retained --match council-window
+```
