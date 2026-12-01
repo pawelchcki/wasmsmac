@@ -4634,6 +4634,38 @@ and the reopened city's production panel.
 [Original Unity-funded Scout Patrol](ui/classic-mineral-completion-viewport.md) ·
 [Original observations](ui/observations/smac-gog-classic-mineral-completion-viewport.json)
 
+The original armored Sea Colony route adds 30 checkpoints.
+Build Base is refused at (21,67). At (23,67), Cancel preserves
+its actor. Confirmation founds Garden of the Deep, consumes the
+pod and installs a Pressure Dome at the new city. The trace measures
+Workshop, naming, founding, guide and city states.
+[Original armored Sea Colony](ui/design-workshop-sea-colony.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-sea-colony.json)
+
+The original University Recreation Commons sequence adds four
+checkpoints and 17 native events. The University pays 36 minerals,
+installs the facility and queues Synthmetal Garrison. At a later
+selector, the city works four tiles with the same population.
+Its newly worked locations are (13,9) and (12,10).
+[Original Recreation Commons and worker allocation](state_trace/ai-recreation-commons-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-recreation-commons.json)
+
+The original Monolith comparison adds 34 checkpoints. The original
+offer defaults to Leave It Alone. Confirming that choice preserves
+the Rover's damage. Confirming Investigate restores its health,
+advances spent movement and displays Veteran (+). The trace measures
+all three choices, the separate report, and the original map return.
+[Original Monolith investigation and decline](ui/classic-monolith-decisions.md) ·
+[Original observations](ui/observations/smac-gog-classic-monolith-decisions.json)
+
+The original compact Alien Artifact link adds 17 checkpoints.
+The pending Artifact remains at (29,21) while Bunker 118 offers
+Link to Our Network Node. Confirming removes it and the seeded
+original shows High Energy Chemistry. The trace measures the
+Node, city, offer, link result and technology card.
+[Original Alien Artifact link](ui/classic-artifact-link-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-artifact-link-viewport.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
