@@ -5601,6 +5601,12 @@ through planting and removal, and records the Orbital Spaceflight award
 and Advanced Spaceflight choice through the next numbered save.
 [Turn 800 campaign](state_trace/post-retirement-t800.md)
 
+Two fresh Turn 790 replays reproduce the native Former selection, three
+movement steps, original Farm replacement confirmation and the first
+completed Plant Fungus. The trace records the input focus, all observed
+work counts and the exact Farm and fungus item changes.
+[Fresh Plant Fungus completion](state_trace/gaian-plant-fungus-replay-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
