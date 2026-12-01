@@ -21,6 +21,7 @@ SOLAR_FLARE_SOURCE = Path('state_trace/solar-flare-campaign-observations/citizen
 ASTEROID_SOURCE = Path('state_trace/asteroid-campaign-observations/citizen-gaian-my2682.json')
 COMMAND_NEXUS_SOURCE = Path('state_trace/command-nexus-campaign-observations/citizen-gaian-command-nexus.json')
 PERIHELION_SOURCE = Path('state_trace/perihelion-campaign-observations/citizen-gaian-hercules-perihelion.json')
+GAIAN_RELOCATION_SOURCE = Path('state_trace/gaian-relocation-campaign-observations/citizen-gaian-my2737-relocation.json')
 TRADE_CHECKPOINT = 'barter-confirmed-and-treaty-offered'
 
 
@@ -370,3 +371,34 @@ def acknowledged_campaign_locations(directory, kinds=('rectangle',)):
                 yield dict(metadata, pointer=pointer((*path, 'original_acknowledgment', 'point')), kind='point',
                            space=VIEWPORT_SPACE, label='OK', point=action['point'],
                            viewport_size=document['coordinates']['viewport_size'])
+
+
+def gaian_relocation_campaign_locations(directory, kinds=('rectangle',)):
+    source = directory / GAIAN_RELOCATION_SOURCE
+    if not source.is_file():
+        return
+    document = route_document(source, 'provenance')
+    columns = {key: index for index, key in enumerate(document['tile_columns'])}
+    checkpoint_actions = {
+        'last-two-gaian-cities': (1862, 'Turn Complete'),
+        'recovery-save-confirmed': (1865, 'Save confirmation'),
+        'original-name-dialog': (1867, 'OK'),
+        'original-founding-notice': (1868, 'OK'),
+    }
+    inputs = {action['index']: (index, action) for index, action in enumerate(document['original_inputs'])}
+    for index, stage in enumerate(document['route']):
+        path = ('route', index)
+        yield from stage_locations(GAIAN_RELOCATION_SOURCE, document, path, stage, kinds)
+        if 'point' not in kinds:
+            continue
+        yield from stage_tile_locations(GAIAN_RELOCATION_SOURCE, path, stage, 'scoped_tiles', columns)
+        if target := checkpoint_actions.get(stage['id']):
+            action_index, label = target
+            input_index, action = inputs[action_index]
+            metadata = stage_metadata(GAIAN_RELOCATION_SOURCE, path, stage)
+            if action_index == 1865:
+                # The stage frame records the map after confirmation.
+                metadata.pop('viewport_sha256')
+            yield dict(metadata, pointer=pointer(('original_inputs', input_index, 'point')), kind='point',
+                       space=VIEWPORT_SPACE, label=label, point=action['point'],
+                       viewport_size=document['coordinates']['viewport_size'])
