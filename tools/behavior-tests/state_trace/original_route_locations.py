@@ -1142,6 +1142,13 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
             transitions = {link['index']: link for link in document.get('transition_inputs', ())}
             research = document.get('audit', {}).get('research', {})
             seam = document.get('audit', {}).get('seam_input', {})
+            extension = document.get('audit', {}).get('same_year_extension')
+            sidecar_inputs = {}
+            if extension:
+                from state_trace.habitation_dome_availability import original_locations as extension_locations
+
+                sidecar_inputs = {r['original_action_index']: r for r in extension_locations(directory, ('point',))
+                                  if r.get('original_action_index') in extension['original_input_indices']}
             for index, action in enumerate(document['original_inputs']):
                 if 'point' not in action:
                     continue
@@ -1173,6 +1180,13 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                     metadata = stage_metadata(source, stage_path, stage)
                     if action['action'] == 'secondary-click' and (prior := stage.get('secondary_source')):
                         metadata['viewport_sha256'] = prior['source_frame_sha256']
+                if related := sidecar_inputs.get(action['index']):
+                    if (related['point'], related['source_receipt_sha256']) != (action['point'], extension['source']['sha256']):
+                        raise ValueError('Original input differs from its verified same-year sidecar')
+                    metadata.update(viewport_sha256=related['viewport_sha256'],
+                                    source_receipt_sha256=related['source_receipt_sha256'],
+                                    related_input={k: related[k] for k in ('source', 'case', 'pointer')})
+                    label = related['label']
                 if 'native_year' in action:
                     metadata['native_year'] = action['native_year']
                 yield dict(metadata, pointer=pointer(('original_inputs', index, 'point')),

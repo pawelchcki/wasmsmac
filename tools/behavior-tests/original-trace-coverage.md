@@ -6231,6 +6231,14 @@ Space Elevator notice in this separate original world. The native save
 path remains private and the earlier saves stay byte-exact.
 [Original Oak onward milestones](state_trace/oak-production-milestones.md)
 
+The original MY3171–3181 campaign verifies construction and persistence
+of the Hive Space Elevator at its headquarters [14,60]. It preserves the
+actual market stake increase from 1,033 to 1,072 and all seven factions
+across eleven settled maps. Forty-seven chronological input points include
+the five measured same-year availability actions and the previous save
+confirmation. The primary game verifies its 109th scheduled save.
+[Original MY3171–3181 campaign](state_trace/post-retirement-t1080.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
