@@ -4724,6 +4724,12 @@ refusal control, with all other measured campaign state matching.
 [Original Hive loan and first repayment](state_trace/ai-hive-loan-followup-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-loan-followup.json)
 
+Separate local opening-movie pilots used traditional 32-bit Wine 11.20 at
+16-bit and 24-bit Xvfb display depths with DirectDraw enabled. The original
+located the installed opening movie and Wine displayed Program Error in both
+pilots. The movie viewport and playback controls remain unverified.
+[Opening lookup and Wine fault](ui/opening-movie-request.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

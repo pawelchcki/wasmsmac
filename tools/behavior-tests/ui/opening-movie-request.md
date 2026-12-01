@@ -8,11 +8,6 @@ same thread. Movie opening, frame bounds, playback, audio and skip remain
 unverified. The diagnostic publishes event order and the relative asset path.
 Raw logs, clocks and native addresses stay in private capture storage.
 
-Separate local pilots used traditional 32-bit Wine 11.20 at both 16-bit and
-24-bit Xvfb display depths with DirectDraw enabled. The original located the
-same installed opening movie and Wine displayed Program Error in each pilot.
-The movie viewport and playback controls remain unverified in this runtime.
-
 With the movie disabled, the original reaches its title menu with Start
 Game selected and no matching file lookup before the measured checkpoint.
 The seven title controls include measured glyph bounds in 1024×768 viewport
