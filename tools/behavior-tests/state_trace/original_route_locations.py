@@ -304,6 +304,11 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
         1948: ('campaign-my2751-frontier-defense-before-turn', 'Turn Complete'),
         1950: ('campaign-my2752-frontier-defense-completion', 'Zoom to Base Control'),
         1951: ('campaign-my2752-frontier-defense-completion', 'OK'),
+        1961: ('campaign-my2755-yang-second-pact-termination', 'OK'),
+        1962: ('campaign-my2755-yang-second-pact-acknowledged', 'OK'),
+        1976: ('campaign-my2761-third-solar-flare-announcement', 'OK'),
+        1978: ('campaign-my2761-superstring-theory-breakthrough', 'OK'),
+        1979: ('campaign-my2761-superstring-theory-research-chooser', 'Pre-Sentient Algorithms'),
     }
     for path in sorted((directory / FOLLOW_ON_DIRECTORY).glob('*.json')):
         source = path.relative_to(directory)
@@ -331,6 +336,9 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
             if 'point' in kinds:
                 if camera := stage.get('native_camera'):
                     yield from camera_points(camera, (*stage_path, 'native_camera'), metadata)
+                for position, tile in enumerate(stage.get('pact_tiles', ())):
+                    yield dict(metadata, pointer=pointer((*stage_path, 'pact_tiles', position)), kind='point',
+                               space=MAP_TILE, label='Pact relocation tile', fields=[1, 2], point=tile[1:3])
                 for field, label in (('road_target', 'Road target'), ('solar_target', 'Solar Collector target')):
                     if field in stage:
                         yield dict(metadata, pointer=pointer((*stage_path, field)), fields=[1, 2],
