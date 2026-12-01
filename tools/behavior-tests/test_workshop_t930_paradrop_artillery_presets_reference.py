@@ -1,10 +1,11 @@
 """Check the TRACE930 original Workshop preset and Shard Battery evidence."""
 
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
 from compare import read_json, validate_observations
-from original_locations import MAP_TILE, UNSPECIFIED, VIEWPORT_SPACE, element_metadata, walk_geometry
+from original_locations import MAP_TILE, UNSPECIFIED, VIEWPORT_SPACE, element_metadata, locations, walk_geometry
 
 ROOT = Path(__file__).resolve().parent / 'state_trace'
 SLUG = 'workshop-t930-paradrop-artillery-presets'
@@ -140,6 +141,26 @@ class WorkshopT930ParadropArtilleryTests(unittest.TestCase):
         self.assertTrue(any(kind == 'point' and point == 'birth' and space == MAP_TILE and value == [4, 38]
                             for kind, _, _, point, space, value in records))
         self.assertEqual(controls(self.trace['battery-action'])['action-row-1']['bounds'], [140, 21, 418, 41])
+
+    def test_all_pointer_inputs_resolve_to_their_measured_controls(self):
+        source = ROOT / f'observations/smacx-gog-2.0-{SLUG}.json'
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'state_trace' / 'observations' / source.name
+            path.parent.mkdir(parents=True)
+            path.symlink_to(source)
+            clicks = [row for row in locations(Path(tmp), ('point',)) if row['pointer'].endswith('/click_viewport_point')]
+
+        self.assertEqual(len(clicks), 22)
+        expected = []
+        for stage in self.output['trace']:
+            action = stage.get('input', {})
+            if 'click_viewport_point' not in action:
+                continue
+            control, point = action['control'], action['click_viewport_point']
+            left, top, right, bottom = controls(stage)[control]['bounds']
+            self.assertTrue(left <= point[0] < right and top <= point[1] < bottom)
+            expected.append((stage['id'], control, point, VIEWPORT_SPACE))
+        self.assertEqual([(row['checkpoint'], row['label'], row['point'], row['space']) for row in clicks], expected)
 
 
 if __name__ == '__main__':

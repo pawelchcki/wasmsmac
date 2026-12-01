@@ -5840,6 +5840,14 @@ unchanged. The trace retains all eight original pointer inputs and both
 native and viewport locations for the new unit.
 [Fresh Photon Evasive birth and movement](state_trace/workshop-t920-photon-hovertank-production-contract.md)
 
+Fresh Turn 930 originals confirm the 11 available Infantry abilities
+and reproduce the Paradrop preset's technology refusal. A genuine
+Artillery preset creates a Shard Battery, and the original full
+368-credit Hurry produces it at Resplendent Oak after two Hive notices.
+The first-use tutorial and active Long Range Fire row are measured.
+Both original runs retain the same 22 click locations.
+[Fresh Paradrop and Shard Battery presets](state_trace/workshop-t930-paradrop-artillery-presets-contract.md)
+
 Two fresh Turn 930 originals separately move the pointer over Yang's
 contact and click it. The original hover highlights the row. The click
 leaves the list open and call fields at zero across 17 samples per
