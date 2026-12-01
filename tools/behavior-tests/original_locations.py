@@ -75,10 +75,12 @@ MEASURED_FIELDS = {
 SPACE_FIELDS = ('coordinate_space', 'bounds_space', 'pixel_space', 'space')
 TILE_FIELDS = {
     'base_tile', 'bloom_tile', 'facility_location', 'hive_scout_tile', 'native_encounter_xy', 'native_tile',
-    'scout_tile', 'shore_tile', 'target_tile', 'target_tile_xy', 'tile', 'tile_xy', 'top_left_tile_xy', 'xy',
+    'painted_tile', 'scout_tile', 'shore_tile', 'target_tile', 'target_tile_xy', 'tile', 'tile_xy',
+    'top_left_tile_xy', 'xy',
 }
 ACTOR_GROUPS = {'bases': 'base', 'units': 'unit'}
 TILE_TABLES = {'tiles', 'changed_tiles_before', 'changed_tiles_after'}
+NATIVE_TILE_GROUPS = {'tiles', 'local_tiles'}
 TILE_POINT_LISTS = {
     ('events', 'tiles'), ('initial_tile_census', 'mineral_sites_xy'),
     ('maps_shared', 'gaia'), ('maps_shared', 'hive'), ('shared_tiles', 'gaia'), ('shared_tiles', 'hive'),
@@ -213,11 +215,16 @@ def walk_geometry(node, kinds, path=(), space=UNSPECIFIED, label=None, checkpoin
             checkpoint = node['checkpoint']
         recorded_points = 'point' in kinds and not any(part in ('action', 'input', 'fixture') for part in path)
         slotted_actor = len(path) >= 2 and path[-2] in ACTOR_GROUPS and 'owner' in node
-        native_tile = len(path) >= 2 and path[-2] == 'tiles' and type(node.get('address_offset_bytes')) is int
-        if recorded_points and (slotted_actor or native_tile):
+        native_tile = (len(path) >= 2 and path[-2] in NATIVE_TILE_GROUPS
+                       and type(node.get('address_offset_bytes')) is int)
+        worked_tile = len(path) >= 2 and path[-2] == 'worked_tiles' and type(node.get('bit')) is int
+        if recorded_points and (slotted_actor or native_tile or worked_tile):
             point = [node.get('x'), node.get('y')]
             if all(type(coordinate) is int and coordinate >= 0 for coordinate in point):
-                point_label = f'Tile ({point[0]},{point[1]})' if native_tile else label
+                point_label = label
+                if native_tile or worked_tile:
+                    tile_name = 'Worked tile' if worked_tile else 'Tile'
+                    point_label = f'{tile_name} ({point[0]},{point[1]})'
                 yield 'point', path, point_label, checkpoint, MAP_TILE, point
         section = path[-2] if len(path) >= 2 and type(parent_key) is int else parent_key
         measured = MEASURED_FIELDS.get(section, ())
@@ -362,11 +369,10 @@ def locations(directory, kinds=('rectangle',)):
                     if kind == 'point' and space == MAP_TILE and len(path) >= 2:
                         if actor := actor_details(output, path):
                             entry['actor'] = actor
-                        if type(path[-1]) is int and path[-2] in TILE_TABLES:
-                            columns = tile_coordinate_columns(at_path(output, path[:-2]))
-                            if columns is not None:
-                                entry['fields'] = columns
-                        elif path[-2] in ACTOR_GROUPS or path[-2] == 'tiles':
+                        if (type(path[-1]) is int and path[-2] in TILE_TABLES
+                                and (columns := tile_coordinate_columns(at_path(output, path[:-2]))) is not None):
+                            entry['fields'] = columns
+                        elif path[-2] in ACTOR_GROUPS or path[-2] in NATIVE_TILE_GROUPS or path[-2] == 'worked_tiles':
                             entry['fields'] = ['x', 'y']
                     yield entry
 

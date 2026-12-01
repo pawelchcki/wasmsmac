@@ -4730,6 +4730,47 @@ located the installed opening movie and Wine displayed Program Error in both
 pilots. The movie viewport and playback controls remain unverified.
 [Opening lookup and Wine fault](ui/opening-movie-request.md)
 
+The original armored Sea Former adds 26 checkpoints. The original shows
+Terraform UP but refuses the sea-going unit at (21,67). Terraform DOWN
+quotes 36 of the available 42 credits. Cancel preserves the state, and
+paying starts the order. The original completes the work in MY2113 and
+deepens both the work site and the occupied Gaia’s Landing tile. The
+city retains its owner, coordinates and production project.
+[Original Sea Former height actions](ui/design-workshop-sea-floor.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-sea-floor.json)
+
+The original Hive research quote adds 29 checkpoints over three paths.
+Paying transfers 100 energy credits and gives the Gaians Doctrine
+Loyalty. A funded refusal preserves the original balances. With the
+original 11-credit treasury, the Hive names the 100-credit minimum and
+offers no Pay choice. The three routes retain the Treaty.
+[Original Hive research sale](state_trace/ai-hive-research-sale-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-research-sale.json)
+
+The original Human Genome Project completion adds 20 checkpoints. The
+declared Scenario Editor stock of 179 minerals reaches completion on
+the ordinary MY2170 turn. The original displays the Datalinks card,
+the map announcement and a Secret Project Reports row that points to
+Bunker 118. The trace measures the orange locator pulse and the city’s
+next production choice.
+[Original Human Genome Project completion](ui/classic-secret-project-completion-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-secret-project-completion-viewport.json)
+
+The original Classic Artifact Voice comparison adds 19 checkpoints. The
+award and the following acknowledgment produce a signal with Voice on.
+The muted path records silence, and its original Main switch shows Off
+after the last audio channel is disabled and Preferences is reopened.
+The link confirmation and sampled map windows are silent in both paths.
+The trace measures the audio controls, awards and next unit proposal.
+[Original Artifact award Voice settings](ui/classic-artifact-voice.md) ·
+[Original observations](ui/observations/smac-gog-classic-artifact-voice.json)
+
+The location index now includes native local survey tiles, assigned
+worker tiles and coordinates painted in a unit’s map readout. These
+map points retain their source paths and original coordinate space.
+[Location index](original_locations.py) ·
+[Location regression checks](test_original_locations.py)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

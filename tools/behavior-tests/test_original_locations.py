@@ -9,6 +9,18 @@ from original_locations import actor_details, element_metadata, json_pointer, lo
 
 
 class OriginalLocationsTests(unittest.TestCase):
+    def test_native_local_tiles_worked_tiles_and_painted_readouts_are_locatable(self):
+        case = 'workshop-armored-sea-former-height-refusal-and-lower'
+        entries = [row for row in locations(ROOT, ('point',))
+                   if row['case'] == case or row['source'].endswith(('ai-recreation-commons.json', 'copter-recovery.json'))]
+        local = next(row for row in entries if row['case'] == case and row['pointer'].endswith('/local_tiles/0'))
+        self.assertEqual((local['space'], local['point'], local['fields']), (MAP_TILE, [21, 65], ['x', 'y']))
+        worker = next(row for row in entries if row['pointer'].endswith('/worked_tiles/0'))
+        self.assertEqual((worker['space'], worker['point'], worker['fields']), (MAP_TILE, [12, 8], ['x', 'y']))
+        visible = next(row for row in entries if row['pointer'].endswith('/readouts/painted_tile'))
+        self.assertEqual((visible['space'], visible['point']), (MAP_TILE, [21, 67]))
+        self.assertNotIn('viewport_size', visible)
+
     def test_named_geometry_keeps_local_and_native_spaces_and_excludes_world_arrays(self):
         data = {'space': VIEWPORT_SPACE, 'action': {'id': 'open'}, 'locations': {
             'panel/part~ink': {'label': 'OK', 'bounds': [1, 2, 4, 6], 'glyph_bounds': [2, 3, 4, 5],
