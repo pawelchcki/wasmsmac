@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "name": "Original Fusion acquisition and automated production retrofit",
+  "cases": [
+    {
+      "id": "workshop-fusion-acquisition-decline-production",
+      "algorithm": "reference.workshop_fusion_acquisition.v1",
+      "input": {"seed": 1, "starting_technologies": ["Algor", "Super"], "faction_research_bonus_per_base": 12,
+                "home_tile": [19, 67], "original_prototype": 64, "production_decision": "no"}
+    },
+    {
+      "id": "workshop-fusion-acquisition-accept-production",
+      "algorithm": "reference.workshop_fusion_acquisition.v1",
+      "input": {"seed": 1, "starting_technologies": ["Algor", "Super"], "faction_research_bonus_per_base": 12,
+                "home_tile": [19, 67], "original_prototype": 64, "production_decision": "yes"}
+    }
+  ]
+}
