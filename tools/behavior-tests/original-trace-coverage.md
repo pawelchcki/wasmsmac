@@ -5013,6 +5013,15 @@ six rival accounts match the earlier same-source controls.
 [Original Police State threshold](ui/crossfire-upheaval-threshold.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-crossfire-upheaval-threshold.json)
 
+Two matched original Eudaimonic Future Society branches add 18 checkpoints.
+Drafting the model raises measured energy and labs before commitment.
+Cancel restores the default projections. Paying 40 credits activates the
+model in MY2102. Gross energy and labs remain at 3 and 2, respectively.
+The declined control settles at 2 and 1, with the same research target.
+All original rival and actor locations are observed.
+[Original Eudaimonic policy](ui/crossfire-eudaimonic-policy.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-eudaimonic-policy.json)
+
 ## Consecutive original campaign
 
 The recorded original Alien Crossfire campaign covers 71 settled mission
@@ -5056,6 +5065,16 @@ The separate campaign catalogue includes the actor tiles, changed visibility
 coordinates, painted controls and their selection state.
 [Original Lal barter and Treaty](state_trace/lal-barter-original-campaign.md) ·
 [Original observations](state_trace/lal-barter-campaign-observations/citizen-gaian-lal-barter.json)
+
+Fourteen one-campaign checkpoints follow original Rover Probe Team design,
+selection, Hurry, actual production and ordinary movement. In MY2351 the
+actual payment reduces reserves from 508 to 86 and stores 48 minerals. In
+MY2352 the new native unit appears at Gaia’s Landing and moves west from
+(19,67) to (17,67). The earlier occupant of runtime slot 48 is a neutral
+Mind Worm. The location catalogue retains the original owner, prototype,
+measured paint and selected production card at each checkpoint.
+[Original Rover Probe Team campaign](state_trace/workshop-probe-original-campaign.md) ·
+[Original observations](state_trace/workshop-probe-campaign-observations/citizen-gaian-workshop-probe.json)
 
 ## Other gameplay and presentation domains
 

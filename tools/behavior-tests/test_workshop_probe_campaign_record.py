@@ -1,8 +1,10 @@
+from collections import Counter
 import copy
 from pathlib import Path
 import unittest
 
 from state_trace import workshop_probe_campaign_record as record
+from state_trace.original_route_locations import workshop_probe_campaign_locations
 
 
 OBSERVATION = (Path(__file__).parent / 'state_trace' / 'workshop-probe-campaign-observations'
@@ -94,6 +96,47 @@ class WorkshopProbeCampaignRecordTest(unittest.TestCase):
     def test_original_move_action(self):
         self.observation['actions'][-1]['key'] = 'KP_Right'
         self.reject('Workshop route input location')
+
+
+class WorkshopProbeLocationTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        root = Path(__file__).parent
+        cls.document = record.read(OBSERVATION)
+        cls.rows = list(workshop_probe_campaign_locations(root, ('point', 'rectangle')))
+
+    def resolve(self, pointer):
+        value = self.document
+        for token in pointer[1:].split('/'):
+            value = value[int(token)] if isinstance(value, list) else value[token]
+        return value
+
+    def test_locations_resolve_to_the_original_checkpoint(self):
+        self.assertEqual(Counter(row['kind'] for row in self.rows), {'point': 798, 'rectangle': 32})
+        self.assertEqual(len({(r['checkpoint_pointer'], r['pointer']) for r in self.rows}), 830)
+        for row in self.rows:
+            stage = self.resolve(row['checkpoint_pointer'])
+            value = self.resolve(row['pointer'])
+            self.assertEqual((row['checkpoint'], row['viewport_sha256']), (stage['id'], stage['source']['frame_sha256']))
+            self.assertNotIn('repeat', row)
+            if row['kind'] == 'rectangle':
+                self.assertEqual((row['bounds'], row['viewport_size']), (value, [1024, 768]))
+            else:
+                self.assertEqual(row['point'], value)
+                self.assertNotIn('viewport_size', row)
+
+    def test_rover_slot_ownership_and_selection_change_follow_original_observation(self):
+        tracked = {r['checkpoint']: r for r in self.rows if r.get('actor', {}).get('kind') == 'unit'
+                   and r['actor']['native_slot'] == 48}
+        self.assertEqual(tracked['return-to-map']['actor']['owner_slot'], 0)
+        self.assertEqual(tracked['completed-production']['actor']['owner_slot'], 1)
+        self.assertEqual(tracked['completed-production']['point'], [19, 67])
+        self.assertEqual(tracked['first-movement']['point'], [17, 67])
+        self.assertEqual(tracked['first-movement']['label'], 'Rover Probe Team')
+        cards = [r for r in self.rows if r['label'] == 'ROVER PROBE TEAM' and 'element_state' in r]
+        self.assertEqual([(r['checkpoint'], r['bounds'], r['element_state']['selected']) for r in cards],
+                         [('production-picker', [311, 177, 443, 282], False),
+                          ('production-highlight', [311, 177, 443, 282], True)])
 
 
 if __name__ == '__main__':

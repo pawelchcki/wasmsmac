@@ -4,7 +4,7 @@ from pathlib import Path
 import unittest
 
 from state_trace import lal_barter_campaign_record as record
-from state_trace.lal_barter_campaign_locations import lal_barter_campaign_locations
+from state_trace.original_route_locations import lal_barter_campaign_locations
 
 
 OBSERVATION = (Path(__file__).parent / 'state_trace' / 'lal-barter-campaign-observations'
