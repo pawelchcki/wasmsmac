@@ -39,7 +39,8 @@ class StockFactionGeometryTests(unittest.TestCase):
         native = {'items': ['one', 'two', 'three', 'four', 'five', 'six', 'seven'], 'selected': 1, 'random': False}
         observer = Mock()
         observer.region.side_effect = ['CHOOSE YOUR FACTIONS', *pilot.FOOTERS, 'ONE', 'TWO', *['AMBIGUOUS'] * 5]
-        with patch.object(pilot, 'tight_bounds', return_value=[10, 20, 30, 40]):
+        with (patch.object(pilot, 'tight_bounds', return_value=[10, 20, 30, 40]),
+              patch.object(pilot, 'roster_name_bounds', return_value=[342, 141, 400, 155])):
             result = pilot.read_screen(observer, Pixels(set(), pilot.BLACK), native)
         self.assertEqual(result['unresolved_roster_label_slots'], [2, 3, 4, 5, 6])
         self.assertFalse(result['faction_panel_outline_observed'])
@@ -53,14 +54,14 @@ class RecordedStockFactionGeometryTests(unittest.TestCase):
         source = (Path(__file__).parent / 'ui/observations' /
                   'smacx-gog-2.0-crossfire-stock-faction-geometry.json')
         self.assertEqual(sha256(source.read_bytes()).hexdigest(),
-                         'c59997ace51e177ce841691e233dfb090504758462423bb6334a87a30666c16e')
+                         '214d958a46700d38a299cd8b9370b7c935e930a67dc9779c8fa6055f9d0f4675')
         archive = read_json(source)
         self.assertEqual((archive['repeat'], archive['reference']['executable_sha256']), (2, EXECUTABLE_SHA256))
         output, = validate_observations(archive, read_json(pilot.CASES)).values()
         first, second = output['trace']
         self.assertEqual(first['native_roster']['items'], second['native_roster']['items'])
         self.assertEqual([p['native_roster']['selected'] for p in (first, second)], [0, 1])
-        self.assertEqual([p['unresolved_roster_label_slots'] for p in (first, second)], [[0, 2, 3, 4, 5, 6]] * 2)
+        self.assertEqual([p['unresolved_roster_label_slots'] for p in (first, second)], [[], []])
         with TemporaryDirectory() as work:
             root = Path(work)
             path = root / 'ui/observations' / source.name
@@ -72,7 +73,16 @@ class RecordedStockFactionGeometryTests(unittest.TestCase):
                          [(p['id'], p['original_click']['control'], p['original_click']['point']) for p in output['route']])
         self.assertTrue(all(r['space'] == VIEWPORT_SPACE and r['viewport_size'] == [1024, 768] for r in indexed))
         paint = [r for r in indexed if r['kind'] == 'rectangle']
-        self.assertEqual(len(paint), 12)
+        self.assertEqual(len(paint), 24)
+        roster_bounds = [[342, 141, 555, 155], [343, 160, 448, 172], [342, 179, 457, 191],
+                         [342, 198, 454, 212], [342, 217, 464, 229], [343, 236, 478, 248], [343, 255, 466, 269]]
+        for frame in (first, second):
+            indexed_names = [r for r in frame['locations']['elements'] if r['id'].startswith('roster-')]
+            self.assertEqual([r['bounds'] for r in indexed_names], roster_bounds)
+            self.assertEqual([r['label'] for r in indexed_names],
+                             [name.partition('|')[0].upper() for name in frame['native_roster']['items']])
+            self.assertEqual([i for i, row in enumerate(indexed_names) if row['selected']],
+                             [frame['native_roster']['selected']])
         pirates = [r for r in paint if r['label'] == 'NAUTILUS PIRATES']
         self.assertEqual([r['bounds'] for r in pirates], [[343, 160, 448, 172]] * 2)
         self.assertEqual([p['selected'] for point in (first, second) for p in point['locations']['elements']

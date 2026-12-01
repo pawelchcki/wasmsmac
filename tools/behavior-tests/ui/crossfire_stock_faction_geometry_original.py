@@ -3,6 +3,7 @@
 
 import argparse
 import hashlib
+from itertools import pairwise
 from pathlib import Path
 import sys
 import tempfile
@@ -45,6 +46,38 @@ def black_ink(pixel):
     return pixel == BLACK
 
 
+def roster_name_band(index):
+    center = 147 + 19 * index
+    return 342, center - 7, 600, center + 8
+
+
+def roster_name_bounds(image, band):
+    left, top, right, bottom = band
+    pixel = image.load()
+    if (any(black_ink(pixel[left - 1, y]) for y in range(top, bottom - 1))
+            or any(black_ink(pixel[right - 1, y]) for y in range(top, bottom))
+            or any(black_ink(pixel[x, top]) for x in range(left, right))):
+        raise VisionError('stock name has no clear horizontal or upper separation')
+    # The next row is either clear or the uninterrupted original checkerboard rail.
+    lower_count = sum(black_ink(pixel[x, bottom]) for x in range(left, right))
+    if lower_count not in (0, right - left):
+        raise VisionError('stock roster name meets an ambiguous lower edge')
+    return spatial.measure_bounds(image, band, black_ink)
+
+
+def second_word_initial(image, band):
+    left, top, right, bottom = band
+    pixel = image.load()
+    columns = [x for x in range(left, right) if any(black_ink(pixel[x, y]) for y in range(top, bottom))]
+    try:
+        start = next(second for first, second in pairwise(columns) if second - first > 6)
+        end = next(first + 1 for first, second in pairwise(columns) if first >= start and second - first > 1)
+    except StopIteration as error:
+        raise VisionError('stock roster word has no separable initial glyph') from error
+    return tuple((x - start, y - top) for x in range(start, end) for y in range(top, bottom)
+                 if black_ink(pixel[x, y]))
+
+
 def read_screen(observer, image, roster):
     if image.size != SIZE:
         raise VisionError('wrong physical Crossfire viewport')
@@ -80,21 +113,24 @@ def read_screen(observer, image, roster):
     else:
         panel = None
 
-    # The existing Crossfire slot input is x550 at y147 + 19*i.
-    # This search only identifies glyphs that the original OCR and native roster agree on.
+    cybernetic_initial = None
     for index, item in enumerate(roster['items']):
         name, _, _ = item.partition('|')
-        y = 147 + 19 * index
-        # The roster uses a separate right-hand epithet and a left edge.
-        # Read the actual name within that band, with margins required on
-        # all four sides before publishing its glyph bounds.
-        region = (341, y - 7, 625, y + 8)
+        expected = normalize(name)
+        band = roster_name_band(index)
         try:
-            label = observer.region(image, region, black=True)
-            expected = normalize(name)
+            label = observer.region(image, band, black=True)
             if label != expected:
-                raise VisionError('slot label paint does not match the same native roster item')
-            bounds = tight_bounds(image, region, black_ink)
+                # OCR reads the original Caretakers C as G. Verify the actual
+                # initial against the same font on the independently read row.
+                if (expected, label) != ('MANIFOLD CARETAKERS', 'MANIFOLD GARETAKERS') or not cybernetic_initial:
+                    raise VisionError('slot label paint does not match the same native roster item')
+                if second_word_initial(image, band) != cybernetic_initial:
+                    raise VisionError('Caretakers initial differs from the original Cybernetic C')
+                label = expected
+            bounds = roster_name_bounds(image, band)
+            if label == 'THE CYBERNETIC CONSCIOUSNESS':
+                cybernetic_initial = second_word_initial(image, band)
         except VisionError:
             unresolved.append(index)
             continue

@@ -570,10 +570,10 @@ Gaian identity editor highlights Deirdre, and Escape restores the roster.
 [Original observations](ui/observations/smac-gog-classic-faction-identity-locations.json)
 
 The original stock Alien Crossfire faction picker records five physical
-setup clicks and two native focus states. The heading and four footer
-labels have original glyph bounds in both. The Nautilus Pirates label
-retains its bounds while native selection moves from the Cybernetic
-Consciousness to the Pirates. The other six label positions remain open.
+setup clicks and two native focus states. The heading, four footer
+labels and all seven native faction names have measured glyph bounds in
+both. The original name positions hold as native selection moves from
+the Cybernetic Consciousness to the Nautilus Pirates.
 [Crossfire stock faction contract](ui/crossfire-stock-faction-geometry.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-crossfire-stock-faction-geometry.json)
 
