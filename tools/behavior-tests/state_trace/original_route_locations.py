@@ -452,10 +452,11 @@ def city_facility_locations(city, path, metadata, indexed_facilities=()):
 
 
 def historical_hercules_locations(source, document, kinds):
-    audit = document.get('audit', {}).get('hercules')
-    if not audit:
+    audit = document.get('audit', {}).get('hercules', {})
+    notices = audit.get('notices')
+    if not notices:
         return
-    notice = audit['notices'][0]
+    notice = notices[0]
     path = ('audit', 'hercules', 'notices', 0)
     checkpoint = notice['all_seven_world']['name'].removesuffix('.private.json')
     viewport = document['coordinates']['viewport_size']
@@ -749,6 +750,23 @@ def population_boundary_locations(source, document, stage_lookup):
                    actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['runtime_id']})
 
 
+def theory_queue_locations(source, document, stage_lookup):
+    theory = document.get('audit', {}).get('theory_of_everything')
+    if not theory:
+        return
+    name = theory['readings'][0]['status']['named_queue_site']
+    for i, sample in enumerate(theory['ordinary_native_site_queue']):
+        path, stage = stage_lookup[f"MY{2100 + sample['native_turn']}"]
+        metadata = stage_metadata(source, path, stage)
+        city = sample['queue']
+        yield dict(metadata, pointer=pointer(('audit', 'theory_of_everything', 'ordinary_native_site_queue',
+                                              i, 'queue', 'tile')),
+                   kind='point', space=MAP_TILE, label=name, point=city['tile'], city_name=name,
+                   production_project=city['project'], production_minerals=city['minerals'],
+                   source_receipt_sha256=theory['source_sha256'],
+                   actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['base_slot']})
+
+
 def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
     inputs = {
         1459: ('optical-computers-award', 'OK'),
@@ -994,8 +1012,9 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                             indexed_facilities.add((location['actor']['native_slot'], facility_id))
                         yield location
                 if project := stage.get('named_project_readback'):
-                    yield from named_project_locations(
-                        project, stage_path, dict(metadata, source_receipt_sha256=stage['source']['named-project_sha256']))
+                    sources = stage['source']
+                    receipt = (sources.get('theory_of_everything_sha256') or sources['named-project_sha256'])
+                    yield from named_project_locations(project, stage_path, dict(metadata, source_receipt_sha256=receipt))
                 for position, city in enumerate(stage.get('original_city_names', ())):
                     yield dict(metadata, pointer=pointer((*stage_path, 'original_city_names', position, 'tile')),
                                kind='point', space=MAP_TILE, label=city['original_name'], point=city['tile'],
@@ -1035,15 +1054,21 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                                        kind='point', space=MAP_TILE, label='Stored city intake', point=city['tile'],
                                        intake=city['intake'], actor={'kind': 'base', 'owner_slot': city['owner'],
                                                                     'native_slot': city['slot']})
-                hail = stage['source'].get('hail_audit_sha256')
-                tile_kind = 'Observed Solar Collector loss' if hail else 'Deployment tile'
-                for field, label in (('expansion_tiles', 'Colony route tile'), ('scoped_tiles', tile_kind)):
+                scoped_metadata = dict(metadata)
+                tile_label = 'Deployment tile'
+                for receipt_key, label in (('hail_audit_sha256', 'Observed Solar Collector loss'),
+                                           ('hercules_audit_sha256', 'Observed perihelion tile')):
+                    if receipt := stage['source'].get(receipt_key):
+                        scoped_metadata['source_receipt_sha256'] = receipt
+                        tile_label = label
+                        break
+                for field, label in (('expansion_tiles', 'Colony route tile'), ('scoped_tiles', tile_label)):
+                    tile_metadata = scoped_metadata if field == 'scoped_tiles' else metadata
                     for position, tile in enumerate(stage.get(field, ())):
-                        yield dict(metadata, pointer=pointer((*stage_path, field, position)), kind='point',
+                        yield dict(tile_metadata, pointer=pointer((*stage_path, field, position)), kind='point',
                                    fields=['x', 'y'], space=MAP_TILE, label=label, point=[tile['x'], tile['y']],
                                    visibility_mask=tile['visibility_mask'], occupant_slot=tile['occupant_slot'],
-                                   territory_owner_slot=tile['territory_owner_slot'],
-                                   **({'source_receipt_sha256': hail} if hail and field == 'scoped_tiles' else {}))
+                                   territory_owner_slot=tile['territory_owner_slot'])
                 for position, tile in enumerate(stage.get('pact_tiles', ())):
                     yield dict(metadata, pointer=pointer((*stage_path, 'pact_tiles', position)), kind='point',
                                space=MAP_TILE, label='Pact relocation tile', fields=[1, 2], point=tile[1:3])
@@ -1057,6 +1082,7 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
             yield from hive_census_locations(source, document, stage_lookup)
             yield from survey_pod_facility_locations(source, document, stage_lookup)
             yield from population_boundary_locations(source, document, stage_lookup)
+            yield from theory_queue_locations(source, document, stage_lookup)
             yield from keyboard_movement_locations(source, document, stage_lookup)
             yield from worked_city_locations(source, document, stage_lookup)
             yield from original_city_phase_locations(source, document, stage_lookup)

@@ -5976,6 +5976,16 @@ same 48,758 Hive credits at both endpoints. The final save holds 40 cities
 and 1,310 units across all seven native faction slots.
 [Turn 1040 campaign](state_trace/post-retirement-t1040.md)
 
+The Turn 1040 through Turn 1050 campaign preserves 52 checkpoints and
+46 original inputs. Unified Field Theory is awarded in MY3146, and the
+original Super Tensile Solids choice sets target 31. The Hive authorizes
+and completes The Theory of Everything at U.N. Headquarters. Six native
+queue readings preserve the same city site. Other actual observations
+include the first sampled stake of 1,033, the original MY3150 Hercules
+notice and its native-life samples, and the verified 106-save cadence.
+The final map has 40 cities and 1,365 units across all seven native slots.
+[Turn 1050 campaign](state_trace/post-retirement-t1050.md)
+
 The original location index now includes 116 registered Turn 920
 Workshop rectangles, the Hovertank title glyph, and 24 original
 Terraform menu separators. It also exposes the named original city
