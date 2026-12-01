@@ -5407,6 +5407,16 @@ during the final phase.
 [Turn 670 campaign](state_trace/post-retirement-t670.md) ·
 [Solar Flares replays](state_trace/third-solar-flares-replay-contract.md)
 
+The original Turn 680 archive measures the Sunspots communications notice,
+its real acknowledgment, and the separate settled and saved map frames.
+The uninterrupted expansion then records two original Colony Pod moves,
+the naming and founding of Resplendent Oak, and the first subsequent
+human research award and new target. Both cities survive through Turn 690.
+The index includes original native weather and actor boundaries, camera
+and terrain points, the physical stack rows, and actual control inputs.
+[Turn 680 campaign](state_trace/post-retirement-t680.md) ·
+[Turn 690 campaign](state_trace/post-retirement-t690.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

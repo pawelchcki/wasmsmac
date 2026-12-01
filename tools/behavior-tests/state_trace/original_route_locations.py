@@ -310,6 +310,20 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
         1978: ('campaign-my2761-superstring-theory-breakthrough', 'OK'),
         1979: ('campaign-my2761-superstring-theory-research-chooser', 'Pre-Sentient Algorithms'),
         2000: ('campaign-my2770-second-hercules-perihelion-receded', 'OK'),
+        2025: ('campaign-my2781-sunspots-disrupt-communications', 'OK'),
+        2028: ('campaign-my2781-t680-verified-map', 'World Map'),
+        2029: ('campaign-my2781-second-city-route-located', 'Open Children of Earth'),
+        '2030-secondary': ('campaign-my2781-second-city-route-map-return', 'Map context menu'),
+        2031: ('campaign-my2781-second-city-route-context-menu', 'Activate Units Here'),
+        2032: ('campaign-my2781-second-city-route-activation', 'First Colony Pod'),
+        2033: ('campaign-my2781-second-city-route-activation', 'OK'),
+        2035: ('MY2781', 'Turn Complete'),
+        2038: ('MY2782', 'Turn Complete'),
+        2041: ('campaign-my2783-second-city-route-founding-prompt', 'OK'),
+        2042: ('campaign-my2783-second-city-route-founded', 'OK'),
+        2044: ('campaign-my2783-second-city-route-returned-map', 'Turn Complete'),
+        2046: ('campaign-my2784-second-city-route-first-turn-research-breakthrough', 'OK'),
+        2047: ('campaign-my2784-second-city-route-research-chooser', 'Fusion Power'),
     }
     for path in sorted((directory / FOLLOW_ON_DIRECTORY).glob('*.json')):
         source = path.relative_to(directory)
@@ -321,6 +335,11 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
             yield from stage_locations(source, document, stage_path, stage, kinds)
             metadata = stage_metadata(source, stage_path, stage)
             if 'rectangle' in kinds:
+                if map_widget := stage.get('world_map_hit_area'):
+                    yield rectangle(metadata, (*stage_path, 'world_map_hit_area', 'native_hit_area'),
+                                    'World Map hit area', map_widget['native_hit_area'],
+                                    viewport_size=document['coordinates']['viewport_size'],
+                                    geometry_source='original-native-widget')
                 for position, widget in enumerate(stage.get('native_widget_projections', ())):
                     space = widget['coordinate_space']
                     entry = dict(metadata, pointer=pointer((*stage_path, 'native_widget_projections', position, 'bounds')),
@@ -337,6 +356,11 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
             if 'point' in kinds:
                 if camera := stage.get('native_camera'):
                     yield from camera_points(camera, (*stage_path, 'native_camera'), metadata)
+                for position, tile in enumerate(stage.get('expansion_tiles', ())):
+                    yield dict(metadata, pointer=pointer((*stage_path, 'expansion_tiles', position)), kind='point',
+                               fields=['x', 'y'], space=MAP_TILE, label='Colony route tile', point=[tile['x'], tile['y']],
+                               visibility_mask=tile['visibility_mask'], occupant_slot=tile['occupant_slot'],
+                               territory_owner_slot=tile['territory_owner_slot'])
                 for position, tile in enumerate(stage.get('pact_tiles', ())):
                     yield dict(metadata, pointer=pointer((*stage_path, 'pact_tiles', position)), kind='point',
                                space=MAP_TILE, label='Pact relocation tile', fields=[1, 2], point=tile[1:3])
