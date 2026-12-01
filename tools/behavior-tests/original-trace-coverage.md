@@ -5619,6 +5619,13 @@ Fungicidal Fusion Formers birth. The original Hercules notice has its own
 viewport measurement and two transient neutral unit locations.
 [Turn 810 campaign](state_trace/post-retirement-t810.md)
 
+The original Turn 810 through Turn 820 archive records the Aerospace
+Complex catalogue and queue change, Advanced Spaceflight award and
+Silksteel Alloys choice. One original Hive city snapshot retains population
+4 and five specialists. Its derived worker count is unavailable at that
+boundary and the next standard readback recovers it.
+[Turn 820 campaign](state_trace/post-retirement-t820.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
