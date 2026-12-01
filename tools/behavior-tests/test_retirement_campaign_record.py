@@ -1,7 +1,9 @@
 import copy
 from pathlib import Path
+import tempfile
 import unittest
 
+from original_locations import MAP_TILE, VIEWPORT_SPACE, campaign_locations
 from state_trace import retirement_campaign_record as record
 
 
@@ -99,6 +101,26 @@ class RetirementCampaignRecordTest(unittest.TestCase):
     def test_post_retirement_save_hash(self):
         self.observed['source_saves'][-1]['sha256'] = 'a' * 64
         self.reject('Save Game receipts')
+
+    def test_locations_keep_painted_replay_apart_from_live_actor_points(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            source = root / 'state_trace' / OBSERVATION.parent.name
+            source.mkdir(parents=True)
+            (source / OBSERVATION.name).symlink_to(OBSERVATION.resolve())
+            rows = list(campaign_locations(root, ('rectangle', 'point')))
+        replay = [row for row in rows if row['checkpoint'] == 'replay-final']
+        self.assertEqual(len([row for row in replay if '/layers/' in row['pointer']]), 4)
+        self.assertTrue(all(row['space'] == VIEWPORT_SPACE for row in replay))
+        click, = [row for row in replay if row['kind'] == 'point']
+        self.assertEqual(click['point'], [512, 671])
+        returned = [row for row in rows if row['checkpoint'] == 'map-resumed' and row['space'] == MAP_TILE]
+        self.assertEqual(len(returned), 113)
+        self.assertEqual({row['actor']['owner_slot'] for row in returned}, {0, 1, 2, 7})
+        wait, = [row for row in rows if row['checkpoint'] == 'choose-wait'
+                 and row['label'] == 'WAIT, LEMME JUST PLAY A COUPLE MORE TURNS...']
+        self.assertEqual((wait['space'], wait['bounds'], wait['viewport_size'], wait['element_state']),
+                         (VIEWPORT_SPACE, [183, 442, 838, 462], [1024, 768], {'selected': True}))
 
 
 if __name__ == '__main__':

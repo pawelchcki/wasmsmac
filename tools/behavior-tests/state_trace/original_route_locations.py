@@ -15,6 +15,7 @@ WEATHER_SOURCE = Path('state_trace/weather-paradigm-campaign-observations/citize
 SUNSPOT_SOURCE = Path('state_trace/sunspot-campaign-observations/citizen-gaian-sunspot-commlink.json')
 AIR_SOURCE = Path('state_trace/workshop-air-campaign-observations/citizen-gaian-first-air-sortie.json')
 PROMETHEUS_SOURCE = Path('state_trace/prometheus-campaign-observations/citizen-gaian-my2534.json')
+RETIREMENT_SOURCE = Path('state_trace/retirement-campaign-observations/citizen-gaian-my2600.json')
 TRADE_CHECKPOINT = 'barter-confirmed-and-treaty-offered'
 
 
@@ -180,3 +181,42 @@ def prometheus_campaign_locations(directory, kinds=('rectangle',)):
     document = route_document(source, 'provenance')
     for index, stage in enumerate(document['route']):
         yield from stage_locations(PROMETHEUS_SOURCE, document, ('route', index), stage, kinds)
+
+
+def retirement_campaign_locations(directory, kinds=('rectangle',)):
+    source = directory / RETIREMENT_SOURCE
+    if not source.is_file():
+        return
+    document = route_document(source, 'provenance')
+    viewport = document['coordinates']['viewport_size']
+    inputs = {
+        1386: ('warning', 'OK'),
+        1443: ('last-ordinary', 'TURN COMPLETE'),
+        1445: ('retirement', 'OK'),
+        1446: ('score', 'CLOSE'),
+        1447: ('highest-score', 'CLOSE'),
+        1448: ('replay-final', 'CLOSE'),
+        1449: ('game-over-before-choice', 'WAIT, LEMME JUST PLAY A COUPLE MORE TURNS...'),
+        1450: ('choose-wait', 'OK'),
+        1452: ('map-resumed', 'TURN COMPLETE'),
+    }
+    stage_inputs = {}
+    for index, row in enumerate(document['original_inputs']):
+        checkpoint, label = inputs[row['index']]
+        stage_inputs[checkpoint] = (index, row['point'], label)
+    for index, stage in enumerate(document['route']):
+        path = ('route', index)
+        frame_sha = stage['source_sha256'][stage['source_frame']]
+        frame_stage = dict(stage, source={'frame_sha256': frame_sha})
+        available = kinds if stage['world'] is not None else tuple(kind for kind in kinds if kind != 'point')
+        yield from stage_locations(RETIREMENT_SOURCE, document, path, frame_stage, available)
+        metadata = stage_metadata(RETIREMENT_SOURCE, path, frame_stage)
+        if 'rectangle' in kinds:
+            for layer_index, layer in enumerate(stage.get('replay', {}).get('layers', ())):
+                colour = ', '.join(map(str, layer['color']))
+                yield rectangle(metadata, (*path, 'replay', 'layers', layer_index, 'bounds'),
+                                f'Replay RGB {colour}', layer['bounds'], viewport_size=viewport)
+        if 'point' in kinds and (action := stage_inputs.get(stage['id'])):
+            input_index, point, label = action
+            yield dict(metadata, pointer=pointer(('original_inputs', input_index, 'point')),
+                       kind='point', space=VIEWPORT_SPACE, label=label, point=point, viewport_size=viewport)

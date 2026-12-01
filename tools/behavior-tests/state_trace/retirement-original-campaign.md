@@ -26,3 +26,11 @@ The two owner-only seals bind the per-stage evidence to source frame and checkpo
 python3 tools/behavior-tests/state_trace/retirement_campaign_record.py validate tools/behavior-tests/state_trace/retirement-campaign-observations/citizen-gaian-my2600.json
 PYTHONPATH=tools/behavior-tests python3 -m unittest discover -s tools/behavior-tests -p test_retirement_campaign_record.py
 ```
+
+The location catalogue gives viewport bounds for the selected continuation
+row and for each measured color layer of the historical Replay.
+
+```sh
+python3 tools/behavior-tests/original_locations.py --campaigns --case citizen-gaian-my2600 --checkpoint choose-wait --kind all
+python3 tools/behavior-tests/original_locations.py --campaigns --case citizen-gaian-my2600 --checkpoint replay-final --kind all
+```
