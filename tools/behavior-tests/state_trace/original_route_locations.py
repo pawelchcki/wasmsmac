@@ -227,6 +227,11 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
     inputs = {
         1459: ('optical-computers-award', 'OK'),
         1460: ('research-picker', 'Advanced Military Algorithms'),
+        1492: ('gaia-industrial-collapse', 'OK'),
+        1494: ('gaia-colony-pod-support', 'PROCEED'),
+        1495: ('gaia-colony-pod-support', 'OK'),
+        1497: ('gaia-laser-penatrator-support', 'PROCEED'),
+        1498: ('gaia-laser-penatrator-support', 'OK'),
     }
     for path in sorted((directory / FOLLOW_ON_DIRECTORY).glob('*.json')):
         source = path.relative_to(directory)
