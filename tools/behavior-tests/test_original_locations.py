@@ -232,16 +232,17 @@ class OriginalLocationsTests(unittest.TestCase):
 
     def test_original_palette_and_native_window_use_verified_older_spaces(self):
         sources = {
-            'map_reserves_before': ('bounds', VIEWPORT_SPACE),
-            'initial_mineral_income': ('bounds', VIEWPORT_SPACE),
-            'obsolete_banner': ('visible_bounds', VIEWPORT_SPACE),
-            'commlink_window': ('bounds', NATIVE),
+            'map_reserves_before': ('smac-gog-classic-hq-reports', 'bounds', VIEWPORT_SPACE),
+            'initial_mineral_income': ('smac-gog-classic-workshop-laser-production', 'bounds', VIEWPORT_SPACE),
+            'obsolete_banner': ('smac-gog-classic-workshop-laser-obsolete', 'visible_bounds', VIEWPORT_SPACE),
+            'commlink_window': ('smacx-gog-2.0-first-contact', 'bounds', NATIVE),
         }
         rows = [row for row in locations(ROOT)
-                if any(row['pointer'].endswith(f'/{key}/{field}') for key, (field, _) in sources.items())]
+                if any(Path(row['source']).name.startswith(source) and row['pointer'].endswith(f'/{key}/{field}')
+                       for key, (source, field, _) in sources.items())]
         self.assertEqual({row['pointer'].split('/')[-2] for row in rows}, set(sources))
         for row in rows:
-            self.assertEqual(row['space'], sources[row['pointer'].split('/')[-2]][1])
+            self.assertEqual(row['space'], sources[row['pointer'].split('/')[-2]][2])
 
     def test_painted_label_applies_to_control_plate_and_checkpoint_filter(self):
         observed = {'controls': {'turn': {'bounds': [1, 3, 20, 30],
