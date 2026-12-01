@@ -5655,6 +5655,12 @@ location index retains both project slot readbacks, four removed city
 sites, 25 changed contours and all surviving-city intake locations.
 [Turn 840 campaign](state_trace/post-retirement-t840.md)
 
+Two fresh Turn 820 replays retain both original Gaian production
+catalogues and the measured Oak scroll and return. Both Cancel actions
+preserve the existing city queues. The trace retains their 12 observed
+clicks, focus and the measured production cards.
+[Fresh post-Spaceflight catalogues](state_trace/workshop-t820-spaceflight-catalogues-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
