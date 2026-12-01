@@ -5477,6 +5477,13 @@ Theory award and Applied Relativity choice. All seven original faction
 slots and their continuing market state are tracked at measured stages.
 [Turn 720 campaign](state_trace/post-retirement-t720.md)
 
+Two fresh Turn 710 runs match the new Recon Speeder's original
+city-menu activation and its move to (6,38). The actor retains its
+home at Resplendent Oak and shows one move on the original HUD.
+Its native route matches the uninterrupted campaign at the measured
+gameplay checkpoints.
+[Fresh Recon Speeder deployment](state_trace/recon-speeder-deployment-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
