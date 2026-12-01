@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "Original Classic Rover movement after Unity Pod discovery and Gaian turn interruptions",
+  "cases": [
+    {
+      "id": "classic-monolith-rover-next-year-movement-800",
+      "algorithm": "ui.classic_explore_rover_return.v1",
+      "input": {
+        "outcome": "monolith",
+        "rng_seed_before_end_turn": 1,
+        "rover_reselect_point": [432, 206],
+        "viewport": [800, 600]
+      }
+    },
+    {
+      "id": "classic-supplies-rover-next-year-movement-800",
+      "algorithm": "ui.classic_explore_rover_return.v1",
+      "input": {
+        "outcome": "supplies",
+        "rng_seed_before_end_turn": 1,
+        "rover_reselect_point": [432, 206],
+        "viewport": [800, 600]
+      }
+    }
+  ]
+}
