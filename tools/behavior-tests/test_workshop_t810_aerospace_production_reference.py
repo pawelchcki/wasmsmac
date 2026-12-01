@@ -104,6 +104,12 @@ class WorkshopT810AerospaceProductionTests(unittest.TestCase):
     def test_original_physical_card_hover_geometry_and_returned_map_locations(self):
         entries = [row for row in locations(ROOT, ('rectangle', 'point')) if row['case'] == self.case['id']]
         self.assertTrue(entries)
+        expected_clicks = {f'/observations/0/output/trace/{index}/input/click_viewport_point': (
+            self.output['trace'][index]['id'], self.output['trace'][index]['input']['control'],
+            self.output['trace'][index]['input']['click_viewport_point']) for index in range(1, 8)}
+        clicks = [row for row in entries if row['pointer'].endswith('/input/click_viewport_point')]
+        self.assertEqual(len(clicks), 7)
+        self.assertEqual({row['pointer']: (row['checkpoint'], row['label'], row['point']) for row in clicks}, expected_clicks)
         for row in entries:
             self.assertNotEqual(row['space'], UNSPECIFIED, row['pointer'])
             if row['space'] == VIEWPORT_SPACE:

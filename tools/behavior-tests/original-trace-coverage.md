@@ -5626,6 +5626,12 @@ Silksteel Alloys choice. One original Hive city snapshot retains population
 boundary and the next standard readback recovers it.
 [Turn 820 campaign](state_trace/post-retirement-t820.md)
 
+Two fresh Turn 810 replays reproduce the original Workshop footer and
+Cancel route, then choose Aerospace Complex. Seven measured inputs
+retain their original focus, temporary tooltip, queue, native stocks and
+treasury readbacks.
+[Fresh Aerospace Complex production choice](state_trace/workshop-t810-aerospace-production-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
