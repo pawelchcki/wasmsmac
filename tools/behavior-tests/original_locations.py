@@ -147,6 +147,7 @@ WORKSHOP_TRACE_CLICK_CONTRACTS = {
     'reference.workshop_t700_free_upgrade.v1',
     'reference.workshop_t700_paid_upgrade.v1',
     'reference.workshop_t700_needlejet_production.v1',
+    'reference.workshop_t700_needlejet_sortie.v1',
 }
 
 

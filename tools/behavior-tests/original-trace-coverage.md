@@ -5554,6 +5554,13 @@ sites before and during the notice, alongside the original faction research,
 installed projects and next numbered save.
 [Turn 770 campaign](state_trace/post-retirement-t770.md)
 
+Two fresh Turn 700 Workshop replays follow the first Fusion Laser Needlejet
+from production through a short sortie and ordinary home refueling. They
+record both native destinations, the painted fuel and remaining moves, the
+Yes focus transition and actual confirmation. Both replays also preserve the
+Hive research and city queue changes on that same turn.
+[Fresh Fusion Laser Needlejet sortie](state_trace/workshop-t700-needlejet-sortie-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

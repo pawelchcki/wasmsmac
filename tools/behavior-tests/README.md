@@ -37,7 +37,8 @@ The original cityless Workshop, Plasma Probe and TRACE700 Workshop traces
 expose explicit clicks from `trace[*].input.click_viewport_point`. The point
 label is the recorded control ID and the checkpoint is the stage where the
 input was issued. TRACE700 contributes 5 free-refusal, 4 paid-refit and
-12 Laser Needlejet production clicks. Opening Base Locator via Ctrl+B,
+12 Laser Needlejet production clicks plus 3 sortie confirmation clicks.
+Opening Base Locator via Ctrl+B,
 earlier advances without click receipts and other steps without a recorded
 point have no added viewport input location. Existing contract-specific
 pointers retain their own routes and coordinate spaces.

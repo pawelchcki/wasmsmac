@@ -109,6 +109,13 @@ class WorkshopT700NeedlejetSortieTests(unittest.TestCase):
         self.assertIn(('turn-yes-focused', 'OK', (272, 392, 749, 412)), controls)
         for phase, fuel in (('one-east', '23/24'), ('returned-oak', '22/24'), ('home-refueled', '24/24')):
             self.assertIn((phase, fuel, (45, 712, 75, 721)), controls)
+        clicks = {row['pointer']: (row['checkpoint'], row['label'], row['point'])
+                  for row in entries if row['pointer'].endswith('/input/click_viewport_point')}
+        self.assertEqual(clicks, {
+            '/observations/0/output/trace/2/input/click_viewport_point': ('returned-oak', 'turn-complete', [890, 584]),
+            '/observations/0/output/trace/3/input/click_viewport_point': ('turn-cancel-focused', 'yes', [400, 373]),
+            '/observations/0/output/trace/4/input/click_viewport_point': ('turn-yes-focused', 'ok', [511, 402]),
+        })
         projected = {tuple(row['point']) for row in entries if row['kind'] == 'point' and row['space'] == VIEWPORT_SPACE}
         self.assertTrue({(528, 312), (624, 312)} <= projected)
         self.assertTrue(any(row['checkpoint'] == 'one-east' and row['space'] == MAP_TILE and row['point'] == [6, 38]
