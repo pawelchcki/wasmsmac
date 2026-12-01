@@ -6025,6 +6025,14 @@ with 99 credits left. The trace keeps 31 original physical inputs,
 including the Oak map pick and its direct native tile.
 [Fresh Oak facility sale and upkeep](state_trace/t970-oak-sale-contract.md)
 
+Two fresh Turn 950 originals choose Condenser from the verified Super
+Former Terraform menu. The job completes after five ordinary advances.
+The target gains the original Condenser item bit, and 18 original map
+cells show climate-byte changes at settlement. The trace preserves
+all 15 actual controls and both native and viewport coordinates for
+each of those 18 cells.
+[Fresh Condenser construction and climate](state_trace/workshop-t950-condenser-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

@@ -2,10 +2,11 @@
 
 from hashlib import sha256
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
 from compare import read_json, validate_observations
-from original_locations import MAP_TILE, UNSPECIFIED, VIEWPORT_SPACE, element_metadata, walk_geometry
+from original_locations import MAP_TILE, UNSPECIFIED, VIEWPORT_SPACE, element_metadata, locations, walk_geometry
 
 ROOT = Path(__file__).resolve().parent / 'state_trace'
 SLUG = 'workshop-t950-condenser'
@@ -119,6 +120,38 @@ class WorkshopT950CondenserTests(unittest.TestCase):
                 x, y = click['click_viewport_point']
                 left, top, right, bottom = elements(point)[click['control']]['bounds']
                 self.assertTrue(left <= x < right and top <= y < bottom, point['id'])
+
+
+    def test_index_links_all_original_clicks_and_both_climate_coordinate_spaces(self):
+        archive = ROOT / f'observations/smacx-gog-2.0-{SLUG}.json'
+        with TemporaryDirectory() as scratch:
+            directory = Path(scratch)
+            path = directory / 'state_trace/observations' / archive.name
+            path.parent.mkdir(parents=True)
+            path.symlink_to(archive.resolve())
+            indexed = list(locations(directory, ('rectangle', 'point')))
+        clicks = [row for row in indexed if row['pointer'].endswith('/input/click_viewport_point')]
+        expected = [(point['id'], point['input']['control'], point['input']['click_viewport_point'])
+                    for point in self.output['trace'] if 'click_viewport_point' in point.get('input', {})]
+        self.assertEqual(len(expected), 15)
+        self.assertEqual([(row['checkpoint'], row['control_id'], row['point']) for row in clicks], expected)
+        by_pointer = {row['pointer']: row for row in indexed}
+        for entry in clicks:
+            phase = entry['checkpoint']
+            original = elements(self.phases[phase])[entry['control_id']]
+            control = by_pointer[entry['control_pointer']]
+            self.assertEqual((control['checkpoint'], control['bounds']), (phase, original['bounds']))
+            x, y = entry['point']
+            left, top, right, bottom = control['bounds']
+            self.assertTrue(left <= x < right and top <= y < bottom, phase)
+        final = self.phases['condenser-completed']
+        sites = [row for row in indexed if '/climate_changes/' in row['pointer']]
+        self.assertEqual(len(sites), 36)
+        self.assertEqual({row['checkpoint'] for row in sites}, {'condenser-completed'})
+        self.assertEqual([row['point'] for row in sites if row['space'] == MAP_TILE],
+                         [cell['tile_xy'] for cell in final['climate_changes']])
+        self.assertEqual([row['point'] for row in sites if row['space'] == VIEWPORT_SPACE],
+                         [cell['tile_viewport_point'] for cell in final['climate_changes']])
 
 
 if __name__ == '__main__':

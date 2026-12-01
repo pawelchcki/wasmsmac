@@ -9,3 +9,7 @@ The full native map comparison records no climate-byte changes during the sample
 Resplendent Oak remains the worker's home at native base slot 39. The unique design-72 actor changes slots 395, 384, 382, 379, 378 and 378 at the settled observations. Gaian credits stay zero. Native Oak keeps its design-72 project and empty waiting queue, adds five minerals from three to eight over the ordinary turns and holds mineral surplus one. City tile climate is sampled directly, and citizen yield effects remain outside this route.
 
 Reduced public output retains the new route, original prefix references, complete original actor and faction observations, exact local terrain samples and a full-map climate diff. The two fresh original runs must agree exactly. Physical rectangles use top-left viewport pixels with exclusive right and bottom at `1024×768`. Original map coordinates use tile positions. Copied saves, frames and runtime logs stay private.
+
+The location index resolves each of the 15 physical clicks to its
+measured original control. It includes the native and viewport
+positions of the 18 changed climate cells at completion.
