@@ -174,6 +174,7 @@ TRACE_CLICK_CONTRACTS = {
     'reference.workshop_t950_terraform_restart.v1',
     'reference.workshop_t950_land_raise_shortfall.v1',
     'reference.workshop_t950_thermal_borehole.v1',
+    'reference.workshop_t1070_dome_queue.v1',
     'game.children_of_earth_aerospace_replay.v1',
     'game.ai_late_recycling_tanks.v1',
     'game.ai_late_hab_complex.v1',
@@ -699,6 +700,13 @@ def locations(directory, kinds=('rectangle',)):
                 if 'point' in kinds and contract in TRACE_CLICK_CONTRACTS:
                     geometry = chain(geometry, trace_input_clicks(
                         output, unnamed_labels=UNNAMED_TRACE_CLICK_LABELS.get(contract)))
+                if 'point' in kinds and contract == 'reference.workshop_t1070_dome_queue.v1':
+                    for phase, receipt in (('selector', 'input'), ('summary', 'input')):
+                        stage = output['load'][phase]
+                        action = stage[receipt]
+                        record = ('point', ('load', phase, receipt, 'click_viewport_point'), action['control'],
+                                  f'load-{phase}', VIEWPORT_SPACE, action['click_viewport_point'])
+                        geometry = chain(geometry, (record,))
                 if 'point' in kinds and contract in ('reference.workshop_t930_shard_battery_targeting.v1',
                                                     'reference.workshop_t930_shard_battery_recovery.v1'):
                     geometry = chain(geometry, trace_input_pointer_moves(output))
@@ -732,6 +740,8 @@ def locations(directory, kinds=('rectangle',)):
                         checkpoint = sunspot_contact_checkpoint(output, path)
                         if space != LOCAL:
                             space = VIEWPORT_SPACE
+                    if contract == 'reference.workshop_t1070_dome_queue.v1' and path[:1] == ('load',):
+                        checkpoint = f'load-{path[1]}'
                     entry = {'source': source_name, 'pointer': json_pointer(('observations', index, 'output', *path)),
                              'edition': ORIGINALS[executable], 'executable_sha256': executable,
                              'repeat': data['repeat'], 'case': observation['id'], 'checkpoint': checkpoint,
@@ -744,7 +754,7 @@ def locations(directory, kinds=('rectangle',)):
                         elif fixed_viewport:
                             entry.setdefault('viewport_size', [1024, 768])
                     if (kind == 'point' and space == VIEWPORT_SPACE and len(path) >= 2
-                            and path[-1] == 'click_viewport_point' and path[-2] in ('input', 'pointer_input')):
+                            and path[-1] == 'click_viewport_point' and path[-2] in ('input', 'pointer_input', 'focus_input')):
                         stage_path = path[:-2]
                         stage = at_path(output, stage_path)
                         control = stage[path[-2]].get('control')
@@ -753,6 +763,9 @@ def locations(directory, kinds=('rectangle',)):
                             if control_path := measured_control_path(stage, control, value):
                                 entry['control_pointer'] = json_pointer(('observations', index, 'output',
                                                                         *stage_path, *control_path))
+                            if contract == 'reference.workshop_t1070_dome_queue.v1' and control == 'capital-map-tile':
+                                entry['target_tile_pointer'] = json_pointer(('observations', index, 'output', *stage_path,
+                                                                             'queue', 'tile'))
                     if kind == 'point' and space == MAP_TILE and len(path) >= 2:
                         if actor := actor_details(output, path):
                             entry['actor'] = actor

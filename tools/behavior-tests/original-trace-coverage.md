@@ -6271,6 +6271,14 @@ checkpoint contains 2,048 actors. The primary game verifies 111 scheduled
 saves and finishes this interval at 37 cities and 1,674 native actors.
 [Original MY3191–3201 campaign](state_trace/post-retirement-t1100.md)
 
+Two fresh originals reload the exact protected TRACE1070 save and
+confirm Habitation Dome in the original production picker. Children of
+Earth changes from Stockpile Energy to facility 25 in its queue. After
+one ordinary original turn, capital population stays 14, mineral stock
+and surplus stay zero, and the original facility list stays unchanged.
+The trace keeps each measured load, production and dialog input.
+[Original Habitation Dome queue and first turn](state_trace/workshop-t1070-dome-queue-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

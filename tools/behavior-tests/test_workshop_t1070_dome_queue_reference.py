@@ -1,10 +1,12 @@
 """Check the read-only original TRACE1070 Habitation Dome queue and first turn."""
 
+from hashlib import sha256
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
 from compare import read_json, validate_observations
-from original_locations import MAP_TILE, UNSPECIFIED, VIEWPORT_SPACE, element_metadata, walk_geometry
+from original_locations import MAP_TILE, UNSPECIFIED, VIEWPORT_SPACE, element_metadata, locations, walk_geometry
 from protocol import fingerprint
 
 ROOT = Path(__file__).resolve().parent / 'state_trace'
@@ -23,7 +25,8 @@ class WorkshopT1070DomeQueueTests(unittest.TestCase):
     def setUpClass(cls):
         suite = read_json(ROOT / f'cases/{SLUG}.json')
         cls.case, = suite['cases']
-        cls.archive = read_json(ROOT / f'observations/smacx-gog-2.0-{SLUG}.json')
+        cls.path = ROOT / f'observations/smacx-gog-2.0-{SLUG}.json'
+        cls.archive = read_json(cls.path)
         cls.output = validate_observations(cls.archive, suite)[SLUG]
         cls.points = {point['id']: point for point in cls.output['trace']}
         cls.worlds = cls.output['worlds']
@@ -31,6 +34,8 @@ class WorkshopT1070DomeQueueTests(unittest.TestCase):
     def test_exact_fresh_read_only_inputs_and_original_selector_locations(self):
         save = self.case['input']['save']
         self.assertEqual(self.archive['repeat'], 2)
+        self.assertEqual(sha256(self.path.read_bytes()).hexdigest(),
+                         '9cd1e7361b467eacc00b533edcb724a801fc22cec7f2a06445d8e7a41f5e2f3b')
         self.assertEqual(self.archive['reference']['source_save_sha256'], save['sha256'])
         self.assertEqual(self.output['isolation'], {'native_wine_source_sha256': save['sha256'],
                                                     'source_read_only': True, 'older_original_trees_hidden': True})
@@ -124,6 +129,27 @@ class WorkshopT1070DomeQueueTests(unittest.TestCase):
                 continue
             l, t, r, b = elements(point)[action['control']]['bounds']
             self.assertTrue(l <= x < r and t <= y < b, point['id'])
+
+        with TemporaryDirectory() as work:
+            directory = Path(work)
+            archive = directory / 'state_trace' / 'observations' / self.path.name
+            archive.parent.mkdir(parents=True)
+            archive.symlink_to(self.path.resolve())
+            rows = list(locations(directory, ('rectangle', 'point')))
+        references = {r['pointer']: r for r in rows}
+        inputs = [r for r in rows if r['kind'] == 'point' and
+                  r['pointer'].endswith('/click_viewport_point')]
+        self.assertEqual((len(inputs), len({r['pointer'] for r in inputs})), (13, 13))
+        for entry in inputs:
+            if 'target_tile_pointer' in entry:
+                self.assertEqual(entry['point'], [528, 312])
+                self.assertEqual(references[entry['target_tile_pointer']]['point'], CAPITAL)
+                continue
+            control = references[entry['control_pointer']]
+            self.assertEqual(entry['checkpoint'], control['checkpoint'])
+            x, y = entry['point']
+            left, top, right, bottom = control['bounds']
+            self.assertTrue(left <= x < right and top <= y < bottom)
 
 
 if __name__ == '__main__':
