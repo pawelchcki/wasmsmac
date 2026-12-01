@@ -5547,6 +5547,13 @@ the pending market fields and both Gaian Recon Speeder locations are
 retained at measured stages.
 [Turn 760 campaign](state_trace/post-retirement-t760.md)
 
+The original Turn 760 through Turn 770 archive records the Manufacturing
+Warrens epidemic notice and its measured acknowledgment. The notice reports
+a radius of three squares. Direct native records compare all 46 named city
+sites before and during the notice, alongside the original faction research,
+installed projects and next numbered save.
+[Turn 770 campaign](state_trace/post-retirement-t770.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

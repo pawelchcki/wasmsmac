@@ -357,6 +357,7 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
         2232: ('campaign-my2850-third-hercules-perihelion-receded', 'OK'),
         2251: ('campaign-my2858-progenitor-psych-breakthrough', 'OK'),
         2252: ('campaign-my2858-progenitor-psych-research-chooser', 'Organic Superlubricant'),
+        2279: ('campaign-my2870-manufacturing-warrens-epidemic', 'OK'),
     }
     for path in sorted((directory / FOLLOW_ON_DIRECTORY).glob('*.json')):
         source = path.relative_to(directory)
@@ -412,6 +413,13 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                                kind='point', space=MAP_TILE, label=city['name'], point=city['tile'],
                                population_before=city['population_before'], population_after=city['population_after'],
                                actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['native_slot']})
+                for position, city in enumerate(stage.get('city_context', ())):
+                    base, prior = city['native_base'], city['previous_settled_base']
+                    yield dict(metadata, pointer=pointer((*stage_path, 'city_context', position, 'native_base')),
+                               kind='point', space=MAP_TILE, label=city['original_name'], fields=['x', 'y'],
+                               point=[base['x'], base['y']], population_before=prior['population'],
+                               population_after=base['population'], actor={'kind': 'base', 'owner_slot': base['owner'],
+                                                                           'native_slot': base['runtime_id']})
                 if project := stage.get('project_registry'):
                     for position, queue in enumerate(project['project_city_queues']):
                         installed_here = project['project_location_slot'] == queue['base_slot']
