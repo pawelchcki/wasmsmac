@@ -92,6 +92,10 @@ TILE_FIELDS = {
     'top_left_tile_xy', 'xy',
 }
 ACTOR_GROUPS = {'bases': 'base', 'units': 'unit'}
+NAMED_CITY_TILE_GROUPS = {
+    'city_facilities', 'gaian_cities', 'headquarters', 'epidemic_city',
+    'notice_city', 'riot_city', 'specialist_anomalies',
+}
 TILE_TABLES = {'tiles', 'changed_tiles_before', 'changed_tiles_after'}
 # These state-trace recorders retain rows from world_locations_original without
 # its tile_columns header. Other route and tile fields use different layouts.
@@ -434,8 +438,14 @@ def at_path(output, path):
 
 def actor_details(output, path):
     projected_tile = len(path) >= 4 and path[-4] == 'entity_locations' and path[-1] == 'tile'
-    actor_path = path[:-1] if projected_tile or path and path[-1] in ('position', 'xy') else path
-    if len(actor_path) < 2 or actor_path[-2] not in ACTOR_GROUPS:
+    parent = path[-2] if len(path) >= 2 else None
+    container = path[-3] if len(path) >= 3 and type(parent) is int else parent
+    named_city = path[-1:] == ('tile_xy',) and container in NAMED_CITY_TILE_GROUPS
+    coordinate_field = path and path[-1] in ('position', 'xy')
+    actor_path = path[:-1] if projected_tile or named_city or coordinate_field else path
+    actor_group = actor_path[-2] if len(actor_path) >= 2 else None
+    actor_kind = 'base' if named_city else ACTOR_GROUPS.get(actor_group)
+    if not actor_kind:
         return None
     row = at_path(output, actor_path)
     if not isinstance(row, dict):
@@ -445,8 +455,8 @@ def actor_details(output, path):
         owner = int(owner[7:])
     if type(owner) is not int:
         return None
-    actor = {'kind': ACTOR_GROUPS[actor_path[-2]], 'owner_slot': owner}
-    slot = row.get('native_slot') if projected_tile else row.get('runtime_id', row.get('slot'))
+    actor = {'kind': actor_kind, 'owner_slot': owner}
+    slot = row.get('native_slot') if projected_tile or named_city else row.get('runtime_id', row.get('slot'))
     if type(slot) is int:
         actor['native_slot'] = slot
     if isinstance(row.get('id'), str):
@@ -454,6 +464,19 @@ def actor_details(output, path):
     if isinstance(row.get('prototype_name'), str):
         actor['prototype_name'] = row['prototype_name']
     return actor
+
+
+def measured_control_path(stage, control, point):
+    matches = []
+    x, y = point
+    for index, element in enumerate(stage.get('locations', {}).get('elements', ())):
+        if element.get('id') == control and is_rectangle(element.get('bounds')):
+            left, top, right, bottom = element['bounds']
+            if left <= x < right and top <= y < bottom:
+                matches.append(index)
+    if len(matches) == 1:
+        return 'locations', 'elements', matches[0], 'bounds'
+    return None
 
 
 def sunspot_contact_checkpoint(output, path):
@@ -692,6 +715,16 @@ def locations(directory, kinds=('rectangle',)):
                             entry.setdefault('viewport_size', list(presentation_viewport))
                         elif fixed_viewport:
                             entry.setdefault('viewport_size', [1024, 768])
+                    if (kind == 'point' and space == VIEWPORT_SPACE
+                            and path[-2:] == ('pointer_input', 'click_viewport_point')):
+                        stage_path = path[:-2]
+                        stage = at_path(output, stage_path)
+                        control = stage['pointer_input'].get('control')
+                        if isinstance(control, str):
+                            entry['control_id'] = control
+                            if control_path := measured_control_path(stage, control, value):
+                                entry['control_pointer'] = json_pointer(('observations', index, 'output',
+                                                                        *stage_path, *control_path))
                     if kind == 'point' and space == MAP_TILE and len(path) >= 2:
                         if actor := actor_details(output, path):
                             entry['actor'] = actor

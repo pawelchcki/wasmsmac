@@ -97,6 +97,40 @@ class Trace960MaintenanceTests(unittest.TestCase):
         self.assertTrue(any(row['checkpoint'] == 'notice-967-4' and row.get('point') == [0, 38] and
                             row['space'] == 'original-map-tile' for row in index))
 
+    def test_click_and_original_facility_site_coordinates_resolve(self):
+        with TemporaryDirectory() as scratch:
+            directory = Path(scratch)
+            path = directory / 'state_trace/observations' / OBSERVATION.name
+            path.parent.mkdir(parents=True)
+            path.symlink_to(OBSERVATION)
+            rows = list(locations(directory, ('point', 'rectangle')))
+
+        clicks = [row for row in rows if row['pointer'].endswith('/pointer_input/click_viewport_point')]
+        expected = [(point['id'], point['pointer_input']['click_viewport_point'])
+                    for point in self.output['trace'] if 'pointer_input' in point]
+        self.assertEqual(len(expected), 42)
+        self.assertEqual([(row['checkpoint'], row['point']) for row in clicks], expected)
+        by_pointer = {row['pointer']: row for row in rows}
+        for entry in clicks:
+            checkpoint = entry['checkpoint']
+            point = self.points[checkpoint]
+            control = contract.elements(point)[point['pointer_input']['control']]
+            source = by_pointer[entry['control_pointer']]
+            self.assertEqual((entry['control_id'], source['checkpoint'], source['bounds']),
+                             (control['id'], checkpoint, control['bounds']))
+
+        sites = [row for row in rows if '/city_facilities/' in row['pointer']]
+        self.assertEqual(len(sites), 280)
+        self.assertEqual([(row['checkpoint'], row['label'], row['point'], row['actor']) for row in sites], [
+            (point['id'], city['name'], city['tile_xy'],
+             {'kind': 'base', 'owner_slot': city['owner_slot'], 'native_slot': city['native_slot']})
+            for point in self.output['trace'] for city in point.get('city_facilities', ())
+        ])
+        affected = [row for row in rows if row['checkpoint'] == 'notice-967-3'
+                    and '/specialist_anomalies/' in row['pointer']]
+        self.assertEqual([(row['point'], row['actor']['native_slot']) for row in affected],
+                         [([23, 1], 14), ([19, 5], 20), ([13, 1], 27)])
+
     def test_fabricated_available_credit_is_rejected(self):
         output = deepcopy(self.output)
         next(p for p in output['trace'] if p['id'] == 'MY3068')['faction_credits']['player:1'] = 1

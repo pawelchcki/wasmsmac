@@ -5989,6 +5989,15 @@ markers while mineral surplus drops from two to one. The trace keeps
 39 checkpoints and 36 original clicks, including both Oak map picks.
 [Fresh Super Former birth and support](state_trace/workshop-t950-super-former-stock-contract.md)
 
+Two fresh Turn 960 originals follow Gaian reserves to zero over six
+ordinary turns from the matched market prefix. The final four settled
+years keep the native maintenance counter at 16 and both cities retain
+their installed facilities. The original shows five riot notices and
+the Prometheus epidemic. The trace keeps 42 actual viewport inputs,
+280 named facility-site samples, and the original budget and market
+readings.
+[Fresh depleted reserves and upkeep](state_trace/t960-maintenance-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
