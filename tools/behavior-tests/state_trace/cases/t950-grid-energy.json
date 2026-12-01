@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "citizen-gaian-my3051-my3056-planetary-energy-grid-energy-readback",
+      "algorithm": "game.t950_grid_energy.v1",
+      "input": {
+        "save": {
+          "name": "TRACE950.SAV",
+          "sha256": "879d7f17f67ae7686927d1f557009d742452b223907b0223713cbc2fcb9319f4",
+          "byte_count": 247088,
+          "receipt_sha256": "65dd1253197f6a82fe2289d9ddf30bd3028908165f1fccd3862675970b5bb30b",
+          "native_turn": 951
+        },
+        "campaign": {
+          "source_sha256": "e372999aa1c884b152d8918722c6567108bc5b4ae923ac2bc6aec5107b2e662f",
+          "map_sha256": "8019d86073c0bc370b110dc19524c8a567a47d628ab4f734c08d5d70e60f1c29",
+          "seed": 1,
+          "viewport": [
+            1024,
+            768
+          ],
+          "width": 40,
+          "height": 80,
+          "session_sha256": "9640403d1475ff82f1a76a35454953b23857ed83894a7e723ea33addc8c48090"
+        },
+        "source_seal": {
+          "name": "manifest.private.json",
+          "sha256": "35e4e902bbfce20bfb269bbf8d291cd53dc340c4f74ab915909c21427b8b2a1d"
+        },
+        "source_world": {
+          "name": "my3051.private.json",
+          "sha256": "202e9e118fb8f0721f10897c86e4dbe279e764b67c2161c111e22cd207629df8"
+        },
+        "source_authorization": {
+          "name": "campaign-my3051-hive-planetary-energy-grid-authorized.named-project.private.json",
+          "sha256": "fcf4a723036d182a569d3432ef1fb79763aa3cb6dff8cb79e869a9360a03a5d9"
+        },
+        "years": [
+          3051,
+          3052,
+          3053,
+          3054,
+          3055,
+          3056
+        ],
+        "end_turn_click": [
+          890,
+          584
+        ],
+        "city": {
+          "initial_native_slot": 1,
+          "owner_slot": 2,
+          "tile_xy": [
+            32,
+            20
+          ],
+          "name": "Sparta Command"
+        },
+        "project": {
+          "registry_index": 36,
+          "queue_id": -106,
+          "name": "The Planetary Energy Grid"
+        },
+        "grid_reference_sha256": "91eca2dd63c5df3458e647687655b15da2d43a640e4d5501db9318009fa3476c",
+        "energy_bank_id": 7
+      }
+    }
+  ]
+}
