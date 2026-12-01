@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "name": "Original TRACE930 spent Shard Battery activation and next-turn fire",
+  "cases": [
+    {
+      "id": "workshop-t930-shard-battery-recovery",
+      "algorithm": "reference.workshop_t930_shard_battery_recovery.v1",
+      "input": {
+        "targeting_case": "workshop-t930-shard-battery-targeting",
+        "targeting_archive_sha256": "84c5ef550111325cb024e813ad5a155447cb1d4d07743b5678cbd0189530ea07",
+        "source_save_sha256": "78ecbdd985edcf58148820771f52ddc4490fa3d1848d2e01f3711b1979bc6045",
+        "spent_native_turn": 932,
+        "recovered_native_turn": 933,
+        "source_tile": [4, 38],
+        "cleared_tile": [8, 38],
+        "design_slot": 72
+      }
+    }
+  ]
+}
