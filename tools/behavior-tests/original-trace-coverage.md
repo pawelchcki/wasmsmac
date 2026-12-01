@@ -4899,6 +4899,34 @@ behind the full-screen milestone varies between native modes 0 and 10.
 [Original Infantry Air Superiority](state_trace/design-workshop-ground-sam.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-ground-sam.json)
 
+The original Classic Map interchange adds 28 checkpoints at physical
+800×600. Both exports match all 1,152 native 44-byte terrain records at
+their respective save points. Cancel keeps the Road at (27,19) and all
+six cities and nine actors. Confirmed Load removes the Road, clears
+the cities and actors and preserves MY2169. The original additionally
+clears byte 4 on 116 tiles and occupancy on 11 tiles.
+[Original Classic Map interchange](ui/classic-map-terrain-interchange.md) ·
+[Original observations](ui/observations/smac-gog-classic-map-terrain-interchange.json)
+
+The original Automate Air Defense comparison adds 12 Workshop and
+32 gameplay checkpoints. The Needlejet and Tactical fighter spend 30
+and 24 thirds of movement respectively and keep original order 2 at
+Gaia’s Landing through the next year. The original city Cancel Orders
+clears the order while retaining spent movement. The recorder measures
+the Action menu, original city garrison, aircraft HUD, and all factions.
+A hostile scramble remains open.
+[Original Workshop Air Defense order](state_trace/design-workshop-air-defense-order.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-air-defense-order.json)
+
+The original Alien Crossfire drone-riot and denial route adds ten
+checkpoints. The original shows a nutrient warning followed by a riot
+at Gaia’s Landing in MY2102. The city has six painted workers and two
+drones. Hovering the red city icon displays Nerve Staple. At Police −1,
+the original refuses the command and dismissal preserves the native city,
+actors, factions, and terrain.
+[Original Crossfire drone riot and denial](ui/crossfire-drone-riot-staple-denial.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-drone-riot-staple-denial.json)
+
 ## Consecutive original campaign
 
 The recorded original Alien Crossfire campaign covers 71 settled mission
