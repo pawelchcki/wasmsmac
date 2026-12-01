@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-original-university-probe-map-download",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "original-university-probe-tactics",
+          "profile": "ai-university-probe-tactics-v1",
+          "width": 40,
+          "height": 80,
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "terrain": "flat-arid",
+          "probe_source_bonus": {
+            "faction": "UNIV",
+            "prototype_id": 6
+          },
+          "grant_ecology": true,
+          "directed_vendetta_words": [
+            24,
+            24
+          ],
+          "tiles": {
+            "probe_home": [
+              12,
+              8
+            ],
+            "probe_adjacent": [
+              19,
+              69
+            ],
+            "gaia": [
+              19,
+              67
+            ]
+          }
+        },
+        "actions": [
+          {
+            "id": "held",
+            "kind": "hold-original-gaian-scout"
+          },
+          {
+            "id": "prepared",
+            "kind": "declare-probe-placement"
+          },
+          {
+            "id": "notice",
+            "kind": "complete-original-turn"
+          },
+          {
+            "id": "settled",
+            "kind": "acknowledge-original-operations-notice"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "held",
+            "after_action": "held"
+          },
+          {
+            "id": "prepared",
+            "after_action": "prepared"
+          },
+          {
+            "id": "notice",
+            "after_action": "notice"
+          },
+          {
+            "id": "settled",
+            "after_action": "settled"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gaian-original-university-probe-technology-download",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "original-university-probe-tactics",
+          "profile": "ai-university-probe-tactics-v1",
+          "width": 40,
+          "height": 80,
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "terrain": "flat-arid",
+          "probe_source_bonus": {
+            "faction": "UNIV",
+            "prototype_id": 6
+          },
+          "grant_ecology": false,
+          "directed_vendetta_words": [
+            24,
+            24
+          ],
+          "tiles": {
+            "probe_home": [
+              12,
+              8
+            ],
+            "probe_adjacent": [
+              19,
+              69
+            ],
+            "gaia": [
+              19,
+              67
+            ]
+          }
+        },
+        "actions": [
+          {
+            "id": "held",
+            "kind": "hold-original-gaian-scout"
+          },
+          {
+            "id": "prepared",
+            "kind": "declare-probe-placement"
+          },
+          {
+            "id": "notice",
+            "kind": "complete-original-turn"
+          },
+          {
+            "id": "settled",
+            "kind": "acknowledge-original-operations-notice"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "held",
+            "after_action": "held"
+          },
+          {
+            "id": "prepared",
+            "after_action": "prepared"
+          },
+          {
+            "id": "notice",
+            "after_action": "notice"
+          },
+          {
+            "id": "settled",
+            "after_action": "settled"
+          }
+        ]
+      }
+    }
+  ]
+}
