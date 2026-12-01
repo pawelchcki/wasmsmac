@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-transcend-police-state-upheaval-insufficient-reserves",
+      "algorithm": "ui.crossfire_upheaval_limits.v1",
+      "input": {
+        "difficulty": "Transcend",
+        "reference_rng_seed": 1,
+        "profile": "doctrine-loyalty",
+        "funding_bonus": 0,
+        "checkpoints": ["initial-map", "opened", "police-draft", "insufficient-reserves", "refusal-dismissed", "cancelled-map", "reopened"]
+      }
+    },
+    {
+      "id": "gaian-transcend-police-state-upheaval-same-year-refund",
+      "algorithm": "ui.crossfire_upheaval_limits.v1",
+      "input": {
+        "difficulty": "Transcend",
+        "reference_rng_seed": 1,
+        "profile": "doctrine-loyalty",
+        "funding_bonus": 100,
+        "checkpoints": ["initial-map", "opened", "police-draft", "quote-default", "quote-pay-selected", "paid-map", "pending-reopened", "reversal-draft", "reversal-cancelled", "pending-reopened-again", "reversal-draft-again", "refunded-map", "refunded-reopened"]
+      }
+    }
+  ]
+}
