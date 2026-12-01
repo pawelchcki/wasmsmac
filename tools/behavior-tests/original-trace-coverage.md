@@ -5661,6 +5661,12 @@ preserve the existing city queues. The trace retains their 12 observed
 clicks, focus and the measured production cards.
 [Fresh post-Spaceflight catalogues](state_trace/workshop-t820-spaceflight-catalogues-contract.md)
 
+The original Turn 840 through Turn 850 archive records the ten-year dust
+interval, the abatement notice and stored energy at all 41 surviving city
+sites. It also retains the original Silksteel Alloys award, Photon/Wave
+Mechanics choice and ordinary Hab Complex completion.
+[Turn 850 campaign](state_trace/post-retirement-t850.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
