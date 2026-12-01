@@ -5561,6 +5561,12 @@ Yes focus transition and actual confirmation. Both replays also preserve the
 Hive research and city queue changes on that same turn.
 [Fresh Fusion Laser Needlejet sortie](state_trace/workshop-t700-needlejet-sortie-contract.md)
 
+Two fresh Turn 770 Workshop replays reproduce the Fungicidal Fusion
+Formers recipe, native Apply and production selection. They record the
+preview price, 14 actual clicks, and the tooltip remaining over Change
+when Escape dismisses the original Hurry quote.
+[Fresh Fungicidal Fusion Formers design](state_trace/workshop-t770-fungicidal-formers-contract.md)
+
 Two fresh Turn 750 replays retain 14 scoped research checkpoints from
 loading the original save through the Organic Superlubricant selection
 and final map. The original Hive target stays 88 while its stored labs

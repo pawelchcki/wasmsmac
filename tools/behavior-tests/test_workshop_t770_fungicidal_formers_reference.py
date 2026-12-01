@@ -115,6 +115,13 @@ class WorkshopT770FungicidalFormersTests(unittest.TestCase):
             self.assertNotEqual(row['space'], UNSPECIFIED, row['pointer'])
             if row['space'] == VIEWPORT_SPACE:
                 self.assertEqual(row['viewport_size'], [1024, 768], row['pointer'])
+        receipt_indices = (*range(1, 10), *range(11, 16))
+        expected_clicks = {f'/observations/0/output/trace/{index}/input/click_viewport_point': (
+            self.output['trace'][index]['id'], self.output['trace'][index]['input']['control'],
+            self.output['trace'][index]['input']['click_viewport_point']) for index in receipt_indices}
+        clicks = [row for row in entries if row['pointer'].endswith('/input/click_viewport_point')]
+        self.assertEqual(len(clicks), len(receipt_indices))
+        self.assertEqual({row['pointer']: (row['checkpoint'], row['label'], row['point']) for row in clicks}, expected_clicks)
         rectangles = {(row['checkpoint'], row['label'], tuple(row['bounds'])) for row in entries if row['kind'] == 'rectangle'}
         self.assertIn(('weapon-picker', 'TERRAFORMING UNIT', (567, 454, 672, 544)), rectangles)
         self.assertIn(('armor-picker', 'NO ARMOR', (243, 172, 348, 263)), rectangles)
