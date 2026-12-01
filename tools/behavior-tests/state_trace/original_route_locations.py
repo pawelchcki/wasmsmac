@@ -568,6 +568,9 @@ def linked_route_input(source, stage_lookup, link):
     (control_index, control), = ((i, row) for i, row in enumerate(stage['paint']) if row['id'] == link['element'])
     metadata = stage_metadata(source, stage_path, stage)
     metadata['control_pointer'] = pointer((*stage_path, 'paint', control_index, 'bounds'))
+    if link['element'] == 'ok' and (input_frame := stage['source'].get('ack_before_frame_sha256')):
+        metadata['control_viewport_sha256'] = metadata['viewport_sha256']
+        metadata['viewport_sha256'] = input_frame
     return metadata, control['label']
 
 

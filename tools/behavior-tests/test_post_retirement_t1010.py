@@ -83,7 +83,8 @@ class OriginalT1010Tests(unittest.TestCase):
     def test_strict_original_inputs_and_city_record_digest(self):
         with TemporaryDirectory() as root:
             path = Path(root) / 'shared'
-            path.mkdir(mode=0o755)
+            path.mkdir()
+            path.chmod(0o755)
             with self.assertRaisesRegex(ValueError, 'owner-only'):
                 trace.project(path)
         with self.assertRaisesRegex(ValueError, 'strict workforce'):
@@ -107,6 +108,10 @@ class OriginalT1010Tests(unittest.TestCase):
         self.assertEqual((site['point'], site['actor']['native_slot'], site['actor']['owner_slot']), ([14, 60], 3, 2))
         ack, = [r for r in self.locations if r['checkpoint'] == trace.HAIL and '/original_inputs/' in r['pointer']]
         self.assertEqual(ack['point'], [511, 432])
+        control = next(row for row in self.locations if row['pointer'] == ack['control_pointer'])
+        self.assertEqual(ack['viewport_sha256'], hail['original_ack_before_frame']['sha256'])
+        self.assertEqual(ack['control_viewport_sha256'], control['viewport_sha256'])
+        self.assertNotEqual(ack['viewport_sha256'], ack['control_viewport_sha256'])
         wrong = deepcopy(hail['exact_removed_solar_rows'])
         next(row for row in wrong if row['tile'] == [13, 59])['simultaneously_changed_other_item_bits'] = 0
         with self.assertRaisesRegex(ValueError, 'simultaneous item-bit'):

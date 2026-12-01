@@ -58,7 +58,8 @@ class OriginalT1000Tests(unittest.TestCase):
             trace.validate_workers({'bases': [{'population': 7, 'specialists': 8, 'workers': None}]})
         with TemporaryDirectory() as root:
             path = Path(root) / 'shared'
-            path.mkdir(mode=0o755)
+            path.mkdir()
+            path.chmod(0o755)
             with self.assertRaisesRegex(ValueError, 'owner-only'):
                 trace.project(path)
 
