@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "name": "Original Classic second Rover visits the same Monolith",
+  "cases": [
+    {
+      "id": "classic-second-rover-monolith-automatic-800",
+      "algorithm": "ui.classic_second_monolith.v1",
+      "input": {"choice": "always", "viewport": [800, 600], "second_rover_point": [432, 254], "rng_seed": 1}
+    },
+    {
+      "id": "classic-second-rover-monolith-manual-800",
+      "algorithm": "ui.classic_second_monolith.v1",
+      "input": {"choice": "investigate", "viewport": [800, 600], "second_rover_point": [432, 254], "rng_seed": 1}
+    }
+  ]
+}
