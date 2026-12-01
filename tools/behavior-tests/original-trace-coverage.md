@@ -5423,6 +5423,13 @@ The post-turn native Pod slot and some terrain rows differ from the
 uninterrupted run, while both reach the same founding at (4,38).
 [Fresh second-city replays](state_trace/children-of-earth-second-city-contract.md)
 
+Two fresh Classic 800×600 runs record what remains after a real
+Detail Map click and pointer departure. The old terrain palettes are
+absent, both sampled pane regions change, and the tooltip remains
+visible at the verified neutral point. The guarded experiment stops
+before a second click.
+[Classic Detail Map click and departure](ui/classic-compact-detail-map-round-trip.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

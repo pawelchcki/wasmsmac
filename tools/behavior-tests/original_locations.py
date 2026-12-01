@@ -464,6 +464,31 @@ def compact_toolbar_geometry(output, kinds, geometry):
                                f'{control}-{phase}', VIEWPORT_SPACE, bounds)
 
 
+def compact_detail_map_geometry(output, kinds, geometry):
+    stages = output['stages']
+    for kind, path, label, checkpoint, space, bounds in geometry:
+        if path[0] == 'stages':
+            checkpoint = stages[path[1]]['stage']
+            if path[2:4] == ('content', 'crops'):
+                label = f"{path[4].capitalize()} paint sample"
+            elif path[2] == 'inputs':
+                label = 'Detail Map control'
+        yield kind, path, label, checkpoint, space, bounds
+    for index, stage in enumerate(stages):
+        checkpoint = stage['stage']
+        path = ('stages', index)
+        if 'point' in kinds:
+            inputs = ([(('input',), stage['input'])] if 'input' in stage else
+                      [(('inputs', i), item) for i, item in enumerate(stage.get('inputs', ()))])
+            for action_path, action in inputs:
+                label = 'Detail Map click' if action['kind'] == 'left-click' else 'Pointer move'
+                yield 'point', (*path, *action_path, 'point'), label, checkpoint, VIEWPORT_SPACE, action['point']
+        if 'rectangle' in kinds:
+            for icon, bounds in stage.get('toolbar_glyph_bounds', {}).items():
+                if bounds is not None:
+                    yield ('rectangle', (*path, 'toolbar_glyph_bounds', icon), icon, checkpoint, VIEWPORT_SPACE, bounds)
+
+
 def locations(directory, kinds=('rectangle',)):
     for domain in ('ui', 'state_trace'):
         for source in sorted((directory / domain / 'observations').glob('smac*.json')):
@@ -492,6 +517,8 @@ def locations(directory, kinds=('rectangle',)):
                 if contract in ('ui.classic_compact_map_toolbar_pilot.v3',
                                 'ui.classic_compact_map_toolbar_hover_pilot.v1'):
                     geometry = compact_toolbar_geometry(output, kinds, geometry)
+                if contract == 'ui.classic_compact_detail_map_round_trip_pilot.v1':
+                    geometry = compact_detail_map_geometry(output, kinds, geometry)
                 for kind, path, label, checkpoint, space, value in geometry:
                     presentation_frame = (presentation_viewport and len(path) >= 5 and path[0] == 'checkpoints'
                                           and type(path[1]) is int and path[2:4] == ('state', 'presentation'))
