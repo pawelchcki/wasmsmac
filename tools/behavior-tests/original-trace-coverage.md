@@ -6318,6 +6318,41 @@ remaining movement. The observed destination is Children of Earth
 preserves the original transient coordinates and order before it clears.
 [Original Shard Rover Go To Home Base](state_trace/oak-shard-rover-go-home.md)
 
+Two fresh originals also issue Go To Home Base from east of Oak at
+[6,38]. This route reaches Oak at [4,38] and clears order 24 in the same
+year. The east and west captures preserve the native transit sequence,
+the distinct endpoints, and the original viewport positions used to
+inspect each sampled segment.
+[Original Shard Rover east route](state_trace/oak-shard-rover-go-home-east.md)
+
+The original MY3211–3221 campaign verifies 113 scheduled primary saves.
+It records all seven factions across eleven settled maps and reaches 37
+cities and 2,007 actors at the last native sample. The capital loses an
+observed nutrient resource at [0,38]. Its pending intake remains 42 and
+the first settled intake reads 40. The trace preserves all 21 observed
+radius tiles, three Hive orbital completion notices and nine associated
+queue phases at Society Grid [17,13]. Twenty original capital riot
+inputs resolve to their same-frame Proceed or OK controls.
+[Original MY3211–3221 campaign](state_trace/post-retirement-t1120.md)
+
+Two protected TRACE1070 pairs exercise the shared city tile [3,37].
+Clicking it from Children of Earth while Oak works it preserves both
+original workforces and the resource panel. A second pair releases it
+from Oak before assigning it at the capital. The two city views preserve
+the distinct input locations, marker changes, workforce counts and
+resource balances. Both production queues retain their project and stock.
+[Blocked original shared-tile click](state_trace/workshop-t1070-dome-overlap-contract.md) ·
+[Original two-city worker transfer](state_trace/workshop-t1070-dome-transfer-contract.md)
+
+Two fresh OAK080 runs record the completed Shard Rover’s Obsolete and
+reactivation controls, including eleven roster scroll clicks and three
+separate views of the original production list. Marking Obsolete hides
+the design from that list. Reactivating it restores the prior 26 offers
+and focus while the operating unit and Oak’s current build stay in
+place. The separately measured Retire prompt shows one operating unit
+and the default acknowledgment preserves it.
+[Original Workshop status and catalogue](state_trace/oak-shard-rover-workshop-status.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

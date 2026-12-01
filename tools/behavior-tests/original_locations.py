@@ -456,6 +456,8 @@ def element_metadata(output, path, space):
     metadata = {}
     if flags := {key: owner[key] for key in ELEMENT_FLAGS if type(owner.get(key)) is bool}:
         metadata['element_state'] = flags
+    if type(owner.get('native_id')) is int:
+        metadata['native_id'] = owner['native_id']
     if viewport_size:
         metadata['viewport_size'] = viewport_size
     return metadata
@@ -875,7 +877,8 @@ def oak_campaign_event_locations(document, metadata):
 def rover_campaign_locations(document, metadata, viewport, kinds):
     rehome = 'support_paint' in document
     go_home = document.get('command_result', {}).get('native_transition_common_samples')
-    if not rehome and not go_home and 'route_tile_occupants' not in document:
+    workshop_status = 'completed_prototype_observation_sha256' in document.get('provenance', {})
+    if not workshop_status and not rehome and not go_home and 'route_tile_occupants' not in document:
         return
     if rehome and 'rectangle' in kinds:
         menu_index, menu = next((i, action) for i, action in enumerate(document['actual_inputs'])
@@ -888,7 +891,18 @@ def rover_campaign_locations(document, metadata, viewport, kinds):
     city_pick_stages = {'live-00', 'live-08', 'live-10', 'live-17'} if rehome else {'live-00' if go_home else 'live-02'}
     geometry = {row['checkpoint']: (i, row) for i, row in enumerate(document['human_measured_geometry'])}
     stage_inputs = {row['stage']: row for row in document['actual_inputs']}
+    if workshop_status:
+        for i, turn in enumerate(document['settled_turns']):
+            oak = turn['oak']
+            original = turn['provenance']
+            yield dict(metadata, checkpoint=f"MY{turn['year']}", viewport_sha256=original['frame_sha256'],
+                       source_receipt_sha256=original['native_receipt_sha256'],
+                       pointer=json_pointer(('settled_turns', i, 'oak', 'tile_xy')),
+                       kind='point', space=MAP_TILE, label=oak['name'], point=oak['tile_xy'],
+                       production_project=oak['project'], production_minerals=oak['minerals'],
+                       actor={'kind': 'base', 'owner_slot': oak['owner_slot'], 'native_slot': oak['native_slot']})
     actor_paths = {}
+    stage_indices = {stage['stage']: i for i, stage in enumerate(document['stages'])}
     for i, stage in enumerate(document['stages']):
         checkpoint = stage['stage']
         entry = dict(metadata, checkpoint=checkpoint, viewport_sha256=stage['first']['frame_sha256'],
@@ -902,6 +916,12 @@ def rover_campaign_locations(document, metadata, viewport, kinds):
                        movement_spent=unit['movement_spent'],
                        actor={'kind': 'unit', 'owner_slot': unit['owner'], 'native_slot': unit['runtime_id'],
                               'prototype_name': unit['prototype_name']})
+        if workshop_status:
+            oak = stage['oak_project']
+            yield dict(entry, pointer=json_pointer(('stages', i, 'oak_project', 'tile')),
+                       kind='point', space=MAP_TILE, label='Resplendent Oak', point=oak['tile'],
+                       production_project=oak['project'], production_minerals=oak['minerals'],
+                       actor={'kind': 'base', 'owner_slot': oak['owner'], 'native_slot': oak['base_slot']})
         for j, city in enumerate(stage.get('support', ())):
             yield dict(entry, pointer=json_pointer(('stages', i, 'support', j, 'tile')),
                        kind='point', space=MAP_TILE, label=city['name'], point=city['tile'],
@@ -914,15 +934,19 @@ def rover_campaign_locations(document, metadata, viewport, kinds):
         checkpoint = action['stage']
         entry = dict(metadata, checkpoint=checkpoint, label=action['label'], viewport_sha256=action['frame_sha256'],
                      viewport_size=viewport, action=action['action'])
-        if checkpoint in city_pick_stages:
+        if workshop_status and action['element'] == 'oak-map-anchor':
+            entry['target_tile_pointer'] = json_pointer(('stages', stage_indices[checkpoint], 'oak_project', 'tile'))
+        elif not workshop_status and checkpoint in city_pick_stages:
             entry['target_tile_pointer'] = actor_paths[checkpoint]
         elif rehome and checkpoint == 'live-06':
             entry['control_pointer'] = json_pointer(('actual_inputs', i, 'bounds'))
         elif not (rehome and checkpoint == 'live-12'):
             j, stage = geometry[checkpoint]
+            target_id = action['element'] if workshop_status else None
+            if rehome and checkpoint == 'live-18':
+                target_id = 'next-city'
             controls = [k for k, element in enumerate(stage['observed_elements'])
-                        if (element['id'] == 'next-city' if rehome and checkpoint == 'live-18'
-                            else element['bounds'] == action['bounds'])]
+                        if (element['id'] == target_id if target_id else element['bounds'] == action['bounds'])]
             if stage['viewport_frame_sha256'] != action['frame_sha256'] or len(controls) != 1:
                 raise ValueError('Original Rover action has no unique same-frame control')
             entry['control_pointer'] = json_pointer(('human_measured_geometry', j, 'observed_elements', controls[0], 'bounds'))
@@ -964,7 +988,7 @@ def rover_campaign_locations(document, metadata, viewport, kinds):
                        pointer=json_pointer(('command_result', name, 'tile')), kind='point', space=MAP_TILE,
                        label=site['name'], point=site['tile'],
                        actor={'kind': 'base', 'owner_slot': 1, 'native_slot': site['slot']})
-    if rehome or go_home:
+    if rehome or go_home or workshop_status:
         return
     for phase, stage in zip(('before', 'after'), document['stages'][-2:], strict=True):
         checkpoint = stage['stage']
