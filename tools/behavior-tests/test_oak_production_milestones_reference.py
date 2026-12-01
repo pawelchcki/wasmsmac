@@ -70,6 +70,8 @@ class OriginalOakOnwardTests(unittest.TestCase):
         self.package = read_json(self.path)
 
     def test_onward_source_matches_frozen_predecessor_and_original_world(self):
+        self.assertEqual(sha256(self.path.read_bytes()).hexdigest(),
+                         '00818e5c0dd326bccec92e586dd9773b231e1a529d74cfc92efa2eff7bfeeafa')
         self.assertEqual(self.package['provenance']['prior_batch_observation_sha256'],sha256(FILE.read_bytes()).hexdigest())
         validate_onward(self.package,self.previous)
 
@@ -87,6 +89,13 @@ class OriginalOakOnwardTests(unittest.TestCase):
                             for row in records))
         self.assertTrue(any(row['checkpoint']=='save-1071-named' and row.get('bounds')==[364,502,510,522]
                             for row in records))
+        points = [r for r in records if r['kind'] == 'point' and 'control_pointer' in r]
+        by_pointer = {r['pointer']: r for r in records}
+        self.assertEqual(len(points), 26)
+        for entry in points:
+            control = by_pointer[entry['control_pointer']]
+            self.assertEqual((entry['checkpoint'], entry['viewport_sha256']),
+                             (control['checkpoint'], control['viewport_sha256']))
 
     def test_onward_rejects_false_prototype_and_nonexclusive_save(self):
         changed=deepcopy(self.package)

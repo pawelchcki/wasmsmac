@@ -6223,6 +6223,14 @@ points retain their physical source frames. The native map before and
 after the interaction is byte-exact, with Stockpile Energy unchanged.
 [Original Habitation Dome availability and Cancel](state_trace/habitation-dome-availability.md)
 
+The isolated original Oak continuation verifies the thirtieth and
+fortieth ordinary turn saves. Oak reaches 81 minerals with the original
+Shard Rover still queued and no design-72 actor. The trace preserves the
+actual Super Tensile Solids award, Frictionless Surfaces choice, and Hive
+Space Elevator notice in this separate original world. The native save
+path remains private and the earlier saves stay byte-exact.
+[Original Oak onward milestones](state_trace/oak-production-milestones.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
