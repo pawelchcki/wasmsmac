@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-transcend-police-state-upheaval-39-reserves",
+      "algorithm": "ui.crossfire_upheaval_threshold.v1",
+      "input": {
+        "difficulty": "Transcend",
+        "reference_rng_seed": 1,
+        "profile": "doctrine-loyalty",
+        "funding_bonus": 28,
+        "starting_reserves": 39,
+        "checkpoints": ["initial-map", "opened", "police-draft", "warning", "warning-dismissed", "cancelled-map", "held", "new-year", "reopened"]
+      }
+    },
+    {
+      "id": "gaian-transcend-police-state-upheaval-40-reserves",
+      "algorithm": "ui.crossfire_upheaval_threshold.v1",
+      "input": {
+        "difficulty": "Transcend",
+        "reference_rng_seed": 1,
+        "profile": "doctrine-loyalty",
+        "funding_bonus": 29,
+        "starting_reserves": 40,
+        "checkpoints": ["initial-map", "opened", "police-draft", "quote-default", "quote-pay-selected", "paid-map", "held", "new-year", "reopened"]
+      }
+    }
+  ]
+}
