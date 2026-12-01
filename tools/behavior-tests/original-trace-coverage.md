@@ -5528,6 +5528,12 @@ Resplendent Oak's intake and all city sites hold. The stored city intakes
 and actual chooser actions are retained across the nine checkpoints.
 [Fresh Heat Wave expiry replays](state_trace/children-of-earth-heat-wave-expiry-contract.md)
 
+The original Turn 740 through Turn 750 archive records the Hive
+completing the Supercollider at Proletarian Knot and its placed entry
+before and after acknowledgment. It also tracks further Hive research,
+the original Hercules receding notice and both native Recon Speeders.
+[Turn 750 campaign](state_trace/post-retirement-t750.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

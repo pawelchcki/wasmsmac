@@ -352,6 +352,9 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
         2186: ('campaign-my2833-hive-secrets-of-creation', 'OK'),
         2202: ('campaign-my2840-advanced-ecological-engineering-breakthrough', 'OK'),
         2203: ('campaign-my2840-advanced-ecological-engineering-research-chooser', 'Progenitor Psych'),
+        2214: ('campaign-my2843-hive-secrets-of-the-manifolds', 'OK'),
+        2218: ('campaign-my2844-hive-supercollider-completion', 'OK'),
+        2232: ('campaign-my2850-third-hercules-perihelion-receded', 'OK'),
     }
     for path in sorted((directory / FOLLOW_ON_DIRECTORY).glob('*.json')):
         source = path.relative_to(directory)
@@ -394,6 +397,11 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                 if speeder := stage.get('recon_speeder_home', stage.get('recon_speeder')):
                     yield dict(metadata, pointer=pointer((*stage_path, 'recon_speeder_home' if 'recon_speeder_home' in stage else 'recon_speeder')),
                                fields=['x', 'y'],
+                               kind='point', space=MAP_TILE, label=speeder['prototype_name'],
+                               point=[speeder['x'], speeder['y']], home_base_id=speeder['home_base_id'],
+                               actor={'kind': 'unit', 'owner_slot': speeder['owner'], 'native_slot': speeder['runtime_id']})
+                for position, speeder in enumerate(stage.get('recon_speeders', ())):
+                    yield dict(metadata, pointer=pointer((*stage_path, 'recon_speeders', position)), fields=['x', 'y'],
                                kind='point', space=MAP_TILE, label=speeder['prototype_name'],
                                point=[speeder['x'], speeder['y']], home_base_id=speeder['home_base_id'],
                                actor={'kind': 'unit', 'owner_slot': speeder['owner'], 'native_slot': speeder['runtime_id']})
