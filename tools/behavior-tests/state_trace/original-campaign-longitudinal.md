@@ -86,3 +86,15 @@ folders. The original audit through MY2451 verified 351 settled grids with
 PYTHONPATH=tools/behavior-tests python3 -m state_trace.original_campaign_grid --root /owner/capture --through MY2451 --summary
 PYTHONPATH=tools/behavior-tests python3 -m state_trace.original_campaign_grid --root /owner/capture --checkpoint MY2445 --xy 1 53
 ```
+
+The private event lookup compares consecutive settled receipts. It exposes
+city appearances, absences and ownership by native tile, project or waiting
+queue changes, and changes to faction alive state, owned research and current
+research target. Each row points to its before and after original records.
+Optional actor rows show the raw native slot at both moments. Through MY2461,
+the original audit observes 730 city, project, faction and research events.
+
+```sh
+PYTHONPATH=tools/behavior-tests python3 -m state_trace.original_campaign_events --root /owner/capture --checkpoint MY2445 --event city-owner-changed
+PYTHONPATH=tools/behavior-tests python3 -m state_trace.original_campaign_events --root /owner/capture --through MY2461 --summary
+```
