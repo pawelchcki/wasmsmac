@@ -344,6 +344,11 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
         2136: ('campaign-my2816-children-of-earth-heat-wave', 'OK'),
         2140: ('campaign-my2817-advanced-subatomic-theory-breakthrough', 'OK'),
         2141: ('campaign-my2817-advanced-subatomic-theory-research-chooser', 'Applied Relativity'),
+        2162: ('campaign-my2826-applied-relativity-breakthrough', 'OK'),
+        2163: ('campaign-my2826-applied-relativity-research-chooser', 'Advanced Ecological Engineering'),
+        2169: ('campaign-my2828-hive-supercollider-authorization', 'OK'),
+        2175: ('campaign-my2830-hive-secrets-of-alpha-centauri', 'OK'),
+        2177: ('campaign-my2830-hive-secrets-of-alpha-centauri-acknowledged', 'OK'),
     }
     for path in sorted((directory / FOLLOW_ON_DIRECTORY).glob('*.json')):
         source = path.relative_to(directory)
@@ -396,9 +401,13 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                                actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['native_slot']})
                 if project := stage.get('project_registry'):
                     for position, queue in enumerate(project['project_city_queues']):
+                        installed_here = project['project_location_slot'] == queue['base_slot']
+                        label = project['project_name'] if installed_here else f"{project['project_name']} production"
                         yield dict(metadata, pointer=pointer((*stage_path, 'project_registry', 'project_city_queues',
                                                               position, 'tile')),
-                                   kind='point', space=MAP_TILE, label=project['project_name'], point=queue['tile'],
+                                   kind='point', space=MAP_TILE, label=label, point=queue['tile'],
+                                   project_location_slot=project['project_location_slot'],
+                                   production_project=queue['project'], production_minerals=queue['minerals'],
                                    actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
                 if intake := stage.get('intake_witness'):
                     for position, city in enumerate(intake['city_stored_intakes']):

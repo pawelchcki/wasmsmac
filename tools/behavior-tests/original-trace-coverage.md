@@ -5490,6 +5490,15 @@ to the new Recon Speeder design in place. The former Rover design
 slot is then reused by the original registry for a Fusion Needlejet.
 [Fresh paid Recon Speeder refits](state_trace/workshop-t700-paid-upgrade-contract.md)
 
+The original Turn 720 through Turn 730 archive records ordinary map
+settlement on both sides of the Hive's advertised economic deadline.
+The same native market stake and headquarters remain. The original
+human award and research choice, the Hive's Supercollider authorization
+and research, and the next Hercules approach are each separately traced.
+Children of Earth's stored intake returns to its earlier level at the
+measured deadline-turn award.
+[Turn 730 campaign](state_trace/post-retirement-t730.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
