@@ -22,6 +22,7 @@ ASTEROID_SOURCE = Path('state_trace/asteroid-campaign-observations/citizen-gaian
 COMMAND_NEXUS_SOURCE = Path('state_trace/command-nexus-campaign-observations/citizen-gaian-command-nexus.json')
 PERIHELION_SOURCE = Path('state_trace/perihelion-campaign-observations/citizen-gaian-hercules-perihelion.json')
 GAIAN_RELOCATION_SOURCE = Path('state_trace/gaian-relocation-campaign-observations/citizen-gaian-my2737-relocation.json')
+PACT_BREAK_SOURCE = Path('state_trace/pact-break-campaign-observations/citizen-gaian-my2738-pact-break.json')
 TRADE_CHECKPOINT = 'barter-confirmed-and-treaty-offered'
 
 
@@ -400,5 +401,25 @@ def gaian_relocation_campaign_locations(directory, kinds=('rectangle',)):
                 # The stage frame records the map after confirmation.
                 metadata.pop('viewport_sha256')
             yield dict(metadata, pointer=pointer(('original_inputs', input_index, 'point')), kind='point',
+                       space=VIEWPORT_SPACE, label=label, point=action['point'],
+                       viewport_size=document['coordinates']['viewport_size'])
+
+
+def pact_break_campaign_locations(directory, kinds=('rectangle',)):
+    source = directory / PACT_BREAK_SOURCE
+    if not source.is_file():
+        return
+    document = route_document(source, 'provenance')
+    columns = {key: index for index, key in enumerate(document['tile_columns'])}
+    for index, stage in enumerate(document['route']):
+        path = ('route', index)
+        yield from stage_locations(PACT_BREAK_SOURCE, document, path, stage, kinds)
+        if 'point' not in kinds:
+            continue
+        yield from stage_tile_locations(PACT_BREAK_SOURCE, path, stage, 'scoped_tiles', columns)
+        if action := stage['original_input']:
+            label = 'Superstring Theory' if stage['id'] == 'post-cyberethics-chooser' else 'OK'
+            metadata = stage_metadata(PACT_BREAK_SOURCE, path, stage)
+            yield dict(metadata, pointer=pointer((*path, 'original_input', 'point')), kind='point',
                        space=VIEWPORT_SPACE, label=label, point=action['point'],
                        viewport_size=document['coordinates']['viewport_size'])
