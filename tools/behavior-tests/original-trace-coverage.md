@@ -5848,6 +5848,14 @@ The first-use tutorial and active Long Range Fire row are measured.
 Both original runs retain the same 22 click locations.
 [Fresh Paradrop and Shard Battery presets](state_trace/workshop-t930-paradrop-artillery-presets-contract.md)
 
+Fresh Turn 930 originals reproduce the Shard Battery birth, then enter
+Long Range Fire. The original refuses the out-of-range tile and accepts
+the farm two spaces away after a separate canceled targeting attempt.
+The successful order removes the farm's native item bit, spends six
+movement points, and clears selection. The index preserves the actual
+pointer motions and four original clicks.
+[Fresh Shard Battery targeting and bombardment](state_trace/workshop-t930-shard-battery-targeting-contract.md)
+
 Two fresh Turn 930 originals separately move the pointer over Yang's
 contact and click it. The original hover highlights the row. The click
 leaves the list open and call fields at zero across 17 samples per

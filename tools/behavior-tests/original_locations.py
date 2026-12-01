@@ -160,6 +160,7 @@ TRACE_CLICK_CONTRACTS = {
     'reference.workshop_t920_photon_hovertank.v1',
     'reference.workshop_t920_photon_hovertank_production.v1',
     'reference.workshop_t930_paradrop_artillery_presets.v1',
+    'reference.workshop_t930_shard_battery_targeting.v1',
     'game.children_of_earth_aerospace_replay.v1',
     'game.ai_late_recycling_tanks.v1',
     'game.ai_late_hab_complex.v1',
@@ -483,6 +484,19 @@ def trace_input_clicks(output, *, unnamed_labels=None, prefix=(), receipt='input
                    checkpoint, VIEWPORT_SPACE, point)
 
 
+def trace_input_pointer_moves(output):
+    for index, stage in enumerate(output['trace']):
+        action = stage.get('input', {})
+        if action.get('control') != 'move-pointer':
+            continue
+        point = action.get('pointer_viewport_point')
+        viewport = recorded_viewport_size(stage)
+        if (viewport and point_space('pointer_viewport_point', 'input', action, point) == VIEWPORT_SPACE
+                and all(0 <= pixel < extent for pixel, extent in zip(point, viewport, strict=True))):
+            yield ('point', ('trace', index, 'input', 'pointer_viewport_point'), 'Pointer move',
+                   stage['id'], VIEWPORT_SPACE, point)
+
+
 def compact_minimap_geometry(output, kinds):
     for index, stage in enumerate(output['trace']):
         checkpoint = stage['id']
@@ -631,6 +645,8 @@ def locations(directory, kinds=('rectangle',)):
                 if 'point' in kinds and contract in TRACE_CLICK_CONTRACTS:
                     geometry = chain(geometry, trace_input_clicks(
                         output, unnamed_labels=UNNAMED_TRACE_CLICK_LABELS.get(contract)))
+                if 'point' in kinds and contract == 'reference.workshop_t930_shard_battery_targeting.v1':
+                    geometry = chain(geometry, trace_input_pointer_moves(output))
                 if 'point' in kinds and contract == 'reference.ai_hive_tachyon_switch.v1':
                     geometry = chain(geometry, trace_input_clicks(output['capital_prefix'], prefix=('capital_prefix',)))
                 if 'point' in kinds and contract == 'game.ai_retirement_continuation_replay.v1':

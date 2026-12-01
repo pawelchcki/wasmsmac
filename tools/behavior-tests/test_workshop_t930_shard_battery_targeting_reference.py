@@ -1,10 +1,11 @@
 """Check actual original TRACE930 Long Range Fire and farm destruction."""
 
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
 from compare import read_json, validate_observations
-from original_locations import MAP_TILE, UNSPECIFIED, VIEWPORT_SPACE, element_metadata, walk_geometry
+from original_locations import MAP_TILE, UNSPECIFIED, VIEWPORT_SPACE, element_metadata, locations, walk_geometry
 
 ROOT = Path(__file__).resolve().parent / 'state_trace'
 SLUG = 'workshop-t930-shard-battery-targeting'
@@ -130,6 +131,21 @@ class WorkshopT930ShardBatteryTargetingTests(unittest.TestCase):
         self.assertEqual(path_points['farm-destroyed', 'source_viewport_point'], [528, 312])
         self.assertTrue(any(kind == 'point' and phase == 'farm-destroyed' and space == MAP_TILE and value == [8, 38]
                             for kind, _, _, phase, space, value in entries))
+
+    def test_exact_original_click_and_pointer_move_locations(self):
+        source = ROOT / f'observations/smacx-gog-2.0-{SLUG}.json'
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'state_trace' / 'observations' / source.name
+            path.parent.mkdir(parents=True)
+            path.symlink_to(source)
+            entries = list(locations(Path(tmp), ('point',)))
+        for field, count in (('click_viewport_point', 4), ('pointer_viewport_point', 3)):
+            rows = [row for row in entries if row['pointer'].endswith(f'/input/{field}')]
+            self.assertEqual(len(rows), count)
+            self.assertEqual({row['space'] for row in rows}, {VIEWPORT_SPACE})
+            self.assertEqual({row['checkpoint']: row['point'] for row in rows}, {
+                stage['id']: stage['input'][field] for stage in self.output['trace'] if field in stage.get('input', {})
+            })
 
 
 if __name__ == '__main__':
