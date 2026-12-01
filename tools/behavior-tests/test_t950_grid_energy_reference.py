@@ -88,6 +88,20 @@ class Trace950GridEnergyTests(unittest.TestCase):
                             and row.get('viewport_size') == [1024, 768] for row in index))
         self.assertTrue(any(row['checkpoint'] == 'MY3056' and row.get('point') == [32, 20]
                             and row['space'] == 'original-map-tile' for row in index))
+        clicks = [row for row in index if row['pointer'].endswith('/pointer_input/click_viewport_point')]
+        self.assertEqual(len(clicks), 19)
+        self.assertEqual({row['checkpoint']: row['point'] for row in clicks}, {
+            stage['id']: stage['pointer_input']['click_viewport_point']
+            for stage in self.points.values() if 'pointer_input' in stage
+        })
+        energy_sites = [row for row in index if '/city_energy/' in row['pointer'] and row['pointer'].endswith('/tile_xy')]
+        self.assertEqual(len(energy_sites), 240)
+        self.assertEqual({row['pointer']: (row['checkpoint'], row['label'], row['point']) for row in energy_sites}, {
+            f'/observations/0/output/trace/{phase}/city_energy/{slot}/tile_xy':
+                (stage['id'], city['name'], city['tile_xy'])
+            for phase, stage in enumerate(self.output['trace'])
+            for slot, city in enumerate(stage.get('city_energy', ()))
+        })
 
     def test_fabricated_bank_flag_or_authored_number_is_rejected(self):
         for key, update in (

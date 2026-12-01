@@ -5952,6 +5952,16 @@ policies, treasury and recorded market fields agree across these
 scoped routes. The trace retains all 25 original clicks.
 [Fresh research allocation and Hive comparison](state_trace/t950-allocation-market-contract.md)
 
+Two fresh Turn 950 originals follow the Planetary Energy Grid through
+completion and the first ordinary follow-up. All 40 direct city
+facility flag sets agree at the completion boundary. Twenty-two of 38
+Hive cities have a direct Energy Bank flag through MY3056. The original
+Datalinks article describes a free Energy Bank at every base and 25
+percent higher Stockpile Energy returns. Separate direct readbacks
+preserve the stored city energy fields and faction reserves. The trace
+keeps 19 original clicks, including navigation into the article.
+[Fresh Grid energy and Datalinks](state_trace/t950-grid-energy-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
