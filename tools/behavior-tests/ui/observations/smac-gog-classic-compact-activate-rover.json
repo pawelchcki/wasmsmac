@@ -1,0 +1,1952 @@
+{
+  "captured_at": "2026-12-01T04:40:21.209254+00:00",
+  "observations": [
+    {
+      "case_sha256": "6e78ddd6a6a6fe162383aa783bc64f5d77f70abf25cf517cebcc89763834f0b3",
+      "id": "classic-compact-activate-other-rover-800",
+      "output": {
+        "independent_tab_witness": {
+          "slot": 6,
+          "tile_xy": [
+            26,
+            20
+          ]
+        },
+        "size": [
+          800,
+          600
+        ],
+        "source": {
+          "bytes_preserved": true,
+          "case": "classic-conquer-rover-fresh-save-resume",
+          "executable_sha256": "0a61eb3642df750c0d5e516c3e3efeb4ad5ae7e1ce3163617759449327952a01",
+          "launch_checkpoints": 7,
+          "save_checkpoints": 5
+        },
+        "space": "viewport-pixels-top-left",
+        "trace": [
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                28,
+                22
+              ],
+              "top_left_tile_xy": [
+                19,
+                13
+              ],
+              "zoom_factor": 0
+            },
+            "id": "map",
+            "paint": {
+              "details": {
+                "elevation": {
+                  "bounds": [
+                    147,
+                    457,
+                    205,
+                    464
+                  ],
+                  "label": "ELEV: 1738M"
+                },
+                "home": {
+                  "bounds": [
+                    15,
+                    507,
+                    66,
+                    514
+                  ],
+                  "label": "BUNKER 118"
+                },
+                "moves": {
+                  "bounds": [
+                    15,
+                    518,
+                    55,
+                    525
+                  ],
+                  "label": "MOVES: 1"
+                },
+                "order": {
+                  "bounds": [
+                    15,
+                    529,
+                    60,
+                    536
+                  ],
+                  "label": "NO ORDERS"
+                },
+                "terrain": {
+                  "bounds": [
+                    147,
+                    468,
+                    202,
+                    475
+                  ],
+                  "label": "FLAT & MOIST"
+                }
+              },
+              "elements": [
+                {
+                  "bounds": [
+                    565,
+                    562,
+                    665,
+                    571
+                  ],
+                  "id": "year",
+                  "label": "MISSION YEAR 2169",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    565,
+                    576,
+                    621,
+                    587
+                  ],
+                  "id": "energy",
+                  "label": "ENERGY: 91",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    44,
+                    474,
+                    100,
+                    483
+                  ],
+                  "id": "rover",
+                  "label": "UNITY ROVER",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ],
+              "hud_matched_roster_slot": 2,
+              "hud_matched_world_actor": {
+                "damage": 0,
+                "design": 11,
+                "home_slot": 3,
+                "moves_spent": 3,
+                "order": 0,
+                "owner": 5,
+                "prototype_name": "Unity Rover",
+                "slot": 2,
+                "tile_offset_bytes": 23848,
+                "x": 28,
+                "y": 22
+              },
+              "tile_glyph_bounds": [
+                194,
+                516,
+                232,
+                525
+              ],
+              "tile_ocr": "28,22",
+              "tile_xy": [
+                28,
+                22
+              ]
+            },
+            "selection_hud": {
+              "details": {
+                "elevation": {
+                  "bounds": [
+                    147,
+                    457,
+                    205,
+                    464
+                  ],
+                  "label": "ELEV: 1738M"
+                },
+                "home": {
+                  "bounds": [
+                    15,
+                    507,
+                    66,
+                    514
+                  ],
+                  "label": "BUNKER 118"
+                },
+                "moves": {
+                  "bounds": [
+                    15,
+                    518,
+                    55,
+                    525
+                  ],
+                  "label": "MOVES: 1"
+                },
+                "order": {
+                  "bounds": [
+                    15,
+                    529,
+                    60,
+                    536
+                  ],
+                  "label": "NO ORDERS"
+                },
+                "terrain": {
+                  "bounds": [
+                    147,
+                    468,
+                    202,
+                    475
+                  ],
+                  "label": "FLAT & MOIST"
+                }
+              },
+              "elements": [
+                {
+                  "bounds": [
+                    565,
+                    562,
+                    665,
+                    571
+                  ],
+                  "id": "year",
+                  "label": "MISSION YEAR 2169",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    565,
+                    576,
+                    621,
+                    587
+                  ],
+                  "id": "energy",
+                  "label": "ENERGY: 91",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    44,
+                    474,
+                    100,
+                    483
+                  ],
+                  "id": "rover",
+                  "label": "UNITY ROVER",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ],
+              "hud_matched_roster_slot": 2,
+              "hud_matched_world_actor": {
+                "damage": 0,
+                "design": 11,
+                "home_slot": 3,
+                "moves_spent": 3,
+                "order": 0,
+                "owner": 5,
+                "prototype_name": "Unity Rover",
+                "slot": 2,
+                "tile_offset_bytes": 23848,
+                "x": 28,
+                "y": 22
+              },
+              "tile_glyph_bounds": [
+                194,
+                516,
+                232,
+                525
+              ],
+              "tile_ocr": "28,22",
+              "tile_xy": [
+                28,
+                22
+              ]
+            },
+            "size": [
+              800,
+              600
+            ],
+            "space": "viewport-pixels-top-left",
+            "world": {
+              "bases": [
+                {
+                  "minerals": 22,
+                  "name": "Sparta Command",
+                  "owner": 5,
+                  "population": 2,
+                  "project": 321,
+                  "project_name": null,
+                  "slot": 0,
+                  "supported_unit_slots": [
+                    0,
+                    8
+                  ],
+                  "tile_offset_bytes": 27940,
+                  "waiting_count": 0,
+                  "x": 22,
+                  "y": 26
+                },
+                {
+                  "minerals": 0,
+                  "name": "Gaia's High Garden",
+                  "owner": 1,
+                  "population": 2,
+                  "project": 1,
+                  "project_name": "Formers",
+                  "slot": 1,
+                  "supported_unit_slots": [
+                    4
+                  ],
+                  "tile_offset_bytes": 13288,
+                  "waiting_count": 0,
+                  "x": 28,
+                  "y": 12
+                },
+                {
+                  "minerals": 6,
+                  "name": "Ironholm",
+                  "owner": 5,
+                  "population": 1,
+                  "project": 2,
+                  "project_name": "Scout Patrol",
+                  "slot": 2,
+                  "supported_unit_slots": [
+                    1,
+                    6,
+                    7
+                  ],
+                  "tile_offset_bytes": 22660,
+                  "waiting_count": 0,
+                  "x": 23,
+                  "y": 21
+                },
+                {
+                  "minerals": 0,
+                  "name": "Bunker 118",
+                  "owner": 5,
+                  "population": 1,
+                  "project": 2,
+                  "project_name": "Scout Patrol",
+                  "slot": 3,
+                  "supported_unit_slots": [
+                    2
+                  ],
+                  "tile_offset_bytes": 21780,
+                  "waiting_count": 0,
+                  "x": 30,
+                  "y": 20
+                },
+                {
+                  "minerals": 0,
+                  "name": "Virgin Soil",
+                  "owner": 1,
+                  "population": 1,
+                  "project": 2,
+                  "project_name": "Scout Patrol",
+                  "slot": 4,
+                  "supported_unit_slots": [
+                    3,
+                    5
+                  ],
+                  "tile_offset_bytes": 14212,
+                  "waiting_count": 0,
+                  "x": 23,
+                  "y": 13
+                },
+                {
+                  "minerals": 0,
+                  "name": "U.N. Health Authority",
+                  "owner": 7,
+                  "population": 1,
+                  "project": 2,
+                  "project_name": "Scout Patrol",
+                  "slot": 5,
+                  "supported_unit_slots": [],
+                  "tile_offset_bytes": 20152,
+                  "waiting_count": 0,
+                  "x": 5,
+                  "y": 19
+                }
+              ],
+              "focus_tiles": [
+                {
+                  "has_base": false,
+                  "has_unit": false,
+                  "tile_offset_bytes": 13200,
+                  "xy": [
+                    24,
+                    12
+                  ]
+                },
+                {
+                  "has_base": true,
+                  "has_unit": true,
+                  "tile_offset_bytes": 14212,
+                  "xy": [
+                    23,
+                    13
+                  ]
+                },
+                {
+                  "has_base": false,
+                  "has_unit": true,
+                  "tile_offset_bytes": 15356,
+                  "xy": [
+                    26,
+                    14
+                  ]
+                }
+              ],
+              "map_dimensions": [
+                48,
+                48
+              ],
+              "native_unit_slots": [],
+              "players": [
+                {
+                  "base_slots": [
+                    1,
+                    4
+                  ],
+                  "slot": 1,
+                  "unit_slots": [
+                    3,
+                    4,
+                    5
+                  ]
+                },
+                {
+                  "base_slots": [],
+                  "slot": 2,
+                  "unit_slots": []
+                },
+                {
+                  "base_slots": [],
+                  "slot": 3,
+                  "unit_slots": []
+                },
+                {
+                  "base_slots": [],
+                  "slot": 4,
+                  "unit_slots": []
+                },
+                {
+                  "base_slots": [
+                    0,
+                    2,
+                    3
+                  ],
+                  "slot": 5,
+                  "unit_slots": [
+                    0,
+                    1,
+                    2,
+                    6,
+                    7,
+                    8
+                  ]
+                },
+                {
+                  "base_slots": [],
+                  "slot": 6,
+                  "unit_slots": []
+                },
+                {
+                  "base_slots": [
+                    5
+                  ],
+                  "slot": 7,
+                  "unit_slots": []
+                }
+              ],
+              "units": [
+                {
+                  "damage": 0,
+                  "design": 2,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "order": 2,
+                  "owner": 5,
+                  "prototype_name": "Scout Patrol",
+                  "slot": 0,
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                },
+                {
+                  "damage": 0,
+                  "design": 2,
+                  "home_slot": 2,
+                  "moves_spent": 0,
+                  "order": 0,
+                  "owner": 5,
+                  "prototype_name": "Scout Patrol",
+                  "slot": 1,
+                  "tile_offset_bytes": 24816,
+                  "x": 25,
+                  "y": 23
+                },
+                {
+                  "damage": 0,
+                  "design": 11,
+                  "home_slot": 3,
+                  "moves_spent": 3,
+                  "order": 0,
+                  "owner": 5,
+                  "prototype_name": "Unity Rover",
+                  "slot": 2,
+                  "tile_offset_bytes": 23848,
+                  "x": 28,
+                  "y": 22
+                },
+                {
+                  "damage": 0,
+                  "design": 2,
+                  "home_slot": 4,
+                  "moves_spent": 0,
+                  "order": 0,
+                  "owner": 1,
+                  "prototype_name": "Scout Patrol",
+                  "slot": 3,
+                  "tile_offset_bytes": 14212,
+                  "x": 23,
+                  "y": 13
+                },
+                {
+                  "damage": 0,
+                  "design": 2,
+                  "home_slot": 1,
+                  "moves_spent": 0,
+                  "order": 0,
+                  "owner": 1,
+                  "prototype_name": "Scout Patrol",
+                  "slot": 4,
+                  "tile_offset_bytes": 13288,
+                  "x": 28,
+                  "y": 12
+                },
+                {
+                  "damage": 0,
+                  "design": 11,
+                  "home_slot": 4,
+                  "moves_spent": 0,
+                  "order": 0,
+                  "owner": 1,
+                  "prototype_name": "Unity Rover",
+                  "slot": 5,
+                  "tile_offset_bytes": 15356,
+                  "x": 26,
+                  "y": 14
+                },
+                {
+                  "damage": 0,
+                  "design": 11,
+                  "home_slot": 2,
+                  "moves_spent": 0,
+                  "order": 0,
+                  "owner": 5,
+                  "prototype_name": "Unity Rover",
+                  "slot": 6,
+                  "tile_offset_bytes": 21692,
+                  "x": 26,
+                  "y": 20
+                },
+                {
+                  "damage": 0,
+                  "design": 11,
+                  "home_slot": 2,
+                  "moves_spent": 0,
+                  "order": 0,
+                  "owner": 5,
+                  "prototype_name": "Unity Rover",
+                  "slot": 7,
+                  "tile_offset_bytes": 22660,
+                  "x": 23,
+                  "y": 21
+                },
+                {
+                  "damage": 0,
+                  "design": 1,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "order": 0,
+                  "owner": 5,
+                  "prototype_name": "Formers",
+                  "slot": 8,
+                  "tile_offset_bytes": 25872,
+                  "x": 24,
+                  "y": 24
+                }
+              ]
+            }
+          },
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                28,
+                22
+              ],
+              "top_left_tile_xy": [
+                19,
+                13
+              ],
+              "zoom_factor": 0
+            },
+            "id": "rover-stack",
+            "input_viewport_point": [
+              337,
+              159
+            ],
+            "paint": {
+              "bounds": [
+                338,
+                161,
+                540,
+                329
+              ],
+              "frame_bounds": [
+                338,
+                160,
+                540,
+                330
+              ],
+              "heading": "stack",
+              "row_pitch_pixels": 14,
+              "rows": [
+                {
+                  "bounds": [
+                    338,
+                    161,
+                    540,
+                    175
+                  ],
+                  "caption_sha256": "8edb8aa020cb87d88124374454dad415805d490d20afed816b9d0b898263b394",
+                  "glyph_bounds": [
+                    350,
+                    164,
+                    455,
+                    173
+                  ],
+                  "index": 0,
+                  "label": "MOVE CURSOR TO HERE",
+                  "selected": false,
+                  "shortcut": "SHIFT+RIGHT",
+                  "shortcut_bounds": [
+                    470,
+                    164,
+                    529,
+                    175
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "ce2093cc5ef34cf07b2c71feff65e75ecfe5963494cc3fb51e4173c38f5f43a8",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    338,
+                    175,
+                    540,
+                    189
+                  ],
+                  "index": 1,
+                  "separator": true
+                },
+                {
+                  "bounds": [
+                    338,
+                    189,
+                    540,
+                    203
+                  ],
+                  "caption_sha256": "6abca252c46c9b39fd3d733f9a8c6fbca91565aae7106ca169cbb0cf9a24fd29",
+                  "glyph_bounds": [
+                    350,
+                    192,
+                    440,
+                    201
+                  ],
+                  "index": 2,
+                  "label": "MOVE UNIT TO HERE",
+                  "selected": false,
+                  "shortcut": null,
+                  "shortcut_bounds": null,
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": null,
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    338,
+                    203,
+                    540,
+                    217
+                  ],
+                  "caption_sha256": "3cbaeb77651896cc5d56e116b45bff0cd4fd3a50e280b78d5a69dc8d8ca2d740",
+                  "glyph_bounds": [
+                    350,
+                    206,
+                    445,
+                    215
+                  ],
+                  "index": 3,
+                  "label": "DISBAND/DESTRUCT",
+                  "selected": false,
+                  "shortcut": "SHIFT+D",
+                  "shortcut_bounds": [
+                    490,
+                    206,
+                    528,
+                    215
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "a4536d012b857d4c9bd718908e6c8061b5646c3f8d77ec4caca78eceef03a162",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    338,
+                    217,
+                    540,
+                    231
+                  ],
+                  "caption_sha256": "0b5836de2e66f7267712464c9549077d52ee4659d423eed15c0d478b57c39f66",
+                  "glyph_bounds": [
+                    350,
+                    220,
+                    471,
+                    231
+                  ],
+                  "index": 4,
+                  "label": "DESTROY ENHANCEMENT",
+                  "selected": false,
+                  "shortcut": "D",
+                  "shortcut_bounds": [
+                    521,
+                    220,
+                    528,
+                    229
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "5eda64e740ca9ccf6609fcc5e5ea98694595f15f071c23a08404b64717fcf7f9",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    338,
+                    231,
+                    540,
+                    245
+                  ],
+                  "index": 5,
+                  "separator": true
+                },
+                {
+                  "bounds": [
+                    338,
+                    245,
+                    540,
+                    259
+                  ],
+                  "caption_sha256": "fe4d16c8bd062f6c775ba45fcf59a4a7b6db4eb0ea76fb54a0c998c2a4cd4cc6",
+                  "glyph_bounds": [
+                    350,
+                    248,
+                    460,
+                    257
+                  ],
+                  "index": 6,
+                  "label": "CENTER ON ACTIVE UNIT",
+                  "selected": false,
+                  "shortcut": "C",
+                  "shortcut_bounds": [
+                    521,
+                    248,
+                    528,
+                    257
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "5c49c9b5887c13975e91b203a9d0b8ee0fe87b1d5628b5a5d37544c2acbe4264",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    338,
+                    259,
+                    540,
+                    273
+                  ],
+                  "caption_sha256": "a7f3e28586f5ad468d7f181138d0fd7eab12ca475608805f53571527c177873e",
+                  "glyph_bounds": [
+                    349,
+                    262,
+                    440,
+                    271
+                  ],
+                  "index": 7,
+                  "label": "ACTIVATE UNIT HERE",
+                  "selected": false,
+                  "shortcut": "A",
+                  "shortcut_bounds": [
+                    521,
+                    262,
+                    528,
+                    271
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "3f9533eff5792f2ae0aac5aa6164ea6dadf36d4dd284327d9d5a66dfddd9625e",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    338,
+                    273,
+                    540,
+                    287
+                  ],
+                  "caption_sha256": "b0a01e324c5761346a99f141ffd2d2d0201e0321161de253941d0205c3959e01",
+                  "glyph_bounds": [
+                    350,
+                    276,
+                    414,
+                    285
+                  ],
+                  "index": 8,
+                  "label": "END THE TURN",
+                  "selected": false,
+                  "shortcut": "CTRL+ENTER",
+                  "shortcut_bounds": [
+                    463,
+                    276,
+                    528,
+                    285
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "0fd109061ecaec69debaa367738b7fd5f3e9e7cc85450b61dc3c35e60a667242",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    338,
+                    287,
+                    540,
+                    301
+                  ],
+                  "index": 9,
+                  "separator": true
+                },
+                {
+                  "bounds": [
+                    338,
+                    301,
+                    540,
+                    315
+                  ],
+                  "caption_sha256": "e3d043abbd35ea68ba71e5e6396bbea41b92ad15e8eb9bc209a8b66a7349edfd",
+                  "glyph_bounds": [
+                    350,
+                    304,
+                    450,
+                    315
+                  ],
+                  "index": 10,
+                  "label": "INFO ON THIS SQUARE",
+                  "selected": false,
+                  "shortcut": "SHIFT+RIGHT",
+                  "shortcut_bounds": [
+                    470,
+                    304,
+                    529,
+                    315
+                  ],
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": "ce2093cc5ef34cf07b2c71feff65e75ecfe5963494cc3fb51e4173c38f5f43a8",
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    338,
+                    315,
+                    540,
+                    329
+                  ],
+                  "caption_sha256": "daef03d030bdb194cae664e749a13ad6c55b654d37761bcedbf598845e87ec5f",
+                  "glyph_bounds": [
+                    350,
+                    318,
+                    374,
+                    329
+                  ],
+                  "index": 11,
+                  "label": "HELP",
+                  "selected": false,
+                  "shortcut": null,
+                  "shortcut_bounds": null,
+                  "shortcut_overflows_row": false,
+                  "shortcut_sha256": null,
+                  "tone": "light"
+                }
+              ],
+              "viewport_edges": []
+            },
+            "selection_hud": {
+              "details": {
+                "elevation": {
+                  "bounds": [
+                    147,
+                    457,
+                    205,
+                    464
+                  ],
+                  "label": "ELEV: 1738M"
+                },
+                "home": {
+                  "bounds": [
+                    15,
+                    507,
+                    66,
+                    514
+                  ],
+                  "label": "BUNKER 118"
+                },
+                "moves": {
+                  "bounds": [
+                    15,
+                    518,
+                    55,
+                    525
+                  ],
+                  "label": "MOVES: 1"
+                },
+                "order": {
+                  "bounds": [
+                    15,
+                    529,
+                    60,
+                    536
+                  ],
+                  "label": "NO ORDERS"
+                },
+                "terrain": {
+                  "bounds": [
+                    147,
+                    468,
+                    202,
+                    475
+                  ],
+                  "label": "FLAT & MOIST"
+                }
+              },
+              "elements": [
+                {
+                  "bounds": [
+                    565,
+                    562,
+                    665,
+                    571
+                  ],
+                  "id": "year",
+                  "label": "MISSION YEAR 2169",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    565,
+                    576,
+                    621,
+                    587
+                  ],
+                  "id": "energy",
+                  "label": "ENERGY: 91",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    44,
+                    474,
+                    100,
+                    483
+                  ],
+                  "id": "rover",
+                  "label": "UNITY ROVER",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ],
+              "hud_matched_roster_slot": 2,
+              "hud_matched_world_actor": {
+                "damage": 0,
+                "design": 11,
+                "home_slot": 3,
+                "moves_spent": 3,
+                "order": 0,
+                "owner": 5,
+                "prototype_name": "Unity Rover",
+                "slot": 2,
+                "tile_offset_bytes": 23848,
+                "x": 28,
+                "y": 22
+              },
+              "tile_glyph_bounds": [
+                194,
+                516,
+                232,
+                525
+              ],
+              "tile_ocr": "28,22",
+              "tile_xy": [
+                28,
+                22
+              ]
+            },
+            "size": [
+              800,
+              600
+            ],
+            "space": "viewport-pixels-top-left",
+            "world": {
+              "bases": [
+                {
+                  "minerals": 22,
+                  "name": "Sparta Command",
+                  "owner": 5,
+                  "population": 2,
+                  "project": 321,
+                  "project_name": null,
+                  "slot": 0,
+                  "supported_unit_slots": [
+                    0,
+                    8
+                  ],
+                  "tile_offset_bytes": 27940,
+                  "waiting_count": 0,
+                  "x": 22,
+                  "y": 26
+                },
+                {
+                  "minerals": 0,
+                  "name": "Gaia's High Garden",
+                  "owner": 1,
+                  "population": 2,
+                  "project": 1,
+                  "project_name": "Formers",
+                  "slot": 1,
+                  "supported_unit_slots": [
+                    4
+                  ],
+                  "tile_offset_bytes": 13288,
+                  "waiting_count": 0,
+                  "x": 28,
+                  "y": 12
+                },
+                {
+                  "minerals": 6,
+                  "name": "Ironholm",
+                  "owner": 5,
+                  "population": 1,
+                  "project": 2,
+                  "project_name": "Scout Patrol",
+                  "slot": 2,
+                  "supported_unit_slots": [
+                    1,
+                    6,
+                    7
+                  ],
+                  "tile_offset_bytes": 22660,
+                  "waiting_count": 0,
+                  "x": 23,
+                  "y": 21
+                },
+                {
+                  "minerals": 0,
+                  "name": "Bunker 118",
+                  "owner": 5,
+                  "population": 1,
+                  "project": 2,
+                  "project_name": "Scout Patrol",
+                  "slot": 3,
+                  "supported_unit_slots": [
+                    2
+                  ],
+                  "tile_offset_bytes": 21780,
+                  "waiting_count": 0,
+                  "x": 30,
+                  "y": 20
+                },
+                {
+                  "minerals": 0,
+                  "name": "Virgin Soil",
+                  "owner": 1,
+                  "population": 1,
+                  "project": 2,
+                  "project_name": "Scout Patrol",
+                  "slot": 4,
+                  "supported_unit_slots": [
+                    3,
+                    5
+                  ],
+                  "tile_offset_bytes": 14212,
+                  "waiting_count": 0,
+                  "x": 23,
+                  "y": 13
+                },
+                {
+                  "minerals": 0,
+                  "name": "U.N. Health Authority",
+                  "owner": 7,
+                  "population": 1,
+                  "project": 2,
+                  "project_name": "Scout Patrol",
+                  "slot": 5,
+                  "supported_unit_slots": [],
+                  "tile_offset_bytes": 20152,
+                  "waiting_count": 0,
+                  "x": 5,
+                  "y": 19
+                }
+              ],
+              "focus_tiles": [
+                {
+                  "has_base": false,
+                  "has_unit": false,
+                  "tile_offset_bytes": 13200,
+                  "xy": [
+                    24,
+                    12
+                  ]
+                },
+                {
+                  "has_base": true,
+                  "has_unit": true,
+                  "tile_offset_bytes": 14212,
+                  "xy": [
+                    23,
+                    13
+                  ]
+                },
+                {
+                  "has_base": false,
+                  "has_unit": true,
+                  "tile_offset_bytes": 15356,
+                  "xy": [
+                    26,
+                    14
+                  ]
+                }
+              ],
+              "map_dimensions": [
+                48,
+                48
+              ],
+              "native_unit_slots": [],
+              "players": [
+                {
+                  "base_slots": [
+                    1,
+                    4
+                  ],
+                  "slot": 1,
+                  "unit_slots": [
+                    3,
+                    4,
+                    5
+                  ]
+                },
+                {
+                  "base_slots": [],
+                  "slot": 2,
+                  "unit_slots": []
+                },
+                {
+                  "base_slots": [],
+                  "slot": 3,
+                  "unit_slots": []
+                },
+                {
+                  "base_slots": [],
+                  "slot": 4,
+                  "unit_slots": []
+                },
+                {
+                  "base_slots": [
+                    0,
+                    2,
+                    3
+                  ],
+                  "slot": 5,
+                  "unit_slots": [
+                    0,
+                    1,
+                    2,
+                    6,
+                    7,
+                    8
+                  ]
+                },
+                {
+                  "base_slots": [],
+                  "slot": 6,
+                  "unit_slots": []
+                },
+                {
+                  "base_slots": [
+                    5
+                  ],
+                  "slot": 7,
+                  "unit_slots": []
+                }
+              ],
+              "units": [
+                {
+                  "damage": 0,
+                  "design": 2,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "order": 2,
+                  "owner": 5,
+                  "prototype_name": "Scout Patrol",
+                  "slot": 0,
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                },
+                {
+                  "damage": 0,
+                  "design": 2,
+                  "home_slot": 2,
+                  "moves_spent": 0,
+                  "order": 0,
+                  "owner": 5,
+                  "prototype_name": "Scout Patrol",
+                  "slot": 1,
+                  "tile_offset_bytes": 24816,
+                  "x": 25,
+                  "y": 23
+                },
+                {
+                  "damage": 0,
+                  "design": 11,
+                  "home_slot": 3,
+                  "moves_spent": 3,
+                  "order": 0,
+                  "owner": 5,
+                  "prototype_name": "Unity Rover",
+                  "slot": 2,
+                  "tile_offset_bytes": 23848,
+                  "x": 28,
+                  "y": 22
+                },
+                {
+                  "damage": 0,
+                  "design": 2,
+                  "home_slot": 4,
+                  "moves_spent": 0,
+                  "order": 0,
+                  "owner": 1,
+                  "prototype_name": "Scout Patrol",
+                  "slot": 3,
+                  "tile_offset_bytes": 14212,
+                  "x": 23,
+                  "y": 13
+                },
+                {
+                  "damage": 0,
+                  "design": 2,
+                  "home_slot": 1,
+                  "moves_spent": 0,
+                  "order": 0,
+                  "owner": 1,
+                  "prototype_name": "Scout Patrol",
+                  "slot": 4,
+                  "tile_offset_bytes": 13288,
+                  "x": 28,
+                  "y": 12
+                },
+                {
+                  "damage": 0,
+                  "design": 11,
+                  "home_slot": 4,
+                  "moves_spent": 0,
+                  "order": 0,
+                  "owner": 1,
+                  "prototype_name": "Unity Rover",
+                  "slot": 5,
+                  "tile_offset_bytes": 15356,
+                  "x": 26,
+                  "y": 14
+                },
+                {
+                  "damage": 0,
+                  "design": 11,
+                  "home_slot": 2,
+                  "moves_spent": 0,
+                  "order": 0,
+                  "owner": 5,
+                  "prototype_name": "Unity Rover",
+                  "slot": 6,
+                  "tile_offset_bytes": 21692,
+                  "x": 26,
+                  "y": 20
+                },
+                {
+                  "damage": 0,
+                  "design": 11,
+                  "home_slot": 2,
+                  "moves_spent": 0,
+                  "order": 0,
+                  "owner": 5,
+                  "prototype_name": "Unity Rover",
+                  "slot": 7,
+                  "tile_offset_bytes": 22660,
+                  "x": 23,
+                  "y": 21
+                },
+                {
+                  "damage": 0,
+                  "design": 1,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "order": 0,
+                  "owner": 5,
+                  "prototype_name": "Formers",
+                  "slot": 8,
+                  "tile_offset_bytes": 25872,
+                  "x": 24,
+                  "y": 24
+                }
+              ]
+            }
+          },
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                28,
+                22
+              ],
+              "top_left_tile_xy": [
+                19,
+                13
+              ],
+              "zoom_factor": 0
+            },
+            "camera_changed": false,
+            "id": "result",
+            "input_viewport_point": [
+              395,
+              266
+            ],
+            "paint": {
+              "details": {
+                "elevation": {
+                  "bounds": [
+                    147,
+                    457,
+                    199,
+                    464
+                  ],
+                  "label": "ELEV: 928M"
+                },
+                "home": {
+                  "bounds": [
+                    15,
+                    507,
+                    55,
+                    514
+                  ],
+                  "label": "LRONHELM"
+                },
+                "moves": {
+                  "bounds": [
+                    15,
+                    518,
+                    55,
+                    525
+                  ],
+                  "label": "MOVES: 2"
+                },
+                "order": {
+                  "bounds": [
+                    15,
+                    529,
+                    60,
+                    536
+                  ],
+                  "label": "NO ORDERS"
+                },
+                "terrain": {
+                  "bounds": [
+                    147,
+                    468,
+                    218,
+                    477
+                  ],
+                  "label": "ROLLING & MOIST"
+                }
+              },
+              "elements": [
+                {
+                  "bounds": [
+                    565,
+                    562,
+                    665,
+                    571
+                  ],
+                  "id": "year",
+                  "label": "MISSION YEAR 2169",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    565,
+                    576,
+                    621,
+                    587
+                  ],
+                  "id": "energy",
+                  "label": "ENERGY: 91",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    44,
+                    474,
+                    100,
+                    483
+                  ],
+                  "id": "rover",
+                  "label": "UNITY ROVER",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ],
+              "hud_matched_roster_slot": 6,
+              "hud_matched_world_actor": {
+                "damage": 0,
+                "design": 11,
+                "home_slot": 2,
+                "moves_spent": 0,
+                "order": 0,
+                "owner": 5,
+                "prototype_name": "Unity Rover",
+                "slot": 6,
+                "tile_offset_bytes": 21692,
+                "x": 26,
+                "y": 20
+              },
+              "tile_glyph_bounds": [
+                194,
+                516,
+                232,
+                525
+              ],
+              "tile_ocr": "26,2C",
+              "tile_xy": [
+                26,
+                20
+              ]
+            },
+            "selection_hud": {
+              "details": {
+                "elevation": {
+                  "bounds": [
+                    147,
+                    457,
+                    199,
+                    464
+                  ],
+                  "label": "ELEV: 928M"
+                },
+                "home": {
+                  "bounds": [
+                    15,
+                    507,
+                    55,
+                    514
+                  ],
+                  "label": "LRONHELM"
+                },
+                "moves": {
+                  "bounds": [
+                    15,
+                    518,
+                    55,
+                    525
+                  ],
+                  "label": "MOVES: 2"
+                },
+                "order": {
+                  "bounds": [
+                    15,
+                    529,
+                    60,
+                    536
+                  ],
+                  "label": "NO ORDERS"
+                },
+                "terrain": {
+                  "bounds": [
+                    147,
+                    468,
+                    218,
+                    477
+                  ],
+                  "label": "ROLLING & MOIST"
+                }
+              },
+              "elements": [
+                {
+                  "bounds": [
+                    565,
+                    562,
+                    665,
+                    571
+                  ],
+                  "id": "year",
+                  "label": "MISSION YEAR 2169",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    565,
+                    576,
+                    621,
+                    587
+                  ],
+                  "id": "energy",
+                  "label": "ENERGY: 91",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    44,
+                    474,
+                    100,
+                    483
+                  ],
+                  "id": "rover",
+                  "label": "UNITY ROVER",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ],
+              "hud_matched_roster_slot": 6,
+              "hud_matched_world_actor": {
+                "damage": 0,
+                "design": 11,
+                "home_slot": 2,
+                "moves_spent": 0,
+                "order": 0,
+                "owner": 5,
+                "prototype_name": "Unity Rover",
+                "slot": 6,
+                "tile_offset_bytes": 21692,
+                "x": 26,
+                "y": 20
+              },
+              "tile_glyph_bounds": [
+                194,
+                516,
+                232,
+                525
+              ],
+              "tile_ocr": "26,2C",
+              "tile_xy": [
+                26,
+                20
+              ]
+            },
+            "size": [
+              800,
+              600
+            ],
+            "space": "viewport-pixels-top-left",
+            "world": {
+              "bases": [
+                {
+                  "minerals": 22,
+                  "name": "Sparta Command",
+                  "owner": 5,
+                  "population": 2,
+                  "project": 321,
+                  "project_name": null,
+                  "slot": 0,
+                  "supported_unit_slots": [
+                    0,
+                    8
+                  ],
+                  "tile_offset_bytes": 27940,
+                  "waiting_count": 0,
+                  "x": 22,
+                  "y": 26
+                },
+                {
+                  "minerals": 0,
+                  "name": "Gaia's High Garden",
+                  "owner": 1,
+                  "population": 2,
+                  "project": 1,
+                  "project_name": "Formers",
+                  "slot": 1,
+                  "supported_unit_slots": [
+                    4
+                  ],
+                  "tile_offset_bytes": 13288,
+                  "waiting_count": 0,
+                  "x": 28,
+                  "y": 12
+                },
+                {
+                  "minerals": 6,
+                  "name": "Ironholm",
+                  "owner": 5,
+                  "population": 1,
+                  "project": 2,
+                  "project_name": "Scout Patrol",
+                  "slot": 2,
+                  "supported_unit_slots": [
+                    1,
+                    6,
+                    7
+                  ],
+                  "tile_offset_bytes": 22660,
+                  "waiting_count": 0,
+                  "x": 23,
+                  "y": 21
+                },
+                {
+                  "minerals": 0,
+                  "name": "Bunker 118",
+                  "owner": 5,
+                  "population": 1,
+                  "project": 2,
+                  "project_name": "Scout Patrol",
+                  "slot": 3,
+                  "supported_unit_slots": [
+                    2
+                  ],
+                  "tile_offset_bytes": 21780,
+                  "waiting_count": 0,
+                  "x": 30,
+                  "y": 20
+                },
+                {
+                  "minerals": 0,
+                  "name": "Virgin Soil",
+                  "owner": 1,
+                  "population": 1,
+                  "project": 2,
+                  "project_name": "Scout Patrol",
+                  "slot": 4,
+                  "supported_unit_slots": [
+                    3,
+                    5
+                  ],
+                  "tile_offset_bytes": 14212,
+                  "waiting_count": 0,
+                  "x": 23,
+                  "y": 13
+                },
+                {
+                  "minerals": 0,
+                  "name": "U.N. Health Authority",
+                  "owner": 7,
+                  "population": 1,
+                  "project": 2,
+                  "project_name": "Scout Patrol",
+                  "slot": 5,
+                  "supported_unit_slots": [],
+                  "tile_offset_bytes": 20152,
+                  "waiting_count": 0,
+                  "x": 5,
+                  "y": 19
+                }
+              ],
+              "focus_tiles": [
+                {
+                  "has_base": false,
+                  "has_unit": false,
+                  "tile_offset_bytes": 13200,
+                  "xy": [
+                    24,
+                    12
+                  ]
+                },
+                {
+                  "has_base": true,
+                  "has_unit": true,
+                  "tile_offset_bytes": 14212,
+                  "xy": [
+                    23,
+                    13
+                  ]
+                },
+                {
+                  "has_base": false,
+                  "has_unit": true,
+                  "tile_offset_bytes": 15356,
+                  "xy": [
+                    26,
+                    14
+                  ]
+                }
+              ],
+              "map_dimensions": [
+                48,
+                48
+              ],
+              "native_unit_slots": [],
+              "players": [
+                {
+                  "base_slots": [
+                    1,
+                    4
+                  ],
+                  "slot": 1,
+                  "unit_slots": [
+                    3,
+                    4,
+                    5
+                  ]
+                },
+                {
+                  "base_slots": [],
+                  "slot": 2,
+                  "unit_slots": []
+                },
+                {
+                  "base_slots": [],
+                  "slot": 3,
+                  "unit_slots": []
+                },
+                {
+                  "base_slots": [],
+                  "slot": 4,
+                  "unit_slots": []
+                },
+                {
+                  "base_slots": [
+                    0,
+                    2,
+                    3
+                  ],
+                  "slot": 5,
+                  "unit_slots": [
+                    0,
+                    1,
+                    2,
+                    6,
+                    7,
+                    8
+                  ]
+                },
+                {
+                  "base_slots": [],
+                  "slot": 6,
+                  "unit_slots": []
+                },
+                {
+                  "base_slots": [
+                    5
+                  ],
+                  "slot": 7,
+                  "unit_slots": []
+                }
+              ],
+              "units": [
+                {
+                  "damage": 0,
+                  "design": 2,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "order": 2,
+                  "owner": 5,
+                  "prototype_name": "Scout Patrol",
+                  "slot": 0,
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                },
+                {
+                  "damage": 0,
+                  "design": 2,
+                  "home_slot": 2,
+                  "moves_spent": 0,
+                  "order": 0,
+                  "owner": 5,
+                  "prototype_name": "Scout Patrol",
+                  "slot": 1,
+                  "tile_offset_bytes": 24816,
+                  "x": 25,
+                  "y": 23
+                },
+                {
+                  "damage": 0,
+                  "design": 11,
+                  "home_slot": 3,
+                  "moves_spent": 3,
+                  "order": 0,
+                  "owner": 5,
+                  "prototype_name": "Unity Rover",
+                  "slot": 2,
+                  "tile_offset_bytes": 23848,
+                  "x": 28,
+                  "y": 22
+                },
+                {
+                  "damage": 0,
+                  "design": 2,
+                  "home_slot": 4,
+                  "moves_spent": 0,
+                  "order": 0,
+                  "owner": 1,
+                  "prototype_name": "Scout Patrol",
+                  "slot": 3,
+                  "tile_offset_bytes": 14212,
+                  "x": 23,
+                  "y": 13
+                },
+                {
+                  "damage": 0,
+                  "design": 2,
+                  "home_slot": 1,
+                  "moves_spent": 0,
+                  "order": 0,
+                  "owner": 1,
+                  "prototype_name": "Scout Patrol",
+                  "slot": 4,
+                  "tile_offset_bytes": 13288,
+                  "x": 28,
+                  "y": 12
+                },
+                {
+                  "damage": 0,
+                  "design": 11,
+                  "home_slot": 4,
+                  "moves_spent": 0,
+                  "order": 0,
+                  "owner": 1,
+                  "prototype_name": "Unity Rover",
+                  "slot": 5,
+                  "tile_offset_bytes": 15356,
+                  "x": 26,
+                  "y": 14
+                },
+                {
+                  "damage": 0,
+                  "design": 11,
+                  "home_slot": 2,
+                  "moves_spent": 0,
+                  "order": 0,
+                  "owner": 5,
+                  "prototype_name": "Unity Rover",
+                  "slot": 6,
+                  "tile_offset_bytes": 21692,
+                  "x": 26,
+                  "y": 20
+                },
+                {
+                  "damage": 0,
+                  "design": 11,
+                  "home_slot": 2,
+                  "moves_spent": 0,
+                  "order": 0,
+                  "owner": 5,
+                  "prototype_name": "Unity Rover",
+                  "slot": 7,
+                  "tile_offset_bytes": 22660,
+                  "x": 23,
+                  "y": 21
+                },
+                {
+                  "damage": 0,
+                  "design": 1,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "order": 0,
+                  "owner": 5,
+                  "prototype_name": "Formers",
+                  "slot": 8,
+                  "tile_offset_bytes": 25872,
+                  "x": 24,
+                  "y": 24
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "057ac6dae8c11a953885f6bb44e962d9e994b43ff209a66b91319089344deedd",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "ui.classic_compact_activate_rover.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "0a61eb3642df750c0d5e516c3e3efeb4ad5ae7e1ce3163617759449327952a01",
+    "kind": "original-executable",
+    "name": "smac-classic-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "8c7b2b27bcbe8d2a3ab6f8a4bec1380cdef310dd0af69e4bce43ce510e078ec2",
+  "version": 1
+}

@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "name": "Original Classic compact Activate Unit Here on the other Rover",
+  "cases": [
+    {
+      "id": "classic-compact-activate-other-rover-800",
+      "algorithm": "ui.classic_compact_activate_rover.v1",
+      "input": {
+        "viewport": [800, 600],
+        "source_case": "classic-conquer-rover-fresh-save-resume",
+        "source_checkpoints": 5,
+        "context": {"right_click": [337, 159]},
+        "activation": {"menu_row": "ACTIVATE UNIT HERE", "point": [395, 266]}
+      }
+    }
+  ]
+}
