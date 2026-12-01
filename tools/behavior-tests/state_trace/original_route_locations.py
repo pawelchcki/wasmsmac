@@ -403,11 +403,16 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                                kind='point', space=MAP_TILE, label=speeder['prototype_name'],
                                point=[speeder['x'], speeder['y']], home_base_id=speeder['home_base_id'],
                                actor={'kind': 'unit', 'owner_slot': speeder['owner'], 'native_slot': speeder['runtime_id']})
-                for position, speeder in enumerate(stage.get('recon_speeders', ())):
-                    yield dict(metadata, pointer=pointer((*stage_path, 'recon_speeders', position)), fields=['x', 'y'],
-                               kind='point', space=MAP_TILE, label=speeder['prototype_name'],
-                               point=[speeder['x'], speeder['y']], home_base_id=speeder['home_base_id'],
-                               actor={'kind': 'unit', 'owner_slot': speeder['owner'], 'native_slot': speeder['runtime_id']})
+                for field in ('recon_speeders', 'fungicidal_formers'):
+                    for position, unit in enumerate(stage.get(field, ())):
+                        yield dict(metadata, pointer=pointer((*stage_path, field, position)), fields=['x', 'y'],
+                                   kind='point', space=MAP_TILE, label=unit['prototype_name'],
+                                   point=[unit['x'], unit['y']], home_base_id=unit['home_base_id'],
+                                   actor={'kind': 'unit', 'owner_slot': unit['owner'], 'native_slot': unit['runtime_id']})
+                if mouse := stage.get('secondary_mouse'):
+                    yield dict(metadata, pointer=pointer((*stage_path, 'secondary_mouse', 'viewport_point')),
+                               kind='point', space=VIEWPORT_SPACE, label='Map context menu',
+                               point=mouse['viewport_point'], viewport_size=document['coordinates']['viewport_size'])
                 if former := stage.get('fungicidal_former'):
                     yield dict(metadata, pointer=pointer((*stage_path, 'fungicidal_former')), fields=['x', 'y'],
                                kind='point', space=MAP_TILE, label=former['prototype_name'],

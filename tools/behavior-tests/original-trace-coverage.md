@@ -5594,6 +5594,13 @@ reproduces the Great Clustering epidemic and acknowledgment, matching
 all 46 city sites and populations at the directly comparable stages.
 [Fresh Fungicidal Formers birth and epidemic](state_trace/gaian-fungicidal-formers-replay-contract.md)
 
+The original Turn 790 through Turn 800 archive records the Formers’
+activation retry, three actual movement inputs, and the original Plant
+Fungus replacement confirmation. It follows native work and tile fields
+through planting and removal, and records the Orbital Spaceflight award
+and Advanced Spaceflight choice through the next numbered save.
+[Turn 800 campaign](state_trace/post-retirement-t800.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
