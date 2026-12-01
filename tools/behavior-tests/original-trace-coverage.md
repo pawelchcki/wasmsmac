@@ -5813,6 +5813,18 @@ with 42 stock. The first pair records the two designs and twelve original
 clicks through the actual Cancel.
 [Fresh Photon Wall Hovertank offer](state_trace/workshop-t920-photon-hovertank-contract.md)
 
+The Turn 920 through Turn 930 archive follows six original Hive Lab
+notices at U.N. Headquarters and Society Grid, with measured Hive
+satellite totals rising from 5 to 11. It records both Orbital Attack
+targets, the original zero-pod guard and return to the map, the Commlink
+quit cancellation while one turn is queued, Oak's Hologram Theatre
+completion, and the original Industrial Nanorobotics award and selection
+of Adaptive Economics. The location index binds the native widgets and
+paint to their own frames and preserves six named builder sites and 37
+original pointer inputs. The recovered Turn 930 save reaches native 931
+with 41 cities and 313 units across all seven factions.
+[Turn 930 campaign](state_trace/post-retirement-t930.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

@@ -77,6 +77,29 @@ def stage_locations(source, document, path, stage, kinds):
                 state.update(crop_rgb_sha256=crop_hash, measurement_frame_sha256=measurement)
             yield rectangle(metadata, (*path, 'paint', index, 'bounds'), control['label'], control['bounds'],
                             viewport_size=viewport, **state)
+        for index, witness in enumerate(stage.get('paint_witnesses', ())):
+            source = witness['source']
+            witness_metadata = dict(metadata, viewport_sha256=source['frame_sha256'],
+                                    source_receipt_sha256=source['ocr-lines_sha256'])
+            for position, line in enumerate(witness['paint']):
+                yield rectangle(witness_metadata, (*path, 'paint_witnesses', index, 'paint', position, 'bounds'),
+                                line['label'], line['bounds'], viewport_size=witness['viewport_size'])
+
+
+def registered_widget_locations(stage, stage_path, metadata, viewport):
+    for root, widgets in stage['native_widgets'].items():
+        for position, widget in enumerate(widgets):
+            label = f"{widget['id']} {widget['kind']}"
+            state = {key: widget[key] for key in ('local_visible', 'subtree_visible')}
+            if 'selection_word' in widget:
+                state['selected'] = widget['selection_word'] == 1
+            observed = dict(metadata, geometry_source='original-native-widget', element_state=state,
+                            source_receipt_sha256=stage['source']['registered-widgets_sha256'])
+            stem = (*stage_path, 'native_widgets', root, position)
+            yield rectangle(observed, (*stem, 'viewport_bounds'), label, widget['viewport_bounds'],
+                            viewport_size=viewport)
+            yield dict(observed, pointer=pointer((*stem, 'local_bounds')), kind='rectangle',
+                       space='original-element-local', label=label, bounds=widget['local_bounds'])
 
 
 def lal_barter_campaign_locations(directory, kinds=('rectangle',)):
@@ -484,6 +507,9 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
             yield from stage_locations(source, document, stage_path, stage, kinds)
             metadata = stage_metadata(source, stage_path, stage)
             if 'rectangle' in kinds:
+                if 'native_widgets' in stage:
+                    yield from registered_widget_locations(stage, stage_path, metadata,
+                                                           document['coordinates']['viewport_size'])
                 if map_widget := stage.get('world_map_hit_area'):
                     yield rectangle(metadata, (*stage_path, 'world_map_hit_area', 'native_hit_area'),
                                     'World Map hit area', map_widget['native_hit_area'],
@@ -586,6 +612,17 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                                        actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
                 if readback := stage.get('project_readback'):
                     yield from project_readback_locations(readback, stage_path, metadata, selected_project)
+                if city := stage.get('city_witness'):
+                    base = city['base']
+                    for position, facility in enumerate(city['installed_facility_ids']):
+                        if label := city['labels'].get(str(facility)):
+                            yield dict(metadata, pointer=pointer((*stage_path, 'city_witness', 'base')),
+                                       kind='point', fields=['x', 'y'], space=MAP_TILE, label=label,
+                                       point=[base['x'], base['y']], facility_id=facility, installed=True,
+                                       installed_facility_pointer=pointer((*stage_path, 'city_witness',
+                                                                           'installed_facility_ids', position)),
+                                       actor={'kind': 'base', 'owner_slot': base['owner'],
+                                              'native_slot': base['runtime_id']})
                 for field in ('intake_witness', 'dust_cloud'):
                     if intake := stage.get(field):
                         for position, city in enumerate(intake['city_stored_intakes']):
@@ -610,6 +647,7 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
             yield from environmental_change_locations(source, document, stage_lookup)
             yield from keyboard_movement_locations(source, document, stage_lookup)
             linked_inputs = {link['index']: link for link in document.get('input_control_links', ())}
+            transitions = {link['index']: link for link in document.get('transition_inputs', ())}
             for index, action in enumerate(document['original_inputs']):
                 if 'point' not in action:
                     continue
@@ -621,6 +659,11 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                     label = control['label']
                     metadata = stage_metadata(source, stage_path, stage)
                     metadata['control_pointer'] = pointer((*stage_path, 'paint', control_index, 'bounds'))
+                elif transition := transitions.get(action['index']):
+                    stage_path, stage = stage_lookup[transition['before']]
+                    label = 'Original pointer input'
+                    metadata = stage_metadata(source, stage_path, stage)
+                    metadata.update(transition_role=transition['role'], after_checkpoint=transition['after'])
                 elif target is None:
                     label = 'Original pointer input'
                     metadata = dict(source=source.as_posix(), edition='alien-crossfire', executable_sha256=EXECUTABLE,
