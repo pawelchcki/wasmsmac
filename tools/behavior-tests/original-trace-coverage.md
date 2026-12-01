@@ -6254,6 +6254,14 @@ The original Workshop fork’s Space Elevator build notice is located at
 Sparta Command. Its two new saves are confined to the private shadow.
 [Original Oak fiftieth and sixtieth milestones](state_trace/oak-production-milestones.md)
 
+The original Workshop fork produces the Neutronium Shard Rover on
+MY3203. Oak changes from 143 stored minerals to one, and design 72
+becomes prototyped. The new native unit, measured HUD, actual Hold, two
+more genuine saves, and fresh read-only OAK080 reload have original
+source evidence. The same fork records the original asteroid notice,
+three missing Hive city sites and 18 measured contour changes.
+[Original Shard Rover birth and persistence](state_trace/oak-production-milestones.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

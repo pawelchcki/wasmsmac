@@ -782,6 +782,45 @@ def campaign_geometry(elements, path, checkpoint, viewport, metadata, kinds):
         yield entry
 
 
+def oak_campaign_event_locations(document, metadata):
+    impact = document.get('asteroid')
+    if impact and 'source_receipts' in impact:
+        _, prior, pending, _ = impact['source_receipts']
+        for i, site in enumerate(impact['removed_city_records']):
+            yield dict(metadata, checkpoint=prior['stage'], viewport_sha256=prior['frame_sha256'],
+                       source_receipt_sha256=prior['native_receipt_sha256'],
+                       pointer=json_pointer(('asteroid', 'removed_city_records', i, 'tile_xy')),
+                       kind='point', space=MAP_TILE, label=site['name'], point=site['tile_xy'],
+                       absent_at_checkpoint=pending['stage'],
+                       actor={'kind': 'base', 'owner_slot': site['owner_slot'], 'native_slot': site['native_slot']})
+        for i, contour in enumerate(impact['contour_changes']):
+            yield dict(metadata, checkpoint=pending['stage'], viewport_sha256=pending['frame_sha256'],
+                       source_receipt_sha256=document['provenance']['actual_asteroid_receipt_sha256'],
+                       pointer=json_pointer(('asteroid', 'contour_changes', i, 'tile')),
+                       kind='point', space=MAP_TILE, label='Changed native contour', point=contour['tile'],
+                       previous_checkpoint=prior['stage'], contour_word_before=contour['before'],
+                       contour_word_after=contour['after'])
+    if 'first_birth' not in document:
+        return
+    for i, phase in enumerate(document['first_birth']['original_frames']):
+        for j, unit in enumerate(phase['new_design_actors']):
+            yield dict(metadata, checkpoint=phase['stage'], viewport_sha256=phase['frame_sha256'],
+                       source_receipt_sha256=phase['native_receipt_sha256'],
+                       pointer=json_pointer(('first_birth', 'original_frames', i, 'new_design_actors', j)),
+                       kind='point', space=MAP_TILE, label=unit['prototype_name'], point=[unit['x'], unit['y']],
+                       fields=['x', 'y'], home_base_id=unit['home_base_id'], order_code=unit['order_code'],
+                       actor={'kind': 'unit', 'owner_slot': unit['owner'], 'native_slot': unit['runtime_id'],
+                              'prototype_name': unit['prototype_name']})
+    reload = document['verified_read_only_reload']
+    for i, unit in enumerate(reload['reloaded_actor_details']):
+        yield dict(metadata, checkpoint='read-only-reload', source_receipt_sha256=reload['reload_world_receipt_sha256'],
+                   pointer=json_pointer(('verified_read_only_reload', 'reloaded_actor_details', i)),
+                   kind='point', space=MAP_TILE, label=unit['prototype_name'], point=[unit['x'], unit['y']],
+                   fields=['x', 'y'], home_base_id=unit['home_base_id'], order_code=unit['order_code'],
+                   actor={'kind': 'unit', 'owner_slot': unit['owner'], 'native_slot': unit['runtime_id'],
+                          'prototype_name': unit['prototype_name']})
+
+
 def campaign_locations(directory, kinds=('rectangle',)):
     """List locations from recorded single campaigns with their own provenance."""
     state_trace = directory / 'state_trace'
@@ -856,6 +895,8 @@ def campaign_locations(directory, kinds=('rectangle',)):
             if 'point' in kinds:
                 yield dict(frame, pointer=json_pointer((*path, 'viewport_point')), kind='point',
                            point=turn['viewport_point'], control_pointer=control)
+        if 'point' in kinds:
+            yield from oak_campaign_event_locations(data, metadata)
     if 'rectangle' in kinds:
         reload_directory = directory / 'state_trace' / 'original-campaign-reload-observations'
         for source in sorted(reload_directory.glob('*.json')):

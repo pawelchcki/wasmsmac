@@ -170,6 +170,8 @@ class OriginalOakBirthTests(unittest.TestCase):
         self.package = read_json(self.path)
 
     def test_exact_native_birth_save_and_read_only_original_load(self):
+        self.assertEqual(sha256(self.path.read_bytes()).hexdigest(),
+                         'a8f6afe4ea9042cabdce0beaa2a1bbe396ae35adc6bbad7ef84b803cd644cdbf')
         self.assertEqual(self.package['provenance']['prior_batch_observation_sha256'], self.predecessor_digest)
         validate_eighty(self.package, self.previous)
 
@@ -188,6 +190,18 @@ class OriginalOakBirthTests(unittest.TestCase):
                             for row in records))
         self.assertTrue(any(row['checkpoint']=='pending-1098-2' and row.get('bounds')==[182,422,840,442]
                             for row in records))
+        impacts = [r for r in records if r['pointer'].startswith('/asteroid/contour_changes/')]
+        self.assertEqual(len(impacts), 18)
+        sites = [r for r in records if r['pointer'].startswith('/asteroid/removed_city_records/')]
+        self.assertEqual([r['point'] for r in sites], [[31, 1], [35, 1], [27, 1]])
+        birth = [r for r in records if r['pointer'].startswith('/first_birth/')]
+        self.assertEqual([(r['point'], r['order_code']) for r in birth], [([4, 38], 0), ([4, 38], 2), ([4, 38], 2)])
+        reloaded, = [r for r in records if r['checkpoint'] == 'read-only-reload' and r['kind'] == 'point']
+        self.assertEqual((reloaded['point'], reloaded['actor']['native_slot'], reloaded['home_base_id']), ([4, 38], 1786, 36))
+        physical = [r for r in records if r['kind'] == 'point' and 'control_pointer' in r]
+        self.assertEqual(len(physical), 28)
+        look_up = {r['pointer']: r for r in records}
+        self.assertTrue(all(r['viewport_sha256'] == look_up[r['control_pointer']]['viewport_sha256'] for r in physical))
 
     def test_rejects_rewritten_home_or_lost_asteroid_site(self):
         changed=deepcopy(self.package)
