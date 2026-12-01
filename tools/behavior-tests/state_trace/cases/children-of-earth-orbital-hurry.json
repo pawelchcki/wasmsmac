@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "citizen-gaian-farm-my2971-orbital-hurry-decline-pay-and-launch",
+      "algorithm": "game.children_of_earth_orbital_hurry.v1",
+      "input": {
+        "save": {
+          "name": "TRACE870.SAV",
+          "sha256": "73c0150fcece33e1ec8369249d96940f9919f19af67c98a302a613d7aeba8e4e",
+          "byte_count": 239952,
+          "receipt_sha256": "7daaede330ef6a6f8674cb70a97a44fce0b67a16af580ed843a29886f52b6237",
+          "native_turn": 871
+        },
+        "campaign": {
+          "source_sha256": "e372999aa1c884b152d8918722c6567108bc5b4ae923ac2bc6aec5107b2e662f",
+          "map_sha256": "8019d86073c0bc370b110dc19524c8a567a47d628ab4f734c08d5d70e60f1c29",
+          "seed": 1,
+          "viewport": [
+            1024,
+            768
+          ],
+          "session_sha256": "9640403d1475ff82f1a76a35454953b23857ed83894a7e723ea33addc8c48090",
+          "width": 40,
+          "height": 80
+        },
+        "primary_seals": {
+          "870": {
+            "name": "manifest-870.private.json",
+            "sha256": "5ae690d5173eb88f13b1488e75fb3d1fcc27710c6e5f80f4bae245aad521ebc3"
+          },
+          "880": {
+            "name": "manifest-880.private.json",
+            "sha256": "b7da9b51b0d1795358d5e7a234c5af7edcee6b6840ac9ec03b99adecf112e4ea"
+          }
+        },
+        "primary_worlds": {
+          "loaded": {
+            "name": "my2971.private.json",
+            "sha256": "d9c6a8f69affc4e6df05ba2077418b6bfa95a0469c30a2990980e9e943f1985f"
+          },
+          "settled": {
+            "name": "my2972.private.json",
+            "sha256": "8c3ceeee7221e19b7a48808a8c2e9c349f3614836fcabf0a2bb60146d25b937f"
+          },
+          "before-base": {
+            "name": "campaign-my2971-orbital-prepurchase-base-open.private.json",
+            "sha256": "19b1cf14665a80562cb8172014e14e7877018a5c4b2179c0609407310293584c"
+          },
+          "quote": {
+            "name": "campaign-my2971-orbital-hurry-quote.private.json",
+            "sha256": "df1f30b21924120f7804cde95094657355badb00f34db821059e920a3b216d9d"
+          },
+          "full-focus": {
+            "name": "campaign-my2971-orbital-hurry-full-payment-focused.private.json",
+            "sha256": "df1f30b21924120f7804cde95094657355badb00f34db821059e920a3b216d9d"
+          },
+          "paid": {
+            "name": "campaign-my2971-orbital-hurry-full-payment-applied.private.json",
+            "sha256": "92dc2e36dee79f7afecfba84b28e9e386a2ed8fa118bbdff12b9e6c2735dc663"
+          },
+          "pre-summary": {
+            "name": "campaign-my2971-orbital-prepurchase-satellite-survey.private.json",
+            "sha256": "df1f30b21924120f7804cde95094657355badb00f34db821059e920a3b216d9d"
+          },
+          "paid-summary": {
+            "name": "campaign-my2971-orbital-postpayment-satellite-survey.private.json",
+            "sha256": "963839f703bf6651c17362e66759b6ce640cf0cc1f3475e017f64a547c6ecf7b"
+          },
+          "completion": {
+            "name": "campaign-my2972-orbital-transmitter-completion-notice.private.json",
+            "sha256": "2f7e6abe775609168cfcd004a67f6a0d288047696b711405e01b1294352e2ef5"
+          },
+          "proceed-focus": {
+            "name": "campaign-my2972-orbital-transmitter-completion-proceed-focused.private.json",
+            "sha256": "2f7e6abe775609168cfcd004a67f6a0d288047696b711405e01b1294352e2ef5"
+          },
+          "post-summary": {
+            "name": "campaign-my2972-orbital-postcompletion-satellite-survey.private.json",
+            "sha256": "3431e0f7879bb43cc1a75099bc1b48877180bb7440291409431f936ec1b343db"
+          },
+          "returned": {
+            "name": "campaign-my2972-orbital-postcompletion-map-return.private.json",
+            "sha256": "cfcbd009026d304a3dea08ded44764f073ef4b3dd2424afe36cb53452c0420a6"
+          }
+        },
+        "primary_reports": {
+          "pre-summary": {
+            "name": "campaign-my2971-orbital-prepurchase-satellite-survey.satellite-survey.private.json",
+            "sha256": "6275bb4a16786793c2f61299b7d169c8232e65632b207b82d72c2abed5adee40"
+          },
+          "paid-summary": {
+            "name": "campaign-my2971-orbital-postpayment-satellite-survey.satellite-survey.private.json",
+            "sha256": "699f8fef31e47e0ff9e6e70a4710e7f6fdad2597d7300df28c97266adb32b382"
+          },
+          "post-summary": {
+            "name": "campaign-my2972-orbital-postcompletion-satellite-survey.satellite-survey.private.json",
+            "sha256": "f32779f21af960236a6dec1d0f8680df7b1c8ee7c09854606ba3e5154b07a33d"
+          }
+        },
+        "primary_route": {
+          "name": "campaign-my2972-original-orbital-payment-launch-audit.private.json",
+          "sha256": "632e96ab983bbab02dc7042ab910375c5f2424a89df941dd88d2b920c3f3a7d1"
+        },
+        "primary_quote": {
+          "name": "campaign-my2971-orbital-hurry-quote.controls.private.json",
+          "sha256": "cf0a1efa299d0896facef4aa11f8061711cbb5a741669115d67de667983457ad"
+        },
+        "city": {
+          "owner_slot": 1,
+          "name": "Children of Earth",
+          "tile_xy": [
+            0,
+            38
+          ]
+        },
+        "project_id": -67,
+        "installed_aerospace_id": 29,
+        "years": [
+          2971,
+          2972
+        ],
+        "end_turn_click": [
+          890,
+          584
+        ]
+      }
+    }
+  ]
+}
