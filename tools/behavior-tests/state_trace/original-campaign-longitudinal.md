@@ -56,6 +56,27 @@ The normalized receipt includes the measured Load and summary controls with
 separate original viewport frame hashes. Its raw private receipt SHA-256 is
 `442b83bee94628a5e72c1ee8664c13a604423f6fa284ef294d830290bcebec4b`.
 
+## Continuation through the last ordinary turn
+
+The [append-only continuation](original-campaign-tail-observations/citizen-gaian-farm-tail-498.json)
+adds the 218 settled original worlds from MY2382 through MY2599 and the 21
+ten-turn save receipts from T290 through T490. Two projections of the same
+continuous source reproduced this file byte for byte with SHA-256
+`8040076ed1c2fb35fd5f587c3fb7972722a5e319f48da13da857b5748a449388`.
+The original T0–T280 worlds and save receipts remain the exact validation
+prefix. The [tail validator](original-campaign-tail.md) checks the prefix
+before assembling the full 499 settled worlds and 50 save receipts.
+
+All seven faction slots remain observable at MY2599, including the four
+inactive slots. Three factions control 30 cities, and the original actor
+census contains 82 units including one native unit. Across the 499 settled
+years, the original private terrain receipts cover all 798,400 native tile
+positions. The normalized tail preserves their per-year digests, the
+settled actors and coordinates, faction research, base queues, and
+measured Mission Year and Turn Complete paint. The tail ends at the
+playable MY2599 map. The original MY2600 retirement has its own modal and
+score boundaries.
+
 ## Looking up locations
 
 Use the location catalogue to look up original native tiles, viewport bounds,
@@ -73,6 +94,7 @@ campaign. Filter by case to choose a single archive or its separate reload.
 
 ```sh
 python3 tools/behavior-tests/original_locations.py --campaigns --case citizen-gaian-farm-turn-280 --checkpoint MY2381 --kind all
+python3 tools/behavior-tests/original_locations.py --campaigns --case citizen-gaian-farm-tail-498 --checkpoint MY2599 --kind all
 python3 tools/behavior-tests/original_locations.py --campaigns --case citizen-gaian-farm-reload-280
 ```
 

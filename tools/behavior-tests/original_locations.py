@@ -488,12 +488,28 @@ def campaign_geometry(elements, path, checkpoint, viewport, metadata, kinds):
 
 def campaign_locations(directory, kinds=('rectangle',)):
     """List locations from recorded single campaigns with their own provenance."""
-    for source in sorted((directory / 'state_trace' / 'original-campaign-observations').glob('*.json')):
+    state_trace = directory / 'state_trace'
+    originals = state_trace / 'original-campaign-observations'
+    tails = sorted((state_trace / 'original-campaign-tail-observations').glob('*.json'))
+    if tails:
+        # The campaign validator uses this module's rectangle checks.
+        from state_trace.original_campaign_tail import BASE, MODE, checked_base
+
+        base = read_json(originals / BASE.name)
+        tail_anchor = checked_base(base)
+    for source in chain(sorted(originals.glob('*.json')), tails):
         data = read_json(source)
-        manifest = data.get('provenance', {})
-        executable = manifest.get('executable_sha256')
         mode = data.get('observation_mode')
-        if executable not in ORIGINALS or data.get('schema_version') != 1 or mode != 'one-consecutive-original-campaign':
+        if data.get('schema_version') != 1:
+            continue
+        if source in tails and mode == MODE and data.get('base') == tail_anchor:
+            manifest = base['provenance']
+        elif mode == 'one-consecutive-original-campaign':
+            manifest = data.get('provenance', {})
+        else:
+            continue
+        executable = manifest.get('executable_sha256')
+        if executable not in ORIGINALS:
             continue
         viewport = manifest['viewport']
         metadata = {'source': source.relative_to(directory).as_posix(), 'edition': ORIGINALS[executable],
