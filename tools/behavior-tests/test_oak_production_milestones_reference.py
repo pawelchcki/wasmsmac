@@ -196,7 +196,10 @@ class OriginalOakBirthTests(unittest.TestCase):
         self.assertEqual([r['point'] for r in sites], [[31, 1], [35, 1], [27, 1]])
         birth = [r for r in records if r['pointer'].startswith('/first_birth/')]
         self.assertEqual([(r['point'], r['order_code']) for r in birth], [([4, 38], 0), ([4, 38], 2), ([4, 38], 2)])
-        reloaded, = [r for r in records if r['checkpoint'] == 'read-only-reload' and r['kind'] == 'point']
+        reloaded, = [r for r in records if r['pointer'].startswith('/verified_read_only_reload/reloaded_actor_details/')]
+        city, = [r for r in records if r['pointer'] == '/verified_read_only_reload/measured_city/tile_xy']
+        self.assertEqual((city['point'], city['actor']['native_slot'], city['production_minerals']), ([4, 38], 36, 9))
+        self.assertEqual(city['source_receipt_sha256'], reloaded['source_receipt_sha256'])
         self.assertEqual((reloaded['point'], reloaded['actor']['native_slot'], reloaded['home_base_id']), ([4, 38], 1786, 36))
         physical = [r for r in records if r['kind'] == 'point' and 'control_pointer' in r]
         self.assertEqual(len(physical), 28)

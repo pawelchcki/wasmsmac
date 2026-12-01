@@ -787,6 +787,16 @@ def hail_radius_locations(source, document, stage_lookup):
     stem = ('audit', 'hail')
     name = audit['city_name']
     items_column = audit['tile_columns'].index('items')
+    for i, removed in enumerate(audit['exact_removed_solar_rows']):
+        samples = removed['solar_item_present']
+        after = next(j for j in range(1, len(samples)) if samples[j - 1] and not samples[j])
+        before_phase, after_phase = audit['ordered_sources'][after - 1:after + 1]
+        path, stage = stage_lookup[after_phase['stage']]
+        yield dict(stage_metadata(source, path, stage),
+                   pointer=pointer((*stem, 'exact_removed_solar_rows', i, 'tile')),
+                   kind='point', space=MAP_TILE, label='Observed Solar Collector loss', point=removed['tile'],
+                   previous_checkpoint=before_phase['stage'],
+                   source_receipt_sha256=audit['source_sha256'])
     for i, phase in enumerate(audit['ordered_sources']):
         path, stage = stage_lookup[phase['stage']]
         metadata = stage_metadata(source, path, stage)

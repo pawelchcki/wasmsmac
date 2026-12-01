@@ -812,6 +812,13 @@ def oak_campaign_event_locations(document, metadata):
                        actor={'kind': 'unit', 'owner_slot': unit['owner'], 'native_slot': unit['runtime_id'],
                               'prototype_name': unit['prototype_name']})
     reload = document['verified_read_only_reload']
+    city = reload['measured_city']
+    owner = document['settled_turns'][-1]['oak']['owner_slot']
+    yield dict(metadata, checkpoint='read-only-reload', source_receipt_sha256=reload['reload_world_receipt_sha256'],
+               pointer=json_pointer(('verified_read_only_reload', 'measured_city', 'tile_xy')),
+               kind='point', space=MAP_TILE, label=city['name'], point=city['tile_xy'],
+               production_project=city['project'], production_minerals=city['minerals'],
+               actor={'kind': 'base', 'owner_slot': owner, 'native_slot': city['native_slot']})
     for i, unit in enumerate(reload['reloaded_actor_details']):
         yield dict(metadata, checkpoint='read-only-reload', source_receipt_sha256=reload['reload_world_receipt_sha256'],
                    pointer=json_pointer(('verified_read_only_reload', 'reloaded_actor_details', i)),

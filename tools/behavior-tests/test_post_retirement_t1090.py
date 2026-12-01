@@ -70,6 +70,10 @@ class OriginalT1090Tests(unittest.TestCase):
         self.assertEqual(hail['whole_map_solar_presence_count'], [9, 9, 7, 7, 7, 7, 7])
         missing = hail['exact_removed_solar_rows']
         self.assertEqual([p['tile'] for p in missing], [[0, 6], [3, 5]])
+        losses = [r for r in self.locations if r['pointer'].startswith('/audit/hail/exact_removed_solar_rows/')]
+        self.assertEqual([r['point'] for r in losses], [p['tile'] for p in missing])
+        self.assertTrue(all(r['checkpoint'] == trace.HAIL and r['source_receipt_sha256'] == hail['source_sha256']
+                            for r in losses))
         radius = [r for r in self.locations if r['pointer'].startswith('/audit/hail/radius_tiles/')]
         self.assertEqual([r['point'] for r in radius], hail['radius_tiles'])
         self.assertEqual(len(radius), 21)
