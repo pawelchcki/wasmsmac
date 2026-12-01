@@ -5856,6 +5856,14 @@ Mining Stations rising from zero to three. All seven original faction
 slots retain their annual research and map observations.
 [Turn 940 campaign](state_trace/post-retirement-t940.md)
 
+The original location index now includes 116 registered Turn 920
+Workshop rectangles, the Hovertank title glyph, and 24 original
+Terraform menu separators. It also exposes the named original city
+queue sites whose measured catalogue lacks a label for the active
+project. The native window geometry keeps its original local and
+viewport coordinates.
+[Late Workshop and city location checks](test_late_workshop_city_locations.py)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
