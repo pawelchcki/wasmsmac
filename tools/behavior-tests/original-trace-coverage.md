@@ -5691,8 +5691,8 @@ including nine of the ten recorded Turn Complete clicks.
 Two fresh Turn 850 originals start from Laser Infantry, select Silksteel
 Armor and register Silksteel Sentinels in native slot 71. A real scroll
 in Children of Earth shows both designs at zero turns. Cancel preserves
-Aerospace Complex and its 49 minerals. The trace records the Workshop
-12 original Workshop and production clicks, focus, city positions and treasury.
+Aerospace Complex and its 49 minerals. The trace records 12 original
+Workshop and production clicks, focus, city positions and treasury.
 [Fresh Silksteel design and production offer](state_trace/workshop-t850-silksteel-armor-contract.md)
 
 The Turn 870 through Turn 880 archive records the 364-energy hurry
