@@ -5313,6 +5313,20 @@ same overwrite warning. The actual Cancel button returns to the Save
 selector and preserves the disposable save bytes.
 [Compact overwrite refusal](ui/classic-compact-save-overwrite-refusal.md)
 
+Two separate 800×600 Classic runs confirm that warning after zooming from
+native factor 0 to 2. The confirmation overwrites the disposable save and
+the live camera retains its zoom. A fresh original Load of the resulting
+bytes restores the camera observed before the zoom. The viewport catalogue
+indexes both warning choices, the actual confirmation hit, and the camera
+locations at each boundary.
+[Compact overwrite acceptance and fresh Load](ui/classic-compact-save-overwrite-acceptance.md)
+
+The original campaign records the two Chief Planetologist notices about
+Hercules perihelion at MY2670 and MY2690, their original acknowledgment
+control, and the adjacent original city and unit locations. The nearby
+native censuses are observed samples of those years.
+[Original Hercules perihelion observations](state_trace/perihelion-campaign.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
