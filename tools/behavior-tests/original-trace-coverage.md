@@ -5498,6 +5498,11 @@ and research, and the next Hercules approach are each separately traced.
 Children of Earth's stored intake returns to its earlier level at the
 measured deadline-turn award.
 [Turn 730 campaign](state_trace/post-retirement-t730.md)
+Two fresh Turn 710 runs reproduce the first Heat Wave boundary at
+Children of Earth and the city's stored energy increase. Resplendent
+Oak stays at one. One rival city's stored intake differs from the
+uninterrupted original while all 47 native owner and site rows agree.
+[Fresh Heat Wave replays](state_trace/children-of-earth-heat-wave-contract.md)
 
 ## Other gameplay and presentation domains
 
