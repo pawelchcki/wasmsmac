@@ -6178,6 +6178,16 @@ production card estimates 72 turns. Nine physical inputs resolve
 with measured controls and the independent original Oak map pick.
 [Fresh Neutronium Armor and Oak production](state_trace/t1030-neutronium-contract.md)
 
+The next consecutive original campaign through MY3161 preserves 46
+checkpoints and all seven factions across eleven settled worlds. The
+terminal has 40 cities and 1,521 units. At Leader’s Horde [19,5], the
+original Survey Pod notice, queue and installed facility have local
+native evidence. Hive treasury moved from 127,071 to 31,785 with the
+same stake and deadline. This endpoint is 18 credits above the rounded-down
+quarter. The archive retains the earlier measured quarter and unchanged
+cases. The archive verifies 107 scheduled saves for the primary game.
+[Original MY3151–MY3161 campaign](state_trace/post-retirement-t1060.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
