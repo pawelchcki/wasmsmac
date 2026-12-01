@@ -5534,6 +5534,12 @@ before and after acknowledgment. It also tracks further Hive research,
 the original Hercules receding notice and both native Recon Speeders.
 [Turn 750 campaign](state_trace/post-retirement-t750.md)
 
+Two fresh Turn 740 runs reproduce the original Hive Supercollider
+installation at (31,1), mineral carry, and confirmation. Their recorded
+follow-on Hive research and city production choices differ from the
+uninterrupted original.
+[Fresh Hive Supercollider completion](state_trace/ai-hive-supercollider-replay-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
