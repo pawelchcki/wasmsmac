@@ -1,0 +1,3138 @@
+{
+  "schema_version": 1,
+  "observation_mode": "one-consecutive-original-campaign",
+  "repeat": 2,
+  "public_projection": "Full original 1,600 tile rows and 1,916 actors verified privately. Native cities and Oak, home and route-tile actors projected.",
+  "provenance": {
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "engine_version": "wine-11.20",
+    "viewport": [
+      1024,
+      768
+    ],
+    "prior_batch_observation_sha256": "a8f6afe4ea9042cabdce0beaa2a1bbe396ae35adc6bbad7ef84b803cd644cdbf",
+    "actual_original_save_sha256": "9e06664f79997f0b156ac7d4946265432ed6d84e942d366b14aa4e080027944a",
+    "first_private_route_sha256": "af8b32f7dee5517eb660e3bb165ae900f248f4365f850ea64804680f90b4ef04",
+    "second_private_route_sha256": "6c7757d383326c743121111a3105838d5a87187135b0b1063db9e8cb56b6256e"
+  },
+  "settled_turns": [
+    {
+      "year": 3211,
+      "native_turn": 1111,
+      "batch": 9,
+      "provenance": {
+        "native_receipt_sha256": "92a2bf9221f376830ced55e57818d1db457425fa3f6f12855a2549db256c1ecd",
+        "frame_sha256": "294a5193b07ddd10e9e5ff6db4db9e6d064143d4c4bed7cfc77296ee4243c37a"
+      },
+      "all_factions": [
+        {
+          "owner_slot": 1,
+          "alive": true,
+          "credits": 0,
+          "research_target": 48,
+          "research_accumulated": 155,
+          "owned_technology_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            22,
+            29,
+            30,
+            31,
+            32,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            42,
+            43,
+            44,
+            45,
+            46,
+            49,
+            53,
+            59,
+            60,
+            62,
+            66,
+            68,
+            72,
+            73,
+            77,
+            78,
+            80,
+            81
+          ],
+          "unit_count": 14,
+          "units": [
+            {
+              "runtime_id": 29,
+              "owner": 1,
+              "prototype_name": "Recon Speeder",
+              "tile": [
+                6,
+                38
+              ],
+              "home_slot": 36
+            },
+            {
+              "runtime_id": 40,
+              "owner": 1,
+              "prototype_name": "Recon Speeder",
+              "tile": [
+                4,
+                38
+              ],
+              "home_slot": 36
+            },
+            {
+              "runtime_id": 148,
+              "owner": 1,
+              "prototype_name": "Fusion Speeder Probe Team",
+              "tile": [
+                4,
+                38
+              ],
+              "home_slot": 36
+            },
+            {
+              "runtime_id": 1786,
+              "owner": 1,
+              "prototype_name": "Shard Rover",
+              "tile": [
+                6,
+                38
+              ],
+              "home_slot": 36
+            }
+          ],
+          "cities": [
+            {
+              "runtime_id": 35,
+              "owner": 1,
+              "name": "Children of Earth",
+              "tile": [
+                0,
+                38
+              ]
+            },
+            {
+              "runtime_id": 36,
+              "owner": 1,
+              "name": "Resplendent Oak",
+              "tile": [
+                4,
+                38
+              ]
+            }
+          ]
+        },
+        {
+          "owner_slot": 2,
+          "alive": true,
+          "credits": 199700,
+          "research_target": 88,
+          "research_accumulated": 796,
+          "owned_technology_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            88
+          ],
+          "unit_count": 1902,
+          "units": [],
+          "cities": [
+            {
+              "runtime_id": 0,
+              "owner": 2,
+              "name": "The Hive",
+              "tile": [
+                1,
+                3
+              ]
+            },
+            {
+              "runtime_id": 1,
+              "owner": 2,
+              "name": "Sparta Command",
+              "tile": [
+                32,
+                20
+              ]
+            },
+            {
+              "runtime_id": 2,
+              "owner": 2,
+              "name": "New Jerusalem",
+              "tile": [
+                9,
+                13
+              ]
+            },
+            {
+              "runtime_id": 3,
+              "owner": 2,
+              "name": "U.N. Headquarters",
+              "tile": [
+                14,
+                60
+              ]
+            },
+            {
+              "runtime_id": 4,
+              "owner": 2,
+              "name": "Morgan Antimatter",
+              "tile": [
+                4,
+                76
+              ]
+            },
+            {
+              "runtime_id": 5,
+              "owner": 2,
+              "name": "House of Martyrs",
+              "tile": [
+                14,
+                24
+              ]
+            },
+            {
+              "runtime_id": 6,
+              "owner": 2,
+              "name": "U.N. Information Agency",
+              "tile": [
+                12,
+                48
+              ]
+            },
+            {
+              "runtime_id": 7,
+              "owner": 2,
+              "name": "Buran Prospect",
+              "tile": [
+                17,
+                1
+              ]
+            },
+            {
+              "runtime_id": 8,
+              "owner": 2,
+              "name": "Morgan Collections",
+              "tile": [
+                1,
+                53
+              ]
+            },
+            {
+              "runtime_id": 9,
+              "owner": 2,
+              "name": "Bunker 118",
+              "tile": [
+                36,
+                20
+              ]
+            },
+            {
+              "runtime_id": 10,
+              "owner": 2,
+              "name": "U.N. Equality Village",
+              "tile": [
+                18,
+                60
+              ]
+            },
+            {
+              "runtime_id": 11,
+              "owner": 2,
+              "name": "Chairman's Burrow",
+              "tile": [
+                23,
+                1
+              ]
+            },
+            {
+              "runtime_id": 12,
+              "owner": 2,
+              "name": "Social Artery",
+              "tile": [
+                27,
+                5
+              ]
+            },
+            {
+              "runtime_id": 13,
+              "owner": 2,
+              "name": "People's Endeavor",
+              "tile": [
+                37,
+                5
+              ]
+            },
+            {
+              "runtime_id": 14,
+              "owner": 2,
+              "name": "The Drone Mound",
+              "tile": [
+                23,
+                5
+              ]
+            },
+            {
+              "runtime_id": 15,
+              "owner": 2,
+              "name": "Social Engineering Den",
+              "tile": [
+                29,
+                9
+              ]
+            },
+            {
+              "runtime_id": 16,
+              "owner": 2,
+              "name": "Labor Network",
+              "tile": [
+                25,
+                9
+              ]
+            },
+            {
+              "runtime_id": 17,
+              "owner": 2,
+              "name": "The Leader's Horde",
+              "tile": [
+                19,
+                5
+              ]
+            },
+            {
+              "runtime_id": 18,
+              "owner": 2,
+              "name": "Socialism Tunnels",
+              "tile": [
+                5,
+                3
+              ]
+            },
+            {
+              "runtime_id": 19,
+              "owner": 2,
+              "name": "Fecundity Tower",
+              "tile": [
+                34,
+                8
+              ]
+            },
+            {
+              "runtime_id": 20,
+              "owner": 2,
+              "name": "Seat of Proper Thought",
+              "tile": [
+                20,
+                28
+              ]
+            },
+            {
+              "runtime_id": 21,
+              "owner": 2,
+              "name": "Manufacturing Warrens",
+              "tile": [
+                29,
+                13
+              ]
+            },
+            {
+              "runtime_id": 22,
+              "owner": 2,
+              "name": "Hole of Aspiration",
+              "tile": [
+                1,
+                7
+              ]
+            },
+            {
+              "runtime_id": 23,
+              "owner": 2,
+              "name": "Society Grid",
+              "tile": [
+                17,
+                13
+              ]
+            },
+            {
+              "runtime_id": 24,
+              "owner": 2,
+              "name": "Huddling of the People",
+              "tile": [
+                13,
+                1
+              ]
+            },
+            {
+              "runtime_id": 25,
+              "owner": 2,
+              "name": "Paradise Swarming",
+              "tile": [
+                4,
+                10
+              ]
+            },
+            {
+              "runtime_id": 26,
+              "owner": 2,
+              "name": "Yang Mine",
+              "tile": [
+                21,
+                9
+              ]
+            },
+            {
+              "runtime_id": 27,
+              "owner": 2,
+              "name": "Deep Passages",
+              "tile": [
+                4,
+                14
+              ]
+            },
+            {
+              "runtime_id": 28,
+              "owner": 2,
+              "name": "Factory Maze",
+              "tile": [
+                8,
+                6
+              ]
+            },
+            {
+              "runtime_id": 29,
+              "owner": 2,
+              "name": "Discipline Tubes",
+              "tile": [
+                9,
+                1
+              ]
+            },
+            {
+              "runtime_id": 30,
+              "owner": 2,
+              "name": "Great Clustering",
+              "tile": [
+                33,
+                13
+              ]
+            },
+            {
+              "runtime_id": 31,
+              "owner": 2,
+              "name": "Worker's Nest",
+              "tile": [
+                0,
+                20
+              ]
+            },
+            {
+              "runtime_id": 32,
+              "owner": 2,
+              "name": "Sheng-ji Yang Base",
+              "tile": [
+                18,
+                24
+              ]
+            },
+            {
+              "runtime_id": 33,
+              "owner": 2,
+              "name": "Plex Anthill",
+              "tile": [
+                25,
+                13
+              ]
+            },
+            {
+              "runtime_id": 34,
+              "owner": 2,
+              "name": "Working Man Hold",
+              "tile": [
+                38,
+                14
+              ]
+            }
+          ]
+        },
+        {
+          "owner_slot": 3,
+          "alive": false,
+          "credits": 24,
+          "research_target": 17,
+          "research_accumulated": 209,
+          "owned_technology_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            12,
+            13,
+            22,
+            32,
+            36,
+            37,
+            38,
+            43,
+            44,
+            45,
+            46,
+            48,
+            49,
+            53,
+            60,
+            72,
+            80
+          ],
+          "unit_count": 0,
+          "units": [],
+          "cities": []
+        },
+        {
+          "owner_slot": 4,
+          "alive": false,
+          "credits": 110,
+          "research_target": 39,
+          "research_accumulated": 12,
+          "owned_technology_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            13,
+            16,
+            30,
+            32,
+            36,
+            37,
+            38,
+            43,
+            44,
+            45,
+            46,
+            48,
+            49,
+            53,
+            59,
+            60,
+            77,
+            78,
+            79,
+            81
+          ],
+          "unit_count": 0,
+          "units": [],
+          "cities": []
+        },
+        {
+          "owner_slot": 5,
+          "alive": false,
+          "credits": 14,
+          "research_target": 10,
+          "research_accumulated": 243,
+          "owned_technology_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            16,
+            17,
+            22,
+            30,
+            32,
+            36,
+            37,
+            38,
+            39,
+            43,
+            44,
+            45,
+            46,
+            48,
+            49,
+            53,
+            60,
+            72,
+            77,
+            78,
+            80
+          ],
+          "unit_count": 0,
+          "units": [],
+          "cities": []
+        },
+        {
+          "owner_slot": 6,
+          "alive": false,
+          "credits": 17,
+          "research_target": 60,
+          "research_accumulated": 159,
+          "owned_technology_ids": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            13,
+            32,
+            35,
+            36,
+            38,
+            39,
+            43,
+            45,
+            46,
+            49,
+            78
+          ],
+          "unit_count": 0,
+          "units": [],
+          "cities": []
+        },
+        {
+          "owner_slot": 7,
+          "alive": false,
+          "credits": 17,
+          "research_target": 73,
+          "research_accumulated": 274,
+          "owned_technology_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            15,
+            16,
+            17,
+            18,
+            20,
+            22,
+            29,
+            30,
+            32,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            58,
+            59,
+            60,
+            61,
+            66,
+            67,
+            68,
+            72,
+            74,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82
+          ],
+          "unit_count": 0,
+          "units": [],
+          "cities": []
+        }
+      ],
+      "neutral_units": [],
+      "neutral_unit_count": 0,
+      "world_counts": {
+        "factions": 7,
+        "cities": 37,
+        "actors": 1916,
+        "tiles": 1600
+      },
+      "settled_hud": [
+        {
+          "id": "shard-rover-name",
+          "label": "SHARD ROVER",
+          "role": "text",
+          "bounds": [
+            36,
+            642,
+            106,
+            651
+          ]
+        },
+        {
+          "id": "unit-home",
+          "label": "RESPLENDENT OAK",
+          "role": "text",
+          "bounds": [
+            15,
+            684,
+            110,
+            695
+          ]
+        },
+        {
+          "id": "unit-moves",
+          "label": "MOVES: 1",
+          "role": "text",
+          "bounds": [
+            15,
+            698,
+            61,
+            707
+          ]
+        },
+        {
+          "id": "unit-order",
+          "label": "NO ORDERS",
+          "role": "text",
+          "bounds": [
+            15,
+            712,
+            70,
+            721
+          ]
+        },
+        {
+          "id": "unit-elevation",
+          "label": "ELEV: 224M",
+          "role": "text",
+          "bounds": [
+            147,
+            625,
+            206,
+            634
+          ]
+        }
+      ],
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          0,
+          38
+        ],
+        "top_left_tile_xy": [
+          29,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "design": {
+        "slot": 72,
+        "name": "Shard Rover",
+        "chassis": 1,
+        "weapon": 8,
+        "armor": 6,
+        "reactor": 2,
+        "capacity": 0,
+        "cost": 18,
+        "abilities": 0,
+        "obsolete": 0,
+        "flags": 5,
+        "prototyped": true
+      },
+      "oak": {
+        "native_slot": 36,
+        "name": "Resplendent Oak",
+        "owner_slot": 1,
+        "tile_xy": [
+          4,
+          38
+        ],
+        "project": 72,
+        "waiting": [],
+        "minerals": 9,
+        "facilities": [
+          3,
+          6,
+          11,
+          19,
+          24
+        ],
+        "population": 14,
+        "surplus": 1,
+        "treasury": 0,
+        "site_actors": [
+          40,
+          148
+        ],
+        "home_actors": [
+          29,
+          40,
+          148,
+          1786
+        ],
+        "new_design_actors": [
+          1786
+        ]
+      }
+    }
+  ],
+  "human_measured_geometry": [
+    {
+      "checkpoint": "load-selector",
+      "viewport_frame_sha256": "0d2a3c1fd118cf31850efe5e7d9fd6720fa0c7633073e1c56acc635ca68faf50",
+      "observed_elements": [
+        {
+          "id": "source-name",
+          "label": "OAK080.SAV",
+          "role": "text",
+          "bounds": [
+            385,
+            234,
+            454,
+            243
+          ]
+        },
+        {
+          "id": "ok",
+          "role": "button",
+          "label": "OK",
+          "bounds": [
+            364,
+            502,
+            510,
+            522
+          ],
+          "measurement": "painted-control",
+          "parent": "visible-outline"
+        },
+        {
+          "id": "ok-label",
+          "role": "text",
+          "label": "OK",
+          "bounds": [
+            427,
+            508,
+            446,
+            518
+          ],
+          "measurement": "glyph-pixels",
+          "parent": "ok"
+        },
+        {
+          "id": "cancel",
+          "role": "button",
+          "label": "CANCEL",
+          "bounds": [
+            513,
+            502,
+            660,
+            522
+          ],
+          "measurement": "painted-control",
+          "parent": "visible-outline"
+        },
+        {
+          "id": "cancel-label",
+          "role": "text",
+          "label": "CANCEL",
+          "bounds": [
+            558,
+            508,
+            613,
+            518
+          ],
+          "measurement": "glyph-pixels",
+          "parent": "cancel"
+        }
+      ],
+      "repeat_frame_sha256": "0d2a3c1fd118cf31850efe5e7d9fd6720fa0c7633073e1c56acc635ca68faf50"
+    },
+    {
+      "checkpoint": "load-summary",
+      "viewport_frame_sha256": "2189cea1d96db2f88d74f68fe5351129558947102efe7fa73f9b7cf84a21cc2a",
+      "observed_elements": [
+        {
+          "id": "dialog",
+          "role": "dialog",
+          "label": "DIFFICULTY LEVEL: CITIZEN",
+          "bounds": [
+            172,
+            255,
+            851,
+            555
+          ],
+          "measurement": "painted-composite-difference",
+          "parent": null
+        },
+        {
+          "id": "visible-outline",
+          "role": "frame",
+          "label": "Visible outline",
+          "bounds": [
+            195,
+            255,
+            828,
+            531
+          ],
+          "measurement": "contiguous-visible-frame",
+          "parent": "dialog"
+        },
+        {
+          "id": "title-panel",
+          "role": "panel",
+          "label": "Title panel",
+          "bounds": [
+            199,
+            259,
+            824,
+            283
+          ],
+          "measurement": "painted-frame",
+          "parent": "visible-outline"
+        },
+        {
+          "id": "caption",
+          "role": "caption",
+          "label": "DIFFICULTY LEVEL: CITIZEN",
+          "bounds": [
+            414,
+            266,
+            602,
+            276
+          ],
+          "measurement": "glyph-pixels",
+          "parent": "title-panel"
+        },
+        {
+          "id": "portrait",
+          "role": "image",
+          "label": "Leader portrait",
+          "bounds": [
+            200,
+            287,
+            331,
+            444
+          ],
+          "measurement": "painted-frame",
+          "parent": "visible-outline"
+        },
+        {
+          "id": "summary-info",
+          "role": "panel",
+          "label": "Loaded game details",
+          "bounds": [
+            336,
+            287,
+            824,
+            336
+          ],
+          "measurement": "painted-frame",
+          "parent": "visible-outline"
+        },
+        {
+          "id": "leader-and-faction",
+          "role": "text",
+          "label": "LADY DEIRDRE OF THE GAIANS",
+          "bounds": [
+            489,
+            293,
+            672,
+            308
+          ],
+          "measurement": "glyph-pixels",
+          "parent": "summary-info"
+        },
+        {
+          "id": "mission-year",
+          "role": "text",
+          "label": "MISSION YEAR 3211",
+          "bounds": [
+            517,
+            313,
+            640,
+            325
+          ],
+          "measurement": "glyph-pixels",
+          "parent": "summary-info"
+        },
+        {
+          "id": "ok",
+          "role": "button",
+          "label": "OK",
+          "bounds": [
+            206,
+            459,
+            508,
+            479
+          ],
+          "measurement": "painted-control",
+          "parent": "visible-outline"
+        },
+        {
+          "id": "ok-label",
+          "role": "text",
+          "label": "OK",
+          "bounds": [
+            347,
+            463,
+            366,
+            475
+          ],
+          "measurement": "glyph-pixels",
+          "parent": "ok"
+        },
+        {
+          "id": "cancel",
+          "role": "button",
+          "label": "CANCEL",
+          "bounds": [
+            514,
+            459,
+            816,
+            479
+          ],
+          "measurement": "painted-control",
+          "parent": "visible-outline"
+        },
+        {
+          "id": "cancel-label",
+          "role": "text",
+          "label": "CANCEL",
+          "bounds": [
+            637,
+            463,
+            694,
+            475
+          ],
+          "measurement": "glyph-pixels",
+          "parent": "cancel"
+        }
+      ],
+      "repeat_frame_sha256": "8a0a3fec4b0afc787db37d714d1d3ab301cc5dfc18df706abf382857c1e755e2"
+    },
+    {
+      "checkpoint": "live-00",
+      "viewport_frame_sha256": "db357da6a85892df04931a99c1faf4fa81757d8077250dbbc04b4322989f7299",
+      "observed_elements": [
+        {
+          "id": "roster-0",
+          "label": "4. FUSION",
+          "role": "option",
+          "bounds": [
+            27,
+            706,
+            97,
+            756
+          ],
+          "focused": false,
+          "label_bounds": [
+            32,
+            710,
+            74,
+            717
+          ]
+        },
+        {
+          "id": "roster-1",
+          "label": "6. LASER",
+          "role": "option",
+          "bounds": [
+            99,
+            706,
+            169,
+            756
+          ],
+          "focused": false,
+          "label_bounds": [
+            105,
+            710,
+            141,
+            717
+          ]
+        },
+        {
+          "id": "roster-2",
+          "label": null,
+          "role": "option",
+          "bounds": [
+            171,
+            706,
+            241,
+            756
+          ],
+          "focused": false
+        },
+        {
+          "id": "roster-3",
+          "label": "8. RECON",
+          "role": "option",
+          "bounds": [
+            243,
+            706,
+            313,
+            756
+          ],
+          "focused": false,
+          "label_bounds": [
+            249,
+            710,
+            290,
+            717
+          ]
+        },
+        {
+          "id": "roster-4",
+          "label": "9. SHARD",
+          "role": "option",
+          "bounds": [
+            315,
+            706,
+            385,
+            756
+          ],
+          "focused": false,
+          "label_bounds": [
+            320,
+            710,
+            359,
+            717
+          ]
+        },
+        {
+          "id": "roster-5",
+          "label": "EMPTY SLOT",
+          "role": "option",
+          "bounds": [
+            387,
+            706,
+            457,
+            756
+          ],
+          "focused": true,
+          "label_bounds": [
+            396,
+            709,
+            447,
+            721
+          ]
+        },
+        {
+          "id": "roster-6",
+          "label": "EMPTY SLOT",
+          "role": "option",
+          "bounds": [
+            459,
+            706,
+            529,
+            756
+          ],
+          "focused": false,
+          "label_bounds": [
+            468,
+            709,
+            519,
+            721
+          ]
+        },
+        {
+          "id": "roster-7",
+          "label": "EMPTY SLOT",
+          "role": "option",
+          "bounds": [
+            531,
+            706,
+            601,
+            756
+          ],
+          "focused": false,
+          "label_bounds": [
+            540,
+            709,
+            591,
+            721
+          ]
+        },
+        {
+          "id": "roster-8",
+          "label": "EMPTY SLOT",
+          "role": "option",
+          "bounds": [
+            603,
+            706,
+            673,
+            756
+          ],
+          "focused": false,
+          "label_bounds": [
+            612,
+            709,
+            663,
+            721
+          ]
+        },
+        {
+          "id": "roster-9",
+          "label": "EMPTY SLOT",
+          "role": "option",
+          "bounds": [
+            675,
+            706,
+            745,
+            756
+          ],
+          "focused": false,
+          "label_bounds": [
+            684,
+            709,
+            735,
+            721
+          ]
+        },
+        {
+          "id": "card-0",
+          "label": "CHASSIS",
+          "role": "card",
+          "bounds": [
+            243,
+            172,
+            348,
+            263
+          ],
+          "label_bounds": [
+            268,
+            178,
+            319,
+            187
+          ]
+        },
+        {
+          "id": "card-1",
+          "label": "WEAPON",
+          "role": "card",
+          "bounds": [
+            243,
+            266,
+            348,
+            357
+          ],
+          "label_bounds": [
+            268,
+            272,
+            319,
+            281
+          ]
+        },
+        {
+          "id": "card-2",
+          "label": "SHIELDING",
+          "role": "card",
+          "bounds": [
+            243,
+            360,
+            348,
+            451
+          ],
+          "label_bounds": [
+            263,
+            366,
+            322,
+            375
+          ]
+        },
+        {
+          "id": "card-3",
+          "label": "REACTOR",
+          "role": "card",
+          "bounds": [
+            675,
+            172,
+            780,
+            263
+          ],
+          "label_bounds": [
+            698,
+            178,
+            751,
+            187
+          ]
+        },
+        {
+          "id": "card-4",
+          "label": "SPECIAL",
+          "role": "card",
+          "bounds": [
+            675,
+            266,
+            780,
+            357
+          ],
+          "label_bounds": [
+            700,
+            272,
+            749,
+            281
+          ]
+        },
+        {
+          "id": "card-5",
+          "label": "SPECIAL",
+          "role": "card",
+          "bounds": [
+            675,
+            360,
+            780,
+            451
+          ],
+          "label_bounds": [
+            700,
+            366,
+            749,
+            375
+          ]
+        },
+        {
+          "id": "apply",
+          "label": "Apply",
+          "role": "button",
+          "bounds": [
+            243,
+            489,
+            348,
+            509
+          ]
+        },
+        {
+          "id": "cancel",
+          "label": "Cancel",
+          "role": "button",
+          "bounds": [
+            675,
+            515,
+            780,
+            535
+          ]
+        },
+        {
+          "id": "done",
+          "label": "Done",
+          "role": "button",
+          "bounds": [
+            243,
+            515,
+            348,
+            535
+          ]
+        },
+        {
+          "id": "obsolete",
+          "label": "Obsolete",
+          "role": "button",
+          "bounds": [
+            459,
+            515,
+            564,
+            535
+          ]
+        },
+        {
+          "id": "rename",
+          "label": "Rename",
+          "role": "button",
+          "bounds": [
+            351,
+            515,
+            456,
+            535
+          ]
+        },
+        {
+          "id": "retire",
+          "label": "Retire",
+          "role": "button",
+          "bounds": [
+            675,
+            489,
+            780,
+            509
+          ]
+        },
+        {
+          "id": "upgrade",
+          "label": "Upgrade",
+          "role": "button",
+          "bounds": [
+            567,
+            515,
+            672,
+            535
+          ]
+        },
+        {
+          "id": "roster-scroll-left",
+          "label": "roster scroll left",
+          "role": "button",
+          "bounds": [
+            13,
+            712,
+            24,
+            749
+          ]
+        },
+        {
+          "id": "roster-scroll-right",
+          "label": "roster scroll right",
+          "role": "button",
+          "bounds": [
+            748,
+            712,
+            759,
+            750
+          ]
+        },
+        {
+          "id": "preview-name",
+          "label": "SHARD SPEEDER",
+          "role": "text",
+          "bounds": [
+            441,
+            209,
+            580,
+            221
+          ]
+        },
+        {
+          "id": "original-material-quote",
+          "label": "COST: 72!",
+          "role": "text",
+          "bounds": [
+            481,
+            229,
+            541,
+            238
+          ]
+        },
+        {
+          "id": "original-prototype-status",
+          "label": "PROTOTYPE COMPLETE",
+          "role": "text",
+          "bounds": [
+            441,
+            244,
+            576,
+            253
+          ]
+        },
+        {
+          "id": "workshop-caption",
+          "label": "DESIGN WORKSHOP",
+          "role": "text",
+          "bounds": [
+            422,
+            592,
+            602,
+            604
+          ]
+        }
+      ],
+      "repeat_frame_sha256": "db357da6a85892df04931a99c1faf4fa81757d8077250dbbc04b4322989f7299"
+    },
+    {
+      "checkpoint": "live-01",
+      "viewport_frame_sha256": "5bd3a2948acc6fa4acf78c1cb3b6c473e275a28a3caaed71a1df953c8dbe57e9",
+      "observed_elements": [
+        {
+          "id": "roster-0",
+          "label": "4. FUSION",
+          "role": "option",
+          "bounds": [
+            27,
+            706,
+            97,
+            756
+          ],
+          "focused": false,
+          "label_bounds": [
+            32,
+            710,
+            74,
+            717
+          ]
+        },
+        {
+          "id": "roster-1",
+          "label": "6. LASER",
+          "role": "option",
+          "bounds": [
+            99,
+            706,
+            169,
+            756
+          ],
+          "focused": false,
+          "label_bounds": [
+            105,
+            710,
+            141,
+            717
+          ]
+        },
+        {
+          "id": "roster-2",
+          "label": null,
+          "role": "option",
+          "bounds": [
+            171,
+            706,
+            241,
+            756
+          ],
+          "focused": false
+        },
+        {
+          "id": "roster-3",
+          "label": "8. RECON",
+          "role": "option",
+          "bounds": [
+            243,
+            706,
+            313,
+            756
+          ],
+          "focused": false,
+          "label_bounds": [
+            249,
+            710,
+            290,
+            717
+          ]
+        },
+        {
+          "id": "roster-4",
+          "label": "9. SHARD",
+          "role": "option",
+          "bounds": [
+            315,
+            706,
+            385,
+            756
+          ],
+          "focused": true,
+          "label_bounds": [
+            320,
+            710,
+            359,
+            717
+          ]
+        },
+        {
+          "id": "roster-5",
+          "label": "EMPTY SLOT",
+          "role": "option",
+          "bounds": [
+            387,
+            706,
+            457,
+            756
+          ],
+          "focused": false,
+          "label_bounds": [
+            396,
+            709,
+            447,
+            721
+          ]
+        },
+        {
+          "id": "roster-6",
+          "label": "EMPTY SLOT",
+          "role": "option",
+          "bounds": [
+            459,
+            706,
+            529,
+            756
+          ],
+          "focused": false,
+          "label_bounds": [
+            468,
+            709,
+            519,
+            721
+          ]
+        },
+        {
+          "id": "roster-7",
+          "label": "EMPTY SLOT",
+          "role": "option",
+          "bounds": [
+            531,
+            706,
+            601,
+            756
+          ],
+          "focused": false,
+          "label_bounds": [
+            540,
+            709,
+            591,
+            721
+          ]
+        },
+        {
+          "id": "roster-8",
+          "label": "EMPTY SLOT",
+          "role": "option",
+          "bounds": [
+            603,
+            706,
+            673,
+            756
+          ],
+          "focused": false,
+          "label_bounds": [
+            612,
+            709,
+            663,
+            721
+          ]
+        },
+        {
+          "id": "roster-9",
+          "label": "EMPTY SLOT",
+          "role": "option",
+          "bounds": [
+            675,
+            706,
+            745,
+            756
+          ],
+          "focused": false,
+          "label_bounds": [
+            684,
+            709,
+            735,
+            721
+          ]
+        },
+        {
+          "id": "card-0",
+          "label": "CHASSIS",
+          "role": "card",
+          "bounds": [
+            243,
+            172,
+            348,
+            263
+          ],
+          "label_bounds": [
+            268,
+            178,
+            319,
+            187
+          ]
+        },
+        {
+          "id": "card-1",
+          "label": "WEAPON",
+          "role": "card",
+          "bounds": [
+            243,
+            266,
+            348,
+            357
+          ],
+          "label_bounds": [
+            268,
+            272,
+            319,
+            281
+          ]
+        },
+        {
+          "id": "card-2",
+          "label": "SHIELDING",
+          "role": "card",
+          "bounds": [
+            243,
+            360,
+            348,
+            451
+          ],
+          "label_bounds": [
+            263,
+            366,
+            322,
+            375
+          ]
+        },
+        {
+          "id": "card-3",
+          "label": "REACTOR",
+          "role": "card",
+          "bounds": [
+            675,
+            172,
+            780,
+            263
+          ],
+          "label_bounds": [
+            698,
+            178,
+            751,
+            187
+          ]
+        },
+        {
+          "id": "card-4",
+          "label": "SPECIAL",
+          "role": "card",
+          "bounds": [
+            675,
+            266,
+            780,
+            357
+          ],
+          "label_bounds": [
+            700,
+            272,
+            749,
+            281
+          ]
+        },
+        {
+          "id": "card-5",
+          "label": "SPECIAL",
+          "role": "card",
+          "bounds": [
+            675,
+            360,
+            780,
+            451
+          ],
+          "label_bounds": [
+            700,
+            366,
+            749,
+            375
+          ]
+        },
+        {
+          "id": "apply",
+          "label": "Apply",
+          "role": "button",
+          "bounds": [
+            243,
+            489,
+            348,
+            509
+          ]
+        },
+        {
+          "id": "cancel",
+          "label": "Cancel",
+          "role": "button",
+          "bounds": [
+            675,
+            515,
+            780,
+            535
+          ]
+        },
+        {
+          "id": "done",
+          "label": "Done",
+          "role": "button",
+          "bounds": [
+            243,
+            515,
+            348,
+            535
+          ]
+        },
+        {
+          "id": "obsolete",
+          "label": "Obsolete",
+          "role": "button",
+          "bounds": [
+            459,
+            515,
+            564,
+            535
+          ]
+        },
+        {
+          "id": "rename",
+          "label": "Rename",
+          "role": "button",
+          "bounds": [
+            351,
+            515,
+            456,
+            535
+          ]
+        },
+        {
+          "id": "retire",
+          "label": "Retire",
+          "role": "button",
+          "bounds": [
+            675,
+            489,
+            780,
+            509
+          ]
+        },
+        {
+          "id": "upgrade",
+          "label": "Upgrade",
+          "role": "button",
+          "bounds": [
+            567,
+            515,
+            672,
+            535
+          ]
+        },
+        {
+          "id": "roster-scroll-left",
+          "label": "roster scroll left",
+          "role": "button",
+          "bounds": [
+            13,
+            712,
+            24,
+            749
+          ]
+        },
+        {
+          "id": "roster-scroll-right",
+          "label": "roster scroll right",
+          "role": "button",
+          "bounds": [
+            748,
+            712,
+            759,
+            750
+          ]
+        },
+        {
+          "id": "preview-name",
+          "label": "SHARD ROVER",
+          "role": "text",
+          "bounds": [
+            452,
+            209,
+            570,
+            221
+          ]
+        },
+        {
+          "id": "original-material-quote",
+          "label": "COST: 144!",
+          "role": "text",
+          "bounds": [
+            477,
+            229,
+            544,
+            238
+          ]
+        },
+        {
+          "id": "original-prototype-status",
+          "label": "PROTOTYPE COMPLETE",
+          "role": "text",
+          "bounds": [
+            441,
+            244,
+            576,
+            253
+          ]
+        },
+        {
+          "id": "workshop-caption",
+          "label": "DESIGN WORKSHOP",
+          "role": "text",
+          "bounds": [
+            422,
+            592,
+            602,
+            604
+          ]
+        }
+      ],
+      "repeat_frame_sha256": "452260b678770f294de912cf85a7997ad7d6fe2fa0566d5ebf5c14ce304d3bfd"
+    },
+    {
+      "checkpoint": "live-02",
+      "viewport_frame_sha256": "07cf5d13a60c7585ea34bfb388856bb969243b88fdf3f134a8ff520c1e15f276",
+      "observed_elements": [
+        {
+          "id": "oak-label",
+          "label": "RESPLENDENT OAK",
+          "role": "text",
+          "bounds": [
+            674,
+            331,
+            769,
+            342
+          ],
+          "base_projected_viewport_point": [
+            720,
+            312
+          ]
+        }
+      ],
+      "repeat_frame_sha256": "a1c1134efef22d599d61b7187630e9d7c56a1f9e094c92555793371acb82607f"
+    },
+    {
+      "checkpoint": "live-03",
+      "viewport_frame_sha256": "e15b98e03032c6feadba50f964b6f01caa65dbc479cd83a4be43b6a057f0453e",
+      "observed_elements": [
+        {
+          "id": "row-0",
+          "label": "MOVE CURSOR TO HERE",
+          "role": "option",
+          "bounds": [
+            721,
+            313,
+            974,
+            333
+          ],
+          "label_bounds": [
+            733,
+            318,
+            871,
+            330
+          ]
+        },
+        {
+          "id": "activate-units-here",
+          "label": "ACTIVATE UNITS HERE",
+          "role": "option",
+          "bounds": [
+            721,
+            333,
+            974,
+            353
+          ],
+          "label_bounds": [
+            732,
+            338,
+            859,
+            350
+          ]
+        },
+        {
+          "id": "row-2",
+          "role": "separator",
+          "label": null,
+          "bounds": [
+            722,
+            364,
+            974,
+            366
+          ]
+        },
+        {
+          "id": "row-3",
+          "label": "ZOOM TO BASE",
+          "role": "option",
+          "bounds": [
+            721,
+            373,
+            974,
+            393
+          ],
+          "label_bounds": [
+            732,
+            378,
+            832,
+            390
+          ]
+        },
+        {
+          "id": "row-4",
+          "label": "CHANGE PRODUCTION",
+          "role": "option",
+          "bounds": [
+            721,
+            393,
+            974,
+            413
+          ],
+          "label_bounds": [
+            738,
+            398,
+            866,
+            412
+          ]
+        },
+        {
+          "id": "row-5",
+          "label": "HURRY SHARD ROVER",
+          "role": "option",
+          "bounds": [
+            721,
+            413,
+            974,
+            433
+          ],
+          "label_bounds": [
+            738,
+            418,
+            864,
+            432
+          ]
+        },
+        {
+          "id": "row-6",
+          "label": "SET TO EXPLORE",
+          "role": "option",
+          "bounds": [
+            721,
+            433,
+            974,
+            453
+          ],
+          "label_bounds": [
+            738,
+            438,
+            850,
+            450
+          ]
+        },
+        {
+          "id": "row-7",
+          "label": "SET TO DISCOVER",
+          "role": "option",
+          "bounds": [
+            721,
+            453,
+            974,
+            473
+          ],
+          "label_bounds": [
+            738,
+            458,
+            858,
+            470
+          ]
+        },
+        {
+          "id": "row-8",
+          "label": "SET TO BUILD",
+          "role": "option",
+          "bounds": [
+            721,
+            473,
+            974,
+            493
+          ],
+          "label_bounds": [
+            738,
+            478,
+            824,
+            490
+          ]
+        },
+        {
+          "id": "row-9",
+          "label": "SET TO CONQUER",
+          "role": "option",
+          "bounds": [
+            721,
+            493,
+            974,
+            513
+          ],
+          "label_bounds": [
+            738,
+            498,
+            855,
+            511
+          ]
+        },
+        {
+          "id": "row-10",
+          "role": "separator",
+          "label": null,
+          "bounds": [
+            722,
+            524,
+            974,
+            526
+          ]
+        },
+        {
+          "id": "row-11",
+          "label": "FIND A UNIT TO MOVE",
+          "role": "option",
+          "bounds": [
+            721,
+            533,
+            974,
+            553
+          ],
+          "label_bounds": [
+            733,
+            538,
+            864,
+            550
+          ]
+        },
+        {
+          "id": "row-12",
+          "label": "END THE TURN",
+          "role": "option",
+          "bounds": [
+            721,
+            553,
+            974,
+            573
+          ],
+          "label_bounds": [
+            733,
+            558,
+            814,
+            570
+          ]
+        },
+        {
+          "id": "row-13",
+          "role": "separator",
+          "label": null,
+          "bounds": [
+            722,
+            584,
+            974,
+            586
+          ]
+        },
+        {
+          "id": "row-14",
+          "label": "INFO ON THIS SQUARE",
+          "role": "option",
+          "bounds": [
+            721,
+            593,
+            974,
+            613
+          ],
+          "label_bounds": [
+            733,
+            598,
+            859,
+            612
+          ]
+        },
+        {
+          "id": "row-15",
+          "label": "HELP",
+          "role": "option",
+          "bounds": [
+            721,
+            613,
+            974,
+            633
+          ],
+          "label_bounds": [
+            733,
+            618,
+            763,
+            632
+          ]
+        }
+      ],
+      "repeat_frame_sha256": "6b6ba2a7ed052bfbdb8970f79cb2a35061ac854cc104f976af469cb4e700024b"
+    },
+    {
+      "checkpoint": "live-04",
+      "viewport_frame_sha256": "2c15d8a83d143c7f15728ba10131ca54e38acdd91f02db5af9dd18ea4af47c66",
+      "observed_elements": [
+        {
+          "id": "activation-title",
+          "label": "SELECT UNIT TO ACTIVATE",
+          "role": "text",
+          "bounds": [
+            417,
+            294,
+            598,
+            304
+          ]
+        },
+        {
+          "id": "unit-row-0",
+          "label": "GREEN SHARD ROVER",
+          "role": "option",
+          "bounds": [
+            266,
+            336,
+            398,
+            348
+          ],
+          "focused": true
+        },
+        {
+          "id": "unit-row-1",
+          "label": "VERY GREEN (+) RECON SPEEDER",
+          "role": "option",
+          "bounds": [
+            265,
+            376,
+            482,
+            391
+          ],
+          "focused": false
+        },
+        {
+          "id": "unit-row-2",
+          "label": "HARDENED FUSION SPEEDER PROBE TEAM",
+          "role": "option",
+          "bounds": [
+            266,
+            416,
+            536,
+            431
+          ],
+          "focused": false
+        },
+        {
+          "id": "shard-rover-default-focus",
+          "role": "selection-highlight",
+          "label": "Shard Rover",
+          "bounds": [
+            211,
+            324,
+            261,
+            362
+          ]
+        },
+        {
+          "id": "ok",
+          "label": "OK",
+          "role": "button",
+          "bounds": [
+            211,
+            459,
+            508,
+            479
+          ]
+        },
+        {
+          "id": "cancel",
+          "label": "Cancel",
+          "role": "button",
+          "bounds": [
+            514,
+            459,
+            811,
+            479
+          ]
+        }
+      ],
+      "repeat_frame_sha256": "1f70314d432c8a469f9c1ae334b9422659e05c0ab5f68226f05c902c1b3a7638"
+    },
+    {
+      "checkpoint": "live-05",
+      "viewport_frame_sha256": "3e69a608655e1d4b0a961eebcf34e75c34d08907a887cba10c38f8a225d7207c",
+      "observed_elements": [
+        {
+          "id": "shard-rover-name",
+          "label": "SHARD ROVER",
+          "role": "text",
+          "bounds": [
+            36,
+            642,
+            106,
+            651
+          ]
+        },
+        {
+          "id": "unit-home",
+          "label": "RESPLENDENT OAK",
+          "role": "text",
+          "bounds": [
+            15,
+            684,
+            110,
+            695
+          ]
+        },
+        {
+          "id": "unit-moves",
+          "label": "MOVES: 2",
+          "role": "text",
+          "bounds": [
+            15,
+            698,
+            61,
+            707
+          ]
+        },
+        {
+          "id": "unit-order",
+          "label": "NO ORDERS",
+          "role": "text",
+          "bounds": [
+            15,
+            712,
+            70,
+            721
+          ]
+        },
+        {
+          "id": "unit-elevation",
+          "label": "ELEV: 248M",
+          "role": "text",
+          "bounds": [
+            147,
+            625,
+            206,
+            634
+          ]
+        }
+      ],
+      "repeat_frame_sha256": "ada9ebf87398f91968d71db96174a598372c9e597a949164a94ec7e603ad4bc2"
+    },
+    {
+      "checkpoint": "live-06",
+      "viewport_frame_sha256": "294a5193b07ddd10e9e5ff6db4db9e6d064143d4c4bed7cfc77296ee4243c37a",
+      "observed_elements": [
+        {
+          "id": "shard-rover-name",
+          "label": "SHARD ROVER",
+          "role": "text",
+          "bounds": [
+            36,
+            642,
+            106,
+            651
+          ]
+        },
+        {
+          "id": "unit-home",
+          "label": "RESPLENDENT OAK",
+          "role": "text",
+          "bounds": [
+            15,
+            684,
+            110,
+            695
+          ]
+        },
+        {
+          "id": "unit-moves",
+          "label": "MOVES: 1",
+          "role": "text",
+          "bounds": [
+            15,
+            698,
+            61,
+            707
+          ]
+        },
+        {
+          "id": "unit-order",
+          "label": "NO ORDERS",
+          "role": "text",
+          "bounds": [
+            15,
+            712,
+            70,
+            721
+          ]
+        },
+        {
+          "id": "unit-elevation",
+          "label": "ELEV: 224M",
+          "role": "text",
+          "bounds": [
+            147,
+            625,
+            206,
+            634
+          ]
+        }
+      ],
+      "repeat_frame_sha256": "e3f08ccac6f3026c7066b275378615972cec9a5f70ac08b721316f8f19d6dfde"
+    }
+  ],
+  "stages": [
+    {
+      "stage": "live-00",
+      "native_modal": 1,
+      "workshop_draft": {
+        "slot": 73,
+        "chassis_id": 1,
+        "weapon_id": 8,
+        "armor_id": 1,
+        "reactor_id": 2,
+        "ability_flags": 0,
+        "custom_name": ""
+      },
+      "selection": {
+        "mode": 0,
+        "selected_native_slot": -1
+      },
+      "actor": [
+        {
+          "runtime_id": 1786,
+          "owner": 1,
+          "x": 4,
+          "y": 38,
+          "prototype_id": 72,
+          "prototype_name": "Shard Rover",
+          "damage": 0,
+          "order_code": 2,
+          "movement_spent": 0,
+          "work": 0,
+          "home_base_id": 36
+        }
+      ],
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          0,
+          38
+        ],
+        "top_left_tile_xy": [
+          29,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "first": {
+        "native_receipt_sha256": "c9e7d094b3685b43a3cd1af607baa966876a9bede276511b703c469f8070eefd",
+        "frame_sha256": "db357da6a85892df04931a99c1faf4fa81757d8077250dbbc04b4322989f7299"
+      },
+      "second": {
+        "native_receipt_sha256": "c9e7d094b3685b43a3cd1af607baa966876a9bede276511b703c469f8070eefd",
+        "frame_sha256": "db357da6a85892df04931a99c1faf4fa81757d8077250dbbc04b4322989f7299"
+      }
+    },
+    {
+      "stage": "live-01",
+      "native_modal": 1,
+      "workshop_draft": {
+        "slot": 72,
+        "chassis_id": 1,
+        "weapon_id": 8,
+        "armor_id": 6,
+        "reactor_id": 2,
+        "ability_flags": 0,
+        "custom_name": ""
+      },
+      "selection": {
+        "mode": 0,
+        "selected_native_slot": -1
+      },
+      "actor": [
+        {
+          "runtime_id": 1786,
+          "owner": 1,
+          "x": 4,
+          "y": 38,
+          "prototype_id": 72,
+          "prototype_name": "Shard Rover",
+          "damage": 0,
+          "order_code": 2,
+          "movement_spent": 0,
+          "work": 0,
+          "home_base_id": 36
+        }
+      ],
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          0,
+          38
+        ],
+        "top_left_tile_xy": [
+          29,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "first": {
+        "native_receipt_sha256": "df52b610d3451fb94145e378787fb8d308a94fbd0aefa8796cd8748d805c77e3",
+        "frame_sha256": "5bd3a2948acc6fa4acf78c1cb3b6c473e275a28a3caaed71a1df953c8dbe57e9"
+      },
+      "second": {
+        "native_receipt_sha256": "df52b610d3451fb94145e378787fb8d308a94fbd0aefa8796cd8748d805c77e3",
+        "frame_sha256": "452260b678770f294de912cf85a7997ad7d6fe2fa0566d5ebf5c14ce304d3bfd"
+      }
+    },
+    {
+      "stage": "live-02",
+      "native_modal": 0,
+      "workshop_draft": null,
+      "selection": {
+        "mode": 0,
+        "selected_native_slot": -1
+      },
+      "actor": [
+        {
+          "runtime_id": 1786,
+          "owner": 1,
+          "x": 4,
+          "y": 38,
+          "prototype_id": 72,
+          "prototype_name": "Shard Rover",
+          "damage": 0,
+          "order_code": 2,
+          "movement_spent": 0,
+          "work": 0,
+          "home_base_id": 36
+        }
+      ],
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          0,
+          38
+        ],
+        "top_left_tile_xy": [
+          29,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "first": {
+        "native_receipt_sha256": "8dbf0f4e41e6aa55916f6f84de83ba78ef4707223c07a980cba3b824df512e5b",
+        "frame_sha256": "07cf5d13a60c7585ea34bfb388856bb969243b88fdf3f134a8ff520c1e15f276"
+      },
+      "second": {
+        "native_receipt_sha256": "8dbf0f4e41e6aa55916f6f84de83ba78ef4707223c07a980cba3b824df512e5b",
+        "frame_sha256": "a1c1134efef22d599d61b7187630e9d7c56a1f9e094c92555793371acb82607f"
+      }
+    },
+    {
+      "stage": "live-03",
+      "native_modal": 1,
+      "workshop_draft": null,
+      "selection": {
+        "mode": 0,
+        "selected_native_slot": -1
+      },
+      "actor": [
+        {
+          "runtime_id": 1786,
+          "owner": 1,
+          "x": 4,
+          "y": 38,
+          "prototype_id": 72,
+          "prototype_name": "Shard Rover",
+          "damage": 0,
+          "order_code": 2,
+          "movement_spent": 0,
+          "work": 0,
+          "home_base_id": 36
+        }
+      ],
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          0,
+          38
+        ],
+        "top_left_tile_xy": [
+          29,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "first": {
+        "native_receipt_sha256": "748b736f197978a9f1481818efe7803157f9c1215a92f9317b3fb10d52922c67",
+        "frame_sha256": "e15b98e03032c6feadba50f964b6f01caa65dbc479cd83a4be43b6a057f0453e"
+      },
+      "second": {
+        "native_receipt_sha256": "748b736f197978a9f1481818efe7803157f9c1215a92f9317b3fb10d52922c67",
+        "frame_sha256": "6b6ba2a7ed052bfbdb8970f79cb2a35061ac854cc104f976af469cb4e700024b"
+      }
+    },
+    {
+      "stage": "live-04",
+      "native_modal": 1,
+      "workshop_draft": null,
+      "selection": {
+        "mode": 0,
+        "selected_native_slot": -1
+      },
+      "actor": [
+        {
+          "runtime_id": 1786,
+          "owner": 1,
+          "x": 4,
+          "y": 38,
+          "prototype_id": 72,
+          "prototype_name": "Shard Rover",
+          "damage": 0,
+          "order_code": 2,
+          "movement_spent": 0,
+          "work": 0,
+          "home_base_id": 36
+        }
+      ],
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          0,
+          38
+        ],
+        "top_left_tile_xy": [
+          29,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "first": {
+        "native_receipt_sha256": "fa43c0e0ce34a010032929a6881953110f68009b8ade46978e0eeb96e293ce66",
+        "frame_sha256": "2c15d8a83d143c7f15728ba10131ca54e38acdd91f02db5af9dd18ea4af47c66"
+      },
+      "second": {
+        "native_receipt_sha256": "fa43c0e0ce34a010032929a6881953110f68009b8ade46978e0eeb96e293ce66",
+        "frame_sha256": "1f70314d432c8a469f9c1ae334b9422659e05c0ab5f68226f05c902c1b3a7638"
+      }
+    },
+    {
+      "stage": "live-05",
+      "native_modal": 0,
+      "workshop_draft": null,
+      "selection": {
+        "mode": 1,
+        "selected_native_slot": 1786
+      },
+      "actor": [
+        {
+          "runtime_id": 1786,
+          "owner": 1,
+          "x": 4,
+          "y": 38,
+          "prototype_id": 72,
+          "prototype_name": "Shard Rover",
+          "damage": 0,
+          "order_code": 0,
+          "movement_spent": 0,
+          "work": 0,
+          "home_base_id": 36
+        }
+      ],
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          0,
+          38
+        ],
+        "top_left_tile_xy": [
+          29,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "first": {
+        "native_receipt_sha256": "e0d5b95c1ff2f555975afe85b08c20ee425c5f642d47469c10bb5ef529c71234",
+        "frame_sha256": "3e69a608655e1d4b0a961eebcf34e75c34d08907a887cba10c38f8a225d7207c"
+      },
+      "second": {
+        "native_receipt_sha256": "e0d5b95c1ff2f555975afe85b08c20ee425c5f642d47469c10bb5ef529c71234",
+        "frame_sha256": "ada9ebf87398f91968d71db96174a598372c9e597a949164a94ec7e603ad4bc2"
+      }
+    },
+    {
+      "stage": "live-06",
+      "native_modal": 0,
+      "workshop_draft": null,
+      "selection": {
+        "mode": 1,
+        "selected_native_slot": 1786
+      },
+      "actor": [
+        {
+          "runtime_id": 1786,
+          "owner": 1,
+          "x": 6,
+          "y": 38,
+          "prototype_id": 72,
+          "prototype_name": "Shard Rover",
+          "damage": 0,
+          "order_code": 0,
+          "movement_spent": 3,
+          "work": 0,
+          "home_base_id": 36
+        }
+      ],
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          0,
+          38
+        ],
+        "top_left_tile_xy": [
+          29,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "first": {
+        "native_receipt_sha256": "92a2bf9221f376830ced55e57818d1db457425fa3f6f12855a2549db256c1ecd",
+        "frame_sha256": "294a5193b07ddd10e9e5ff6db4db9e6d064143d4c4bed7cfc77296ee4243c37a"
+      },
+      "second": {
+        "native_receipt_sha256": "92a2bf9221f376830ced55e57818d1db457425fa3f6f12855a2549db256c1ecd",
+        "frame_sha256": "e3f08ccac6f3026c7066b275378615972cec9a5f70ac08b721316f8f19d6dfde"
+      }
+    }
+  ],
+  "actual_inputs": [
+    {
+      "stage": "live-00",
+      "action": "click",
+      "label": "Original roster 9. SHARD",
+      "frame_sha256": "db357da6a85892df04931a99c1faf4fa81757d8077250dbbc04b4322989f7299",
+      "bounds": [
+        315,
+        706,
+        385,
+        756
+      ],
+      "point": [
+        350,
+        731
+      ]
+    },
+    {
+      "stage": "live-01",
+      "action": "click",
+      "label": "Done",
+      "frame_sha256": "5bd3a2948acc6fa4acf78c1cb3b6c473e275a28a3caaed71a1df953c8dbe57e9",
+      "bounds": [
+        243,
+        515,
+        348,
+        535
+      ],
+      "point": [
+        295,
+        525
+      ]
+    },
+    {
+      "stage": "live-02",
+      "action": "right-click",
+      "label": "Resplendent Oak native tile center",
+      "frame_sha256": "07cf5d13a60c7585ea34bfb388856bb969243b88fdf3f134a8ff520c1e15f276",
+      "bounds": [
+        718,
+        310,
+        723,
+        315
+      ],
+      "point": [
+        720,
+        312
+      ]
+    },
+    {
+      "stage": "live-03",
+      "action": "click",
+      "label": "ACTIVATE UNITS HERE",
+      "frame_sha256": "e15b98e03032c6feadba50f964b6f01caa65dbc479cd83a4be43b6a057f0453e",
+      "bounds": [
+        721,
+        333,
+        974,
+        353
+      ],
+      "point": [
+        810,
+        343
+      ]
+    },
+    {
+      "stage": "live-04",
+      "action": "click",
+      "label": "OK on selected GREEN SHARD ROVER",
+      "frame_sha256": "2c15d8a83d143c7f15728ba10131ca54e38acdd91f02db5af9dd18ea4af47c66",
+      "bounds": [
+        211,
+        459,
+        508,
+        479
+      ],
+      "point": [
+        360,
+        469
+      ]
+    },
+    {
+      "stage": "live-05",
+      "action": "key",
+      "label": "Active Shard Rover on Oak, move one friendly tile east",
+      "frame_sha256": "3e69a608655e1d4b0a961eebcf34e75c34d08907a887cba10c38f8a225d7207c",
+      "bounds": [
+        36,
+        642,
+        106,
+        651
+      ],
+      "key": "KP_Right"
+    }
+  ],
+  "route_tile_occupants": {
+    "before": [
+      {
+        "runtime_id": 29,
+        "owner": 1,
+        "prototype_name": "Recon Speeder",
+        "tile": [
+          6,
+          38
+        ],
+        "design_id": 64
+      },
+      {
+        "runtime_id": 40,
+        "owner": 1,
+        "prototype_name": "Recon Speeder",
+        "tile": [
+          4,
+          38
+        ],
+        "design_id": 64
+      },
+      {
+        "runtime_id": 148,
+        "owner": 1,
+        "prototype_name": "Fusion Speeder Probe Team",
+        "tile": [
+          4,
+          38
+        ],
+        "design_id": 67
+      },
+      {
+        "runtime_id": 1786,
+        "owner": 1,
+        "prototype_name": "Shard Rover",
+        "tile": [
+          4,
+          38
+        ],
+        "design_id": 72
+      }
+    ],
+    "after": [
+      {
+        "runtime_id": 29,
+        "owner": 1,
+        "prototype_name": "Recon Speeder",
+        "tile": [
+          6,
+          38
+        ],
+        "design_id": 64
+      },
+      {
+        "runtime_id": 40,
+        "owner": 1,
+        "prototype_name": "Recon Speeder",
+        "tile": [
+          4,
+          38
+        ],
+        "design_id": 64
+      },
+      {
+        "runtime_id": 148,
+        "owner": 1,
+        "prototype_name": "Fusion Speeder Probe Team",
+        "tile": [
+          4,
+          38
+        ],
+        "design_id": 67
+      },
+      {
+        "runtime_id": 1786,
+        "owner": 1,
+        "prototype_name": "Shard Rover",
+        "tile": [
+          6,
+          38
+        ],
+        "design_id": 72
+      }
+    ]
+  },
+  "world_comparison": {
+    "equal_native_checkpoint_count": 8,
+    "same_fields_across_user_actions": [
+      "all_faction_diplomacy",
+      "queues",
+      "prototype_registry",
+      "world_tiles"
+    ],
+    "changed_world_fields": [
+      "native",
+      "entity_locations",
+      "active_selection"
+    ],
+    "changed_unit_records": [
+      {
+        "before": {
+          "runtime_id": 1786,
+          "owner": 1,
+          "x": 4,
+          "y": 38,
+          "prototype_id": 72,
+          "prototype_name": "Shard Rover",
+          "damage": 0,
+          "order_code": 2,
+          "movement_spent": 0,
+          "work": 0
+        },
+        "after": {
+          "runtime_id": 1786,
+          "owner": 1,
+          "x": 6,
+          "y": 38,
+          "prototype_id": 72,
+          "prototype_name": "Shard Rover",
+          "damage": 0,
+          "order_code": 0,
+          "movement_spent": 3,
+          "work": 0
+        }
+      }
+    ]
+  },
+  "parents": {
+    "input_original_save_read_only": true,
+    "original_turn_advance_actions": 0,
+    "original_save_actions": 0
+  }
+}
