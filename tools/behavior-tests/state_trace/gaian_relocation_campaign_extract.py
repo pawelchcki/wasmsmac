@@ -40,18 +40,33 @@ POSITIONS = ([19, 67], [13, 67], [5, 29])
 
 
 def project(root):
+    doc = project_relocation(
+        root, seals=SEALS, local=LOCAL, paint_hashes=(NAME_PAINT_SHA, FOUNDING_PAINT_SHA, FOUNDING_WITNESS_SHA),
+        positions=POSITIONS, year=2737, previous_stage='last-two-gaian-cities',
+        ready_stem='campaign-my2737-pre-next-turn-modal', wanted={entry['index'] for entry in INPUTS},
+    )
+    validate(doc)
+    return doc
+
+
+def project_relocation(root, *, seals, local, paint_hashes, positions, year, previous_stage, ready_stem, wanted):
+    """Project the receipt layout shared by the two original relocations."""
+    pre_input, save = seals
+    name_stem, founded_stem, *_ = local
+    name_sha, founding_sha, witness_sha = paint_hashes
+    completed = year - 2101
     campaign = root / 'campaign'
-    for directory in (root, campaign, *(root / slug for slug in SEALS)):
+    for directory in (root, campaign, *(root / slug for slug in seals)):
         mode = directory.lstat()
         require(stat.S_ISDIR(mode.st_mode) and mode.st_uid == os.geteuid() and not mode.st_mode & 0o077,
                 f'Expected owner-only directory: {directory.name}')
-    manifests = {slug: read(root / slug / 'manifest.private.json', digest) for slug, digest in SEALS.items()}
+    manifests = {slug: read(root / slug / 'manifest.private.json', digest) for slug, digest in seals.items()}
 
     def sealed(seal, name, binary=False):
         require(Path(name).name == name, 'Expected one sealed file name')
         return read(root / seal / name, manifests[seal][name], binary=binary)
 
-    session = sealed(PRE_INPUT, 'session.private.json')
+    session = sealed(pre_input, 'session.private.json')
     require(all(session[key] == value for key, value in CAMPAIGN_PROVENANCE.items()), 'Original session differs')
     worlds, route = {}, []
 
@@ -60,7 +75,7 @@ def project(root):
         if artifact_sha is not None:
             source['paint_source_sha256'] = artifact_sha
         rows = state['world_tiles']['tiles']
-        tiles = [next(row for row in rows if row[1:3] == xy) for xy in POSITIONS]
+        tiles = [next(row for row in rows if row[1:3] == xy) for xy in positions]
         route.append({
             'id': identity, 'year': 2100 + state['native']['turn'], 'source': source, 'paint': paint,
             'active_selection': state['active_selection'], 'scoped_tiles': tiles,
@@ -77,34 +92,34 @@ def project(root):
               record['hud']['elements'] if settled else [])
         return state
 
-    sealed_stage(PRE_INPUT, 'last-two-gaian-cities', 'my2736', settled=True)
-    sealed_stage(PRE_INPUT, 'first-new-stack', 'my2737', settled=True)
-    ready = sealed_stage(PRE_INPUT, 'new-stack-ready', 'campaign-my2737-pre-next-turn-modal')
-    direct = sealed(PRE_INPUT, 'campaign-my2737-pre-next-turn-modal.terminal.private.json')
+    sealed_stage(pre_input, previous_stage, f'my{year - 1}', settled=True)
+    sealed_stage(pre_input, 'first-new-stack', f'my{year}', settled=True)
+    ready = sealed_stage(pre_input, 'new-stack-ready', ready_stem)
+    direct = sealed(pre_input, ready_stem + '.terminal.private.json')
     require(direct['native_checkpoint_sha256'] == route[-1]['source']['checkpoint_sha256']
             and direct['frame_sha256'] == route[-1]['source']['frame_sha256'], 'Original ready terminal receipt differs')
-    saved = sealed_stage(SAVE, 'recovery-save-confirmed', 'resettlement-636-save-confirmed')
+    saved = sealed_stage(save, 'recovery-save-confirmed', f'resettlement-{completed}-save-confirmed')
     require(ready == saved, 'Original recovery Save changed its whole native checkpoint')
 
-    name = read(campaign / f'{NAME}.name-elements.private.json', NAME_PAINT_SHA)
-    require((name['checkpoint_sha256'], name['frame_sha256']) == LOCAL[NAME], 'Original name exact frame differs')
+    name = read(campaign / f'{name_stem}.name-elements.private.json', name_sha)
+    require((name['checkpoint_sha256'], name['frame_sha256']) == local[name_stem], 'Original name exact frame differs')
     name_paint = [
         measured('selected-name', name['values']['value'], name['bounds']['edit_selected']),
         measured('name-ok', 'OK', name['bounds']['ok']),
         measured('name-cancel', 'CANCEL', name['bounds']['cancel']),
     ]
-    founding = read(campaign / f'{FOUNDED}.ocr.private.json', FOUNDING_PAINT_SHA)
-    require(founding['frame_sha256'] == LOCAL[FOUNDED][1], 'Original founding exact frame differs')
+    founding = read(campaign / f'{founded_stem}.ocr.private.json', founding_sha)
+    require(founding['frame_sha256'] == local[founded_stem][1], 'Original founding exact frame differs')
     founding_paint = [measured('founding-ok', observed, bounds) for bounds, observed in founding['measured_controls']]
-    witness = read(campaign / f'{FOUNDED}.native-city.private.json', FOUNDING_WITNESS_SHA)
-    require((witness['checkpoint_sha256'], witness['frame_sha256']) == LOCAL[FOUNDED], 'Original founding direct witness differs')
+    witness = read(campaign / f'{founded_stem}.native-city.private.json', witness_sha)
+    require((witness['checkpoint_sha256'], witness['frame_sha256']) == local[founded_stem], 'Original founding direct witness differs')
     for (stem, (checkpoint_sha, frame_sha)), identity, paint, artifact in zip(
-        LOCAL.items(), ('original-name-dialog', 'original-founding-notice', 'original-base-control', 'original-map-return'),
-        (name_paint, founding_paint, [], []), (NAME_PAINT_SHA, FOUNDING_PAINT_SHA, None, None), strict=True,
+        local.items(), ('original-name-dialog', 'original-founding-notice', 'original-base-control', 'original-map-return'),
+        (name_paint, founding_paint, [], []), (name_sha, founding_sha, None, None), strict=True,
     ):
         state = read(campaign / (stem + '.private.json'), checkpoint_sha)
         read(campaign / (stem + '.png'), frame_sha, binary=True)
-        if stem == FOUNDED:
+        if stem == founded_stem:
             witness_units = [{key: value for key, value in unit.items() if key != 'home_base_id'}
                              for unit in witness['same_owner_locations_and_homes']]
             require(witness['city'] in state['native']['bases']
@@ -112,28 +127,25 @@ def project(root):
                     'Original founding city or actor witness differs')
         stage(identity, state, checkpoint_sha, frame_sha, paint, artifact)
 
-    receipt = sealed(SAVE, 'resettlement-636-save.private.json')
-    save_bytes = sealed(SAVE, 'BR636.SAV', binary=True)
+    receipt = sealed(save, f'resettlement-{completed}-save.private.json')
+    save_bytes = sealed(save, f'BR{completed}.SAV', binary=True)
     require(sha256(save_bytes).hexdigest() == receipt['sha256'] and len(save_bytes) == receipt['byte_count'],
             'Original recovery Save differs')
     journal = read(campaign / 'actions.private.jsonl', binary=True)
-    require(journal.startswith(sealed(PRE_INPUT, 'actions.private.jsonl', binary=True)), 'Original pre-input journal differs')
+    require(journal.startswith(sealed(pre_input, 'actions.private.jsonl', binary=True)), 'Original pre-input journal differs')
     actions = [json.loads(line) for line in journal.splitlines()]
-    wanted = {1862, 1864, 1865, 1866, 1867, 1868, 1869}
     inputs = [{key: entry[key] for key in ('index', 'action', 'year', 'native_year', 'key', 'point') if key in entry}
               for entry in actions if entry['index'] in wanted]
-    doc = {
+    return {
         'version': 1, 'mode': 'one consecutive original campaign',
         'coordinates': {'world': 'original-map-tile', 'paint': 'viewport-pixels-top-left', 'viewport_size': [1024, 768]},
-        'provenance': CAMPAIGN_PROVENANCE | {'seals': SEALS, 'founding_native_witness_sha256': FOUNDING_WITNESS_SHA},
+        'provenance': CAMPAIGN_PROVENANCE | {'seals': seals, 'founding_native_witness_sha256': witness_sha},
         'route': route, 'worlds': worlds, 'original_inputs': inputs,
         'recovery_save': {field: receipt[field] for field in ('completed_turns', 'native_turn', 'year', 'byte_count', 'sha256')},
         'tile_columns': ready['world_tiles']['tile_columns'],
         'original_founding_witness': {key: witness[key] for key in ('native_turn', 'original_city_name', 'original_rules_word',
                                                                     'city', 'same_owner_locations_and_homes')},
     }
-    validate(doc)
-    return doc
 
 
 ORDER = ('last-two-gaian-cities', 'first-new-stack', 'new-stack-ready', 'recovery-save-confirmed',
