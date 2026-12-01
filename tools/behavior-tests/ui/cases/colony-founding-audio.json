@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "name": "Original Crossfire land Colony Pod founding playback controls",
+  "cases": [
+    {
+      "id": "colony-founding-audio-sfx-only",
+      "algorithm": "ui.colony_founding_audio.v1",
+      "input": {"fixture": "fresh-seeded-gaian-three-unit", "seed": 1, "trigger": "action-menu", "sfx_enabled": true}
+    },
+    {
+      "id": "colony-founding-audio-sfx-off",
+      "algorithm": "ui.colony_founding_audio.v1",
+      "input": {"fixture": "fresh-seeded-gaian-three-unit", "seed": 1, "trigger": "action-menu", "sfx_enabled": false}
+    }
+  ]
+}
