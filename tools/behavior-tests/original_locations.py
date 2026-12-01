@@ -687,6 +687,12 @@ def locations(directory, kinds=('rectangle',)):
                     hits = (('point', (field, 'point'), label, None, VIEWPORT_SPACE, output[field]['point'])
                             for field, label in (('open_input', 'COMMLINK'), ('click', 'Lal')))
                     geometry = chain(geometry, hits)
+                if 'point' in kinds and contract == 'ui.crossfire_stock_faction_geometry.v1':
+                    geometry = chain(geometry, (
+                        ('point', ('route', i, 'original_click', 'point'), stage['original_click']['control'],
+                         stage['id'], VIEWPORT_SPACE, stage['original_click']['point'])
+                        for i, stage in enumerate(output['route'])
+                    ))
                 if 'point' in kinds and contract in TRACE_CLICK_CONTRACTS:
                     geometry = chain(geometry, trace_input_clicks(
                         output, unnamed_labels=UNNAMED_TRACE_CLICK_LABELS.get(contract)))

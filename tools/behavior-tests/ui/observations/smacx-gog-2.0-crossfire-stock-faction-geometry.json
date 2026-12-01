@@ -1,0 +1,375 @@
+{
+  "captured_at": "2026-12-01T21:57:57.341852+00:00",
+  "observations": [
+    {
+      "case_sha256": "b8d45fb3e9f14f24ab1ddc4817ed8ec7881e39083a3094ea967984b99e5f534f",
+      "id": "crossfire-stock-faction-initial-and-next-focus",
+      "output": {
+        "route": [
+          {
+            "id": "prefix-0",
+            "menu": {
+              "caption": null,
+              "entries": [
+                "START GAME",
+                "QUICK START",
+                "SCENARIO",
+                "LOAD GAME",
+                "MULTIPLAYER",
+                "VIEW CREDITS",
+                "EXIT GAME"
+              ],
+              "kind": "sliding-menu",
+              "selected": [
+                "START GAME"
+              ]
+            },
+            "original_click": {
+              "control": "START GAME",
+              "point": [
+                835,
+                287
+              ]
+            }
+          },
+          {
+            "id": "prefix-1",
+            "menu": {
+              "caption": null,
+              "entries": [
+                "MAKE RANDOM MAP",
+                "CUSTOMIZE RANDOM MAP",
+                "THE MAP OF PLANET",
+                "HUGE MAP OF PLANET",
+                "LOAD MAP FILE"
+              ],
+              "kind": "sliding-menu",
+              "selected": [
+                "MAKE RANDOM MAP"
+              ]
+            },
+            "original_click": {
+              "control": "MAKE RANDOM MAP",
+              "point": [
+                835,
+                437
+              ]
+            }
+          },
+          {
+            "id": "prefix-2",
+            "menu": {
+              "caption": "SELECT SIZE OF PLANET",
+              "entries": [
+                "TINY PLANET",
+                "SMALL PLANET",
+                "STANDARD PLANET",
+                "LARGE PLANET",
+                "HUGE PLANET",
+                "CUSTOM SIZE"
+              ],
+              "kind": "sliding-menu",
+              "selected": [
+                "STANDARD PLANET"
+              ]
+            },
+            "original_click": {
+              "control": "TINY PLANET",
+              "point": [
+                835,
+                362
+              ]
+            }
+          },
+          {
+            "id": "prefix-3",
+            "menu": {
+              "caption": "PICK A DIFFICULTY LEVEL",
+              "entries": [
+                "CITIZEN",
+                "SPECIALIST",
+                "TALENT",
+                "LIBRARIAN",
+                "THINKER",
+                "TRANSCEND"
+              ],
+              "kind": "sliding-menu",
+              "selected": [
+                "CITIZEN"
+              ]
+            },
+            "original_click": {
+              "control": "CITIZEN",
+              "point": [
+                834,
+                362
+              ]
+            }
+          },
+          {
+            "id": "prefix-4",
+            "menu": {
+              "caption": "GAME RULES",
+              "entries": [
+                "PLAY WITH STANDARD RULES",
+                "PLAY WITH CURRENT RULES",
+                "CUSTOMIZE RULES"
+              ],
+              "kind": "sliding-menu",
+              "selected": [
+                "PLAY WITH STANDARD RULES"
+              ]
+            },
+            "original_click": {
+              "control": "PLAY WITH STANDARD RULES",
+              "point": [
+                835,
+                587
+              ]
+            }
+          }
+        ],
+        "size": [
+          1024,
+          768
+        ],
+        "space": "viewport-pixels-top-left",
+        "trace": [
+          {
+            "faction_panel_outline_observed": false,
+            "id": "initial-faction",
+            "key_input": "ArrowDown",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    311,
+                    19,
+                    488,
+                    29
+                  ],
+                  "id": "caption",
+                  "label": "CHOOSE YOUR FACTIONS",
+                  "measurement": "glyph-pixels",
+                  "role": "caption"
+                },
+                {
+                  "bounds": [
+                    90,
+                    282,
+                    122,
+                    292
+                  ],
+                  "id": "footer-0-label",
+                  "label": "INFO",
+                  "measurement": "glyph-pixels",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    248,
+                    282,
+                    350,
+                    292
+                  ],
+                  "id": "footer-1-label",
+                  "label": "CHANGE NAME",
+                  "measurement": "glyph-pixels",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    484,
+                    282,
+                    503,
+                    292
+                  ],
+                  "id": "footer-2-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    660,
+                    282,
+                    715,
+                    292
+                  ],
+                  "id": "footer-3-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    343,
+                    160,
+                    448,
+                    172
+                  ],
+                  "id": "roster-1-label",
+                  "label": "NAUTILUS PIRATES",
+                  "measurement": "glyph-pixels",
+                  "role": "text",
+                  "selected": false,
+                  "selection_source": "original-native-roster"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "native_roster": {
+              "items": [
+                "The Cybernetic Consciousness|(The Algorithm)",
+                "Nautilus Pirates|(The Buccaneer)",
+                "The Free Drones|(The Laborer)",
+                "The Data Angels|(The Infogrrrrl)",
+                "The Cult of Planet|(The Voice)",
+                "Manifold Caretakers|(The Conservator)",
+                "Manifold Usurpers|(The Insurgent)"
+              ],
+              "random": false,
+              "selected": 0
+            },
+            "unresolved_roster_label_slots": [
+              0,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "faction_panel_outline_observed": false,
+            "id": "next-faction",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    311,
+                    19,
+                    488,
+                    29
+                  ],
+                  "id": "caption",
+                  "label": "CHOOSE YOUR FACTIONS",
+                  "measurement": "glyph-pixels",
+                  "role": "caption"
+                },
+                {
+                  "bounds": [
+                    90,
+                    282,
+                    122,
+                    292
+                  ],
+                  "id": "footer-0-label",
+                  "label": "INFO",
+                  "measurement": "glyph-pixels",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    248,
+                    282,
+                    350,
+                    292
+                  ],
+                  "id": "footer-1-label",
+                  "label": "CHANGE NAME",
+                  "measurement": "glyph-pixels",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    484,
+                    282,
+                    503,
+                    292
+                  ],
+                  "id": "footer-2-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    660,
+                    282,
+                    715,
+                    292
+                  ],
+                  "id": "footer-3-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    343,
+                    160,
+                    448,
+                    172
+                  ],
+                  "id": "roster-1-label",
+                  "label": "NAUTILUS PIRATES",
+                  "measurement": "glyph-pixels",
+                  "role": "text",
+                  "selected": true,
+                  "selection_source": "original-native-roster"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "native_roster": {
+              "items": [
+                "The Cybernetic Consciousness|(The Algorithm)",
+                "Nautilus Pirates|(The Buccaneer)",
+                "The Free Drones|(The Laborer)",
+                "The Data Angels|(The Infogrrrrl)",
+                "The Cult of Planet|(The Voice)",
+                "Manifold Caretakers|(The Conservator)",
+                "Manifold Usurpers|(The Insurgent)"
+              ],
+              "random": false,
+              "selected": 1
+            },
+            "unresolved_roster_label_slots": [
+              0,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "1ca21485ac9fa79b669e274045cab0018ec7539c0e81f2ceb687cb5787a639af",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "ui.crossfire_stock_faction_geometry.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "name": "smacx-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "87fa6210c24181bc55cd7a3bd68ed8fa98db631dcf3922ecf14bc6aee59f5639",
+  "version": 1
+}
