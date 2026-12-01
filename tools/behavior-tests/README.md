@@ -68,6 +68,13 @@ control ID. The Recon Speeder context-opening right click remains on its
 existing `map_input` path. Keyboard actions, native tile coordinates and
 projected geometry provide no additional mouse receipts.
 
+Three original milestone routes add 17 explicit click receipts. Hive
+Tachyon Switch contributes 9 from its live-verified capital prefix.
+Retirement Continuation contributes 3 issued Replay and Game Over
+actions. Hive Datalinks Morgan contributes 5 Turn Complete clicks.
+Each uses its own recorded 1024×768 scope and stage. Geometry without
+an explicit executed input remains outside this coverage.
+
 Eight recorded Load Map source-control profiles now match the bounded
 [first-city native production projection](ui/startup-production-transfer.md):
 project, actual native mineral stock, source-derived recipe price, population and

@@ -265,6 +265,64 @@ class OriginalLocationsTests(unittest.TestCase):
             'loaded', VIEWPORT_SPACE, [528, 312], [1024, 768],
         ))
 
+    def test_milestone_clicks_resolve_original_receipts_and_stage(self):
+        receipts = (
+            ('ai-hive-tachyon-switch', 'df2c2fb80fd000b1b893d10b35d002b8d3bd6ded82d79864a132589c4c1fd831',
+             ('capital_prefix',), 'input', (
+                 (1, 'locator', 'gaia', [206, 301]), (2, 'locator-selected', 'zoom', [567, 354]),
+                 (3, 'city-initial', 'change', [187, 724]), (4, 'picker', 'recycling-tanks', [242, 336]),
+                 (5, 'tanks-highlighted', 'ok', [561, 515]), (6, 'tanks-queued', 'hurry', [187, 743]),
+                 (7, 'hurry-quote', 'spend', [510, 408]), (8, 'hurry-selected', 'ok', [510, 460]),
+                 (11, 'build-notice', 'ok', [676, 482]),
+             )),
+            ('ai-retirement-continuation-replay', 'd683f46472952e848f53d48db55a881f4d61b63a90b7a16d3129791d3e9193df',
+             (), 'action', (
+                 (0, 'replay-final', 'replay-close', [512, 671]), (1, 'game-over', 'wait', [350, 452]),
+                 (2, 'wait-selected', 'ok', [511, 482]),
+             )),
+            ('hive-datalinks-morgan-replay', '70c8cfbe84c4245f688e61154e3830a55b0fff1551c0cfa70b5ac9216aa730cc',
+             (), 'input', (
+                 (0, 'MY2741', 'turn-complete-label', [890, 584]),
+                 (1, 'MY2742', 'turn-complete-label', [890, 584]),
+                 (2, 'MY2743', 'turn-complete-label', [890, 584]),
+                 (4, 'MY2744', 'turn-complete-label', [890, 584]),
+                 (5, 'MY2745', 'turn-complete-label', [890, 584]),
+             )),
+        )
+        expected = {}
+        for name, digest, prefix, key, entries in receipts:
+            source = f'state_trace/observations/smacx-gog-2.0-{name}.json'
+            archive = read_json(ROOT / source)
+            case = read_json(ROOT / f'state_trace/cases/{name}.json')
+            output, = validate_observations(archive, case).values()
+            self.assertEqual((archive['reference']['kind'], archive['reference']['adapter_sha256'], archive['repeat']),
+                             ('original-executable', digest, 2))
+            container = output[prefix[0]] if prefix else output
+            self.assertEqual((container['space'], container['size']), (VIEWPORT_SPACE, [1024, 768]))
+            trace = container['trace']
+            self.assertEqual(tuple(i for i, stage in enumerate(trace)
+                                   if 'click_viewport_point' in stage.get(key, {})),
+                             tuple(i for i, _, _, _ in entries))
+            expected[source] = {}
+            for i, stage, control, point in entries:
+                self.assertEqual((trace[i]['id'], trace[i][key]),
+                                 (stage, {'control': control, 'click_viewport_point': point}))
+                path = ('observations', 0, 'output', *prefix, 'trace', i, key, 'click_viewport_point')
+                expected[source][json_pointer(path)] = (stage, control, point)
+
+        rows = [row for row in locations(ROOT, ('point',)) if row['source'] in expected]
+        self.assertEqual(len(rows), len({(row['source'], row['pointer']) for row in rows}))
+        clicks = [row for row in rows if row['pointer'].endswith(('/input/click_viewport_point',
+                                                                 '/action/click_viewport_point'))]
+        self.assertEqual(len(clicks), 17)
+        for source, pointers in expected.items():
+            found = {row['pointer']: (row['checkpoint'], row['label'], row['point'])
+                     for row in clicks if row['source'] == source}
+            self.assertEqual(found, pointers)
+        for row in clicks:
+            self.assertEqual((row['space'], row['viewport_size'], row['repeat']), (VIEWPORT_SPACE, [1024, 768], 2))
+            self.assertNotIn('actor', row)
+
     def test_native_local_tiles_worked_tiles_and_painted_readouts_are_locatable(self):
         case = 'workshop-armored-sea-former-height-refusal-and-lower'
         entries = [row for row in locations(ROOT, ('point',))

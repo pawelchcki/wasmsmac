@@ -165,6 +165,7 @@ TRACE_CLICK_CONTRACTS = {
     'game.chiron_preserve_turn_replay.v1',
     'reference.thorny_vineyard_sensor.v1',
     'game.recon_speeder_deployment.v1',
+    'game.hive_datalinks_morgan_replay.v1',
 }
 
 # These clicks have receipt coordinates and no recorded control ID.
@@ -445,11 +446,11 @@ def sunspot_contact_checkpoint(output, path):
             'open_input': 'open-commlink', 'click': 'select-lal'}[path[0]]
 
 
-def trace_input_clicks(output, *, unnamed_labels=None):
+def trace_input_clicks(output, *, unnamed_labels=None, prefix=(), receipt='input'):
     """Index explicit original click receipts attached to the measured source stage."""
     root_viewport = recorded_viewport_size(output) if output.get('space') == VIEWPORT_SPACE else None
     for index, stage in enumerate(output['trace']):
-        action = stage.get('input')
+        action = stage.get(receipt)
         if not isinstance(action, dict) or 'key' in action or 'key' in stage:
             continue
         checkpoint = stage.get('id')
@@ -459,9 +460,9 @@ def trace_input_clicks(output, *, unnamed_labels=None):
             label = unnamed_labels.get(checkpoint)
         viewport = recorded_viewport_size(stage) or root_viewport
         if (isinstance(checkpoint, str) and isinstance(label, str) and label and viewport
-                and point_space('click_viewport_point', 'input', action, point) == VIEWPORT_SPACE
+                and point_space('click_viewport_point', receipt, action, point) == VIEWPORT_SPACE
                 and all(0 <= pixel < extent for pixel, extent in zip(point, viewport, strict=True))):
-            yield ('point', ('trace', index, 'input', 'click_viewport_point'), label,
+            yield ('point', (*prefix, 'trace', index, receipt, 'click_viewport_point'), label,
                    checkpoint, VIEWPORT_SPACE, point)
 
 
@@ -613,6 +614,10 @@ def locations(directory, kinds=('rectangle',)):
                 if 'point' in kinds and contract in TRACE_CLICK_CONTRACTS:
                     geometry = chain(geometry, trace_input_clicks(
                         output, unnamed_labels=UNNAMED_TRACE_CLICK_LABELS.get(contract)))
+                if 'point' in kinds and contract == 'reference.ai_hive_tachyon_switch.v1':
+                    geometry = chain(geometry, trace_input_clicks(output['capital_prefix'], prefix=('capital_prefix',)))
+                if 'point' in kinds and contract == 'game.ai_retirement_continuation_replay.v1':
+                    geometry = chain(geometry, trace_input_clicks(output, receipt='action'))
                 if contract == 'ui.classic_compact_minimap_seam_pilot.v1':
                     geometry = chain(geometry, compact_minimap_geometry(output, kinds))
                 if contract in ('ui.classic_compact_map_toolbar_pilot.v3',
