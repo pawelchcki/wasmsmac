@@ -1,0 +1,162 @@
+{
+  "version": 1,
+  "name": "Original same-year Needlejet movement capacity and automatic home orders",
+  "cases": [
+    {
+      "id": "workshop-nanocell-sortie-limit-stock-needlejet",
+      "algorithm": "reference.workshop_nanocell_sortie_limit.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "map": "40x80 flat arid",
+          "reference_rng_seed": 1,
+          "gaian_added_technologies": [
+            "DocAir",
+            "MatComp"
+          ],
+          "route": [
+            [
+              19,
+              67
+            ],
+            [
+              21,
+              67
+            ]
+          ]
+        },
+        "workshop_controls": [
+          "u",
+          [
+            350,
+            731
+          ],
+          [
+            727,
+            309
+          ],
+          "Down",
+          "Down",
+          "Return",
+          [
+            295,
+            500
+          ]
+        ],
+        "aircraft_prototype": 65,
+        "corridor": [
+          [
+            21,
+            67
+          ],
+          [
+            23,
+            67
+          ]
+        ],
+        "movement": [
+          "KP_Right",
+          "KP_Right",
+          "KP_Left",
+          "KP_Right",
+          "KP_Left",
+          "KP_Right",
+          "KP_Left",
+          "KP_Right",
+          "KP_Left",
+          "KP_Right",
+          "KP_Left",
+          "KP_Right",
+          "KP_Left"
+        ],
+        "inspect_sequence": [
+          null,
+          "Return",
+          null,
+          "Down",
+          "Return",
+          "KP_Left"
+        ]
+      }
+    },
+    {
+      "id": "workshop-nanocell-sortie-limit-nanocell-needlejet",
+      "algorithm": "reference.workshop_nanocell_sortie_limit.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "map": "40x80 flat arid",
+          "reference_rng_seed": 1,
+          "gaian_added_technologies": [
+            "DocAir",
+            "MatComp"
+          ],
+          "route": [
+            [
+              19,
+              67
+            ],
+            [
+              21,
+              67
+            ]
+          ]
+        },
+        "workshop_controls": [
+          "u",
+          [
+            350,
+            731
+          ],
+          [
+            727,
+            309
+          ],
+          "Down",
+          "Down",
+          "Return",
+          [
+            295,
+            500
+          ]
+        ],
+        "aircraft_prototype": 66,
+        "corridor": [
+          [
+            21,
+            67
+          ],
+          [
+            23,
+            67
+          ]
+        ],
+        "movement": [
+          "KP_Right",
+          "KP_Right",
+          "KP_Left",
+          "KP_Right",
+          "KP_Left",
+          "KP_Right",
+          "KP_Left",
+          "KP_Right",
+          "KP_Left",
+          "KP_Right",
+          "KP_Left",
+          "KP_Right",
+          "KP_Left"
+        ],
+        "inspect_sequence": [
+          null,
+          "Return",
+          null,
+          "Down",
+          "Return",
+          "KP_Left"
+        ]
+      }
+    }
+  ]
+}
