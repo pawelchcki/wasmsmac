@@ -1,0 +1,1066 @@
+{
+  "schema_version": 1,
+  "observation_mode": "original-campaign-same-year-availability-extension-v1",
+  "case": "gaian-my3171-habitation-dome-availability-cancel",
+  "provenance": {
+    "typed_facts_sha256": "018ba5ad3729fb8a6f14c68658c6fbae37a8cf093954b6828ba124a328722e20",
+    "extension_sha256": "d83e4a62e7f02c579292227d7fd17cd9aa685c70f9b5cfba1ebb6d5272734013",
+    "owner_tar_sha256": "05893e630d76f3b861c2c55922177f6b7ddd9bbdc0b17c2b7f708905c28b345f",
+    "prior_seal": {
+      "name": "retirement-continuation-1070-seal.tar.gz",
+      "sha256": "2b70ad8b283a5ef2bfb882b9caf25d894d9a2b3f061ee1236005d7c1c4f50ce3",
+      "bytes": 25492511
+    },
+    "prior_save_receipt": {
+      "name": "save-1070.private.json",
+      "sha256": "2363beddec98ec7666f2a6b9d0be5d5fe71eba6133cd4038a488284341ad3634",
+      "bytes": 2245
+    },
+    "prior_terminal_receipt": {
+      "name": "campaign-my3171-t1070-verified-map.terminal.private.json",
+      "sha256": "2e14104e5d91ae2a59d5a3c9c59e43dece0e028944a64a532cc21356588a10d5",
+      "bytes": 1176205
+    }
+  },
+  "coordinates": {
+    "viewport_size": [
+      1024,
+      768
+    ],
+    "viewport_space": "viewport-pixels-top-left",
+    "map_space": "original-map-tile",
+    "bounds": "half-open XYXY"
+  },
+  "world_scope": {
+    "native_turn": 1071,
+    "mission_year": 3171,
+    "completed_turns": 1070,
+    "faction_slots": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "units": 1661,
+    "cities": 40,
+    "terrain_rows": 1600,
+    "city_count_source": "owner supplied scoped world census",
+    "complete_native_world_exact_before_after": true,
+    "map_world_exact_before_after": true,
+    "selected_actor": {
+      "mode": 0,
+      "selected_native_slot": -1
+    }
+  },
+  "city": {
+    "name": "Children of Earth",
+    "native": {
+      "runtime_id": 38,
+      "owner": 1,
+      "x": 0,
+      "y": 38,
+      "population": 14,
+      "workers": 12,
+      "specialists": 2,
+      "worked_mask": 8191,
+      "raw_nutrients": 66,
+      "raw_minerals": 0,
+      "project_id": -69,
+      "doctor_codes": [
+        1,
+        1
+      ]
+    },
+    "queue": {
+      "base_slot": 38,
+      "owner": 1,
+      "tile": [
+        0,
+        38
+      ],
+      "project": -69,
+      "waiting": [],
+      "minerals": 0
+    },
+    "facility_receipt": {
+      "name": "my3171.living-refinery-and-aerospace.private.json",
+      "sha256": "5108545887e173cad7f879fb7d8de1f477039fee0b5e9a85b48923ecc30a758b",
+      "bytes": 1790
+    }
+  },
+  "trace": [
+    {
+      "id": "map-before",
+      "original_world": {
+        "name": "campaign-my3171-dome-availability-map-before.private.json",
+        "sha256": "202de7e85cc8bec41f6c419bb9174be9fed2f37fe8e918a49071ae78e566a963",
+        "bytes": 1054497
+      },
+      "original_frame": {
+        "name": "campaign-my3171-dome-availability-map-before.png",
+        "sha256": "673f6d12e3bb066735f643a9442d6ca5499c27f5ec7370e76118b0dd6913373d",
+        "bytes": 320319
+      },
+      "paint": [
+        {
+          "id": "city-map-label",
+          "label": "CHILDREN OF EARTH",
+          "bounds": [
+            147,
+            259,
+            237,
+            268
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels"
+        }
+      ],
+      "original_input": {
+        "event": {
+          "index": 4135,
+          "action": "click",
+          "point": [
+            186,
+            228
+          ],
+          "screen": "action-4135",
+          "native_year": 3171
+        },
+        "before": {
+          "name": "action-4135-before.png",
+          "sha256": "1b2962ecfe84eb3f82ffbe6d532ca06d4ca04bc1c355ff175b49371ab5c10c03",
+          "bytes": 320390
+        },
+        "after": {
+          "name": "action-4135-after.png",
+          "sha256": "3db5d53451bccda07e6e3aaea757af6611590022db54f60593c3fbc58d70ba52",
+          "bytes": 361829
+        },
+        "next_stage": "capital-open"
+      }
+    },
+    {
+      "id": "capital-open",
+      "original_world": {
+        "name": "campaign-my3171-dome-availability-capital-open.private.json",
+        "sha256": "202de7e85cc8bec41f6c419bb9174be9fed2f37fe8e918a49071ae78e566a963",
+        "bytes": 1054497
+      },
+      "original_frame": {
+        "name": "campaign-my3171-dome-availability-capital-open.png",
+        "sha256": "3db5d53451bccda07e6e3aaea757af6611590022db54f60593c3fbc58d70ba52",
+        "bytes": 361829
+      },
+      "paint": [
+        {
+          "id": "city-title",
+          "label": "CHILDREN OF EARTH",
+          "bounds": [
+            367,
+            590,
+            656,
+            614
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels"
+        },
+        {
+          "id": "change",
+          "label": "Change",
+          "bounds": [
+            139,
+            714,
+            237,
+            737
+          ],
+          "role": "button",
+          "measurement": "painted-control"
+        },
+        {
+          "id": "close-city",
+          "label": "Close",
+          "bounds": [
+            530,
+            514,
+            768,
+            534
+          ],
+          "role": "button",
+          "measurement": "painted-control"
+        }
+      ],
+      "original_input": {
+        "event": {
+          "index": 4136,
+          "action": "click",
+          "point": [
+            187,
+            724
+          ],
+          "screen": "action-4136",
+          "native_year": 3171
+        },
+        "before": {
+          "name": "action-4136-before.png",
+          "sha256": "3db5d53451bccda07e6e3aaea757af6611590022db54f60593c3fbc58d70ba52",
+          "bytes": 361829
+        },
+        "after": {
+          "name": "action-4136-after.png",
+          "sha256": "bd5da6d3992e88c5aae1d5a8decbe1ebc77b5adfb54e07d41d0cff54965754ca",
+          "bytes": 340538
+        },
+        "next_stage": "picker-open",
+        "control": "change"
+      }
+    },
+    {
+      "id": "picker-open",
+      "original_world": {
+        "name": "campaign-my3171-dome-availability-picker-open.private.json",
+        "sha256": "179fa8ef8b370b8d2f79924774f5e6def2a664bb4132cd27670a5e55b74dac0d",
+        "bytes": 1054497
+      },
+      "original_frame": {
+        "name": "campaign-my3171-dome-availability-picker-open.png",
+        "sha256": "bd5da6d3992e88c5aae1d5a8decbe1ebc77b5adfb54e07d41d0cff54965754ca",
+        "bytes": 340538
+      },
+      "paint": [
+        {
+          "id": "dome-card",
+          "label": "Habitation Dome",
+          "bounds": [
+            581,
+            285,
+            713,
+            390
+          ],
+          "role": "option",
+          "measurement": "painted-card-frame",
+          "selected": false
+        },
+        {
+          "id": "ok",
+          "label": "OK",
+          "bounds": [
+            512,
+            505,
+            612,
+            525
+          ],
+          "role": "button",
+          "measurement": "painted-control"
+        },
+        {
+          "id": "cancel",
+          "label": "Cancel",
+          "bounds": [
+            615,
+            505,
+            715,
+            525
+          ],
+          "role": "button",
+          "measurement": "painted-control"
+        }
+      ],
+      "native_picker": {
+        "native_turn": 1071,
+        "city_slot": 38,
+        "city_tile": [
+          0,
+          38
+        ],
+        "owner": 1,
+        "selected_index": 24,
+        "first_index": 5,
+        "visible": 20,
+        "authored_index": 18,
+        "authored_visible": true,
+        "authored": {
+          "id": 25,
+          "label": "Habitation Dome",
+          "details": [
+            "-No Minerals-",
+            "Increase Population Limit"
+          ]
+        },
+        "native_options": [
+          {
+            "id": 71,
+            "label": "Recon Tank",
+            "details": [
+              "-No Minerals-",
+              "2-1-3*2"
+            ]
+          },
+          {
+            "id": 69,
+            "label": "Laser Needlejet",
+            "details": [
+              "-No Minerals-",
+              "2-1-12*2"
+            ]
+          },
+          {
+            "id": 64,
+            "label": "Recon Speeder",
+            "details": [
+              "-No Minerals-",
+              "2-2-2*2"
+            ]
+          },
+          {
+            "id": 2,
+            "label": "Scout Patrol",
+            "details": [
+              "-No Minerals-",
+              "1-1-1"
+            ]
+          },
+          {
+            "id": 0,
+            "label": "Colony Pod",
+            "details": [
+              "-No Minerals-",
+              "0-1-1"
+            ]
+          },
+          {
+            "id": 70,
+            "label": "Fungicidal Fusion Formers",
+            "details": [
+              "-No Minerals-",
+              "0-1-2*2"
+            ]
+          },
+          {
+            "id": 5,
+            "label": "Supply Crawler",
+            "details": [
+              "-No Minerals-",
+              "0-1-1"
+            ]
+          },
+          {
+            "id": 67,
+            "label": "Fusion Speeder Probe Team",
+            "details": [
+              "-No Minerals-",
+              "0-2-2*2"
+            ]
+          },
+          {
+            "id": 6,
+            "label": "Probe Team",
+            "details": [
+              "-No Minerals-",
+              "0-1-2"
+            ]
+          },
+          {
+            "id": 2,
+            "label": "Children's Creche",
+            "details": [
+              "-No Minerals-",
+              "Growth/Effic/Morale"
+            ]
+          },
+          {
+            "id": 5,
+            "label": "Tachyon Field",
+            "details": [
+              "-No Minerals-",
+              "All Defense +100%"
+            ]
+          },
+          {
+            "id": 8,
+            "label": "Network Node",
+            "details": [
+              "-No Minerals-",
+              "Labs Bonus"
+            ]
+          },
+          {
+            "id": 11,
+            "label": "Hologram Theatre",
+            "details": [
+              "-No Minerals-",
+              "Psych and Fewer Drones"
+            ]
+          },
+          {
+            "id": 13,
+            "label": "Tree Farm",
+            "details": [
+              "-No Minerals-",
+              "Econ/Psych/Forest"
+            ]
+          },
+          {
+            "id": 15,
+            "label": "Fusion Lab",
+            "details": [
+              "-No Minerals-",
+              "Econ and Labs Bonus"
+            ]
+          },
+          {
+            "id": 17,
+            "label": "Research Hospital",
+            "details": [
+              "-No Minerals-",
+              "Labs and Psych Bonus"
+            ]
+          },
+          {
+            "id": 19,
+            "label": "Robotic Assembly Plant",
+            "details": [
+              "-No Minerals-",
+              "Minerals Bonus"
+            ]
+          },
+          {
+            "id": 23,
+            "label": "Punishment Sphere",
+            "details": [
+              "-No Minerals-",
+              "No Drones/-50% Tech"
+            ]
+          },
+          {
+            "id": 25,
+            "label": "Habitation Dome",
+            "details": [
+              "-No Minerals-",
+              "Increase Population Limit"
+            ]
+          },
+          {
+            "id": 26,
+            "label": "Pressure Dome",
+            "details": [
+              "-No Minerals-",
+              "Submersion/Resources"
+            ]
+          },
+          {
+            "id": 27,
+            "label": "Command Center",
+            "details": [
+              "-No Minerals-",
+              "+2 Morale:Land"
+            ]
+          },
+          {
+            "id": 34,
+            "label": "Covert Ops Center",
+            "details": [
+              "-No Minerals-",
+              "Stronger Probe Teams"
+            ]
+          },
+          {
+            "id": 65,
+            "label": "Sky Hydroponics Lab",
+            "details": [
+              "-No Minerals-",
+              "+1 Nutrient ALL BASES"
+            ]
+          },
+          {
+            "id": 67,
+            "label": "Orbital Power Transmitter",
+            "details": [
+              "-No Minerals-",
+              "+1 Energy ALL BASES"
+            ]
+          },
+          {
+            "id": 69,
+            "label": "Stockpile Energy",
+            "details": [
+              "0 Energy per turn",
+              "Minerals to Energy"
+            ]
+          },
+          {
+            "id": 75,
+            "label": "The Citizens' Defense Force",
+            "details": [
+              "-No Minerals-",
+              "Perimeter Defense Each Base"
+            ]
+          },
+          {
+            "id": 97,
+            "label": "The Space Elevator",
+            "details": [
+              "-No Minerals-",
+              "Energy +100%/Orbital Cost Halved"
+            ]
+          }
+        ],
+        "measured_controls": {
+          "card": [
+            581,
+            285,
+            713,
+            390
+          ],
+          "card_label": [
+            600,
+            292,
+            692,
+            318
+          ],
+          "ok": [
+            512,
+            505,
+            612,
+            525
+          ],
+          "cancel": [
+            615,
+            505,
+            715,
+            525
+          ]
+        },
+        "checkpoint_sha256": "179fa8ef8b370b8d2f79924774f5e6def2a664bb4132cd27670a5e55b74dac0d",
+        "frame_sha256": "bd5da6d3992e88c5aae1d5a8decbe1ebc77b5adfb54e07d41d0cff54965754ca"
+      },
+      "picker_receipt": {
+        "name": "campaign-my3171-dome-availability-picker-open.native-picker.private.json",
+        "sha256": "32d55617a87e8251676d85251690758eda241736b293402b0c1810a62c029a43",
+        "bytes": 4683
+      },
+      "original_input": {
+        "event": {
+          "index": 4137,
+          "action": "click",
+          "point": [
+            648,
+            338
+          ],
+          "screen": "action-4137",
+          "native_year": 3171
+        },
+        "before": {
+          "name": "action-4137-before.png",
+          "sha256": "bd5da6d3992e88c5aae1d5a8decbe1ebc77b5adfb54e07d41d0cff54965754ca",
+          "bytes": 340538
+        },
+        "after": {
+          "name": "action-4137-after.png",
+          "sha256": "bfacdf551f79f081b8f7f65aef7ab24fc6cf1057f2cd26531014893a45040c5d",
+          "bytes": 340366
+        },
+        "next_stage": "picker-focused",
+        "control": "dome-card"
+      }
+    },
+    {
+      "id": "picker-focused",
+      "original_world": {
+        "name": "campaign-my3171-dome-availability-picker-focused.private.json",
+        "sha256": "179fa8ef8b370b8d2f79924774f5e6def2a664bb4132cd27670a5e55b74dac0d",
+        "bytes": 1054497
+      },
+      "original_frame": {
+        "name": "campaign-my3171-dome-availability-picker-focused.png",
+        "sha256": "bfacdf551f79f081b8f7f65aef7ab24fc6cf1057f2cd26531014893a45040c5d",
+        "bytes": 340366
+      },
+      "paint": [
+        {
+          "id": "dome-card",
+          "label": "Habitation Dome",
+          "bounds": [
+            581,
+            285,
+            713,
+            390
+          ],
+          "role": "option",
+          "measurement": "painted-card-frame",
+          "selected": true
+        },
+        {
+          "id": "ok",
+          "label": "OK",
+          "bounds": [
+            512,
+            505,
+            612,
+            525
+          ],
+          "role": "button",
+          "measurement": "painted-control"
+        },
+        {
+          "id": "cancel",
+          "label": "Cancel",
+          "bounds": [
+            615,
+            505,
+            715,
+            525
+          ],
+          "role": "button",
+          "measurement": "painted-control"
+        },
+        {
+          "id": "dome-title",
+          "label": "HABITATION DOME",
+          "bounds": [
+            600,
+            292,
+            692,
+            301
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels"
+        },
+        {
+          "id": "dome-mineral-message",
+          "label": "-NO MINERALS-",
+          "bounds": [
+            617,
+            369,
+            679,
+            376
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels"
+        },
+        {
+          "id": "dome-effect",
+          "label": "INCREASE POPULATION LIMIT",
+          "bounds": [
+            589,
+            379,
+            710,
+            388
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels"
+        },
+        {
+          "id": "dome-focus",
+          "label": "Habitation Dome",
+          "bounds": [
+            582,
+            286,
+            712,
+            389
+          ],
+          "role": "selection",
+          "measurement": "painted-focus-border",
+          "focused": true
+        }
+      ],
+      "native_picker": {
+        "native_turn": 1071,
+        "city_slot": 38,
+        "city_tile": [
+          0,
+          38
+        ],
+        "owner": 1,
+        "selected_index": 18,
+        "first_index": 5,
+        "visible": 20,
+        "authored_index": 18,
+        "authored_visible": true,
+        "authored": {
+          "id": 25,
+          "label": "Habitation Dome",
+          "details": [
+            "-No Minerals-",
+            "Increase Population Limit"
+          ]
+        },
+        "native_options": [
+          {
+            "id": 71,
+            "label": "Recon Tank",
+            "details": [
+              "-No Minerals-",
+              "2-1-3*2"
+            ]
+          },
+          {
+            "id": 69,
+            "label": "Laser Needlejet",
+            "details": [
+              "-No Minerals-",
+              "2-1-12*2"
+            ]
+          },
+          {
+            "id": 64,
+            "label": "Recon Speeder",
+            "details": [
+              "-No Minerals-",
+              "2-2-2*2"
+            ]
+          },
+          {
+            "id": 2,
+            "label": "Scout Patrol",
+            "details": [
+              "-No Minerals-",
+              "1-1-1"
+            ]
+          },
+          {
+            "id": 0,
+            "label": "Colony Pod",
+            "details": [
+              "-No Minerals-",
+              "0-1-1"
+            ]
+          },
+          {
+            "id": 70,
+            "label": "Fungicidal Fusion Formers",
+            "details": [
+              "-No Minerals-",
+              "0-1-2*2"
+            ]
+          },
+          {
+            "id": 5,
+            "label": "Supply Crawler",
+            "details": [
+              "-No Minerals-",
+              "0-1-1"
+            ]
+          },
+          {
+            "id": 67,
+            "label": "Fusion Speeder Probe Team",
+            "details": [
+              "-No Minerals-",
+              "0-2-2*2"
+            ]
+          },
+          {
+            "id": 6,
+            "label": "Probe Team",
+            "details": [
+              "-No Minerals-",
+              "0-1-2"
+            ]
+          },
+          {
+            "id": 2,
+            "label": "Children's Creche",
+            "details": [
+              "-No Minerals-",
+              "Growth/Effic/Morale"
+            ]
+          },
+          {
+            "id": 5,
+            "label": "Tachyon Field",
+            "details": [
+              "-No Minerals-",
+              "All Defense +100%"
+            ]
+          },
+          {
+            "id": 8,
+            "label": "Network Node",
+            "details": [
+              "-No Minerals-",
+              "Labs Bonus"
+            ]
+          },
+          {
+            "id": 11,
+            "label": "Hologram Theatre",
+            "details": [
+              "-No Minerals-",
+              "Psych and Fewer Drones"
+            ]
+          },
+          {
+            "id": 13,
+            "label": "Tree Farm",
+            "details": [
+              "-No Minerals-",
+              "Econ/Psych/Forest"
+            ]
+          },
+          {
+            "id": 15,
+            "label": "Fusion Lab",
+            "details": [
+              "-No Minerals-",
+              "Econ and Labs Bonus"
+            ]
+          },
+          {
+            "id": 17,
+            "label": "Research Hospital",
+            "details": [
+              "-No Minerals-",
+              "Labs and Psych Bonus"
+            ]
+          },
+          {
+            "id": 19,
+            "label": "Robotic Assembly Plant",
+            "details": [
+              "-No Minerals-",
+              "Minerals Bonus"
+            ]
+          },
+          {
+            "id": 23,
+            "label": "Punishment Sphere",
+            "details": [
+              "-No Minerals-",
+              "No Drones/-50% Tech"
+            ]
+          },
+          {
+            "id": 25,
+            "label": "Habitation Dome",
+            "details": [
+              "-No Minerals-",
+              "Increase Population Limit"
+            ]
+          },
+          {
+            "id": 26,
+            "label": "Pressure Dome",
+            "details": [
+              "-No Minerals-",
+              "Submersion/Resources"
+            ]
+          },
+          {
+            "id": 27,
+            "label": "Command Center",
+            "details": [
+              "-No Minerals-",
+              "+2 Morale:Land"
+            ]
+          },
+          {
+            "id": 34,
+            "label": "Covert Ops Center",
+            "details": [
+              "-No Minerals-",
+              "Stronger Probe Teams"
+            ]
+          },
+          {
+            "id": 65,
+            "label": "Sky Hydroponics Lab",
+            "details": [
+              "-No Minerals-",
+              "+1 Nutrient ALL BASES"
+            ]
+          },
+          {
+            "id": 67,
+            "label": "Orbital Power Transmitter",
+            "details": [
+              "-No Minerals-",
+              "+1 Energy ALL BASES"
+            ]
+          },
+          {
+            "id": 69,
+            "label": "Stockpile Energy",
+            "details": [
+              "0 Energy per turn",
+              "Minerals to Energy"
+            ]
+          },
+          {
+            "id": 75,
+            "label": "The Citizens' Defense Force",
+            "details": [
+              "-No Minerals-",
+              "Perimeter Defense Each Base"
+            ]
+          },
+          {
+            "id": 97,
+            "label": "The Space Elevator",
+            "details": [
+              "-No Minerals-",
+              "Energy +100%/Orbital Cost Halved"
+            ]
+          }
+        ],
+        "measured_controls": {
+          "card": [
+            581,
+            285,
+            713,
+            390
+          ],
+          "card_label": [
+            600,
+            292,
+            692,
+            318
+          ],
+          "ok": [
+            512,
+            505,
+            612,
+            525
+          ],
+          "cancel": [
+            615,
+            505,
+            715,
+            525
+          ]
+        },
+        "checkpoint_sha256": "179fa8ef8b370b8d2f79924774f5e6def2a664bb4132cd27670a5e55b74dac0d",
+        "frame_sha256": "bfacdf551f79f081b8f7f65aef7ab24fc6cf1057f2cd26531014893a45040c5d"
+      },
+      "picker_receipt": {
+        "name": "campaign-my3171-dome-availability-picker-focused.native-picker.private.json",
+        "sha256": "26e0efc341d5b44fa6ed4058f209f508f2e576400794eb009c7e16ef9d8251eb",
+        "bytes": 4683
+      },
+      "original_input": {
+        "event": {
+          "index": 4138,
+          "action": "click",
+          "point": [
+            665,
+            515
+          ],
+          "screen": "action-4138",
+          "native_year": 3171
+        },
+        "before": {
+          "name": "action-4138-before.png",
+          "sha256": "bfacdf551f79f081b8f7f65aef7ab24fc6cf1057f2cd26531014893a45040c5d",
+          "bytes": 340366
+        },
+        "after": {
+          "name": "action-4138-after.png",
+          "sha256": "3db5d53451bccda07e6e3aaea757af6611590022db54f60593c3fbc58d70ba52",
+          "bytes": 361829
+        },
+        "next_stage": "picker-cancelled",
+        "control": "cancel"
+      }
+    },
+    {
+      "id": "picker-cancelled",
+      "original_world": {
+        "name": "campaign-my3171-dome-availability-picker-cancelled.private.json",
+        "sha256": "202de7e85cc8bec41f6c419bb9174be9fed2f37fe8e918a49071ae78e566a963",
+        "bytes": 1054497
+      },
+      "original_frame": {
+        "name": "campaign-my3171-dome-availability-picker-cancelled.png",
+        "sha256": "3db5d53451bccda07e6e3aaea757af6611590022db54f60593c3fbc58d70ba52",
+        "bytes": 361829
+      },
+      "paint": [
+        {
+          "id": "city-title",
+          "label": "CHILDREN OF EARTH",
+          "bounds": [
+            367,
+            590,
+            656,
+            614
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels"
+        },
+        {
+          "id": "change",
+          "label": "Change",
+          "bounds": [
+            139,
+            714,
+            237,
+            737
+          ],
+          "role": "button",
+          "measurement": "painted-control"
+        },
+        {
+          "id": "close-city",
+          "label": "Close",
+          "bounds": [
+            530,
+            514,
+            768,
+            534
+          ],
+          "role": "button",
+          "measurement": "painted-control"
+        }
+      ],
+      "original_input": {
+        "event": {
+          "index": 4139,
+          "action": "click",
+          "point": [
+            648,
+            524
+          ],
+          "screen": "action-4139",
+          "native_year": 3171
+        },
+        "before": {
+          "name": "action-4139-before.png",
+          "sha256": "3db5d53451bccda07e6e3aaea757af6611590022db54f60593c3fbc58d70ba52",
+          "bytes": 361829
+        },
+        "after": {
+          "name": "action-4139-after.png",
+          "sha256": "dbbeb5314183efdc5b6d885fe24e2f5f2c0739bee4c87c9d7f430a93642d303f",
+          "bytes": 340367
+        },
+        "next_stage": "map-after",
+        "control": "close-city"
+      }
+    },
+    {
+      "id": "map-after",
+      "original_world": {
+        "name": "campaign-my3171-dome-availability-map-after.private.json",
+        "sha256": "202de7e85cc8bec41f6c419bb9174be9fed2f37fe8e918a49071ae78e566a963",
+        "bytes": 1054497
+      },
+      "original_frame": {
+        "name": "campaign-my3171-dome-availability-map-after.png",
+        "sha256": "d90783f81842106a5d2e75305f79b970f9e99b59b6b159bae418ef801e0abebe",
+        "bytes": 340324
+      },
+      "paint": []
+    }
+  ],
+  "outcome": {
+    "picker_cancelled": true,
+    "queue_and_facilities_preserved": true,
+    "displayed_numeric_price": null,
+    "displayed_turn_estimate": null,
+    "picker_ok_issued": false,
+    "turn_submitted": false
+  },
+  "source_limit": "Actual picker offered id25 and displayed -No Minerals-. A number of turns or price was unavailable on the viewed offer. No purchase quote, committed production, installation or population change was attempted."
+}

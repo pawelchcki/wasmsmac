@@ -11,6 +11,7 @@ import sys
 
 from compare import read_json
 from state_trace.garden_riot_locations import garden_riot_locations
+from state_trace.habitation_dome_availability import original_locations as habitation_dome_locations
 from state_trace.lal_organic_council_locations import lal_organic_council_locations
 from state_trace.new_jerusalem_campaign_locations import new_jerusalem_campaign_locations
 from state_trace.original_route_locations import (
@@ -886,6 +887,7 @@ def campaign_locations(directory, kinds=('rectangle',)):
     yield from acknowledged_campaign_locations(directory, kinds)
     yield from gaian_relocation_campaign_locations(directory, kinds)
     yield from pact_break_campaign_locations(directory, kinds)
+    yield from habitation_dome_locations(directory, kinds)
 
 
 def parse_viewport_size(value):

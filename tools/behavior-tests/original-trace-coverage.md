@@ -6216,6 +6216,13 @@ strict late workforce reads remain unsupported, with exact affected
 native cities and supported local readings retained.
 [Original Thermal Borehole work and completion](state_trace/workshop-t950-thermal-borehole-contract.md)
 
+A separate bounded original MY3171 sidecar opens the production picker
+at Children of Earth [0,38] with population 14. The original offers
+Habitation Dome and shows the measured focus and Cancel. All five input
+points retain their physical source frames. The native map before and
+after the interaction is byte-exact, with Stockpile Energy unchanged.
+[Original Habitation Dome availability and Cancel](state_trace/habitation-dome-availability.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
