@@ -5782,6 +5782,22 @@ Hydroponics Lab count from two to five. Their builder locations and the
 separate Locusts of Chiron queue and actor observations remain visible.
 [Turn 920 campaign](state_trace/post-retirement-t920.md)
 
+Fresh Turn 910 originals record Algorithmic Enhancement in Workshop
+and its native draft through reopening and Cancel. Another pair pays the
+original 19-credit Hurry quote at Resplendent Oak and records the next
+turn’s enhanced Probe Team at its home tile. The first pair also records
+Oak’s original specialist-code update on opening the city. Both routes
+retain their original input locations.
+[Fresh Algorithmic Enhancement offer](state_trace/workshop-t910-algorithmic-probe-contract.md) ·
+[Fresh funded enhanced Probe Team](state_trace/workshop-t910-algorithmic-funded-production-contract.md)
+
+Fresh Turn 900 originals record two Hive Sky Hydroponics Lab launches
+from Society Grid. The uninterrupted original records both at U.N.
+Headquarters. The trace retains four measured Satellite Summaries,
+both cities’ native production and intake, and the 31 original mouse
+inputs. The companion notes retain genuine late replay differences.
+[Fresh Hive Hydroponics launches](state_trace/ai-hive-hydroponics-replay-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

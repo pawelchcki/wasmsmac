@@ -29,11 +29,10 @@ Gaia's reserve reads 697 and the Hive reads 0 after the ordinary year.
 The settled census records the nearest Hive actors by wrapped coordinate
 step lower bound. The nearest unit is native slot 203 at (5,27), six
 steps by that measure. The nearest Hive base sites are (12,48) and
-(1,53), nine steps by the same wrapped coordinate measure. This route
-ends at birth before the Probe Team moves or opens a foreign mission menu.
+(1,53), nine steps by the same wrapped coordinate measure. The recording ends with the original Probe Team selected on its birth tile.
 
-The full Hurry option is the only payment selected. Recorded original
-geometry includes the quote, choices, selected row, city project, map
+The seven original clicks retain their coordinates. Recorded geometry
+includes the quote, choices, selected row, city project, map
 message, active HUD and unit projection in a physical 1024×768 viewport.
 Right and bottom rectangle edges are exclusive. All seven original native
 faction slots and all sampled city and unit locations remain present in

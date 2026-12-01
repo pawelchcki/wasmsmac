@@ -122,6 +122,15 @@ class HiveHydroponicsReplayTests(unittest.TestCase):
         for phase, xy in (('launch-1', [511, 432]), ('launch-1', [17, 13]), ('nano-chooser', [511, 275]),
                           ('MY3009', [890, 584]), ('final-summary', [636, 520]), ('final-closed', [14, 60])):
             self.assertTrue(any(row['checkpoint'] == phase and row.get('point') == xy for row in index))
+        clicks = [row for row in index if row['pointer'].endswith('/pointer_input/click_viewport_point')]
+        expected = {
+            f'/observations/0/output/trace/{i}/pointer_input/click_viewport_point': (
+                stage['id'], stage['pointer_input']['click_viewport_point'])
+            for i, stage in enumerate(self.output['trace']) if 'pointer_input' in stage
+        }
+        self.assertEqual(len(clicks), 31)
+        self.assertEqual({row['pointer']: (row['checkpoint'], row['point']) for row in clicks}, expected)
+        self.assertTrue(all(row['viewport_size'] == [1024, 768] for row in clicks))
 
 
 if __name__ == '__main__':
