@@ -5613,6 +5613,12 @@ completed Plant Fungus. The trace records the input focus, all observed
 work counts and the exact Farm and fungus item changes.
 [Fresh Plant Fungus completion](state_trace/gaian-plant-fungus-replay-contract.md)
 
+The original Turn 800 through Turn 810 archive follows Cultivate Farm to
+restoration of the complete prior tile row and records a second ordinary
+Fungicidal Fusion Formers birth. The original Hercules notice has its own
+viewport measurement and two transient neutral unit locations.
+[Turn 810 campaign](state_trace/post-retirement-t810.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
