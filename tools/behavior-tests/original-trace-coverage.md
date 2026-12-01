@@ -5840,6 +5840,13 @@ unchanged. The trace retains all eight original pointer inputs and both
 native and viewport locations for the new unit.
 [Fresh Photon Evasive birth and movement](state_trace/workshop-t920-photon-hovertank-production-contract.md)
 
+Two fresh Turn 930 originals separately move the pointer over Yang's
+contact and click it. The original hover highlights the row. The click
+leaves the list open and call fields at zero across 17 samples per
+replay. Commlink closes to the same map and year. The trace retains
+the actual hover, clicks, and measured highlighted row.
+[Fresh Yang Commlink hail](state_trace/t930-yang-commlink-hail-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

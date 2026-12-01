@@ -81,8 +81,12 @@ class Trace930YangHailTests(unittest.TestCase):
         for key in ('yang-hovered', 'hail-result'):
             self.assertTrue(any(row['checkpoint'] == key and row.get('bounds') == [887, 363, 1024, 381] and
                                 row['viewport_size'] == [1024, 768] and row['element_state']['highlighted'] for row in index))
-        for key in ('commlink-open', 'yang-hovered'):
-            self.assertTrue(any(row['checkpoint'] == key and row.get('point') == [924, 373] for row in index))
+        clicks = [row for row in index if row['pointer'].endswith('/pointer_input/click_viewport_point')]
+        self.assertEqual([(row['checkpoint'], row['point']) for row in clicks], [
+            ('loaded-map', [961, 539]), ('yang-hovered', [924, 373]), ('hail-result', [961, 539]),
+        ])
+        (hover,) = [row for row in index if row['pointer'].endswith('/pointer_motion/hover_viewport_point')]
+        self.assertEqual((hover['checkpoint'], hover['point']), ('commlink-open', [924, 373]))
         unit = next(row for row in self.output['ground']['units'] if row['owner'] == 1)
         self.assertTrue(any(row.get('actor') == {'kind': 'unit', 'owner_slot': 1, 'native_slot': unit['runtime_id']} and
                             row.get('point') == [unit['x'], unit['y']] for row in index))
