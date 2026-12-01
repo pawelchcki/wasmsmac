@@ -109,6 +109,39 @@ class Trace980TachyonTests(unittest.TestCase):
         self.assertTrue(any(r['checkpoint'] == 'capital-before' and r.get('point') == [0, 38] and
                             r['space'] == 'original-map-tile' for r in index))
 
+    def test_original_site_input_and_control_locations(self):
+        with TemporaryDirectory() as scratch:
+            directory = Path(scratch)
+            path = directory / 'state_trace/observations' / OBSERVATION.name
+            path.parent.mkdir(parents=True)
+            path.symlink_to(OBSERVATION)
+            rows = list(locations(directory, ('rectangle', 'point')))
+        clicks = [row for row in rows if row['pointer'].endswith('/pointer_input/click_viewport_point')]
+        expected = [(p['id'], p['pointer_input']['click_viewport_point']) for p in self.output['trace']
+                    if 'click_viewport_point' in p.get('pointer_input', {})]
+        self.assertEqual(len(expected), 11)
+        self.assertEqual([(row['checkpoint'], row['point']) for row in clicks], expected)
+        by_pointer = {row['pointer']: row for row in rows}
+        bound = [row for row in clicks if 'control_pointer' in row]
+        self.assertEqual(len(bound), 9)
+        for entry in bound:
+            point = self.points[entry['checkpoint']]
+            control = contract.elements(point)[entry['control_id']]
+            source = by_pointer[entry['control_pointer']]
+            self.assertEqual((source['checkpoint'], source['bounds']), (entry['checkpoint'], control['bounds']))
+        sites = [row for row in clicks if 'control_pointer' not in row]
+        self.assertEqual([(row['checkpoint'], row['point']) for row in sites], [
+            ('oak-before-located', [576, 288]), ('capital-located', [384, 288]),
+        ])
+        for entry, name, tile in zip(sites, ('oak', 'capital'), ([4, 38], [0, 38]), strict=True):
+            checkpoint = entry['checkpoint']
+            projection, = [row for row in rows if row['checkpoint'] == checkpoint and
+                           row['pointer'].endswith(f'/{name}_center_xy')]
+            native, = [row for row in rows if row['checkpoint'] == checkpoint and
+                       row['pointer'].endswith('/pointer_input/target_tile_xy')]
+            self.assertEqual((projection['space'], projection['point']), ('viewport-pixels-top-left', entry['point']))
+            self.assertEqual((native['space'], native['point']), ('original-map-tile', tile))
+
     def test_contract_rejects_claiming_the_oak_catalogue_offers_tachyon(self):
         output = deepcopy(self.output)
         next(p for p in output['trace'] if p['id'] == 'city-picker')['target_indices'] = [10]

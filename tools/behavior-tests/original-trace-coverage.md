@@ -6055,6 +6055,14 @@ trace preserves 28 checkpoints, 27 measured inputs, all four original
 research choices, and both HQ locations throughout the recorded route.
 [Fresh Probability Mechanics and Planetary Economics](state_trace/t970-probability-research-contract.md)
 
+Two fresh Turn 980 originals expose both complete city catalogues.
+Children of Earth offers Tachyon Field with Perimeter Defense installed.
+Oak offers Perimeter Defense in its 24-entry list. The original Workshop
+Probability Sheath draft changes the Shard Rover armour rating from
+two to six and its quote from 72 to 120 minerals. All 11 original
+clicks, including both independent map projections, are indexed.
+[Fresh Tachyon Field catalogues and Probability Sheath](state_trace/t980-tachyon-field-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
