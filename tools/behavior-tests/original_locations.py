@@ -415,7 +415,7 @@ def locations(directory, kinds=('rectangle',)):
                     if reference.get('contract') == 'ui.colony_founding_audio.v1' and kind == 'rectangle':
                         if path[0] == 'settings':
                             space, checkpoint = VIEWPORT_SPACE, 'audio-visual-settings'
-                        elif path[0] == 'windows' and path[2] == 'action':
+                        elif path[0] == 'windows' and path[2:3] == ('action',):
                             space, checkpoint = VIEWPORT_SPACE, output['windows'][path[1]]['id']
                     entry = {'source': source_name, 'pointer': json_pointer(('observations', index, 'output', *path)),
                              'edition': ORIGINALS[executable], 'executable_sha256': executable,
