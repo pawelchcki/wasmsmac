@@ -4592,6 +4592,48 @@ map sprite locations and the distinct native item words.
 [Original Rover year and movement](ui/classic-explore-rover-return.md) ·
 [Original observations](ui/observations/smac-gog-classic-explore-rover-return.json)
 
+The original authored Supply Crawler sequence adds 32 checkpoints.
+Continue moving preserves the crawler and Weather Paradigm stock.
+Assign applies 40 minerals to the same project and consumes the
+crawler. The reopened city shows 49 minerals and a 111-turn estimate.
+The trace measures the Workshop recipe, assignment and city controls.
+[Original Supply Crawler project contribution](ui/design-workshop-supply-project.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-supply-project.json)
+
+The original later Peacekeeper Formers sequence adds seven
+checkpoints and 32 native events. The Formers reaches (16,60)
+through three observed actions, builds a Road there in one action
+and completes Forest in four calls across actor-slot compaction.
+The earlier Sensor Array stays in place.
+[Original Peacekeeper relocation and work](state_trace/ai-peacekeeper-relocation-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-peacekeeper-relocation.json)
+
+The original Peacekeeper Formers home-field sequence adds four
+settled checkpoints and 24 native events. During faction upkeep the
+same actor records successive city slots 6, 3, 4 and 5. A city-word
+update precedes each write, and later dispatch preserves each new
+value. Native city and actor locations accompany the original HUD
+measurements.
+[Original Formers home-field writes](state_trace/ai-peacekeeper-formers-home-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-peacekeeper-formers-home.json)
+
+The original compact Unity minerals cache adds 12 checkpoints.
+The original Bunker 118 receives nine minerals before the notice
+closes. Scout Patrol remains queued and the city forecast changes
+from nine turns to zero. The matched viewport records the notice,
+city grid and related controls at their physical locations.
+[Original Classic Unity minerals cache](ui/classic-mineral-cache-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-mineral-cache-viewport.json)
+
+The original mineral-funded Scout Patrol adds nine checkpoints
+through the incoming Gaian call, its separate hostility notice,
+and the resulting Spartan birth at Bunker 118 (30,20). The city
+retains one mineral, starts Colony Pod and has an empty queue.
+The trace measures both original dialogs, the finished unit card,
+and the reopened city's production panel.
+[Original Unity-funded Scout Patrol](ui/classic-mineral-completion-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-mineral-completion-viewport.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
