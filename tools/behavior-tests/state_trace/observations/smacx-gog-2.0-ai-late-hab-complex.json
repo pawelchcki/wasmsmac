@@ -1,0 +1,4606 @@
+{
+  "captured_at": "2026-12-01T11:09:14.690686+00:00",
+  "observations": [
+    {
+      "case_sha256": "0f17fb857a1e9609871f42a4e05b3ccb8321466025833b2a570e382085c73e00",
+      "id": "citizen-gaian-farm-my2731-hab-complex-install-population",
+      "output": {
+        "load": {
+          "fresh_native_turn": 1,
+          "requested_year": 2731,
+          "selector": {
+            "id": "load-selected",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    331,
+                    154,
+                    693,
+                    555
+                  ],
+                  "id": "selector",
+                  "label": "Load",
+                  "measurement": "painted-composite-difference",
+                  "parent": null,
+                  "role": "dialog"
+                },
+                {
+                  "bounds": [
+                    495,
+                    164,
+                    528,
+                    175
+                  ],
+                  "id": "selector-title",
+                  "label": "LOAD",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    359,
+                    230,
+                    664,
+                    246
+                  ],
+                  "id": "file-row",
+                  "label": "TRACE630.SAV",
+                  "measurement": "painted-highlight",
+                  "parent": "selector",
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    384,
+                    234,
+                    470,
+                    243
+                  ],
+                  "id": "filename",
+                  "label": "TRACE630.SAV",
+                  "measurement": "glyph-pixels",
+                  "parent": "file-row",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    364,
+                    502,
+                    510,
+                    522
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    427,
+                    508,
+                    446,
+                    518
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    513,
+                    502,
+                    660,
+                    522
+                  ],
+                  "id": "cancel",
+                  "label": "CANCEL",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    558,
+                    508,
+                    613,
+                    518
+                  ],
+                  "id": "cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cancel",
+                  "role": "text"
+                }
+              ]
+            }
+          },
+          "summary": {
+            "id": "load-summary",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    172,
+                    255,
+                    851,
+                    555
+                  ],
+                  "id": "dialog",
+                  "label": "DIFFICULTY LEVEL: CITIZEN",
+                  "measurement": "painted-composite-difference",
+                  "parent": null,
+                  "role": "dialog"
+                },
+                {
+                  "bounds": [
+                    195,
+                    255,
+                    828,
+                    531
+                  ],
+                  "id": "visible-outline",
+                  "label": "Visible outline",
+                  "measurement": "contiguous-visible-frame",
+                  "parent": "dialog",
+                  "role": "frame"
+                },
+                {
+                  "bounds": [
+                    199,
+                    259,
+                    824,
+                    283
+                  ],
+                  "id": "title-panel",
+                  "label": "Title panel",
+                  "measurement": "painted-frame",
+                  "parent": "visible-outline",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    414,
+                    266,
+                    602,
+                    276
+                  ],
+                  "id": "caption",
+                  "label": "DIFFICULTY LEVEL: CITIZEN",
+                  "measurement": "glyph-pixels",
+                  "parent": "title-panel",
+                  "role": "caption"
+                },
+                {
+                  "bounds": [
+                    200,
+                    287,
+                    331,
+                    444
+                  ],
+                  "id": "portrait",
+                  "label": "Leader portrait",
+                  "measurement": "painted-frame",
+                  "parent": "visible-outline",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    336,
+                    287,
+                    824,
+                    336
+                  ],
+                  "id": "summary-info",
+                  "label": "Loaded game details",
+                  "measurement": "painted-frame",
+                  "parent": "visible-outline",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    489,
+                    293,
+                    672,
+                    308
+                  ],
+                  "id": "leader-and-faction",
+                  "label": "LADY DEIRDRE OF THE GAIANS",
+                  "measurement": "glyph-pixels",
+                  "parent": "summary-info",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    517,
+                    313,
+                    640,
+                    325
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2731",
+                  "measurement": "glyph-pixels",
+                  "parent": "summary-info",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    206,
+                    459,
+                    508,
+                    479
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    347,
+                    463,
+                    366,
+                    475
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    514,
+                    459,
+                    816,
+                    479
+                  ],
+                  "id": "cancel",
+                  "label": "CANCEL",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    637,
+                    463,
+                    694,
+                    475
+                  ],
+                  "id": "cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cancel",
+                  "role": "text"
+                }
+              ]
+            }
+          }
+        },
+        "size": [
+          1024,
+          768
+        ],
+        "space": "viewport-pixels-top-left",
+        "trace": [
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                8,
+                54
+              ],
+              "zoom_factor": 0
+            },
+            "city": {
+              "minerals": 0,
+              "native_slot": 0,
+              "nutrients": 55,
+              "owner_slot": 1,
+              "population": 7,
+              "project": 67,
+              "specialists": 0,
+              "tile_xy": [
+                19,
+                67
+              ],
+              "waiting": [],
+              "worked_mask": 255,
+              "workers": 7
+            },
+            "facilities": [
+              1,
+              3
+            ],
+            "factions": [
+              {
+                "alive": true,
+                "is_human": true,
+                "native_slot": 1
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 2
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 3
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 4
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 5
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 6
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 7
+              }
+            ],
+            "gaian_credits": 511,
+            "id": "loaded",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2731",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    11,
+                    531,
+                    117,
+                    545
+                  ],
+                  "id": "menu",
+                  "label": "Menu",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    44,
+                    533,
+                    84,
+                    543
+                  ],
+                  "id": "menu-label",
+                  "label": "MENU",
+                  "measurement": "glyph-pixels",
+                  "parent": "menu",
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 0,
+            "native_turn": 631,
+            "nutrient_surplus": 9
+          },
+          {
+            "city": {
+              "minerals": 0,
+              "native_slot": 0,
+              "nutrients": 55,
+              "owner_slot": 1,
+              "population": 7,
+              "project": 67,
+              "specialists": 0,
+              "tile_xy": [
+                19,
+                67
+              ],
+              "waiting": [],
+              "worked_mask": 255,
+              "workers": 7
+            },
+            "facilities": [
+              1,
+              3
+            ],
+            "factions": [
+              {
+                "alive": true,
+                "is_human": true,
+                "native_slot": 1
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 2
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 3
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 4
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 5
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 6
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 7
+              }
+            ],
+            "gaian_credits": 511,
+            "id": "locator",
+            "input": {
+              "click_viewport_point": [
+                206,
+                301
+              ],
+              "control": "gaia"
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    433,
+                    266,
+                    586,
+                    276
+                  ],
+                  "id": "title",
+                  "label": "SELECT BASE TO FIND",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    151,
+                    293,
+                    871,
+                    313
+                  ],
+                  "id": "gaia",
+                  "label": "GAIA\u2019S LANDING",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    158,
+                    295,
+                    258,
+                    308
+                  ],
+                  "id": "gaia-label",
+                  "label": "GAIA\u2019S LANDING",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    151,
+                    313,
+                    871,
+                    328
+                  ],
+                  "id": "garden",
+                  "label": "GARDEN OF PARADISE",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    155,
+                    316,
+                    359,
+                    329
+                  ],
+                  "id": "garden-label",
+                  "label": "GARDEN OF PARADISE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    151,
+                    344,
+                    266,
+                    363
+                  ],
+                  "id": "sort-name",
+                  "label": "SORT: NAME",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    171,
+                    347,
+                    246,
+                    359
+                  ],
+                  "id": "sort-name-label",
+                  "label": "SORT: NAME",
+                  "measurement": "glyph-pixels",
+                  "parent": "sort-name",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    272,
+                    344,
+                    387,
+                    363
+                  ],
+                  "id": "sort-size",
+                  "label": "SORT: SIZE",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    296,
+                    347,
+                    363,
+                    359
+                  ],
+                  "id": "sort-size-label",
+                  "label": "SORT: SIZE",
+                  "measurement": "glyph-pixels",
+                  "parent": "sort-size",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    393,
+                    344,
+                    508,
+                    363
+                  ],
+                  "id": "sort-distance",
+                  "label": "SORT: DIST",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    419,
+                    347,
+                    482,
+                    359
+                  ],
+                  "id": "sort-distance-label",
+                  "label": "SORT: DIST",
+                  "measurement": "glyph-pixels",
+                  "parent": "sort-distance",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    514,
+                    344,
+                    629,
+                    363
+                  ],
+                  "id": "zoom",
+                  "label": "ZOOM",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    553,
+                    347,
+                    590,
+                    359
+                  ],
+                  "id": "zoom-label",
+                  "label": "ZOOM",
+                  "measurement": "glyph-pixels",
+                  "parent": "zoom",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    635,
+                    344,
+                    750,
+                    363
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    683,
+                    347,
+                    702,
+                    359
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    756,
+                    344,
+                    871,
+                    363
+                  ],
+                  "id": "cancel",
+                  "label": "CANCEL",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    785,
+                    347,
+                    842,
+                    359
+                  ],
+                  "id": "cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cancel",
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 1,
+            "native_turn": 631,
+            "nutrient_surplus": 9
+          },
+          {
+            "city": {
+              "minerals": 0,
+              "native_slot": 0,
+              "nutrients": 55,
+              "owner_slot": 1,
+              "population": 7,
+              "project": 67,
+              "specialists": 0,
+              "tile_xy": [
+                19,
+                67
+              ],
+              "waiting": [],
+              "worked_mask": 255,
+              "workers": 7
+            },
+            "facilities": [
+              1,
+              3
+            ],
+            "factions": [
+              {
+                "alive": true,
+                "is_human": true,
+                "native_slot": 1
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 2
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 3
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 4
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 5
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 6
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 7
+              }
+            ],
+            "gaian_credits": 511,
+            "id": "locator-selected",
+            "input": {
+              "click_viewport_point": [
+                567,
+                354
+              ],
+              "control": "zoom"
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    433,
+                    266,
+                    586,
+                    276
+                  ],
+                  "id": "title",
+                  "label": "SELECT BASE TO FIND",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    151,
+                    293,
+                    871,
+                    313
+                  ],
+                  "id": "gaia",
+                  "label": "GAIA\u2019S LANDING",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    158,
+                    295,
+                    258,
+                    308
+                  ],
+                  "id": "gaia-label",
+                  "label": "GAIA\u2019S LANDING",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    151,
+                    313,
+                    871,
+                    328
+                  ],
+                  "id": "garden",
+                  "label": "GARDEN OF PARADISE",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    155,
+                    316,
+                    359,
+                    329
+                  ],
+                  "id": "garden-label",
+                  "label": "GARDEN OF PARADISE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    151,
+                    344,
+                    266,
+                    363
+                  ],
+                  "id": "sort-name",
+                  "label": "SORT: NAME",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    171,
+                    347,
+                    246,
+                    359
+                  ],
+                  "id": "sort-name-label",
+                  "label": "SORT: NAME",
+                  "measurement": "glyph-pixels",
+                  "parent": "sort-name",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    272,
+                    344,
+                    387,
+                    363
+                  ],
+                  "id": "sort-size",
+                  "label": "SORT: SIZE",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    296,
+                    347,
+                    363,
+                    359
+                  ],
+                  "id": "sort-size-label",
+                  "label": "SORT: SIZE",
+                  "measurement": "glyph-pixels",
+                  "parent": "sort-size",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    393,
+                    344,
+                    508,
+                    363
+                  ],
+                  "id": "sort-distance",
+                  "label": "SORT: DIST",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    419,
+                    347,
+                    482,
+                    359
+                  ],
+                  "id": "sort-distance-label",
+                  "label": "SORT: DIST",
+                  "measurement": "glyph-pixels",
+                  "parent": "sort-distance",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    514,
+                    344,
+                    629,
+                    363
+                  ],
+                  "id": "zoom",
+                  "label": "ZOOM",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    553,
+                    347,
+                    590,
+                    359
+                  ],
+                  "id": "zoom-label",
+                  "label": "ZOOM",
+                  "measurement": "glyph-pixels",
+                  "parent": "zoom",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    635,
+                    344,
+                    750,
+                    363
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    683,
+                    347,
+                    702,
+                    359
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    756,
+                    344,
+                    871,
+                    363
+                  ],
+                  "id": "cancel",
+                  "label": "CANCEL",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    785,
+                    347,
+                    842,
+                    359
+                  ],
+                  "id": "cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cancel",
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 1,
+            "native_turn": 631,
+            "nutrient_surplus": 9
+          },
+          {
+            "city": {
+              "minerals": 0,
+              "native_slot": 0,
+              "nutrients": 55,
+              "owner_slot": 1,
+              "population": 7,
+              "project": 67,
+              "specialists": 0,
+              "tile_xy": [
+                19,
+                67
+              ],
+              "waiting": [],
+              "worked_mask": 255,
+              "workers": 7
+            },
+            "facilities": [
+              1,
+              3
+            ],
+            "factions": [
+              {
+                "alive": true,
+                "is_human": true,
+                "native_slot": 1
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 2
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 3
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 4
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 5
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 6
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 7
+              }
+            ],
+            "gaian_credits": 511,
+            "id": "city-initial",
+            "input": {
+              "click_viewport_point": [
+                187,
+                724
+              ],
+              "control": "change"
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    401,
+                    590,
+                    623,
+                    614
+                  ],
+                  "id": "title",
+                  "label": "GAIA\u2019S LANDING",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    139,
+                    714,
+                    237,
+                    734
+                  ],
+                  "id": "change",
+                  "label": "CHANGE",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    159,
+                    719,
+                    216,
+                    729
+                  ],
+                  "id": "change-label",
+                  "label": "CHANGE",
+                  "measurement": "glyph-pixels",
+                  "parent": "change",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    139,
+                    736,
+                    237,
+                    756
+                  ],
+                  "id": "hurry",
+                  "label": "HURRY",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    164,
+                    741,
+                    212,
+                    751
+                  ],
+                  "id": "hurry-label",
+                  "label": "HURRY",
+                  "measurement": "glyph-pixels",
+                  "parent": "hurry",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    720,
+                    126,
+                    794,
+                    137
+                  ],
+                  "id": "headquarters",
+                  "label": "HEADQUARTERS",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    720,
+                    140,
+                    808,
+                    151
+                  ],
+                  "id": "recycling-tanks",
+                  "label": "RECYCLING TANKS",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    20,
+                    643,
+                    118,
+                    652
+                  ],
+                  "id": "current-project-label",
+                  "label": "ROVER FORMERS",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 0,
+            "native_turn": 631,
+            "nutrient_surplus": 9
+          },
+          {
+            "catalogue": {
+              "count": 24,
+              "selected": 5,
+              "visible_count": 20
+            },
+            "city": {
+              "minerals": 0,
+              "native_slot": 0,
+              "nutrients": 55,
+              "owner_slot": 1,
+              "population": 7,
+              "project": 67,
+              "specialists": 0,
+              "tile_xy": [
+                19,
+                67
+              ],
+              "waiting": [],
+              "worked_mask": 255,
+              "workers": 7
+            },
+            "facilities": [
+              1,
+              3
+            ],
+            "factions": [
+              {
+                "alive": true,
+                "is_human": true,
+                "native_slot": 1
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 2
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 3
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 4
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 5
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 6
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 7
+              }
+            ],
+            "gaian_credits": 511,
+            "id": "picker",
+            "input": {
+              "click_viewport_point": [
+                647,
+                447
+              ],
+              "control": "hab-complex"
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    176,
+                    69,
+                    308,
+                    174
+                  ],
+                  "id": "option-0",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "native_id": 64,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    207,
+                    76,
+                    277,
+                    87
+                  ],
+                  "id": "option-0-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "option-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    311,
+                    69,
+                    443,
+                    174
+                  ],
+                  "id": "option-1",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "native_id": 66,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    329,
+                    76,
+                    425,
+                    85
+                  ],
+                  "id": "option-1-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "option-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    446,
+                    69,
+                    578,
+                    174
+                  ],
+                  "id": "option-2",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "native_id": 65,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    475,
+                    76,
+                    546,
+                    85
+                  ],
+                  "id": "option-2-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "option-2",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    581,
+                    69,
+                    713,
+                    174
+                  ],
+                  "id": "option-3",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "native_id": 2,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    612,
+                    76,
+                    681,
+                    85
+                  ],
+                  "id": "option-3-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "option-3",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    716,
+                    69,
+                    848,
+                    174
+                  ],
+                  "id": "option-4",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "native_id": 0,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    749,
+                    76,
+                    811,
+                    87
+                  ],
+                  "id": "option-4-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "option-4",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    176,
+                    177,
+                    308,
+                    282
+                  ],
+                  "id": "option-5",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "native_id": 67,
+                  "parent": null,
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    199,
+                    184,
+                    281,
+                    193
+                  ],
+                  "id": "option-5-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "option-5",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    311,
+                    177,
+                    443,
+                    282
+                  ],
+                  "id": "option-6",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "native_id": 1,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    353,
+                    184,
+                    399,
+                    193
+                  ],
+                  "id": "option-6-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "option-6",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    446,
+                    177,
+                    578,
+                    282
+                  ],
+                  "id": "option-7",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "native_id": 5,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    468,
+                    184,
+                    554,
+                    195
+                  ],
+                  "id": "option-7-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "option-7",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    581,
+                    177,
+                    713,
+                    282
+                  ],
+                  "id": "option-8",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "native_id": 127,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    594,
+                    184,
+                    697,
+                    193
+                  ],
+                  "id": "option-8-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "option-8",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    716,
+                    177,
+                    848,
+                    282
+                  ],
+                  "id": "option-9",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "native_id": 6,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    748,
+                    184,
+                    815,
+                    193
+                  ],
+                  "id": "option-9-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "option-9",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    176,
+                    285,
+                    308,
+                    390
+                  ],
+                  "id": "option-10",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "native_id": 2,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    190,
+                    292,
+                    291,
+                    301
+                  ],
+                  "id": "option-10-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "option-10",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    311,
+                    285,
+                    443,
+                    390
+                  ],
+                  "id": "option-11",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "native_id": 4,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    324,
+                    292,
+                    430,
+                    301
+                  ],
+                  "id": "option-11-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "option-11",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    446,
+                    285,
+                    578,
+                    390
+                  ],
+                  "id": "option-12",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "native_id": 6,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    450,
+                    292,
+                    571,
+                    301
+                  ],
+                  "id": "option-12-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "option-12",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    581,
+                    285,
+                    713,
+                    390
+                  ],
+                  "id": "option-13",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "native_id": 7,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    611,
+                    292,
+                    681,
+                    303
+                  ],
+                  "id": "option-13-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "option-13",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    716,
+                    285,
+                    848,
+                    390
+                  ],
+                  "id": "option-14",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "native_id": 8,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    742,
+                    292,
+                    821,
+                    301
+                  ],
+                  "id": "option-14-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "option-14",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    176,
+                    393,
+                    308,
+                    498
+                  ],
+                  "id": "option-15",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "native_id": 13,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    212,
+                    400,
+                    269,
+                    409
+                  ],
+                  "id": "option-15-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "option-15",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    311,
+                    393,
+                    443,
+                    498
+                  ],
+                  "id": "option-16",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "native_id": 17,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    325,
+                    400,
+                    427,
+                    411
+                  ],
+                  "id": "option-16-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "option-16",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    446,
+                    393,
+                    578,
+                    498
+                  ],
+                  "id": "option-17",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "native_id": 23,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    457,
+                    400,
+                    568,
+                    411
+                  ],
+                  "id": "option-17-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "option-17",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    581,
+                    393,
+                    713,
+                    498
+                  ],
+                  "id": "hab-complex",
+                  "label": "Hab Complex",
+                  "measurement": "painted-frame",
+                  "native_id": 24,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    609,
+                    400,
+                    683,
+                    411
+                  ],
+                  "id": "hab-complex-label",
+                  "label": "HAB COMPLEX",
+                  "measurement": "glyph-pixels",
+                  "parent": "hab-complex",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    716,
+                    393,
+                    848,
+                    498
+                  ],
+                  "id": "option-19",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "native_id": 26,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    738,
+                    400,
+                    826,
+                    409
+                  ],
+                  "id": "option-19-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "option-19",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    306,
+                    505,
+                    406,
+                    525
+                  ],
+                  "id": "help",
+                  "label": "HELP",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    338,
+                    510,
+                    373,
+                    520
+                  ],
+                  "id": "help-label",
+                  "label": "HELP",
+                  "measurement": "glyph-pixels",
+                  "parent": "help",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    409,
+                    505,
+                    509,
+                    525
+                  ],
+                  "id": "workshop",
+                  "label": "WORKSHOP",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    417,
+                    510,
+                    500,
+                    520
+                  ],
+                  "id": "workshop-label",
+                  "label": "WORKSHOP",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    512,
+                    505,
+                    612,
+                    525
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    552,
+                    510,
+                    571,
+                    520
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    615,
+                    505,
+                    715,
+                    525
+                  ],
+                  "id": "cancel",
+                  "label": "CANCEL",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    637,
+                    510,
+                    692,
+                    520
+                  ],
+                  "id": "cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cancel",
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 1,
+            "native_turn": 631,
+            "nutrient_surplus": 9
+          },
+          {
+            "catalogue": {
+              "count": 24,
+              "selected": 18,
+              "visible_count": 20
+            },
+            "city": {
+              "minerals": 0,
+              "native_slot": 0,
+              "nutrients": 55,
+              "owner_slot": 1,
+              "population": 7,
+              "project": 67,
+              "specialists": 0,
+              "tile_xy": [
+                19,
+                67
+              ],
+              "waiting": [],
+              "worked_mask": 255,
+              "workers": 7
+            },
+            "facilities": [
+              1,
+              3
+            ],
+            "factions": [
+              {
+                "alive": true,
+                "is_human": true,
+                "native_slot": 1
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 2
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 3
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 4
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 5
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 6
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 7
+              }
+            ],
+            "gaian_credits": 511,
+            "id": "hab-highlighted",
+            "input": {
+              "click_viewport_point": [
+                561,
+                515
+              ],
+              "control": "ok"
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    176,
+                    69,
+                    308,
+                    174
+                  ],
+                  "id": "option-0",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "native_id": 64,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    207,
+                    76,
+                    277,
+                    87
+                  ],
+                  "id": "option-0-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "option-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    311,
+                    69,
+                    443,
+                    174
+                  ],
+                  "id": "option-1",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "native_id": 66,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    329,
+                    76,
+                    425,
+                    85
+                  ],
+                  "id": "option-1-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "option-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    446,
+                    69,
+                    578,
+                    174
+                  ],
+                  "id": "option-2",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "native_id": 65,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    475,
+                    76,
+                    546,
+                    85
+                  ],
+                  "id": "option-2-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "option-2",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    581,
+                    69,
+                    713,
+                    174
+                  ],
+                  "id": "option-3",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "native_id": 2,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    612,
+                    76,
+                    681,
+                    85
+                  ],
+                  "id": "option-3-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "option-3",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    716,
+                    69,
+                    848,
+                    174
+                  ],
+                  "id": "option-4",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "native_id": 0,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    749,
+                    76,
+                    811,
+                    87
+                  ],
+                  "id": "option-4-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "option-4",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    176,
+                    177,
+                    308,
+                    282
+                  ],
+                  "id": "option-5",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "native_id": 67,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    199,
+                    184,
+                    281,
+                    193
+                  ],
+                  "id": "option-5-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "option-5",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    311,
+                    177,
+                    443,
+                    282
+                  ],
+                  "id": "option-6",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "native_id": 1,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    353,
+                    184,
+                    399,
+                    193
+                  ],
+                  "id": "option-6-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "option-6",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    446,
+                    177,
+                    578,
+                    282
+                  ],
+                  "id": "option-7",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "native_id": 5,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    468,
+                    184,
+                    554,
+                    195
+                  ],
+                  "id": "option-7-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "option-7",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    581,
+                    177,
+                    713,
+                    282
+                  ],
+                  "id": "option-8",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "native_id": 127,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    594,
+                    184,
+                    697,
+                    193
+                  ],
+                  "id": "option-8-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "option-8",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    716,
+                    177,
+                    848,
+                    282
+                  ],
+                  "id": "option-9",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "native_id": 6,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    748,
+                    184,
+                    815,
+                    193
+                  ],
+                  "id": "option-9-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "option-9",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    176,
+                    285,
+                    308,
+                    390
+                  ],
+                  "id": "option-10",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "native_id": 2,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    190,
+                    292,
+                    291,
+                    301
+                  ],
+                  "id": "option-10-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "option-10",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    311,
+                    285,
+                    443,
+                    390
+                  ],
+                  "id": "option-11",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "native_id": 4,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    324,
+                    292,
+                    430,
+                    301
+                  ],
+                  "id": "option-11-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "option-11",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    446,
+                    285,
+                    578,
+                    390
+                  ],
+                  "id": "option-12",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "native_id": 6,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    450,
+                    292,
+                    571,
+                    301
+                  ],
+                  "id": "option-12-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "option-12",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    581,
+                    285,
+                    713,
+                    390
+                  ],
+                  "id": "option-13",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "native_id": 7,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    611,
+                    292,
+                    681,
+                    303
+                  ],
+                  "id": "option-13-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "option-13",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    716,
+                    285,
+                    848,
+                    390
+                  ],
+                  "id": "option-14",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "native_id": 8,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    742,
+                    292,
+                    821,
+                    301
+                  ],
+                  "id": "option-14-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "option-14",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    176,
+                    393,
+                    308,
+                    498
+                  ],
+                  "id": "option-15",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "native_id": 13,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    212,
+                    400,
+                    269,
+                    409
+                  ],
+                  "id": "option-15-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "option-15",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    311,
+                    393,
+                    443,
+                    498
+                  ],
+                  "id": "option-16",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "native_id": 17,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    325,
+                    400,
+                    427,
+                    411
+                  ],
+                  "id": "option-16-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "option-16",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    446,
+                    393,
+                    578,
+                    498
+                  ],
+                  "id": "option-17",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "native_id": 23,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    457,
+                    400,
+                    568,
+                    411
+                  ],
+                  "id": "option-17-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "option-17",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    581,
+                    393,
+                    713,
+                    498
+                  ],
+                  "id": "hab-complex",
+                  "label": "Hab Complex",
+                  "measurement": "painted-frame",
+                  "native_id": 24,
+                  "parent": null,
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    609,
+                    400,
+                    683,
+                    411
+                  ],
+                  "id": "hab-complex-label",
+                  "label": "HAB COMPLEX",
+                  "measurement": "glyph-pixels",
+                  "parent": "hab-complex",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    716,
+                    393,
+                    848,
+                    498
+                  ],
+                  "id": "option-19",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "native_id": 26,
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    738,
+                    400,
+                    826,
+                    409
+                  ],
+                  "id": "option-19-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "option-19",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    582,
+                    394,
+                    712,
+                    497
+                  ],
+                  "id": "hab-focus-outline",
+                  "label": "Hab Complex",
+                  "measurement": "painted-highlight",
+                  "parent": "hab-complex",
+                  "role": "selection-highlight"
+                },
+                {
+                  "bounds": [
+                    306,
+                    505,
+                    406,
+                    525
+                  ],
+                  "id": "help",
+                  "label": "HELP",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    338,
+                    510,
+                    373,
+                    520
+                  ],
+                  "id": "help-label",
+                  "label": "HELP",
+                  "measurement": "glyph-pixels",
+                  "parent": "help",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    409,
+                    505,
+                    509,
+                    525
+                  ],
+                  "id": "workshop",
+                  "label": "WORKSHOP",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    417,
+                    510,
+                    500,
+                    520
+                  ],
+                  "id": "workshop-label",
+                  "label": "WORKSHOP",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    512,
+                    505,
+                    612,
+                    525
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    552,
+                    510,
+                    571,
+                    520
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    615,
+                    505,
+                    715,
+                    525
+                  ],
+                  "id": "cancel",
+                  "label": "CANCEL",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    637,
+                    510,
+                    692,
+                    520
+                  ],
+                  "id": "cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cancel",
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 1,
+            "native_turn": 631,
+            "nutrient_surplus": 9
+          },
+          {
+            "city": {
+              "minerals": 0,
+              "native_slot": 0,
+              "nutrients": 55,
+              "owner_slot": 1,
+              "population": 7,
+              "project": -24,
+              "specialists": 0,
+              "tile_xy": [
+                19,
+                67
+              ],
+              "waiting": [],
+              "worked_mask": 255,
+              "workers": 7
+            },
+            "facilities": [
+              1,
+              3
+            ],
+            "factions": [
+              {
+                "alive": true,
+                "is_human": true,
+                "native_slot": 1
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 2
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 3
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 4
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 5
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 6
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 7
+              }
+            ],
+            "gaian_credits": 511,
+            "id": "hab-queued",
+            "input": {
+              "click_viewport_point": [
+                187,
+                743
+              ],
+              "control": "hurry"
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    401,
+                    590,
+                    623,
+                    614
+                  ],
+                  "id": "title",
+                  "label": "GAIA\u2019S LANDING",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    139,
+                    714,
+                    237,
+                    734
+                  ],
+                  "id": "change",
+                  "label": "CHANGE",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    159,
+                    719,
+                    216,
+                    729
+                  ],
+                  "id": "change-label",
+                  "label": "CHANGE",
+                  "measurement": "glyph-pixels",
+                  "parent": "change",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    139,
+                    736,
+                    237,
+                    756
+                  ],
+                  "id": "hurry",
+                  "label": "HURRY",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    164,
+                    741,
+                    212,
+                    751
+                  ],
+                  "id": "hurry-label",
+                  "label": "HURRY",
+                  "measurement": "glyph-pixels",
+                  "parent": "hurry",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    720,
+                    126,
+                    794,
+                    137
+                  ],
+                  "id": "headquarters",
+                  "label": "HEADQUARTERS",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    720,
+                    140,
+                    808,
+                    151
+                  ],
+                  "id": "recycling-tanks",
+                  "label": "RECYCLING TANKS",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    28,
+                    643,
+                    111,
+                    652
+                  ],
+                  "id": "current-project-label",
+                  "label": "HAB COMPLEX",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 0,
+            "native_turn": 631,
+            "nutrient_surplus": 9
+          },
+          {
+            "city": {
+              "minerals": 0,
+              "native_slot": 0,
+              "nutrients": 55,
+              "owner_slot": 1,
+              "population": 7,
+              "project": -24,
+              "specialists": 0,
+              "tile_xy": [
+                19,
+                67
+              ],
+              "waiting": [],
+              "worked_mask": 255,
+              "workers": 7
+            },
+            "facilities": [
+              1,
+              3
+            ],
+            "factions": [
+              {
+                "alive": true,
+                "is_human": true,
+                "native_slot": 1
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 2
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 3
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 4
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 5
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 6
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 7
+              }
+            ],
+            "gaian_credits": 511,
+            "id": "hurry-quote",
+            "input": {
+              "click_viewport_point": [
+                510,
+                408
+              ],
+              "control": "spend"
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    428,
+                    302,
+                    592,
+                    312
+                  ],
+                  "id": "title",
+                  "label": "OPERATIONS DIRECTOR",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    213,
+                    329,
+                    803,
+                    344
+                  ],
+                  "id": "quote-1",
+                  "label": "GAIA\u2019S LANDING CAN COMPLETE HAB COMPLEX RAPIDLY AT AN ENERGY COST OF 256. WE HAVE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    212,
+                    349,
+                    419,
+                    364
+                  ],
+                  "id": "quote-2",
+                  "label": "511 ENERGY CREDITS IN RESERVE.",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    212,
+                    376,
+                    809,
+                    396
+                  ],
+                  "id": "never-mind",
+                  "label": "NEVER MIND.",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    216,
+                    380,
+                    297,
+                    392
+                  ],
+                  "id": "never-mind-label",
+                  "label": "NEVER MIND.",
+                  "measurement": "glyph-pixels",
+                  "parent": "never-mind",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    212,
+                    398,
+                    809,
+                    418
+                  ],
+                  "id": "spend",
+                  "label": "SPEND 256 ENERGY CREDITS.",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    216,
+                    402,
+                    397,
+                    417
+                  ],
+                  "id": "spend-label",
+                  "label": "SPEND 256 ENERGY CREDITS.",
+                  "measurement": "glyph-pixels",
+                  "parent": "spend",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    212,
+                    420,
+                    809,
+                    440
+                  ],
+                  "id": "partial",
+                  "label": "MAKE PARTIAL PAYMENT.",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    216,
+                    424,
+                    365,
+                    439
+                  ],
+                  "id": "partial-label",
+                  "label": "MAKE PARTIAL PAYMENT.",
+                  "measurement": "glyph-pixels",
+                  "parent": "partial",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    212,
+                    450,
+                    809,
+                    470
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    501,
+                    454,
+                    520,
+                    466
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 1,
+            "native_turn": 631,
+            "nutrient_surplus": 9,
+            "quote": {
+              "cost": 256,
+              "reserve": 511
+            }
+          },
+          {
+            "city": {
+              "minerals": 0,
+              "native_slot": 0,
+              "nutrients": 55,
+              "owner_slot": 1,
+              "population": 7,
+              "project": -24,
+              "specialists": 0,
+              "tile_xy": [
+                19,
+                67
+              ],
+              "waiting": [],
+              "worked_mask": 255,
+              "workers": 7
+            },
+            "facilities": [
+              1,
+              3
+            ],
+            "factions": [
+              {
+                "alive": true,
+                "is_human": true,
+                "native_slot": 1
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 2
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 3
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 4
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 5
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 6
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 7
+              }
+            ],
+            "gaian_credits": 511,
+            "id": "hurry-selected",
+            "input": {
+              "click_viewport_point": [
+                510,
+                460
+              ],
+              "control": "ok"
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    428,
+                    302,
+                    592,
+                    312
+                  ],
+                  "id": "title",
+                  "label": "OPERATIONS DIRECTOR",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    213,
+                    329,
+                    803,
+                    344
+                  ],
+                  "id": "quote-1",
+                  "label": "GAIA\u2019S LANDING CAN COMPLETE HAB COMPLEX RAPIDLY AT AN ENERGY COST OF 256. WE HAVE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    212,
+                    349,
+                    419,
+                    364
+                  ],
+                  "id": "quote-2",
+                  "label": "511 ENERGY CREDITS IN RESERVE.",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    212,
+                    376,
+                    809,
+                    396
+                  ],
+                  "id": "never-mind",
+                  "label": "NEVER MIND.",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    216,
+                    380,
+                    297,
+                    392
+                  ],
+                  "id": "never-mind-label",
+                  "label": "NEVER MIND.",
+                  "measurement": "glyph-pixels",
+                  "parent": "never-mind",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    212,
+                    398,
+                    809,
+                    418
+                  ],
+                  "id": "spend",
+                  "label": "SPEND 256 ENERGY CREDITS.",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    216,
+                    402,
+                    397,
+                    417
+                  ],
+                  "id": "spend-label",
+                  "label": "SPEND 256 ENERGY CREDITS.",
+                  "measurement": "glyph-pixels",
+                  "parent": "spend",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    212,
+                    420,
+                    809,
+                    440
+                  ],
+                  "id": "partial",
+                  "label": "MAKE PARTIAL PAYMENT.",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    216,
+                    424,
+                    365,
+                    439
+                  ],
+                  "id": "partial-label",
+                  "label": "MAKE PARTIAL PAYMENT.",
+                  "measurement": "glyph-pixels",
+                  "parent": "partial",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    212,
+                    450,
+                    809,
+                    470
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    501,
+                    454,
+                    520,
+                    466
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 1,
+            "native_turn": 631,
+            "nutrient_surplus": 9,
+            "quote": {
+              "cost": 256,
+              "reserve": 511
+            }
+          },
+          {
+            "city": {
+              "minerals": 64,
+              "native_slot": 0,
+              "nutrients": 55,
+              "owner_slot": 1,
+              "population": 7,
+              "project": -24,
+              "specialists": 0,
+              "tile_xy": [
+                19,
+                67
+              ],
+              "waiting": [],
+              "worked_mask": 255,
+              "workers": 7
+            },
+            "facilities": [
+              1,
+              3
+            ],
+            "factions": [
+              {
+                "alive": true,
+                "is_human": true,
+                "native_slot": 1
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 2
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 3
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 4
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 5
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 6
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 7
+              }
+            ],
+            "gaian_credits": 255,
+            "id": "hurry-paid",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    401,
+                    590,
+                    623,
+                    614
+                  ],
+                  "id": "title",
+                  "label": "GAIA\u2019S LANDING",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    139,
+                    714,
+                    237,
+                    734
+                  ],
+                  "id": "change",
+                  "label": "CHANGE",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    159,
+                    719,
+                    216,
+                    729
+                  ],
+                  "id": "change-label",
+                  "label": "CHANGE",
+                  "measurement": "glyph-pixels",
+                  "parent": "change",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    139,
+                    736,
+                    237,
+                    756
+                  ],
+                  "id": "hurry",
+                  "label": "HURRY",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    164,
+                    741,
+                    212,
+                    751
+                  ],
+                  "id": "hurry-label",
+                  "label": "HURRY",
+                  "measurement": "glyph-pixels",
+                  "parent": "hurry",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    720,
+                    126,
+                    794,
+                    137
+                  ],
+                  "id": "headquarters",
+                  "label": "HEADQUARTERS",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    720,
+                    140,
+                    808,
+                    151
+                  ],
+                  "id": "recycling-tanks",
+                  "label": "RECYCLING TANKS",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    28,
+                    643,
+                    111,
+                    652
+                  ],
+                  "id": "current-project-label",
+                  "label": "HAB COMPLEX",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 0,
+            "native_turn": 631,
+            "nutrient_surplus": 9
+          },
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                8,
+                54
+              ],
+              "zoom_factor": 0
+            },
+            "city": {
+              "minerals": 64,
+              "native_slot": 0,
+              "nutrients": 55,
+              "owner_slot": 1,
+              "population": 7,
+              "project": -24,
+              "specialists": 0,
+              "tile_xy": [
+                19,
+                67
+              ],
+              "waiting": [],
+              "worked_mask": 255,
+              "workers": 7
+            },
+            "facilities": [
+              1,
+              3
+            ],
+            "factions": [
+              {
+                "alive": true,
+                "is_human": true,
+                "native_slot": 1
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 2
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 3
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 4
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 5
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 6
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 7
+              }
+            ],
+            "gaian_credits": 255,
+            "id": "before-turn",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2731",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    11,
+                    531,
+                    117,
+                    545
+                  ],
+                  "id": "menu",
+                  "label": "Menu",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    44,
+                    533,
+                    84,
+                    543
+                  ],
+                  "id": "menu-label",
+                  "label": "MENU",
+                  "measurement": "glyph-pixels",
+                  "parent": "menu",
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 0,
+            "native_turn": 631,
+            "nutrient_surplus": 9
+          },
+          {
+            "city": {
+              "minerals": 0,
+              "native_slot": 0,
+              "nutrients": 55,
+              "owner_slot": 1,
+              "population": 7,
+              "project": -24,
+              "specialists": 0,
+              "tile_xy": [
+                19,
+                67
+              ],
+              "waiting": [],
+              "worked_mask": 255,
+              "workers": 7
+            },
+            "facilities": [
+              1,
+              3,
+              24
+            ],
+            "factions": [
+              {
+                "alive": true,
+                "is_human": true,
+                "native_slot": 1
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 2
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 3
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 4
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 5
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 6
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 7
+              }
+            ],
+            "gaian_credits": 255,
+            "id": "build-notice",
+            "input": {
+              "click_viewport_point": [
+                676,
+                482
+              ],
+              "control": "ok"
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    428,
+                    266,
+                    592,
+                    276
+                  ],
+                  "id": "title",
+                  "label": "OPERATIONS DIRECTOR",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    390,
+                    293,
+                    639,
+                    308
+                  ],
+                  "id": "notice",
+                  "label": "GAIA\u2019S LANDING BUILDS HAB COMPLEX.",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    183,
+                    420,
+                    838,
+                    440
+                  ],
+                  "id": "zoom",
+                  "label": "ZOOM TO BASE CONTROL",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    186,
+                    424,
+                    335,
+                    436
+                  ],
+                  "id": "zoom-label",
+                  "label": "ZOOM TO BASE CONTROL",
+                  "measurement": "glyph-pixels",
+                  "parent": "zoom",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    183,
+                    442,
+                    838,
+                    462
+                  ],
+                  "id": "proceed",
+                  "label": "PROCEED",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    187,
+                    446,
+                    244,
+                    458
+                  ],
+                  "id": "proceed-label",
+                  "label": "PROCEED",
+                  "measurement": "glyph-pixels",
+                  "parent": "proceed",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    274,
+                    476,
+                    422,
+                    490
+                  ],
+                  "id": "popup-label",
+                  "label": "DON\u2019T SHOW AS POPUP",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    514,
+                    472,
+                    838,
+                    492
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    666,
+                    476,
+                    685,
+                    488
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 1,
+            "native_turn": 632,
+            "nutrient_surplus": 9
+          },
+          {
+            "city": {
+              "minerals": 0,
+              "native_slot": 0,
+              "nutrients": 64,
+              "owner_slot": 1,
+              "population": 7,
+              "project": -69,
+              "specialists": 0,
+              "tile_xy": [
+                19,
+                67
+              ],
+              "waiting": [],
+              "worked_mask": 255,
+              "workers": 7
+            },
+            "facilities": [
+              1,
+              3,
+              24
+            ],
+            "factions": [
+              {
+                "alive": true,
+                "is_human": true,
+                "native_slot": 1
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 2
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 3
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 4
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 5
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 6
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 7
+              }
+            ],
+            "gaian_credits": 256,
+            "id": "installed",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    401,
+                    590,
+                    623,
+                    614
+                  ],
+                  "id": "title",
+                  "label": "GAIA\u2019S LANDING",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    139,
+                    714,
+                    237,
+                    734
+                  ],
+                  "id": "change",
+                  "label": "CHANGE",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    159,
+                    719,
+                    216,
+                    729
+                  ],
+                  "id": "change-label",
+                  "label": "CHANGE",
+                  "measurement": "glyph-pixels",
+                  "parent": "change",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    139,
+                    736,
+                    237,
+                    756
+                  ],
+                  "id": "hurry",
+                  "label": "HURRY",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    164,
+                    741,
+                    212,
+                    751
+                  ],
+                  "id": "hurry-label",
+                  "label": "HURRY",
+                  "measurement": "glyph-pixels",
+                  "parent": "hurry",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    720,
+                    126,
+                    794,
+                    137
+                  ],
+                  "id": "headquarters",
+                  "label": "HEADQUARTERS",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    720,
+                    140,
+                    808,
+                    151
+                  ],
+                  "id": "recycling-tanks",
+                  "label": "RECYCLING TANKS",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    720,
+                    154,
+                    794,
+                    165
+                  ],
+                  "id": "hab-complex-installed",
+                  "label": "HAB COMPLEX",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    36,
+                    643,
+                    101,
+                    652
+                  ],
+                  "id": "current-project-label",
+                  "label": "STOCKPILE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 0,
+            "native_turn": 632,
+            "nutrient_surplus": 9
+          },
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                8,
+                54
+              ],
+              "zoom_factor": 0
+            },
+            "city": {
+              "minerals": 0,
+              "native_slot": 0,
+              "nutrients": 64,
+              "owner_slot": 1,
+              "population": 7,
+              "project": -69,
+              "specialists": 0,
+              "tile_xy": [
+                19,
+                67
+              ],
+              "waiting": [],
+              "worked_mask": 255,
+              "workers": 7
+            },
+            "facilities": [
+              1,
+              3,
+              24
+            ],
+            "factions": [
+              {
+                "alive": true,
+                "is_human": true,
+                "native_slot": 1
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 2
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 3
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 4
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 5
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 6
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 7
+              }
+            ],
+            "gaian_credits": 256,
+            "id": "growth-before-turn",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2732",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    11,
+                    531,
+                    117,
+                    545
+                  ],
+                  "id": "menu",
+                  "label": "Menu",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    44,
+                    533,
+                    84,
+                    543
+                  ],
+                  "id": "menu-label",
+                  "label": "MENU",
+                  "measurement": "glyph-pixels",
+                  "parent": "menu",
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 0,
+            "native_turn": 632,
+            "nutrient_surplus": 9
+          },
+          {
+            "city": {
+              "minerals": 0,
+              "native_slot": 0,
+              "nutrients": 10,
+              "owner_slot": 1,
+              "population": 8,
+              "project": -69,
+              "specialists": 0,
+              "tile_xy": [
+                19,
+                67
+              ],
+              "waiting": [],
+              "worked_mask": 511,
+              "workers": 8
+            },
+            "facilities": [
+              1,
+              3,
+              24
+            ],
+            "factions": [
+              {
+                "alive": true,
+                "is_human": true,
+                "native_slot": 1
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 2
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 3
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 4
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 5
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 6
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 7
+              }
+            ],
+            "gaian_credits": 256,
+            "id": "growth-riot",
+            "input": {
+              "click_viewport_point": [
+                676,
+                482
+              ],
+              "control": "ok"
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    451,
+                    266,
+                    570,
+                    276
+                  ],
+                  "id": "title",
+                  "label": "PSYCH CHAPLAIN",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    390,
+                    293,
+                    801,
+                    308
+                  ],
+                  "id": "notice",
+                  "label": "DRONE RIOTS AT GAIA\u2019S LANDING! NON-ESSENTIAL BASE FUNCTIONS",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    390,
+                    313,
+                    469,
+                    328
+                  ],
+                  "id": "notice-line-2",
+                  "label": "SUSPENDED.",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    183,
+                    420,
+                    838,
+                    440
+                  ],
+                  "id": "zoom",
+                  "label": "ZOOM TO BASE CONTROL",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    186,
+                    424,
+                    335,
+                    436
+                  ],
+                  "id": "zoom-label",
+                  "label": "ZOOM TO BASE CONTROL",
+                  "measurement": "glyph-pixels",
+                  "parent": "zoom",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    183,
+                    442,
+                    838,
+                    462
+                  ],
+                  "id": "proceed",
+                  "label": "PROCEED",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    187,
+                    446,
+                    244,
+                    458
+                  ],
+                  "id": "proceed-label",
+                  "label": "PROCEED",
+                  "measurement": "glyph-pixels",
+                  "parent": "proceed",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    274,
+                    476,
+                    422,
+                    490
+                  ],
+                  "id": "popup-label",
+                  "label": "DON\u2019T SHOW AS POPUP",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    514,
+                    472,
+                    838,
+                    492
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    666,
+                    476,
+                    685,
+                    488
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 1,
+            "native_turn": 633,
+            "nutrient_surplus": 10
+          },
+          {
+            "city": {
+              "minerals": 0,
+              "native_slot": 0,
+              "nutrients": 10,
+              "owner_slot": 1,
+              "population": 8,
+              "project": -69,
+              "specialists": 0,
+              "tile_xy": [
+                19,
+                67
+              ],
+              "waiting": [],
+              "worked_mask": 511,
+              "workers": 8
+            },
+            "facilities": [
+              1,
+              3,
+              24
+            ],
+            "factions": [
+              {
+                "alive": true,
+                "is_human": true,
+                "native_slot": 1
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 2
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 3
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 4
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 5
+              },
+              {
+                "alive": false,
+                "is_human": false,
+                "native_slot": 6
+              },
+              {
+                "alive": true,
+                "is_human": false,
+                "native_slot": 7
+              }
+            ],
+            "gaian_credits": 257,
+            "id": "grown",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    401,
+                    590,
+                    623,
+                    614
+                  ],
+                  "id": "title",
+                  "label": "GAIA\u2019S LANDING",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    139,
+                    714,
+                    237,
+                    734
+                  ],
+                  "id": "change",
+                  "label": "CHANGE",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    159,
+                    719,
+                    216,
+                    729
+                  ],
+                  "id": "change-label",
+                  "label": "CHANGE",
+                  "measurement": "glyph-pixels",
+                  "parent": "change",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    139,
+                    736,
+                    237,
+                    756
+                  ],
+                  "id": "hurry",
+                  "label": "HURRY",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    164,
+                    741,
+                    212,
+                    751
+                  ],
+                  "id": "hurry-label",
+                  "label": "HURRY",
+                  "measurement": "glyph-pixels",
+                  "parent": "hurry",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    720,
+                    126,
+                    794,
+                    137
+                  ],
+                  "id": "headquarters",
+                  "label": "HEADQUARTERS",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    720,
+                    140,
+                    808,
+                    151
+                  ],
+                  "id": "recycling-tanks",
+                  "label": "RECYCLING TANKS",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    720,
+                    154,
+                    794,
+                    165
+                  ],
+                  "id": "hab-complex-installed",
+                  "label": "HAB COMPLEX",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    36,
+                    643,
+                    101,
+                    652
+                  ],
+                  "id": "current-project-label",
+                  "label": "STOCKPILE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 0,
+            "native_turn": 633,
+            "nutrient_surplus": 10
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "5ca968be310f2634f66cbd142628605d3df2eef4b923c8b438fbdb3c67848c39",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "game.ai_late_hab_complex.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "name": "smacx-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2",
+    "primary_seal": {
+      "name": "manifest.private.json",
+      "sha256": "fd6bea3aacb2f0820879c5468d52dfe1c4aa6e4614caeb19e26d28dc24a5c419"
+    },
+    "replay_source": {
+      "byte_count": 237292,
+      "name": "TRACE630.SAV",
+      "native_turn": 631,
+      "receipt_sha256": "c3c30222271022c9ad2621eacb0ae4e5e6038de576e412bc4e54fa19df779045",
+      "sha256": "7033b9e8a4d2d1826ee135cb6e2cccb389b42de0b71b70ed96360eeb9255ec68"
+    }
+  },
+  "repeat": 2,
+  "suite_sha256": "4089c1bd73ecafa3a9868f8235a573a03251649761c6b5d975ab05cff43a9c67",
+  "version": 1
+}
