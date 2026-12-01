@@ -5504,6 +5504,13 @@ Oak stays at one. One rival city's stored intake differs from the
 uninterrupted original while all 47 native owner and site rows agree.
 [Fresh Heat Wave replays](state_trace/children-of-earth-heat-wave-contract.md)
 
+The original Turn 730 through Turn 740 archive tracks the Hive's later
+research, the Gaian Progenitor Psych selection, and ordinary completion
+of Recycling Tanks in Resplendent Oak. One Hive city site disappears,
+and the two surviving Gaian city slots compact. The verified save and
+the later Base Control specialist readback retain separate sources.
+[Turn 740 campaign](state_trace/post-retirement-t740.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

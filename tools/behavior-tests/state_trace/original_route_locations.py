@@ -349,6 +349,9 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
         2169: ('campaign-my2828-hive-supercollider-authorization', 'OK'),
         2175: ('campaign-my2830-hive-secrets-of-alpha-centauri', 'OK'),
         2177: ('campaign-my2830-hive-secrets-of-alpha-centauri-acknowledged', 'OK'),
+        2186: ('campaign-my2833-hive-secrets-of-creation', 'OK'),
+        2202: ('campaign-my2840-advanced-ecological-engineering-breakthrough', 'OK'),
+        2203: ('campaign-my2840-advanced-ecological-engineering-research-chooser', 'Progenitor Psych'),
     }
     for path in sorted((directory / FOLLOW_ON_DIRECTORY).glob('*.json')):
         source = path.relative_to(directory)
