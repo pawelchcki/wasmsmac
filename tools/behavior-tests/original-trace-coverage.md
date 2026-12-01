@@ -5588,6 +5588,12 @@ Its native survey checks all 1,600 tiles at that boundary. The original
 also records a separate Great Clustering epidemic and acknowledgment.
 [Turn 790 campaign](state_trace/post-retirement-t790.md)
 
+Two fresh Turn 780 replays reproduce the ordinary Fungicidal Fusion
+Formers birth and its original home and HUD. The first interruption
+reproduces the Great Clustering epidemic and acknowledgment, matching
+all 46 city sites and populations at the directly comparable stages.
+[Fresh Fungicidal Formers birth and epidemic](state_trace/gaian-fungicidal-formers-replay-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
