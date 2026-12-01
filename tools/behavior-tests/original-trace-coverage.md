@@ -6287,6 +6287,13 @@ the nearby Recon Speeder remains. Both original runs preserve the input
 save, all other native actors and the recorded interface locations.
 [Original Shard Rover Workshop and movement](state_trace/oak-shard-rover-workshop.md)
 
+Two fresh originals match the capital worker release from [1,37] and
+assignment to [1,41], after the verified Habitation Dome queue route.
+The original city shows the corresponding portraits, resource markers,
+nutrient and Psych changes, and later restored workforce count. The
+Dome queue and zero mineral surplus persist on the same original year.
+[Original Dome workforce relocation](state_trace/workshop-t1070-dome-workforce-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

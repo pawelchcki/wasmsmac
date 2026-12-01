@@ -175,6 +175,7 @@ TRACE_CLICK_CONTRACTS = {
     'reference.workshop_t950_land_raise_shortfall.v1',
     'reference.workshop_t950_thermal_borehole.v1',
     'reference.workshop_t1070_dome_queue.v1',
+    'reference.workshop_t1070_dome_workforce.v1',
     'game.children_of_earth_aerospace_replay.v1',
     'game.ai_late_recycling_tanks.v1',
     'game.ai_late_hab_complex.v1',
@@ -700,7 +701,8 @@ def locations(directory, kinds=('rectangle',)):
                 if 'point' in kinds and contract in TRACE_CLICK_CONTRACTS:
                     geometry = chain(geometry, trace_input_clicks(
                         output, unnamed_labels=UNNAMED_TRACE_CLICK_LABELS.get(contract)))
-                if 'point' in kinds and contract == 'reference.workshop_t1070_dome_queue.v1':
+                if 'point' in kinds and contract in {'reference.workshop_t1070_dome_queue.v1',
+                                                     'reference.workshop_t1070_dome_workforce.v1'}:
                     for phase, receipt in (('selector', 'input'), ('summary', 'input')):
                         stage = output['load'][phase]
                         action = stage[receipt]
@@ -740,7 +742,7 @@ def locations(directory, kinds=('rectangle',)):
                         checkpoint = sunspot_contact_checkpoint(output, path)
                         if space != LOCAL:
                             space = VIEWPORT_SPACE
-                    if contract == 'reference.workshop_t1070_dome_queue.v1' and path[:1] == ('load',):
+                    if contract in {'reference.workshop_t1070_dome_queue.v1', 'reference.workshop_t1070_dome_workforce.v1'} and path[:1] == ('load',):
                         checkpoint = f'load-{path[1]}'
                     entry = {'source': source_name, 'pointer': json_pointer(('observations', index, 'output', *path)),
                              'edition': ORIGINALS[executable], 'executable_sha256': executable,
@@ -766,6 +768,10 @@ def locations(directory, kinds=('rectangle',)):
                             if contract == 'reference.workshop_t1070_dome_queue.v1' and control == 'capital-map-tile':
                                 entry['target_tile_pointer'] = json_pointer(('observations', index, 'output', *stage_path,
                                                                              'queue', 'tile'))
+                            if contract == 'reference.workshop_t1070_dome_workforce.v1' and control == 'resource-map':
+                                mask_bit = stage[path[-2]]['mask_bit']
+                                entry['target_tile_pointer'] = json_pointer(('observations', index, 'output', *stage_path,
+                                                                             'radius', mask_bit, 'tile_xy'))
                     if kind == 'point' and space == MAP_TILE and len(path) >= 2:
                         if actor := actor_details(output, path):
                             entry['actor'] = actor

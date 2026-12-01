@@ -2,10 +2,11 @@
 
 from hashlib import sha256
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
 from compare import read_json, validate_observations
-from original_locations import MAP_TILE, UNSPECIFIED, VIEWPORT_SPACE, element_metadata, walk_geometry
+from original_locations import MAP_TILE, UNSPECIFIED, VIEWPORT_SPACE, element_metadata, locations, walk_geometry
 from protocol import fingerprint
 
 ROOT = Path(__file__).resolve().parent / 'state_trace'
@@ -29,7 +30,7 @@ def elements(point):
 class WorkshopT1070DomeWorkforceTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.case, cls.archive, cls.output, _ = load(SLUG)
+        cls.case, cls.archive, cls.output, cls.digest = load(SLUG)
         cls.points = {point['id']: point for point in cls.output['trace']}
         cls.worlds = cls.output['worlds']
 
@@ -37,6 +38,7 @@ class WorkshopT1070DomeWorkforceTests(unittest.TestCase):
         _, old_archive, old, digest = load(PRIOR)
         spec = self.case['input']
         self.assertEqual(self.archive['repeat'], 2)
+        self.assertEqual(self.digest, 'cd6a8691aa96a0f6fc5e71ebf9ac0affcf3cd6bbfca4f6dbf68397d5ecbaf59a')
         self.assertEqual(self.archive['reference']['executable_sha256'], old_archive['reference']['executable_sha256'])
         self.assertEqual(self.archive['reference']['source_save_sha256'], spec['source_save_sha256'])
         self.assertEqual(digest, spec['queue_archive_sha256'])
@@ -115,6 +117,20 @@ class WorkshopT1070DomeWorkforceTests(unittest.TestCase):
         for tile in ([1, 37], [1, 41]):
             self.assertTrue(any(kind == 'point' and space == MAP_TILE and value == tile
                                 for kind, _, _, _, space, value in geometry))
+
+        source = ROOT / f'observations/smacx-gog-2.0-{SLUG}.json'
+        with TemporaryDirectory() as work:
+            directory = Path(work)
+            archive = directory / 'state_trace' / 'observations' / source.name
+            archive.parent.mkdir(parents=True)
+            archive.symlink_to(source.resolve())
+            indexed = list(locations(directory, ('rectangle', 'point')))
+        references = {r['pointer']: r for r in indexed}
+        clicks = [r for r in indexed if r['kind'] == 'point' and r['pointer'].endswith('/click_viewport_point')]
+        self.assertEqual((len(clicks), len({r['pointer'] for r in clicks})), (5, 5))
+        work_clicks = [r for r in clicks if 'target_tile_pointer' in r]
+        self.assertEqual([r['point'] for r in work_clicks], [[560, 173], [560, 269]])
+        self.assertEqual([references[r['target_tile_pointer']]['point'] for r in work_clicks], [[1, 37], [1, 41]])
 
 
 if __name__ == '__main__':
