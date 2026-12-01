@@ -5369,6 +5369,21 @@ native camera and actors intact. The catalogue exposes the measured inputs,
 toolbar glyphs, and changed lower-right paint bounds.
 [Classic compact map toolbar](ui/classic-compact-map-toolbar.md)
 
+The original campaign activates a Pod from the nine-unit stack, founds
+Children of Earth at (0,38), and pays the original 160-credit Perimeter
+Defense quote. Two fresh turn 650 runs reproduce the original payment and
+installation. The campaign index includes the nine activation rows, the
+physical selection and purchase inputs, and 426 local or viewport
+projections from the original map and HUD registries.
+[Children of Earth campaign](state_trace/frontier-defense-campaign.md) ·
+[Perimeter Defense reloads](state_trace/children-of-earth-perimeter-defense-contract.md)
+
+Two fresh Thorny Vineyard runs queue Rover Formers at the restored base.
+After one ordinary turn, the city has two minerals and the full hurry
+quote falls from 320 to 296. The guarded branch preserves the treasury
+at both original quote dialogs.
+[Thorny Vineyard first production](state_trace/thorny-vineyard-production-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
