@@ -5723,6 +5723,14 @@ trace records the four original clicks, city stock, all faction reserves
 and the original build message.
 [Fresh Silksteel Sentinels birth](state_trace/workshop-t850-silksteel-production-contract.md)
 
+The Turn 880 through Turn 890 archive records Sky Hydroponics Lab
+selection, the 380-energy payment and the original next-turn launch.
+It retains every measured Satellite Summary counter and the first
+Gaian nutrient increases after settlement. It also locates the
+Monopole Magnets award, Nanominiaturization choice and renewed
+Hercules perihelion notice.
+[Turn 890 campaign](state_trace/post-retirement-t890.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
