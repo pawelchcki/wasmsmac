@@ -1,0 +1,2759 @@
+{
+  "captured_at": "2026-12-01T10:26:51.661726+00:00",
+  "observations": [
+    {
+      "case_sha256": "2750c91bb6a71a273c8716eb0c710924f9601ea1aec67fdbddb13a7fe00c943f",
+      "id": "citizen-gaian-farm-my2641-rover-solar-collector",
+      "output": {
+        "load": {
+          "fresh_native_turn": 1,
+          "requested_year": 2641,
+          "selector": {
+            "id": "load-selected",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    331,
+                    154,
+                    693,
+                    555
+                  ],
+                  "id": "selector",
+                  "label": "Load",
+                  "measurement": "painted-composite-difference",
+                  "parent": null,
+                  "role": "dialog"
+                },
+                {
+                  "bounds": [
+                    495,
+                    164,
+                    528,
+                    175
+                  ],
+                  "id": "selector-title",
+                  "label": "LOAD",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    359,
+                    230,
+                    664,
+                    246
+                  ],
+                  "id": "file-row",
+                  "label": "TRACE540.SAV",
+                  "measurement": "painted-highlight",
+                  "parent": "selector",
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    384,
+                    234,
+                    470,
+                    243
+                  ],
+                  "id": "filename",
+                  "label": "TRACE540.SAV",
+                  "measurement": "glyph-pixels",
+                  "parent": "file-row",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    364,
+                    502,
+                    510,
+                    522
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    427,
+                    508,
+                    446,
+                    518
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    513,
+                    502,
+                    660,
+                    522
+                  ],
+                  "id": "cancel",
+                  "label": "CANCEL",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    558,
+                    508,
+                    613,
+                    518
+                  ],
+                  "id": "cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cancel",
+                  "role": "text"
+                }
+              ]
+            }
+          },
+          "summary": {
+            "id": "load-summary",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    172,
+                    255,
+                    851,
+                    555
+                  ],
+                  "id": "dialog",
+                  "label": "DIFFICULTY LEVEL: CITIZEN",
+                  "measurement": "painted-composite-difference",
+                  "parent": null,
+                  "role": "dialog"
+                },
+                {
+                  "bounds": [
+                    195,
+                    255,
+                    828,
+                    531
+                  ],
+                  "id": "visible-outline",
+                  "label": "Visible outline",
+                  "measurement": "contiguous-visible-frame",
+                  "parent": "dialog",
+                  "role": "frame"
+                },
+                {
+                  "bounds": [
+                    199,
+                    259,
+                    824,
+                    283
+                  ],
+                  "id": "title-panel",
+                  "label": "Title panel",
+                  "measurement": "painted-frame",
+                  "parent": "visible-outline",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    414,
+                    266,
+                    602,
+                    276
+                  ],
+                  "id": "caption",
+                  "label": "DIFFICULTY LEVEL: CITIZEN",
+                  "measurement": "glyph-pixels",
+                  "parent": "title-panel",
+                  "role": "caption"
+                },
+                {
+                  "bounds": [
+                    200,
+                    287,
+                    331,
+                    444
+                  ],
+                  "id": "portrait",
+                  "label": "Leader portrait",
+                  "measurement": "painted-frame",
+                  "parent": "visible-outline",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    336,
+                    287,
+                    824,
+                    336
+                  ],
+                  "id": "summary-info",
+                  "label": "Loaded game details",
+                  "measurement": "painted-frame",
+                  "parent": "visible-outline",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    489,
+                    293,
+                    672,
+                    308
+                  ],
+                  "id": "leader-and-faction",
+                  "label": "LADY DEIRDRE OF THE GAIANS",
+                  "measurement": "glyph-pixels",
+                  "parent": "summary-info",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    517,
+                    313,
+                    640,
+                    325
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2641",
+                  "measurement": "glyph-pixels",
+                  "parent": "summary-info",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    206,
+                    459,
+                    508,
+                    479
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    347,
+                    463,
+                    366,
+                    475
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    514,
+                    459,
+                    816,
+                    479
+                  ],
+                  "id": "cancel",
+                  "label": "CANCEL",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    637,
+                    463,
+                    694,
+                    475
+                  ],
+                  "id": "cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cancel",
+                  "role": "text"
+                }
+              ]
+            }
+          }
+        },
+        "size": [
+          1024,
+          768
+        ],
+        "space": "viewport-pixels-top-left",
+        "trace": [
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                21,
+                67
+              ],
+              "top_left_tile_xy": [
+                10,
+                54
+              ],
+              "zoom_factor": 0
+            },
+            "former": {
+              "active_selection": false,
+              "damage": 0,
+              "design_id": 67,
+              "home_base_slot": 0,
+              "movement_spent": 0,
+              "native_slot": 81,
+              "order": 2,
+              "owner_slot": 1,
+              "tile_xy": [
+                21,
+                67
+              ],
+              "work": 0
+            },
+            "id": "loaded",
+            "input": {
+              "click_viewport_point": [
+                528,
+                311
+              ]
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2641",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    11,
+                    531,
+                    117,
+                    545
+                  ],
+                  "id": "menu",
+                  "label": "Menu",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    44,
+                    533,
+                    84,
+                    543
+                  ],
+                  "id": "menu-label",
+                  "label": "MENU",
+                  "measurement": "glyph-pixels",
+                  "parent": "menu",
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 0,
+            "native_turn": 541,
+            "target_tile": {
+              "items": 536904704,
+              "tile_xy": [
+                23,
+                67
+              ]
+            }
+          },
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                21,
+                67
+              ],
+              "top_left_tile_xy": [
+                10,
+                54
+              ],
+              "zoom_factor": 0
+            },
+            "former": {
+              "active_selection": true,
+              "damage": 0,
+              "design_id": 67,
+              "home_base_slot": 0,
+              "movement_spent": 0,
+              "native_slot": 81,
+              "order": 0,
+              "owner_slot": 1,
+              "tile_xy": [
+                21,
+                67
+              ],
+              "work": 0
+            },
+            "id": "selected",
+            "key": "KP_Right",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2641",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    11,
+                    531,
+                    117,
+                    545
+                  ],
+                  "id": "menu",
+                  "label": "Menu",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    44,
+                    533,
+                    84,
+                    543
+                  ],
+                  "id": "menu-label",
+                  "label": "MENU",
+                  "measurement": "glyph-pixels",
+                  "parent": "menu",
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 0,
+            "native_turn": 541,
+            "target_tile": {
+              "items": 536904704,
+              "tile_xy": [
+                23,
+                67
+              ]
+            }
+          },
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                21,
+                67
+              ],
+              "top_left_tile_xy": [
+                10,
+                54
+              ],
+              "zoom_factor": 0
+            },
+            "former": {
+              "active_selection": true,
+              "damage": 0,
+              "design_id": 67,
+              "home_base_slot": 0,
+              "movement_spent": 3,
+              "native_slot": 81,
+              "order": 0,
+              "owner_slot": 1,
+              "tile_xy": [
+                23,
+                67
+              ],
+              "work": 0
+            },
+            "id": "moved-east",
+            "input": {
+              "click_viewport_point": [
+                60,
+                539
+              ],
+              "control": "menu"
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2641",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    11,
+                    531,
+                    117,
+                    545
+                  ],
+                  "id": "menu",
+                  "label": "Menu",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    44,
+                    533,
+                    84,
+                    543
+                  ],
+                  "id": "menu-label",
+                  "label": "MENU",
+                  "measurement": "glyph-pixels",
+                  "parent": "menu",
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 0,
+            "native_turn": 541,
+            "target_tile": {
+              "items": 537953282,
+              "tile_xy": [
+                23,
+                67
+              ]
+            }
+          },
+          {
+            "former": {
+              "active_selection": true,
+              "damage": 0,
+              "design_id": 67,
+              "home_base_slot": 0,
+              "movement_spent": 3,
+              "native_slot": 81,
+              "order": 0,
+              "owner_slot": 1,
+              "tile_xy": [
+                23,
+                67
+              ],
+              "work": 0
+            },
+            "id": "root-menu",
+            "input": {
+              "click_viewport_point": [
+                27,
+                445
+              ],
+              "control": "terraform"
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    5,
+                    346,
+                    133,
+                    510
+                  ],
+                  "id": "root",
+                  "label": "Menu",
+                  "measurement": "painted-inset-bounds",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    5,
+                    349,
+                    133,
+                    366
+                  ],
+                  "id": "root-0",
+                  "label": "GAME",
+                  "measurement": "painted-control",
+                  "parent": "root",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    9,
+                    352,
+                    50,
+                    364
+                  ],
+                  "id": "root-0-label",
+                  "label": "GAME",
+                  "measurement": "glyph-pixels",
+                  "parent": "root-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    5,
+                    367,
+                    133,
+                    384
+                  ],
+                  "id": "root-1",
+                  "label": "HQ",
+                  "measurement": "painted-control",
+                  "parent": "root",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    9,
+                    370,
+                    28,
+                    383
+                  ],
+                  "id": "root-1-label",
+                  "label": "HQ",
+                  "measurement": "glyph-pixels",
+                  "parent": "root-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    5,
+                    385,
+                    133,
+                    402
+                  ],
+                  "id": "root-2",
+                  "label": "NETWORK",
+                  "measurement": "painted-control",
+                  "parent": "root",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    9,
+                    388,
+                    79,
+                    400
+                  ],
+                  "id": "root-2-label",
+                  "label": "NETWORK",
+                  "measurement": "glyph-pixels",
+                  "parent": "root-2",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    5,
+                    403,
+                    133,
+                    420
+                  ],
+                  "id": "root-3",
+                  "label": "MAP",
+                  "measurement": "painted-control",
+                  "parent": "root",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    9,
+                    406,
+                    39,
+                    418
+                  ],
+                  "id": "root-3-label",
+                  "label": "MAP",
+                  "measurement": "glyph-pixels",
+                  "parent": "root-3",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    5,
+                    421,
+                    133,
+                    438
+                  ],
+                  "id": "root-4",
+                  "label": "ACTION",
+                  "measurement": "painted-control",
+                  "parent": "root",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    424,
+                    60,
+                    436
+                  ],
+                  "id": "root-4-label",
+                  "label": "ACTION",
+                  "measurement": "glyph-pixels",
+                  "parent": "root-4",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    5,
+                    439,
+                    133,
+                    456
+                  ],
+                  "id": "terraform",
+                  "label": "TERRAFORM",
+                  "measurement": "painted-control",
+                  "parent": "root",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    442,
+                    97,
+                    454
+                  ],
+                  "id": "terraform-label",
+                  "label": "TERRAFORM",
+                  "measurement": "glyph-pixels",
+                  "parent": "terraform",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    5,
+                    457,
+                    133,
+                    474
+                  ],
+                  "id": "root-6",
+                  "label": "SCENARIO",
+                  "measurement": "painted-control",
+                  "parent": "root",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    9,
+                    460,
+                    82,
+                    472
+                  ],
+                  "id": "root-6-label",
+                  "label": "SCENARIO",
+                  "measurement": "glyph-pixels",
+                  "parent": "root-6",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    5,
+                    475,
+                    133,
+                    492
+                  ],
+                  "id": "root-7",
+                  "label": "EDIT MAP",
+                  "measurement": "painted-control",
+                  "parent": "root",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    9,
+                    478,
+                    76,
+                    490
+                  ],
+                  "id": "root-7-label",
+                  "label": "EDIT MAP",
+                  "measurement": "glyph-pixels",
+                  "parent": "root-7",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    5,
+                    493,
+                    133,
+                    510
+                  ],
+                  "id": "root-8",
+                  "label": "HELP",
+                  "measurement": "painted-control",
+                  "parent": "root",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    9,
+                    496,
+                    45,
+                    508
+                  ],
+                  "id": "root-8-label",
+                  "label": "HELP",
+                  "measurement": "glyph-pixels",
+                  "parent": "root-8",
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 0,
+            "native_turn": 541,
+            "target_tile": {
+              "items": 537953282,
+              "tile_xy": [
+                23,
+                67
+              ]
+            }
+          },
+          {
+            "former": {
+              "active_selection": true,
+              "damage": 0,
+              "design_id": 67,
+              "home_base_slot": 0,
+              "movement_spent": 3,
+              "native_slot": 81,
+              "order": 0,
+              "owner_slot": 1,
+              "tile_xy": [
+                23,
+                67
+              ],
+              "work": 0
+            },
+            "id": "terraform-menu",
+            "input": {
+              "click_viewport_point": [
+                230,
+                51
+              ],
+              "control": "terrain-2"
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    5,
+                    346,
+                    133,
+                    510
+                  ],
+                  "id": "root",
+                  "label": "Menu",
+                  "measurement": "painted-inset-bounds",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    5,
+                    349,
+                    133,
+                    366
+                  ],
+                  "id": "root-0",
+                  "label": "GAME",
+                  "measurement": "painted-control",
+                  "parent": "root",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    9,
+                    352,
+                    50,
+                    364
+                  ],
+                  "id": "root-0-label",
+                  "label": "GAME",
+                  "measurement": "glyph-pixels",
+                  "parent": "root-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    5,
+                    367,
+                    133,
+                    384
+                  ],
+                  "id": "root-1",
+                  "label": "HQ",
+                  "measurement": "painted-control",
+                  "parent": "root",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    9,
+                    370,
+                    28,
+                    383
+                  ],
+                  "id": "root-1-label",
+                  "label": "HQ",
+                  "measurement": "glyph-pixels",
+                  "parent": "root-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    5,
+                    385,
+                    133,
+                    402
+                  ],
+                  "id": "root-2",
+                  "label": "NETWORK",
+                  "measurement": "painted-control",
+                  "parent": "root",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    9,
+                    388,
+                    79,
+                    400
+                  ],
+                  "id": "root-2-label",
+                  "label": "NETWORK",
+                  "measurement": "glyph-pixels",
+                  "parent": "root-2",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    5,
+                    403,
+                    133,
+                    420
+                  ],
+                  "id": "root-3",
+                  "label": "MAP",
+                  "measurement": "painted-control",
+                  "parent": "root",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    9,
+                    406,
+                    39,
+                    418
+                  ],
+                  "id": "root-3-label",
+                  "label": "MAP",
+                  "measurement": "glyph-pixels",
+                  "parent": "root-3",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    5,
+                    421,
+                    133,
+                    438
+                  ],
+                  "id": "root-4",
+                  "label": "ACTION",
+                  "measurement": "painted-control",
+                  "parent": "root",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    424,
+                    60,
+                    436
+                  ],
+                  "id": "root-4-label",
+                  "label": "ACTION",
+                  "measurement": "glyph-pixels",
+                  "parent": "root-4",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    5,
+                    439,
+                    133,
+                    457
+                  ],
+                  "id": "terraform",
+                  "label": "TERRAFORM",
+                  "measurement": "painted-control",
+                  "parent": "root",
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    8,
+                    442,
+                    97,
+                    454
+                  ],
+                  "id": "terraform-label",
+                  "label": "TERRAFORM",
+                  "measurement": "glyph-pixels",
+                  "parent": "terraform",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    5,
+                    457,
+                    133,
+                    474
+                  ],
+                  "id": "root-6",
+                  "label": "SCENARIO",
+                  "measurement": "painted-control",
+                  "parent": "root",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    9,
+                    460,
+                    82,
+                    472
+                  ],
+                  "id": "root-6-label",
+                  "label": "SCENARIO",
+                  "measurement": "glyph-pixels",
+                  "parent": "root-6",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    5,
+                    475,
+                    133,
+                    492
+                  ],
+                  "id": "root-7",
+                  "label": "EDIT MAP",
+                  "measurement": "painted-control",
+                  "parent": "root",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    9,
+                    478,
+                    76,
+                    490
+                  ],
+                  "id": "root-7-label",
+                  "label": "EDIT MAP",
+                  "measurement": "glyph-pixels",
+                  "parent": "root-7",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    5,
+                    493,
+                    133,
+                    510
+                  ],
+                  "id": "root-8",
+                  "label": "HELP",
+                  "measurement": "painted-control",
+                  "parent": "root",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    9,
+                    496,
+                    45,
+                    508
+                  ],
+                  "id": "root-8-label",
+                  "label": "HELP",
+                  "measurement": "glyph-pixels",
+                  "parent": "root-8",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    140,
+                    1,
+                    491,
+                    621
+                  ],
+                  "id": "submenu",
+                  "label": "Terraform",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    140,
+                    1,
+                    491,
+                    21
+                  ],
+                  "enabled": true,
+                  "id": "terrain-0",
+                  "label": "CULTIVATE FARM (8 TURNS)",
+                  "measurement": "painted-control",
+                  "parent": "submenu",
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    152,
+                    5,
+                    479,
+                    20
+                  ],
+                  "id": "terrain-0-label",
+                  "label": "CULTIVATE FARM (8 TURNS)",
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    472,
+                    5,
+                    479,
+                    17
+                  ],
+                  "id": "terrain-0-shortcut",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    140,
+                    21,
+                    491,
+                    41
+                  ],
+                  "enabled": true,
+                  "id": "terrain-1",
+                  "label": "CONSTRUCT MINE (8 TURNS)",
+                  "measurement": "painted-control",
+                  "parent": "submenu",
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    152,
+                    25,
+                    479,
+                    40
+                  ],
+                  "id": "terrain-1-label",
+                  "label": "CONSTRUCT MINE (8 TURNS)",
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    469,
+                    25,
+                    479,
+                    37
+                  ],
+                  "id": "terrain-1-shortcut",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    140,
+                    41,
+                    491,
+                    61
+                  ],
+                  "enabled": true,
+                  "id": "terrain-2",
+                  "label": "CONSTRUCT SOLAR COLLECTOR (4 TURNS)",
+                  "measurement": "painted-control",
+                  "parent": "submenu",
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    152,
+                    45,
+                    479,
+                    60
+                  ],
+                  "id": "terrain-2-label",
+                  "label": "CONSTRUCT SOLAR COLLECTOR (4 TURNS)",
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-2",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    471,
+                    45,
+                    479,
+                    57
+                  ],
+                  "id": "terrain-2-shortcut",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-2",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    140,
+                    61,
+                    491,
+                    81
+                  ],
+                  "enabled": true,
+                  "id": "terrain-3",
+                  "label": "PLANT FOREST (4 TURNS)",
+                  "measurement": "painted-control",
+                  "parent": "submenu",
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    152,
+                    65,
+                    477,
+                    80
+                  ],
+                  "id": "terrain-3-label",
+                  "label": "PLANT FOREST (4 TURNS)",
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-3",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    431,
+                    65,
+                    477,
+                    77
+                  ],
+                  "id": "terrain-3-shortcut",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-3",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    140,
+                    81,
+                    491,
+                    101
+                  ],
+                  "id": "terrain-4",
+                  "label": null,
+                  "measurement": "painted-control",
+                  "parent": "submenu",
+                  "role": "separator"
+                },
+                {
+                  "bounds": [
+                    140,
+                    101,
+                    491,
+                    121
+                  ],
+                  "enabled": true,
+                  "id": "build-road",
+                  "label": "BUILD ROAD (1 TURNS)",
+                  "measurement": "painted-control",
+                  "parent": "submenu",
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    152,
+                    105,
+                    480,
+                    120
+                  ],
+                  "id": "build-road-label",
+                  "label": "BUILD ROAD (1 TURNS)",
+                  "measurement": "glyph-pixels",
+                  "parent": "build-road",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    471,
+                    105,
+                    480,
+                    117
+                  ],
+                  "id": "build-road-shortcut",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "build-road",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    140,
+                    121,
+                    491,
+                    141
+                  ],
+                  "enabled": true,
+                  "id": "terrain-6",
+                  "label": "CONSTRUCT BUNKER (5 TURNS)",
+                  "measurement": "painted-control",
+                  "parent": "submenu",
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    152,
+                    125,
+                    479,
+                    140
+                  ],
+                  "id": "terrain-6-label",
+                  "label": "CONSTRUCT BUNKER (5 TURNS)",
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-6",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    471,
+                    125,
+                    479,
+                    137
+                  ],
+                  "id": "terrain-6-shortcut",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-6",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    140,
+                    141,
+                    491,
+                    161
+                  ],
+                  "enabled": true,
+                  "id": "terrain-7",
+                  "label": "CONSTRUCT AIRBASE (10 TURNS)",
+                  "measurement": "painted-control",
+                  "parent": "submenu",
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    152,
+                    145,
+                    478,
+                    160
+                  ],
+                  "id": "terrain-7-label",
+                  "label": "CONSTRUCT AIRBASE (10 TURNS)",
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-7",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    476,
+                    155,
+                    478,
+                    157
+                  ],
+                  "id": "terrain-7-shortcut",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-7",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    140,
+                    161,
+                    491,
+                    181
+                  ],
+                  "enabled": true,
+                  "id": "terrain-8",
+                  "label": "CONSTRUCT SENSOR ARRAY (4 TURNS)",
+                  "measurement": "painted-control",
+                  "parent": "submenu",
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    152,
+                    165,
+                    479,
+                    180
+                  ],
+                  "id": "terrain-8-label",
+                  "label": "CONSTRUCT SENSOR ARRAY (4 TURNS)",
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-8",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    470,
+                    165,
+                    479,
+                    177
+                  ],
+                  "id": "terrain-8-shortcut",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-8",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    140,
+                    181,
+                    491,
+                    201
+                  ],
+                  "enabled": true,
+                  "id": "terrain-9",
+                  "label": "REMOVE FUNGUS (6 TURNS)",
+                  "measurement": "painted-control",
+                  "parent": "submenu",
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    152,
+                    185,
+                    479,
+                    200
+                  ],
+                  "id": "terrain-9-label",
+                  "label": "REMOVE FUNGUS (6 TURNS)",
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-9",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    472,
+                    185,
+                    479,
+                    197
+                  ],
+                  "id": "terrain-9-shortcut",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-9",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    140,
+                    201,
+                    491,
+                    221
+                  ],
+                  "enabled": true,
+                  "id": "terrain-10",
+                  "label": "PLANT FUNGUS (6 TURNS)",
+                  "measurement": "painted-control",
+                  "parent": "submenu",
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    152,
+                    205,
+                    478,
+                    220
+                  ],
+                  "id": "terrain-10-label",
+                  "label": "PLANT FUNGUS (6 TURNS)",
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-10",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    439,
+                    205,
+                    478,
+                    217
+                  ],
+                  "id": "terrain-10-shortcut",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-10",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    140,
+                    221,
+                    491,
+                    241
+                  ],
+                  "id": "terrain-11",
+                  "label": null,
+                  "measurement": "painted-control",
+                  "parent": "submenu",
+                  "role": "separator"
+                },
+                {
+                  "bounds": [
+                    140,
+                    241,
+                    491,
+                    261
+                  ],
+                  "enabled": true,
+                  "id": "terrain-12",
+                  "label": "CONSTRUCT CONDENSER (12 TURNS)",
+                  "measurement": "painted-control",
+                  "parent": "submenu",
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    152,
+                    245,
+                    479,
+                    260
+                  ],
+                  "id": "terrain-12-label",
+                  "label": "CONSTRUCT CONDENSER (12 TURNS)",
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-12",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    471,
+                    245,
+                    479,
+                    257
+                  ],
+                  "id": "terrain-12-shortcut",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-12",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    140,
+                    261,
+                    491,
+                    281
+                  ],
+                  "enabled": true,
+                  "id": "terrain-13",
+                  "label": "CONSTRUCT ECHELON MIRROR (12 TURNS)",
+                  "measurement": "painted-control",
+                  "parent": "submenu",
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    152,
+                    265,
+                    477,
+                    280
+                  ],
+                  "id": "terrain-13-label",
+                  "label": "CONSTRUCT ECHELON MIRROR (12 TURNS)",
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-13",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    430,
+                    265,
+                    477,
+                    277
+                  ],
+                  "id": "terrain-13-shortcut",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-13",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    140,
+                    281,
+                    491,
+                    301
+                  ],
+                  "enabled": true,
+                  "id": "terrain-14",
+                  "label": "CONSTRUCT THERMAL BOREHOLE (24 TURNS)",
+                  "measurement": "painted-control",
+                  "parent": "submenu",
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    152,
+                    285,
+                    477,
+                    300
+                  ],
+                  "id": "terrain-14-label",
+                  "label": "CONSTRUCT THERMAL BOREHOLE (24 TURNS)",
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-14",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    430,
+                    285,
+                    477,
+                    297
+                  ],
+                  "id": "terrain-14-shortcut",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-14",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    140,
+                    301,
+                    491,
+                    321
+                  ],
+                  "id": "terrain-15",
+                  "label": null,
+                  "measurement": "painted-control",
+                  "parent": "submenu",
+                  "role": "separator"
+                },
+                {
+                  "bounds": [
+                    140,
+                    321,
+                    491,
+                    341
+                  ],
+                  "enabled": true,
+                  "id": "terrain-16",
+                  "label": "DRILL TO AQUIFER (18 TURNS)",
+                  "measurement": "painted-control",
+                  "parent": "submenu",
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    152,
+                    325,
+                    479,
+                    340
+                  ],
+                  "id": "terrain-16-label",
+                  "label": "DRILL TO AQUIFER (18 TURNS)",
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-16",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    470,
+                    325,
+                    479,
+                    338
+                  ],
+                  "id": "terrain-16-shortcut",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-16",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    140,
+                    341,
+                    491,
+                    361
+                  ],
+                  "enabled": true,
+                  "id": "terrain-17",
+                  "label": "TERRAFORM UP (12 TURNS)",
+                  "measurement": "painted-control",
+                  "parent": "submenu",
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    151,
+                    345,
+                    479,
+                    360
+                  ],
+                  "id": "terrain-17-label",
+                  "label": "TERRAFORM UP (12 TURNS)",
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-17",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    476,
+                    345,
+                    479,
+                    360
+                  ],
+                  "id": "terrain-17-shortcut",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-17",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    140,
+                    361,
+                    491,
+                    381
+                  ],
+                  "enabled": true,
+                  "id": "terrain-18",
+                  "label": "TERRAFORM DOWN (12 TURNS)",
+                  "measurement": "painted-control",
+                  "parent": "submenu",
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    151,
+                    365,
+                    479,
+                    380
+                  ],
+                  "id": "terrain-18-label",
+                  "label": "TERRAFORM DOWN (12 TURNS)",
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-18",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    476,
+                    365,
+                    479,
+                    380
+                  ],
+                  "id": "terrain-18-shortcut",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-18",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    140,
+                    381,
+                    491,
+                    401
+                  ],
+                  "enabled": true,
+                  "id": "terrain-19",
+                  "label": "TERRAFORM LEVEL (8 TURNS)",
+                  "measurement": "painted-control",
+                  "parent": "submenu",
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    151,
+                    385,
+                    480,
+                    400
+                  ],
+                  "id": "terrain-19-label",
+                  "label": "TERRAFORM LEVEL (8 TURNS)",
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-19",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    472,
+                    397,
+                    480,
+                    399
+                  ],
+                  "id": "terrain-19-shortcut",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-19",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    140,
+                    401,
+                    491,
+                    421
+                  ],
+                  "id": "terrain-20",
+                  "label": null,
+                  "measurement": "painted-control",
+                  "parent": "submenu",
+                  "role": "separator"
+                },
+                {
+                  "bounds": [
+                    140,
+                    421,
+                    491,
+                    441
+                  ],
+                  "enabled": true,
+                  "id": "terrain-21",
+                  "label": "FARM+SOLARTROAD",
+                  "measurement": "painted-control",
+                  "parent": "submenu",
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    152,
+                    425,
+                    476,
+                    437
+                  ],
+                  "id": "terrain-21-label",
+                  "label": "FARM+SOLARTROAD",
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-21",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    397,
+                    425,
+                    476,
+                    437
+                  ],
+                  "id": "terrain-21-shortcut",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-21",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    140,
+                    441,
+                    491,
+                    461
+                  ],
+                  "enabled": true,
+                  "id": "terrain-22",
+                  "label": "FARM+MINE+ROAD",
+                  "measurement": "painted-control",
+                  "parent": "submenu",
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    152,
+                    445,
+                    476,
+                    457
+                  ],
+                  "id": "terrain-22-label",
+                  "label": "FARM+MINE+ROAD",
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-22",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    395,
+                    445,
+                    476,
+                    457
+                  ],
+                  "id": "terrain-22-shortcut",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-22",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    140,
+                    461,
+                    491,
+                    481
+                  ],
+                  "id": "terrain-23",
+                  "label": null,
+                  "measurement": "painted-control",
+                  "parent": "submenu",
+                  "role": "separator"
+                },
+                {
+                  "bounds": [
+                    140,
+                    481,
+                    491,
+                    501
+                  ],
+                  "enabled": true,
+                  "id": "terrain-24",
+                  "label": "CONSTRUCT ROAD TO",
+                  "measurement": "painted-control",
+                  "parent": "submenu",
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    152,
+                    485,
+                    479,
+                    497
+                  ],
+                  "id": "terrain-24-label",
+                  "label": "CONSTRUCT ROAD TO",
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-24",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    438,
+                    485,
+                    479,
+                    497
+                  ],
+                  "id": "terrain-24-shortcut",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-24",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    140,
+                    501,
+                    491,
+                    521
+                  ],
+                  "id": "terrain-25",
+                  "label": null,
+                  "measurement": "painted-control",
+                  "parent": "submenu",
+                  "role": "separator"
+                },
+                {
+                  "bounds": [
+                    140,
+                    521,
+                    491,
+                    541
+                  ],
+                  "enabled": true,
+                  "id": "terrain-26",
+                  "label": "AUTOMATIC ROADS",
+                  "measurement": "painted-control",
+                  "parent": "submenu",
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    151,
+                    525,
+                    477,
+                    537
+                  ],
+                  "id": "terrain-26-label",
+                  "label": "AUTOMATIC ROADS",
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-26",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    397,
+                    525,
+                    477,
+                    537
+                  ],
+                  "id": "terrain-26-shortcut",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-26",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    140,
+                    541,
+                    491,
+                    561
+                  ],
+                  "enabled": true,
+                  "id": "terrain-27",
+                  "label": "AUTOMATIC SENSORS",
+                  "measurement": "painted-control",
+                  "parent": "submenu",
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    151,
+                    545,
+                    476,
+                    557
+                  ],
+                  "id": "terrain-27-label",
+                  "label": "AUTOMATIC SENSORS",
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-27",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    396,
+                    545,
+                    476,
+                    557
+                  ],
+                  "id": "terrain-27-shortcut",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-27",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    140,
+                    561,
+                    491,
+                    581
+                  ],
+                  "enabled": true,
+                  "id": "terrain-28",
+                  "label": "AUTOMATIC FUNGUS REMOVAL",
+                  "measurement": "painted-control",
+                  "parent": "submenu",
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    151,
+                    565,
+                    476,
+                    580
+                  ],
+                  "id": "terrain-28-label",
+                  "label": "AUTOMATIC FUNGUS REMOVAL",
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-28",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    398,
+                    565,
+                    476,
+                    577
+                  ],
+                  "id": "terrain-28-shortcut",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-28",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    140,
+                    581,
+                    491,
+                    601
+                  ],
+                  "enabled": true,
+                  "id": "terrain-29",
+                  "label": "AUTOIMPROVE HOME BASE",
+                  "measurement": "painted-control",
+                  "parent": "submenu",
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    151,
+                    585,
+                    477,
+                    600
+                  ],
+                  "id": "terrain-29-label",
+                  "label": "AUTOIMPROVE HOME BASE",
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-29",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    397,
+                    585,
+                    477,
+                    597
+                  ],
+                  "id": "terrain-29-shortcut",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-29",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    140,
+                    601,
+                    491,
+                    621
+                  ],
+                  "enabled": true,
+                  "id": "terrain-30",
+                  "label": "FULLY AUTOMATE FORMER",
+                  "measurement": "painted-control",
+                  "parent": "submenu",
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    152,
+                    605,
+                    478,
+                    620
+                  ],
+                  "id": "terrain-30-label",
+                  "label": "FULLY AUTOMATE FORMER",
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-30",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    430,
+                    605,
+                    478,
+                    617
+                  ],
+                  "id": "terrain-30-shortcut",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "terrain-30",
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 1,
+            "native_turn": 541,
+            "target_tile": {
+              "items": 537953282,
+              "tile_xy": [
+                23,
+                67
+              ]
+            }
+          },
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                21,
+                67
+              ],
+              "top_left_tile_xy": [
+                10,
+                54
+              ],
+              "zoom_factor": 0
+            },
+            "former": {
+              "active_selection": false,
+              "damage": 0,
+              "design_id": 67,
+              "home_base_slot": 0,
+              "movement_spent": 6,
+              "native_slot": 81,
+              "order": 7,
+              "owner_slot": 1,
+              "tile_xy": [
+                23,
+                67
+              ],
+              "work": 2
+            },
+            "id": "issued",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2641",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    11,
+                    531,
+                    117,
+                    545
+                  ],
+                  "id": "menu",
+                  "label": "Menu",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    44,
+                    533,
+                    84,
+                    543
+                  ],
+                  "id": "menu-label",
+                  "label": "MENU",
+                  "measurement": "glyph-pixels",
+                  "parent": "menu",
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 0,
+            "native_turn": 541,
+            "target_tile": {
+              "items": 537953282,
+              "tile_xy": [
+                23,
+                67
+              ]
+            }
+          },
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                21,
+                67
+              ],
+              "top_left_tile_xy": [
+                10,
+                54
+              ],
+              "zoom_factor": 0
+            },
+            "former": {
+              "active_selection": false,
+              "damage": 0,
+              "design_id": 67,
+              "home_base_slot": 0,
+              "movement_spent": 6,
+              "native_slot": 80,
+              "order": 7,
+              "owner_slot": 1,
+              "tile_xy": [
+                23,
+                67
+              ],
+              "work": 4
+            },
+            "id": "MY2642",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2642",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    11,
+                    531,
+                    117,
+                    545
+                  ],
+                  "id": "menu",
+                  "label": "Menu",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    44,
+                    533,
+                    84,
+                    543
+                  ],
+                  "id": "menu-label",
+                  "label": "MENU",
+                  "measurement": "glyph-pixels",
+                  "parent": "menu",
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 0,
+            "native_turn": 542,
+            "target_tile": {
+              "items": 537953282,
+              "tile_xy": [
+                23,
+                67
+              ]
+            }
+          },
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                21,
+                67
+              ],
+              "top_left_tile_xy": [
+                10,
+                54
+              ],
+              "zoom_factor": 0
+            },
+            "former": {
+              "active_selection": false,
+              "damage": 0,
+              "design_id": 67,
+              "home_base_slot": 0,
+              "movement_spent": 6,
+              "native_slot": 80,
+              "order": 7,
+              "owner_slot": 1,
+              "tile_xy": [
+                23,
+                67
+              ],
+              "work": 6
+            },
+            "id": "MY2643",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2643",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    11,
+                    531,
+                    117,
+                    545
+                  ],
+                  "id": "menu",
+                  "label": "Menu",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    44,
+                    533,
+                    84,
+                    543
+                  ],
+                  "id": "menu-label",
+                  "label": "MENU",
+                  "measurement": "glyph-pixels",
+                  "parent": "menu",
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 0,
+            "native_turn": 543,
+            "target_tile": {
+              "items": 537953282,
+              "tile_xy": [
+                23,
+                67
+              ]
+            }
+          },
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                21,
+                67
+              ],
+              "top_left_tile_xy": [
+                10,
+                54
+              ],
+              "zoom_factor": 0
+            },
+            "former": {
+              "active_selection": false,
+              "damage": 0,
+              "design_id": 67,
+              "home_base_slot": 0,
+              "movement_spent": 6,
+              "native_slot": 80,
+              "order": 0,
+              "owner_slot": 1,
+              "tile_xy": [
+                23,
+                67
+              ],
+              "work": 0
+            },
+            "id": "MY2644",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    890,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2644",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    11,
+                    531,
+                    117,
+                    545
+                  ],
+                  "id": "menu",
+                  "label": "Menu",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    44,
+                    533,
+                    84,
+                    543
+                  ],
+                  "id": "menu-label",
+                  "label": "MENU",
+                  "measurement": "glyph-pixels",
+                  "parent": "menu",
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 0,
+            "native_turn": 544,
+            "target_tile": {
+              "items": 537953346,
+              "tile_xy": [
+                23,
+                67
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "9c76c05c8fad412b3528bbf13b65da441e2ae65d2985d1b3bcbc13df70f155eb",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "game.ai_late_rover_solar.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "name": "smacx-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2",
+    "primary_seal": {
+      "name": "post-retirement-follow-on-550.private.json",
+      "sha256": "da09364be28da0a337b9cf1bfbd2fb0d112b4e5f2bfeee4ffa7f42968110d4f2"
+    },
+    "replay_source": {
+      "byte_count": 231464,
+      "name": "TRACE540.SAV",
+      "native_turn": 541,
+      "receipt_sha256": "3a3a2180f8aa6fc877a6193b831a72f77b9d572d5c578de32265ccb6195f333f",
+      "sha256": "3b9d4488daac6244a92255dd0378ecdb99aef2e57b4c42f0118b0e4ea548dcf0"
+    }
+  },
+  "repeat": 2,
+  "suite_sha256": "14daf09457d19aa13c1bd2c4059018d4ce4e1a572abb081310205b5a0b616aa1",
+  "version": 1
+}
