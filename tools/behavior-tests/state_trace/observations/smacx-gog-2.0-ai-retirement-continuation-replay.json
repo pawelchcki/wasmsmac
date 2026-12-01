@@ -1,0 +1,791 @@
+{
+  "captured_at": "2026-12-01T09:45:55.468448+00:00",
+  "observations": [
+    {
+      "case_sha256": "54f8348864d24bdac49286984f5d98a083f300b5d4eeb1899245ad587d20d2f6",
+      "id": "citizen-gaian-farm-my2591-retirement-wait-one-more-turn",
+      "output": {
+        "highest_close": {
+          "click_viewport_point": [
+            776,
+            648
+          ],
+          "control": "highest-close"
+        },
+        "size": [
+          1024,
+          768
+        ],
+        "space": "viewport-pixels-top-left",
+        "trace": [
+          {
+            "action": {
+              "click_viewport_point": [
+                512,
+                671
+              ],
+              "control": "replay-close"
+            },
+            "context": {
+              "alive_mask": 135,
+              "base_count": 30,
+              "human_mask": 2,
+              "modal_flag": 1,
+              "turn": 500
+            },
+            "id": "replay-final",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    469,
+                    93,
+                    554,
+                    106
+                  ],
+                  "id": "title",
+                  "label": "REPLAY: 2599",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    112,
+                    84,
+                    912,
+                    684
+                  ],
+                  "id": "replay-frame",
+                  "label": "Replay frame",
+                  "measurement": "painted-frame",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    260,
+                    139,
+                    752,
+                    600
+                  ],
+                  "id": "map",
+                  "label": "Historical map colors",
+                  "measurement": "measured-color-pixels",
+                  "parent": null,
+                  "role": "graphic"
+                },
+                {
+                  "bounds": [
+                    115,
+                    661,
+                    909,
+                    681
+                  ],
+                  "id": "replay-close",
+                  "label": "CLOSE",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    493,
+                    666,
+                    531,
+                    676
+                  ],
+                  "id": "replay-close-label",
+                  "label": "CLOSE",
+                  "measurement": "glyph-pixels",
+                  "parent": "replay-close",
+                  "role": "text"
+                }
+              ]
+            },
+            "settled_world": "unknown base population"
+          },
+          {
+            "action": {
+              "click_viewport_point": [
+                350,
+                452
+              ],
+              "control": "wait"
+            },
+            "id": "game-over",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    447,
+                    266,
+                    574,
+                    278
+                  ],
+                  "id": "title",
+                  "label": "GAME OVER, MAN!",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    390,
+                    293,
+                    805,
+                    308
+                  ],
+                  "id": "message",
+                  "label": "SO THIS GAME IS, LIKE, OVER. NO FURTHER SCORE WILL BE ENTERED.",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    178,
+                    287,
+                    378,
+                    406
+                  ],
+                  "id": "illustration",
+                  "label": "Game Over illustration",
+                  "measurement": "measured-color-pixels",
+                  "parent": null,
+                  "role": "graphic"
+                },
+                {
+                  "bounds": [
+                    186,
+                    446,
+                    490,
+                    461
+                  ],
+                  "id": "wait-label",
+                  "label": "WAIT, LEMME JUST PLAY A COUPLE MORE TURNS...",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    183,
+                    420,
+                    838,
+                    440
+                  ],
+                  "id": "good",
+                  "label": "GOOD!",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    187,
+                    424,
+                    396,
+                    439
+                  ],
+                  "id": "good-label",
+                  "label": "GOOD!",
+                  "measurement": "glyph-pixels",
+                  "parent": "good",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    183,
+                    442,
+                    838,
+                    462
+                  ],
+                  "id": "wait",
+                  "label": "WAIT,",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    183,
+                    472,
+                    838,
+                    492
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    501,
+                    476,
+                    520,
+                    488
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 1,
+            "native_turn": 500,
+            "selected": "good"
+          },
+          {
+            "action": {
+              "click_viewport_point": [
+                511,
+                482
+              ],
+              "control": "ok"
+            },
+            "id": "wait-selected",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    447,
+                    266,
+                    574,
+                    278
+                  ],
+                  "id": "title",
+                  "label": "GAME OVER, MAN!",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    390,
+                    293,
+                    805,
+                    308
+                  ],
+                  "id": "message",
+                  "label": "SO THIS GAME IS, LIKE, OVER. NO FURTHER SCORE WILL BE ENTERED.",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    178,
+                    287,
+                    378,
+                    406
+                  ],
+                  "id": "illustration",
+                  "label": "Game Over illustration",
+                  "measurement": "measured-color-pixels",
+                  "parent": null,
+                  "role": "graphic"
+                },
+                {
+                  "bounds": [
+                    186,
+                    446,
+                    490,
+                    461
+                  ],
+                  "id": "wait-label",
+                  "label": "WAIT, LEMME JUST PLAY A COUPLE MORE TURNS...",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    183,
+                    420,
+                    838,
+                    440
+                  ],
+                  "id": "good",
+                  "label": "GOOD!",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    187,
+                    424,
+                    396,
+                    439
+                  ],
+                  "id": "good-label",
+                  "label": "GOOD!",
+                  "measurement": "glyph-pixels",
+                  "parent": "good",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    183,
+                    442,
+                    838,
+                    462
+                  ],
+                  "id": "wait",
+                  "label": "WAIT,",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    183,
+                    472,
+                    838,
+                    492
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    501,
+                    476,
+                    520,
+                    488
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 1,
+            "native_turn": 500,
+            "selected": "wait"
+          },
+          {
+            "base_count": 30,
+            "factions": [
+              {
+                "alive": true,
+                "faction_filename": "GAIANS",
+                "id": 1,
+                "is_human": true
+              },
+              {
+                "alive": true,
+                "faction_filename": "HIVE",
+                "id": 2,
+                "is_human": false
+              },
+              {
+                "alive": false,
+                "faction_filename": "UNIV",
+                "id": 3,
+                "is_human": false
+              },
+              {
+                "alive": false,
+                "faction_filename": "MORGAN",
+                "id": 4,
+                "is_human": false
+              },
+              {
+                "alive": false,
+                "faction_filename": "SPARTANS",
+                "id": 5,
+                "is_human": false
+              },
+              {
+                "alive": false,
+                "faction_filename": "BELIEVE",
+                "id": 6,
+                "is_human": false
+              },
+              {
+                "alive": true,
+                "faction_filename": "PEACE",
+                "id": 7,
+                "is_human": false
+              }
+            ],
+            "gaian_cities": [
+              {
+                "native_slot": 0,
+                "owner_slot": 1,
+                "population": 7,
+                "tile_xy": [
+                  19,
+                  67
+                ]
+              },
+              {
+                "native_slot": 7,
+                "owner_slot": 1,
+                "population": 7,
+                "tile_xy": [
+                  13,
+                  67
+                ]
+              }
+            ],
+            "id": "resumed-MY2600",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    890,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2600",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "matches_terminal_world_except_modal": true,
+            "modal": 0,
+            "native_turn": 500
+          },
+          {
+            "base_count": 30,
+            "factions": [
+              {
+                "alive": true,
+                "faction_filename": "GAIANS",
+                "id": 1,
+                "is_human": true
+              },
+              {
+                "alive": true,
+                "faction_filename": "HIVE",
+                "id": 2,
+                "is_human": false
+              },
+              {
+                "alive": false,
+                "faction_filename": "UNIV",
+                "id": 3,
+                "is_human": false
+              },
+              {
+                "alive": false,
+                "faction_filename": "MORGAN",
+                "id": 4,
+                "is_human": false
+              },
+              {
+                "alive": false,
+                "faction_filename": "SPARTANS",
+                "id": 5,
+                "is_human": false
+              },
+              {
+                "alive": false,
+                "faction_filename": "BELIEVE",
+                "id": 6,
+                "is_human": false
+              },
+              {
+                "alive": true,
+                "faction_filename": "PEACE",
+                "id": 7,
+                "is_human": false
+              }
+            ],
+            "gaian_cities": [
+              {
+                "native_slot": 0,
+                "owner_slot": 1,
+                "population": 7,
+                "tile_xy": [
+                  19,
+                  67
+                ]
+              },
+              {
+                "native_slot": 7,
+                "owner_slot": 1,
+                "population": 7,
+                "tile_xy": [
+                  13,
+                  67
+                ]
+              }
+            ],
+            "id": "MY2601",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2601",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal": 0,
+            "native_turn": 501
+          },
+          {
+            "base_count": 30,
+            "factions": [
+              {
+                "alive": true,
+                "faction_filename": "GAIANS",
+                "id": 1,
+                "is_human": true
+              },
+              {
+                "alive": true,
+                "faction_filename": "HIVE",
+                "id": 2,
+                "is_human": false
+              },
+              {
+                "alive": false,
+                "faction_filename": "UNIV",
+                "id": 3,
+                "is_human": false
+              },
+              {
+                "alive": false,
+                "faction_filename": "MORGAN",
+                "id": 4,
+                "is_human": false
+              },
+              {
+                "alive": false,
+                "faction_filename": "SPARTANS",
+                "id": 5,
+                "is_human": false
+              },
+              {
+                "alive": false,
+                "faction_filename": "BELIEVE",
+                "id": 6,
+                "is_human": false
+              },
+              {
+                "alive": true,
+                "faction_filename": "PEACE",
+                "id": 7,
+                "is_human": false
+              }
+            ],
+            "gaian_cities": [
+              {
+                "native_slot": 0,
+                "owner_slot": 1,
+                "population": 7,
+                "tile_xy": [
+                  19,
+                  67
+                ]
+              },
+              {
+                "native_slot": 7,
+                "owner_slot": 1,
+                "population": 7,
+                "tile_xy": [
+                  13,
+                  67
+                ]
+              }
+            ],
+            "id": "save-T500",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    495,
+                    164,
+                    528,
+                    175
+                  ],
+                  "id": "save-title",
+                  "label": "SAVE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    362,
+                    476,
+                    662,
+                    496
+                  ],
+                  "id": "filename-field",
+                  "label": "Filename",
+                  "measurement": "painted-frame",
+                  "parent": null,
+                  "role": "textbox"
+                },
+                {
+                  "bounds": [
+                    379,
+                    482,
+                    465,
+                    491
+                  ],
+                  "id": "filename",
+                  "label": "TRACE500.SAV",
+                  "measurement": "glyph-pixels",
+                  "parent": "filename-field",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    364,
+                    502,
+                    510,
+                    522
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    427,
+                    508,
+                    446,
+                    518
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    513,
+                    502,
+                    660,
+                    522
+                  ],
+                  "id": "cancel",
+                  "label": "CANCEL",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    558,
+                    508,
+                    613,
+                    518
+                  ],
+                  "id": "cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cancel",
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 0,
+            "native_turn": 501,
+            "native_world_preserved": true,
+            "save": {
+              "completed_turns": 500,
+              "name": "TRACE500.SAV",
+              "native_turn": 501,
+              "year": 2601
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "d683f46472952e848f53d48db55a881f4d61b63a90b7a16d3129791d3e9193df",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "game.ai_retirement_continuation_replay.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "name": "smacx-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2",
+    "replay_source": {
+      "byte_count": 228684,
+      "name": "TRACE490.SAV",
+      "native_turn": 491,
+      "receipt_sha256": "a75c99faf30b7ff7105d16e629af9825f9a692fa8249ada3a4f8a8c6510dad14",
+      "sha256": "9d3ab0938c1c1eff65ee55ca3bcb175907a284dd442ec8a462a8236e3097004e"
+    },
+    "retirement_reference_sha256": "43982b8b28627c8b90ed7709f66d094acabb6721bd027213a64e3a08c059d8fb"
+  },
+  "repeat": 2,
+  "suite_sha256": "ac4754109b021825eed04ae03e638c9dfaf61343539f1999def510843a04ea95",
+  "version": 1
+}
