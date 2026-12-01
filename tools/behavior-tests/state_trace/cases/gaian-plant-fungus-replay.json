@@ -1,0 +1,196 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "citizen-gaian-farm-my2891-my2897-plant-fungus",
+      "algorithm": "game.gaian_plant_fungus_replay.v1",
+      "input": {
+        "save": {
+          "name": "TRACE790.SAV",
+          "sha256": "febaffe1d18e70de2ac6aeaf4fc06823a2905d4b12aaa0f07a6997e1f8b9a72e",
+          "byte_count": 237500,
+          "receipt_sha256": "41f9bcc39be8c342f950476b0dccaff16b39700672964ae693495bf5ccd7421b",
+          "native_turn": 791
+        },
+        "campaign": {
+          "session_sha256": "9640403d1475ff82f1a76a35454953b23857ed83894a7e723ea33addc8c48090",
+          "source_sha256": "e372999aa1c884b152d8918722c6567108bc5b4ae923ac2bc6aec5107b2e662f",
+          "map_sha256": "8019d86073c0bc370b110dc19524c8a567a47d628ab4f734c08d5d70e60f1c29",
+          "seed": 1,
+          "width": 40,
+          "height": 80,
+          "viewport": [
+            1024,
+            768
+          ]
+        },
+        "years": [
+          2891,
+          2892,
+          2893,
+          2894,
+          2895,
+          2896,
+          2897
+        ],
+        "end_turn_click": [
+          890,
+          584
+        ],
+        "primary_seals": {
+          "790": {
+            "name": "manifest-790.private.json",
+            "sha256": "d2dfe19fc1d08b2cebbaee10574121b613972364968cd4b915b5eccade689c45"
+          },
+          "800": {
+            "name": "manifest-800.private.json",
+            "sha256": "d530430f557b8c6b997b9891e7b257d52be8dbe5c905d33fa6331d69f41e8ce6"
+          }
+        },
+        "world_sources": {
+          "MY2891": {
+            "name": "my2891.private.json",
+            "sha256": "0f009d807242c6e6c84073c4c707e56ba3ff42277728533140ea5ff8103f0aee"
+          },
+          "MY2892": {
+            "name": "my2892.private.json",
+            "sha256": "1de2cb4c4c19d0a55409764a06aeb5cb733f65961095c7627de3be2752d7e6e7"
+          },
+          "MY2893": {
+            "name": "my2893.private.json",
+            "sha256": "c1f1f308e4898a1894f358aeb48820393095d8c0829b7fe68394db0518c6e34d"
+          },
+          "MY2894": {
+            "name": "my2894.private.json",
+            "sha256": "5f015a3c4ad2dfbcf55d3578b61edd71941f73d558ca67c3fcb9fb88428d9ca0"
+          },
+          "MY2895": {
+            "name": "my2895.private.json",
+            "sha256": "9bf1a59de95f4f9e929033e40c7879192f5e7e54969ca61c62d6e40bc74611cf"
+          },
+          "MY2896": {
+            "name": "my2896.private.json",
+            "sha256": "ecf7b2ae2f020d0d2876c25ca820c140de839f302272de4d7bb98dd5672f26ab"
+          },
+          "MY2897": {
+            "name": "my2897.private.json",
+            "sha256": "ff4e68bf32cbe01e6a988d809f85a3fa0d4a8d74dfe348a93c7d9d0f80094694"
+          }
+        },
+        "route_tiles": [
+          [
+            0,
+            38
+          ],
+          [
+            0,
+            36
+          ],
+          [
+            0,
+            34
+          ],
+          [
+            0,
+            32
+          ]
+        ],
+        "city": {
+          "native_slot": 44,
+          "owner_slot": 1,
+          "tile_xy": [
+            0,
+            38
+          ],
+          "name": "Children of Earth"
+        },
+        "design": {
+          "prototype_id": 70,
+          "name": "Fungicidal Fusion Formers"
+        },
+        "direct_sources": {
+          "active": {
+            "world": {
+              "name": "campaign-my2891-fungicide-plant-actor-confirmed.private.json",
+              "sha256": "f8bb921df295f21d849259327ffeb05929fda6f7b3c927f6b45dac0a0701d1e8"
+            },
+            "native": {
+              "name": "campaign-my2891-fungicide-plant-actor-confirmed.fungicide-native.private.json",
+              "sha256": "2b72928d1258760b9f2eacbfbab1070e81b24af72d61572ecd7dc0eb0fab8785"
+            }
+          },
+          "north-1": {
+            "world": {
+              "name": "campaign-my2891-fungicide-plant-first-north.private.json",
+              "sha256": "7b36cac4a7f147a6aa7d97a1d3b65c6dc72ec4e4d31db5eac32b3f9a7c7fb7a1"
+            },
+            "native": {
+              "name": "campaign-my2891-fungicide-plant-first-north.fungicide-native.private.json",
+              "sha256": "1544de04cc029dfc3dc3218e3d435dd56f3c4ffe1ae20dde05f6f253a375d180"
+            }
+          },
+          "north-2": {
+            "world": {
+              "name": "campaign-my2891-fungicide-plant-second-north.private.json",
+              "sha256": "55d8b18b642819af126bf0b3b3b115dea79e2c2d04b72387acc3c1f387222813"
+            },
+            "native": {
+              "name": "campaign-my2891-fungicide-plant-second-north.fungicide-native.private.json",
+              "sha256": "63d2eb721ccda52091f5dc0d1c95aef03d63a46ecd4cd96e406a3f6f43f33341"
+            }
+          },
+          "MY2892": {
+            "world": {
+              "name": "campaign-my2892-fungicide-plant-before-third-step.private.json",
+              "sha256": "2d41f586a6a0fb73f09ba3fdf03b9fccf983b843165a4941dffb09bd60327ad2"
+            },
+            "native": {
+              "name": "campaign-my2892-fungicide-plant-before-third-step.fungicide-native.private.json",
+              "sha256": "e8cb74a2a775a8d3b1884e94de5f0f5b3ebcf1121324a58cd1a60a34f1d4ddef"
+            }
+          },
+          "site": {
+            "world": {
+              "name": "campaign-my2892-fungicide-plant-site-arrival.private.json",
+              "sha256": "78bbb8d036e8216c6e3d71a07b70f8add48872336b18c015908add15d9112a27"
+            },
+            "native": {
+              "name": "campaign-my2892-fungicide-plant-site-arrival.fungicide-native.private.json",
+              "sha256": "84b87d7e578202fa8505696b23f3f7855097177afa0e956dd594bf338f76d691"
+            }
+          },
+          "assigned": {
+            "world": {
+              "name": "campaign-my2892-fungicide-plant-replacement-committed.private.json",
+              "sha256": "40ceed953ae6101fbbb47e4d940827e6a9be61a95d26bba656f2c38547a8cad7"
+            },
+            "native": {
+              "name": "campaign-my2892-fungicide-plant-replacement-committed.fungicide-native.private.json",
+              "sha256": "bbc1638b753dac7325fa8bc7ba5bf46cc673c3b9b7ffe8ba784de520a4ce2c81"
+            }
+          },
+          "MY2893": {
+            "world": {
+              "name": "campaign-my2893-fungicide-plant-first-upkeep.private.json",
+              "sha256": "f6ed372bdb2ff9565254a1151af32a6ea6d286da457f99a44eed70b777cdae88"
+            },
+            "native": {
+              "name": "campaign-my2893-fungicide-plant-first-upkeep.fungicide-native.private.json",
+              "sha256": "69cf920ab9b81e5781be472d4bfe801cc7a06fe589cd0ae07dd2a89ca5153ac1"
+            }
+          },
+          "MY2897": {
+            "world": {
+              "name": "campaign-my2897-fungicide-plant-completed.private.json",
+              "sha256": "8a6583549f5cb1fe7bfd7792dce39813b8f622f22a5caad259663a55e7b214e3"
+            },
+            "native": {
+              "name": "campaign-my2897-fungicide-plant-completed.fungicide-native.private.json",
+              "sha256": "d61c7f67c29a353afb7ad635b6e5b274074a309a9fd56e0c49f1685cd2aed467"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
