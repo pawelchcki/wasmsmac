@@ -5522,6 +5522,12 @@ choice, and the next ordinary map at MY2827. They retain the same
 native market fields while later original actor and treasury counts vary.
 [Fresh economic deadline replays](state_trace/alien-crossfire-economic-deadline-trace720.md)
 
+Two fresh Turn 720 climate runs show Children of Earth's stored intake
+returning from nine to three by the first native MY2826 research notice.
+Resplendent Oak's intake and all city sites hold. The stored city intakes
+and actual chooser actions are retained across the nine checkpoints.
+[Fresh Heat Wave expiry replays](state_trace/children-of-earth-heat-wave-expiry-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
