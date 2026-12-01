@@ -81,6 +81,13 @@ class Trace950HiveEnergyGridTests(unittest.TestCase):
                             row.get('viewport_size') == [1024, 768] for row in index))
         self.assertTrue(any(row['checkpoint'] == 'MY3055' and row.get('point') == [32, 20] and
                             row['space'] == 'original-map-tile' for row in index))
+        clicks = [row for row in index if row['pointer'].endswith('/pointer_input/click_viewport_point')]
+        self.assertEqual(len(clicks), 10)
+        self.assertEqual({row['checkpoint']: row['point'] for row in clicks}, {
+            stage['id']: stage['pointer_input']['click_viewport_point']
+            for stage in self.points.values() if 'pointer_input' in stage
+        })
+        self.assertEqual({row['space'] for row in clicks}, {'viewport-pixels-top-left'})
 
     def test_changed_installation_order_or_site_fails(self):
         for phase, change in (

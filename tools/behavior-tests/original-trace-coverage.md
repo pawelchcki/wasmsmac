@@ -5916,6 +5916,14 @@ Labs and nine at 60 percent. An ordinary turn advances native research
 from 144 to 153 on the same target. The trace preserves 29 real clicks.
 [Fresh research allocation](state_trace/t940-labs-allocation-contract.md)
 
+Two fresh Turn 950 originals follow the Hive's Planetary Energy
+Grid at Sparta Command from one stored mineral through its original
+completion notice in MY3055. The native registry already identifies
+Sparta Command while the original queue still shows the Grid. The
+following notice and settled map show Pressure Dome with 52 minerals.
+The trace keeps all six original Hive notices and ten physical clicks.
+[Fresh Hive Planetary Energy Grid](state_trace/t950-hive-energy-grid-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
