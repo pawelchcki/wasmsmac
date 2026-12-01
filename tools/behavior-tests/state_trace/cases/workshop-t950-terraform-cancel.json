@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "name": "Original TRACE950 Military Command Nexus clears a Soil Enricher order",
+  "cases": [
+    {
+      "id": "workshop-t950-terraform-cancel",
+      "algorithm": "reference.workshop_t950_terraform_cancel.v1",
+      "input": {
+        "soil_case": "workshop-t950-soil-enricher",
+        "soil_archive_sha256": "8598d6335f9233488afd5f3635d619b5a50d67d88b8dd3028cd16a2f1945fe9d",
+        "source_save_sha256": "879d7f17f67ae7686927d1f557009d742452b223907b0223713cbc2fcb9319f4",
+        "shared_field_checkpoints": 9,
+        "work_tile": [5, 37],
+        "starting_native_turn": 956,
+        "ending_native_turn": 957,
+        "cancelled_order_code": 5
+      }
+    }
+  ]
+}
