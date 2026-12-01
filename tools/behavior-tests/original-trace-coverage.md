@@ -6294,6 +6294,14 @@ nutrient and Psych changes, and later restored workforce count. The
 Dome queue and zero mineral surplus persist on the same original year.
 [Original Dome workforce relocation](state_trace/workshop-t1070-dome-workforce-contract.md)
 
+Two fresh originals independently move the protected OAK080 Shard Rover
+from Oak to Children of Earth and use the enabled Set Home Base action.
+The original keeps native movement spent at six and moves the Rover
+from Oak’s support list to the other city. Mineral surplus is unchanged
+at the command boundary. The later city screens show Children of Earth
+at minus one and Oak at two, with the original support rosters attached.
+[Original Shard Rover home-base transfer](state_trace/oak-shard-rover-rehome.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

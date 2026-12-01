@@ -29,6 +29,8 @@ class OakShardRoverHomeTests(unittest.TestCase):
         }
 
     def test_exact_read_only_source_and_native_repeat(self):
+        self.assertEqual(sha256(OBSERVATION.read_bytes()).hexdigest(),
+                         'ef224093163cfa460337516f649fa908a6f2b91006eeb9d4b6e0362151b6f3a8')
         source = self.trace['provenance']
         self.assertEqual(self.trace['repeat'],2)
         self.assertEqual(source['prior_batch_observation_sha256'],sha256(PREDECESSOR.read_bytes()).hexdigest())
@@ -101,3 +103,22 @@ class OakShardRoverHomeTests(unittest.TestCase):
                             row.get('actor',{}).get('prototype_name')=='Shard Rover' for row in records))
         self.assertTrue(any(row['checkpoint']=='live-16' and row.get('bounds')==[140,221,418,241] and
                             row.get('viewport_size')==[1024,768] for row in records))
+        by_pointer = {r['pointer']: r for r in records}
+        clicks = [r for r in records if r['kind'] == 'point' and r['pointer'].startswith('/actual_inputs/')]
+        self.assertEqual(len(clicks), 17)
+        sites = [r for r in clicks if 'target_tile_pointer' in r]
+        self.assertEqual([by_pointer[r['target_tile_pointer']]['point'] for r in sites],
+                         [[4, 38], [0, 38], [0, 38], [0, 38]])
+        controls = [r for r in clicks if 'control_pointer' in r]
+        self.assertEqual(len(controls), 12)
+        for entry in controls:
+            control = by_pointer[entry['control_pointer']]
+            self.assertEqual(entry['viewport_sha256'], control['viewport_sha256'])
+            self.assertTrue(contains(control['bounds'], entry['point']))
+        icon, = [r for r in clicks if 'control_pointer' not in r and 'target_tile_pointer' not in r]
+        self.assertEqual((icon['checkpoint'], icon['point']), ('live-12', [236, 263]))
+        next_city, = [r for r in controls if r['checkpoint'] == 'live-18']
+        self.assertEqual(by_pointer[next_city['control_pointer']]['bounds'], [737, 585, 755, 618])
+        support = [r for r in records if '/support/' in r['pointer']]
+        self.assertEqual(len(support), 40)
+        self.assertEqual([r['original_mineral_fields']['mineral_surplus'] for r in support[-6:]], [0, 1, -1, 1, -1, 2])

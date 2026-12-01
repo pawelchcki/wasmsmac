@@ -847,9 +847,19 @@ def oak_campaign_event_locations(document, metadata):
                           'prototype_name': unit['prototype_name']})
 
 
-def rover_workshop_campaign_locations(document, metadata, viewport):
-    if 'route_tile_occupants' not in document:
+def rover_campaign_locations(document, metadata, viewport, kinds):
+    rehome = 'support_paint' in document
+    if not rehome and 'route_tile_occupants' not in document:
         return
+    if rehome and 'rectangle' in kinds:
+        menu_index, menu = next((i, action) for i, action in enumerate(document['actual_inputs'])
+                                if action['stage'] == 'live-06')
+        yield dict(metadata, checkpoint=menu['stage'], viewport_size=viewport, viewport_sha256=menu['frame_sha256'],
+                   pointer=json_pointer(('actual_inputs', menu_index, 'bounds')), kind='rectangle',
+                   space=VIEWPORT_SPACE, label='MENU', role='text', measurement='glyph-pixels', bounds=menu['bounds'])
+    if 'point' not in kinds:
+        return
+    city_pick_stages = {'live-00', 'live-08', 'live-10', 'live-17'} if rehome else {'live-02'}
     geometry = {row['checkpoint']: (i, row) for i, row in enumerate(document['human_measured_geometry'])}
     stage_inputs = {row['stage']: row for row in document['actual_inputs']}
     actor_paths = {}
@@ -866,22 +876,34 @@ def rover_workshop_campaign_locations(document, metadata, viewport):
                        movement_spent=unit['movement_spent'],
                        actor={'kind': 'unit', 'owner_slot': unit['owner'], 'native_slot': unit['runtime_id'],
                               'prototype_name': unit['prototype_name']})
+        for j, city in enumerate(stage.get('support', ())):
+            yield dict(entry, pointer=json_pointer(('stages', i, 'support', j, 'tile')),
+                       kind='point', space=MAP_TILE, label=city['name'], point=city['tile'],
+                       production_project=city['project'], original_mineral_fields=city['mineral_fields'],
+                       supported_native_slots=city['supported'],
+                       actor={'kind': 'base', 'owner_slot': 1, 'native_slot': city['native_slot']})
     for i, action in enumerate(document['actual_inputs']):
         if 'point' not in action:
             continue
         checkpoint = action['stage']
         entry = dict(metadata, checkpoint=checkpoint, label=action['label'], viewport_sha256=action['frame_sha256'],
                      viewport_size=viewport, action=action['action'])
-        if action['action'] == 'right-click':
+        if checkpoint in city_pick_stages:
             entry['target_tile_pointer'] = actor_paths[checkpoint]
-        else:
+        elif rehome and checkpoint == 'live-06':
+            entry['control_pointer'] = json_pointer(('actual_inputs', i, 'bounds'))
+        elif not (rehome and checkpoint == 'live-12'):
             j, stage = geometry[checkpoint]
-            controls = [k for k, element in enumerate(stage['observed_elements']) if element['bounds'] == action['bounds']]
+            controls = [k for k, element in enumerate(stage['observed_elements'])
+                        if (element['id'] == 'next-city' if rehome and checkpoint == 'live-18'
+                            else element['bounds'] == action['bounds'])]
             if stage['viewport_frame_sha256'] != action['frame_sha256'] or len(controls) != 1:
                 raise ValueError('Original Rover action has no unique same-frame control')
             entry['control_pointer'] = json_pointer(('human_measured_geometry', j, 'observed_elements', controls[0], 'bounds'))
         yield dict(entry, pointer=json_pointer(('actual_inputs', i, 'point')), kind='point',
                    space=VIEWPORT_SPACE, point=action['point'])
+    if rehome:
+        return
     for phase, stage in zip(('before', 'after'), document['stages'][-2:], strict=True):
         checkpoint = stage['stage']
         entry = dict(metadata, checkpoint=checkpoint, viewport_sha256=stage['first']['frame_sha256'],
@@ -971,7 +993,7 @@ def campaign_locations(directory, kinds=('rectangle',)):
                            point=turn['viewport_point'], control_pointer=control)
         if 'point' in kinds:
             yield from oak_campaign_event_locations(data, metadata)
-            yield from rover_workshop_campaign_locations(data, metadata, viewport)
+        yield from rover_campaign_locations(data, metadata, viewport, kinds)
     if 'rectangle' in kinds:
         reload_directory = directory / 'state_trace' / 'original-campaign-reload-observations'
         for source in sorted(reload_directory.glob('*.json')):
