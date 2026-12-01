@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "citizen-gaian-my3021-orbital-defense-zero-pod",
+      "algorithm": "game.orbital_defense_zero_pod_replay.v1",
+      "input": {
+        "save": {
+          "name": "TRACE920.SAV",
+          "sha256": "f1afde802d08d3bce100e67e3cab1a442dfec749c0c40796dff15829738b70d8",
+          "byte_count": 243904,
+          "native_turn": 921,
+          "receipt_sha256": "b2ff93991f81d91c48488d8f9d7c0500f9051269f30c1c99686dcb188b974748"
+        },
+        "campaign": {
+          "source_sha256": "e372999aa1c884b152d8918722c6567108bc5b4ae923ac2bc6aec5107b2e662f",
+          "map_sha256": "8019d86073c0bc370b110dc19524c8a567a47d628ab4f734c08d5d70e60f1c29",
+          "seed": 1,
+          "viewport": [
+            1024,
+            768
+          ],
+          "width": 40,
+          "height": 80,
+          "session_sha256": "9640403d1475ff82f1a76a35454953b23857ed83894a7e723ea33addc8c48090"
+        },
+        "years": [
+          3021
+        ],
+        "source_seal": {
+          "name": "manifest.private.json",
+          "sha256": "3a9ec3116cf097f187294ccbeef44c55f7c86c46306fa0c583d82eec26475dd9"
+        },
+        "source_at_save": {
+          "name": "my3021.private.json",
+          "sha256": "adc4602c168750021cddda3a87c73bfc633d20b2efcca352c2272936e8e98ede"
+        },
+        "uninterrupted_audit": {
+          "name": "campaign-my3021-original-orbital-attack-availability-audit.private.json",
+          "sha256": "2badc34c7c08861ba3fe666ff67bbf2f3889848ce9f8e1caa2ea68af11445d57"
+        },
+        "input_controls": {
+          "loaded-map": [
+            "menu",
+            [
+              60,
+              539
+            ]
+          ],
+          "main-menu": [
+            "hq",
+            [
+              27,
+              375
+            ]
+          ],
+          "hq-menu": [
+            "orbital",
+            [
+              260,
+              610
+            ]
+          ],
+          "summary-before": [
+            "orbital-attack-view",
+            [
+              670,
+              40
+            ]
+          ],
+          "attack-opened": [
+            "hive-target",
+            [
+              124,
+              609
+            ]
+          ],
+          "hive-focused": [
+            "lab-target",
+            [
+              900,
+              609
+            ]
+          ],
+          "lab-focused": [
+            "attack",
+            [
+              510,
+              487
+            ]
+          ],
+          "denied": [
+            "ok",
+            [
+              511,
+              464
+            ]
+          ],
+          "acknowledged": [
+            "satellite-summary",
+            [
+              350,
+              41
+            ]
+          ],
+          "summary-after": [
+            "orbital-attack-view",
+            [
+              670,
+              40
+            ]
+          ],
+          "attack-reopened": [
+            "close",
+            [
+              636,
+              520
+            ]
+          ]
+        },
+        "source_at_report": {
+          "name": "campaign-my3021-t920-verified-map.private.json",
+          "sha256": "64f182446a5d78e589c13ac72876e304c0e796c49a075d62385ebf832bb5a4fd"
+        }
+      }
+    }
+  ]
+}
