@@ -5864,6 +5864,15 @@ project. The native window geometry keeps its original local and
 viewport coordinates.
 [Late Workshop and city location checks](test_late_workshop_city_locations.py)
 
+Two fresh Turn 930 originals reproduce the 252-credit Hab Complex
+payment at Children of Earth. Both record facility 24 during the
+completion notice, the settled city queue, and growth to eight at
+MY3035. The native worker adds tile (38,38) and the original city
+screen reads nutrient intake and use of 24 and 16. The replay keeps 22
+original pointer inputs, four Hive notices, and the original differences
+from the uninterrupted campaign.
+[Fresh Hab Complex purchase and growth](state_trace/t930-children-of-earth-hab-complex-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

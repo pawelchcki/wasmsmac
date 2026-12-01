@@ -92,6 +92,13 @@ class Trace930HabComplexTests(unittest.TestCase):
                             row['viewport_size'] == [1024, 768] and row['element_state']['selected'] for row in index))
         self.assertTrue(any(row['checkpoint'] == 'city-grown' and row.get('point') == [38, 38] and
                             row['space'] == 'original-map-tile' for row in index))
+        clicks = [row for row in index if row['pointer'].endswith('/pointer_input/click_viewport_point')]
+        self.assertEqual(len(clicks), 22)
+        self.assertEqual({row['checkpoint']: row['point'] for row in clicks}, {
+            stage['id']: stage['pointer_input']['click_viewport_point']
+            for stage in self.output['trace'] if 'pointer_input' in stage
+        })
+        self.assertEqual({row['space'] for row in clicks}, {'viewport-pixels-top-left'})
         for phase, mutate in (
             ('hurry-paid', lambda point: point['city']['facilities'].append(24)),
             ('city-grown', lambda point: point['worked_tiles'][-1].update(tile_xy=[2, 38])),
