@@ -5039,6 +5039,16 @@ Audio/Visual settings locations. Individual asset requests remain open.
 [Original founding audio](ui/colony-founding-audio-original.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-colony-founding-audio.json)
 
+A separate original Alien Crossfire replay from turn 270 adds eleven matched
+checkpoints and traces the actual Load controls. The original restores the
+whole native world. From the first ordinary replay turn, some unit records,
+terrain and relations diverge from the uninterrupted original. New Jerusalem
+keeps Research Hospital in the replay on MY2380 while the primary switches to
+Hab Complex. Both assign the same workforce. Additional recorded original
+runs vary in neutral unit count and retain the same target city sequence.
+[Original Believer fresh reload](state_trace/ai-believer-reload-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-believer-reload-oscillation.json)
+
 ## Consecutive original campaign
 
 The recorded original Alien Crossfire campaign covers 71 settled mission
