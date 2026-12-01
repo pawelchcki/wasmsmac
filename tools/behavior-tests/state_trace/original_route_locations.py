@@ -245,6 +245,21 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
         1536: ('campaign-my2627-gaia-creche-protest', 'OK'),
         1538: ('campaign-my2627-gaia-drone-riots', 'PROCEED'),
         1539: ('campaign-my2627-gaia-drone-riots', 'OK'),
+        1558: ('campaign-530-supply-workshop', 'CHASSIS'),
+        1559: ('campaign-530-supply-chassis-picker', 'Speeder'),
+        1561: ('campaign-530-supply-weapon-picker', 'Terraforming Unit'),
+        1562: ('campaign-530-former-speeder-draft', 'APPLY'),
+        1563: ('campaign-530-former-speeder-applied', 'DONE'),
+        1569: ('campaign-530-former-production-first-page', 'Rover Formers'),
+        1570: ('campaign-530-former-production-highlighted', 'Confirm production'),
+        1572: ('campaign-530-former-hurry-quote', 'Full payment'),
+        1573: ('campaign-530-former-hurry-selected', 'OK'),
+        1575: ('campaign-530-former-before-turn', 'TURN COMPLETE'),
+        1577: ('campaign-my2632-advanced-military-algorithms-breakthrough', 'OK'),
+        1578: ('campaign-my2632-technology-chooser', 'Superconductor'),
+        1582: ('campaign-my2632-rover-formers-root-menu', 'Terraform'),
+        1583: ('campaign-my2632-rover-formers-terraform-menu', 'Build Road'),
+        1584: ('campaign-my2632-rover-formers-road-ordered', 'TURN COMPLETE'),
     }
     for path in sorted((directory / FOLLOW_ON_DIRECTORY).glob('*.json')):
         source = path.relative_to(directory)
@@ -254,13 +269,39 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
             stage_path = ('route', index)
             stage_lookup[stage['id']] = (stage_path, stage)
             yield from stage_locations(source, document, stage_path, stage, kinds)
+            metadata = stage_metadata(source, stage_path, stage)
+            if 'rectangle' in kinds:
+                for position, widget in enumerate(stage.get('native_widget_projections', ())):
+                    space = widget['coordinate_space']
+                    entry = dict(metadata, pointer=pointer((*stage_path, 'native_widget_projections', position, 'bounds')),
+                                 kind='rectangle', space=space, label=widget['label'], bounds=widget['bounds'],
+                                 geometry_source='original-native-widget',
+                                 source_receipt_sha256=widget['source_receipt_sha256'])
+                    if space == VIEWPORT_SPACE:
+                        entry['viewport_size'] = document['coordinates']['viewport_size']
+                    flags = {key: widget[key] for key in ('local_visible', 'subtree_visible', 'selected', 'focused')
+                             if key in widget}
+                    if flags:
+                        entry['element_state'] = flags
+                    yield entry
+            if 'point' in kinds and 'road_target' in stage:
+                yield dict(metadata, pointer=pointer((*stage_path, 'road_target')), fields=[1, 2],
+                           kind='point', space=MAP_TILE, label='Road target',
+                           point=stage['road_target'][1:3])
         if 'point' in kinds:
             for index, action in enumerate(document['original_inputs']):
                 if 'point' not in action:
                     continue
-                checkpoint, label = inputs[action['index']]
-                stage_path, stage = stage_lookup[checkpoint]
-                metadata = stage_metadata(source, stage_path, stage)
+                target = inputs.get(action['index'])
+                if target is None:
+                    label = 'Original pointer input'
+                    metadata = dict(source=source.as_posix(), edition='alien-crossfire', executable_sha256=EXECUTABLE,
+                                    case=source.stem, observation_mode='one-consecutive-original-campaign',
+                                    checkpoint=f"input-{action['index']}", checkpoint_pointer=pointer(('original_inputs', index)))
+                else:
+                    checkpoint, label = target
+                    stage_path, stage = stage_lookup[checkpoint]
+                    metadata = stage_metadata(source, stage_path, stage)
                 yield dict(metadata, pointer=pointer(('original_inputs', index, 'point')),
                            kind='point', space=VIEWPORT_SPACE, label=label, point=action['point'],
                            viewport_size=document['coordinates']['viewport_size'])
