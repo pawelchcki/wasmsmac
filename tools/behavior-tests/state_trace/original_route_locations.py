@@ -571,6 +571,20 @@ def linked_route_input(source, stage_lookup, link):
     return metadata, control['label']
 
 
+def save_seam_input(source, stage_lookup, seam):
+    stage_path, stage = stage_lookup[seam['stage']]
+    (witness_index, witness), = ((i, row) for i, row in enumerate(stage['paint_witnesses'])
+                                if row['id'] == seam['paint_witness'])
+    (control_index, control), = ((i, row) for i, row in enumerate(witness['paint'])
+                                 if row['id'] == seam['element'])
+    metadata = stage_metadata(source, stage_path, stage)
+    metadata.update(witness_checkpoint=witness['id'], viewport_sha256=witness['source']['frame_sha256'],
+                    source_receipt_sha256=witness['source']['save_receipt_sha256'],
+                    control_pointer=pointer((*stage_path, 'paint_witnesses', witness_index,
+                                             'paint', control_index, 'bounds')))
+    return metadata, control['label']
+
+
 def campaign_save_and_budget_inputs(source, document, stage_lookup):
     viewport = document['coordinates']['viewport_size']
     if save := document.get('manual_save_input'):
@@ -636,6 +650,37 @@ def environmental_change_locations(source, document, stage_lookup):
                    kind='point', space=MAP_TILE, label=city['historical_name_my2741'], fields=['x', 'y'],
                    point=[base['x'], base['y']], historical_name_year=2741, absent_at_checkpoint=after,
                    actor={'kind': 'base', 'owner_slot': base['owner'], 'native_slot': base['runtime_id']})
+
+
+def haze_city_locations(source, document, stage_lookup):
+    haze = document.get('audit', {}).get('haze', {})
+    if 'radius_tiles' not in haze:
+        return
+    stem = ('audit', 'haze')
+    for i, sample in enumerate(haze['annual']):
+        path, stage = stage_lookup[f"MY{2100 + sample['native_turn']}"]
+        metadata = stage_metadata(source, path, stage)
+        metadata['source_receipt_sha256'] = sample['original_haze_observation']['sha256']
+        for j, city in enumerate(sample['gaian_cities']):
+            yield dict(metadata, pointer=pointer((*stem, 'annual', i, 'gaian_cities', j, 'tile')),
+                       kind='point', space=MAP_TILE, label=city['name'], point=city['tile'],
+                       actor={'kind': 'base', 'owner_slot': 1, 'native_slot': city['native_slot']})
+    settled = haze['annual'][-1]
+    path, stage = stage_lookup[f"MY{2100 + settled['native_turn']}"]
+    metadata = stage_metadata(source, path, stage)
+    metadata['source_receipt_sha256'] = settled['original_haze_observation']['sha256']
+    for i, city in enumerate(haze['radius_tiles']):
+        for j, tile in enumerate(city['tiles']):
+            yield dict(metadata, pointer=pointer((*stem, 'radius_tiles', i, 'tiles', j)),
+                       fields=[1, 2], kind='point', space=MAP_TILE,
+                       label=f"{city['name']} radius tile", point=tile[1:3])
+    path, stage = stage_lookup[haze['pending_stage']]
+    metadata = stage_metadata(source, path, stage)
+    metadata['source_receipt_sha256'] = stage['source']['pending_haze_sha256']
+    for i, city in enumerate(haze['pending']['original_cities']):
+        yield dict(metadata, pointer=pointer((*stem, 'pending', 'original_cities', i, 'tile')),
+                   kind='point', space=MAP_TILE, label=city['name'], point=city['tile'],
+                   actor={'kind': 'base', 'owner_slot': 1, 'native_slot': city['slot']})
 
 
 def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
@@ -920,12 +965,15 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                                        kind='point', space=MAP_TILE, label='Stored city intake', point=city['tile'],
                                        intake=city['intake'], actor={'kind': 'base', 'owner_slot': city['owner'],
                                                                     'native_slot': city['slot']})
-                for field, label in (('expansion_tiles', 'Colony route tile'), ('scoped_tiles', 'Deployment tile')):
+                hail = stage['source'].get('hail_audit_sha256')
+                tile_kind = 'Observed Solar Collector loss' if hail else 'Deployment tile'
+                for field, label in (('expansion_tiles', 'Colony route tile'), ('scoped_tiles', tile_kind)):
                     for position, tile in enumerate(stage.get(field, ())):
                         yield dict(metadata, pointer=pointer((*stage_path, field, position)), kind='point',
                                    fields=['x', 'y'], space=MAP_TILE, label=label, point=[tile['x'], tile['y']],
                                    visibility_mask=tile['visibility_mask'], occupant_slot=tile['occupant_slot'],
-                                   territory_owner_slot=tile['territory_owner_slot'])
+                                   territory_owner_slot=tile['territory_owner_slot'],
+                                   **({'source_receipt_sha256': hail} if hail and field == 'scoped_tiles' else {}))
                 for position, tile in enumerate(stage.get('pact_tiles', ())):
                     yield dict(metadata, pointer=pointer((*stage_path, 'pact_tiles', position)), kind='point',
                                space=MAP_TILE, label='Pact relocation tile', fields=[1, 2], point=tile[1:3])
@@ -935,6 +983,7 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                                    kind='point', space=MAP_TILE, label=label, point=stage[field][1:3])
         if 'point' in kinds:
             yield from environmental_change_locations(source, document, stage_lookup)
+            yield from haze_city_locations(source, document, stage_lookup)
             yield from keyboard_movement_locations(source, document, stage_lookup)
             yield from worked_city_locations(source, document, stage_lookup)
             yield from original_city_phase_locations(source, document, stage_lookup)
@@ -947,6 +996,7 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
             linked_inputs = {link['index']: link for link in document.get('input_control_links', ())}
             transitions = {link['index']: link for link in document.get('transition_inputs', ())}
             research = document.get('audit', {}).get('research', {})
+            seam = document.get('audit', {}).get('seam_input', {})
             for index, action in enumerate(document['original_inputs']):
                 if 'point' not in action:
                     continue
@@ -960,6 +1010,8 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                     label = 'Original pointer input'
                     metadata = stage_metadata(source, stage_path, stage)
                     metadata.update(transition_role=transition['role'], after_checkpoint=transition['after'])
+                elif action['index'] == seam.get('index'):
+                    metadata, label = save_seam_input(source, stage_lookup, seam)
                 elif action == research.get('selection_input'):
                     stage_path, stage = stage_lookup[research['selection_stage']]
                     label = 'Original research selection'

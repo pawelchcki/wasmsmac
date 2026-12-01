@@ -5938,6 +5938,16 @@ Ten original Hive market notices and the four-digit Save Game preserve
 their observed states. The final map records 40 cities and 633 units.
 [Turn 1000 campaign](state_trace/post-retirement-t1000.md)
 
+The Turn 1000 through Turn 1010 campaign preserves 48 checkpoints and
+43 physical inputs. The later journal resolves the previous Save Game
+confirmation to its measured original control. The original MY3110 hail
+notice names Hive U.N. Headquarters. Exactly six native map sites lose
+the Solar Collector bit and retain that change through MY3111. Eleven
+local haze measurements track Oak energy returning to three after the
+raw city byte reaches zero. The final original save has 40 cities and
+772 units across all seven native faction slots.
+[Turn 1010 campaign](state_trace/post-retirement-t1010.md)
+
 The original location index now includes 116 registered Turn 920
 Workshop rectangles, the Hovertank title glyph, and 24 original
 Terraform menu separators. It also exposes the named original city
