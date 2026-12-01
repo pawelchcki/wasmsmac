@@ -1,7 +1,9 @@
 import copy
 from pathlib import Path
+import tempfile
 import unittest
 
+from original_locations import MAP_TILE, VIEWPORT_SPACE, campaign_locations
 from state_trace import solar_flare_campaign_record as record
 
 
@@ -22,6 +24,22 @@ class SolarFlareCampaignRecordTest(unittest.TestCase):
 
     def stage(self, index):
         return self.observed['route'][index]
+
+    def test_notice_acknowledgment_and_city_tiles_keep_original_spaces(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            source = root / 'state_trace' / OBSERVATION.parent.name
+            source.mkdir(parents=True)
+            (source / OBSERVATION.name).symlink_to(OBSERVATION.resolve())
+            locations = [row for row in campaign_locations(root, ('rectangle', 'point'))
+                         if row['checkpoint'] == 'flare-announcement']
+        control, = [row for row in locations if row['kind'] == 'rectangle' and row['label'] == 'OK']
+        point, = [row for row in locations if row['pointer'] == '/original_acknowledgment/point']
+        self.assertEqual((control['space'], control['bounds'], point['point']),
+                         (VIEWPORT_SPACE, [182, 422, 840, 442], [511, 432]))
+        cities = [row for row in locations if row.get('actor', {}).get('kind') == 'base']
+        self.assertEqual(len(cities), 42)
+        self.assertTrue(all(row['space'] == MAP_TILE for row in cities))
 
     def world(self, index):
         return self.observed['worlds'][self.stage(index)['world']]

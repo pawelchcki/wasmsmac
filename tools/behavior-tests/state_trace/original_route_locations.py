@@ -17,6 +17,7 @@ AIR_SOURCE = Path('state_trace/workshop-air-campaign-observations/citizen-gaian-
 PROMETHEUS_SOURCE = Path('state_trace/prometheus-campaign-observations/citizen-gaian-my2534.json')
 RETIREMENT_SOURCE = Path('state_trace/retirement-campaign-observations/citizen-gaian-my2600.json')
 FOLLOW_ON_DIRECTORY = Path('state_trace/post-retirement-campaign-observations')
+SOLAR_FLARE_SOURCE = Path('state_trace/solar-flare-campaign-observations/citizen-gaian-my2666.json')
 TRADE_CHECKPOINT = 'barter-confirmed-and-treaty-offered'
 
 
@@ -260,6 +261,11 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
         1582: ('campaign-my2632-rover-formers-root-menu', 'Terraform'),
         1583: ('campaign-my2632-rover-formers-terraform-menu', 'Build Road'),
         1584: ('campaign-my2632-rover-formers-road-ordered', 'TURN COMPLETE'),
+        1605: ('MY2641', 'Rover Formers'),
+        1608: ('campaign-my2641-rover-solar-map-menu', 'Terraform'),
+        1609: ('campaign-my2641-rover-solar-terraform-menu', 'Construct Solar Collector'),
+        1646: ('campaign-my2658-superconductor-breakthrough', 'OK'),
+        1647: ('campaign-my2658-research-chooser', 'Doctrine: Loyalty'),
     }
     for path in sorted((directory / FOLLOW_ON_DIRECTORY).glob('*.json')):
         source = path.relative_to(directory)
@@ -284,10 +290,11 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                     if flags:
                         entry['element_state'] = flags
                     yield entry
-            if 'point' in kinds and 'road_target' in stage:
-                yield dict(metadata, pointer=pointer((*stage_path, 'road_target')), fields=[1, 2],
-                           kind='point', space=MAP_TILE, label='Road target',
-                           point=stage['road_target'][1:3])
+            if 'point' in kinds:
+                for field, label in (('road_target', 'Road target'), ('solar_target', 'Solar Collector target')):
+                    if field in stage:
+                        yield dict(metadata, pointer=pointer((*stage_path, field)), fields=[1, 2],
+                                   kind='point', space=MAP_TILE, label=label, point=stage[field][1:3])
         if 'point' in kinds:
             for index, action in enumerate(document['original_inputs']):
                 if 'point' not in action:
@@ -305,3 +312,18 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                 yield dict(metadata, pointer=pointer(('original_inputs', index, 'point')),
                            kind='point', space=VIEWPORT_SPACE, label=label, point=action['point'],
                            viewport_size=document['coordinates']['viewport_size'])
+
+
+def solar_flare_campaign_locations(directory, kinds=('rectangle',)):
+    source = directory / SOLAR_FLARE_SOURCE
+    if not source.is_file():
+        return
+    document = route_document(source, 'provenance')
+    for index, stage in enumerate(document['route']):
+        path = ('route', index)
+        yield from stage_locations(SOLAR_FLARE_SOURCE, document, path, stage, kinds)
+        if 'point' in kinds and stage['id'] == 'flare-announcement':
+            metadata = stage_metadata(SOLAR_FLARE_SOURCE, path, stage)
+            yield dict(metadata, pointer='/original_acknowledgment/point', kind='point',
+                       space=VIEWPORT_SPACE, label='OK', point=document['original_acknowledgment']['point'],
+                       viewport_size=document['coordinates']['viewport_size'])
