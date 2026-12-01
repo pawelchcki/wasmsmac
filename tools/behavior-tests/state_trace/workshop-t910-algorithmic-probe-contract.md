@@ -33,12 +33,13 @@ empty waiting queue. Children of Earth keeps Stockpile Energy (−69) and
 one mineral. Opening Oak changes its native specialist codes from
 [3,1,3,1] to [3,1,1,1]. That readback persists at Cancel and the final
 map. The original treasuries, actors and positions of all seven factions
-are unchanged. This recording ends at the offered production and Cancel, before any
-project change, payment or turn advance.
+hold through Cancel. The recording ends after the original city closes
+and the map returns in the loaded year.
 
 The trace measures original 1024×768 painted and native geometry with a
-top-left origin and exclusive right and bottom edges. Viewport projections
-and native tile positions are recorded separately. Private saves, frames
+top-left origin and exclusive right and bottom edges. Fourteen original
+mouse inputs retain their clicked positions and source stages. Projected
+viewport points and native tile positions retain their source spaces. Private saves, frames
 and raw original receipts stay outside the repository.
 
 ## Re-record
