@@ -5354,6 +5354,14 @@ Plasma Defensive design, and reselects it after reopening.
 [Chiron Preserve one-turn reloads](state_trace/chiron-preserve-turn-replay-contract.md) ·
 [Cityless Workshop](state_trace/workshop-cityless-contract.md)
 
+The uninterrupted original installs The Planetary Datalinks at Hive
+city (1,3), then reports the Hive capture of Morgan Industries (37,53).
+Two fresh turn 640 loads reproduce the installation and preserve
+Peacekeeper ownership at Morgan Industries through MY2746. The capture
+and installation have independent native and viewport records.
+[Original Datalinks and capture sequence](state_trace/datalinks-capture-campaign.md) ·
+[Datalinks reload comparison](state_trace/hive-datalinks-morgan-replay-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
