@@ -51,6 +51,15 @@ map click whose receipt has no control ID. The Rover Formers locator
 list already exposes two clicks. Keyboard steps and load or advance
 steps without exported click coordinates have no added input point.
 
+Original frontier and base routes add 15 Children of Earth perimeter clicks,
+6 second-city clicks, 9 Thorny Vineyard production clicks and 4 funded
+production clicks. The two second-city map inputs and two turn inputs were
+already indexed. “Select stack on map” describes the recorded Perimeter
+click whose receipt has no control ID. The Asteroid, Dust Expiry, Solar
+Flares and Nexus Race traces also expose 1, 1, 1 and 3 prompt clicks.
+Keyboard actions and geometry without a recorded click receipt remain
+outside input coverage.
+
 Eight recorded Load Map source-control profiles now match the bounded
 [first-city native production projection](ui/startup-production-transfer.md):
 project, actual native mineral stock, source-derived recipe price, population and

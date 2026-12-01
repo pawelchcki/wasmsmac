@@ -149,6 +149,62 @@ class OriginalLocationsTests(unittest.TestCase):
              ('/observations/0/output/trace/8/inputs/1/click_viewport_point', [567, 354], 'locator', VIEWPORT_SPACE)],
         )
 
+    def test_frontier_and_climate_clicks_resolve_without_duplicate_points(self):
+        expected = {}
+        for name, slots, digest in (
+            ('children-of-earth-perimeter-defense', (1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16, 18),
+             '95a7330449a2c86aba433134459e84416e2a210b221e5dbf4c5f38f4a42bcbde'),
+            ('children-of-earth-second-city', (0, 4, 5, 6, 12, 13),
+             'a235faceb23e6c0d75a7f3ea9ae0db416c6d039013d6d01c1330e13f505a53bb'),
+            ('thorny-vineyard-production', (1, 2, 3, 4, 5, 6, 9, 11, 12),
+             '44abbd5e8565fc2c7b251e090baf92f2fe8af8d66e02f810f5a8e7ae26d2691e'),
+            ('thorny-vineyard-funded-production', (0, 1, 3, 4),
+             '08ce8a4ee94e9a48942e187b893fbf4469f72736b5ed8b1c1773818d546c6032'),
+            ('ai-late-asteroid', (1,), '2207ee6ac981277b015c1011054a26bf03ab32b5907ad18d9f8912416e40fcd5'),
+            ('ai-late-dust-expiry', (1,), '7aef49f4296fb224368a0a8e411349ea2f70814c32c5a78345b49636f3097ffb'),
+            ('ai-late-solar-flares', (5,), 'fe006c13c7556f7d13da1ca467ab00363539804e7f576bd5a4ad906ee581c861'),
+            ('ai-late-nexus-race', (1, 4, 9), '0abbbf071832744c1f55a6a8c7d2c2116f361032d06be43dd65b4db6e9376060'),
+        ):
+            source = f'state_trace/observations/smacx-gog-2.0-{name}.json'
+            archive = read_json(ROOT / source)
+            case = read_json(ROOT / f'state_trace/cases/{name}.json')
+            output, = validate_observations(archive, case).values()
+            self.assertEqual((archive['reference']['kind'], archive['reference']['adapter_sha256'], archive['repeat']),
+                             ('original-executable', digest, 2))
+            trace = output['trace']
+            self.assertEqual(tuple(i for i, stage in enumerate(trace)
+                                   if 'click_viewport_point' in stage.get('input', {})), slots)
+            expected[source] = {
+                f'/observations/0/output/trace/{i}/input/click_viewport_point': (
+                    trace[i]['id'], trace[i]['input'].get('control', 'Select stack on map'),
+                    trace[i]['input']['click_viewport_point'],
+                ) for i in slots
+            }
+
+        rows = [row for row in locations(ROOT, ('point',)) if row['source'] in expected]
+        self.assertEqual(len(rows), len({(row['source'], row['pointer']) for row in rows}))
+        clicks = [row for row in rows if '/input/' in row['pointer']]
+        self.assertEqual(len(clicks), 40)
+        for source, pointers in expected.items():
+            found = {row['pointer']: (row['checkpoint'], row['label'], row['point'])
+                     for row in clicks if row['source'] == source}
+            self.assertEqual(found, pointers)
+        for row in clicks:
+            self.assertEqual((row['space'], row['viewport_size'], row['repeat']), (VIEWPORT_SPACE, [1024, 768], 2))
+            self.assertNotIn('actor', row)
+        self.assertIn(('activate', 'Select stack on map', [240, 456]),
+                      [(row['checkpoint'], row['label'], row['point']) for row in clicks])
+        self.assertEqual(
+            {row['pointer']: (row['checkpoint'], row['point'], row['space']) for row in rows
+             if row['source'].endswith('children-of-earth-second-city.json') and row['space'] == VIEWPORT_SPACE
+             and ('/map_input/' in row['pointer'] or '/turn_input/' in row['pointer'])},
+            {'/observations/0/output/trace/1/map_input/click_viewport_point': ('located', [384, 288], VIEWPORT_SPACE),
+             '/observations/0/output/trace/3/map_input/right_click_viewport_point': (
+                 'recentered', [528, 312], VIEWPORT_SPACE),
+             '/observations/0/output/trace/8/turn_input/click_viewport_point': ('first-east', [890, 584], VIEWPORT_SPACE),
+             '/observations/0/output/trace/10/turn_input/click_viewport_point': ('second-east', [890, 584], VIEWPORT_SPACE)},
+        )
+
     def test_native_local_tiles_worked_tiles_and_painted_readouts_are_locatable(self):
         case = 'workshop-armored-sea-former-height-refusal-and-lower'
         entries = [row for row in locations(ROOT, ('point',))

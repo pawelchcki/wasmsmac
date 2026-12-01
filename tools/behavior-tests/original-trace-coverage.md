@@ -5561,6 +5561,13 @@ Yes focus transition and actual confirmation. Both replays also preserve the
 Hive research and city queue changes on that same turn.
 [Fresh Fusion Laser Needlejet sortie](state_trace/workshop-t700-needlejet-sortie-contract.md)
 
+Two fresh Turn 750 replays retain 14 scoped research checkpoints from
+loading the original save through the Organic Superlubricant selection
+and final map. The original Hive target stays 88 while its stored labs
+differ from the uninterrupted original. The private evidence also retains
+native actor and terrain variation at two checkpoints between the fresh runs.
+[Fresh late Hive research](state_trace/ai-hive-late-research-replay-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

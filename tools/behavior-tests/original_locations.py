@@ -141,21 +141,31 @@ FIXED_VIEWPORT_CONTRACTS = {
 }
 
 
-WORKSHOP_TRACE_CLICK_CONTRACTS = {
+TRACE_CLICK_CONTRACTS = {
     'reference.workshop_cityless.v1',
     'reference.workshop_plasma_probe.v1',
     'reference.workshop_t700_free_upgrade.v1',
     'reference.workshop_t700_paid_upgrade.v1',
     'reference.workshop_t700_needlejet_production.v1',
     'reference.workshop_t700_needlejet_sortie.v1',
-}
-
-
-LATE_CAMPAIGN_TRACE_CLICK_CONTRACTS = {
     'game.ai_late_recycling_tanks.v1',
     'game.ai_late_hab_complex.v1',
     'game.ai_late_rover_formers.v1',
     'game.ai_late_rover_solar.v1',
+    'game.children_of_earth_perimeter_defense.v1',
+    'game.children_of_earth_second_city.v1',
+    'reference.thorny_vineyard_production.v1',
+    'reference.thorny_vineyard_funded_production.v1',
+    'game.ai_late_asteroid.v1',
+    'game.ai_late_dust_expiry.v1',
+    'game.ai_late_solar_flares.v1',
+    'game.ai_late_nexus_race.v1',
+}
+
+# These two map clicks have receipt coordinates and no recorded control ID.
+UNNAMED_TRACE_CLICK_LABELS = {
+    'game.ai_late_rover_solar.v1': {'loaded': 'Select Rover Formers'},
+    'game.children_of_earth_perimeter_defense.v1': {'activate': 'Select stack on map'},
 }
 
 
@@ -438,7 +448,8 @@ def trace_input_clicks(output, *, unnamed_labels=None):
             continue
         checkpoint = stage.get('id')
         label, point = action.get('control'), action.get('click_viewport_point')
-        if unnamed_labels and action.keys() == {'click_viewport_point'}:
+        if (unnamed_labels and 'click_viewport_point' in action
+                and action.keys() <= {'click_viewport_point', 'target_tile_xy'}):
             label = unnamed_labels.get(checkpoint)
         viewport = recorded_viewport_size(stage) or root_viewport
         if (isinstance(checkpoint, str) and isinstance(label, str) and label and viewport
@@ -593,11 +604,9 @@ def locations(directory, kinds=('rectangle',)):
                     hits = (('point', (field, 'point'), label, None, VIEWPORT_SPACE, output[field]['point'])
                             for field, label in (('open_input', 'COMMLINK'), ('click', 'Lal')))
                     geometry = chain(geometry, hits)
-                if (contract in (WORKSHOP_TRACE_CLICK_CONTRACTS | LATE_CAMPAIGN_TRACE_CLICK_CONTRACTS)
-                        and 'point' in kinds):
-                    # The Solar adapter records a map-unit selection, with no control ID.
-                    unnamed = {'loaded': 'Select Rover Formers'} if contract == 'game.ai_late_rover_solar.v1' else None
-                    geometry = chain(geometry, trace_input_clicks(output, unnamed_labels=unnamed))
+                if 'point' in kinds and contract in TRACE_CLICK_CONTRACTS:
+                    geometry = chain(geometry, trace_input_clicks(
+                        output, unnamed_labels=UNNAMED_TRACE_CLICK_LABELS.get(contract)))
                 if contract == 'ui.classic_compact_minimap_seam_pilot.v1':
                     geometry = chain(geometry, compact_minimap_geometry(output, kinds))
                 if contract in ('ui.classic_compact_map_toolbar_pilot.v3',
