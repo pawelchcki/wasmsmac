@@ -1,0 +1,2000 @@
+{
+  "captured_at": "2026-12-01T12:56:21.661571+00:00",
+  "observations": [
+    {
+      "case_sha256": "5e23223645c04b862d0cde2389752056038c252351f86b950702d04225a1767e",
+      "id": "citizen-gaian-farm-my2811-resplendent-oak-recon-speeder",
+      "output": {
+        "changed_fields": {
+          "native_bases": [],
+          "native_units": [
+            94
+          ],
+          "terrain_tiles": [
+            [
+              4,
+              38
+            ],
+            [
+              6,
+              38
+            ]
+          ]
+        },
+        "load": {
+          "fresh_native_turn": 1,
+          "requested_year": 2811,
+          "selector": {
+            "id": "load-selected",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    331,
+                    154,
+                    693,
+                    555
+                  ],
+                  "id": "selector",
+                  "label": "Load",
+                  "measurement": "painted-composite-difference",
+                  "parent": null,
+                  "role": "dialog"
+                },
+                {
+                  "bounds": [
+                    495,
+                    164,
+                    528,
+                    175
+                  ],
+                  "id": "selector-title",
+                  "label": "LOAD",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    354,
+                    154,
+                    670,
+                    544
+                  ],
+                  "id": "visible-outline",
+                  "label": "Visible outline",
+                  "measurement": "contiguous-visible-frame",
+                  "parent": "selector",
+                  "role": "frame"
+                },
+                {
+                  "bounds": [
+                    359,
+                    230,
+                    664,
+                    246
+                  ],
+                  "id": "file-row",
+                  "label": "TRACE710.SAV",
+                  "measurement": "painted-highlight",
+                  "parent": "selector",
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    384,
+                    234,
+                    470,
+                    243
+                  ],
+                  "id": "filename",
+                  "label": "TRACE710.SAV",
+                  "measurement": "glyph-pixels",
+                  "parent": "file-row",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    364,
+                    502,
+                    510,
+                    522
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    427,
+                    508,
+                    446,
+                    518
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    513,
+                    502,
+                    660,
+                    522
+                  ],
+                  "id": "cancel",
+                  "label": "CANCEL",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    558,
+                    508,
+                    613,
+                    518
+                  ],
+                  "id": "cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cancel",
+                  "role": "text"
+                }
+              ]
+            }
+          },
+          "summary": {
+            "id": "load-summary",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    172,
+                    255,
+                    851,
+                    555
+                  ],
+                  "id": "dialog",
+                  "label": "DIFFICULTY LEVEL: CITIZEN",
+                  "measurement": "painted-composite-difference",
+                  "parent": null,
+                  "role": "dialog"
+                },
+                {
+                  "bounds": [
+                    195,
+                    255,
+                    828,
+                    531
+                  ],
+                  "id": "visible-outline",
+                  "label": "Visible outline",
+                  "measurement": "contiguous-visible-frame",
+                  "parent": "dialog",
+                  "role": "frame"
+                },
+                {
+                  "bounds": [
+                    199,
+                    259,
+                    824,
+                    283
+                  ],
+                  "id": "title-panel",
+                  "label": "Title panel",
+                  "measurement": "painted-frame",
+                  "parent": "visible-outline",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    414,
+                    266,
+                    602,
+                    276
+                  ],
+                  "id": "caption",
+                  "label": "DIFFICULTY LEVEL: CITIZEN",
+                  "measurement": "glyph-pixels",
+                  "parent": "title-panel",
+                  "role": "caption"
+                },
+                {
+                  "bounds": [
+                    200,
+                    287,
+                    331,
+                    444
+                  ],
+                  "id": "portrait",
+                  "label": "Leader portrait",
+                  "measurement": "painted-frame",
+                  "parent": "visible-outline",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    336,
+                    287,
+                    824,
+                    336
+                  ],
+                  "id": "summary-info",
+                  "label": "Loaded game details",
+                  "measurement": "painted-frame",
+                  "parent": "visible-outline",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    489,
+                    293,
+                    672,
+                    308
+                  ],
+                  "id": "leader-and-faction",
+                  "label": "LADY DEIRDRE OF THE GAIANS",
+                  "measurement": "glyph-pixels",
+                  "parent": "summary-info",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    517,
+                    313,
+                    640,
+                    325
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2811",
+                  "measurement": "glyph-pixels",
+                  "parent": "summary-info",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    206,
+                    459,
+                    508,
+                    479
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    347,
+                    463,
+                    366,
+                    475
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    514,
+                    459,
+                    816,
+                    479
+                  ],
+                  "id": "cancel",
+                  "label": "CANCEL",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    637,
+                    463,
+                    694,
+                    475
+                  ],
+                  "id": "cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cancel",
+                  "role": "text"
+                }
+              ]
+            }
+          }
+        },
+        "size": [
+          1024,
+          768
+        ],
+        "space": "viewport-pixels-top-left",
+        "trace": [
+          {
+            "actor": {
+              "damage": 0,
+              "design_id": 64,
+              "home_base_slot": 46,
+              "movement_spent": 0,
+              "name": "Recon Speeder",
+              "native_slot": 94,
+              "order": 2,
+              "owner_slot": 1,
+              "tile_xy": [
+                4,
+                38
+              ]
+            },
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                4,
+                38
+              ],
+              "top_left_tile_xy": [
+                33,
+                25
+              ],
+              "zoom_factor": 0
+            },
+            "design": {
+              "abilities": 0,
+              "armor": 1,
+              "capacity": 0,
+              "chassis": 1,
+              "cost": 3,
+              "flags": 133,
+              "name": "Recon Speeder",
+              "obsolete": 0,
+              "prototyped": true,
+              "reactor": 2,
+              "slot": 64,
+              "weapon": 1
+            },
+            "faction_credits": {
+              "player:1": 368,
+              "player:2": 478,
+              "player:3": 24,
+              "player:4": 110,
+              "player:5": 14,
+              "player:6": 17,
+              "player:7": 17
+            },
+            "factions": [
+              {
+                "alive": true,
+                "city_count": 2,
+                "is_human": true,
+                "native_slot": 1,
+                "unit_count": 8
+              },
+              {
+                "alive": true,
+                "city_count": 45,
+                "is_human": false,
+                "native_slot": 2,
+                "unit_count": 99
+              },
+              {
+                "alive": false,
+                "city_count": 0,
+                "is_human": false,
+                "native_slot": 3,
+                "unit_count": 0
+              },
+              {
+                "alive": false,
+                "city_count": 0,
+                "is_human": false,
+                "native_slot": 4,
+                "unit_count": 0
+              },
+              {
+                "alive": false,
+                "city_count": 0,
+                "is_human": false,
+                "native_slot": 5,
+                "unit_count": 0
+              },
+              {
+                "alive": false,
+                "city_count": 0,
+                "is_human": false,
+                "native_slot": 6,
+                "unit_count": 0
+              },
+              {
+                "alive": false,
+                "city_count": 0,
+                "is_human": false,
+                "native_slot": 7,
+                "unit_count": 0
+              }
+            ],
+            "id": "loaded",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2811",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    44,
+                    533,
+                    84,
+                    543
+                  ],
+                  "id": "map-menu",
+                  "label": "MENU",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    482,
+                    331,
+                    577,
+                    342
+                  ],
+                  "id": "oak-label",
+                  "label": "RESPLENDENT OAK",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    466,
+                    345,
+                    595,
+                    356
+                  ],
+                  "id": "oak-production-tag",
+                  "label": "(GOV: RECYCLING TANKS) -",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ]
+            },
+            "map_input": {
+              "right_click_viewport_point": [
+                528,
+                312
+              ],
+              "target_tile_xy": [
+                4,
+                38
+              ]
+            },
+            "market": {
+              "faction_slots": {
+                "player:1": {
+                  "deadline_turn": 0,
+                  "stake": 0
+                },
+                "player:2": {
+                  "deadline_turn": 726,
+                  "stake": 1000
+                },
+                "player:3": {
+                  "deadline_turn": 0,
+                  "stake": 0
+                },
+                "player:4": {
+                  "deadline_turn": 0,
+                  "stake": 0
+                },
+                "player:5": {
+                  "deadline_turn": 0,
+                  "stake": 0
+                },
+                "player:6": {
+                  "deadline_turn": 0,
+                  "stake": 0
+                },
+                "player:7": {
+                  "deadline_turn": 0,
+                  "stake": 0
+                }
+              },
+              "headquarters": [
+                {
+                  "name": "The Hive",
+                  "native_slot": 0,
+                  "owner_slot": 2,
+                  "tile_xy": [
+                    1,
+                    3
+                  ]
+                },
+                {
+                  "name": "Children of Earth",
+                  "native_slot": 45,
+                  "owner_slot": 1,
+                  "tile_xy": [
+                    0,
+                    38
+                  ]
+                }
+              ]
+            },
+            "modal": 0,
+            "native_turn": 711,
+            "origin_city": {
+              "minerals": 4,
+              "name": "Resplendent Oak",
+              "native_slot": 46,
+              "owner_slot": 1,
+              "project": -3,
+              "project_name": "Recycling Tanks",
+              "tile_xy": [
+                4,
+                38
+              ],
+              "waiting": []
+            },
+            "route_tiles": [
+              {
+                "items": 537957379,
+                "occupant_slot": 1,
+                "territory_owner_slot": 1,
+                "tile_xy": [
+                  0,
+                  38
+                ]
+              },
+              {
+                "items": 537957379,
+                "occupant_slot": 1,
+                "territory_owner_slot": 1,
+                "tile_xy": [
+                  4,
+                  38
+                ]
+              },
+              {
+                "items": 537957376,
+                "occupant_slot": 7,
+                "territory_owner_slot": 1,
+                "tile_xy": [
+                  6,
+                  38
+                ]
+              }
+            ],
+            "selection": {
+              "mode": 0,
+              "selected_native_slot": -1
+            }
+          },
+          {
+            "actor": {
+              "damage": 0,
+              "design_id": 64,
+              "home_base_slot": 46,
+              "movement_spent": 0,
+              "name": "Recon Speeder",
+              "native_slot": 94,
+              "order": 2,
+              "owner_slot": 1,
+              "tile_xy": [
+                4,
+                38
+              ]
+            },
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                4,
+                38
+              ],
+              "top_left_tile_xy": [
+                33,
+                25
+              ],
+              "zoom_factor": 0
+            },
+            "design": {
+              "abilities": 0,
+              "armor": 1,
+              "capacity": 0,
+              "chassis": 1,
+              "cost": 3,
+              "flags": 133,
+              "name": "Recon Speeder",
+              "obsolete": 0,
+              "prototyped": true,
+              "reactor": 2,
+              "slot": 64,
+              "weapon": 1
+            },
+            "faction_credits": {
+              "player:1": 368,
+              "player:2": 478,
+              "player:3": 24,
+              "player:4": 110,
+              "player:5": 14,
+              "player:6": 17,
+              "player:7": 17
+            },
+            "factions": [
+              {
+                "alive": true,
+                "city_count": 2,
+                "is_human": true,
+                "native_slot": 1,
+                "unit_count": 8
+              },
+              {
+                "alive": true,
+                "city_count": 45,
+                "is_human": false,
+                "native_slot": 2,
+                "unit_count": 99
+              },
+              {
+                "alive": false,
+                "city_count": 0,
+                "is_human": false,
+                "native_slot": 3,
+                "unit_count": 0
+              },
+              {
+                "alive": false,
+                "city_count": 0,
+                "is_human": false,
+                "native_slot": 4,
+                "unit_count": 0
+              },
+              {
+                "alive": false,
+                "city_count": 0,
+                "is_human": false,
+                "native_slot": 5,
+                "unit_count": 0
+              },
+              {
+                "alive": false,
+                "city_count": 0,
+                "is_human": false,
+                "native_slot": 6,
+                "unit_count": 0
+              },
+              {
+                "alive": false,
+                "city_count": 0,
+                "is_human": false,
+                "native_slot": 7,
+                "unit_count": 0
+              }
+            ],
+            "id": "context",
+            "input": {
+              "click_viewport_point": [
+                620,
+                343
+              ],
+              "control": "activate-unit-here"
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    529,
+                    313,
+                    782,
+                    333
+                  ],
+                  "id": "row-0",
+                  "label": "MOVE CURSOR TO HERE",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    541,
+                    318,
+                    679,
+                    330
+                  ],
+                  "id": "row-0-label",
+                  "label": "MOVE CURSOR TO HERE",
+                  "measurement": "glyph-pixels",
+                  "parent": "row-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    696,
+                    318,
+                    769,
+                    332
+                  ],
+                  "id": "row-0-shortcut",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "row-0",
+                  "role": "shortcut"
+                },
+                {
+                  "bounds": [
+                    529,
+                    333,
+                    782,
+                    353
+                  ],
+                  "id": "activate-unit-here",
+                  "label": "ACTIVATE UNIT HERE",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    540,
+                    338,
+                    659,
+                    350
+                  ],
+                  "id": "activate-unit-here-label",
+                  "label": "ACTIVATE UNIT HERE",
+                  "measurement": "glyph-pixels",
+                  "parent": "activate-unit-here",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    761,
+                    338,
+                    771,
+                    350
+                  ],
+                  "id": "activate-unit-here-shortcut",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "activate-unit-here",
+                  "role": "shortcut"
+                },
+                {
+                  "bounds": [
+                    530,
+                    364,
+                    782,
+                    366
+                  ],
+                  "id": "row-2",
+                  "label": null,
+                  "measurement": "painted-separator",
+                  "parent": null,
+                  "role": "separator"
+                },
+                {
+                  "bounds": [
+                    529,
+                    373,
+                    782,
+                    393
+                  ],
+                  "id": "row-3",
+                  "label": "ZOOM TO BASE",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    540,
+                    378,
+                    640,
+                    390
+                  ],
+                  "id": "row-3-label",
+                  "label": "ZOOM TO BASE",
+                  "measurement": "glyph-pixels",
+                  "parent": "row-3",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    529,
+                    393,
+                    782,
+                    413
+                  ],
+                  "id": "row-4",
+                  "label": "CHANGE PRODUCTION",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    546,
+                    398,
+                    674,
+                    412
+                  ],
+                  "id": "row-4-label",
+                  "label": "CHANGE PRODUCTION",
+                  "measurement": "glyph-pixels",
+                  "parent": "row-4",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    529,
+                    413,
+                    782,
+                    433
+                  ],
+                  "id": "row-5",
+                  "label": "HURRY RECYCLING TANKS",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    546,
+                    418,
+                    698,
+                    432
+                  ],
+                  "id": "row-5-label",
+                  "label": "HURRY RECYCLING TANKS",
+                  "measurement": "glyph-pixels",
+                  "parent": "row-5",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    529,
+                    433,
+                    782,
+                    453
+                  ],
+                  "id": "row-6",
+                  "label": "SET TO EXPLORE",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    546,
+                    438,
+                    658,
+                    450
+                  ],
+                  "id": "row-6-label",
+                  "label": "SET TO EXPLORE",
+                  "measurement": "glyph-pixels",
+                  "parent": "row-6",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    529,
+                    453,
+                    782,
+                    473
+                  ],
+                  "id": "row-7",
+                  "label": "SET TO DISCOVER",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    546,
+                    458,
+                    666,
+                    470
+                  ],
+                  "id": "row-7-label",
+                  "label": "SET TO DISCOVER",
+                  "measurement": "glyph-pixels",
+                  "parent": "row-7",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    529,
+                    473,
+                    782,
+                    493
+                  ],
+                  "id": "row-8",
+                  "label": "SET TO BUILD",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    546,
+                    478,
+                    632,
+                    490
+                  ],
+                  "id": "row-8-label",
+                  "label": "SET TO BUILD",
+                  "measurement": "glyph-pixels",
+                  "parent": "row-8",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    529,
+                    493,
+                    782,
+                    513
+                  ],
+                  "id": "row-9",
+                  "label": "SET TO CONQUER",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    546,
+                    498,
+                    663,
+                    511
+                  ],
+                  "id": "row-9-label",
+                  "label": "SET TO CONQUER",
+                  "measurement": "glyph-pixels",
+                  "parent": "row-9",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    530,
+                    524,
+                    782,
+                    526
+                  ],
+                  "id": "row-10",
+                  "label": null,
+                  "measurement": "painted-separator",
+                  "parent": null,
+                  "role": "separator"
+                },
+                {
+                  "bounds": [
+                    529,
+                    533,
+                    782,
+                    553
+                  ],
+                  "id": "row-11",
+                  "label": "FIND A UNIT TO MOVE",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    541,
+                    538,
+                    672,
+                    550
+                  ],
+                  "id": "row-11-label",
+                  "label": "FIND A UNIT TO MOVE",
+                  "measurement": "glyph-pixels",
+                  "parent": "row-11",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    761,
+                    538,
+                    771,
+                    550
+                  ],
+                  "id": "row-11-shortcut",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "row-11",
+                  "role": "shortcut"
+                },
+                {
+                  "bounds": [
+                    529,
+                    553,
+                    782,
+                    573
+                  ],
+                  "id": "row-12",
+                  "label": "END THE TURN",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    541,
+                    558,
+                    622,
+                    570
+                  ],
+                  "id": "row-12-label",
+                  "label": "END THE TURN",
+                  "measurement": "glyph-pixels",
+                  "parent": "row-12",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    690,
+                    558,
+                    769,
+                    570
+                  ],
+                  "id": "row-12-shortcut",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "row-12",
+                  "role": "shortcut"
+                },
+                {
+                  "bounds": [
+                    530,
+                    584,
+                    782,
+                    586
+                  ],
+                  "id": "row-13",
+                  "label": null,
+                  "measurement": "painted-separator",
+                  "parent": null,
+                  "role": "separator"
+                },
+                {
+                  "bounds": [
+                    529,
+                    593,
+                    782,
+                    613
+                  ],
+                  "id": "row-14",
+                  "label": "INFO ON THIS SQUARE",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    541,
+                    598,
+                    667,
+                    612
+                  ],
+                  "id": "row-14-label",
+                  "label": "INFO ON THIS SQUARE",
+                  "measurement": "glyph-pixels",
+                  "parent": "row-14",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    696,
+                    598,
+                    769,
+                    612
+                  ],
+                  "id": "row-14-shortcut",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "row-14",
+                  "role": "shortcut"
+                },
+                {
+                  "bounds": [
+                    529,
+                    613,
+                    782,
+                    633
+                  ],
+                  "id": "row-15",
+                  "label": "HELP",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "option"
+                },
+                {
+                  "bounds": [
+                    541,
+                    618,
+                    571,
+                    632
+                  ],
+                  "id": "row-15-label",
+                  "label": "HELP",
+                  "measurement": "glyph-pixels",
+                  "parent": "row-15",
+                  "role": "text"
+                }
+              ]
+            },
+            "market": {
+              "faction_slots": {
+                "player:1": {
+                  "deadline_turn": 0,
+                  "stake": 0
+                },
+                "player:2": {
+                  "deadline_turn": 726,
+                  "stake": 1000
+                },
+                "player:3": {
+                  "deadline_turn": 0,
+                  "stake": 0
+                },
+                "player:4": {
+                  "deadline_turn": 0,
+                  "stake": 0
+                },
+                "player:5": {
+                  "deadline_turn": 0,
+                  "stake": 0
+                },
+                "player:6": {
+                  "deadline_turn": 0,
+                  "stake": 0
+                },
+                "player:7": {
+                  "deadline_turn": 0,
+                  "stake": 0
+                }
+              },
+              "headquarters": [
+                {
+                  "name": "The Hive",
+                  "native_slot": 0,
+                  "owner_slot": 2,
+                  "tile_xy": [
+                    1,
+                    3
+                  ]
+                },
+                {
+                  "name": "Children of Earth",
+                  "native_slot": 45,
+                  "owner_slot": 1,
+                  "tile_xy": [
+                    0,
+                    38
+                  ]
+                }
+              ]
+            },
+            "modal": 1,
+            "native_turn": 711,
+            "origin_city": {
+              "minerals": 4,
+              "name": "Resplendent Oak",
+              "native_slot": 46,
+              "owner_slot": 1,
+              "project": -3,
+              "project_name": "Recycling Tanks",
+              "tile_xy": [
+                4,
+                38
+              ],
+              "waiting": []
+            },
+            "route_tiles": [
+              {
+                "items": 537957379,
+                "occupant_slot": 1,
+                "territory_owner_slot": 1,
+                "tile_xy": [
+                  0,
+                  38
+                ]
+              },
+              {
+                "items": 537957379,
+                "occupant_slot": 1,
+                "territory_owner_slot": 1,
+                "tile_xy": [
+                  4,
+                  38
+                ]
+              },
+              {
+                "items": 537957376,
+                "occupant_slot": 7,
+                "territory_owner_slot": 1,
+                "tile_xy": [
+                  6,
+                  38
+                ]
+              }
+            ],
+            "selection": {
+              "mode": 0,
+              "selected_native_slot": -1
+            }
+          },
+          {
+            "actor": {
+              "damage": 0,
+              "design_id": 64,
+              "home_base_slot": 46,
+              "movement_spent": 0,
+              "name": "Recon Speeder",
+              "native_slot": 94,
+              "order": 0,
+              "owner_slot": 1,
+              "tile_xy": [
+                4,
+                38
+              ]
+            },
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                4,
+                38
+              ],
+              "top_left_tile_xy": [
+                33,
+                25
+              ],
+              "zoom_factor": 0
+            },
+            "design": {
+              "abilities": 0,
+              "armor": 1,
+              "capacity": 0,
+              "chassis": 1,
+              "cost": 3,
+              "flags": 133,
+              "name": "Recon Speeder",
+              "obsolete": 0,
+              "prototyped": true,
+              "reactor": 2,
+              "slot": 64,
+              "weapon": 1
+            },
+            "faction_credits": {
+              "player:1": 368,
+              "player:2": 478,
+              "player:3": 24,
+              "player:4": 110,
+              "player:5": 14,
+              "player:6": 17,
+              "player:7": 17
+            },
+            "factions": [
+              {
+                "alive": true,
+                "city_count": 2,
+                "is_human": true,
+                "native_slot": 1,
+                "unit_count": 8
+              },
+              {
+                "alive": true,
+                "city_count": 45,
+                "is_human": false,
+                "native_slot": 2,
+                "unit_count": 99
+              },
+              {
+                "alive": false,
+                "city_count": 0,
+                "is_human": false,
+                "native_slot": 3,
+                "unit_count": 0
+              },
+              {
+                "alive": false,
+                "city_count": 0,
+                "is_human": false,
+                "native_slot": 4,
+                "unit_count": 0
+              },
+              {
+                "alive": false,
+                "city_count": 0,
+                "is_human": false,
+                "native_slot": 5,
+                "unit_count": 0
+              },
+              {
+                "alive": false,
+                "city_count": 0,
+                "is_human": false,
+                "native_slot": 6,
+                "unit_count": 0
+              },
+              {
+                "alive": false,
+                "city_count": 0,
+                "is_human": false,
+                "native_slot": 7,
+                "unit_count": 0
+              }
+            ],
+            "id": "activated",
+            "input": {
+              "actor": 94,
+              "key": "KP_Right"
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2811",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    44,
+                    533,
+                    84,
+                    543
+                  ],
+                  "id": "map-menu",
+                  "label": "MENU",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    29,
+                    642,
+                    115,
+                    653
+                  ],
+                  "id": "unit-name",
+                  "label": "RECON SPEEDER",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    147,
+                    625,
+                    206,
+                    634
+                  ],
+                  "id": "elevation",
+                  "label": "ELEV: 248M",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    147,
+                    639,
+                    200,
+                    648
+                  ],
+                  "id": "terrain",
+                  "label": "FLAT & ARID",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ]
+            },
+            "market": {
+              "faction_slots": {
+                "player:1": {
+                  "deadline_turn": 0,
+                  "stake": 0
+                },
+                "player:2": {
+                  "deadline_turn": 726,
+                  "stake": 1000
+                },
+                "player:3": {
+                  "deadline_turn": 0,
+                  "stake": 0
+                },
+                "player:4": {
+                  "deadline_turn": 0,
+                  "stake": 0
+                },
+                "player:5": {
+                  "deadline_turn": 0,
+                  "stake": 0
+                },
+                "player:6": {
+                  "deadline_turn": 0,
+                  "stake": 0
+                },
+                "player:7": {
+                  "deadline_turn": 0,
+                  "stake": 0
+                }
+              },
+              "headquarters": [
+                {
+                  "name": "The Hive",
+                  "native_slot": 0,
+                  "owner_slot": 2,
+                  "tile_xy": [
+                    1,
+                    3
+                  ]
+                },
+                {
+                  "name": "Children of Earth",
+                  "native_slot": 45,
+                  "owner_slot": 1,
+                  "tile_xy": [
+                    0,
+                    38
+                  ]
+                }
+              ]
+            },
+            "modal": 0,
+            "native_turn": 711,
+            "origin_city": {
+              "minerals": 4,
+              "name": "Resplendent Oak",
+              "native_slot": 46,
+              "owner_slot": 1,
+              "project": -3,
+              "project_name": "Recycling Tanks",
+              "tile_xy": [
+                4,
+                38
+              ],
+              "waiting": []
+            },
+            "route_tiles": [
+              {
+                "items": 537957379,
+                "occupant_slot": 1,
+                "territory_owner_slot": 1,
+                "tile_xy": [
+                  0,
+                  38
+                ]
+              },
+              {
+                "items": 537957379,
+                "occupant_slot": 1,
+                "territory_owner_slot": 1,
+                "tile_xy": [
+                  4,
+                  38
+                ]
+              },
+              {
+                "items": 537957376,
+                "occupant_slot": 7,
+                "territory_owner_slot": 1,
+                "tile_xy": [
+                  6,
+                  38
+                ]
+              }
+            ],
+            "selection": {
+              "mode": 1,
+              "selected_native_slot": 94
+            }
+          },
+          {
+            "actor": {
+              "damage": 0,
+              "design_id": 64,
+              "home_base_slot": 46,
+              "movement_spent": 3,
+              "name": "Recon Speeder",
+              "native_slot": 94,
+              "order": 0,
+              "owner_slot": 1,
+              "tile_xy": [
+                6,
+                38
+              ]
+            },
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                4,
+                38
+              ],
+              "top_left_tile_xy": [
+                33,
+                25
+              ],
+              "zoom_factor": 0
+            },
+            "design": {
+              "abilities": 0,
+              "armor": 1,
+              "capacity": 0,
+              "chassis": 1,
+              "cost": 3,
+              "flags": 133,
+              "name": "Recon Speeder",
+              "obsolete": 0,
+              "prototyped": true,
+              "reactor": 2,
+              "slot": 64,
+              "weapon": 1
+            },
+            "faction_credits": {
+              "player:1": 368,
+              "player:2": 478,
+              "player:3": 24,
+              "player:4": 110,
+              "player:5": 14,
+              "player:6": 17,
+              "player:7": 17
+            },
+            "factions": [
+              {
+                "alive": true,
+                "city_count": 2,
+                "is_human": true,
+                "native_slot": 1,
+                "unit_count": 8
+              },
+              {
+                "alive": true,
+                "city_count": 45,
+                "is_human": false,
+                "native_slot": 2,
+                "unit_count": 99
+              },
+              {
+                "alive": false,
+                "city_count": 0,
+                "is_human": false,
+                "native_slot": 3,
+                "unit_count": 0
+              },
+              {
+                "alive": false,
+                "city_count": 0,
+                "is_human": false,
+                "native_slot": 4,
+                "unit_count": 0
+              },
+              {
+                "alive": false,
+                "city_count": 0,
+                "is_human": false,
+                "native_slot": 5,
+                "unit_count": 0
+              },
+              {
+                "alive": false,
+                "city_count": 0,
+                "is_human": false,
+                "native_slot": 6,
+                "unit_count": 0
+              },
+              {
+                "alive": false,
+                "city_count": 0,
+                "is_human": false,
+                "native_slot": 7,
+                "unit_count": 0
+              }
+            ],
+            "id": "east",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2811",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    44,
+                    533,
+                    84,
+                    543
+                  ],
+                  "id": "map-menu",
+                  "label": "MENU",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    29,
+                    642,
+                    115,
+                    653
+                  ],
+                  "id": "unit-name",
+                  "label": "RECON SPEEDER",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    147,
+                    625,
+                    206,
+                    634
+                  ],
+                  "id": "elevation",
+                  "label": "ELEV: 224M",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    147,
+                    639,
+                    200,
+                    648
+                  ],
+                  "id": "terrain",
+                  "label": "FLAT & ARID",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    48,
+                    656,
+                    95,
+                    667
+                  ],
+                  "id": "unit-stats",
+                  "label": "(2-2-2*2)",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    14,
+                    670,
+                    91,
+                    681
+                  ],
+                  "id": "unit-morale",
+                  "label": "VERY GREEN (+)",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    15,
+                    684,
+                    110,
+                    695
+                  ],
+                  "id": "unit-home",
+                  "label": "RESPLENDENT OAK",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    15,
+                    698,
+                    61,
+                    707
+                  ],
+                  "id": "unit-moves",
+                  "label": "MOVES: 1",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    15,
+                    712,
+                    70,
+                    721
+                  ],
+                  "id": "unit-orders",
+                  "label": "NO ORDERS",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    147,
+                    653,
+                    226,
+                    662
+                  ],
+                  "id": "nutrient-bonus",
+                  "label": "NUTRIENT BONUS",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    147,
+                    667,
+                    174,
+                    676
+                  ],
+                  "id": "farm",
+                  "label": "FARM",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ]
+            },
+            "market": {
+              "faction_slots": {
+                "player:1": {
+                  "deadline_turn": 0,
+                  "stake": 0
+                },
+                "player:2": {
+                  "deadline_turn": 726,
+                  "stake": 1000
+                },
+                "player:3": {
+                  "deadline_turn": 0,
+                  "stake": 0
+                },
+                "player:4": {
+                  "deadline_turn": 0,
+                  "stake": 0
+                },
+                "player:5": {
+                  "deadline_turn": 0,
+                  "stake": 0
+                },
+                "player:6": {
+                  "deadline_turn": 0,
+                  "stake": 0
+                },
+                "player:7": {
+                  "deadline_turn": 0,
+                  "stake": 0
+                }
+              },
+              "headquarters": [
+                {
+                  "name": "The Hive",
+                  "native_slot": 0,
+                  "owner_slot": 2,
+                  "tile_xy": [
+                    1,
+                    3
+                  ]
+                },
+                {
+                  "name": "Children of Earth",
+                  "native_slot": 45,
+                  "owner_slot": 1,
+                  "tile_xy": [
+                    0,
+                    38
+                  ]
+                }
+              ]
+            },
+            "modal": 0,
+            "native_turn": 711,
+            "origin_city": {
+              "minerals": 4,
+              "name": "Resplendent Oak",
+              "native_slot": 46,
+              "owner_slot": 1,
+              "project": -3,
+              "project_name": "Recycling Tanks",
+              "tile_xy": [
+                4,
+                38
+              ],
+              "waiting": []
+            },
+            "route_tiles": [
+              {
+                "items": 537957379,
+                "occupant_slot": 1,
+                "territory_owner_slot": 1,
+                "tile_xy": [
+                  0,
+                  38
+                ]
+              },
+              {
+                "items": 537957377,
+                "occupant_slot": 1,
+                "territory_owner_slot": 1,
+                "tile_xy": [
+                  4,
+                  38
+                ]
+              },
+              {
+                "items": 537957378,
+                "occupant_slot": 1,
+                "territory_owner_slot": 1,
+                "tile_xy": [
+                  6,
+                  38
+                ]
+              }
+            ],
+            "selection": {
+              "mode": 1,
+              "selected_native_slot": 94
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "15c08a18b52d13b298dde8c83fa86d57a08bcb0e4b08275d01b8e2c98bbe22a2",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "game.recon_speeder_deployment.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "name": "smacx-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2",
+    "primary_seal": {
+      "name": "manifest.private.json",
+      "sha256": "ec1dcab8d47bb1aacb4a5fa2e6803de59a60e1cadd5dd9f4729bdf75e9761552"
+    },
+    "replay_source": {
+      "byte_count": 235668,
+      "name": "TRACE710.SAV",
+      "native_turn": 711,
+      "receipt_sha256": "e04700419b856ad3efc95323064d98216be2c807f31f7411c4c5c786207a373d",
+      "sha256": "94f8be9b1aa983dbc684a339b90dfc47d1a362097d9c0561bdddbafce8cd715b"
+    }
+  },
+  "repeat": 2,
+  "suite_sha256": "c58736ac04b7df7fe9fe13df02393154368bece747945c917597bf6c32692401",
+  "version": 1
+}

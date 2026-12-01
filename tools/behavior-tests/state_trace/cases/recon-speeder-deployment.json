@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "citizen-gaian-farm-my2811-resplendent-oak-recon-speeder",
+      "algorithm": "game.recon_speeder_deployment.v1",
+      "input": {
+        "save": {
+          "name": "TRACE710.SAV",
+          "byte_count": 235668,
+          "sha256": "94f8be9b1aa983dbc684a339b90dfc47d1a362097d9c0561bdddbafce8cd715b",
+          "receipt_sha256": "e04700419b856ad3efc95323064d98216be2c807f31f7411c4c5c786207a373d",
+          "native_turn": 711
+        },
+        "campaign": {
+          "session_sha256": "9640403d1475ff82f1a76a35454953b23857ed83894a7e723ea33addc8c48090",
+          "source_sha256": "e372999aa1c884b152d8918722c6567108bc5b4ae923ac2bc6aec5107b2e662f",
+          "map_sha256": "8019d86073c0bc370b110dc19524c8a567a47d628ab4f734c08d5d70e60f1c29",
+          "seed": 1,
+          "width": 40,
+          "height": 80,
+          "viewport": [
+            1024,
+            768
+          ]
+        },
+        "years": [
+          2811
+        ],
+        "primary_seal": {
+          "name": "manifest.private.json",
+          "sha256": "ec1dcab8d47bb1aacb4a5fa2e6803de59a60e1cadd5dd9f4729bdf75e9761552"
+        },
+        "source_world": {
+          "name": "my2811.private.json",
+          "sha256": "56b64bcd1035e29a039dcd47651c9e6d7deef6203825df8ebb20ed80fc5e2897"
+        },
+        "primary_market": {
+          "name": "campaign-my2811-t710-verified-map.market-campaign.private.json",
+          "sha256": "7314058188d20a58a6e78c0d2e5e45269e4272d19e218ac287260e6a219c53ad"
+        },
+        "actor": {
+          "native_slot": 94,
+          "owner_slot": 1,
+          "design_id": 64,
+          "name": "Recon Speeder",
+          "home_base_slot": 46,
+          "damage": 0
+        },
+        "origin_city": {
+          "tile_xy": [
+            4,
+            38
+          ],
+          "native_slot": 46,
+          "owner_slot": 1,
+          "name": "Resplendent Oak",
+          "project": -3,
+          "minerals": 4
+        },
+        "route_tiles": [
+          [
+            0,
+            38
+          ],
+          [
+            4,
+            38
+          ],
+          [
+            6,
+            38
+          ]
+        ]
+      }
+    }
+  ]
+}
