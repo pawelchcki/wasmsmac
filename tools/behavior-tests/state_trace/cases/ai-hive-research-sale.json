@@ -1,0 +1,323 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-original-hive-research-sale-pay",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "original-hive-research-sale-after-treaty",
+          "profile": "ai-hive-research-sale-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "contact_words": [
+            8,
+            8
+          ],
+          "gaian_treasury_fixture": {
+            "owner": "player:1",
+            "before": 11,
+            "after": 100
+          },
+          "reply": "pay"
+        },
+        "actions": [
+          {
+            "id": "treaty-further-business",
+            "kind": "original-research-sale-input"
+          },
+          {
+            "id": "funds-readback",
+            "kind": "original-research-sale-input"
+          },
+          {
+            "id": "proposal-menu",
+            "kind": "original-research-sale-input"
+          },
+          {
+            "id": "research-selected",
+            "kind": "original-research-sale-input"
+          },
+          {
+            "id": "consideration-menu",
+            "kind": "original-research-sale-input"
+          },
+          {
+            "id": "energy-selected",
+            "kind": "original-research-sale-input"
+          },
+          {
+            "id": "sale-offered",
+            "kind": "original-research-sale-input"
+          },
+          {
+            "id": "payment-selected",
+            "kind": "original-research-sale-input"
+          },
+          {
+            "id": "acquisition",
+            "kind": "original-research-sale-input"
+          },
+          {
+            "id": "further-business",
+            "kind": "original-research-sale-input"
+          },
+          {
+            "id": "returned-to-map",
+            "kind": "original-research-sale-input"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "treaty-further-business",
+            "after_action": "treaty-further-business"
+          },
+          {
+            "id": "funds-readback",
+            "after_action": "funds-readback"
+          },
+          {
+            "id": "proposal-menu",
+            "after_action": "proposal-menu"
+          },
+          {
+            "id": "research-selected",
+            "after_action": "research-selected"
+          },
+          {
+            "id": "consideration-menu",
+            "after_action": "consideration-menu"
+          },
+          {
+            "id": "energy-selected",
+            "after_action": "energy-selected"
+          },
+          {
+            "id": "sale-offered",
+            "after_action": "sale-offered"
+          },
+          {
+            "id": "payment-selected",
+            "after_action": "payment-selected"
+          },
+          {
+            "id": "acquisition",
+            "after_action": "acquisition"
+          },
+          {
+            "id": "further-business",
+            "after_action": "further-business"
+          },
+          {
+            "id": "returned-to-map",
+            "after_action": "returned-to-map"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gaian-original-hive-research-sale-refuse",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "original-hive-research-sale-after-treaty",
+          "profile": "ai-hive-research-sale-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "contact_words": [
+            8,
+            8
+          ],
+          "gaian_treasury_fixture": {
+            "owner": "player:1",
+            "before": 11,
+            "after": 100
+          },
+          "reply": "refuse"
+        },
+        "actions": [
+          {
+            "id": "treaty-further-business",
+            "kind": "original-research-sale-input"
+          },
+          {
+            "id": "funds-readback",
+            "kind": "original-research-sale-input"
+          },
+          {
+            "id": "proposal-menu",
+            "kind": "original-research-sale-input"
+          },
+          {
+            "id": "research-selected",
+            "kind": "original-research-sale-input"
+          },
+          {
+            "id": "consideration-menu",
+            "kind": "original-research-sale-input"
+          },
+          {
+            "id": "energy-selected",
+            "kind": "original-research-sale-input"
+          },
+          {
+            "id": "sale-offered",
+            "kind": "original-research-sale-input"
+          },
+          {
+            "id": "further-business",
+            "kind": "original-research-sale-input"
+          },
+          {
+            "id": "returned-to-map",
+            "kind": "original-research-sale-input"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "treaty-further-business",
+            "after_action": "treaty-further-business"
+          },
+          {
+            "id": "funds-readback",
+            "after_action": "funds-readback"
+          },
+          {
+            "id": "proposal-menu",
+            "after_action": "proposal-menu"
+          },
+          {
+            "id": "research-selected",
+            "after_action": "research-selected"
+          },
+          {
+            "id": "consideration-menu",
+            "after_action": "consideration-menu"
+          },
+          {
+            "id": "energy-selected",
+            "after_action": "energy-selected"
+          },
+          {
+            "id": "sale-offered",
+            "after_action": "sale-offered"
+          },
+          {
+            "id": "further-business",
+            "after_action": "further-business"
+          },
+          {
+            "id": "returned-to-map",
+            "after_action": "returned-to-map"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gaian-original-hive-research-sale-stock-treasury",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "original-hive-research-sale-after-treaty",
+          "profile": "ai-hive-research-sale-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "contact_words": [
+            8,
+            8
+          ],
+          "gaian_treasury_fixture": null,
+          "reply": "stock-treasury"
+        },
+        "actions": [
+          {
+            "id": "treaty-further-business",
+            "kind": "original-research-sale-input"
+          },
+          {
+            "id": "funds-readback",
+            "kind": "original-research-sale-input"
+          },
+          {
+            "id": "proposal-menu",
+            "kind": "original-research-sale-input"
+          },
+          {
+            "id": "research-selected",
+            "kind": "original-research-sale-input"
+          },
+          {
+            "id": "consideration-menu",
+            "kind": "original-research-sale-input"
+          },
+          {
+            "id": "energy-selected",
+            "kind": "original-research-sale-input"
+          },
+          {
+            "id": "funds-refused",
+            "kind": "original-research-sale-input"
+          },
+          {
+            "id": "further-business",
+            "kind": "original-research-sale-input"
+          },
+          {
+            "id": "returned-to-map",
+            "kind": "original-research-sale-input"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "treaty-further-business",
+            "after_action": "treaty-further-business"
+          },
+          {
+            "id": "funds-readback",
+            "after_action": "funds-readback"
+          },
+          {
+            "id": "proposal-menu",
+            "after_action": "proposal-menu"
+          },
+          {
+            "id": "research-selected",
+            "after_action": "research-selected"
+          },
+          {
+            "id": "consideration-menu",
+            "after_action": "consideration-menu"
+          },
+          {
+            "id": "energy-selected",
+            "after_action": "energy-selected"
+          },
+          {
+            "id": "funds-refused",
+            "after_action": "funds-refused"
+          },
+          {
+            "id": "further-business",
+            "after_action": "further-business"
+          },
+          {
+            "id": "returned-to-map",
+            "after_action": "returned-to-map"
+          }
+        ]
+      }
+    }
+  ]
+}
