@@ -85,6 +85,12 @@ class OriginalT1080Tests(unittest.TestCase):
         self.assertEqual({(tuple(r['point']), r['actor']['native_slot']) for r in project}, {((14, 60), 3)})
         installed = [r for r in project if r['installed']]
         self.assertEqual([r['production_project'] for r in installed], [-97, 131, 131])
+        queues = [r for r in self.locations if r['pointer'].startswith('/audit/events/elevator_readings/')]
+        self.assertEqual([r['checkpoint'] for r in queues], [p['stage'] for p in readings[1:]])
+        self.assertEqual([(r['point'], r['production_project']) for r in queues],
+                         [([14, 60], -97), ([14, 60], -97), ([14, 60], 131), ([14, 60], 131)])
+        self.assertEqual([r['source_receipt_sha256'] for r in queues],
+                         [p['receipt']['sha256'] for p in readings[1:]])
         self.assertEqual([r['source_receipt_sha256'] for r in installed],
                          [p['receipt']['sha256'] for p in readings[2:]])
         completion = events['elevator_notice']

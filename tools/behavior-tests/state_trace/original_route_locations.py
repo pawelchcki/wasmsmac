@@ -780,6 +780,23 @@ def theory_queue_locations(source, document, stage_lookup):
                    actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['base_slot']})
 
 
+def named_project_queue_locations(source, document, stage_lookup):
+    audit = document.get('audit', {}).get('events', {})
+    for i, reading in enumerate(audit.get('elevator_readings', ())):
+        if reading['stage'] not in stage_lookup:
+            continue
+        path, stage = stage_lookup[reading['stage']]
+        status = reading['status']
+        queue = status['actual_queue']
+        yield dict(stage_metadata(source, path, stage),
+                   pointer=pointer(('audit', 'events', 'elevator_readings', i, 'status', 'actual_queue', 'tile')),
+                   kind='point', space=MAP_TILE, label=status['named_queue_site'], point=queue['tile'],
+                   project_id=status['project_catalogue_id'], project_location_slot=status['project_location_slot'],
+                   production_project=queue['project'], production_minerals=queue['minerals'],
+                   source_receipt_sha256=reading['receipt']['sha256'],
+                   actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
+
+
 def original_event_queue_locations(source, document, stage_lookup):
     audit = document.get('audit', {}).get('events')
     if not audit or 'society_grid' not in audit:
@@ -1129,6 +1146,7 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
             yield from population_boundary_locations(source, document, stage_lookup)
             yield from theory_queue_locations(source, document, stage_lookup)
             yield from original_event_queue_locations(source, document, stage_lookup)
+            yield from named_project_queue_locations(source, document, stage_lookup)
             yield from keyboard_movement_locations(source, document, stage_lookup)
             yield from worked_city_locations(source, document, stage_lookup)
             yield from original_city_phase_locations(source, document, stage_lookup)
