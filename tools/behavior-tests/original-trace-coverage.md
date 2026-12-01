@@ -6302,6 +6302,15 @@ at the command boundary. The later city screens show Children of Earth
 at minus one and Oak at two, with the original support rosters attached.
 [Original Shard Rover home-base transfer](state_trace/oak-shard-rover-rehome.md)
 
+The original MY3201–3211 campaign records dust abatement and the two
+Gaian cities’ measured energy restoration. The same live original
+continued after runtime files were restored. Two genuine original
+Windows driver acknowledgments fill the physical input evidence at the
+riot prompt, with their independently measured original frame controls.
+The normalized record preserves the campaign journal’s missing rows and
+verifies 112 scheduled primary saves.
+[Original MY3201–3211 campaign](state_trace/post-retirement-t1110.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

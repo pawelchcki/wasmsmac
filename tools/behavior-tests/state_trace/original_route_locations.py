@@ -780,6 +780,43 @@ def theory_queue_locations(source, document, stage_lookup):
                    actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['base_slot']})
 
 
+def recovery_riot_locations(source, document, kinds):
+    audit = document.get('audit', {}).get('recovery', {})
+    controls = {entry['message']: (i, entry) for i, entry in enumerate(audit.get('transport_controls', ()))}
+    viewport = document['coordinates']['viewport_size']
+    for i, view in enumerate(audit.get('riot_views', ())):
+        stem = ('audit', 'recovery', 'riot_views', i, 'paint')
+        frame = view['frame']
+        metadata = dict(source=source.as_posix(), edition='alien-crossfire', executable_sha256=EXECUTABLE,
+                        case=source.stem, observation_mode='one-consecutive-original-campaign',
+                        checkpoint=frame['name'].removesuffix('.png'), viewport_sha256=frame['sha256'])
+        if 'rectangle' in kinds:
+            for j, element in enumerate(view['paint']):
+                state = {'selected': element['selected']} if 'selected' in element else {}
+                yield rectangle(metadata, (*stem, j, 'bounds'), element['label'] or 'Notice image', element['bounds'],
+                                viewport_size=viewport, role=element['role'], measurement=element['measurement'], **state)
+        if 'point' in kinds:
+            position, control = controls[view['transport_message']]
+            j, = [j for j, element in enumerate(view['paint']) if element['id'] == view['control']]
+            yield dict(metadata, pointer=pointer(('audit', 'recovery', 'transport_controls', position, 'point')),
+                       kind='point', space=VIEWPORT_SPACE, label=view['paint'][j]['label'], point=control['point'],
+                       viewport_size=viewport, control_pointer=pointer((*stem, j, 'bounds')),
+                       source_receipt_sha256=control['source']['sha256'], transport_message=control['message'])
+
+
+def dust_intake_locations(source, document, stage_lookup):
+    audit = document.get('audit', {}).get('dust', {})
+    for i, phase in enumerate(audit.get('settled_weather', ())):
+        path, stage = stage_lookup[f"MY{2100 + phase['native_turn']}"]
+        metadata = stage_metadata(source, path, stage)
+        for j, (name, tile, intake, slot) in enumerate(phase['observed_intake_rows']):
+            yield dict(metadata, pointer=pointer(('audit', 'dust', 'settled_weather', i, 'observed_intake_rows', j, 1)),
+                       kind='point', space=MAP_TILE, label=name, point=tile, intake=intake,
+                       stored_global_dust=phase['stored_global_dust'],
+                       source_receipt_sha256=phase['native_observation']['sha256'],
+                       actor={'kind': 'base', 'owner_slot': 1, 'native_slot': slot})
+
+
 def asteroid_boundary_locations(source, document, stage_lookup):
     audit = document.get('audit', {}).get('asteroid', {})
     if 'original_named_removed_site' not in audit:
@@ -1016,6 +1053,7 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
         source = path.relative_to(directory)
         document = route_document(path, 'provenance')
         yield from historical_hercules_locations(source, document, kinds)
+        yield from recovery_riot_locations(source, document, kinds)
         selected_project = document.get('audit', {}).get('selected_original_entry', {}).get('option')
         stage_lookup = {}
         for index, stage in enumerate(document['route']):
@@ -1225,6 +1263,7 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
             yield from named_project_queue_locations(source, document, stage_lookup)
             yield from hail_radius_locations(source, document, stage_lookup)
             yield from asteroid_boundary_locations(source, document, stage_lookup)
+            yield from dust_intake_locations(source, document, stage_lookup)
             yield from keyboard_movement_locations(source, document, stage_lookup)
             yield from worked_city_locations(source, document, stage_lookup)
             yield from original_city_phase_locations(source, document, stage_lookup)
