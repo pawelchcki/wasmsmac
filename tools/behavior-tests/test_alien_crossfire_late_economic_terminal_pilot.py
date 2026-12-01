@@ -2,13 +2,15 @@
 
 from copy import deepcopy
 import os
+from pathlib import Path
 import unittest
 from unittest.mock import patch
 
 from compare import read_json
 from protocol import ProtocolError, probe_request
 
-with patch.dict(os.environ, {'SMAC_UI_WINDOWS_PYTHON_ROOT': '/nonexistent'}):
+with patch.dict(os.environ, {'SMAC_UI_WINDOWS_PYTHON_ROOT': os.environ.get(
+        'SMAC_UI_WINDOWS_PYTHON_ROOT', str(Path(__file__).parent))}):
     from state_trace import alien_crossfire_late_economic_terminal_pilot_original as pilot
 
 
@@ -66,7 +68,6 @@ class OriginalLateEconomicTerminalPilotTests(unittest.TestCase):
         blocked = {**self.context, 'modal_flag': 1}
         with patch.object(pilot, 'picture'), patch.object(pilot, 'context_at', return_value=blocked), patch.object(
                 pilot, 'read_boundary', return_value={'status': 'native-modal-observed'}) as boundary:
-            from pathlib import Path
             observed, result = pilot.wait_ready(None, None, None, Path('unused'), 726, [890, 584])
         self.assertIsNone(observed)
         self.assertEqual(result['status'], 'native-modal-observed')
