@@ -723,6 +723,32 @@ def survey_pod_facility_locations(source, document, stage_lookup):
                                            dict(metadata, city_name=city['city_name']))
 
 
+def population_boundary_locations(source, document, stage_lookup):
+    audit = document.get('audit', {}).get('population_boundary')
+    if not audit:
+        return
+    stem = ('audit', 'population_boundary')
+    for i, sample in enumerate(audit['native_city_boundaries']):
+        path, stage = stage_lookup[sample['stage']]
+        metadata = stage_metadata(source, path, stage)
+        city = sample['city']
+        yield dict(metadata, pointer=pointer((*stem, 'native_city_boundaries', i, 'city')),
+                   kind='point', fields=['x', 'y'], space=MAP_TILE, label=audit['terminal_city']['city_name'],
+                   point=[city['x'], city['y']], population=city['population'],
+                   source_receipt_sha256=audit['source_sha256'],
+                   actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['runtime_id']})
+    path, stage = stage_lookup[audit['terminal_stage']]
+    metadata = stage_metadata(source, path, stage)
+    checked = audit['terminal_city']
+    city = checked['base']
+    for facility, installed in checked['installed_facility_bits'].items():
+        yield dict(metadata, pointer=pointer((*stem, 'terminal_city', 'base')), kind='point',
+                   fields=['x', 'y'], space=MAP_TILE, label=checked['labels'][facility], point=[city['x'], city['y']],
+                   facility_id=int(facility), installed=installed, source_receipt_sha256=audit['facility_source']['sha256'],
+                   installed_facility_pointer=pointer((*stem, 'terminal_city', 'installed_facility_bits', facility)),
+                   actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['runtime_id']})
+
+
 def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
     inputs = {
         1459: ('optical-computers-award', 'OK'),
@@ -914,9 +940,13 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                                viewport_size=document['coordinates']['viewport_size'],
                                geometry_source='original-native-map-projection')
                 if builders := stage.get('original_builders'):
+                    builder_metadata = dict(metadata)
+                    source_fields = stage['source']
+                    if receipt := source_fields.get('original-builders_sha256') or source_fields.get('survey_pod_audit_sha256'):
+                        builder_metadata['source_receipt_sha256'] = receipt
                     for i, record in enumerate(builders['current_original_cities']):
                         city = record['city']
-                        yield dict(metadata, pointer=pointer((*stage_path, 'original_builders', 'current_original_cities',
+                        yield dict(builder_metadata, pointer=pointer((*stage_path, 'original_builders', 'current_original_cities',
                                                              i, 'city')), kind='point', fields=['x', 'y'], space=MAP_TILE,
                                    label=record['city_name'], point=[city['x'], city['y']],
                                    production_project=city['project_id'], production_minerals=city['raw_minerals'],
@@ -1026,6 +1056,7 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
             yield from haze_city_locations(source, document, stage_lookup)
             yield from hive_census_locations(source, document, stage_lookup)
             yield from survey_pod_facility_locations(source, document, stage_lookup)
+            yield from population_boundary_locations(source, document, stage_lookup)
             yield from keyboard_movement_locations(source, document, stage_lookup)
             yield from worked_city_locations(source, document, stage_lookup)
             yield from original_city_phase_locations(source, document, stage_lookup)

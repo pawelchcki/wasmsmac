@@ -5966,6 +5966,16 @@ installed-facility read identifies the same four sites. The final save
 preserves 40 cities and 1,099 units across all seven native faction slots.
 [Turn 1030 campaign](state_trace/post-retirement-t1030.md)
 
+The Turn 1030 through Turn 1040 campaign preserves 46 checkpoints and
+42 physical inputs. The original MY3140 HUD reports a Habitation Dome
+requirement at Children of Earth. Four native samples keep its population
+at 14. A separate original facility reading confirms Hab Complex and
+checks that the Dome is absent. The Yang Mine Survey Pod notice matches
+an installed local facility. An exact native 1034 market pair retains the
+same 48,758 Hive credits at both endpoints. The final save holds 40 cities
+and 1,310 units across all seven native faction slots.
+[Turn 1040 campaign](state_trace/post-retirement-t1040.md)
+
 The original location index now includes 116 registered Turn 920
 Workshop rectangles, the Hovertank title glyph, and 24 original
 Terraform menu separators. It also exposes the named original city
