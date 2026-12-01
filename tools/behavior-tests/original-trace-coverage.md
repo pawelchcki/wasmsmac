@@ -5873,6 +5873,14 @@ original pointer inputs, four Hive notices, and the original differences
 from the uninterrupted campaign.
 [Fresh Hab Complex purchase and growth](state_trace/t930-children-of-earth-hab-complex-contract.md)
 
+Two fresh Turn 940 originals reproduce the 292-credit Robotic Assembly
+Plant purchase at Resplendent Oak. Both record facility 19 already
+installed during the completion notice. At settlement, adjusted mineral
+intake rises from two to three and surplus from one to two, with the
+same raw intake. The readings persist at MY3043. The trace keeps both
+original Hive mining notices and 18 original click locations.
+[Fresh Robotic Assembly Plant purchase and effect](state_trace/t940-oak-robotic-assembly-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

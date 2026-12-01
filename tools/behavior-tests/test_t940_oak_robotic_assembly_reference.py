@@ -85,6 +85,13 @@ class Trace940OakAssemblyTests(unittest.TestCase):
         self.assertTrue(any(row['checkpoint'] == 'oak-persistence-located' and row.get('point') == [576, 288] for row in index))
         self.assertTrue(any(row['checkpoint'] == 'oak-persistence' and row.get('point') == [4, 38] and
                             row['space'] == 'original-map-tile' for row in index))
+        clicks = [row for row in index if row['pointer'].endswith('/pointer_input/click_viewport_point')]
+        self.assertEqual(len(clicks), 18)
+        self.assertEqual({row['checkpoint']: row['point'] for row in clicks}, {
+            stage['id']: stage['pointer_input']['click_viewport_point']
+            for stage in self.points.values() if 'pointer_input' in stage
+        })
+        self.assertEqual({row['space'] for row in clicks}, {'viewport-pixels-top-left'})
 
     def test_mutated_adjusted_intake_or_original_timing_fails(self):
         for phase, change in (
