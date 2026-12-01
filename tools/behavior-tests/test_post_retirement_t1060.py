@@ -86,6 +86,13 @@ class OriginalT1060Tests(unittest.TestCase):
         self.assertEqual((facility['point'], facility['actor']), ([19, 5], {'kind': 'base', 'owner_slot': 2, 'native_slot': 20}))
         self.assertEqual(facility['source_receipt_sha256'], audit['installed_facilities_source']['sha256'])
         observation, = audit['observations']
+        queues = [r for r in self.locations if '/production_queues/' in r['pointer']]
+        self.assertEqual([r['checkpoint'] for r in queues], observation['stages'])
+        self.assertEqual([(r['point'], r['actor']) for r in queues], [(facility['point'], facility['actor'])] * 4)
+        self.assertEqual([(r['production_project'], r['production_minerals']) for r in queues],
+                         [(-41, 140), (-41, 16), (-30, 29), (133, 71)])
+        self.assertEqual([r['source_receipt_sha256'] for r in queues],
+                         [p['source']['sha256'] for p in observation['native_city_boundaries']])
         self.assertEqual(observation['next_original_view']['sha256'],
                          observation['original_acknowledgement']['actual_after_frame']['sha256'])
 

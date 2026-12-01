@@ -722,8 +722,19 @@ def survey_pod_facility_locations(source, document, stage_lookup):
     metadata['source_receipt_sha256'] = audit['installed_facilities_source']['sha256']
     for i, observation in enumerate(audit['observations']):
         city = observation['terminal_city']
-        yield from city_facility_locations(city, ('audit', 'survey_pods', 'observations', i, 'terminal_city'),
-                                           dict(metadata, city_name=city['city_name']))
+        name = city['city_name']
+        stem = ('audit', 'survey_pods', 'observations', i)
+        yield from city_facility_locations(city, (*stem, 'terminal_city'), dict(metadata, city_name=name))
+        if 'production_queues' not in observation:
+            continue
+        for j, (identity, queue) in enumerate(zip(observation['stages'], observation['production_queues'], strict=True)):
+            queue_path, queue_stage = stage_lookup[identity]
+            yield dict(stage_metadata(source, queue_path, queue_stage),
+                       pointer=pointer((*stem, 'production_queues', j, 'tile')),
+                       kind='point', space=MAP_TILE, label=name, point=queue['tile'],
+                       production_project=queue['project'], production_minerals=queue['minerals'],
+                       source_receipt_sha256=queue_stage['source']['checkpoint_sha256'],
+                       actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
 
 
 def population_boundary_locations(source, document, stage_lookup):
