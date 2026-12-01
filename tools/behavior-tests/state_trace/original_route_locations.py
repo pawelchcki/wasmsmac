@@ -1,5 +1,6 @@
 """Index native locations and measured paint from original campaign routes."""
 
+from collections import Counter
 import json
 import re
 from pathlib import Path
@@ -277,12 +278,16 @@ def retirement_campaign_locations(directory, kinds=('rectangle',)):
 
 
 
-def project_readback_locations(project, stage_path, metadata):
+def project_readback_locations(project, stage_path, metadata, selected_project=None):
     labels = project['original_catalogue_labels']
     slot = project['project_location_slot']
     for position, queue in enumerate(project['city_queues_and_names']):
         installed = slot == queue['base_slot']
-        active = labels.get(str(-queue['project']))
+        active_id = -queue['project']
+        active = labels.get(str(active_id))
+        selected = selected_project is not None and active_id == selected_project['id']
+        if selected:
+            active = selected_project['label']
         if not (installed or active):
             continue
         label = labels[str(project['project_id'])] if installed else f'{active} production'
@@ -292,7 +297,27 @@ def project_readback_locations(project, stage_path, metadata):
                      actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
         if installed or queue['project'] == -project['project_id']:
             entry['project_location_slot'] = slot
+        if selected and not installed:
+            entry['production_label_pointer'] = '/audit/selected_original_entry/option/label'
         yield entry
+
+    label_counts = Counter(label.strip().casefold() for label in labels.values() if isinstance(label, str))
+    for position, queue in enumerate(project['city_queues_and_names']):
+        facilities = queue.get('installed_facilities')
+        if not isinstance(facilities, list):
+            continue
+        stem = (*stage_path, 'project_readback', 'city_queues_and_names', position)
+        for index, facility in enumerate(facilities):
+            if type(facility) is not int or facility < 1 or facilities.count(facility) != 1:
+                continue
+            label = labels.get(str(facility))
+            if not isinstance(label, str) or not label.strip() or label_counts[label.strip().casefold()] != 1:
+                continue
+            yield dict(metadata, pointer=pointer((*stem, 'tile')), kind='point', space=MAP_TILE,
+                       label=label, point=queue['tile'], city_name=queue['city_name'],
+                       facility_id=facility, installed=True,
+                       installed_facility_pointer=pointer((*stem, 'installed_facilities', index)),
+                       actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
 
 
 def environmental_change_locations(source, document, stage_lookup):
@@ -431,6 +456,7 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
     for path in sorted((directory / FOLLOW_ON_DIRECTORY).glob('*.json')):
         source = path.relative_to(directory)
         document = route_document(path, 'provenance')
+        selected_project = document.get('audit', {}).get('selected_original_entry', {}).get('option')
         stage_lookup = {}
         for index, stage in enumerate(document['route']):
             stage_path = ('route', index)
@@ -516,7 +542,7 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                                        production_project=queue['project'], production_minerals=queue['minerals'],
                                        actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
                 if readback := stage.get('project_readback'):
-                    yield from project_readback_locations(readback, stage_path, metadata)
+                    yield from project_readback_locations(readback, stage_path, metadata, selected_project)
                 for field in ('intake_witness', 'dust_cloud'):
                     if intake := stage.get(field):
                         for position, city in enumerate(intake['city_stored_intakes']):

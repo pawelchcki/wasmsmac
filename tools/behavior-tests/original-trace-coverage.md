@@ -5679,6 +5679,15 @@ Living Refinery location, native research and all ten observed Turn
 Complete clicks linked to measured controls in the same year.
 [Turn 860 campaign](state_trace/post-retirement-t860.md)
 
+The Turn 860 through Turn 870 archive locates the Aerospace Complex
+installation at Children of Earth. The later picker offers Sky Hydroponics
+Lab and Orbital Power Transmitter. Confirming the transmitter changes the
+capital queue and ordinary production raises its mineral stock to five.
+The recorded research award and chooser show Photon/Wave Mechanics and
+Monopole Magnets. Fifteen original inputs link to measured controls,
+including nine of the ten recorded Turn Complete clicks.
+[Turn 870 campaign](state_trace/post-retirement-t870.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
