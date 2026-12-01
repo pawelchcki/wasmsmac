@@ -6124,6 +6124,15 @@ to measured original controls, and the five focus changes have their
 own original rectangles.
 [Fresh Repair Bay Workshop eligibility and Apply](state_trace/t1000-repair-bay-contract.md)
 
+Two further fresh Turn 1000 originals replay the certified Repair Bay
+Workshop route and inspect both stock original city production lists.
+Two measured pages at each city expose all 25 Children of Earth and
+24 Oak choices. Both omit the registered transport. Cancel preserves
+existing Stockpile Energy queues and mineral stocks. The trace preserves
+eight original physical input points, six direct controls, and both
+original city map picks.
+[Fresh Repair Fusion Transport production limits](state_trace/t1000-repair-catalogue-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

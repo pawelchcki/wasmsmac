@@ -49,6 +49,18 @@ class Trace1000RepairCatalogueTests(unittest.TestCase):
             path.parent.mkdir(parents=True)
             copyfile(OBSERVATION, path)
             index = list(locations(directory, ('rectangle', 'point')))
+        by_pointer = {r['pointer']: r for r in index}
+        clicks = [r for r in index if r['pointer'].endswith('/click_viewport_point')]
+        linked = [r for r in clicks if 'control_pointer' in r]
+        self.assertEqual((len(clicks), len(linked)), (8, 6))
+        for entry in linked:
+            control = by_pointer[entry['control_pointer']]
+            self.assertEqual(entry['checkpoint'], control['checkpoint'])
+            x, y = entry['point']
+            left, top, right, bottom = control['bounds']
+            self.assertTrue(left <= x < right and top <= y < bottom)
+        self.assertEqual([(r['checkpoint'], r['point']) for r in clicks if 'control_pointer' not in r],
+                         [('capital-located', [384, 288]), ('oak-open-located', [576, 288])])
         for name, located, tile in (('capital', 'capital-located', [0, 38]), ('oak', 'oak-open-located', [4, 38])):
             key = f'{name}-choose-home'
             bounds = contract.elements(self.points[key])['cancel']['bounds']
