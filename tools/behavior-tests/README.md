@@ -42,6 +42,14 @@ earlier advances without click receipts and other steps without a recorded
 point have no added viewport input location. Existing contract-specific
 pointers retain their own routes and coordinate spaces.
 
+The late-campaign Recycling Tanks, Hab Complex, Rover Formers and Rover
+Solar traces add 9, 10, 17 and 4 explicit clicks, respectively. Their
+stage points inherit the recorded 1024×768 viewport from the archive
+output. In Rover Solar, “Select Rover Formers” labels the actual recorded
+map click whose receipt has no control ID. The Rover Formers locator
+list already exposes two clicks. Keyboard steps and load or advance
+steps without exported click coordinates have no added input point.
+
 Eight recorded Load Map source-control profiles now match the bounded
 [first-city native production projection](ui/startup-production-transfer.md):
 project, actual native mineral stock, source-derived recipe price, population and

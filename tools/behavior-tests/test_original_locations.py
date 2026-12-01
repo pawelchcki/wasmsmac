@@ -98,6 +98,57 @@ class OriginalLocationsTests(unittest.TestCase):
         self.assertTrue(any(row['space'] == MAP_TILE and row.get('actor') for row in rows))
         self.assertTrue(any(row['space'] == CAMERA_PIXEL for row in rows))
 
+    def test_late_campaign_clicks_keep_stage_and_original_viewport(self):
+        expected = {}
+        for suffix, indices, digest in (
+            ('recycling-tanks', (1, 2, 3, 4, 5, 6, 7, 8, 11),
+             '1ba5ea98d0c59361844500350f4a36602621c44712c8dd1853c1f353722a3deb'),
+            ('hab-complex', (1, 2, 3, 4, 5, 6, 7, 8, 11, 14),
+             '5ca968be310f2634f66cbd142628605d3df2eef4b923c8b438fbdb3c67848c39'),
+            ('rover-formers', (1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14, 17, 18, 20, 21, 22),
+             '7ec5083b49d00a9d755f89f35adf2b34e214df0ebe8ac50c44103dfb391afcd1'),
+            ('rover-solar', (0, 2, 3, 4),
+             '9c76c05c8fad412b3528bbf13b65da441e2ae65d2985d1b3bcbc13df70f155eb'),
+        ):
+            name = f'ai-late-{suffix}'
+            source = f'state_trace/observations/smacx-gog-2.0-{name}.json'
+            archive = read_json(ROOT / source)
+            case = read_json(ROOT / f'state_trace/cases/{name}.json')
+            output, = validate_observations(archive, case).values()
+            self.assertEqual(archive['reference']['adapter_sha256'], digest)
+            self.assertEqual(archive['reference']['kind'], 'original-executable')
+            self.assertEqual(archive['repeat'], 2)
+            trace = output['trace']
+            self.assertEqual(tuple(index for index, stage in enumerate(trace)
+                                   if 'click_viewport_point' in stage.get('input', {})), indices)
+            if suffix == 'rover-solar':
+                self.assertEqual(trace[0]['input'], {'click_viewport_point': [528, 311]})
+                self.assertEqual(trace[1]['key'], 'KP_Right')
+            expected[source] = {
+                f'/observations/0/output/trace/{index}/input/click_viewport_point': (
+                    trace[index]['id'], trace[index]['input'].get('control', 'Select Rover Formers'),
+                    trace[index]['input']['click_viewport_point'],
+                ) for index in indices
+            }
+
+        rows = [row for row in locations(ROOT, ('point',)) if row['source'] in expected]
+        self.assertEqual(len(rows), len({(row['source'], row['pointer']) for row in rows}))
+        clicks = [row for row in rows if '/input/' in row['pointer']]
+        self.assertEqual(len(clicks), 40)
+        for source, pointers in expected.items():
+            found = {row['pointer']: (row['checkpoint'], row['label'], row['point'])
+                     for row in clicks if row['source'] == source}
+            self.assertEqual(found, pointers)
+        for row in clicks:
+            self.assertEqual((row['space'], row['viewport_size'], row['repeat']), (VIEWPORT_SPACE, [1024, 768], 2))
+            self.assertNotIn('actor', row)
+        self.assertEqual(
+            [(row['pointer'], row['point'], row['checkpoint'], row['space']) for row in rows
+             if row['source'].endswith('ai-late-rover-formers.json') and '/inputs/' in row['pointer']],
+            [('/observations/0/output/trace/8/inputs/0/click_viewport_point', [206, 301], 'locator', VIEWPORT_SPACE),
+             ('/observations/0/output/trace/8/inputs/1/click_viewport_point', [567, 354], 'locator', VIEWPORT_SPACE)],
+        )
+
     def test_native_local_tiles_worked_tiles_and_painted_readouts_are_locatable(self):
         case = 'workshop-armored-sea-former-height-refusal-and-lower'
         entries = [row for row in locations(ROOT, ('point',))
