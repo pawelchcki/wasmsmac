@@ -5384,6 +5384,29 @@ quote falls from 320 to 296. The guarded branch preserves the treasury
 at both original quote dialogs.
 [Thorny Vineyard first production](state_trace/thorny-vineyard-production-contract.md)
 
+The later Thorny Vineyard runs confirm the original 296-credit full hurry
+and then acknowledge the Solar Flares notice. Both runs capture the live
+Rover Formers' paint, native design and movement, home city, and paid
+production stock.
+[Funded Rover Formers](state_trace/thorny-vineyard-funded-production-contract.md)
+
+The original Classic World Map and Detail Map tooltips each appear on hover
+and clear on pointer departure. Both independent runs preserve the map
+camera and native world. The measured World Map hover pixels also match
+the small pane change in the earlier Globe clicks.
+[Classic map toolbar tooltips](ui/classic-compact-map-toolbar-hover.md)
+
+The uninterrupted campaign captures its second Hive Pact break and the
+exact two relocated actors, then queues Pre-Sentient Algorithms after a
+human Superstring Theory award. It records the next three Solar Flares
+phases and the subsequent Hercules perihelion receding acknowledgment.
+Independent turn 660 reloads agree on stored city energy for all 46 cities
+at all three flare phases. Fresh and uninterrupted unit rosters diverge
+during the final phase.
+[Turn 660 campaign](state_trace/post-retirement-t660.md) ·
+[Turn 670 campaign](state_trace/post-retirement-t670.md) ·
+[Solar Flares replays](state_trace/third-solar-flares-replay-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

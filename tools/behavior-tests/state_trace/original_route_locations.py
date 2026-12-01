@@ -309,6 +309,7 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
         1976: ('campaign-my2761-third-solar-flare-announcement', 'OK'),
         1978: ('campaign-my2761-superstring-theory-breakthrough', 'OK'),
         1979: ('campaign-my2761-superstring-theory-research-chooser', 'Pre-Sentient Algorithms'),
+        2000: ('campaign-my2770-second-hercules-perihelion-receded', 'OK'),
     }
     for path in sorted((directory / FOLLOW_ON_DIRECTORY).glob('*.json')):
         source = path.relative_to(directory)

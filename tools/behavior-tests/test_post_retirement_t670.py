@@ -4,8 +4,10 @@ from copy import deepcopy
 from hashlib import sha256
 import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
+from original_locations import VIEWPORT_SPACE, campaign_locations
 from state_trace.post_retirement_t670_extract import ACKNOWLEDGED, ARCHIVE_SHA, PERIHELION, SOLAR, validate
 
 ARCHIVES = Path(__file__).parent / 'state_trace' / 'post-retirement-campaign-observations'
@@ -69,6 +71,20 @@ class PostRetirementT670Test(unittest.TestCase):
                          [{'index': 2000, 'action': 'click', 'native_year': 2770, 'point': [511, 432]}])
         self.assertEqual(returned['world'], settled['world'])
         self.assertNotEqual(returned['source']['frame_sha256'], settled['source']['frame_sha256'])
+
+    def test_location_index_includes_measured_perihelion_hit(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            directory = root / 'state_trace' / ARCHIVES.name
+            directory.mkdir(parents=True)
+            name = 'citizen-gaian-my2771.json'
+            (directory / name).symlink_to((ARCHIVES / name).resolve())
+            rows = [row for row in campaign_locations(root, ('rectangle', 'point'))
+                    if row['checkpoint'] == PERIHELION and row['label'] == 'OK']
+        control, = [row for row in rows if row['kind'] == 'rectangle']
+        hit, = [row for row in rows if row['kind'] == 'point']
+        self.assertEqual((control['space'], control['bounds']), (VIEWPORT_SPACE, [182, 422, 840, 442]))
+        self.assertEqual((hit['space'], hit['point']), (VIEWPORT_SPACE, [511, 432]))
 
     def test_settled_rival_research_and_fortified_city(self):
         actual = {}
