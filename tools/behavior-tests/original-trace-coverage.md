@@ -5568,6 +5568,13 @@ differ from the uninterrupted original. The private evidence also retains
 native actor and terrain variation at two checkpoints between the fresh runs.
 [Fresh late Hive research](state_trace/ai-hive-late-research-replay-contract.md)
 
+Fresh Turn 760 replays reproduce the Manufacturing Warrens epidemic,
+its camera shift, notice and acknowledgment, and all 46 native city
+populations at the notice. Worker’s Nest subsequently varies during
+settlement. The original source evidence preserves those population
+paths alongside the reproducible locations and later populations.
+[Fresh Manufacturing Warrens epidemic](state_trace/manufacturing-warrens-epidemic-replay-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
