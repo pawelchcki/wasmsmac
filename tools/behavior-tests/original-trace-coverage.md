@@ -5278,6 +5278,41 @@ includes all native positions and the measured notice and controls.
 [Original Prometheus notice and city populations](state_trace/prometheus-original-campaign.md) ·
 [Original observations](state_trace/prometheus-campaign-observations/citizen-gaian-my2534.json)
 
+## Late campaign and compact Save observations
+
+The original campaign verifies the Rover Formers’ Solar Collector, including
+the start of work, intermediate work values and the tile item change at
+completion. Separate Solar Flares replays capture the original notice and
+the stored energy differences among Gaian, Hive and Peacekeeper cities.
+[Solar Collector and research](state_trace/post-retirement-t560.md) ·
+[Solar Flares archive](state_trace/solar-flare-campaign-observations/citizen-gaian-my2666.json)
+
+The original asteroid notice captures four absent Hive city sites and a
+native dust timer of ten. Later samples include dust expiry and a Maritime
+Control Center completion after the surviving cities’ native slots compact.
+The continuous campaign and independent reloads retain their measured
+differences. The location catalogue includes the confirmation hits,
+native actor and terrain locations, and the original city slot where the
+project was installed.
+[Uninterrupted asteroid campaign](state_trace/asteroid-original-campaign.md) ·
+[Independent strike replay](state_trace/ai-late-asteroid-contract.md) ·
+[Dust expiry replay](state_trace/ai-late-dust-expiry-contract.md) ·
+[Maritime installation replay](state_trace/ai-peacekeeper-maritime-contract.md)
+
+The original Drone Mound trace measures two different AI project writes
+within one turn. In the Command Nexus race, the Hive completes the project
+at New Jerusalem while both candidate cities are still queued for it.
+After confirmation, both cities change production. The fresh runs record
+56 minerals at Morgan Industries. The uninterrupted campaign records 54.
+[Drone Mound project switch](state_trace/ai-hive-tachyon-switch-contract.md) ·
+[Command Nexus campaign](state_trace/command-nexus-campaign.md) ·
+[Command Nexus reloads](state_trace/ai-late-nexus-race-contract.md)
+
+At 800×600, two original Classic runs accept the typed path and show the
+same overwrite warning. The actual Cancel button returns to the Save
+selector and preserves the disposable save bytes.
+[Compact overwrite refusal](ui/classic-compact-save-overwrite-refusal.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
