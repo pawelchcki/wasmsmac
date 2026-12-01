@@ -5437,6 +5437,12 @@ communications restoration notice across separate original inputs.
 The original city and project readbacks retain their locations and
 the Maritime Control Center stays at the captured base.
 [Turn 700 campaign](state_trace/post-retirement-t700.md)
+In two original Thorny Vineyard runs the new Rover Formers moves west
+and accepts Construct Sensor Array. The trace measures the original
+submenu, spent movement, and work progress. The next settled boundary
+loses that city and actor, leaving no observed Sensor Array at the site.
+The fresh and uninterrupted Gaian stacks reappear at different sites.
+[Thorny Vineyard Sensor Array order](state_trace/thorny-vineyard-sensor-contract.md)
 
 ## Other gameplay and presentation domains
 
