@@ -1,0 +1,838 @@
+{
+  "captured_at": "2026-12-01T08:01:03.808078+00:00",
+  "observations": [
+    {
+      "case_sha256": "76fd112fd8922e78db355ad32720a4796396454010793dc43bf7cd8e81217772",
+      "id": "citizen-gaian-farm-my2471-weather-merchant-replay",
+      "output": {
+        "load": {
+          "fresh_native_turn": 1,
+          "requested_year": 2471,
+          "selector": {
+            "id": "load-selected",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    331,
+                    154,
+                    693,
+                    555
+                  ],
+                  "id": "selector",
+                  "label": "Load",
+                  "measurement": "painted-composite-difference",
+                  "parent": null,
+                  "role": "dialog"
+                },
+                {
+                  "bounds": [
+                    495,
+                    164,
+                    528,
+                    175
+                  ],
+                  "id": "selector-title",
+                  "label": "LOAD",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    359,
+                    230,
+                    664,
+                    246
+                  ],
+                  "id": "file-row",
+                  "label": "TRACE370.SAV",
+                  "measurement": "painted-highlight",
+                  "parent": "selector",
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    384,
+                    234,
+                    470,
+                    243
+                  ],
+                  "id": "filename",
+                  "label": "TRACE370.SAV",
+                  "measurement": "glyph-pixels",
+                  "parent": "file-row",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    364,
+                    502,
+                    510,
+                    522
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    427,
+                    508,
+                    446,
+                    518
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    513,
+                    502,
+                    660,
+                    522
+                  ],
+                  "id": "cancel",
+                  "label": "CANCEL",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    558,
+                    508,
+                    613,
+                    518
+                  ],
+                  "id": "cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cancel",
+                  "role": "text"
+                }
+              ]
+            }
+          },
+          "summary": {
+            "id": "load-summary",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    172,
+                    255,
+                    851,
+                    555
+                  ],
+                  "id": "dialog",
+                  "label": "DIFFICULTY LEVEL: CITIZEN",
+                  "measurement": "painted-composite-difference",
+                  "parent": null,
+                  "role": "dialog"
+                },
+                {
+                  "bounds": [
+                    195,
+                    255,
+                    828,
+                    531
+                  ],
+                  "id": "visible-outline",
+                  "label": "Visible outline",
+                  "measurement": "contiguous-visible-frame",
+                  "parent": "dialog",
+                  "role": "frame"
+                },
+                {
+                  "bounds": [
+                    199,
+                    259,
+                    824,
+                    283
+                  ],
+                  "id": "title-panel",
+                  "label": "Title panel",
+                  "measurement": "painted-frame",
+                  "parent": "visible-outline",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    414,
+                    266,
+                    602,
+                    276
+                  ],
+                  "id": "caption",
+                  "label": "DIFFICULTY LEVEL: CITIZEN",
+                  "measurement": "glyph-pixels",
+                  "parent": "title-panel",
+                  "role": "caption"
+                },
+                {
+                  "bounds": [
+                    200,
+                    287,
+                    331,
+                    444
+                  ],
+                  "id": "portrait",
+                  "label": "Leader portrait",
+                  "measurement": "painted-frame",
+                  "parent": "visible-outline",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    336,
+                    287,
+                    824,
+                    336
+                  ],
+                  "id": "summary-info",
+                  "label": "Loaded game details",
+                  "measurement": "painted-frame",
+                  "parent": "visible-outline",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    489,
+                    293,
+                    672,
+                    308
+                  ],
+                  "id": "leader-and-faction",
+                  "label": "LADY DEIRDRE OF THE GAIANS",
+                  "measurement": "glyph-pixels",
+                  "parent": "summary-info",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    517,
+                    313,
+                    640,
+                    325
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2471",
+                  "measurement": "glyph-pixels",
+                  "parent": "summary-info",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    206,
+                    459,
+                    508,
+                    479
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    347,
+                    463,
+                    366,
+                    475
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    514,
+                    459,
+                    816,
+                    479
+                  ],
+                  "id": "cancel",
+                  "label": "CANCEL",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    637,
+                    463,
+                    694,
+                    475
+                  ],
+                  "id": "cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cancel",
+                  "role": "text"
+                }
+              ]
+            }
+          }
+        },
+        "projects": {
+          "merchant": {
+            "id": -73,
+            "index": 3,
+            "name": "The Merchant Exchange"
+          },
+          "weather": {
+            "id": -72,
+            "index": 2,
+            "name": "The Weather Paradigm"
+          }
+        },
+        "size": [
+          1024,
+          768
+        ],
+        "space": "viewport-pixels-top-left",
+        "trace": [
+          {
+            "city": {
+              "minerals": 195,
+              "native_slot": 6,
+              "owner_slot": 7,
+              "project": -72,
+              "tile_xy": [
+                14,
+                60
+              ],
+              "waiting": []
+            },
+            "id": "MY2471",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2471",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal": 0,
+            "native_turn": 371,
+            "pending_toward": null,
+            "project_locations": {
+              "merchant": -1,
+              "weather": -1
+            }
+          },
+          {
+            "city": {
+              "minerals": 210,
+              "native_slot": 6,
+              "owner_slot": 7,
+              "project": -72,
+              "tile_xy": [
+                14,
+                60
+              ],
+              "waiting": []
+            },
+            "id": "weather-nearing",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    454,
+                    266,
+                    569,
+                    276
+                  ],
+                  "id": "caption",
+                  "label": "SECURITY CHIEF",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    389,
+                    313,
+                    593,
+                    328
+                  ],
+                  "id": "message",
+                  "label": "NEARING A MAJOR BREAKTHROUGH!",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    388,
+                    293,
+                    799,
+                    308
+                  ],
+                  "id": "context",
+                  "label": "THE PEACEKEEPER SECRET PROJECT",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    182,
+                    422,
+                    840,
+                    442
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    501,
+                    426,
+                    520,
+                    438
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 1,
+            "native_turn": 371,
+            "pending_toward": 2472,
+            "project_locations": {
+              "merchant": -1,
+              "weather": -1
+            }
+          },
+          {
+            "city": {
+              "minerals": 210,
+              "native_slot": 6,
+              "owner_slot": 7,
+              "project": -72,
+              "tile_xy": [
+                14,
+                60
+              ],
+              "waiting": []
+            },
+            "id": "MY2472",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2472",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal": 0,
+            "native_turn": 372,
+            "pending_toward": null,
+            "project_locations": {
+              "merchant": -1,
+              "weather": -1
+            }
+          },
+          {
+            "city": {
+              "minerals": 6,
+              "native_slot": 6,
+              "owner_slot": 7,
+              "project": -72,
+              "tile_xy": [
+                14,
+                60
+              ],
+              "waiting": []
+            },
+            "id": "weather-completed",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    428,
+                    212,
+                    592,
+                    222
+                  ],
+                  "id": "caption",
+                  "label": "OPERATIONS DIRECTOR",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    389,
+                    459,
+                    834,
+                    474
+                  ],
+                  "id": "message",
+                  "label": "U.N. HEADQUARTERS (PEACEKEEPER) BUILDS THE WEATHER PARADIGM.",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    388,
+                    242,
+                    828,
+                    428
+                  ],
+                  "id": "description",
+                  "label": "Project description",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    182,
+                    488,
+                    840,
+                    508
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    501,
+                    492,
+                    520,
+                    504
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 1,
+            "native_turn": 372,
+            "pending_toward": 2473,
+            "project_locations": {
+              "merchant": -1,
+              "weather": 6
+            }
+          },
+          {
+            "city": {
+              "minerals": 6,
+              "native_slot": 6,
+              "owner_slot": 7,
+              "project": -73,
+              "tile_xy": [
+                14,
+                60
+              ],
+              "waiting": []
+            },
+            "id": "merchant-authorized",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    473,
+                    266,
+                    547,
+                    276
+                  ],
+                  "id": "caption",
+                  "label": "NETFLASH!",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    389,
+                    313,
+                    654,
+                    328
+                  ],
+                  "id": "message",
+                  "label": "CODENAMED \"THE MERCHANT EXCHANGE\u201d.",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    389,
+                    293,
+                    836,
+                    308
+                  ],
+                  "id": "context",
+                  "label": "BROTHER LAL OF THE PEACEKEEPERS",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    182,
+                    422,
+                    840,
+                    442
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    501,
+                    426,
+                    520,
+                    438
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 1,
+            "native_turn": 372,
+            "pending_toward": 2473,
+            "project_locations": {
+              "merchant": -1,
+              "weather": 6
+            }
+          },
+          {
+            "city": {
+              "minerals": 6,
+              "native_slot": 6,
+              "owner_slot": 7,
+              "project": -73,
+              "tile_xy": [
+                14,
+                60
+              ],
+              "waiting": []
+            },
+            "id": "MY2473",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2473",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal": 0,
+            "native_turn": 373,
+            "pending_toward": null,
+            "project_locations": {
+              "merchant": -1,
+              "weather": 6
+            }
+          },
+          {
+            "city": {
+              "minerals": 22,
+              "native_slot": 6,
+              "owner_slot": 7,
+              "project": -73,
+              "tile_xy": [
+                14,
+                60
+              ],
+              "waiting": []
+            },
+            "id": "MY2474",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    890,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2474",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal": 0,
+            "native_turn": 374,
+            "pending_toward": null,
+            "project_locations": {
+              "merchant": -1,
+              "weather": 6
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "55b5205070e8e78a26bacd4d628a9c71403850f04e76474a1d99aee752cd3b51",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "game.ai_project_chain_replay.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "name": "smacx-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2",
+    "replay_source": {
+      "byte_count": 223628,
+      "name": "TRACE370.SAV",
+      "native_turn": 371,
+      "receipt_sha256": "f9a662db00ad8f70d699a8666ea343b582b3c9f5c4ce492afdd8f21652a7d400",
+      "sha256": "fd5fe109ec3c67278eda74f2e31ee785bdba1cc87e3c5008af055608421ac7cf"
+    },
+    "uninterrupted_source": {
+      "height": 80,
+      "map_sha256": "8019d86073c0bc370b110dc19524c8a567a47d628ab4f734c08d5d70e60f1c29",
+      "seed": 1,
+      "session_sha256": "9640403d1475ff82f1a76a35454953b23857ed83894a7e723ea33addc8c48090",
+      "source_sha256": "e372999aa1c884b152d8918722c6567108bc5b4ae923ac2bc6aec5107b2e662f",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 40
+    }
+  },
+  "repeat": 2,
+  "suite_sha256": "afc748e533c9fa2216334b140f4352b30916734710627c488548e03c6197bdb4",
+  "version": 1
+}
