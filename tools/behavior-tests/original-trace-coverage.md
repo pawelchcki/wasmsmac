@@ -4771,6 +4771,52 @@ map points retain their source paths and original coordinate space.
 [Location index](original_locations.py) ·
 [Location regression checks](test_original_locations.py)
 
+The original mixed Carrier adds 34 checkpoints. The Workshop combines
+Carrier Deck and Repair Bay in one prototype. The original boards a Scout
+and Needlejet, takes both east, clears both orders on Unload, and reboards
+the Scout when the ship is selected after the jet’s departure. The trace
+records both passengers’ map positions and raw transport links.
+[Original dual-ability Carrier and mixed cargo](state_trace/design-workshop-mixed-carrier.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-mixed-carrier.json)
+
+The original University Probe adds eight checkpoints. When it already
+knows Centauri Ecology, it copies 19 Gaian-known map tiles. With stock
+starting technology, it steals Centauri Ecology. The observed writes
+follow the original OK and precede the Probe’s return to University Base.
+[Original University Probe map and technology theft](state_trace/ai-university-probe-tactics-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-university-probe-tactics.json)
+
+The original first Sky Hydroponics Lab launch adds 33 checkpoints. An
+ordinary turn completes Bunker 118’s satellite and opens the original
+first-satellite and build notices. Satellite Summary locates the Spartan
+count of one. The reopened city reports four nutrient intake and a
+surplus of two, and the world overview paints more terrain.
+[Original first Sky Hydroponics Lab launch](ui/classic-sky-hydroponics-launch-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-sky-hydroponics-launch-viewport.json)
+
+The original Hive Needlejet repair adds five checkpoints. The declared
+damaged aircraft stays in its capital. Native writes reduce damage from
+six to three and then zero before successive original dispatches. Once
+repaired, the aircraft resumes the observed Scout target evaluation.
+[Original Hive Needlejet capital repair](state_trace/ai-hive-needlejet-repair-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-needlejet-repair.json)
+
+The original Classic nutrient comparison adds 52 checkpoints. A negative
+reserve triggers a starvation notice and population loss on acknowledgment.
+With eight starting reserves, the city spends four to cover its deficit,
+keeps population six, and earns six minerals before the low-nutrient
+warning pauses the game. Both notices locate the original Psych Chaplain,
+Zoom, Proceed, suppression and OK controls.
+[Original Classic Bunker nutrient notices](ui/classic-nutrient-shortage-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-nutrient-shortage-viewport.json)
+
+The location index reads verified native tile records from AI convoy routes,
+University city and Scout sites, and the original Peacekeeper Sensor target.
+It checks the source profile, staggered-map coordinates and native byte
+offset before returning the original tile point and its archive pointer.
+[Location index](original_locations.py) ·
+[Location regression checks](test_original_locations.py)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

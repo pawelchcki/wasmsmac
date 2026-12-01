@@ -267,6 +267,36 @@ class OriginalLocationsTests(unittest.TestCase):
             table_row = table_row[int(part)] if isinstance(table_row, list) else table_row[part]
         self.assertEqual([table_row[index] for index in entry['fields']], [1, 3])
 
+    def test_packed_native_tile_points_reference_original_archive_rows(self):
+        cases = {
+            'ai-crawler-energy.json': ('held', '/terrain/route_tiles/2', [5, 3]),
+            'ai-university-research-variant.json': ('held', '/university_locations/city_tile', [12, 8]),
+            'ai-peacekeeper-sensor.json': ('year-2118', '/sensor_native/target_tile_record', [14, 56]),
+        }
+        entries = list(locations(ROOT, ('point',)))
+        for suffix, (checkpoint, tail, point) in cases.items():
+            with self.subTest(source=suffix):
+                entry = next(row for row in entries if row['source'].endswith(suffix)
+                             and row['checkpoint'] == checkpoint and row['pointer'].endswith(tail))
+                self.assertEqual((entry['space'], entry['point'], entry['fields']), (MAP_TILE, point, [1, 2]))
+                source_row = json.loads((ROOT / entry['source']).read_text())
+                for part in entry['pointer'].split('/')[1:]:
+                    source_row = source_row[int(part)] if isinstance(source_row, list) else source_row[part]
+                self.assertEqual([source_row[index] for index in entry['fields']], point)
+        self.assertFalse(any(row['source'].endswith('ai-pirate-delivery-return.json')
+                             and '/route_tiles/' in row['pointer'] for row in entries))
+
+    def test_packed_convoy_rows_require_known_profile_and_consistent_native_layout(self):
+        row = [2640, 1, 3, 96, 64, 1, 4, 2, 2, 1217537, 4194304]
+        terrain = {'route_tiles': [row, [0, *row[1:]], row[:3], [2640, True, *row[2:]]]}
+        output = {'checkpoints': [{'state': {'terrain': terrain}}]}
+        self.assertEqual(list(walk_geometry(output, ('point',))), [])
+        options = {'packed_profile': 'ai-crawler-energy-v1'}
+        entry, = walk_geometry(output, ('point',), **options)
+        self.assertEqual(entry[1], ('checkpoints', 0, 'state', 'terrain', 'route_tiles', 0))
+        terrain['tile_columns'] = ['x', 'y']
+        self.assertEqual(list(walk_geometry(output, ('point',), **options)), [])
+
     def test_original_actor_points_follow_slotted_coordinates_for_every_owner(self):
         rows = [row for row in locations(ROOT, ('point',))
                 if row['case'] == 'gaian-citizen-two-opponent-rounds' and row['checkpoint'] == 'first-city'

@@ -80,6 +80,17 @@ TILE_FIELDS = {
 }
 ACTOR_GROUPS = {'bases': 'base', 'units': 'unit'}
 TILE_TABLES = {'tiles', 'changed_tiles_before', 'changed_tiles_after'}
+# These state-trace recorders retain rows from world_locations_original without
+# its tile_columns header. Other route and tile fields use different layouts.
+PACKED_ROUTE_PROFILES = {
+    'ai-supply-crawler-home-nutrients-v1', 'ai-crawler-minerals-v1',
+    'ai-crawler-energy-v1', 'ai-crawler-resource-loss-v1',
+}
+PACKED_UNIVERSITY_PROFILES = {
+    'ai-hive-reinforcement-v1', 'ai-original-unit-design-v1', 'ai-spartan-recon-use-v1',
+    'ai-spartan-rover-v1', 'ai-unit-design-unlock-v1', 'ai-university-physics-completion-v1',
+    'ai-university-research-variant-v1', 'ai-university-social-completion-v1',
+}
 NATIVE_TILE_GROUPS = {'tiles', 'local_tiles'}
 TILE_POINT_LISTS = {
     ('events', 'tiles'), ('initial_tile_census', 'mineral_sites_xy'),
@@ -185,7 +196,29 @@ def tile_coordinate_columns(table):
     return None
 
 
-def walk_geometry(node, kinds, path=(), space=UNSPECIFIED, label=None, checkpoint=None):
+def packed_tile_field(profile, path):
+    if not profile or len(path) != 5 or path[0] != 'checkpoints' or type(path[1]) is not int or path[2] != 'state':
+        return False
+    group, key = path[3:]
+    return (
+        (profile in PACKED_ROUTE_PROFILES and (group, key) == ('terrain', 'route_tiles'))
+        or (profile in PACKED_UNIVERSITY_PROFILES and group == 'university_locations'
+            and key in ('city_tile', 'scout_tile'))
+        or (profile == 'ai-peacekeeper-sensor-v1' and (group, key) == ('sensor_native', 'target_tile_record'))
+    )
+
+
+def packed_tile_point(row):
+    if not isinstance(row, list) or len(row) != 11 or any(type(n) is not int for n in row):
+        return None
+    offset, x, y = row[:3]
+    # Native 40x80 staggered grid with 20 records per row and a 44-byte stride.
+    if 0 <= x < 40 and 0 <= y < 80 and x % 2 == y % 2 and offset == 44 * (20 * y + x // 2):
+        return [x, y]
+    return None
+
+
+def walk_geometry(node, kinds, path=(), space=UNSPECIFIED, label=None, checkpoint=None, *, packed_profile=None):
     parent_key = path[-1] if path else ''
     if isinstance(node, dict):
         space = next((node[key] for key in SPACE_FIELDS if isinstance(node.get(key), str)), space)
@@ -236,6 +269,18 @@ def walk_geometry(node, kinds, path=(), space=UNSPECIFIED, label=None, checkpoin
                 yield 'rectangle', child_path, label, checkpoint, entry_space, value
             elif recorded_points and (position := point_space(key, parent_key, node, value)):
                 yield 'point', child_path, label, checkpoint, position, value
+            elif (recorded_points and 'tile_columns' not in node and packed_tile_field(packed_profile, child_path)
+                  and (point := packed_tile_point(value)) and key != 'route_tiles'):
+                yield 'point', child_path, label, checkpoint, MAP_TILE, point
+            elif (recorded_points and key == 'route_tiles' and 'tile_columns' not in node
+                  and packed_tile_field(packed_profile, child_path) and isinstance(value, list)):
+                for index, row in enumerate(value):
+                    row_path = (*child_path, index)
+                    if point := packed_tile_point(row):
+                        yield 'point', row_path, f'Tile ({point[0]},{point[1]})', checkpoint, MAP_TILE, point
+                    else:
+                        yield from walk_geometry(row, kinds, row_path, entry_space, label, checkpoint,
+                                                 packed_profile=packed_profile)
             elif (recorded_points and key in TILE_TABLES and isinstance(value, list)
                   and (columns := tile_coordinate_columns(node))):
                 for index, row in enumerate(value):
@@ -246,7 +291,8 @@ def walk_geometry(node, kinds, path=(), space=UNSPECIFIED, label=None, checkpoin
                         x, y = coordinates
                         yield 'point', (*child_path, index), f'Tile ({x},{y})', checkpoint, MAP_TILE, coordinates
             else:
-                yield from walk_geometry(value, kinds, child_path, entry_space, label, checkpoint)
+                yield from walk_geometry(value, kinds, child_path, entry_space, label, checkpoint,
+                                         packed_profile=packed_profile)
     elif isinstance(node, list):
         names = (part for part in reversed(path) if isinstance(part, str))
         container_key, parent_key = next(names, ''), next(names, '')
@@ -263,7 +309,8 @@ def walk_geometry(node, kinds, path=(), space=UNSPECIFIED, label=None, checkpoin
                   and all(type(n) is int and n >= 0 for n in item)):
                 yield 'point', child_path, f'Tile ({item[0]},{item[1]})', checkpoint, MAP_TILE, item
             else:
-                yield from walk_geometry(item, kinds, child_path, space, label, checkpoint)
+                yield from walk_geometry(item, kinds, child_path, space, label, checkpoint,
+                                         packed_profile=packed_profile)
 
 
 def walk_rectangles(node):
@@ -347,10 +394,13 @@ def locations(directory, kinds=('rectangle',)):
                 continue
             source_name = source.relative_to(directory).as_posix()
             fixed_viewport = reference.get('contract') in FIXED_VIEWPORT_CONTRACTS
+            packed_profile = (reference.get('profile') if domain == 'state_trace'
+                              and reference.get('contract') == 'game.state_trace.v1' else None)
             for index, observation in enumerate(data['observations']):
                 output = observation.get('output')
                 presentation_viewport = RECORDED_PRESENTATION_VIEWPORTS.get((reference.get('profile'), observation['id']))
-                for kind, path, label, checkpoint, space, value in walk_geometry(output, kinds):
+                for kind, path, label, checkpoint, space, value in walk_geometry(
+                        output, kinds, packed_profile=packed_profile):
                     presentation_frame = (presentation_viewport and len(path) >= 5 and path[0] == 'checkpoints'
                                           and type(path[1]) is int and path[2:4] == ('state', 'presentation'))
                     if presentation_frame and kind == 'rectangle' and space == UNSPECIFIED:
@@ -374,6 +424,12 @@ def locations(directory, kinds=('rectangle',)):
                             entry['fields'] = columns
                         elif path[-2] in ACTOR_GROUPS or path[-2] in NATIVE_TILE_GROUPS or path[-2] == 'worked_tiles':
                             entry['fields'] = ['x', 'y']
+                        else:
+                            field_path = path[:-1] if type(path[-1]) is int else path
+                            if (packed_tile_field(packed_profile, field_path)
+                                    and 'tile_columns' not in at_path(output, field_path[:-1])
+                                    and packed_tile_point(at_path(output, path))):
+                                entry['fields'] = [1, 2]
                     yield entry
 
 
