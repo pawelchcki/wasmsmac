@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "citizen-gaian-farm-my2751-children-of-earth-perimeter-defense",
+      "algorithm": "game.children_of_earth_perimeter_defense.v1",
+      "input": {
+        "save": {
+          "name": "TRACE650.SAV",
+          "byte_count": 237092,
+          "sha256": "3633b7c17377b185496065d40092fc04666f1632b6933d35333c87133044746d",
+          "receipt_sha256": "5323e915b17b2b61be649a4c32f8ff273d1e27501220b1d0a1d41bb0a5a5bd95",
+          "native_turn": 651
+        },
+        "campaign": {
+          "session_sha256": "9640403d1475ff82f1a76a35454953b23857ed83894a7e723ea33addc8c48090",
+          "source_sha256": "e372999aa1c884b152d8918722c6567108bc5b4ae923ac2bc6aec5107b2e662f",
+          "map_sha256": "8019d86073c0bc370b110dc19524c8a567a47d628ab4f734c08d5d70e60f1c29",
+          "seed": 1,
+          "width": 40,
+          "height": 80,
+          "viewport": [
+            1024,
+            768
+          ]
+        },
+        "years": [
+          2751,
+          2752,
+          2753
+        ],
+        "primary_seal": {
+          "name": "manifest.private.json",
+          "sha256": "39e297209e4b230160864104762422e318c682bb13746989a4f612118e698f31"
+        },
+        "source_world": {
+          "name": "my2751.private.json",
+          "sha256": "4515ce97ba11cb805eea0ef79b3bd0207f618d4fe3cca7d6f3d7c4e34bd764f0"
+        },
+        "city": {
+          "tile_xy": [
+            0,
+            38
+          ],
+          "native_slot": 45,
+          "owner_slot": 1,
+          "name": "Children of Earth"
+        },
+        "perimeter_defense": {
+          "facility_id": 4,
+          "project_id": -4,
+          "cost": 160,
+          "reserve": 365
+        },
+        "end_turn_click": [
+          890,
+          584
+        ]
+      }
+    }
+  ]
+}
