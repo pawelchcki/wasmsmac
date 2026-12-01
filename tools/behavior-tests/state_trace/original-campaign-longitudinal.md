@@ -126,13 +126,14 @@ reactor 2. Both rows link to their native source fields.
 
 The research progress event reports changes to each faction's original
 accumulated labs, with the research target at each settlement and the
-native human-player flag. A lower value is the observed counter after
-settlement. Research target and technology ownership changes are available
-as separate event filters.
+native human-player flag. For example, the Hive keeps target 88 across
+MY3040–MY3041 while its original counter rises from 418 to 2,742.
+The query preserves decreases as well as increases. Separate event
+filters expose research target and technology ownership changes.
 
 ```sh
 PYTHONPATH=tools/behavior-tests python3 -m state_trace.original_campaign_events --root /owner/capture --checkpoint MY2445 --event city-owner-changed
 PYTHONPATH=tools/behavior-tests python3 -m state_trace.original_campaign_events --root /owner/capture --through MY2461 --summary
 PYTHONPATH=tools/behavior-tests python3 -m state_trace.original_campaign_events --root /owner/capture --through MY2981 --event raw-design-slot-change
-PYTHONPATH=tools/behavior-tests python3 -m state_trace.original_campaign_events --root /owner/capture --event faction-research-progress-changed
+PYTHONPATH=tools/behavior-tests python3 -m state_trace.original_campaign_events --root /owner/capture --checkpoint MY3041 --event faction-research-progress-changed
 ```
