@@ -2,6 +2,7 @@ from contextlib import redirect_stdout
 from io import StringIO
 import json
 from pathlib import Path
+import tempfile
 import unittest
 
 from original_locations import CAMERA_PIXEL, HUD_LOCAL, LOCAL, MAP_TILE, NATIVE, ROOT, UNSPECIFIED, VIEWPORT_SPACE
@@ -243,6 +244,30 @@ class OriginalLocationsTests(unittest.TestCase):
         self.assertEqual({row['pointer'].split('/')[-2] for row in rows}, set(sources))
         for row in rows:
             self.assertEqual(row['space'], sources[row['pointer'].split('/')[-2]][2])
+
+    def test_recovered_sunspot_dialog_keeps_viewport_and_local_bounds(self):
+        source = 'smacx-gog-2.0-original-sunspot-reload-t400.json'
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            observations = root / 'state_trace' / 'observations'
+            observations.mkdir(parents=True)
+            (observations / source).symlink_to(ROOT / 'state_trace' / 'observations' / source)
+            indexed = {row['pointer']: row for row in locations(root, ('rectangle', 'point'))}
+        prefix = '/observations/0/output'
+        local = indexed[f'{prefix}/after/0/portrait_widgets/2/local_bounds']
+        viewport = indexed[f'{prefix}/after/0/portrait_widgets/2/viewport_bounds']
+        painted = indexed[f'{prefix}/first_dialog_paint/controls/0/bounds']
+        self.assertEqual((local['space'], local['bounds']), (LOCAL, [33, 400, 633, 420]))
+        self.assertNotIn('viewport_size', local)
+        for row in (viewport, painted):
+            self.assertEqual((row['space'], row['bounds'], row['checkpoint'], row['viewport_size']),
+                             (VIEWPORT_SPACE, [211, 505, 811, 525], 'after-lal-0', [1024, 768]))
+        opened = indexed[f'{prefix}/open_input/point']
+        selected = indexed[f'{prefix}/click/point']
+        self.assertEqual((opened['space'], opened['point'], opened['checkpoint']),
+                         (VIEWPORT_SPACE, [961, 540], 'open-commlink'))
+        self.assertEqual((selected['space'], selected['point'], selected['checkpoint']),
+                         (VIEWPORT_SPACE, [909, 444], 'select-lal'))
 
     def test_painted_label_applies_to_control_plate_and_checkpoint_filter(self):
         observed = {'controls': {'turn': {'bounds': [1, 3, 20, 30],

@@ -3,6 +3,7 @@
 
 import argparse
 from collections import Counter
+from itertools import chain
 import json
 from pathlib import Path
 import re
@@ -396,6 +397,17 @@ def actor_details(output, path):
     return actor
 
 
+def sunspot_contact_checkpoint(output, path):
+    if path[0] == 'after':
+        return f"after-lal-{output['after'][path[1]]['index']}"
+    if path[0] == 'first_dialog_paint':
+        return f"after-lal-{output['first_visible_dialog_sample']}"
+    if path[0] == 'reload':
+        return {'load_controls': 'fresh-load-selector', 'summary_controls': 'fresh-load-summary'}[path[1]]
+    return {'before': 'reloaded-map', 'open': 'contact-list',
+            'open_input': 'open-commlink', 'click': 'select-lal'}[path[0]]
+
+
 def locations(directory, kinds=('rectangle',)):
     for domain in ('ui', 'state_trace'):
         for source in sorted((directory / domain / 'observations').glob('smac*.json')):
@@ -406,33 +418,35 @@ def locations(directory, kinds=('rectangle',)):
                     or data.get('version') != 1 or not 2 <= data.get('repeat', 0) <= 10):
                 continue
             source_name = source.relative_to(directory).as_posix()
-            fixed_viewport = reference.get('contract') in FIXED_VIEWPORT_CONTRACTS
+            contract = reference.get('contract')
+            fixed_viewport = contract in FIXED_VIEWPORT_CONTRACTS
+            recovered_commlink = contract == 'game.original_sunspot_recovered_reload.v1'
             packed_profile = (reference.get('profile') if domain == 'state_trace'
-                              and reference.get('contract') == 'game.state_trace.v1' else None)
+                              and contract == 'game.state_trace.v1' else None)
             for index, observation in enumerate(data['observations']):
                 output = observation.get('output')
                 presentation_viewport = RECORDED_PRESENTATION_VIEWPORTS.get((reference.get('profile'), observation['id']))
-                for kind, path, label, checkpoint, space, value in walk_geometry(
-                        output, kinds, packed_profile=packed_profile):
+                geometry = walk_geometry(output, kinds, packed_profile=packed_profile)
+                if recovered_commlink and 'point' in kinds:
+                    hits = (('point', (field, 'point'), label, None, VIEWPORT_SPACE, output[field]['point'])
+                            for field, label in (('open_input', 'COMMLINK'), ('click', 'Lal')))
+                    geometry = chain(geometry, hits)
+                for kind, path, label, checkpoint, space, value in geometry:
                     presentation_frame = (presentation_viewport and len(path) >= 5 and path[0] == 'checkpoints'
                                           and type(path[1]) is int and path[2:4] == ('state', 'presentation'))
                     if presentation_frame and kind == 'rectangle' and space == UNSPECIFIED:
                         space = VIEWPORT_SPACE
-                    if reference.get('contract') == 'ui.colony_founding_audio.v1' and kind == 'rectangle':
+                    if contract == 'ui.colony_founding_audio.v1' and kind == 'rectangle':
                         if path[0] == 'settings':
                             space, checkpoint = VIEWPORT_SPACE, 'audio-visual-settings'
                         elif path[0] == 'windows' and path[2:3] == ('action',):
                             space, checkpoint = VIEWPORT_SPACE, output['windows'][path[1]]['id']
-                    if reference.get('contract') == 'game.original_sunspot_reload.v1' and kind == 'rectangle':
-                        space = VIEWPORT_SPACE
-                        if path[0] == 'after':
-                            checkpoint = f"after-lal-{output['after'][path[1]]['index']}"
-                        elif path[0] == 'reload':
-                            checkpoint = {'load_controls': 'fresh-load-selector',
-                                          'summary_controls': 'fresh-load-summary'}[path[1]]
-                        else:
-                            checkpoint = {'before': 'reloaded-map', 'open': 'contact-list',
-                                          'open_input': 'open-commlink'}[path[0]]
+                    if ((recovered_commlink and path[0] in ('click', 'open_input'))
+                            or (kind == 'rectangle' and
+                                (recovered_commlink or contract == 'game.original_sunspot_reload.v1'))):
+                        checkpoint = sunspot_contact_checkpoint(output, path)
+                        if space != LOCAL:
+                            space = VIEWPORT_SPACE
                     entry = {'source': source_name, 'pointer': json_pointer(('observations', index, 'output', *path)),
                              'edition': ORIGINALS[executable], 'executable_sha256': executable,
                              'repeat': data['repeat'], 'case': observation['id'], 'checkpoint': checkpoint,
