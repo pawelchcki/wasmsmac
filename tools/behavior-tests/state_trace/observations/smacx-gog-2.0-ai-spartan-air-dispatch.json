@@ -1,0 +1,5485 @@
+{
+  "captured_at": "2026-12-01T08:45:23.012948+00:00",
+  "observations": [
+    {
+      "case_sha256": "cd50c91fee9f3980fb4a4a1afa2f2626499118f4251d2f7c3e3d51b90151177b",
+      "id": "ai-spartan-chaos-penetrator-at-home-removal",
+      "output": {
+        "after": {
+          "base_name": "University Base",
+          "camera": [
+            0,
+            1,
+            55,
+            30,
+            42,
+            0,
+            0,
+            96,
+            48,
+            48,
+            24
+          ],
+          "id": "MY2475",
+          "locations": {
+            "elements": [
+              {
+                "bounds": [
+                  8,
+                  571,
+                  136,
+                  759
+                ],
+                "id": "map-unit-pane",
+                "label": "Unit pane",
+                "measurement": "painted-frame",
+                "parent": null,
+                "role": "panel"
+              },
+              {
+                "bounds": [
+                  140,
+                  571,
+                  241,
+                  700
+                ],
+                "id": "map-tile-pane",
+                "label": "Tile pane",
+                "measurement": "painted-frame",
+                "parent": null,
+                "role": "panel"
+              },
+              {
+                "bounds": [
+                  783,
+                  572,
+                  1016,
+                  595
+                ],
+                "id": "turn-complete",
+                "label": "TURN COMPLETE",
+                "measurement": "painted-outline",
+                "parent": null,
+                "role": "button"
+              },
+              {
+                "bounds": [
+                  839,
+                  579,
+                  957,
+                  589
+                ],
+                "id": "turn-label",
+                "label": "TURN COMPLETE",
+                "measurement": "glyph-pixels",
+                "parent": "turn-complete",
+                "role": "text"
+              },
+              {
+                "bounds": [
+                  789,
+                  729,
+                  889,
+                  738
+                ],
+                "id": "mission-year",
+                "label": "MISSION YEAR 2475",
+                "measurement": "glyph-pixels",
+                "parent": null,
+                "role": "text"
+              }
+            ],
+            "size": [
+              1024,
+              768
+            ],
+            "space": "viewport-pixels-top-left"
+          },
+          "native_turn": 375,
+          "pixel_origin_xy": [
+            0,
+            0
+          ],
+          "project_name": "recreation-commons",
+          "sparta": {
+            "aircraft": [],
+            "base": {
+              "base_slot": 2,
+              "minerals": 1,
+              "owner": 5,
+              "project": -6,
+              "tile": [
+                12,
+                8
+              ],
+              "waiting": []
+            },
+            "design": {
+              "abilities": 0,
+              "armor": 0,
+              "capacity": 0,
+              "chassis": 5,
+              "cost": 5,
+              "flags": 197,
+              "name": "Chaos Penetrator",
+              "obsolete": 0,
+              "prototyped": true,
+              "reactor": 1,
+              "slot": 327,
+              "weapon": 5
+            },
+            "owner": 5,
+            "owns_air_power": true,
+            "owns_superstring_theory": true
+          },
+          "world": {
+            "diplomacy": {
+              "commlink": 0,
+              "modal": 0,
+              "peer_slot": 7,
+              "relationships": {
+                "player:1": {
+                  "agenda": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    512,
+                    0,
+                    0,
+                    0
+                  ],
+                  "energy": 334,
+                  "friction": [
+                    6,
+                    4,
+                    1,
+                    4,
+                    6,
+                    6,
+                    2,
+                    1
+                  ],
+                  "last_spoke": [
+                    -1,
+                    -1,
+                    363,
+                    358,
+                    344,
+                    357,
+                    337,
+                    366
+                  ],
+                  "native_counter": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "patience": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "status": [
+                    0,
+                    0,
+                    3355508748,
+                    134283268,
+                    3355508748,
+                    3355508748,
+                    3623944204,
+                    3355443210
+                  ]
+                },
+                "player:2": {
+                  "agenda": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    512,
+                    0
+                  ],
+                  "energy": 102,
+                  "friction": [
+                    4,
+                    20,
+                    5,
+                    1,
+                    6,
+                    4,
+                    1,
+                    7
+                  ],
+                  "last_spoke": [
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ],
+                  "native_counter": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "patience": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "status": [
+                    2147516696,
+                    3355508748,
+                    0,
+                    1207959554,
+                    3355443210,
+                    3355443210,
+                    3355443224,
+                    3355443210
+                  ]
+                },
+                "player:3": {
+                  "agenda": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    512,
+                    0
+                  ],
+                  "energy": 24,
+                  "friction": [
+                    1,
+                    0,
+                    1,
+                    4,
+                    2,
+                    7,
+                    3,
+                    5
+                  ],
+                  "last_spoke": [
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ],
+                  "native_counter": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "patience": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "status": [
+                    16,
+                    134283268,
+                    1207959554,
+                    0,
+                    1207959554,
+                    1207967792,
+                    1207959554,
+                    1207959554
+                  ]
+                },
+                "player:4": {
+                  "agenda": [
+                    0,
+                    512,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "energy": 174,
+                  "friction": [
+                    4,
+                    20,
+                    1,
+                    6,
+                    2,
+                    1,
+                    7,
+                    4
+                  ],
+                  "last_spoke": [
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ],
+                  "native_counter": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "patience": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "status": [
+                    2147516696,
+                    3355508748,
+                    3355443210,
+                    1207959554,
+                    0,
+                    1207959562,
+                    3355443210,
+                    1207992344
+                  ]
+                },
+                "player:5": {
+                  "agenda": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    512
+                  ],
+                  "energy": 0,
+                  "friction": [
+                    1,
+                    20,
+                    4,
+                    1,
+                    3,
+                    7,
+                    2,
+                    7
+                  ],
+                  "last_spoke": [
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ],
+                  "native_counter": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "patience": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "status": [
+                    0,
+                    3355508748,
+                    3355443210,
+                    1207959568,
+                    1207959562,
+                    0,
+                    1207992344,
+                    1207959562
+                  ]
+                },
+                "player:6": {
+                  "agenda": [
+                    0,
+                    0,
+                    512,
+                    512,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "energy": 54,
+                  "friction": [
+                    3,
+                    20,
+                    1,
+                    5,
+                    1,
+                    1,
+                    3,
+                    1
+                  ],
+                  "last_spoke": [
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ],
+                  "native_counter": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "patience": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "status": [
+                    0,
+                    3355508748,
+                    3355443224,
+                    1207959554,
+                    3355443210,
+                    1207992344,
+                    0,
+                    1207959562
+                  ]
+                },
+                "player:7": {
+                  "agenda": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    512,
+                    0,
+                    0
+                  ],
+                  "energy": 124,
+                  "friction": [
+                    2,
+                    20,
+                    5,
+                    5,
+                    7,
+                    7,
+                    2,
+                    2
+                  ],
+                  "last_spoke": [
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ],
+                  "native_counter": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "patience": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "status": [
+                    2147516696,
+                    3355443210,
+                    3355443210,
+                    1207959554,
+                    1207996440,
+                    1207959562,
+                    1207959562,
+                    0
+                  ]
+                }
+              },
+              "session": 0
+            },
+            "entity_locations": {
+              "bases": [
+                {
+                  "native_slot": 0,
+                  "owner": 1,
+                  "tile": [
+                    19,
+                    67
+                  ],
+                  "tile_visibility_mask": 246
+                },
+                {
+                  "native_slot": 1,
+                  "owner": 2,
+                  "tile": [
+                    1,
+                    3
+                  ],
+                  "tile_visibility_mask": 4
+                },
+                {
+                  "native_slot": 2,
+                  "owner": 5,
+                  "tile": [
+                    12,
+                    8
+                  ],
+                  "tile_visibility_mask": 40
+                },
+                {
+                  "native_slot": 3,
+                  "owner": 4,
+                  "tile": [
+                    37,
+                    53
+                  ],
+                  "tile_visibility_mask": 49
+                },
+                {
+                  "native_slot": 4,
+                  "owner": 5,
+                  "tile": [
+                    32,
+                    20
+                  ],
+                  "tile_visibility_mask": 32
+                },
+                {
+                  "native_slot": 5,
+                  "owner": 6,
+                  "tile": [
+                    9,
+                    13
+                  ],
+                  "tile_visibility_mask": 246
+                },
+                {
+                  "native_slot": 6,
+                  "owner": 7,
+                  "tile": [
+                    14,
+                    60
+                  ],
+                  "tile_visibility_mask": 195
+                },
+                {
+                  "native_slot": 7,
+                  "owner": 1,
+                  "tile": [
+                    13,
+                    67
+                  ],
+                  "tile_visibility_mask": 246
+                },
+                {
+                  "native_slot": 8,
+                  "owner": 4,
+                  "tile": [
+                    4,
+                    76
+                  ],
+                  "tile_visibility_mask": 246
+                },
+                {
+                  "native_slot": 9,
+                  "owner": 5,
+                  "tile": [
+                    28,
+                    28
+                  ],
+                  "tile_visibility_mask": 230
+                },
+                {
+                  "native_slot": 10,
+                  "owner": 6,
+                  "tile": [
+                    14,
+                    24
+                  ],
+                  "tile_visibility_mask": 254
+                },
+                {
+                  "native_slot": 11,
+                  "owner": 4,
+                  "tile": [
+                    12,
+                    48
+                  ],
+                  "tile_visibility_mask": 254
+                },
+                {
+                  "native_slot": 12,
+                  "owner": 2,
+                  "tile": [
+                    31,
+                    1
+                  ],
+                  "tile_visibility_mask": 44
+                },
+                {
+                  "native_slot": 13,
+                  "owner": 5,
+                  "tile": [
+                    17,
+                    1
+                  ],
+                  "tile_visibility_mask": 44
+                },
+                {
+                  "native_slot": 14,
+                  "owner": 2,
+                  "tile": [
+                    35,
+                    1
+                  ],
+                  "tile_visibility_mask": 4
+                },
+                {
+                  "native_slot": 15,
+                  "owner": 4,
+                  "tile": [
+                    1,
+                    53
+                  ],
+                  "tile_visibility_mask": 215
+                },
+                {
+                  "native_slot": 16,
+                  "owner": 5,
+                  "tile": [
+                    36,
+                    20
+                  ],
+                  "tile_visibility_mask": 227
+                },
+                {
+                  "native_slot": 17,
+                  "owner": 7,
+                  "tile": [
+                    18,
+                    60
+                  ],
+                  "tile_visibility_mask": 231
+                },
+                {
+                  "native_slot": 18,
+                  "owner": 2,
+                  "tile": [
+                    27,
+                    1
+                  ],
+                  "tile_visibility_mask": 44
+                },
+                {
+                  "native_slot": 19,
+                  "owner": 5,
+                  "tile": [
+                    32,
+                    28
+                  ],
+                  "tile_visibility_mask": 226
+                }
+              ],
+              "units": [
+                {
+                  "native_slot": 0,
+                  "owner": 1,
+                  "tile": [
+                    19,
+                    67
+                  ],
+                  "tile_visibility_mask": 246
+                },
+                {
+                  "native_slot": 1,
+                  "owner": 5,
+                  "tile": [
+                    31,
+                    69
+                  ],
+                  "tile_visibility_mask": 181
+                },
+                {
+                  "native_slot": 2,
+                  "owner": 5,
+                  "tile": [
+                    17,
+                    17
+                  ],
+                  "tile_visibility_mask": 124
+                },
+                {
+                  "native_slot": 3,
+                  "owner": 1,
+                  "tile": [
+                    17,
+                    67
+                  ],
+                  "tile_visibility_mask": 242
+                },
+                {
+                  "native_slot": 4,
+                  "owner": 2,
+                  "tile": [
+                    29,
+                    1
+                  ],
+                  "tile_visibility_mask": 44
+                },
+                {
+                  "native_slot": 5,
+                  "owner": 1,
+                  "tile": [
+                    21,
+                    67
+                  ],
+                  "tile_visibility_mask": 246
+                },
+                {
+                  "native_slot": 6,
+                  "owner": 2,
+                  "tile": [
+                    1,
+                    3
+                  ],
+                  "tile_visibility_mask": 4
+                },
+                {
+                  "native_slot": 7,
+                  "owner": 5,
+                  "tile": [
+                    22,
+                    10
+                  ],
+                  "tile_visibility_mask": 238
+                },
+                {
+                  "native_slot": 8,
+                  "owner": 5,
+                  "tile": [
+                    32,
+                    20
+                  ],
+                  "tile_visibility_mask": 32
+                },
+                {
+                  "native_slot": 9,
+                  "owner": 1,
+                  "tile": [
+                    19,
+                    67
+                  ],
+                  "tile_visibility_mask": 246
+                },
+                {
+                  "native_slot": 10,
+                  "owner": 1,
+                  "tile": [
+                    13,
+                    67
+                  ],
+                  "tile_visibility_mask": 246
+                },
+                {
+                  "native_slot": 11,
+                  "owner": 1,
+                  "tile": [
+                    13,
+                    67
+                  ],
+                  "tile_visibility_mask": 246
+                },
+                {
+                  "native_slot": 12,
+                  "owner": 7,
+                  "tile": [
+                    14,
+                    60
+                  ],
+                  "tile_visibility_mask": 195
+                },
+                {
+                  "native_slot": 13,
+                  "owner": 1,
+                  "tile": [
+                    17,
+                    67
+                  ],
+                  "tile_visibility_mask": 242
+                },
+                {
+                  "native_slot": 14,
+                  "owner": 2,
+                  "tile": [
+                    27,
+                    49
+                  ],
+                  "tile_visibility_mask": 246
+                },
+                {
+                  "native_slot": 15,
+                  "owner": 6,
+                  "tile": [
+                    27,
+                    47
+                  ],
+                  "tile_visibility_mask": 246
+                },
+                {
+                  "native_slot": 16,
+                  "owner": 6,
+                  "tile": [
+                    9,
+                    13
+                  ],
+                  "tile_visibility_mask": 246
+                },
+                {
+                  "native_slot": 17,
+                  "owner": 6,
+                  "tile": [
+                    23,
+                    49
+                  ],
+                  "tile_visibility_mask": 246
+                },
+                {
+                  "native_slot": 18,
+                  "owner": 4,
+                  "tile": [
+                    12,
+                    48
+                  ],
+                  "tile_visibility_mask": 254
+                },
+                {
+                  "native_slot": 19,
+                  "owner": 7,
+                  "tile": [
+                    14,
+                    60
+                  ],
+                  "tile_visibility_mask": 195
+                },
+                {
+                  "native_slot": 20,
+                  "owner": 0,
+                  "tile": [
+                    33,
+                    15
+                  ],
+                  "tile_visibility_mask": 227
+                },
+                {
+                  "native_slot": 21,
+                  "owner": 7,
+                  "tile": [
+                    14,
+                    60
+                  ],
+                  "tile_visibility_mask": 195
+                },
+                {
+                  "native_slot": 22,
+                  "owner": 4,
+                  "tile": [
+                    1,
+                    51
+                  ],
+                  "tile_visibility_mask": 214
+                },
+                {
+                  "native_slot": 23,
+                  "owner": 5,
+                  "tile": [
+                    6,
+                    10
+                  ],
+                  "tile_visibility_mask": 238
+                },
+                {
+                  "native_slot": 24,
+                  "owner": 6,
+                  "tile": [
+                    37,
+                    37
+                  ],
+                  "tile_visibility_mask": 254
+                },
+                {
+                  "native_slot": 25,
+                  "owner": 4,
+                  "tile": [
+                    4,
+                    76
+                  ],
+                  "tile_visibility_mask": 246
+                },
+                {
+                  "native_slot": 26,
+                  "owner": 2,
+                  "tile": [
+                    31,
+                    1
+                  ],
+                  "tile_visibility_mask": 44
+                },
+                {
+                  "native_slot": 27,
+                  "owner": 6,
+                  "tile": [
+                    14,
+                    24
+                  ],
+                  "tile_visibility_mask": 254
+                },
+                {
+                  "native_slot": 28,
+                  "owner": 2,
+                  "tile": [
+                    21,
+                    19
+                  ],
+                  "tile_visibility_mask": 44
+                },
+                {
+                  "native_slot": 29,
+                  "owner": 2,
+                  "tile": [
+                    35,
+                    1
+                  ],
+                  "tile_visibility_mask": 4
+                },
+                {
+                  "native_slot": 30,
+                  "owner": 5,
+                  "tile": [
+                    28,
+                    28
+                  ],
+                  "tile_visibility_mask": 230
+                },
+                {
+                  "native_slot": 31,
+                  "owner": 2,
+                  "tile": [
+                    21,
+                    19
+                  ],
+                  "tile_visibility_mask": 44
+                },
+                {
+                  "native_slot": 32,
+                  "owner": 4,
+                  "tile": [
+                    1,
+                    53
+                  ],
+                  "tile_visibility_mask": 215
+                },
+                {
+                  "native_slot": 33,
+                  "owner": 5,
+                  "tile": [
+                    12,
+                    8
+                  ],
+                  "tile_visibility_mask": 40
+                },
+                {
+                  "native_slot": 34,
+                  "owner": 0,
+                  "tile": [
+                    37,
+                    49
+                  ],
+                  "tile_visibility_mask": 17
+                },
+                {
+                  "native_slot": 35,
+                  "owner": 0,
+                  "tile": [
+                    37,
+                    49
+                  ],
+                  "tile_visibility_mask": 17
+                },
+                {
+                  "native_slot": 36,
+                  "owner": 5,
+                  "tile": [
+                    36,
+                    20
+                  ],
+                  "tile_visibility_mask": 227
+                },
+                {
+                  "native_slot": 37,
+                  "owner": 5,
+                  "tile": [
+                    17,
+                    1
+                  ],
+                  "tile_visibility_mask": 44
+                },
+                {
+                  "native_slot": 38,
+                  "owner": 2,
+                  "tile": [
+                    27,
+                    1
+                  ],
+                  "tile_visibility_mask": 44
+                },
+                {
+                  "native_slot": 39,
+                  "owner": 4,
+                  "tile": [
+                    37,
+                    53
+                  ],
+                  "tile_visibility_mask": 49
+                },
+                {
+                  "native_slot": 40,
+                  "owner": 7,
+                  "tile": [
+                    18,
+                    60
+                  ],
+                  "tile_visibility_mask": 231
+                },
+                {
+                  "native_slot": 41,
+                  "owner": 6,
+                  "tile": [
+                    9,
+                    13
+                  ],
+                  "tile_visibility_mask": 246
+                },
+                {
+                  "native_slot": 42,
+                  "owner": 0,
+                  "tile": [
+                    37,
+                    49
+                  ],
+                  "tile_visibility_mask": 17
+                },
+                {
+                  "native_slot": 43,
+                  "owner": 6,
+                  "tile": [
+                    9,
+                    13
+                  ],
+                  "tile_visibility_mask": 246
+                }
+              ]
+            },
+            "entity_locations_sha256": "4be753803affa8ca99bab821982ca57dd028d6a9bc32695cbfab900a408f3b79",
+            "native": {
+              "bases": [
+                {
+                  "doctor_codes": [],
+                  "owner": 1,
+                  "population": 7,
+                  "project_id": 127,
+                  "raw_minerals": 0,
+                  "raw_nutrients": 60,
+                  "runtime_id": 0,
+                  "specialists": 0,
+                  "worked_mask": 255,
+                  "workers": 7,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 2,
+                  "population": 8,
+                  "project_id": 128,
+                  "raw_minerals": 28,
+                  "raw_nutrients": 51,
+                  "runtime_id": 1,
+                  "specialists": 1,
+                  "worked_mask": 4223,
+                  "workers": 7,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "doctor_codes": [
+                    1,
+                    1
+                  ],
+                  "owner": 5,
+                  "population": 5,
+                  "project_id": -6,
+                  "raw_minerals": 1,
+                  "raw_nutrients": 4,
+                  "runtime_id": 2,
+                  "specialists": 2,
+                  "worked_mask": 45,
+                  "workers": 3,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "doctor_codes": [
+                    3,
+                    1,
+                    1,
+                    1,
+                    1
+                  ],
+                  "owner": 4,
+                  "population": 11,
+                  "project_id": -11,
+                  "raw_minerals": 53,
+                  "raw_nutrients": 30,
+                  "runtime_id": 3,
+                  "specialists": 5,
+                  "worked_mask": 1651,
+                  "workers": 6,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "doctor_codes": [
+                    1,
+                    1
+                  ],
+                  "owner": 5,
+                  "population": 11,
+                  "project_id": -17,
+                  "raw_minerals": 31,
+                  "raw_nutrients": 17,
+                  "runtime_id": 4,
+                  "specialists": 2,
+                  "worked_mask": 6399,
+                  "workers": 9,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "doctor_codes": [
+                    1,
+                    1
+                  ],
+                  "owner": 6,
+                  "population": 8,
+                  "project_id": 386,
+                  "raw_minerals": 14,
+                  "raw_nutrients": 69,
+                  "runtime_id": 5,
+                  "specialists": 2,
+                  "worked_mask": 255,
+                  "workers": 6,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "doctor_codes": [],
+                  "owner": 7,
+                  "population": 9,
+                  "project_id": -73,
+                  "raw_minerals": 38,
+                  "raw_nutrients": 43,
+                  "runtime_id": 6,
+                  "specialists": 0,
+                  "worked_mask": 1058647,
+                  "workers": 9,
+                  "x": 14,
+                  "y": 60
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 1,
+                  "population": 7,
+                  "project_id": 65,
+                  "raw_minerals": 0,
+                  "raw_nutrients": 36,
+                  "runtime_id": 7,
+                  "specialists": 1,
+                  "worked_mask": 239,
+                  "workers": 6,
+                  "x": 13,
+                  "y": 67
+                },
+                {
+                  "doctor_codes": [],
+                  "owner": 4,
+                  "population": 4,
+                  "project_id": 6,
+                  "raw_minerals": 29,
+                  "raw_nutrients": 49,
+                  "runtime_id": 8,
+                  "specialists": 0,
+                  "worked_mask": 31,
+                  "workers": 4,
+                  "x": 4,
+                  "y": 76
+                },
+                {
+                  "doctor_codes": [],
+                  "owner": 5,
+                  "population": 5,
+                  "project_id": 325,
+                  "raw_minerals": 12,
+                  "raw_nutrients": 51,
+                  "runtime_id": 9,
+                  "specialists": 0,
+                  "worked_mask": 63,
+                  "workers": 5,
+                  "x": 28,
+                  "y": 28
+                },
+                {
+                  "doctor_codes": [
+                    1,
+                    0
+                  ],
+                  "owner": 6,
+                  "population": 5,
+                  "project_id": -6,
+                  "raw_minerals": 8,
+                  "raw_nutrients": 27,
+                  "runtime_id": 10,
+                  "specialists": 2,
+                  "worked_mask": 15,
+                  "workers": 3,
+                  "x": 14,
+                  "y": 24
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 4,
+                  "population": 4,
+                  "project_id": 268,
+                  "raw_minerals": 8,
+                  "raw_nutrients": 45,
+                  "runtime_id": 11,
+                  "specialists": 1,
+                  "worked_mask": 15,
+                  "workers": 3,
+                  "x": 12,
+                  "y": 48
+                },
+                {
+                  "doctor_codes": [
+                    1,
+                    0
+                  ],
+                  "owner": 2,
+                  "population": 5,
+                  "project_id": -6,
+                  "raw_minerals": 33,
+                  "raw_nutrients": 8,
+                  "runtime_id": 12,
+                  "specialists": 2,
+                  "worked_mask": 29,
+                  "workers": 3,
+                  "x": 31,
+                  "y": 1
+                },
+                {
+                  "doctor_codes": [
+                    1,
+                    1
+                  ],
+                  "owner": 5,
+                  "population": 4,
+                  "project_id": -6,
+                  "raw_minerals": 14,
+                  "raw_nutrients": 2,
+                  "runtime_id": 13,
+                  "specialists": 2,
+                  "worked_mask": 7,
+                  "workers": 2,
+                  "x": 17,
+                  "y": 1
+                },
+                {
+                  "doctor_codes": [
+                    1,
+                    0,
+                    1,
+                    0
+                  ],
+                  "owner": 2,
+                  "population": 6,
+                  "project_id": -6,
+                  "raw_minerals": 34,
+                  "raw_nutrients": 1,
+                  "runtime_id": 14,
+                  "specialists": 4,
+                  "worked_mask": 32771,
+                  "workers": 2,
+                  "x": 35,
+                  "y": 1
+                },
+                {
+                  "doctor_codes": [],
+                  "owner": 4,
+                  "population": 4,
+                  "project_id": 268,
+                  "raw_minerals": 2,
+                  "raw_nutrients": 32,
+                  "runtime_id": 15,
+                  "specialists": 0,
+                  "worked_mask": 227,
+                  "workers": 4,
+                  "x": 1,
+                  "y": 53
+                },
+                {
+                  "doctor_codes": [
+                    1,
+                    1,
+                    1
+                  ],
+                  "owner": 5,
+                  "population": 7,
+                  "project_id": -6,
+                  "raw_minerals": 23,
+                  "raw_nutrients": 15,
+                  "runtime_id": 16,
+                  "specialists": 3,
+                  "worked_mask": 2211,
+                  "workers": 4,
+                  "x": 36,
+                  "y": 20
+                },
+                {
+                  "doctor_codes": [
+                    3,
+                    1,
+                    1
+                  ],
+                  "owner": 7,
+                  "population": 5,
+                  "project_id": 456,
+                  "raw_minerals": 9,
+                  "raw_nutrients": 21,
+                  "runtime_id": 17,
+                  "specialists": 3,
+                  "worked_mask": 262273,
+                  "workers": 2,
+                  "x": 18,
+                  "y": 60
+                },
+                {
+                  "doctor_codes": [],
+                  "owner": 2,
+                  "population": 4,
+                  "project_id": 0,
+                  "raw_minerals": 12,
+                  "raw_nutrients": 8,
+                  "runtime_id": 18,
+                  "specialists": 0,
+                  "worked_mask": 31,
+                  "workers": 4,
+                  "x": 27,
+                  "y": 1
+                },
+                {
+                  "doctor_codes": [],
+                  "owner": 5,
+                  "population": 1,
+                  "project_id": 322,
+                  "raw_minerals": 8,
+                  "raw_nutrients": 15,
+                  "runtime_id": 19,
+                  "specialists": 0,
+                  "worked_mask": 3,
+                  "workers": 1,
+                  "x": 32,
+                  "y": 28
+                }
+              ],
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "players": [
+                {
+                  "alive": true,
+                  "faction_filename": "GAIANS",
+                  "id": 1,
+                  "identity": {
+                    "adjective": "Gaian",
+                    "formal_name": "Gaia's Stepdaughters",
+                    "leader_description": "beautiful",
+                    "leader_name": "Deirdre",
+                    "leader_title": "Lady",
+                    "noun": "Gaians"
+                  },
+                  "is_human": true,
+                  "owned_tech_ids": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    8,
+                    13,
+                    32,
+                    36,
+                    38,
+                    44,
+                    45,
+                    46,
+                    49,
+                    59,
+                    60
+                  ],
+                  "research_accumulated": 64,
+                  "research_target": 22
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "HIVE",
+                  "id": 2,
+                  "identity": {
+                    "adjective": "Hive",
+                    "formal_name": "Human Hive",
+                    "leader_description": "ruthless",
+                    "leader_name": "Yang",
+                    "leader_title": "Chairman",
+                    "noun": "Hive"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    13,
+                    16,
+                    22,
+                    38,
+                    43,
+                    44,
+                    45,
+                    46,
+                    48,
+                    49,
+                    53,
+                    60,
+                    72,
+                    78
+                  ],
+                  "research_accumulated": 133,
+                  "research_target": 59
+                },
+                {
+                  "alive": false,
+                  "faction_filename": "UNIV",
+                  "id": 3,
+                  "identity": {
+                    "adjective": "University",
+                    "formal_name": "University of Planet",
+                    "leader_description": "brilliant",
+                    "leader_name": "Zakharov",
+                    "leader_title": "Provost",
+                    "noun": "University"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    12,
+                    13,
+                    22,
+                    32,
+                    36,
+                    37,
+                    38,
+                    43,
+                    44,
+                    45,
+                    46,
+                    48,
+                    49,
+                    53,
+                    60,
+                    72,
+                    80
+                  ],
+                  "research_accumulated": 209,
+                  "research_target": 17
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "MORGAN",
+                  "id": 4,
+                  "identity": {
+                    "adjective": "Morganic",
+                    "formal_name": "Morgan Industries",
+                    "leader_description": "shrewd",
+                    "leader_name": "Morgan",
+                    "leader_title": "CEO",
+                    "noun": "Morganites"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    10,
+                    13,
+                    16,
+                    30,
+                    32,
+                    36,
+                    37,
+                    38,
+                    43,
+                    44,
+                    45,
+                    46,
+                    48,
+                    49,
+                    60,
+                    78,
+                    81
+                  ],
+                  "research_accumulated": 275,
+                  "research_target": 68
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "SPARTANS",
+                  "id": 5,
+                  "identity": {
+                    "adjective": "Spartan",
+                    "formal_name": "Spartan Federation",
+                    "leader_description": "vigilant",
+                    "leader_name": "Santiago",
+                    "leader_title": "Colonel",
+                    "noun": "Spartans"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    16,
+                    22,
+                    32,
+                    36,
+                    37,
+                    38,
+                    39,
+                    43,
+                    44,
+                    45,
+                    46,
+                    48,
+                    49,
+                    53,
+                    60,
+                    72,
+                    78
+                  ],
+                  "research_accumulated": 329,
+                  "research_target": 80
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "BELIEVE",
+                  "id": 6,
+                  "identity": {
+                    "adjective": "Believing",
+                    "formal_name": "The Lord's Believers",
+                    "leader_description": "pious",
+                    "leader_name": "Miriam",
+                    "leader_title": "Sister",
+                    "noun": "Believers"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    1,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    32,
+                    35,
+                    36,
+                    38,
+                    43,
+                    45,
+                    46,
+                    49
+                  ],
+                  "research_accumulated": 96,
+                  "research_target": 39
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "PEACE",
+                  "id": 7,
+                  "identity": {
+                    "adjective": "Peacekeeper",
+                    "formal_name": "Peacekeeping Forces",
+                    "leader_description": "humane",
+                    "leader_name": "Lal",
+                    "leader_title": "Brother",
+                    "noun": "Peacekeepers"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    10,
+                    13,
+                    16,
+                    17,
+                    22,
+                    30,
+                    32,
+                    35,
+                    36,
+                    37,
+                    38,
+                    43,
+                    44,
+                    45,
+                    46,
+                    48,
+                    49,
+                    53,
+                    58,
+                    59,
+                    60,
+                    72,
+                    78,
+                    80
+                  ],
+                  "research_accumulated": 320,
+                  "research_target": 79
+                }
+              ],
+              "turn": 375,
+              "units": [
+                {
+                  "damage": 0,
+                  "home_base_id": -1,
+                  "movement_spent": 0,
+                  "order_code": 2,
+                  "owner": 1,
+                  "prototype_id": 2,
+                  "prototype_name": "Scout Patrol",
+                  "runtime_id": 0,
+                  "work": 0,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": -1,
+                  "movement_spent": 6,
+                  "order_code": 24,
+                  "owner": 5,
+                  "prototype_id": 320,
+                  "prototype_name": "Scout Rover",
+                  "runtime_id": 1,
+                  "work": 0,
+                  "x": 31,
+                  "y": 69
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 4,
+                  "movement_spent": 6,
+                  "order_code": 24,
+                  "owner": 5,
+                  "prototype_id": 320,
+                  "prototype_name": "Scout Rover",
+                  "runtime_id": 2,
+                  "work": 0,
+                  "x": 17,
+                  "y": 17
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 0,
+                  "movement_spent": 0,
+                  "order_code": 2,
+                  "owner": 1,
+                  "prototype_id": 1,
+                  "prototype_name": "Formers",
+                  "runtime_id": 3,
+                  "work": 0,
+                  "x": 17,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 19,
+                  "movement_spent": 3,
+                  "order_code": 6,
+                  "owner": 2,
+                  "prototype_id": 130,
+                  "prototype_name": "Fungicidal Formers",
+                  "runtime_id": 4,
+                  "work": 14,
+                  "x": 29,
+                  "y": 1
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 0,
+                  "movement_spent": 0,
+                  "order_code": 2,
+                  "owner": 1,
+                  "prototype_id": 64,
+                  "prototype_name": "Laser Squad",
+                  "runtime_id": 5,
+                  "work": 0,
+                  "x": 21,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 1,
+                  "movement_spent": 3,
+                  "order_code": 2,
+                  "owner": 2,
+                  "prototype_id": 132,
+                  "prototype_name": "Plasma Garrison",
+                  "runtime_id": 6,
+                  "work": 0,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 18,
+                  "movement_spent": 3,
+                  "order_code": 24,
+                  "owner": 5,
+                  "prototype_id": 1,
+                  "prototype_name": "Formers",
+                  "runtime_id": 7,
+                  "work": 0,
+                  "x": 22,
+                  "y": 10
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 4,
+                  "movement_spent": 3,
+                  "order_code": 2,
+                  "owner": 5,
+                  "prototype_id": 322,
+                  "prototype_name": "Synthmetal Garrison",
+                  "runtime_id": 8,
+                  "work": 0,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 0,
+                  "movement_spent": 0,
+                  "order_code": 2,
+                  "owner": 1,
+                  "prototype_id": 0,
+                  "prototype_name": "Colony Pod",
+                  "runtime_id": 9,
+                  "work": 0,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 7,
+                  "movement_spent": 0,
+                  "order_code": 2,
+                  "owner": 1,
+                  "prototype_id": 65,
+                  "prototype_name": "Recon Rover",
+                  "runtime_id": 10,
+                  "work": 0,
+                  "x": 13,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 7,
+                  "movement_spent": 0,
+                  "order_code": 2,
+                  "owner": 1,
+                  "prototype_id": 65,
+                  "prototype_name": "Recon Rover",
+                  "runtime_id": 11,
+                  "work": 0,
+                  "x": 13,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 6,
+                  "movement_spent": 3,
+                  "order_code": 2,
+                  "owner": 7,
+                  "prototype_id": 458,
+                  "prototype_name": "Trance Plasma Sentinels",
+                  "runtime_id": 12,
+                  "work": 0,
+                  "x": 14,
+                  "y": 60
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 0,
+                  "movement_spent": 0,
+                  "order_code": 2,
+                  "owner": 1,
+                  "prototype_id": 127,
+                  "prototype_name": "Rover Probe Team",
+                  "runtime_id": 13,
+                  "work": 0,
+                  "x": 17,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 1,
+                  "movement_spent": 3,
+                  "order_code": 2,
+                  "owner": 2,
+                  "prototype_id": 132,
+                  "prototype_name": "Plasma Garrison",
+                  "runtime_id": 14,
+                  "work": 0,
+                  "x": 27,
+                  "y": 49
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 5,
+                  "movement_spent": 3,
+                  "order_code": 2,
+                  "owner": 6,
+                  "prototype_id": 384,
+                  "prototype_name": "Synthmetal Sentinels",
+                  "runtime_id": 15,
+                  "work": 0,
+                  "x": 27,
+                  "y": 47
+                },
+                {
+                  "damage": 2,
+                  "home_base_id": 5,
+                  "movement_spent": 3,
+                  "order_code": 2,
+                  "owner": 6,
+                  "prototype_id": 384,
+                  "prototype_name": "Synthmetal Sentinels",
+                  "runtime_id": 16,
+                  "work": 0,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 5,
+                  "movement_spent": 3,
+                  "order_code": 0,
+                  "owner": 6,
+                  "prototype_id": 386,
+                  "prototype_name": "Missile Infantry",
+                  "runtime_id": 17,
+                  "work": 0,
+                  "x": 23,
+                  "y": 49
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 11,
+                  "movement_spent": 3,
+                  "order_code": 2,
+                  "owner": 4,
+                  "prototype_id": 264,
+                  "prototype_name": "Chaos Squad",
+                  "runtime_id": 18,
+                  "work": 0,
+                  "x": 12,
+                  "y": 48
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 6,
+                  "movement_spent": 3,
+                  "order_code": 2,
+                  "owner": 7,
+                  "prototype_id": 453,
+                  "prototype_name": "Chaos Infantry",
+                  "runtime_id": 19,
+                  "work": 0,
+                  "x": 14,
+                  "y": 60
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": -1,
+                  "movement_spent": 3,
+                  "order_code": 0,
+                  "owner": 0,
+                  "prototype_id": 15,
+                  "prototype_name": "Spore Launcher",
+                  "runtime_id": 20,
+                  "work": 66,
+                  "x": 33,
+                  "y": 15
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 6,
+                  "movement_spent": 3,
+                  "order_code": 2,
+                  "owner": 7,
+                  "prototype_id": 454,
+                  "prototype_name": "Trance 3-Pulse Garrison",
+                  "runtime_id": 21,
+                  "work": 0,
+                  "x": 14,
+                  "y": 60
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 3,
+                  "movement_spent": 3,
+                  "order_code": 0,
+                  "owner": 4,
+                  "prototype_id": 259,
+                  "prototype_name": "Chaos Infantry",
+                  "runtime_id": 22,
+                  "work": 0,
+                  "x": 1,
+                  "y": 51
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 4,
+                  "movement_spent": 3,
+                  "order_code": 24,
+                  "owner": 5,
+                  "prototype_id": 321,
+                  "prototype_name": "Chaos Squad",
+                  "runtime_id": 23,
+                  "work": 0,
+                  "x": 6,
+                  "y": 10
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 5,
+                  "movement_spent": 3,
+                  "order_code": 0,
+                  "owner": 6,
+                  "prototype_id": 386,
+                  "prototype_name": "Missile Infantry",
+                  "runtime_id": 24,
+                  "work": 0,
+                  "x": 37,
+                  "y": 37
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 8,
+                  "movement_spent": 3,
+                  "order_code": 2,
+                  "owner": 4,
+                  "prototype_id": 257,
+                  "prototype_name": "Plasma Garrison",
+                  "runtime_id": 25,
+                  "work": 0,
+                  "x": 4,
+                  "y": 76
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 12,
+                  "movement_spent": 3,
+                  "order_code": 2,
+                  "owner": 2,
+                  "prototype_id": 132,
+                  "prototype_name": "Plasma Garrison",
+                  "runtime_id": 26,
+                  "work": 0,
+                  "x": 31,
+                  "y": 1
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 10,
+                  "movement_spent": 3,
+                  "order_code": 2,
+                  "owner": 6,
+                  "prototype_id": 384,
+                  "prototype_name": "Synthmetal Sentinels",
+                  "runtime_id": 27,
+                  "work": 0,
+                  "x": 14,
+                  "y": 24
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 1,
+                  "movement_spent": 3,
+                  "order_code": 0,
+                  "owner": 2,
+                  "prototype_id": 128,
+                  "prototype_name": "Chaos Infantry",
+                  "runtime_id": 28,
+                  "work": 0,
+                  "x": 21,
+                  "y": 19
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 14,
+                  "movement_spent": 3,
+                  "order_code": 2,
+                  "owner": 2,
+                  "prototype_id": 132,
+                  "prototype_name": "Plasma Garrison",
+                  "runtime_id": 29,
+                  "work": 0,
+                  "x": 35,
+                  "y": 1
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 9,
+                  "movement_spent": 3,
+                  "order_code": 2,
+                  "owner": 5,
+                  "prototype_id": 322,
+                  "prototype_name": "Synthmetal Garrison",
+                  "runtime_id": 30,
+                  "work": 0,
+                  "x": 28,
+                  "y": 28
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 1,
+                  "movement_spent": 3,
+                  "order_code": 0,
+                  "owner": 2,
+                  "prototype_id": 129,
+                  "prototype_name": "Chaos Artillery",
+                  "runtime_id": 31,
+                  "work": 0,
+                  "x": 21,
+                  "y": 19
+                },
+                {
+                  "damage": 3,
+                  "home_base_id": 11,
+                  "movement_spent": 3,
+                  "order_code": 0,
+                  "owner": 4,
+                  "prototype_id": 256,
+                  "prototype_name": "Trained Chaos Squad",
+                  "runtime_id": 32,
+                  "work": 0,
+                  "x": 1,
+                  "y": 53
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 2,
+                  "movement_spent": 3,
+                  "order_code": 2,
+                  "owner": 5,
+                  "prototype_id": 322,
+                  "prototype_name": "Synthmetal Garrison",
+                  "runtime_id": 33,
+                  "work": 0,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": -1,
+                  "movement_spent": 3,
+                  "order_code": 0,
+                  "owner": 0,
+                  "prototype_id": 15,
+                  "prototype_name": "Spore Launcher",
+                  "runtime_id": 34,
+                  "work": 26,
+                  "x": 37,
+                  "y": 49
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": -1,
+                  "movement_spent": 3,
+                  "order_code": 0,
+                  "owner": 0,
+                  "prototype_id": 15,
+                  "prototype_name": "Spore Launcher",
+                  "runtime_id": 35,
+                  "work": 26,
+                  "x": 37,
+                  "y": 49
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 16,
+                  "movement_spent": 3,
+                  "order_code": 2,
+                  "owner": 5,
+                  "prototype_id": 322,
+                  "prototype_name": "Synthmetal Garrison",
+                  "runtime_id": 36,
+                  "work": 0,
+                  "x": 36,
+                  "y": 20
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 13,
+                  "movement_spent": 3,
+                  "order_code": 2,
+                  "owner": 5,
+                  "prototype_id": 321,
+                  "prototype_name": "Chaos Squad",
+                  "runtime_id": 37,
+                  "work": 0,
+                  "x": 17,
+                  "y": 1
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 18,
+                  "movement_spent": 3,
+                  "order_code": 2,
+                  "owner": 2,
+                  "prototype_id": 132,
+                  "prototype_name": "Plasma Garrison",
+                  "runtime_id": 38,
+                  "work": 0,
+                  "x": 27,
+                  "y": 1
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 3,
+                  "movement_spent": 6,
+                  "order_code": 2,
+                  "owner": 4,
+                  "prototype_id": 258,
+                  "prototype_name": "Scout Rover",
+                  "runtime_id": 39,
+                  "work": 0,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 17,
+                  "movement_spent": 3,
+                  "order_code": 2,
+                  "owner": 7,
+                  "prototype_id": 454,
+                  "prototype_name": "Trance 3-Pulse Garrison",
+                  "runtime_id": 40,
+                  "work": 0,
+                  "x": 18,
+                  "y": 60
+                },
+                {
+                  "damage": 2,
+                  "home_base_id": 5,
+                  "movement_spent": 3,
+                  "order_code": 2,
+                  "owner": 6,
+                  "prototype_id": 390,
+                  "prototype_name": "Missile Marines",
+                  "runtime_id": 41,
+                  "work": 0,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": -1,
+                  "movement_spent": 3,
+                  "order_code": 0,
+                  "owner": 0,
+                  "prototype_id": 15,
+                  "prototype_name": "Spore Launcher",
+                  "runtime_id": 42,
+                  "work": 6,
+                  "x": 37,
+                  "y": 49
+                },
+                {
+                  "damage": 2,
+                  "home_base_id": 5,
+                  "movement_spent": 3,
+                  "order_code": 2,
+                  "owner": 6,
+                  "prototype_id": 0,
+                  "prototype_name": "Colony Pod",
+                  "runtime_id": 43,
+                  "work": 0,
+                  "x": 9,
+                  "y": 13
+                }
+              ]
+            },
+            "prototypes": {
+              "count": 106,
+              "sha256": "d4edc7de00f554dc3883e90a50a8b9f135469191fc330e36b0555a2fa22a4d04"
+            },
+            "queues": [
+              {
+                "base_slot": 0,
+                "minerals": 0,
+                "owner": 1,
+                "project": 127,
+                "tile": [
+                  19,
+                  67
+                ],
+                "waiting": []
+              },
+              {
+                "base_slot": 1,
+                "minerals": 28,
+                "owner": 2,
+                "project": 128,
+                "tile": [
+                  1,
+                  3
+                ],
+                "waiting": []
+              },
+              {
+                "base_slot": 2,
+                "minerals": 1,
+                "owner": 5,
+                "project": -6,
+                "tile": [
+                  12,
+                  8
+                ],
+                "waiting": []
+              },
+              {
+                "base_slot": 3,
+                "minerals": 53,
+                "owner": 4,
+                "project": -11,
+                "tile": [
+                  37,
+                  53
+                ],
+                "waiting": []
+              },
+              {
+                "base_slot": 4,
+                "minerals": 31,
+                "owner": 5,
+                "project": -17,
+                "tile": [
+                  32,
+                  20
+                ],
+                "waiting": []
+              },
+              {
+                "base_slot": 5,
+                "minerals": 14,
+                "owner": 6,
+                "project": 386,
+                "tile": [
+                  9,
+                  13
+                ],
+                "waiting": []
+              },
+              {
+                "base_slot": 6,
+                "minerals": 38,
+                "owner": 7,
+                "project": -73,
+                "tile": [
+                  14,
+                  60
+                ],
+                "waiting": []
+              },
+              {
+                "base_slot": 7,
+                "minerals": 0,
+                "owner": 1,
+                "project": 65,
+                "tile": [
+                  13,
+                  67
+                ],
+                "waiting": []
+              },
+              {
+                "base_slot": 8,
+                "minerals": 29,
+                "owner": 4,
+                "project": 6,
+                "tile": [
+                  4,
+                  76
+                ],
+                "waiting": []
+              },
+              {
+                "base_slot": 9,
+                "minerals": 12,
+                "owner": 5,
+                "project": 325,
+                "tile": [
+                  28,
+                  28
+                ],
+                "waiting": []
+              },
+              {
+                "base_slot": 10,
+                "minerals": 8,
+                "owner": 6,
+                "project": -6,
+                "tile": [
+                  14,
+                  24
+                ],
+                "waiting": []
+              },
+              {
+                "base_slot": 11,
+                "minerals": 8,
+                "owner": 4,
+                "project": 268,
+                "tile": [
+                  12,
+                  48
+                ],
+                "waiting": []
+              },
+              {
+                "base_slot": 12,
+                "minerals": 33,
+                "owner": 2,
+                "project": -6,
+                "tile": [
+                  31,
+                  1
+                ],
+                "waiting": []
+              },
+              {
+                "base_slot": 13,
+                "minerals": 14,
+                "owner": 5,
+                "project": -6,
+                "tile": [
+                  17,
+                  1
+                ],
+                "waiting": []
+              },
+              {
+                "base_slot": 14,
+                "minerals": 34,
+                "owner": 2,
+                "project": -6,
+                "tile": [
+                  35,
+                  1
+                ],
+                "waiting": []
+              },
+              {
+                "base_slot": 15,
+                "minerals": 2,
+                "owner": 4,
+                "project": 268,
+                "tile": [
+                  1,
+                  53
+                ],
+                "waiting": []
+              },
+              {
+                "base_slot": 16,
+                "minerals": 23,
+                "owner": 5,
+                "project": -6,
+                "tile": [
+                  36,
+                  20
+                ],
+                "waiting": []
+              },
+              {
+                "base_slot": 17,
+                "minerals": 9,
+                "owner": 7,
+                "project": 456,
+                "tile": [
+                  18,
+                  60
+                ],
+                "waiting": []
+              },
+              {
+                "base_slot": 18,
+                "minerals": 12,
+                "owner": 2,
+                "project": 0,
+                "tile": [
+                  27,
+                  1
+                ],
+                "waiting": []
+              },
+              {
+                "base_slot": 19,
+                "minerals": 8,
+                "owner": 5,
+                "project": 322,
+                "tile": [
+                  32,
+                  28
+                ],
+                "waiting": []
+              }
+            ],
+            "selection": {
+              "mode": 0,
+              "selected_native_slot": -1
+            },
+            "tiles": {
+              "count": 1600,
+              "sha256": "441768637c2d935a22098f38ce83c8eb1fdfc346c892f4d94065086ae133184a"
+            }
+          },
+          "year": 2475
+        },
+        "before": {
+          "base_name": "University Base",
+          "camera": [
+            0,
+            1,
+            55,
+            30,
+            42,
+            0,
+            0,
+            96,
+            48,
+            48,
+            24
+          ],
+          "id": "MY2474",
+          "locations": {
+            "elements": [
+              {
+                "bounds": [
+                  8,
+                  571,
+                  136,
+                  759
+                ],
+                "id": "map-unit-pane",
+                "label": "Unit pane",
+                "measurement": "painted-frame",
+                "parent": null,
+                "role": "panel"
+              },
+              {
+                "bounds": [
+                  140,
+                  571,
+                  241,
+                  700
+                ],
+                "id": "map-tile-pane",
+                "label": "Tile pane",
+                "measurement": "painted-frame",
+                "parent": null,
+                "role": "panel"
+              },
+              {
+                "bounds": [
+                  783,
+                  572,
+                  1016,
+                  595
+                ],
+                "id": "turn-complete",
+                "label": "TURN COMPLETE",
+                "measurement": "painted-outline",
+                "parent": null,
+                "role": "button"
+              },
+              {
+                "bounds": [
+                  839,
+                  579,
+                  957,
+                  589
+                ],
+                "id": "turn-label",
+                "label": "TURN COMPLETE",
+                "measurement": "glyph-pixels",
+                "parent": "turn-complete",
+                "role": "text"
+              },
+              {
+                "bounds": [
+                  789,
+                  729,
+                  890,
+                  738
+                ],
+                "id": "mission-year",
+                "label": "MISSION YEAR 2474",
+                "measurement": "glyph-pixels",
+                "parent": null,
+                "role": "text"
+              }
+            ],
+            "size": [
+              1024,
+              768
+            ],
+            "space": "viewport-pixels-top-left"
+          },
+          "native_turn": 374,
+          "pixel_origin_xy": [
+            0,
+            0
+          ],
+          "project_name": "recreation-commons",
+          "sparta": {
+            "aircraft": [
+              {
+                "damage": 0,
+                "home_base_id": 2,
+                "movement_spent": 30,
+                "order_code": 2,
+                "owner": 5,
+                "prototype_id": 327,
+                "prototype_name": "Chaos Penetrator",
+                "runtime_id": 45,
+                "tile": [
+                  12,
+                  8
+                ],
+                "tile_visibility_mask": 40,
+                "work": 0,
+                "x": 12,
+                "y": 8
+              }
+            ],
+            "base": {
+              "base_slot": 2,
+              "minerals": 1,
+              "owner": 5,
+              "project": -6,
+              "tile": [
+                12,
+                8
+              ],
+              "waiting": []
+            },
+            "design": {
+              "abilities": 0,
+              "armor": 0,
+              "capacity": 0,
+              "chassis": 5,
+              "cost": 5,
+              "flags": 197,
+              "name": "Chaos Penetrator",
+              "obsolete": 0,
+              "prototyped": true,
+              "reactor": 1,
+              "slot": 327,
+              "weapon": 5
+            },
+            "owner": 5,
+            "owns_air_power": true,
+            "owns_superstring_theory": true
+          },
+          "world": {
+            "diplomacy": {
+              "commlink": 0,
+              "modal": 0,
+              "peer_slot": 7,
+              "relationships": {
+                "player:1": {
+                  "agenda": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    512,
+                    0,
+                    0,
+                    0
+                  ],
+                  "energy": 332,
+                  "friction": [
+                    6,
+                    4,
+                    1,
+                    4,
+                    6,
+                    6,
+                    2,
+                    1
+                  ],
+                  "last_spoke": [
+                    -1,
+                    -1,
+                    363,
+                    358,
+                    344,
+                    357,
+                    337,
+                    366
+                  ],
+                  "native_counter": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "patience": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "status": [
+                    0,
+                    0,
+                    3355508748,
+                    134283268,
+                    3355508748,
+                    3355508748,
+                    3623944204,
+                    3355443210
+                  ]
+                },
+                "player:2": {
+                  "agenda": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    512,
+                    0
+                  ],
+                  "energy": 97,
+                  "friction": [
+                    4,
+                    20,
+                    5,
+                    1,
+                    6,
+                    4,
+                    1,
+                    7
+                  ],
+                  "last_spoke": [
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ],
+                  "native_counter": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "patience": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "status": [
+                    2147516696,
+                    3355508748,
+                    0,
+                    1207959554,
+                    3355443210,
+                    3355443210,
+                    3355443224,
+                    3355443210
+                  ]
+                },
+                "player:3": {
+                  "agenda": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    512,
+                    0
+                  ],
+                  "energy": 24,
+                  "friction": [
+                    1,
+                    0,
+                    1,
+                    4,
+                    2,
+                    7,
+                    3,
+                    5
+                  ],
+                  "last_spoke": [
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ],
+                  "native_counter": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "patience": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "status": [
+                    16,
+                    134283268,
+                    1207959554,
+                    0,
+                    1207959554,
+                    1207967792,
+                    1207959554,
+                    1207959554
+                  ]
+                },
+                "player:4": {
+                  "agenda": [
+                    0,
+                    512,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "energy": 170,
+                  "friction": [
+                    4,
+                    20,
+                    1,
+                    6,
+                    2,
+                    1,
+                    7,
+                    4
+                  ],
+                  "last_spoke": [
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ],
+                  "native_counter": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "patience": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "status": [
+                    2147516696,
+                    3355508748,
+                    3355443210,
+                    1207959554,
+                    0,
+                    1207959562,
+                    1207959562,
+                    1207992600
+                  ]
+                },
+                "player:5": {
+                  "agenda": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    512
+                  ],
+                  "energy": 82,
+                  "friction": [
+                    1,
+                    20,
+                    4,
+                    1,
+                    3,
+                    7,
+                    2,
+                    7
+                  ],
+                  "last_spoke": [
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ],
+                  "native_counter": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "patience": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "status": [
+                    0,
+                    3355508748,
+                    3355443210,
+                    1207959568,
+                    1207959562,
+                    0,
+                    1207992600,
+                    1207959562
+                  ]
+                },
+                "player:6": {
+                  "agenda": [
+                    0,
+                    0,
+                    512,
+                    512,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "energy": 60,
+                  "friction": [
+                    3,
+                    20,
+                    1,
+                    5,
+                    1,
+                    1,
+                    3,
+                    1
+                  ],
+                  "last_spoke": [
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ],
+                  "native_counter": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "patience": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "status": [
+                    0,
+                    3355508748,
+                    3355443224,
+                    1207959554,
+                    1207959562,
+                    1207992344,
+                    0,
+                    1207959562
+                  ]
+                },
+                "player:7": {
+                  "agenda": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    512,
+                    0,
+                    0
+                  ],
+                  "energy": 126,
+                  "friction": [
+                    2,
+                    20,
+                    5,
+                    5,
+                    7,
+                    7,
+                    2,
+                    2
+                  ],
+                  "last_spoke": [
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ],
+                  "native_counter": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "patience": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "status": [
+                    2147516696,
+                    3355443210,
+                    3355443210,
+                    1207959554,
+                    1207996440,
+                    1207959562,
+                    1207959562,
+                    0
+                  ]
+                }
+              },
+              "session": 0
+            },
+            "entity_locations": {
+              "bases": [
+                {
+                  "native_slot": 0,
+                  "owner": 1,
+                  "tile": [
+                    19,
+                    67
+                  ],
+                  "tile_visibility_mask": 246
+                },
+                {
+                  "native_slot": 1,
+                  "owner": 2,
+                  "tile": [
+                    1,
+                    3
+                  ],
+                  "tile_visibility_mask": 4
+                },
+                {
+                  "native_slot": 2,
+                  "owner": 5,
+                  "tile": [
+                    12,
+                    8
+                  ],
+                  "tile_visibility_mask": 40
+                },
+                {
+                  "native_slot": 3,
+                  "owner": 4,
+                  "tile": [
+                    37,
+                    53
+                  ],
+                  "tile_visibility_mask": 49
+                },
+                {
+                  "native_slot": 4,
+                  "owner": 5,
+                  "tile": [
+                    32,
+                    20
+                  ],
+                  "tile_visibility_mask": 32
+                },
+                {
+                  "native_slot": 5,
+                  "owner": 6,
+                  "tile": [
+                    9,
+                    13
+                  ],
+                  "tile_visibility_mask": 246
+                },
+                {
+                  "native_slot": 6,
+                  "owner": 7,
+                  "tile": [
+                    14,
+                    60
+                  ],
+                  "tile_visibility_mask": 195
+                },
+                {
+                  "native_slot": 7,
+                  "owner": 1,
+                  "tile": [
+                    13,
+                    67
+                  ],
+                  "tile_visibility_mask": 246
+                },
+                {
+                  "native_slot": 8,
+                  "owner": 4,
+                  "tile": [
+                    4,
+                    76
+                  ],
+                  "tile_visibility_mask": 246
+                },
+                {
+                  "native_slot": 9,
+                  "owner": 5,
+                  "tile": [
+                    28,
+                    28
+                  ],
+                  "tile_visibility_mask": 230
+                },
+                {
+                  "native_slot": 10,
+                  "owner": 6,
+                  "tile": [
+                    14,
+                    24
+                  ],
+                  "tile_visibility_mask": 254
+                },
+                {
+                  "native_slot": 11,
+                  "owner": 4,
+                  "tile": [
+                    12,
+                    48
+                  ],
+                  "tile_visibility_mask": 254
+                },
+                {
+                  "native_slot": 12,
+                  "owner": 2,
+                  "tile": [
+                    31,
+                    1
+                  ],
+                  "tile_visibility_mask": 44
+                },
+                {
+                  "native_slot": 13,
+                  "owner": 5,
+                  "tile": [
+                    17,
+                    1
+                  ],
+                  "tile_visibility_mask": 44
+                },
+                {
+                  "native_slot": 14,
+                  "owner": 2,
+                  "tile": [
+                    35,
+                    1
+                  ],
+                  "tile_visibility_mask": 4
+                },
+                {
+                  "native_slot": 15,
+                  "owner": 4,
+                  "tile": [
+                    1,
+                    53
+                  ],
+                  "tile_visibility_mask": 215
+                },
+                {
+                  "native_slot": 16,
+                  "owner": 5,
+                  "tile": [
+                    36,
+                    20
+                  ],
+                  "tile_visibility_mask": 227
+                },
+                {
+                  "native_slot": 17,
+                  "owner": 7,
+                  "tile": [
+                    18,
+                    60
+                  ],
+                  "tile_visibility_mask": 231
+                },
+                {
+                  "native_slot": 18,
+                  "owner": 2,
+                  "tile": [
+                    27,
+                    1
+                  ],
+                  "tile_visibility_mask": 44
+                },
+                {
+                  "native_slot": 19,
+                  "owner": 5,
+                  "tile": [
+                    32,
+                    28
+                  ],
+                  "tile_visibility_mask": 226
+                }
+              ],
+              "units": [
+                {
+                  "native_slot": 0,
+                  "owner": 1,
+                  "tile": [
+                    19,
+                    67
+                  ],
+                  "tile_visibility_mask": 246
+                },
+                {
+                  "native_slot": 1,
+                  "owner": 5,
+                  "tile": [
+                    33,
+                    71
+                  ],
+                  "tile_visibility_mask": 247
+                },
+                {
+                  "native_slot": 2,
+                  "owner": 5,
+                  "tile": [
+                    19,
+                    19
+                  ],
+                  "tile_visibility_mask": 44
+                },
+                {
+                  "native_slot": 3,
+                  "owner": 1,
+                  "tile": [
+                    17,
+                    67
+                  ],
+                  "tile_visibility_mask": 242
+                },
+                {
+                  "native_slot": 4,
+                  "owner": 2,
+                  "tile": [
+                    29,
+                    1
+                  ],
+                  "tile_visibility_mask": 44
+                },
+                {
+                  "native_slot": 5,
+                  "owner": 1,
+                  "tile": [
+                    21,
+                    67
+                  ],
+                  "tile_visibility_mask": 246
+                },
+                {
+                  "native_slot": 6,
+                  "owner": 2,
+                  "tile": [
+                    1,
+                    3
+                  ],
+                  "tile_visibility_mask": 4
+                },
+                {
+                  "native_slot": 7,
+                  "owner": 5,
+                  "tile": [
+                    23,
+                    11
+                  ],
+                  "tile_visibility_mask": 238
+                },
+                {
+                  "native_slot": 8,
+                  "owner": 5,
+                  "tile": [
+                    32,
+                    20
+                  ],
+                  "tile_visibility_mask": 32
+                },
+                {
+                  "native_slot": 9,
+                  "owner": 1,
+                  "tile": [
+                    19,
+                    67
+                  ],
+                  "tile_visibility_mask": 246
+                },
+                {
+                  "native_slot": 10,
+                  "owner": 1,
+                  "tile": [
+                    13,
+                    67
+                  ],
+                  "tile_visibility_mask": 246
+                },
+                {
+                  "native_slot": 11,
+                  "owner": 1,
+                  "tile": [
+                    13,
+                    67
+                  ],
+                  "tile_visibility_mask": 246
+                },
+                {
+                  "native_slot": 12,
+                  "owner": 7,
+                  "tile": [
+                    14,
+                    60
+                  ],
+                  "tile_visibility_mask": 195
+                },
+                {
+                  "native_slot": 13,
+                  "owner": 1,
+                  "tile": [
+                    17,
+                    67
+                  ],
+                  "tile_visibility_mask": 242
+                },
+                {
+                  "native_slot": 14,
+                  "owner": 2,
+                  "tile": [
+                    27,
+                    49
+                  ],
+                  "tile_visibility_mask": 246
+                },
+                {
+                  "native_slot": 15,
+                  "owner": 6,
+                  "tile": [
+                    27,
+                    47
+                  ],
+                  "tile_visibility_mask": 246
+                },
+                {
+                  "native_slot": 16,
+                  "owner": 6,
+                  "tile": [
+                    9,
+                    13
+                  ],
+                  "tile_visibility_mask": 246
+                },
+                {
+                  "native_slot": 17,
+                  "owner": 6,
+                  "tile": [
+                    22,
+                    50
+                  ],
+                  "tile_visibility_mask": 252
+                },
+                {
+                  "native_slot": 18,
+                  "owner": 4,
+                  "tile": [
+                    12,
+                    48
+                  ],
+                  "tile_visibility_mask": 254
+                },
+                {
+                  "native_slot": 19,
+                  "owner": 7,
+                  "tile": [
+                    14,
+                    60
+                  ],
+                  "tile_visibility_mask": 195
+                },
+                {
+                  "native_slot": 20,
+                  "owner": 0,
+                  "tile": [
+                    33,
+                    15
+                  ],
+                  "tile_visibility_mask": 227
+                },
+                {
+                  "native_slot": 21,
+                  "owner": 7,
+                  "tile": [
+                    14,
+                    60
+                  ],
+                  "tile_visibility_mask": 195
+                },
+                {
+                  "native_slot": 22,
+                  "owner": 4,
+                  "tile": [
+                    1,
+                    53
+                  ],
+                  "tile_visibility_mask": 215
+                },
+                {
+                  "native_slot": 23,
+                  "owner": 5,
+                  "tile": [
+                    5,
+                    9
+                  ],
+                  "tile_visibility_mask": 238
+                },
+                {
+                  "native_slot": 24,
+                  "owner": 6,
+                  "tile": [
+                    39,
+                    37
+                  ],
+                  "tile_visibility_mask": 254
+                },
+                {
+                  "native_slot": 25,
+                  "owner": 4,
+                  "tile": [
+                    4,
+                    76
+                  ],
+                  "tile_visibility_mask": 246
+                },
+                {
+                  "native_slot": 26,
+                  "owner": 2,
+                  "tile": [
+                    31,
+                    1
+                  ],
+                  "tile_visibility_mask": 44
+                },
+                {
+                  "native_slot": 27,
+                  "owner": 6,
+                  "tile": [
+                    14,
+                    24
+                  ],
+                  "tile_visibility_mask": 254
+                },
+                {
+                  "native_slot": 28,
+                  "owner": 2,
+                  "tile": [
+                    22,
+                    18
+                  ],
+                  "tile_visibility_mask": 44
+                },
+                {
+                  "native_slot": 29,
+                  "owner": 2,
+                  "tile": [
+                    35,
+                    1
+                  ],
+                  "tile_visibility_mask": 4
+                },
+                {
+                  "native_slot": 30,
+                  "owner": 5,
+                  "tile": [
+                    12,
+                    14
+                  ],
+                  "tile_visibility_mask": 242
+                },
+                {
+                  "native_slot": 31,
+                  "owner": 5,
+                  "tile": [
+                    28,
+                    28
+                  ],
+                  "tile_visibility_mask": 230
+                },
+                {
+                  "native_slot": 32,
+                  "owner": 2,
+                  "tile": [
+                    22,
+                    18
+                  ],
+                  "tile_visibility_mask": 44
+                },
+                {
+                  "native_slot": 33,
+                  "owner": 4,
+                  "tile": [
+                    2,
+                    52
+                  ],
+                  "tile_visibility_mask": 215
+                },
+                {
+                  "native_slot": 34,
+                  "owner": 5,
+                  "tile": [
+                    12,
+                    8
+                  ],
+                  "tile_visibility_mask": 40
+                },
+                {
+                  "native_slot": 35,
+                  "owner": 0,
+                  "tile": [
+                    37,
+                    49
+                  ],
+                  "tile_visibility_mask": 17
+                },
+                {
+                  "native_slot": 36,
+                  "owner": 0,
+                  "tile": [
+                    37,
+                    49
+                  ],
+                  "tile_visibility_mask": 17
+                },
+                {
+                  "native_slot": 37,
+                  "owner": 5,
+                  "tile": [
+                    36,
+                    20
+                  ],
+                  "tile_visibility_mask": 227
+                },
+                {
+                  "native_slot": 38,
+                  "owner": 5,
+                  "tile": [
+                    17,
+                    1
+                  ],
+                  "tile_visibility_mask": 44
+                },
+                {
+                  "native_slot": 39,
+                  "owner": 2,
+                  "tile": [
+                    27,
+                    1
+                  ],
+                  "tile_visibility_mask": 44
+                },
+                {
+                  "native_slot": 40,
+                  "owner": 4,
+                  "tile": [
+                    37,
+                    53
+                  ],
+                  "tile_visibility_mask": 49
+                },
+                {
+                  "native_slot": 41,
+                  "owner": 7,
+                  "tile": [
+                    18,
+                    60
+                  ],
+                  "tile_visibility_mask": 231
+                },
+                {
+                  "native_slot": 42,
+                  "owner": 6,
+                  "tile": [
+                    9,
+                    13
+                  ],
+                  "tile_visibility_mask": 246
+                },
+                {
+                  "native_slot": 43,
+                  "owner": 0,
+                  "tile": [
+                    37,
+                    49
+                  ],
+                  "tile_visibility_mask": 17
+                },
+                {
+                  "native_slot": 44,
+                  "owner": 6,
+                  "tile": [
+                    9,
+                    13
+                  ],
+                  "tile_visibility_mask": 246
+                },
+                {
+                  "native_slot": 45,
+                  "owner": 5,
+                  "tile": [
+                    12,
+                    8
+                  ],
+                  "tile_visibility_mask": 40
+                }
+              ]
+            },
+            "entity_locations_sha256": "77054a6a2a942a339aefc0ff69fbb033cdbe5090471d24c1d3931020289b437e",
+            "native": {
+              "bases": [
+                {
+                  "doctor_codes": [],
+                  "owner": 1,
+                  "population": 7,
+                  "project_id": 127,
+                  "raw_minerals": 0,
+                  "raw_nutrients": 52,
+                  "runtime_id": 0,
+                  "specialists": 0,
+                  "worked_mask": 255,
+                  "workers": 7,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 2,
+                  "population": 8,
+                  "project_id": 128,
+                  "raw_minerals": 22,
+                  "raw_nutrients": 47,
+                  "runtime_id": 1,
+                  "specialists": 1,
+                  "worked_mask": 4223,
+                  "workers": 7,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "doctor_codes": [
+                    1,
+                    1
+                  ],
+                  "owner": 5,
+                  "population": 5,
+                  "project_id": -6,
+                  "raw_minerals": 1,
+                  "raw_nutrients": 4,
+                  "runtime_id": 2,
+                  "specialists": 2,
+                  "worked_mask": 29,
+                  "workers": 3,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "doctor_codes": [
+                    1,
+                    1,
+                    1,
+                    1,
+                    1
+                  ],
+                  "owner": 4,
+                  "population": 11,
+                  "project_id": -11,
+                  "raw_minerals": 49,
+                  "raw_nutrients": 27,
+                  "runtime_id": 3,
+                  "specialists": 5,
+                  "worked_mask": 251,
+                  "workers": 6,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 5,
+                  "population": 11,
+                  "project_id": -17,
+                  "raw_minerals": 34,
+                  "raw_nutrients": 10,
+                  "runtime_id": 4,
+                  "specialists": 1,
+                  "worked_mask": 71935,
+                  "workers": 10,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "doctor_codes": [
+                    1,
+                    1
+                  ],
+                  "owner": 6,
+                  "population": 8,
+                  "project_id": 386,
+                  "raw_minerals": 8,
+                  "raw_nutrients": 69,
+                  "runtime_id": 5,
+                  "specialists": 2,
+                  "worked_mask": 255,
+                  "workers": 6,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "doctor_codes": [],
+                  "owner": 7,
+                  "population": 9,
+                  "project_id": -73,
+                  "raw_minerals": 22,
+                  "raw_nutrients": 61,
+                  "runtime_id": 6,
+                  "specialists": 0,
+                  "worked_mask": 1058647,
+                  "workers": 9,
+                  "x": 14,
+                  "y": 60
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 1,
+                  "population": 7,
+                  "project_id": 65,
+                  "raw_minerals": 0,
+                  "raw_nutrients": 60,
+                  "runtime_id": 7,
+                  "specialists": 1,
+                  "worked_mask": 239,
+                  "workers": 6,
+                  "x": 13,
+                  "y": 67
+                },
+                {
+                  "doctor_codes": [],
+                  "owner": 4,
+                  "population": 4,
+                  "project_id": 6,
+                  "raw_minerals": 28,
+                  "raw_nutrients": 41,
+                  "runtime_id": 8,
+                  "specialists": 0,
+                  "worked_mask": 31,
+                  "workers": 4,
+                  "x": 4,
+                  "y": 76
+                },
+                {
+                  "doctor_codes": [],
+                  "owner": 5,
+                  "population": 5,
+                  "project_id": -24,
+                  "raw_minerals": 10,
+                  "raw_nutrients": 44,
+                  "runtime_id": 9,
+                  "specialists": 0,
+                  "worked_mask": 63,
+                  "workers": 5,
+                  "x": 28,
+                  "y": 28
+                },
+                {
+                  "doctor_codes": [
+                    1,
+                    0
+                  ],
+                  "owner": 6,
+                  "population": 5,
+                  "project_id": -6,
+                  "raw_minerals": 7,
+                  "raw_nutrients": 24,
+                  "runtime_id": 10,
+                  "specialists": 2,
+                  "worked_mask": 15,
+                  "workers": 3,
+                  "x": 14,
+                  "y": 24
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 4,
+                  "population": 4,
+                  "project_id": 268,
+                  "raw_minerals": 8,
+                  "raw_nutrients": 40,
+                  "runtime_id": 11,
+                  "specialists": 1,
+                  "worked_mask": 15,
+                  "workers": 3,
+                  "x": 12,
+                  "y": 48
+                },
+                {
+                  "doctor_codes": [
+                    1,
+                    0
+                  ],
+                  "owner": 2,
+                  "population": 5,
+                  "project_id": -6,
+                  "raw_minerals": 28,
+                  "raw_nutrients": 7,
+                  "runtime_id": 12,
+                  "specialists": 2,
+                  "worked_mask": 29,
+                  "workers": 3,
+                  "x": 31,
+                  "y": 1
+                },
+                {
+                  "doctor_codes": [
+                    1,
+                    1
+                  ],
+                  "owner": 5,
+                  "population": 3,
+                  "project_id": -6,
+                  "raw_minerals": 13,
+                  "raw_nutrients": 35,
+                  "runtime_id": 13,
+                  "specialists": 2,
+                  "worked_mask": 3,
+                  "workers": 1,
+                  "x": 17,
+                  "y": 1
+                },
+                {
+                  "doctor_codes": [
+                    1,
+                    0
+                  ],
+                  "owner": 2,
+                  "population": 5,
+                  "project_id": -24,
+                  "raw_minerals": 33,
+                  "raw_nutrients": 54,
+                  "runtime_id": 14,
+                  "specialists": 2,
+                  "worked_mask": 32775,
+                  "workers": 3,
+                  "x": 35,
+                  "y": 1
+                },
+                {
+                  "doctor_codes": [
+                    1,
+                    1
+                  ],
+                  "owner": 4,
+                  "population": 4,
+                  "project_id": 268,
+                  "raw_minerals": 0,
+                  "raw_nutrients": 27,
+                  "runtime_id": 15,
+                  "specialists": 2,
+                  "worked_mask": 193,
+                  "workers": 2,
+                  "x": 1,
+                  "y": 53
+                },
+                {
+                  "doctor_codes": [
+                    1,
+                    1,
+                    1
+                  ],
+                  "owner": 5,
+                  "population": 7,
+                  "project_id": -6,
+                  "raw_minerals": 23,
+                  "raw_nutrients": 13,
+                  "runtime_id": 16,
+                  "specialists": 3,
+                  "worked_mask": 2211,
+                  "workers": 4,
+                  "x": 36,
+                  "y": 20
+                },
+                {
+                  "doctor_codes": [
+                    3,
+                    1,
+                    1
+                  ],
+                  "owner": 7,
+                  "population": 5,
+                  "project_id": 456,
+                  "raw_minerals": 8,
+                  "raw_nutrients": 18,
+                  "runtime_id": 17,
+                  "specialists": 3,
+                  "worked_mask": 262273,
+                  "workers": 2,
+                  "x": 18,
+                  "y": 60
+                },
+                {
+                  "doctor_codes": [],
+                  "owner": 2,
+                  "population": 3,
+                  "project_id": 0,
+                  "raw_minerals": 11,
+                  "raw_nutrients": 42,
+                  "runtime_id": 18,
+                  "specialists": 0,
+                  "worked_mask": 15,
+                  "workers": 3,
+                  "x": 27,
+                  "y": 1
+                },
+                {
+                  "doctor_codes": [],
+                  "owner": 5,
+                  "population": 1,
+                  "project_id": 322,
+                  "raw_minerals": 6,
+                  "raw_nutrients": 10,
+                  "runtime_id": 19,
+                  "specialists": 0,
+                  "worked_mask": 3,
+                  "workers": 1,
+                  "x": 32,
+                  "y": 28
+                }
+              ],
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "players": [
+                {
+                  "alive": true,
+                  "faction_filename": "GAIANS",
+                  "id": 1,
+                  "identity": {
+                    "adjective": "Gaian",
+                    "formal_name": "Gaia's Stepdaughters",
+                    "leader_description": "beautiful",
+                    "leader_name": "Deirdre",
+                    "leader_title": "Lady",
+                    "noun": "Gaians"
+                  },
+                  "is_human": true,
+                  "owned_tech_ids": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    8,
+                    13,
+                    32,
+                    36,
+                    38,
+                    44,
+                    45,
+                    46,
+                    49,
+                    59,
+                    60
+                  ],
+                  "research_accumulated": 60,
+                  "research_target": 22
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "HIVE",
+                  "id": 2,
+                  "identity": {
+                    "adjective": "Hive",
+                    "formal_name": "Human Hive",
+                    "leader_description": "ruthless",
+                    "leader_name": "Yang",
+                    "leader_title": "Chairman",
+                    "noun": "Hive"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    13,
+                    16,
+                    22,
+                    38,
+                    43,
+                    44,
+                    45,
+                    46,
+                    48,
+                    49,
+                    53,
+                    60,
+                    72,
+                    78
+                  ],
+                  "research_accumulated": 125,
+                  "research_target": 59
+                },
+                {
+                  "alive": false,
+                  "faction_filename": "UNIV",
+                  "id": 3,
+                  "identity": {
+                    "adjective": "University",
+                    "formal_name": "University of Planet",
+                    "leader_description": "brilliant",
+                    "leader_name": "Zakharov",
+                    "leader_title": "Provost",
+                    "noun": "University"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    12,
+                    13,
+                    22,
+                    32,
+                    36,
+                    37,
+                    38,
+                    43,
+                    44,
+                    45,
+                    46,
+                    48,
+                    49,
+                    53,
+                    60,
+                    72,
+                    80
+                  ],
+                  "research_accumulated": 209,
+                  "research_target": 17
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "MORGAN",
+                  "id": 4,
+                  "identity": {
+                    "adjective": "Morganic",
+                    "formal_name": "Morgan Industries",
+                    "leader_description": "shrewd",
+                    "leader_name": "Morgan",
+                    "leader_title": "CEO",
+                    "noun": "Morganites"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    10,
+                    13,
+                    16,
+                    30,
+                    32,
+                    36,
+                    37,
+                    38,
+                    43,
+                    44,
+                    45,
+                    46,
+                    48,
+                    49,
+                    60,
+                    78,
+                    81
+                  ],
+                  "research_accumulated": 267,
+                  "research_target": 68
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "SPARTANS",
+                  "id": 5,
+                  "identity": {
+                    "adjective": "Spartan",
+                    "formal_name": "Spartan Federation",
+                    "leader_description": "vigilant",
+                    "leader_name": "Santiago",
+                    "leader_title": "Colonel",
+                    "noun": "Spartans"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    16,
+                    22,
+                    32,
+                    36,
+                    37,
+                    38,
+                    39,
+                    43,
+                    44,
+                    45,
+                    46,
+                    48,
+                    49,
+                    53,
+                    60,
+                    72,
+                    78
+                  ],
+                  "research_accumulated": 308,
+                  "research_target": 80
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "BELIEVE",
+                  "id": 6,
+                  "identity": {
+                    "adjective": "Believing",
+                    "formal_name": "The Lord's Believers",
+                    "leader_description": "pious",
+                    "leader_name": "Miriam",
+                    "leader_title": "Sister",
+                    "noun": "Believers"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    1,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    32,
+                    35,
+                    36,
+                    38,
+                    43,
+                    45,
+                    46,
+                    49
+                  ],
+                  "research_accumulated": 95,
+                  "research_target": 39
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "PEACE",
+                  "id": 7,
+                  "identity": {
+                    "adjective": "Peacekeeper",
+                    "formal_name": "Peacekeeping Forces",
+                    "leader_description": "humane",
+                    "leader_name": "Lal",
+                    "leader_title": "Brother",
+                    "noun": "Peacekeepers"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    10,
+                    13,
+                    16,
+                    17,
+                    22,
+                    30,
+                    32,
+                    35,
+                    36,
+                    37,
+                    38,
+                    43,
+                    44,
+                    45,
+                    46,
+                    48,
+                    49,
+                    53,
+                    58,
+                    59,
+                    60,
+                    72,
+                    78,
+                    80
+                  ],
+                  "research_accumulated": 288,
+                  "research_target": 79
+                }
+              ],
+              "turn": 374,
+              "units": [
+                {
+                  "damage": 0,
+                  "home_base_id": -1,
+                  "movement_spent": 0,
+                  "order_code": 2,
+                  "owner": 1,
+                  "prototype_id": 2,
+                  "prototype_name": "Scout Patrol",
+                  "runtime_id": 0,
+                  "work": 0,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": -1,
+                  "movement_spent": 6,
+                  "order_code": 24,
+                  "owner": 5,
+                  "prototype_id": 320,
+                  "prototype_name": "Scout Rover",
+                  "runtime_id": 1,
+                  "work": 0,
+                  "x": 33,
+                  "y": 71
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 4,
+                  "movement_spent": 6,
+                  "order_code": 24,
+                  "owner": 5,
+                  "prototype_id": 320,
+                  "prototype_name": "Scout Rover",
+                  "runtime_id": 2,
+                  "work": 0,
+                  "x": 19,
+                  "y": 19
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 0,
+                  "movement_spent": 0,
+                  "order_code": 2,
+                  "owner": 1,
+                  "prototype_id": 1,
+                  "prototype_name": "Formers",
+                  "runtime_id": 3,
+                  "work": 0,
+                  "x": 17,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 19,
+                  "movement_spent": 3,
+                  "order_code": 6,
+                  "owner": 2,
+                  "prototype_id": 130,
+                  "prototype_name": "Fungicidal Formers",
+                  "runtime_id": 4,
+                  "work": 12,
+                  "x": 29,
+                  "y": 1
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 0,
+                  "movement_spent": 0,
+                  "order_code": 2,
+                  "owner": 1,
+                  "prototype_id": 64,
+                  "prototype_name": "Laser Squad",
+                  "runtime_id": 5,
+                  "work": 0,
+                  "x": 21,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 1,
+                  "movement_spent": 3,
+                  "order_code": 2,
+                  "owner": 2,
+                  "prototype_id": 132,
+                  "prototype_name": "Plasma Garrison",
+                  "runtime_id": 6,
+                  "work": 0,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 18,
+                  "movement_spent": 3,
+                  "order_code": 24,
+                  "owner": 5,
+                  "prototype_id": 1,
+                  "prototype_name": "Formers",
+                  "runtime_id": 7,
+                  "work": 0,
+                  "x": 23,
+                  "y": 11
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 4,
+                  "movement_spent": 3,
+                  "order_code": 2,
+                  "owner": 5,
+                  "prototype_id": 322,
+                  "prototype_name": "Synthmetal Garrison",
+                  "runtime_id": 8,
+                  "work": 0,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 0,
+                  "movement_spent": 0,
+                  "order_code": 2,
+                  "owner": 1,
+                  "prototype_id": 0,
+                  "prototype_name": "Colony Pod",
+                  "runtime_id": 9,
+                  "work": 0,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 7,
+                  "movement_spent": 0,
+                  "order_code": 2,
+                  "owner": 1,
+                  "prototype_id": 65,
+                  "prototype_name": "Recon Rover",
+                  "runtime_id": 10,
+                  "work": 0,
+                  "x": 13,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 7,
+                  "movement_spent": 0,
+                  "order_code": 2,
+                  "owner": 1,
+                  "prototype_id": 65,
+                  "prototype_name": "Recon Rover",
+                  "runtime_id": 11,
+                  "work": 0,
+                  "x": 13,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 6,
+                  "movement_spent": 3,
+                  "order_code": 2,
+                  "owner": 7,
+                  "prototype_id": 458,
+                  "prototype_name": "Trance Plasma Sentinels",
+                  "runtime_id": 12,
+                  "work": 0,
+                  "x": 14,
+                  "y": 60
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 0,
+                  "movement_spent": 0,
+                  "order_code": 2,
+                  "owner": 1,
+                  "prototype_id": 127,
+                  "prototype_name": "Rover Probe Team",
+                  "runtime_id": 13,
+                  "work": 0,
+                  "x": 17,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 1,
+                  "movement_spent": 3,
+                  "order_code": 0,
+                  "owner": 2,
+                  "prototype_id": 132,
+                  "prototype_name": "Plasma Garrison",
+                  "runtime_id": 14,
+                  "work": 0,
+                  "x": 27,
+                  "y": 49
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 5,
+                  "movement_spent": 3,
+                  "order_code": 0,
+                  "owner": 6,
+                  "prototype_id": 384,
+                  "prototype_name": "Synthmetal Sentinels",
+                  "runtime_id": 15,
+                  "work": 0,
+                  "x": 27,
+                  "y": 47
+                },
+                {
+                  "damage": 5,
+                  "home_base_id": 5,
+                  "movement_spent": 3,
+                  "order_code": 2,
+                  "owner": 6,
+                  "prototype_id": 384,
+                  "prototype_name": "Synthmetal Sentinels",
+                  "runtime_id": 16,
+                  "work": 0,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 5,
+                  "movement_spent": 3,
+                  "order_code": 0,
+                  "owner": 6,
+                  "prototype_id": 386,
+                  "prototype_name": "Missile Infantry",
+                  "runtime_id": 17,
+                  "work": 0,
+                  "x": 22,
+                  "y": 50
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 11,
+                  "movement_spent": 3,
+                  "order_code": 2,
+                  "owner": 4,
+                  "prototype_id": 264,
+                  "prototype_name": "Chaos Squad",
+                  "runtime_id": 18,
+                  "work": 0,
+                  "x": 12,
+                  "y": 48
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 6,
+                  "movement_spent": 3,
+                  "order_code": 2,
+                  "owner": 7,
+                  "prototype_id": 453,
+                  "prototype_name": "Chaos Infantry",
+                  "runtime_id": 19,
+                  "work": 0,
+                  "x": 14,
+                  "y": 60
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": -1,
+                  "movement_spent": 3,
+                  "order_code": 0,
+                  "owner": 0,
+                  "prototype_id": 15,
+                  "prototype_name": "Spore Launcher",
+                  "runtime_id": 20,
+                  "work": 65,
+                  "x": 33,
+                  "y": 15
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 6,
+                  "movement_spent": 3,
+                  "order_code": 2,
+                  "owner": 7,
+                  "prototype_id": 454,
+                  "prototype_name": "Trance 3-Pulse Garrison",
+                  "runtime_id": 21,
+                  "work": 0,
+                  "x": 14,
+                  "y": 60
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 3,
+                  "movement_spent": 3,
+                  "order_code": 0,
+                  "owner": 4,
+                  "prototype_id": 259,
+                  "prototype_name": "Chaos Infantry",
+                  "runtime_id": 22,
+                  "work": 0,
+                  "x": 1,
+                  "y": 53
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 4,
+                  "movement_spent": 3,
+                  "order_code": 0,
+                  "owner": 5,
+                  "prototype_id": 321,
+                  "prototype_name": "Chaos Squad",
+                  "runtime_id": 23,
+                  "work": 0,
+                  "x": 5,
+                  "y": 9
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 5,
+                  "movement_spent": 3,
+                  "order_code": 0,
+                  "owner": 6,
+                  "prototype_id": 386,
+                  "prototype_name": "Missile Infantry",
+                  "runtime_id": 24,
+                  "work": 0,
+                  "x": 39,
+                  "y": 37
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 8,
+                  "movement_spent": 3,
+                  "order_code": 2,
+                  "owner": 4,
+                  "prototype_id": 257,
+                  "prototype_name": "Plasma Garrison",
+                  "runtime_id": 25,
+                  "work": 0,
+                  "x": 4,
+                  "y": 76
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 12,
+                  "movement_spent": 3,
+                  "order_code": 2,
+                  "owner": 2,
+                  "prototype_id": 132,
+                  "prototype_name": "Plasma Garrison",
+                  "runtime_id": 26,
+                  "work": 0,
+                  "x": 31,
+                  "y": 1
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 10,
+                  "movement_spent": 3,
+                  "order_code": 2,
+                  "owner": 6,
+                  "prototype_id": 384,
+                  "prototype_name": "Synthmetal Sentinels",
+                  "runtime_id": 27,
+                  "work": 0,
+                  "x": 14,
+                  "y": 24
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 1,
+                  "movement_spent": 3,
+                  "order_code": 0,
+                  "owner": 2,
+                  "prototype_id": 128,
+                  "prototype_name": "Chaos Infantry",
+                  "runtime_id": 28,
+                  "work": 0,
+                  "x": 22,
+                  "y": 18
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 14,
+                  "movement_spent": 3,
+                  "order_code": 2,
+                  "owner": 2,
+                  "prototype_id": 132,
+                  "prototype_name": "Plasma Garrison",
+                  "runtime_id": 29,
+                  "work": 0,
+                  "x": 35,
+                  "y": 1
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 4,
+                  "movement_spent": 3,
+                  "order_code": 0,
+                  "owner": 5,
+                  "prototype_id": 325,
+                  "prototype_name": "Chaos Battery",
+                  "runtime_id": 30,
+                  "work": 0,
+                  "x": 12,
+                  "y": 14
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 9,
+                  "movement_spent": 3,
+                  "order_code": 2,
+                  "owner": 5,
+                  "prototype_id": 322,
+                  "prototype_name": "Synthmetal Garrison",
+                  "runtime_id": 31,
+                  "work": 0,
+                  "x": 28,
+                  "y": 28
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 1,
+                  "movement_spent": 3,
+                  "order_code": 0,
+                  "owner": 2,
+                  "prototype_id": 129,
+                  "prototype_name": "Chaos Artillery",
+                  "runtime_id": 32,
+                  "work": 0,
+                  "x": 22,
+                  "y": 18
+                },
+                {
+                  "damage": 3,
+                  "home_base_id": 11,
+                  "movement_spent": 3,
+                  "order_code": 0,
+                  "owner": 4,
+                  "prototype_id": 256,
+                  "prototype_name": "Trained Chaos Squad",
+                  "runtime_id": 33,
+                  "work": 0,
+                  "x": 2,
+                  "y": 52
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 2,
+                  "movement_spent": 3,
+                  "order_code": 2,
+                  "owner": 5,
+                  "prototype_id": 322,
+                  "prototype_name": "Synthmetal Garrison",
+                  "runtime_id": 34,
+                  "work": 0,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": -1,
+                  "movement_spent": 3,
+                  "order_code": 0,
+                  "owner": 0,
+                  "prototype_id": 15,
+                  "prototype_name": "Spore Launcher",
+                  "runtime_id": 35,
+                  "work": 25,
+                  "x": 37,
+                  "y": 49
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": -1,
+                  "movement_spent": 3,
+                  "order_code": 0,
+                  "owner": 0,
+                  "prototype_id": 15,
+                  "prototype_name": "Spore Launcher",
+                  "runtime_id": 36,
+                  "work": 25,
+                  "x": 37,
+                  "y": 49
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 16,
+                  "movement_spent": 3,
+                  "order_code": 2,
+                  "owner": 5,
+                  "prototype_id": 322,
+                  "prototype_name": "Synthmetal Garrison",
+                  "runtime_id": 37,
+                  "work": 0,
+                  "x": 36,
+                  "y": 20
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 13,
+                  "movement_spent": 3,
+                  "order_code": 2,
+                  "owner": 5,
+                  "prototype_id": 321,
+                  "prototype_name": "Chaos Squad",
+                  "runtime_id": 38,
+                  "work": 0,
+                  "x": 17,
+                  "y": 1
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 18,
+                  "movement_spent": 3,
+                  "order_code": 2,
+                  "owner": 2,
+                  "prototype_id": 132,
+                  "prototype_name": "Plasma Garrison",
+                  "runtime_id": 39,
+                  "work": 0,
+                  "x": 27,
+                  "y": 1
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 3,
+                  "movement_spent": 6,
+                  "order_code": 2,
+                  "owner": 4,
+                  "prototype_id": 258,
+                  "prototype_name": "Scout Rover",
+                  "runtime_id": 40,
+                  "work": 0,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 17,
+                  "movement_spent": 3,
+                  "order_code": 2,
+                  "owner": 7,
+                  "prototype_id": 454,
+                  "prototype_name": "Trance 3-Pulse Garrison",
+                  "runtime_id": 41,
+                  "work": 0,
+                  "x": 18,
+                  "y": 60
+                },
+                {
+                  "damage": 5,
+                  "home_base_id": 5,
+                  "movement_spent": 3,
+                  "order_code": 2,
+                  "owner": 6,
+                  "prototype_id": 390,
+                  "prototype_name": "Missile Marines",
+                  "runtime_id": 42,
+                  "work": 0,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": -1,
+                  "movement_spent": 3,
+                  "order_code": 0,
+                  "owner": 0,
+                  "prototype_id": 15,
+                  "prototype_name": "Spore Launcher",
+                  "runtime_id": 43,
+                  "work": 5,
+                  "x": 37,
+                  "y": 49
+                },
+                {
+                  "damage": 5,
+                  "home_base_id": 5,
+                  "movement_spent": 3,
+                  "order_code": 2,
+                  "owner": 6,
+                  "prototype_id": 0,
+                  "prototype_name": "Colony Pod",
+                  "runtime_id": 44,
+                  "work": 0,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "damage": 0,
+                  "home_base_id": 2,
+                  "movement_spent": 30,
+                  "order_code": 2,
+                  "owner": 5,
+                  "prototype_id": 327,
+                  "prototype_name": "Chaos Penetrator",
+                  "runtime_id": 45,
+                  "work": 0,
+                  "x": 12,
+                  "y": 8
+                }
+              ]
+            },
+            "prototypes": {
+              "count": 106,
+              "sha256": "d4edc7de00f554dc3883e90a50a8b9f135469191fc330e36b0555a2fa22a4d04"
+            },
+            "queues": [
+              {
+                "base_slot": 0,
+                "minerals": 0,
+                "owner": 1,
+                "project": 127,
+                "tile": [
+                  19,
+                  67
+                ],
+                "waiting": []
+              },
+              {
+                "base_slot": 1,
+                "minerals": 22,
+                "owner": 2,
+                "project": 128,
+                "tile": [
+                  1,
+                  3
+                ],
+                "waiting": []
+              },
+              {
+                "base_slot": 2,
+                "minerals": 1,
+                "owner": 5,
+                "project": -6,
+                "tile": [
+                  12,
+                  8
+                ],
+                "waiting": []
+              },
+              {
+                "base_slot": 3,
+                "minerals": 49,
+                "owner": 4,
+                "project": -11,
+                "tile": [
+                  37,
+                  53
+                ],
+                "waiting": []
+              },
+              {
+                "base_slot": 4,
+                "minerals": 34,
+                "owner": 5,
+                "project": -17,
+                "tile": [
+                  32,
+                  20
+                ],
+                "waiting": []
+              },
+              {
+                "base_slot": 5,
+                "minerals": 8,
+                "owner": 6,
+                "project": 386,
+                "tile": [
+                  9,
+                  13
+                ],
+                "waiting": []
+              },
+              {
+                "base_slot": 6,
+                "minerals": 22,
+                "owner": 7,
+                "project": -73,
+                "tile": [
+                  14,
+                  60
+                ],
+                "waiting": []
+              },
+              {
+                "base_slot": 7,
+                "minerals": 0,
+                "owner": 1,
+                "project": 65,
+                "tile": [
+                  13,
+                  67
+                ],
+                "waiting": []
+              },
+              {
+                "base_slot": 8,
+                "minerals": 28,
+                "owner": 4,
+                "project": 6,
+                "tile": [
+                  4,
+                  76
+                ],
+                "waiting": []
+              },
+              {
+                "base_slot": 9,
+                "minerals": 10,
+                "owner": 5,
+                "project": -24,
+                "tile": [
+                  28,
+                  28
+                ],
+                "waiting": []
+              },
+              {
+                "base_slot": 10,
+                "minerals": 7,
+                "owner": 6,
+                "project": -6,
+                "tile": [
+                  14,
+                  24
+                ],
+                "waiting": []
+              },
+              {
+                "base_slot": 11,
+                "minerals": 8,
+                "owner": 4,
+                "project": 268,
+                "tile": [
+                  12,
+                  48
+                ],
+                "waiting": []
+              },
+              {
+                "base_slot": 12,
+                "minerals": 28,
+                "owner": 2,
+                "project": -6,
+                "tile": [
+                  31,
+                  1
+                ],
+                "waiting": []
+              },
+              {
+                "base_slot": 13,
+                "minerals": 13,
+                "owner": 5,
+                "project": -6,
+                "tile": [
+                  17,
+                  1
+                ],
+                "waiting": []
+              },
+              {
+                "base_slot": 14,
+                "minerals": 33,
+                "owner": 2,
+                "project": -24,
+                "tile": [
+                  35,
+                  1
+                ],
+                "waiting": []
+              },
+              {
+                "base_slot": 15,
+                "minerals": 0,
+                "owner": 4,
+                "project": 268,
+                "tile": [
+                  1,
+                  53
+                ],
+                "waiting": []
+              },
+              {
+                "base_slot": 16,
+                "minerals": 23,
+                "owner": 5,
+                "project": -6,
+                "tile": [
+                  36,
+                  20
+                ],
+                "waiting": []
+              },
+              {
+                "base_slot": 17,
+                "minerals": 8,
+                "owner": 7,
+                "project": 456,
+                "tile": [
+                  18,
+                  60
+                ],
+                "waiting": []
+              },
+              {
+                "base_slot": 18,
+                "minerals": 11,
+                "owner": 2,
+                "project": 0,
+                "tile": [
+                  27,
+                  1
+                ],
+                "waiting": []
+              },
+              {
+                "base_slot": 19,
+                "minerals": 6,
+                "owner": 5,
+                "project": 322,
+                "tile": [
+                  32,
+                  28
+                ],
+                "waiting": []
+              }
+            ],
+            "selection": {
+              "mode": 0,
+              "selected_native_slot": -1
+            },
+            "tiles": {
+              "count": 1600,
+              "sha256": "46f8837d4013815c9b9e1161aeac169634bda981cb6ce64a038763a35cb19f60"
+            }
+          },
+          "year": 2474
+        },
+        "comparison_to_primary_campaign": {
+          "bases": {
+            "changed": [
+              5,
+              8,
+              9,
+              19
+            ],
+            "replay_only": [],
+            "uninterrupted_only": []
+          },
+          "diplomacy_exact": {
+            "commlink": true,
+            "modal": true,
+            "peer_slot": true,
+            "relationships": false,
+            "session": true
+          },
+          "native_exact": {
+            "bases": false,
+            "map": true,
+            "players": false,
+            "turn": true,
+            "units": false
+          },
+          "other_exact": {
+            "entity_locations_sha256": false,
+            "prototypes": true,
+            "queues": false,
+            "selection": true,
+            "tiles": false
+          },
+          "players": {
+            "changed": [
+              4,
+              5
+            ],
+            "replay_only": [],
+            "uninterrupted_only": []
+          },
+          "queues": {
+            "changed": [
+              5,
+              8,
+              9,
+              19
+            ],
+            "replay_only": [],
+            "uninterrupted_only": []
+          },
+          "units": {
+            "changed": [
+              14,
+              15,
+              16,
+              17,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              33,
+              41,
+              43
+            ],
+            "replay_only": [],
+            "uninterrupted_only": []
+          }
+        },
+        "events": [
+          {
+            "active": 5,
+            "aircraft": {
+              "coordinate_words": [
+                12,
+                8
+              ],
+              "damage": 0,
+              "home_base_id": 2,
+              "morale": 1,
+              "movement_spent": 0,
+              "order": 2,
+              "owner": 5,
+              "prototype_id": 327,
+              "slot": 45,
+              "tile": [
+                12,
+                8
+              ],
+              "work": 0
+            },
+            "aircraft_is_victim": true,
+            "home": {
+              "minerals": 1,
+              "native_slot": 2,
+              "owner": 5,
+              "project": -6,
+              "tile": [
+                12,
+                8
+              ]
+            },
+            "kind": "removal-entry",
+            "known_crash_chain": false,
+            "treasury": 82,
+            "turn": 374,
+            "unit_count": 46,
+            "via_destroy_wrapper": true,
+            "victim": {
+              "coordinate_words": [
+                12,
+                8
+              ],
+              "damage": 0,
+              "home_base_id": 2,
+              "morale": 1,
+              "movement_spent": 0,
+              "order": 2,
+              "owner": 5,
+              "prototype_id": 327,
+              "slot": 45,
+              "tile": [
+                12,
+                8
+              ],
+              "work": 0
+            }
+          },
+          {
+            "active": 5,
+            "aircraft": null,
+            "home": {
+              "minerals": 1,
+              "native_slot": 2,
+              "owner": 5,
+              "project": -6,
+              "tile": [
+                12,
+                8
+              ]
+            },
+            "kind": "removal-return",
+            "removed_slot": 45,
+            "treasury": 82,
+            "turn": 374,
+            "unit_count": 45
+          }
+        ],
+        "observed_paths": {
+          "aircraft_battle_compute_entries": 0,
+          "aircraft_coordinate_writes": 0,
+          "aircraft_dispatch_entries": 0,
+          "other_preceding_slot_compactions": 0
+        },
+        "primary_subject": {
+          "aircraft": [],
+          "base": {
+            "base_slot": 2,
+            "minerals": 1,
+            "owner": 5,
+            "project": -6,
+            "tile": [
+              12,
+              8
+            ],
+            "waiting": []
+          },
+          "design": {
+            "abilities": 0,
+            "armor": 0,
+            "capacity": 0,
+            "chassis": 5,
+            "cost": 5,
+            "flags": 197,
+            "name": "Chaos Penetrator",
+            "obsolete": 0,
+            "prototyped": true,
+            "reactor": 1,
+            "slot": 327,
+            "weapon": 5
+          },
+          "owner": 5,
+          "owns_air_power": true,
+          "owns_superstring_theory": true,
+          "research_accumulated": 325,
+          "research_target": 80
+        },
+        "production_prefix_years": [
+          2471,
+          2472,
+          2473,
+          2474
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "0ed1ae7184be18279143540c02462d7bd2ebc5a4776dc907117fd101bdd04088",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "reference.ai_spartan_air_dispatch.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "map_sha256": "8019d86073c0bc370b110dc19524c8a567a47d628ab4f734c08d5d70e60f1c29",
+    "name": "smacx-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2",
+    "source_primary_sha256": "0cd454c95d8f203c32d7a6cac92124b6780328042c393b772abbf4398f52027c",
+    "source_production_sha256": "5702da77e4f1a92b7e603fbacccefa0c6e0d57f129acb30bcb24c233d245f7a8",
+    "source_save_sha256": "fd5fe109ec3c67278eda74f2e31ee785bdba1cc87e3c5008af055608421ac7cf"
+  },
+  "repeat": 2,
+  "suite_sha256": "df2afb8b2f8f8ba8dca76f9d9ae553a3d8db8cb299a604e7d02817af4a4b5b61",
+  "version": 1
+}
