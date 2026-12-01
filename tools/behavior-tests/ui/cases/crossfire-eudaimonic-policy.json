@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-transcend-eudaimonic-declined",
+      "algorithm": "ui.crossfire_eudaimonic_policy.v1",
+      "input": {"difficulty": "Transcend", "reference_rng_seed": 1, "starting_tech_ids": [43, 54], "funding_bonus": 100, "pay": false,
+                "checkpoints": ["initial-map", "opened", "eudaimonic-draft", "quote-default", "declined-draft", "cancelled-map", "held", "new-year", "reopened"]}
+    },
+    {
+      "id": "gaian-transcend-eudaimonic-paid",
+      "algorithm": "ui.crossfire_eudaimonic_policy.v1",
+      "input": {"difficulty": "Transcend", "reference_rng_seed": 1, "starting_tech_ids": [43, 54], "funding_bonus": 100, "pay": true,
+                "checkpoints": ["initial-map", "opened", "eudaimonic-draft", "quote-default", "quote-pay-selected", "paid-map", "held", "new-year", "reopened"]}
+    }
+  ]
+}
