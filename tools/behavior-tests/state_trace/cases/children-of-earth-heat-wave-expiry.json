@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "citizen-gaian-farm-my2826-children-of-earth-heat-wave-expiry",
+      "algorithm": "game.children_of_earth_heat_wave_expiry.v1",
+      "input": {
+        "save": {
+          "name": "TRACE720.SAV",
+          "sha256": "6641c2144768d2f9e89967f91f43e90a031f18cc9a3417ecdd6a9d0beb723b1e",
+          "byte_count": 235616,
+          "receipt_sha256": "a0f8d2145813c32763cd5b258ecf7edec3b4ff3a5e495cb8084388440a62cfe8",
+          "native_turn": 721
+        },
+        "campaign": {
+          "session_sha256": "9640403d1475ff82f1a76a35454953b23857ed83894a7e723ea33addc8c48090",
+          "source_sha256": "e372999aa1c884b152d8918722c6567108bc5b4ae923ac2bc6aec5107b2e662f",
+          "map_sha256": "8019d86073c0bc370b110dc19524c8a567a47d628ab4f734c08d5d70e60f1c29",
+          "seed": 1,
+          "width": 40,
+          "height": 80,
+          "viewport": [
+            1024,
+            768
+          ]
+        },
+        "years": [
+          2821
+        ],
+        "end_turn_click": [
+          890,
+          584
+        ],
+        "primary_seals": {
+          "720": {
+            "name": "manifest-720.private.json",
+            "sha256": "71c06ffef2962b2fc2f5d4c1d198885c4c0949e9126ec99ae8d096772644d2ba"
+          },
+          "730": {
+            "name": "manifest-730.private.json",
+            "sha256": "4499589ba81c581f402c1601dee2a82cdeee43a7ae6ebb41b629703a0ae60020"
+          }
+        },
+        "phase_sources": {
+          "loaded": {
+            "seal": "720",
+            "world": {
+              "name": "my2821.private.json",
+              "sha256": "df68d0937612a5385bf6906b365d120baa480731101da04f3631cc8875afef62"
+            },
+            "intakes": {
+              "name": "my2821.solar-flare.private.json",
+              "sha256": "517e7a2e18b6a593a5d94b8e0c1d9ab5490e830a30cbf407796b22724d7f44ea"
+            }
+          },
+          "MY2825": {
+            "seal": "730",
+            "world": {
+              "name": "my2825.private.json",
+              "sha256": "f94eb05ae71ab9a661e0de1be653871c9bdf4ed358ff04547b95bd729f68a22a"
+            },
+            "intakes": {
+              "name": "my2825.solar-flare.private.json",
+              "sha256": "d23d59655b3e291242fb6c9f91778b1e0c68a1f514fad1ea1ca603823c57a06e"
+            }
+          },
+          "applied-relativity-notice": {
+            "seal": "730",
+            "world": {
+              "name": "campaign-my2826-applied-relativity-breakthrough.private.json",
+              "sha256": "8351ae7a207a80c62522af5a4049d8221b1ecf7246f88b8f896fb0365aa460b3"
+            },
+            "intakes": {
+              "name": "campaign-my2826-applied-relativity-breakthrough.solar-flare.private.json",
+              "sha256": "aa71c7edf9e980bf59cc7ae05a0308a782bf06aac8634338e136665727502dd3"
+            }
+          },
+          "research-chooser": {
+            "seal": "730",
+            "world": {
+              "name": "campaign-my2826-applied-relativity-research-chooser.private.json",
+              "sha256": "8351ae7a207a80c62522af5a4049d8221b1ecf7246f88b8f896fb0365aa460b3"
+            }
+          },
+          "after-choice": {
+            "seal": "730",
+            "world": {
+              "name": "campaign-my2826-advanced-ecological-engineering-selected.private.json",
+              "sha256": "e0883eea6be1648f947bc8123221241835b817c6bdde41ff613dbf20103697fc"
+            }
+          },
+          "MY2826": {
+            "seal": "730",
+            "world": {
+              "name": "my2826.private.json",
+              "sha256": "4410c8d388045c37ce018d248785aeabfdac3c493ea43a2719fb626342d7ae69"
+            },
+            "intakes": {
+              "name": "my2826.solar-flare.private.json",
+              "sha256": "c1ce23a77d95bdc2c755e3eb3980b7a8e2438616021e4b7d4416979f5701f907"
+            }
+          }
+        },
+        "children": {
+          "native_slot": 45,
+          "owner_slot": 1,
+          "tile_xy": [
+            0,
+            38
+          ],
+          "name": "Children of Earth"
+        },
+        "oak": {
+          "native_slot": 46,
+          "owner_slot": 1,
+          "tile_xy": [
+            4,
+            38
+          ],
+          "name": "Resplendent Oak"
+        }
+      }
+    }
+  ]
+}
