@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "name": "Private original Classic compact build message navigation and erasure branches",
+  "cases": [
+    {
+      "id": "classic-compact-build-erase-message-800",
+      "algorithm": "ui.classic_compact_message_actions_pilot.v1",
+      "input": {"action": "ERASE MESSAGE"}
+    },
+    {
+      "id": "classic-compact-build-zoom-and-erase-800",
+      "algorithm": "ui.classic_compact_message_actions_pilot.v1",
+      "input": {"action": "ZOOM AND ERASE"}
+    }
+  ]
+}
