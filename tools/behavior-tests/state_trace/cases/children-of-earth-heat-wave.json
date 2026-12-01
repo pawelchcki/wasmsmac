@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "citizen-gaian-farm-my2816-children-of-earth-heat-wave",
+      "algorithm": "game.children_of_earth_heat_wave.v1",
+      "input": {
+        "save": {
+          "name": "TRACE710.SAV",
+          "byte_count": 235668,
+          "sha256": "94f8be9b1aa983dbc684a339b90dfc47d1a362097d9c0561bdddbafce8cd715b",
+          "receipt_sha256": "e04700419b856ad3efc95323064d98216be2c807f31f7411c4c5c786207a373d",
+          "native_turn": 711
+        },
+        "campaign": {
+          "session_sha256": "9640403d1475ff82f1a76a35454953b23857ed83894a7e723ea33addc8c48090",
+          "source_sha256": "e372999aa1c884b152d8918722c6567108bc5b4ae923ac2bc6aec5107b2e662f",
+          "map_sha256": "8019d86073c0bc370b110dc19524c8a567a47d628ab4f734c08d5d70e60f1c29",
+          "seed": 1,
+          "width": 40,
+          "height": 80,
+          "viewport": [
+            1024,
+            768
+          ]
+        },
+        "years": [
+          2811
+        ],
+        "primary_seal": {
+          "name": "manifest.private.json",
+          "sha256": "ec1dcab8d47bb1aacb4a5fa2e6803de59a60e1cadd5dd9f4729bdf75e9761552"
+        },
+        "source_world": {
+          "name": "my2811.private.json",
+          "sha256": "56b64bcd1035e29a039dcd47651c9e6d7deef6203825df8ebb20ed80fc5e2897"
+        },
+        "primary_market": {
+          "name": "campaign-my2811-t710-verified-map.market-campaign.private.json",
+          "sha256": "7314058188d20a58a6e78c0d2e5e45269e4272d19e218ac287260e6a219c53ad"
+        },
+        "actor": {
+          "native_slot": 94,
+          "owner_slot": 1,
+          "design_id": 64,
+          "name": "Recon Speeder",
+          "home_base_slot": 46,
+          "damage": 0
+        },
+        "origin_city": {
+          "tile_xy": [
+            4,
+            38
+          ],
+          "native_slot": 46,
+          "owner_slot": 1,
+          "name": "Resplendent Oak",
+          "project": -3,
+          "minerals": 4
+        },
+        "route_tiles": [
+          [
+            0,
+            38
+          ],
+          [
+            4,
+            38
+          ],
+          [
+            6,
+            38
+          ]
+        ],
+        "heat_years": [
+          2811,
+          2812,
+          2813,
+          2814,
+          2815,
+          2816
+        ],
+        "later_seal": {
+          "name": "later-seal.private.json",
+          "sha256": "71c06ffef2962b2fc2f5d4c1d198885c4c0949e9126ec99ae8d096772644d2ba"
+        },
+        "phase_sources": {
+          "MY2815": {
+            "world": {
+              "name": "my2815.private.json",
+              "sha256": "7c2df820bac69e3e9754d602d2b37898449e359837c3a9d3e4d8e29fd650ede7"
+            }
+          },
+          "heat-wave-notice": {
+            "world": {
+              "name": "campaign-my2816-children-of-earth-heat-wave.private.json",
+              "sha256": "0cbc0c6931cb8b450803e0dfb86900fa2bf23d52eb389de24cb24473b8dc75f4"
+            },
+            "intakes": {
+              "name": "campaign-my2816-children-of-earth-heat-wave.solar-flare.private.json",
+              "sha256": "52716a8be34655aaca3c29ae1dfae458b6b4b19187fa542c4a8c0aaf3640b2d1"
+            }
+          },
+          "heat-wave-after-ack": {
+            "world": {
+              "name": "campaign-my2816-children-of-earth-heat-wave-acknowledged.private.json",
+              "sha256": "ff1e3115152386250658f4fc2adb4fa560360d6d17ac45c16fcfdf5432f328cb"
+            }
+          },
+          "MY2816": {
+            "world": {
+              "name": "my2816.private.json",
+              "sha256": "cf92e31770b48a532c14e876ef6961cee4852d2e2b4792d6452455910bcb8982"
+            },
+            "intakes": {
+              "name": "my2816.solar-flare.private.json",
+              "sha256": "8f65bbd6648e96cea68f55963b6f6db3781f4b988e6fa8a3501ed77516dff6fb"
+            }
+          }
+        },
+        "children": {
+          "native_slot": 45,
+          "owner_slot": 1,
+          "tile_xy": [
+            0,
+            38
+          ],
+          "name": "Children of Earth"
+        },
+        "end_turn_click": [
+          890,
+          584
+        ]
+      }
+    }
+  ]
+}
