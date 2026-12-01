@@ -4993,6 +4993,17 @@ within MY2101. The native actor and city locations agree across both cases.
 [Original refusal and refund](ui/crossfire-upheaval-limits.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-crossfire-upheaval-limits.json)
 
+Original Fusion Power acquisition and the Production Chief offer add 73
+checkpoints across two branches. The original marks the Fission design
+obsolete as it creates its Fusion successor after a normal research turn.
+Yes moves current and waiting production to slot 65 at no cost and leaves
+an existing fielded unit on slot 64. No restores slot 64 to the available
+roster and keeps both city production references. The Chief Engineer notice,
+research breakthrough, city production picker and Workshop roster are
+observed separately. Yes to ALL is located and remains untested.
+[Original Fusion acquisition](state_trace/design-workshop-fusion-acquisition.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-fusion-acquisition.json)
+
 ## Consecutive original campaign
 
 The recorded original Alien Crossfire campaign covers 71 settled mission
