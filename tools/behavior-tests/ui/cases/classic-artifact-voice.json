@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "name": "Original Classic Alien Artifact technology award audio and controls",
+  "cases": [
+    {
+      "id": "classic-artifact-high-energy-chemistry-voice-on",
+      "algorithm": "ui.classic_artifact_voice.v1",
+      "input": {"voice_enabled": true, "viewport": [800, 600]}
+    },
+    {
+      "id": "classic-artifact-high-energy-chemistry-voice-off",
+      "algorithm": "ui.classic_artifact_voice.v1",
+      "input": {"voice_enabled": false, "viewport": [800, 600]}
+    }
+  ]
+}
