@@ -94,7 +94,10 @@ class SunspotCommlinkQuitReplayTests(unittest.TestCase):
         self.assertTrue(any(row['checkpoint'] == 'quit-default-no' and row.get('label') == 'OOPS, NO, WAIT!' and
                             row.get('bounds') == [183, 420, 838, 440] and row['viewport_size'] == [1024, 768] and
                             row['element_state']['selected'] for row in index))
-        self.assertTrue(any(row['checkpoint'] == 'quit-default-no' and row.get('point') == [510, 482] for row in index))
+        clicks = [row for row in index if row['pointer'].endswith('/pointer_input/click_viewport_point')]
+        self.assertEqual([(row['checkpoint'], row['point']) for row in clicks], [
+            ('loaded-map', [961, 539]), ('quit-default-no', [510, 482]), ('quit-canceled', [961, 539]),
+        ])
         unit = next(row for row in self.output['ground']['units'] if row['owner'] == 1)
         self.assertTrue(any(row.get('actor') == {'kind': 'unit', 'owner_slot': 1, 'native_slot': unit['runtime_id']} and
                             row.get('point') == [unit['x'], unit['y']] for row in index))

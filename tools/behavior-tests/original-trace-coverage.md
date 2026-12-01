@@ -5825,6 +5825,13 @@ original pointer inputs. The recovered Turn 930 save reaches native 931
 with 41 cities and 313 units across all seven factions.
 [Turn 930 campaign](state_trace/post-retirement-t930.md)
 
+Two fresh Turn 930 originals open Commlink and show Yang's Treaty and 17
+Council votes. Escape opens Quit with No selected. The original OK
+dismisses Quit and leaves Commlink open, then its close returns to the
+same map and year. The trace retains the three original click locations
+and measured controls through quit cancellation.
+[Fresh Commlink quit cancellation](state_trace/sunspot-commlink-quit-replay-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
