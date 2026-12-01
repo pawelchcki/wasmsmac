@@ -6076,6 +6076,13 @@ three corresponding uninterrupted checkpoints, and all eight new
 physical inputs have measured same-stage controls.
 [Fresh Soil Enricher restart](state_trace/workshop-t950-terraform-restart-contract.md)
 
+Two fresh Turn 950 originals choose the enabled land Terraform Up row.
+The original Planetary Ecologist quotes four energy with a zero reserve
+and offers only OK. After the measured acknowledgment the original
+Former retains movement and the selected Farm retains elevation 244 m.
+Both physical inputs link to their measured original controls.
+[Fresh land Raise Terrain quote at zero reserve](state_trace/workshop-t950-land-raise-shortfall-contract.md)
+
 Two fresh Turn 970 originals reach the Probability Mechanics award,
 then select the original Planetary Economics card. Native target 61
 starts with five labs and reaches 14 after one ordinary turn. The
