@@ -353,9 +353,9 @@ def dust_fields(receipt):
     return {key: receipt[key] for key in ('stored_dust_cloud_word', 'native_treasuries', 'city_stored_intakes')}
 
 
-def city_energy(rows):
+def city_energy(rows, city_count=41):
     by_city = {(tuple(row['tile']), row['owner']): row['intake']['energy'] for row in rows}
-    require(len(by_city) == len(rows) == 41, 'Original stored energy city inventory differs')
+    require(len(by_city) == len(rows) == city_count, 'Original stored energy city inventory differs')
     return by_city
 
 
@@ -391,7 +391,7 @@ def validate_dust_readback(readback, world=None):
                 and [(i['slot'], i['owner'], i['tile']) for i in rows]
                 == [(b['runtime_id'], b['owner'], [b['x'], b['y']]) for b in world['native']['bases']],
                 'Original treasury or intake site differs')
-    city_energy(rows)
+    city_energy(rows, len(world['native']['bases']) if world is not None else 41)
 
 
 def validate_audit(stages, worlds, audit):

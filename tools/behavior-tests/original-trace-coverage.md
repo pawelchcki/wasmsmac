@@ -5864,6 +5864,16 @@ Mining Stations rising from zero to three. All seven original faction
 slots retain their annual research and map observations.
 [Turn 940 campaign](state_trace/post-retirement-t940.md)
 
+The Turn 940 through Turn 950 archive records the original Robotic
+Assembly Plant payment, installation, and persistent mineral fields.
+It preserves the Hive's eleven Nessus launches, the disappearance of
+Laborer's Throng, and the Planetary Energy Grid authorization at
+Sparta Command. A directly verified original acknowledgment bridges
+one native workforce observation boundary. The original raw fields,
+next strict settlement, Adaptive Economics award, Probability Mechanics
+choice, and all 40 final named city locations have linked sources.
+[Turn 950 campaign](state_trace/post-retirement-t950.md)
+
 The original location index now includes 116 registered Turn 920
 Workshop rectangles, the Hovertank title glyph, and 24 original
 Terraform menu separators. It also exposes the named original city
