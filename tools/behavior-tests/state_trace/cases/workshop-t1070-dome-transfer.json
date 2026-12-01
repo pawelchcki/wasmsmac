@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "name": "Original TRACE1070 two-city worker reassignment at the shared Dome radius",
+  "cases": [
+    {
+      "id": "workshop-t1070-dome-transfer",
+      "algorithm": "reference.workshop_t1070_dome_transfer.v1",
+      "input": {
+        "overlap_case": "workshop-t1070-dome-overlap",
+        "overlap_archive_sha256": "237703773c90a9b2d85d51bb6794973183801a0ed254a0001dcd836970459cb5",
+        "source_save_sha256": "07ff465c4084edf60dedcbf4a61ed81af21b5ce9e4af9c47693746d335f51615",
+        "source_native_turn": 1071,
+        "capital_tile": [0, 38],
+        "oak_tile": [4, 38],
+        "shared_tile": [3, 37],
+        "ordinary_turn_advances": 0
+      }
+    }
+  ]
+}

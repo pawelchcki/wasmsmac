@@ -137,9 +137,14 @@ DOME_REPLAY_CONTRACTS = {
     'reference.workshop_t1070_dome_queue.v1',
     'reference.workshop_t1070_dome_workforce.v1',
     'reference.workshop_t1070_dome_overlap.v1',
+    'reference.workshop_t1070_dome_transfer.v1',
 }
 
-DOME_RESOURCE_MAP_CONTRACTS = DOME_REPLAY_CONTRACTS - {'reference.workshop_t1070_dome_queue.v1'}
+DOME_RADIUS_CONTRACTS = {
+    'reference.workshop_t1070_dome_workforce.v1',
+    'reference.workshop_t1070_dome_overlap.v1',
+}
+DOME_TRANSFER_CONTRACT = 'reference.workshop_t1070_dome_transfer.v1'
 
 FIXED_VIEWPORT_CONTRACTS = {
     'reference.workshop_deep_radar.v1',
@@ -185,6 +190,7 @@ TRACE_CLICK_CONTRACTS = {
     'reference.workshop_t1070_dome_queue.v1',
     'reference.workshop_t1070_dome_workforce.v1',
     'reference.workshop_t1070_dome_overlap.v1',
+    'reference.workshop_t1070_dome_transfer.v1',
     'game.children_of_earth_aerospace_replay.v1',
     'game.ai_late_recycling_tanks.v1',
     'game.ai_late_hab_complex.v1',
@@ -776,10 +782,21 @@ def locations(directory, kinds=('rectangle',)):
                             if contract == 'reference.workshop_t1070_dome_queue.v1' and control == 'capital-map-tile':
                                 entry['target_tile_pointer'] = json_pointer(('observations', index, 'output', *stage_path,
                                                                              'queue', 'tile'))
-                            if contract in DOME_RESOURCE_MAP_CONTRACTS and control == 'resource-map':
+                            if contract in DOME_RADIUS_CONTRACTS and control == 'resource-map':
                                 mask_bit = stage[path[-2]]['mask_bit']
                                 entry['target_tile_pointer'] = json_pointer(('observations', index, 'output', *stage_path,
                                                                              'radius', mask_bit, 'tile_xy'))
+                            if contract == DOME_TRANSFER_CONTRACT:
+                                if control == 'resource-map':
+                                    city, = [name for name, row in stage['workforce'].items()
+                                             if row['base']['runtime_id'] == stage['visible_city']]
+                                    target = ('workforce', city, 'tile_xy')
+                                else:
+                                    city = {'next-city': 'oak', 'previous-city': 'capital'}.get(control)
+                                    target = ('workforce', city, 'queue', 'tile') if city else None
+                                if target:
+                                    entry['target_tile_pointer'] = json_pointer(('observations', index, 'output',
+                                                                                 *stage_path, *target))
                     if kind == 'point' and space == MAP_TILE and len(path) >= 2:
                         if actor := actor_details(output, path):
                             entry['actor'] = actor
