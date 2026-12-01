@@ -287,7 +287,9 @@ jobs:
           test_classic_conquer_project_capture test_workshop_ground_sam test_original_campaign_verify
           test_classic_map_terrain_interchange test_workshop_air_defense_order
           test_crossfire_drone_riot_staple_denial test_classic_compact_drone_riot_continue_pilot
-          test_workshop_fusion_retrofit test_crossfire_nerve_staple_eligible -v
+          test_workshop_fusion_retrofit test_crossfire_nerve_staple_eligible
+          test_classic_compact_name_landmark_cancel_pilot test_classic_compact_name_landmark_confirm_pilot
+          test_crossfire_human_maintenance test_garden_riot_campaign_record test_garden_riot_locations -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v

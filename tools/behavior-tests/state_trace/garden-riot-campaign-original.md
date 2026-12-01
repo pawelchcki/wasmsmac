@@ -18,3 +18,14 @@ python3 -m unittest discover -s tools/behavior-tests -p test_garden_riot_campaig
 ```
 
 `garden_riot_campaign_record.py extract OWNER_ONLY_SOURCE OUTPUT` regenerates the same normalized result from the private original captures and checked source Save Game. Original assets, raw frames and Save Game bytes are retained in private storage.
+
+## Looking up locations
+
+The campaign catalogue indexes both observation branches, native actors and
+cities, measured original widgets, and the camera observations. Hidden
+native widgets retain their measured rectangles and visibility flags.
+
+```bash
+python3 tools/behavior-tests/original_locations.py --campaigns --case citizen-gaian-garden-doctor --checkpoint riots-ended --kind all
+python3 tools/behavior-tests/original_locations.py --campaigns --case citizen-gaian-garden-doctor --checkpoint riots-ended --match fresh-save-replay --kind point
+```

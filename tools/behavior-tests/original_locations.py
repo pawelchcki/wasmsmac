@@ -9,6 +9,7 @@ import re
 import sys
 
 from compare import read_json
+from state_trace.garden_riot_locations import garden_riot_locations
 from ui.spatial import VIEWPORT_SPACE
 
 
@@ -483,6 +484,7 @@ def campaign_locations(directory, kinds=('rectangle',)):
             path = ('human_measured_geometry', index, 'observed_elements')
             yield from campaign_geometry(measured['observed_elements'], path, measured['checkpoint'],
                                          viewport, metadata, kinds)
+    yield from garden_riot_locations(directory, kinds)
 
 
 def parse_viewport_size(value):
@@ -523,7 +525,8 @@ def main(argv=None):
                 or (args.space and entry['space'] != args.space)
                 or (args.viewport and entry.get('viewport_size') != args.viewport)):
             continue
-        if search and search not in ' '.join(entry[key] or '' for key in ('label', 'case', 'checkpoint', 'pointer', 'source')).casefold():
+        if search and search not in ' '.join(entry.get(key) or '' for key in (
+                'label', 'case', 'checkpoint', 'pointer', 'source', 'branch')).casefold():
             continue
         if args.summary:
             counts[entry['space']] += 1

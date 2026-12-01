@@ -4956,6 +4956,25 @@ effect on mind control remain open observations.
 [Original eligible Crossfire city command](ui/crossfire-nerve-staple-eligible.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-crossfire-nerve-staple-eligible.json)
 
+The original Classic Name Landmark cases add eight Cancel checkpoints
+and thirteen Confirm and readback checkpoints at physical 800×600.
+The original Map cascade opens the name field for Ocean Shelf (32,20).
+Cancel preserves the map. Confirm applies the declared `BLUE REEF` label,
+and the original reopening reads the name back at the same native tile.
+[Original landmark Cancel](ui/classic-compact-name-landmark-cancel-pilot.md) ·
+[Original Cancel observations](ui/observations/smac-gog-classic-compact-name-landmark-cancel.json) ·
+[Original landmark Confirm](ui/classic-compact-name-landmark-confirm-pilot.md) ·
+[Original Confirm observations](ui/observations/smac-gog-classic-compact-name-landmark-confirm.json)
+
+The original Alien Crossfire Energy Banks maintenance case adds twelve
+checkpoints for Gaia’s Landing. Recreation Commons displays one credit
+of annual maintenance and zero net income. The native paid counter
+increases from 0 to 1 after the ordinary MY2102 turn. The Gaian treasury
+stays at 11, and the original stock control reaches 12. All six rival
+reserves and the measured actor, city, and research states match the control.
+[Original human facility maintenance](ui/crossfire-human-maintenance.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-human-maintenance.json)
+
 ## Consecutive original campaign
 
 The recorded original Alien Crossfire campaign covers 71 settled mission
@@ -4969,6 +4988,16 @@ research and Workshop controls, and camera evidence. This record follows
 one continuous original campaign and has a separate observation count.
 [Consecutive original campaign](state_trace/original-campaign-longitudinal.md) ·
 [Original observations](state_trace/original-campaign-observations/citizen-gaian-farm-turn-070.json)
+
+The original Garden of Paradise riot and Doctor assignment adds 13
+primary campaign observations and five from a fresh Save Game continuation.
+The original Doctor adds two Psych. The next settled year paints the end
+of the riot, and ordinary production resumes and builds a Recon Rover.
+The two original routes match the city changes and differ in some rival
+actor locations. The location catalogue carries each observed world and
+camera with its own provenance.
+[Original Garden riot and Doctor recovery](state_trace/garden-riot-campaign-original.md) ·
+[Original observations](state_trace/garden-riot-campaign-observations/citizen-gaian-garden-doctor.json)
 
 ## Other gameplay and presentation domains
 
