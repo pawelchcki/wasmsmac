@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "name": "Original Peacekeeper Chaos Needlejet sortie and return",
+  "cases": [
+    {
+      "id": "ai-peacekeeper-chaos-needlejet-sortie-return",
+      "algorithm": "reference.ai_peacekeeper_air_sortie.v1",
+      "input": {
+        "save": {"filename": "TRACE450.SAV", "native_turn": 451, "byte_count": 226796,
+                 "sha256": "4880bc71eb5ca2c4d0e72f17f99fa31543022788f08c950f0eb94f947b67354b"},
+        "years": [2551, 2552, 2553],
+        "aircraft": {"owner": 7, "design_slot": 458, "runtime_slot": 47, "home_base_slot": 6,
+                     "departure_base_slot": 11, "departure_tile": [12, 48]},
+        "source_files": {
+          "session.private.json": "9640403d1475ff82f1a76a35454953b23857ed83894a7e723ea33addc8c48090",
+          "save-450.private.json": "9e9949611d4c744c7299457385b46eb1d9b65fa83326368e18bc88ebc9631298",
+          "my2551.private.json": "95802836765de70bbc75276700c6e6d5738e42b89e5a5a727053ed6ebf43872e",
+          "my2552.private.json": "c382ed18b34298f195f2bf007e93ff1db3d48fb0d5ee1ea74b4a3a6e6867ea7f",
+          "my2553.private.json": "02ef23d12a656be257dbdf612be048e885e699cba980ca8d70b748d7b1e40974"
+        }
+      }
+    }
+  ]
+}
