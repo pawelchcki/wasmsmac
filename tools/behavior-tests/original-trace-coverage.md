@@ -5942,8 +5942,9 @@ The original location index now includes 116 registered Turn 920
 Workshop rectangles, the Hovertank title glyph, and 24 original
 Terraform menu separators. It also exposes the named original city
 queue sites whose measured catalogue lacks a label for the active
-project. The native window geometry keeps its original local and
-viewport coordinates.
+project. Each queue site uses its own original receipt and native slot
+across the recorded campaign. The native window geometry keeps its
+original local and viewport coordinates.
 [Late Workshop and city location checks](test_late_workshop_city_locations.py)
 
 Two fresh Turn 930 originals reproduce the 252-credit Hab Complex

@@ -19,7 +19,6 @@ AIR_SOURCE = Path('state_trace/workshop-air-campaign-observations/citizen-gaian-
 PROMETHEUS_SOURCE = Path('state_trace/prometheus-campaign-observations/citizen-gaian-my2534.json')
 RETIREMENT_SOURCE = Path('state_trace/retirement-campaign-observations/citizen-gaian-my2600.json')
 FOLLOW_ON_DIRECTORY = Path('state_trace/post-retirement-campaign-observations')
-NAMED_QUEUE_SITE_ARCHIVES = {f'citizen-gaian-my{year}.json' for year in (3001, 3011, 3021, 3031)}
 SOLAR_FLARE_SOURCE = Path('state_trace/solar-flare-campaign-observations/citizen-gaian-my2666.json')
 ASTEROID_SOURCE = Path('state_trace/asteroid-campaign-observations/citizen-gaian-my2682.json')
 COMMAND_NEXUS_SOURCE = Path('state_trace/command-nexus-campaign-observations/citizen-gaian-command-nexus.json')
@@ -873,8 +872,7 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                                        actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
                 indexed_facilities = set()
                 if readback := stage.get('project_readback'):
-                    queue_receipt = (stage['source'].get('living-refinery-and-aerospace_sha256')
-                                     if source.name in NAMED_QUEUE_SITE_ARCHIVES else None)
+                    queue_receipt = stage['source'].get('living-refinery-and-aerospace_sha256')
                     for location in project_readback_locations(readback, stage_path, metadata, selected_project,
                                                                queue_receipt=queue_receipt):
                         if facility_id := location.get('facility_id'):

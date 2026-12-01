@@ -1,4 +1,4 @@
-"""Asset-free exact location checks for the original T900–T930 gap pass."""
+"""Asset-free exact location checks for original late Workshop and city recordings."""
 
 from collections import Counter
 from copy import deepcopy
@@ -6,15 +6,14 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from compare import read_json
 from state_trace.original_route_locations import (
     FOLLOW_ON_DIRECTORY, MAP_TILE, VIEWPORT_SPACE, hovertank_title_location,
-    post_retirement_campaign_locations,
+    post_retirement_campaign_locations, route_document,
 )
 
 
 ROOT = Path(__file__).parent
-YEARS = (3001, 3011, 3021, 3031)
+QUEUE_SITE_COUNTS = {2941: 26, 3001: 2, 3011: 8, 3021: 2, 3031: 2, 3091: 2, 3101: 2}
 
 
 class LateWorkshopCityLocationsTests(unittest.TestCase):
@@ -25,9 +24,9 @@ class LateWorkshopCityLocationsTests(unittest.TestCase):
         with TemporaryDirectory() as work:
             scratch = Path(work)
             (scratch / FOLLOW_ON_DIRECTORY).mkdir(parents=True)
-            for year in YEARS:
+            for year in QUEUE_SITE_COUNTS:
                 source = FOLLOW_ON_DIRECTORY / f'citizen-gaian-my{year}.json'
-                cls.docs[year] = read_json(ROOT / source)
+                cls.docs[year] = route_document(ROOT / source, 'provenance')
                 cls.rows[source.as_posix()] = []
                 (scratch / source).symlink_to((ROOT / source).resolve())
             for row in post_retirement_campaign_locations(scratch, ('point', 'rectangle')):
@@ -68,7 +67,7 @@ class LateWorkshopCityLocationsTests(unittest.TestCase):
         self.assertEqual((chassis['bounds'], paint['bounds']), ([246, 175, 345, 260], [243, 172, 348, 263]))
 
     def test_unnamed_project_sites_keep_city_name_and_exact_queue_receipt(self):
-        for year, count in zip(YEARS, (2, 8, 2, 2), strict=True):
+        for year, count in QUEUE_SITE_COUNTS.items():
             actual = [r for r in self.indexed(year) if '/project_readback/' in r['pointer']
                       and r.get('source_receipt_sha256')]
             expected = {}
