@@ -1,5 +1,6 @@
 """Offline checks for the observed original Oak production milestones."""
 from copy import deepcopy
+from hashlib import sha256
 from pathlib import Path
 from shutil import copyfile
 from tempfile import TemporaryDirectory
@@ -21,6 +22,8 @@ class OriginalOakMilestonesTests(unittest.TestCase):
         self.package = read_json(FILE)
 
     def test_exact_source_and_compact_native_projection(self):
+        self.assertEqual(sha256(FILE.read_bytes()).hexdigest(),
+                         '02192f6529443ee46598479ee9cfee83ba072bb2718acd912671d6ec6f38d530')
         self.assertEqual(self.package['provenance']['executable_sha256'], EXECUTABLE_SHA256)
         validate(self.package)
 

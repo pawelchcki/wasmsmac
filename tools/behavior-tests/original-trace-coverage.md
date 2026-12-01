@@ -6188,6 +6188,16 @@ quarter. The archive retains the earlier measured quarter and unchanged
 cases. The archive verifies 107 scheduled saves for the primary game.
 [Original MY3151–MY3161 campaign](state_trace/post-retirement-t1060.md)
 
+The separate original Oak Workshop fork follows the queued Shard Rover
+through twenty ordinary years. Two fresh originals match the first
+batch, and one genuine isolated reload continues the second. Oak gains
+two minerals each year to reach 41, with project 72 still active and
+no Shard Rover at MY3151. The resumed game records original research and
+Hive construction notices. The later save verifies the original’s
+embedded path uses the isolated writable shadow, and the primary saves
+remain byte-exact.
+[Original Oak production and save milestones](state_trace/oak-production-milestones.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
