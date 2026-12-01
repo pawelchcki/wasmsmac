@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "citizen-gaian-farm-my2922-hive-living-refinery-authorization",
+      "algorithm": "game.ai_hive_living_refinery_replay.v1",
+      "input": {
+        "save": {
+          "name": "TRACE820.SAV",
+          "sha256": "8270b64cc2eb11894356a82b5131545a7fe19db29cf6b7815a07e716be413ca0",
+          "byte_count": 239736,
+          "receipt_sha256": "c1a53ff65329fc425634185d6abe2a8e57229db839c2c0c302b4eddfab70775e",
+          "native_turn": 821
+        },
+        "campaign": {
+          "session_sha256": "9640403d1475ff82f1a76a35454953b23857ed83894a7e723ea33addc8c48090",
+          "source_sha256": "e372999aa1c884b152d8918722c6567108bc5b4ae923ac2bc6aec5107b2e662f",
+          "map_sha256": "8019d86073c0bc370b110dc19524c8a567a47d628ab4f734c08d5d70e60f1c29",
+          "seed": 1,
+          "width": 40,
+          "height": 80,
+          "viewport": [
+            1024,
+            768
+          ]
+        },
+        "years": [
+          2921,
+          2922
+        ],
+        "end_turn_click": [
+          890,
+          584
+        ],
+        "primary_seals": {
+          "820": {
+            "name": "manifest-820.private.json",
+            "sha256": "46394aca5c4735dfa0e8a62077f7f38cd7a352f9021e09e5884b5edd489eb292"
+          },
+          "830": {
+            "name": "manifest-830.private.json",
+            "sha256": "92fd18f0e1bad0d188b7901d35f1db1c36031bb0096f9480380c281c90788f05"
+          }
+        },
+        "world_sources": {
+          "MY2921": {
+            "name": "my2921.private.json",
+            "sha256": "f8394bd865607f8998a75abbe55b4de685b171dddefe8de3b5b54b91b485975c"
+          },
+          "MY2922": {
+            "name": "my2922.private.json",
+            "sha256": "b106278857344f4b7c51d5ae75a0d37e11bd3e7e1816b840a3d91b3537294e12"
+          },
+          "authorization": {
+            "name": "campaign-my2922-hive-living-refinery-authorization.private.json",
+            "sha256": "77f1ceeb965b909e8887873736bcd151bda73f5dcc8e86e202e2e3444676346f"
+          }
+        },
+        "city": {
+          "native_slot": 8,
+          "owner_slot": 2,
+          "tile_xy": [
+            31,
+            1
+          ],
+          "name": "Proletarian Knot"
+        },
+        "project": {
+          "registry_index": 23,
+          "queue_id": -93,
+          "name": "The Living Refinery"
+        },
+        "primary_notice_read": {
+          "name": "campaign-my2922-hive-living-refinery-authorization.native-secret-project.private.json",
+          "sha256": "ada765280c3aa8c119f9ce6e698cb398df441e203770a009a272fc284971f912"
+        }
+      }
+    }
+  ]
+}
