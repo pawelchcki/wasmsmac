@@ -7,3 +7,6 @@ The recorded F7 input leaves the working map and native job unchanged in this st
 One subsequent ordinary turn and the original Orbital Power acknowledgment settle MY3057. The sole Gaian design-72 unit is then at slot 384, selected by the original, with the same tile and home, order 0, spent movement 0 and stored work 4. The Farm keeps its exact native tile fields without gaining a Soil Enricher. Resplendent Oak's stock rises from three to four in its original design-72 queue. The Gaian reserve remains zero. The active-work comparison is available in the prior Soil Enricher route, which reached work 8 on the same settled year.
 
 Two fresh original replays must match exactly. The archive retains all seven native faction states, actor and tile positions, all visible report rows, focus, production and activity counts, menu and report controls, and the measured map and notice locations. Physical rectangles use top-left viewport pixels with exclusive right and bottom at `1024×768`. Original map coordinates use tile positions. Scope ends after one ordinary advance following cancellation. Copied saves, frames and runtime logs stay private.
+
+The location index resolves each of the eight physical clicks to its
+measured original control. The original F7 input remains a key receipt.

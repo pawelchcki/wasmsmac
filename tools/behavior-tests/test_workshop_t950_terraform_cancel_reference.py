@@ -3,10 +3,11 @@
 from collections import Counter
 from hashlib import sha256
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
 from compare import read_json, validate_observations
-from original_locations import MAP_TILE, UNSPECIFIED, VIEWPORT_SPACE, element_metadata, walk_geometry
+from original_locations import MAP_TILE, UNSPECIFIED, VIEWPORT_SPACE, element_metadata, locations, walk_geometry
 
 ROOT = Path(__file__).resolve().parent / 'state_trace'
 SLUG = 'workshop-t950-terraform-cancel'
@@ -118,6 +119,30 @@ class WorkshopT950TerraformCancelTests(unittest.TestCase):
                 x, y = click['click_viewport_point']
                 left, top, right, bottom = elements(point)[click['control']]['bounds']
                 self.assertTrue(left <= x < right and top <= y < bottom, point['id'])
+
+
+    def test_index_links_original_nexus_and_turn_controls(self):
+        archive = ROOT / f'observations/smacx-gog-2.0-{SLUG}.json'
+        with TemporaryDirectory() as scratch:
+            directory = Path(scratch)
+            path = directory / 'state_trace/observations' / archive.name
+            path.parent.mkdir(parents=True)
+            path.symlink_to(archive.resolve())
+            indexed = list(locations(directory, ('rectangle', 'point')))
+        clicks = [row for row in indexed if row['pointer'].endswith('/input/click_viewport_point')]
+        expected = [(p['id'], p['input']['control'], p['input']['click_viewport_point'])
+                    for p in self.phases.values() if 'click_viewport_point' in p.get('input', {})]
+        self.assertEqual(len(expected), 8)
+        self.assertEqual([(row['checkpoint'], row['control_id'], row['point']) for row in clicks], expected)
+        by_pointer = {row['pointer']: row for row in indexed}
+        for entry in clicks:
+            checkpoint = entry['checkpoint']
+            original = elements(self.phases[checkpoint])[entry['control_id']]
+            control = by_pointer[entry['control_pointer']]
+            self.assertEqual((control['checkpoint'], control['bounds']), (checkpoint, original['bounds']))
+        (cancel,) = [row for row in clicks if row['control_id'] == 'cancel-orders']
+        self.assertEqual((cancel['point'], by_pointer[cancel['control_pointer']]['bounds']),
+                         ([898, 653], [788, 643, 1011, 663]))
 
 
 if __name__ == '__main__':

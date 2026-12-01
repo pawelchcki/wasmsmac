@@ -6033,6 +6033,13 @@ all 15 actual controls and both native and viewport coordinates for
 each of those 18 cells.
 [Fresh Condenser construction and climate](state_trace/workshop-t950-condenser-contract.md)
 
+Two fresh Turn 950 originals cancel an active Soil Enricher through
+Military Command Nexus. Cancel Orders clears the unit order and the
+original worker retains work four. One ordinary turn restores movement
+while the original farm and retained work persist. The trace keeps all
+eight original click locations and their measured controls.
+[Fresh Military Command Nexus cancellation](state_trace/workshop-t950-terraform-cancel-contract.md)
+
 Two fresh Turn 970 originals reach the Probability Mechanics award,
 then select the original Planetary Economics card. Native target 61
 starts with five labs and reaches 14 after one ordinary turn. The

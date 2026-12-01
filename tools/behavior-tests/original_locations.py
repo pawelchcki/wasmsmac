@@ -169,6 +169,7 @@ TRACE_CLICK_CONTRACTS = {
     'reference.workshop_t950_super_former_stock.v1',
     'reference.workshop_t950_soil_enricher.v1',
     'reference.workshop_t950_condenser.v1',
+    'reference.workshop_t950_terraform_cancel.v1',
     'game.children_of_earth_aerospace_replay.v1',
     'game.ai_late_recycling_tanks.v1',
     'game.ai_late_hab_complex.v1',
