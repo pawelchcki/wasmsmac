@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "cases": [{
+    "id": "classic-unity-survey-pod-reveals-minerals-at-800-by-600",
+    "algorithm": "ui.classic_survey_deposit_viewport.v1",
+    "input": {
+      "viewport": [800, 600],
+      "source_case": "classic-conquer-rover-fresh-save-resume",
+      "source_checkpoints": 5,
+      "rng_seed_before_explore": 43,
+      "reselect_point": [432, 110],
+      "route": "Match the original loaded Explore sequence, set the verified original RNG inputs, use Explore Automatically, and select the affected tile through the arriving Rover"
+    }
+  }]
+}
