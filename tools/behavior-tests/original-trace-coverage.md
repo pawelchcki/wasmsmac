@@ -5962,6 +5962,14 @@ preserve the stored city energy fields and faction reserves. The trace
 keeps 19 original clicks, including navigation into the article.
 [Fresh Grid energy and Datalinks](state_trace/t950-grid-energy-contract.md)
 
+Two fresh Turn 960 originals restore the Hive's market stake of 1,374
+and native deadline of 980. Four ordinary turns reproduce original
+market notices for MY3082 and MY3084, with stakes 1,358 and 1,342.
+The 13 checkpoints keep native research, both headquarters, six
+orbital build sites, and the 12 measured turn and acknowledgment
+clicks.
+[Fresh Hive market through Load](state_trace/t960-market-load-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

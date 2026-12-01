@@ -84,6 +84,24 @@ class Trace960MarketLoadTests(unittest.TestCase):
         self.assertTrue(any(row.get('bounds') == [447, 266, 577, 276] and
                             row.get('viewport_size') == [1024, 768] for row in index))
 
+    def test_all_original_turn_and_notice_click_locations(self):
+        with TemporaryDirectory() as scratch:
+            directory = Path(scratch)
+            path = directory / 'state_trace/observations' / OBSERVATION.name
+            path.parent.mkdir(parents=True)
+            path.symlink_to(OBSERVATION)
+            indexed = [row for row in locations(directory, ('point',))
+                       if row['pointer'].endswith('/pointer_input/click_viewport_point')]
+        expected = [(point['id'], point['pointer_input']['click_viewport_point'])
+                    for point in self.output['trace'] if 'pointer_input' in point]
+        self.assertEqual(len(expected), 12)
+        self.assertEqual([(row['checkpoint'], row['point']) for row in indexed], expected)
+        for checkpoint, (x, y) in expected:
+            point = self.points[checkpoint]
+            control = contract.elements(point)[point['pointer_input']['control']]
+            left, top, right, bottom = control['bounds']
+            self.assertTrue(left <= x < right and top <= y < bottom, checkpoint)
+
     def test_mutated_market_or_headquarters_is_rejected(self):
         for phase, update in (
                 ('MY3061', lambda p: p['market_slots']['player:2'].update(stake=0)),
