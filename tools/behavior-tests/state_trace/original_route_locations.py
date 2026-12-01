@@ -610,12 +610,17 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                                        project_location_slot=project['project_location_slot'],
                                        production_project=queue['project'], production_minerals=queue['minerals'],
                                        actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
+                indexed_facilities = set()
                 if readback := stage.get('project_readback'):
-                    yield from project_readback_locations(readback, stage_path, metadata, selected_project)
+                    for location in project_readback_locations(readback, stage_path, metadata, selected_project):
+                        if facility_id := location.get('facility_id'):
+                            indexed_facilities.add((location['actor']['native_slot'], facility_id))
+                        yield location
                 if city := stage.get('city_witness'):
                     base = city['base']
                     for position, facility in enumerate(city['installed_facility_ids']):
-                        if label := city['labels'].get(str(facility)):
+                        if ((base['runtime_id'], facility) not in indexed_facilities
+                                and (label := city['labels'].get(str(facility)))):
                             yield dict(metadata, pointer=pointer((*stage_path, 'city_witness', 'base')),
                                        kind='point', fields=['x', 'y'], space=MAP_TILE, label=label,
                                        point=[base['x'], base['y']], facility_id=facility, installed=True,
