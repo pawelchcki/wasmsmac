@@ -5746,6 +5746,13 @@ original order clicks, the native terrain, eight camera projections
 and the two Formers’ final home locations.
 [Turn 900 campaign](state_trace/post-retirement-t900.md)
 
+Two fresh Turn 880 originals register Photon Garrison from Laser
+Infantry. The original Armor picker shows Photon Wall with shielding
+five. The capital shows a 23-turn quote for the new design. The trace
+retains the original draft and Apply stages and twelve mouse clicks,
+including the final Cancel that preserves the city’s queue and stock.
+[Fresh Photon Wall design and production offer](state_trace/workshop-t880-photon-wall-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
