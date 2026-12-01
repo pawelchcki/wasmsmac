@@ -1,0 +1,204 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "citizen-gaian-farm-my2991-road-first-mag-tube",
+      "algorithm": "game.gaian_road_mag_tube_replay.v1",
+      "input": {
+        "save": {
+          "name": "TRACE890.SAV",
+          "sha256": "5859448029fbeabcb71d4c57f9a2e0305bb521d2282943c65a340b3c5c48a9ab",
+          "byte_count": 241096,
+          "receipt_sha256": "66478c8d2e9103840d079fec4c1aef34d598b0021b71bdeca9ebc9d890f0fea0",
+          "native_turn": 891
+        },
+        "campaign": {
+          "source_sha256": "e372999aa1c884b152d8918722c6567108bc5b4ae923ac2bc6aec5107b2e662f",
+          "map_sha256": "8019d86073c0bc370b110dc19524c8a567a47d628ab4f734c08d5d70e60f1c29",
+          "seed": 1,
+          "viewport": [
+            1024,
+            768
+          ],
+          "session_sha256": "9640403d1475ff82f1a76a35454953b23857ed83894a7e723ea33addc8c48090",
+          "width": 40,
+          "height": 80
+        },
+        "primary_seals": {
+          "890": {
+            "name": "manifest-890.private.json",
+            "sha256": "71dcf6a8fd8432d7620132270f3bc95afbb5e6769ab66382ed6a66ad09508d72"
+          },
+          "900": {
+            "name": "manifest-900.private.json",
+            "sha256": "5b0b2926894a6cc4d071f4407984c06cd35797e3c0bff40c9c80b505dbef37b4"
+          }
+        },
+        "primary_worlds": {
+          "loaded": {
+            "name": "my2991.private.json",
+            "sha256": "5c7d8b45c15273f58335c8a6594889736ce86a914a1d1f487cdf1f0b3ac552a9"
+          },
+          "site-located": {
+            "name": "campaign-my2991-mag-tube-site-located.private.json",
+            "sha256": "f29d4e44244a5bd3ba783ed5cffffd2b089f7fd54a1bd9b775cd681a1349f076"
+          },
+          "context": {
+            "name": "campaign-my2991-mag-tube-site-context.private.json",
+            "sha256": "4cefb8391af687cf72cbb8ff0feb8e5a39e8e7c7800f1070bc60021d7d362c77"
+          },
+          "active": {
+            "name": "campaign-my2991-mag-tube-former-active.private.json",
+            "sha256": "601abf3ddbbb5e411cf87ab7bb0855dc8def7e8b089aacb4c204d562be8e1a99"
+          },
+          "pre-road-menu": {
+            "name": "campaign-my2991-mag-tube-no-road-terraform.private.json",
+            "sha256": "8f810ad92a026987b213b573d4fcf514d8dbeb18a05f85d1677fc4be939f25b9"
+          },
+          "road-applied": {
+            "name": "campaign-my2991-mag-tube-road-command-applied.private.json",
+            "sha256": "d02d2a1d033e78a28a1ff13cf374261db4a26226996c34fdadbf292f23f13dd2"
+          },
+          "road-ready": {
+            "name": "campaign-my2992-mag-tube-road-ready.private.json",
+            "sha256": "cf6301b006f3ea672edc065b7d1ad87e64ebcdf1950c008f22a8258dd8b553df"
+          },
+          "post-road-menu": {
+            "name": "campaign-my2992-mag-tube-roaded-terraform.private.json",
+            "sha256": "a9b7eda03b71393f524a1b940d3c2af26b700bbd9d4e19994f31596e2bbc1721"
+          },
+          "tube-assigned": {
+            "name": "campaign-my2992-mag-tube-assigned.private.json",
+            "sha256": "9864be79ae25a4baf18c2e0262279222372846ac143ac7a73062b285a7a196e4"
+          },
+          "tube-upkeep": {
+            "name": "campaign-my2993-mag-tube-first-upkeep.private.json",
+            "sha256": "80753da5869eaf7519bd76a4115f9dbdeba6371122fb10a51db698c38377858e"
+          },
+          "tube-completed": {
+            "name": "campaign-my2994-mag-tube-completed.private.json",
+            "sha256": "ba014fe8f2c7de61e41e439c97fe4a346ec96c52cebc042b26b300875b181794"
+          },
+          "movement-ready": {
+            "name": "campaign-my2995-mag-tube-movement-recovered.private.json",
+            "sha256": "24f82be562712bee00e2711c7710e218c8194d8f134f39027e43acab73f9ad11"
+          }
+        },
+        "primary_direct": {
+          "site-located": {
+            "name": "campaign-my2991-mag-tube-site-located.fungicide-native.private.json",
+            "sha256": "bd12d726adabbe26a9eb3404d602a0f717ee1386bf6b4db917de1e59cbb2aa69"
+          },
+          "active": {
+            "name": "campaign-my2991-mag-tube-former-active.fungicide-native.private.json",
+            "sha256": "cdbacbba4ceb73f071257b6813856f6f6a1ae1206e692c89d48fc43b6a693dc5"
+          },
+          "road-applied": {
+            "name": "campaign-my2991-mag-tube-road-command-applied.fungicide-native.private.json",
+            "sha256": "01cf59e8154ab1500bbf81a5ec36f9d7bbdab5d48395cf17f22e69043809045b"
+          },
+          "road-ready": {
+            "name": "campaign-my2992-mag-tube-road-ready.fungicide-native.private.json",
+            "sha256": "3d56d019a58ec238388d2e01127e7b3efbad9cebb098fadc79cb0db83380a183"
+          },
+          "tube-assigned": {
+            "name": "campaign-my2992-mag-tube-assigned.fungicide-native.private.json",
+            "sha256": "006c6f838b66b07ec26c2c783b1d6b49561b7dc35b362f4bd79c0785a9a7e367"
+          },
+          "tube-upkeep": {
+            "name": "campaign-my2993-mag-tube-first-upkeep.fungicide-native.private.json",
+            "sha256": "889c313edcfdc2fab25f680eb4fc7f43017fa6fcd8f67d9a839b8dca65756ef6"
+          },
+          "tube-completed": {
+            "name": "campaign-my2994-mag-tube-completed.fungicide-native.private.json",
+            "sha256": "9ccb1650aed169971a1a5abe8294edd0d8292dc35ffd78446e42aefba10470a4"
+          },
+          "movement-ready": {
+            "name": "campaign-my2995-mag-tube-movement-recovered.fungicide-native.private.json",
+            "sha256": "cc9101e0004429034079c9fe0c307362a88adb33b3253c91e86b49b815628193"
+          }
+        },
+        "primary_menus": {
+          "pre-road-menu": {
+            "name": "campaign-my2991-mag-tube-no-road-terraform.mag-tube-menu.private.json",
+            "sha256": "3552f246070ffa3376762d2f36046c9805ec45952640a84c696f46d2c385aa8c"
+          },
+          "post-road-menu": {
+            "name": "campaign-my2992-mag-tube-roaded-terraform.mag-tube-menu.private.json",
+            "sha256": "4af24bbae814407ef2b3123fa68b11e1fc36876ee50e6c7935289d1c98da3742"
+          }
+        },
+        "primary_route": {
+          "name": "campaign-my2994-original-road-mag-tube-construction-audit.private.json",
+          "sha256": "91f670b5daae723d65e47e850d45b229447a4327e92ae102a5928d29e6acbf5a"
+        },
+        "city": {
+          "owner_slot": 1,
+          "name": "Children of Earth",
+          "tile_xy": [
+            0,
+            38
+          ],
+          "native_slot": 39
+        },
+        "design": {
+          "prototype_id": 70,
+          "name": "Fungicidal Fusion Formers"
+        },
+        "site": [
+          0,
+          32
+        ],
+        "nearby_tiles": [
+          [
+            0,
+            30
+          ],
+          [
+            1,
+            31
+          ],
+          [
+            39,
+            31
+          ],
+          [
+            0,
+            32
+          ],
+          [
+            2,
+            32
+          ],
+          [
+            38,
+            32
+          ],
+          [
+            1,
+            33
+          ],
+          [
+            39,
+            33
+          ],
+          [
+            0,
+            34
+          ]
+        ],
+        "years": [
+          2991,
+          2992,
+          2993,
+          2994,
+          2995
+        ],
+        "end_turn_click": [
+          890,
+          584
+        ]
+      }
+    }
+  ]
+}
