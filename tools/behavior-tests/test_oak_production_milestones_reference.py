@@ -40,6 +40,18 @@ class OriginalOakMilestonesTests(unittest.TestCase):
                             row.get('viewport_size')==[1024,768] for row in records))
         self.assertTrue(any(row['checkpoint']=='save-1051-named' and row.get('bounds')==[364,502,510,522]
                             for row in records))
+        by_pointer = {r['pointer']: r for r in records}
+        clicks = [r for r in records if r['kind'] == 'point' and 'control_pointer' in r]
+        self.assertEqual(len(clicks), 27)
+        self.assertEqual([r['point'] for r in clicks if r['pointer'].startswith('/original_turn_inputs/')],
+                         [[890, 584]] * 20)
+        for row in clicks:
+            control = by_pointer[row['control_pointer']]
+            self.assertEqual((row['checkpoint'], row['viewport_sha256']),
+                             (control['checkpoint'], control['viewport_sha256']))
+            x, y = row['point']
+            left, top, right, bottom = control['bounds']
+            self.assertTrue(left <= x < right and top <= y < bottom)
 
     def test_rejects_false_completion_or_primary_destination(self):
         for edit in ('birth','same inode'):

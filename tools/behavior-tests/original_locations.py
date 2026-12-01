@@ -830,8 +830,29 @@ def campaign_locations(directory, kinds=('rectangle',)):
                                    space=MAP_TILE, point=row['tile'], actor=actor)
         for index, measured in enumerate(data['human_measured_geometry']):
             path = ('human_measured_geometry', index, 'observed_elements')
-            yield from campaign_geometry(measured['observed_elements'], path, measured['checkpoint'],
-                                         viewport, metadata, kinds)
+            elements = measured['observed_elements']
+            checkpoint = measured['checkpoint']
+            frame = dict(metadata, checkpoint=checkpoint)
+            if 'viewport_frame_sha256' in measured:
+                frame['viewport_sha256'] = measured['viewport_frame_sha256']
+            yield from campaign_geometry(elements, path, checkpoint, viewport, frame, kinds)
+            if 'point' in kinds:
+                for element_index, element in enumerate(elements):
+                    if 'input_xy' in element:
+                        control = (*path, element_index)
+                        yield dict(frame, pointer=json_pointer((*control, 'input_xy')), label=element['label'],
+                                   kind='point', point=element['input_xy'], space=VIEWPORT_SPACE,
+                                   viewport_size=viewport, control_pointer=json_pointer((*control, 'bounds')))
+        for index, turn in enumerate(data.get('original_turn_inputs', ())):
+            path = ('original_turn_inputs', index)
+            frame = dict(metadata, checkpoint=f"MY{2100 + turn['from_native']}", label='TURN COMPLETE',
+                         space=VIEWPORT_SPACE, viewport_size=viewport, viewport_sha256=turn['frame_sha256'])
+            control = json_pointer((*path, 'painted_bounds'))
+            if 'rectangle' in kinds:
+                yield dict(frame, pointer=control, kind='rectangle', bounds=turn['painted_bounds'])
+            if 'point' in kinds:
+                yield dict(frame, pointer=json_pointer((*path, 'viewport_point')), kind='point',
+                           point=turn['viewport_point'], control_pointer=control)
     if 'rectangle' in kinds:
         reload_directory = directory / 'state_trace' / 'original-campaign-reload-observations'
         for source in sorted(reload_directory.glob('*.json')):
