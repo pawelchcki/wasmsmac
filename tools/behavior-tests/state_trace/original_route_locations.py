@@ -16,6 +16,7 @@ SUNSPOT_SOURCE = Path('state_trace/sunspot-campaign-observations/citizen-gaian-s
 AIR_SOURCE = Path('state_trace/workshop-air-campaign-observations/citizen-gaian-first-air-sortie.json')
 PROMETHEUS_SOURCE = Path('state_trace/prometheus-campaign-observations/citizen-gaian-my2534.json')
 RETIREMENT_SOURCE = Path('state_trace/retirement-campaign-observations/citizen-gaian-my2600.json')
+FOLLOW_ON_DIRECTORY = Path('state_trace/post-retirement-campaign-observations')
 TRADE_CHECKPOINT = 'barter-confirmed-and-treaty-offered'
 
 
@@ -220,3 +221,26 @@ def retirement_campaign_locations(directory, kinds=('rectangle',)):
             input_index, point, label = action
             yield dict(metadata, pointer=pointer(('original_inputs', input_index, 'point')),
                        kind='point', space=VIEWPORT_SPACE, label=label, point=point, viewport_size=viewport)
+
+
+def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
+    inputs = {
+        1459: ('optical-computers-award', 'OK'),
+        1460: ('research-picker', 'Advanced Military Algorithms'),
+    }
+    for path in sorted((directory / FOLLOW_ON_DIRECTORY).glob('*.json')):
+        source = path.relative_to(directory)
+        document = route_document(path, 'provenance')
+        stage_lookup = {}
+        for index, stage in enumerate(document['route']):
+            stage_path = ('route', index)
+            stage_lookup[stage['id']] = (stage_path, stage)
+            yield from stage_locations(source, document, stage_path, stage, kinds)
+        if 'point' in kinds:
+            for index, action in enumerate(document['original_inputs']):
+                checkpoint, label = inputs[action['index']]
+                stage_path, stage = stage_lookup[checkpoint]
+                metadata = stage_metadata(source, stage_path, stage)
+                yield dict(metadata, pointer=pointer(('original_inputs', index, 'point')),
+                           kind='point', space=VIEWPORT_SPACE, label=label, point=action['point'],
+                           viewport_size=document['coordinates']['viewport_size'])
