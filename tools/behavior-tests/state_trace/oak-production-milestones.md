@@ -107,3 +107,49 @@ checkpoints read-only. The observed Save adds only OAK060 and returns
 to the identical native world. Original save bytes, full worlds and
 raw images remain owner-only.
 [OAK050 and OAK060 normalized locations and states](original-campaign-observations/gaian-oak-original-production-turn-060.json)
+
+## Original turns 61 to 80 and Shard Rover production
+
+The same original process advances from OAK060 through both subsequent
+milestones. The Gaians receive Frictionless Surfaces in MY3195.
+The single visibly focused Secrets of the Human Brain card occupies
+[343,143,679,651]. Its [511,312] click selects native target 48.
+
+At settled MY3197 the original census has 2,048 actors and 40 cities.
+The next ordinary turn displays an asteroid strike near Proletarian
+Knot. Its Chief Planetologist OK [182,422,840,442] is clicked at
+[511,432]. The preceding market notice still has the full 2,048 actors
+and the identical 1,600 tile rows. The asteroid notice and immediate
+MY3198 settlement show 1,676 actors and 37 cities. Proletarian Knot
+(31,1), Unification Cavern (35,1) and The Colony (27,1) are absent.
+The 789 changed tile rows include 18 measured contour edits around
+the reported location. Those rows hold across the acknowledgment to
+settlement. Oak survives at (4,38), and its native slot changes from
+39 to 36. These samples describe the measured world boundaries. The
+global actor limit and the cause of individual same-year tile changes
+remain unverified. A separate original notice in MY3208 reports
+that the dust has abated.
+
+OAK070 saves at MY3201 with 141 minerals in project 72. At the final
+observed pending MY3203 riot prompt, Oak still has 143 minerals and
+the design is unprototyped. Settled MY3203 instead shows 1 mineral,
+the same project 72 and a newly selected Shard Rover. The registry
+changes only slot 72, whose flags move from 1 to 5 and whose prototype
+status becomes true. The actor is owner 1, runtime slot 1787, home
+city 36 and map tile (4,38). Its selection paints SHARD ROVER at
+[36,642,106,651] and MOVES: 2 at [15,698,61,707]. The recording sampled
+the preceding market and riot prompts, then the original selected
+unit at settlement. A separate unit-production popup was unobserved.
+The real Hold changes the unit's native order from 0 to 2 with no
+movement, then ordinary turns continue.
+
+OAK080 saves at MY3211 with the Rover still at Oak, runtime slot 1786,
+and nine minerals in project 72. A fresh genuine Load of that exact
+save in a read-only mount restores the same actor, prototype registry,
+queues, full map and seven native faction records. The transient
+diplomacy peer again resets from 2 to 0. The independent verification
+ends at the loaded world. The normative projection contains full
+location metadata for the affected cities and actors and the sampled
+controls. The private evidence also retains the entire actor roster,
+all 1,600 native tile rows at each checkpoint, full frames and saves.
+[OAK070 and OAK080 normalized locations and states](original-campaign-observations/gaian-oak-original-production-turn-080.json)

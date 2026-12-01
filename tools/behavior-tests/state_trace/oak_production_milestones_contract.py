@@ -48,7 +48,7 @@ def contains(box, point):
     return left <= x < right and top <= y < bottom
 
 
-def validate_world(point):
+def validate_world_locations(point):
     factions: list[FactionProjection] = point['all_factions']
     require([row['owner_slot'] for row in factions] == list(range(1,8)), 'omits a native faction')
     counts = point['world_counts']
@@ -65,14 +65,19 @@ def validate_world(point):
                     'actor does not lie in its native original faction or map')
     oak = point['oak']
     city, = [city for city in factions[0]['cities'] if city['tile'] == [4,38]]
-    require((city['name'],city['runtime_id'],city['tile']) == (oak['name'],oak['native_slot'],oak['tile_xy']) ==
-            ('Resplendent Oak',39,[4,38]) and oak['owner_slot'] == 1, 'Oak site identity differs')
-    require((oak['project'],oak['waiting'],oak['minerals'],oak['surplus'],oak['treasury']) ==
-            (72,[],1+2*(point['native_turn']-1031),2,0) and not oak['new_design_actors'] and
-            len(oak['site_actors']) == 2, 'queue stock or actual actor boundary differs')
+    require((city['name'],city['runtime_id'],city['tile']) == (oak['name'],oak['native_slot'],oak['tile_xy']) and
+            (city['name'],city['tile'],oak['owner_slot']) == ('Resplendent Oak',[4,38],1), 'Oak site identity differs')
     require(set(oak['site_actors']) | set(oak['home_actors']) <=
             {actor['runtime_id'] for actor in factions[0]['units']}, 'omits a local or supported actor')
 
+
+
+def validate_world(point):
+    validate_world_locations(point)
+    oak = point['oak']
+    require((oak['native_slot'],oak['project'],oak['waiting'],oak['minerals'],oak['surplus'],oak['treasury']) ==
+            (39,72,[],1+2*(point['native_turn']-1031),2,0) and not oak['new_design_actors'] and
+            len(oak['site_actors']) == 2, 'queue stock or actual actor boundary differs')
 
 def validate(package):
     source = package['provenance']
@@ -313,3 +318,135 @@ def validate_sixty(package, previous):
             shadow['loaded_original_ground_fields'] ==
             ['native','queues','prototype_registry','world_tiles','entity_locations','active_selection'],
             'original OAK050–OAK060 isolated source or load proof differs')
+
+
+def validate_eighty(package, previous):
+    source = package['provenance']
+    viewport = source['viewport']
+    require(package['schema_version'] == 1 and package['observation_mode'] == 'one-consecutive-original-campaign' and
+            {key:source[key] for key in ('executable_sha256','engine_version','viewport')} ==
+            {key:previous['provenance'][key] for key in ('executable_sha256','engine_version','viewport')} and
+            all(digest(value) for key,value in source.items() if key.endswith('_sha256')),
+            'original OAK070–OAK080 fingerprint differs')
+    require([(r['native_from'],r['native_through'],r['input_save'],r['output_save']) for r in package['segments']] ==
+            [(1091,1101,None,'OAK070.SAV'),(1101,1111,None,'OAK080.SAV')],
+            'original OAK070–OAK080 same-process boundaries differ')
+    settled = package['settled_turns']
+    require([point['native_turn'] for point in settled] == list(range(1091,1112)),
+            'original Shard Rover lifetime record omits a settled year')
+    baseline = previous['settled_turns'][-1]
+    require(all(settled[0][field] == baseline[field] for field in ('all_factions','world_counts','oak','design')),
+            'original OAK070–OAK080 starts outside the prior native baseline')
+    for point in settled:
+        validate_world_locations(point)
+        native = point['native_turn']
+        born = native >= 1103
+        oak = point['oak']
+        design = baseline['design'] | ({'flags':5,'prototyped':True} if born else {})
+        require(point['year'] == 2100+native and point['batch'] == (7 if native <= 1101 else 8) and
+                point['design'] == design and all(digest(value) for value in point['provenance'].values()) and
+                oak['native_slot'] == (39 if native < 1098 else 36) and
+                point['world_counts']['cities'] == (40 if native < 1098 else 37) and
+                (oak['project'],oak['waiting'],oak['minerals'],oak['surplus'],oak['treasury']) ==
+                (72,[],native-1102 if born else 1+2*(native-1031),1 if born else 2,0) and
+                len(oak['site_actors']) == 2+born and len(oak['new_design_actors']) == born and
+                set(oak['new_design_actors']) <= set(oak['site_actors']) & set(oak['home_actors']),
+                'a measured original city, design or actor state differs')
+
+    observed = {}
+    for geometry in package['human_measured_geometry']:
+        key = geometry['checkpoint']
+        require(key not in observed and digest(geometry['viewport_frame_sha256']), 'duplicates an original control frame')
+        items = geometry['observed_elements']
+        for item in items:
+            require(physical_bounds(item['bounds'],viewport) and
+                    ('label_bounds' not in item or physical_bounds(item['label_bounds'],viewport)) and
+                    ('input_xy' not in item or contains(item['bounds'],item['input_xy'])),
+                    'original OAK070–OAK080 measured control lies outside its viewport')
+        observed[key] = geometry
+    actions = package['original_turn_inputs']
+    require([(row['from_native'],row['to_native']) for row in actions] == [(n,n+1) for n in range(1091,1111)],
+            'original OAK070–OAK080 turn inputs omit a year')
+    for action, point in zip(actions,settled):
+        if point['native_turn'] == 1103:
+            frame = observed['MY3203-held-map']
+            elements = frame['observed_elements']
+            frame_sha = frame['viewport_frame_sha256']
+        else:
+            elements = point['settled_hud']
+            frame_sha = point['provenance']['frame_sha256']
+        label, = (element for element in elements if element['id'] == 'turn-complete-label')
+        require(action['viewport_point'] == [890,584] and action['painted_bounds'] == label['bounds'] and
+                physical_bounds(label['bounds'],viewport) and contains(label['bounds'],action['viewport_point']) and
+                action['frame_sha256'] == frame_sha, 'an onward original turn input lacks its measured control')
+
+    research = package['research']
+    chosen = observed['pending-1095-4']['observed_elements'][0]
+    require(chosen['label'] == 'SECRETS OF THE HUMAN BRAIN' and chosen['bounds'] == [343,143,679,651] and
+            chosen['input_xy'] == [511,312] and research['awarded']['id'] == 14 and research['new_target']['id'] == 48 and
+            [(r['native_turn'],r['modal'],r['target'],r['accumulated'],r['owns_award']) for r in research['samples']] ==
+            [(1094,0,14,264,False),(1095,1,-1,275,True),(1095,1,-1,275,True),(1095,0,48,0,True),(1096,0,48,11,True)],
+            'actual Frictionless Surfaces award or original follow-up choice differs')
+
+    asteroid = package['asteroid']
+    samples = asteroid['source_receipts']
+    require([(r['native_turn'],r['modal'],r['world_counts']['actors'],r['world_counts']['cities'],
+              r['oak']['native_slot'],r['oak']['minerals']) for r in samples] ==
+            [(1097,0,2048,40,39,133),(1097,1,2048,40,39,133),
+             (1098,1,1676,37,36,133),(1098,0,1676,37,36,135)] and
+            [r['faction_actor_counts'][:3] for r in samples] == [[1,13,2034],[1,13,2034],[0,13,1663],[0,13,1663]] and
+            all(r['oak']['tile_xy'] == [4,38] and r['oak']['project'] == 72 for r in samples),
+            'actual asteroid boundary city or actor projection differs')
+    require([(r['name'],r['owner_slot'],r['tile_xy']) for r in asteroid['removed_city_records']] ==
+            [('Proletarian Knot',2,[31,1]),('Unification Cavern',2,[35,1]),('The Colony',2,[27,1])] and
+            asteroid['changed_tile_count'] == 789 and
+            asteroid['changed_fields_count'] == {'items':550,'landmarks':34,'climate':374,'contour':18,'occupant_slot':8} and
+            len({tuple(row['tile']) for row in asteroid['contour_changes']}) == len(asteroid['contour_changes']) == 18 and
+            all(map_tile(row['tile']) and row['before'] == 64 and row['after'] != 64 for row in asteroid['contour_changes']),
+            'actual asteroid event sites or terrain projection differs')
+    for key in (asteroid['notice_stage'],asteroid['dust_abates_notice_stage']):
+        control = observed[key]['observed_elements'][0]
+        require(control['label'] == 'OK' and control['bounds'] == [182,422,840,442] and
+                control['input_xy'] == [511,432], 'actual asteroid or dust abatement acknowledgment differs')
+
+    born = package['first_birth']
+    sampled = born['original_frames']
+    require(born['prototype_slots_changed_from_before_through_birth'] == [72] and
+            born['same_process_hold_observed'] and not born['separate_completion_popup_observed'] and
+            [(r['native_turn'],r['modal'],r['oak']['minerals'],len(r['new_design_actors'])) for r in sampled] ==
+            [(1102,0,143,0),(1102,1,143,0),(1103,1,143,0),(1103,1,143,0),
+             (1103,0,1,1),(1103,0,1,1),(1104,0,2,1)] and
+            all(r['oak']['project'] == 72 and r['oak']['waiting'] == [] for r in sampled),
+            'original before, pending, first birth or held native stage differs')
+    initial = sampled[4]['new_design_actors'][0]
+    held = sampled[5]['new_design_actors'][0]
+    require(initial == {'runtime_id':1787,'owner':1,'x':4,'y':38,'prototype_id':72,'prototype_name':'Shard Rover',
+                        'damage':0,'order_code':0,'movement_spent':0,'work':0,'home_base_id':36} and
+            held == initial | {'order_code':2} and sampled[4]['selection'] == {'mode':1,'selected_native_slot':1787} and
+            sampled[5]['selection'] == {'mode':0,'selected_native_slot':-1},
+            'new original Shard Rover selection, home, tile or Hold state differs')
+    hud = observed['MY3203-first-Shard-Rover-selection']
+    require(hud['viewport_frame_sha256'] == sampled[4]['frame_sha256'] and
+            [(item['label'],item['bounds']) for item in hud['observed_elements']] ==
+            [('SHARD ROVER',[36,642,106,651]),('MOVES: 2',[15,698,61,707])], 'birth HUD differs')
+
+    a,b = package['saved_milestones']
+    published = previous['saved_milestones']
+    prior_saves = published[0]['preserved_earlier_saves'] | {item['name']:item['sha256'] for item in published}
+    require((a['name'],a['native_turn'],a['bytes'],b['name'],b['native_turn'],b['bytes']) ==
+            ('OAK070.SAV',1101,317220,'OAK080.SAV',1111,326736) and
+            a['preserved_earlier_saves'] == prior_saves and
+            b['preserved_earlier_saves'] == prior_saves | {a['name']:a['sha256']} and
+            all(save['original_world_equal_before_and_after_save'] and
+                all(digest(save[key]) for key in ('receipt_sha256','native_world_sha256','sha256'))
+                for save in (a,b)), 'original OAK070–OAK080 save chain changes earlier bytes or native world')
+    reload = package['verified_read_only_reload']
+    restored, = reload['reloaded_actor_details']
+    require(reload['ground_fields_match'] == ['native','queues','prototype_registry','world_tiles','entity_locations','active_selection'] and
+            reload['native_raw_match'] and reload['exact_actor_scope'] and reload['safe_read_only_shadow'] and
+            reload['source_sha256'] == b['sha256'] and reload['source_size'] == b['bytes'] and
+            reload['original_save_actions'] == reload['original_turn_advance_actions'] == 0 and
+            reload['saved_actor_details'] == reload['reloaded_actor_details'] == [held | {'runtime_id':1786}] and
+            reload['world_counts'] == settled[-1]['world_counts'] and reload['reloaded_design'] == settled[-1]['design'] and
+            (reload['measured_city']['native_slot'],reload['measured_city']['project'],reload['measured_city']['minerals']) ==
+            (restored['home_base_id'],72,9), 'genuine read-only OAK080 Load differs')

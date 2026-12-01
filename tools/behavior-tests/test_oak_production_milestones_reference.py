@@ -10,7 +10,7 @@ from compare import read_json
 from original import EXECUTABLE_SHA256
 from original_locations import campaign_locations
 from protocol import ProtocolError
-from state_trace.oak_production_milestones_contract import validate, validate_onward, validate_sixty
+from state_trace.oak_production_milestones_contract import validate, validate_eighty, validate_onward, validate_sixty
 
 
 FILE = (Path(__file__).with_name('state_trace') / 'original-campaign-observations' /
@@ -159,6 +159,43 @@ class OriginalOakSixtyTests(unittest.TestCase):
         changed=deepcopy(self.package)
         changed['rival_project']['samples'][1]['city']['tile_xy']=[4,38]
         self.assertRaises(ProtocolError,validate_sixty,changed,self.previous)
+
+
+class OriginalOakBirthTests(unittest.TestCase):
+    def setUp(self):
+        prior = FILE.with_name('gaian-oak-original-production-turn-060.json')
+        self.previous = read_json(prior)
+        self.predecessor_digest = sha256(prior.read_bytes()).hexdigest()
+        self.path = FILE.with_name('gaian-oak-original-production-turn-080.json')
+        self.package = read_json(self.path)
+
+    def test_exact_native_birth_save_and_read_only_original_load(self):
+        self.assertEqual(self.package['provenance']['prior_batch_observation_sha256'], self.predecessor_digest)
+        validate_eighty(self.package, self.previous)
+
+    def test_original_spatial_index_finds_birth_hud_and_actor(self):
+        with TemporaryDirectory() as scratch:
+            directory = Path(scratch)
+            path = directory/'state_trace/original-campaign-observations'/self.path.name
+            path.parent.mkdir(parents=True)
+            copyfile(self.path,path)
+            records = list(campaign_locations(directory,('rectangle','point')))
+        self.assertTrue(any(row['checkpoint']=='MY3203' and row.get('point')==[4,38] and
+                            row.get('actor',{}).get('prototype_name')=='Shard Rover' and
+                            row.get('actor',{}).get('native_slot')==1787 for row in records))
+        self.assertTrue(any(row['checkpoint']=='MY3203-first-Shard-Rover-selection' and
+                            row.get('bounds')==[36,642,106,651] and row.get('viewport_size')==[1024,768]
+                            for row in records))
+        self.assertTrue(any(row['checkpoint']=='pending-1098-2' and row.get('bounds')==[182,422,840,442]
+                            for row in records))
+
+    def test_rejects_rewritten_home_or_lost_asteroid_site(self):
+        changed=deepcopy(self.package)
+        changed['verified_read_only_reload']['reloaded_actor_details'][0]['home_base_id']=39
+        self.assertRaises(ProtocolError,validate_eighty,changed,self.previous)
+        changed=deepcopy(self.package)
+        changed['asteroid']['removed_city_records'].pop()
+        self.assertRaises(ProtocolError,validate_eighty,changed,self.previous)
 
 
 if __name__=='__main__':
