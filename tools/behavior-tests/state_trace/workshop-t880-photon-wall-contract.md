@@ -38,14 +38,14 @@ after returning to the map.
 The initial city page also paints Sky Hydroponics Lab (native ID 65) and
 Orbital Power Transmitter (native ID 67). Both quote 95 turns. Children
 of Earth has installed facility 29, Aerospace Complex, in these samples.
-These are observations of the current original catalogue and installed
-facilities under the sealed source, with no causal inference or orbital
-production selection in this case.
+The archive preserves those two original offer cards and their measured
+positions at the initial catalogue checkpoint.
 
 The trace retains all seven native faction, unit and city samples,
 prototype registry and queues. Painted and native rectangles use the
 original 1024×768 viewport with a top-left origin and exclusive right and
-bottom edges. Native tile points and map projections use distinct spaces.
+bottom edges. The twelve original mouse clicks retain their coordinates
+and source stages. Native tile points and projections retain their source spaces.
 Private saves, frames and original receipts stay outside the repository.
 
 ## Re-record

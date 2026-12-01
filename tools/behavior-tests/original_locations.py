@@ -153,6 +153,7 @@ TRACE_CLICK_CONTRACTS = {
     'reference.workshop_t820_spaceflight_catalogues.v1',
     'reference.workshop_t850_silksteel_armor.v1',
     'reference.workshop_t850_silksteel_production.v1',
+    'reference.workshop_t880_photon_wall.v1',
     'game.children_of_earth_aerospace_replay.v1',
     'game.ai_late_recycling_tanks.v1',
     'game.ai_late_hab_complex.v1',
