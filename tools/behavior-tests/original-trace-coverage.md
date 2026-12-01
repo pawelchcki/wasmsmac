@@ -5086,6 +5086,28 @@ The original world and camera remain at the measured locations, including all
 [Original Classic message actions](ui/classic-compact-message-actions-pilot.md) ·
 [Original observations](ui/observations/smac-gog-classic-compact-message-actions.json)
 
+The original Compact Classic Zoom to Message action adds three checkpoints
+and rechecks four message-prefix stages. It opens Bunker 118, then its actual
+OK returns to the map with the same two build lines. M displays the original
+announcement again. The native camera target, actors and terrain agree.
+[Original Classic Zoom to Message](ui/classic-compact-zoom-to-message-pilot.md) ·
+[Original observations](ui/observations/smac-gog-classic-compact-zoom-to-message.json)
+
+The original Hive design replay adds ten checkpoints. From the verified
+turn-20 save, the Hive acquires Industrial Base, registers Synthmetal
+Sentinels as slot 128 and selects it for production. The unit first appears
+at The Hive, `(1,3)`, in MY2124. The replay retains all factions' original
+positions, and documents differences from the uninterrupted campaign.
+[Original Hive researched design](state_trace/ai-hive-researched-design-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-researched-design.json)
+
+The original Weather Paradigm load replay adds seven checkpoints. The
+original near-breakthrough report precedes the observed installed location
+at Peacekeeper U.N. Headquarters. Merchant Exchange becomes the next
+project on the same pending clock, with the Weather Paradigm still present.
+[Original Secret Project replay](state_trace/ai-project-chain-replay-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-project-chain-replay.json)
+
 ## Consecutive original campaign
 
 The recorded original Alien Crossfire campaign covers 71 settled mission
@@ -5187,6 +5209,14 @@ original notices have separate viewport provenance, and the native project
 index changes to the Peacekeeper capital only at actual completion.
 [Original Weather Paradigm campaign](state_trace/weather-paradigm-original-campaign.md) ·
 [Original observations](state_trace/weather-paradigm-campaign-observations/citizen-gaian-weather-paradigm.json)
+
+The original Sunspot episode records 15 campaign stages, including disruption
+and restoration notices, attempts on Lal's measured Commlink row and the
+full later exchange. The actual row opens no session in the first interval
+and opens a session after the restoration notice. The later choices record
+the bilateral status change after declining Lal's request for help.
+[Original Sunspot and Commlink episode](state_trace/sunspot-original-campaign.md) ·
+[Original observations](state_trace/sunspot-campaign-observations/citizen-gaian-sunspot-commlink.json)
 
 ## Other gameplay and presentation domains
 

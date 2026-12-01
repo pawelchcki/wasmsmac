@@ -1,8 +1,10 @@
+from collections import Counter
 import copy
 from pathlib import Path
 import unittest
 
 from state_trace import sunspot_campaign_record as record
+from state_trace.original_route_locations import sunspot_campaign_locations
 
 
 OBSERVATION = (Path(__file__).parent / 'state_trace' / 'sunspot-campaign-observations'
@@ -89,6 +91,21 @@ class SunspotCampaignRecordTest(unittest.TestCase):
     def test_save_provenance(self):
         self.observation['source_saves'][0]['sha256'] = 'a' * 64
         self.reject('Sunspot Save Games differ')
+
+
+class SunspotCampaignLocationTest(unittest.TestCase):
+    def test_notice_geometry_and_same_original_contact_row(self):
+        rows = list(sunspot_campaign_locations(Path(__file__).parent, ('rectangle', 'point')))
+        self.assertEqual(Counter(row['kind'] for row in rows), {'point': 1083, 'rectangle': 36})
+        self.assertEqual(len({(r['checkpoint_pointer'], r['pointer']) for r in rows}), 1119)
+        notices = [r for r in rows if r['label'] == 'OK' and r['checkpoint'].endswith('-notice')]
+        self.assertEqual([(r['checkpoint'], r['bounds'], r['viewport_size']) for r in notices],
+                         [('disruption-notice', [182, 422, 840, 442], [1024, 768]),
+                          ('restoration-notice', [182, 422, 840, 442], [1024, 768])])
+        lal = [r for r in rows if r['label'] == '5. LAL' and r['checkpoint'] in ('affected-first-hail', 'restored-list')]
+        self.assertEqual([(r['checkpoint'], r['bounds']) for r in lal],
+                         [('affected-first-hail', [897, 441, 980, 448]), ('restored-list', [897, 441, 980, 448])])
+        self.assertNotEqual(lal[0]['viewport_sha256'], lal[1]['viewport_sha256'])
 
 
 if __name__ == '__main__':

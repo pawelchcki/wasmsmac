@@ -12,6 +12,7 @@ PROBE_SOURCE = Path('state_trace/workshop-probe-campaign-observations/citizen-ga
 EXPANSION_SOURCE = Path('state_trace/rival-expansion-campaign-observations/citizen-gaian-rival-cities.json')
 ELIMINATION_SOURCE = Path('state_trace/university-elimination-campaign-observations/citizen-gaian-university-elimination.json')
 WEATHER_SOURCE = Path('state_trace/weather-paradigm-campaign-observations/citizen-gaian-weather-paradigm.json')
+SUNSPOT_SOURCE = Path('state_trace/sunspot-campaign-observations/citizen-gaian-sunspot-commlink.json')
 TRADE_CHECKPOINT = 'barter-confirmed-and-treaty-offered'
 
 
@@ -139,3 +140,12 @@ def weather_paradigm_campaign_locations(directory, kinds=('rectangle',)):
             if readback := row['weather_readback']:
                 entry['project_location_slot'] = readback['actual_slot']
             yield entry
+
+
+def sunspot_campaign_locations(directory, kinds=('rectangle',)):
+    source = directory / SUNSPOT_SOURCE
+    if not source.is_file():
+        return
+    document = route_document(source, 'provenance')
+    for index, stage in enumerate(document['route']):
+        yield from stage_locations(SUNSPOT_SOURCE, document, ('route', index), stage, kinds)
