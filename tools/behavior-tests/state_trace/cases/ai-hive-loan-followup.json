@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-original-hive-loan-followup-accept",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "original-hive-energy-loan-after-treaty",
+          "profile": "ai-hive-loan-followup-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "contact_words": [
+            8,
+            8
+          ],
+          "hive_treasury_fixture": {
+            "owner": "player:2",
+            "before": 10,
+            "after": 250
+          },
+          "requested_outcome": "accept-loan"
+        },
+        "actions": [
+          {
+            "id": "initial-known-contact",
+            "kind": "stage-known-hive-contact"
+          },
+          {
+            "id": "treaty-further-business",
+            "kind": "replay-original-treaty-acceptance"
+          },
+          {
+            "id": "loan-funds-readback",
+            "kind": "declare-and-verify-hive-treasury"
+          },
+          {
+            "id": "proposal-selected",
+            "kind": "select-make-proposal"
+          },
+          {
+            "id": "proposal-menu",
+            "kind": "open-proposal-menu"
+          },
+          {
+            "id": "urgent-energy-selected",
+            "kind": "select-urgent-need-for-energy"
+          },
+          {
+            "id": "counteroffer-open",
+            "kind": "ask-for-energy"
+          },
+          {
+            "id": "loan-terms-selected",
+            "kind": "select-loan-terms"
+          },
+          {
+            "id": "loan-offered",
+            "kind": "request-loan"
+          },
+          {
+            "id": "decision-selected",
+            "kind": "select-acceptance"
+          },
+          {
+            "id": "further-business",
+            "kind": "confirm-original-loan-decision"
+          },
+          {
+            "id": "returned-to-map",
+            "kind": "end-original-call"
+          },
+          {
+            "id": "settled-year-2102",
+            "kind": "hold-human-and-end-turn"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "loan-offered",
+            "after_action": "loan-offered"
+          },
+          {
+            "id": "decision-selected",
+            "after_action": "decision-selected"
+          },
+          {
+            "id": "further-business",
+            "after_action": "further-business"
+          },
+          {
+            "id": "returned-to-map",
+            "after_action": "returned-to-map"
+          },
+          {
+            "id": "settled-year-2102",
+            "after_action": "settled-year-2102"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gaian-original-hive-loan-followup-refuse",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "original-hive-energy-loan-after-treaty",
+          "profile": "ai-hive-loan-followup-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "contact_words": [
+            8,
+            8
+          ],
+          "hive_treasury_fixture": {
+            "owner": "player:2",
+            "before": 10,
+            "after": 250
+          },
+          "requested_outcome": "refuse-loan"
+        },
+        "actions": [
+          {
+            "id": "initial-known-contact",
+            "kind": "stage-known-hive-contact"
+          },
+          {
+            "id": "treaty-further-business",
+            "kind": "replay-original-treaty-acceptance"
+          },
+          {
+            "id": "loan-funds-readback",
+            "kind": "declare-and-verify-hive-treasury"
+          },
+          {
+            "id": "proposal-selected",
+            "kind": "select-make-proposal"
+          },
+          {
+            "id": "proposal-menu",
+            "kind": "open-proposal-menu"
+          },
+          {
+            "id": "urgent-energy-selected",
+            "kind": "select-urgent-need-for-energy"
+          },
+          {
+            "id": "counteroffer-open",
+            "kind": "ask-for-energy"
+          },
+          {
+            "id": "loan-terms-selected",
+            "kind": "select-loan-terms"
+          },
+          {
+            "id": "loan-offered",
+            "kind": "request-loan"
+          },
+          {
+            "id": "decision-selected",
+            "kind": "keep-refusal-selected"
+          },
+          {
+            "id": "further-business",
+            "kind": "confirm-original-loan-decision"
+          },
+          {
+            "id": "returned-to-map",
+            "kind": "end-original-call"
+          },
+          {
+            "id": "settled-year-2102",
+            "kind": "hold-human-and-end-turn"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "loan-offered",
+            "after_action": "loan-offered"
+          },
+          {
+            "id": "decision-selected",
+            "after_action": "decision-selected"
+          },
+          {
+            "id": "further-business",
+            "after_action": "further-business"
+          },
+          {
+            "id": "returned-to-map",
+            "after_action": "returned-to-map"
+          },
+          {
+            "id": "settled-year-2102",
+            "after_action": "settled-year-2102"
+          }
+        ]
+      }
+    }
+  ]
+}
