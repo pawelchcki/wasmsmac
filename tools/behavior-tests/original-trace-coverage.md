@@ -6048,6 +6048,14 @@ while the original farm and retained work persist. The trace keeps all
 eight original click locations and their measured controls.
 [Fresh Military Command Nexus cancellation](state_trace/workshop-t950-terraform-cancel-contract.md)
 
+Two fresh Turn 950 originals reopen Soil Enricher after cancellation.
+The original quote drops from four turns to three. Reissuing at the
+same tile advances stored work from four to eight. Two ordinary turns
+complete the improvement. The full recorded native worlds match the
+three corresponding uninterrupted checkpoints, and all eight new
+physical inputs have measured same-stage controls.
+[Fresh Soil Enricher restart](state_trace/workshop-t950-terraform-restart-contract.md)
+
 Two fresh Turn 970 originals reach the Probability Mechanics award,
 then select the original Planetary Economics card. Native target 61
 starts with five labs and reaches 14 after one ordinary turn. The
