@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-transcend-police-state-upheaval-declined",
+      "algorithm": "ui.crossfire_paid_upheaval.v1",
+      "input": {
+        "difficulty": "Transcend",
+        "reference_rng_seed": 1,
+        "profile": "doctrine-loyalty",
+        "pay": false,
+        "checkpoints": ["initial-map", "opened", "police-draft", "quote-default", "declined-draft", "cancelled-map", "held", "new-year", "reopened"]
+      }
+    },
+    {
+      "id": "gaian-transcend-police-state-upheaval-paid",
+      "algorithm": "ui.crossfire_paid_upheaval.v1",
+      "input": {
+        "difficulty": "Transcend",
+        "reference_rng_seed": 1,
+        "profile": "doctrine-loyalty",
+        "pay": true,
+        "checkpoints": ["initial-map", "opened", "police-draft", "quote-default", "quote-pay-selected", "paid-map", "held", "new-year", "reopened"]
+      }
+    }
+  ]
+}
