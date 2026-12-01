@@ -75,6 +75,39 @@ class OriginalCampaignEventTests(unittest.TestCase):
         self.assertEqual(row["after"]["pointer"], "/state/native/units/0")
         self.assertNotIn("cause", row)
 
+    def test_research_progress_query_includes_ai_with_exact_original_counters(self):
+        fixture = grid_fixtures.OriginalCampaignGridTests("test_full_scope_summary_and_staggered_filter")
+        self.addCleanup(fixture.doCleanups)
+        fixture.setUp()
+        first, second = fixture.turn(1), fixture.turn(2)
+        for payload in (first, second):
+            for player in payload["state"]["native"]["players"]:
+                player.update(alive=True, research_accumulated=50)
+        second["state"]["native"]["players"][0]["research_accumulated"] = 56
+        second["state"]["native"]["players"][1].update(research_accumulated=0, research_target=63)
+        second["research_changes"]["2"]["target_after"] = 63
+        for payload in (first, second):
+            fixture.write(f"my{payload['year']}.private.json", payload)
+
+        _, standard = events.lookup(fixture.root, checkpoint=2102)
+        self.assertEqual([row["event"] for row in standard], ["faction-research-target-changed"])
+        output = StringIO()
+        with redirect_stdout(output):
+            self.assertEqual(events.main(["--root", str(fixture.root), "--checkpoint", "MY2102",
+                                          "--event", events.RESEARCH_PROGRESS_EVENT]), 0)
+        human, ai = map(json.loads, output.getvalue().splitlines())
+        self.assertEqual((human["owner_slot"], human["is_human"], human["after"]["value"]), (1, True, 56))
+        self.assertEqual((ai["owner_slot"], ai["is_human"], ai["target_before"], ai["target_after"]), (2, False, 0, 63))
+        self.assertEqual(ai["before"], {
+            "source": "campaign/my2101.private.json", "pointer": "/state/native/players/1/research_accumulated",
+            "value": 50,
+        })
+        self.assertEqual(ai["after"], {
+            "source": "campaign/my2102.private.json", "pointer": "/state/native/players/1/research_accumulated",
+            "value": 0,
+        })
+        self.assertNotIn("cause", ai)
+
     def test_design_change_keeps_independent_source_rows_and_changed_fields(self):
         before, after = entry(2101), entry(2102)
         old = design(272)

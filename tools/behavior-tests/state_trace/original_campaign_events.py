@@ -4,6 +4,7 @@ From tools/behavior-tests:
   python3 -B -m state_trace.original_campaign_events --root /owner/capture --checkpoint MY2445
   python3 -B -m state_trace.original_campaign_events --root /owner/capture --through MY2461 --summary
   python3 -B -m state_trace.original_campaign_events --root /owner/capture --event raw-design-slot-change
+  python3 -B -m state_trace.original_campaign_events --root /owner/capture --event faction-research-progress-changed
 
 MY2101 supplies the baseline. Events report what differs at settlement.
 They do not assign an action, cause, or individual identity to a native slot.
@@ -22,10 +23,11 @@ from state_trace.original_campaign_verify import read
 
 ACTOR_EVENT = "raw-actor-slot-change"
 DESIGN_EVENT = "raw-design-slot-change"
+RESEARCH_PROGRESS_EVENT = "faction-research-progress-changed"
 EVENTS = (
     "city-first-seen", "city-reappeared", "city-absent", "city-owner-changed",
     "city-project-changed", "city-waiting-changed", "faction-research-ownership-changed",
-    "faction-research-target-changed", "faction-alive-changed", ACTOR_EVENT, DESIGN_EVENT,
+    "faction-research-target-changed", "faction-alive-changed", ACTOR_EVENT, DESIGN_EVENT, RESEARCH_PROGRESS_EVENT,
 )
 BASES = ("state", "native", "bases")
 UNITS = ("state", "native", "units")
@@ -122,7 +124,7 @@ def design_changes(old, new, sources, year):
                     status_changed_fields=[field for field in fields if field in DESIGN_STATUS_FIELDS])
 
 
-def changes(before, after, sources, seen, actor_slots=False, design_slots=False):
+def changes(before, after, sources, seen, actor_slots=False, design_slots=False, *, research_progress=False):
     """Compare two settled entries without assigning causes or actor identity."""
     year = after["year"]
     require(before["year"] + 1 == year, "Settled event endpoints must be consecutive")
@@ -146,13 +148,16 @@ def changes(before, after, sources, seen, actor_slots=False, design_slots=False)
     old_factions, new_factions = (indexed(native["players"], lambda row: row["id"])
                                   for native in (old_native, new_native))
     require(old_factions.keys() == new_factions.keys(), "Original faction slots differ between receipts")
+    faction_fields = [
+        ("owned_tech_ids", "faction-research-ownership-changed"),
+        ("research_target", "faction-research-target-changed"),
+        ("alive", "faction-alive-changed"),
+    ]
+    if research_progress:
+        faction_fields.append(("research_accumulated", RESEARCH_PROGRESS_EVENT))
     for owner in sorted(old_factions):
         prior, current = old_factions[owner], new_factions[owner]
-        for field, event_kind in (
-            ("owned_tech_ids", "faction-research-ownership-changed"),
-            ("research_target", "faction-research-target-changed"),
-            ("alive", "faction-alive-changed"),
-        ):
+        for field, event_kind in faction_fields:
             left, right = prior[1][field], current[1][field]
             extra = {}
             if field == "owned_tech_ids":
@@ -162,6 +167,12 @@ def changes(before, after, sources, seen, actor_slots=False, design_slots=False)
                 extra = {"added_technology_ids": added, "removed_technology_ids": removed}
             elif left == right:
                 continue
+            if event_kind == RESEARCH_PROGRESS_EVENT:
+                extra = {
+                    "is_human": current[1]["is_human"],
+                    "target_before": prior[1]["research_target"],
+                    "target_after": current[1]["research_target"],
+                }
             yield event(event_kind, year, field_snapshot(sources[0], PLAYERS, prior, field),
                         field_snapshot(sources[1], PLAYERS, current, field), owner_slot=owner, **extra)
 
@@ -185,6 +196,7 @@ def lookup(root, through=None, checkpoint=None, event_types=(), actor_slots=Fals
     scope = verify_scope(root, checkpoint if checkpoint is not None else through)
     actor_slots = actor_slots or ACTOR_EVENT in event_types
     design_slots = design_slots or DESIGN_EVENT in event_types
+    research_progress = RESEARCH_PROGRESS_EVENT in event_types
     prior, prior_source = None, None
     seen = set()
     rows = []
@@ -199,7 +211,8 @@ def lookup(root, through=None, checkpoint=None, event_types=(), actor_slots=Fals
         if design_slots:
             design_registry(current["state"], source)
         if prior is not None and (checkpoint is None or year == checkpoint):
-            for row in changes(prior, current, (prior_source, source), seen, actor_slots, design_slots):
+            for row in changes(prior, current, (prior_source, source), seen, actor_slots, design_slots,
+                               research_progress=research_progress):
                 if not event_types or row["event"] in event_types:
                     rows.append(row)
         seen.update((row["x"], row["y"]) for row in current["state"]["native"]["bases"])

@@ -124,8 +124,15 @@ MY2932 Hive slot 148 reads ECM Stasis Sentinels with armor 8 and reactor 4.
 The previous settled record reads ECM Photon Garrison with armor 4 and
 reactor 2. Both rows link to their native source fields.
 
+The research progress event reports changes to each faction's original
+accumulated labs, with the research target at each settlement and the
+native human-player flag. A lower value is the observed counter after
+settlement. Research target and technology ownership changes are available
+as separate event filters.
+
 ```sh
 PYTHONPATH=tools/behavior-tests python3 -m state_trace.original_campaign_events --root /owner/capture --checkpoint MY2445 --event city-owner-changed
 PYTHONPATH=tools/behavior-tests python3 -m state_trace.original_campaign_events --root /owner/capture --through MY2461 --summary
 PYTHONPATH=tools/behavior-tests python3 -m state_trace.original_campaign_events --root /owner/capture --through MY2981 --event raw-design-slot-change
+PYTHONPATH=tools/behavior-tests python3 -m state_trace.original_campaign_events --root /owner/capture --event faction-research-progress-changed
 ```
