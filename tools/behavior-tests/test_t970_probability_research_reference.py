@@ -112,5 +112,30 @@ class Trace970ProbabilityResearchTests(unittest.TestCase):
             contract.validate(output, self.fixture)
 
 
+    def test_index_resolves_each_original_control_and_four_research_titles(self):
+        with TemporaryDirectory() as scratch:
+            directory = Path(scratch)
+            path = directory / 'state_trace/observations' / OBSERVATION.name
+            path.parent.mkdir(parents=True)
+            path.symlink_to(OBSERVATION)
+            rows = list(locations(directory, ('rectangle', 'point')))
+        clicked = [row for row in rows if row['pointer'].endswith('/pointer_input/click_viewport_point')]
+        expected = [(point['id'], point['pointer_input']['control'], point['pointer_input']['click_viewport_point'])
+                    for point in self.output['trace'] if 'pointer_input' in point]
+        self.assertEqual(len(expected), 27)
+        self.assertEqual([(row['checkpoint'], row['control_id'], row['point']) for row in clicked], expected)
+        by_pointer = {row['pointer']: row for row in rows}
+        for entry in clicked:
+            choice = self.points[entry['checkpoint']]
+            control = contract.elements(choice)[entry['control_id']]
+            source = by_pointer[entry['control_pointer']]
+            self.assertEqual((source['checkpoint'], source['bounds']), (entry['checkpoint'], control['bounds']))
+        cards = contract.elements(self.points['research-chooser'])
+        self.assertEqual([cards[f'card-0-{i}-label']['label'].upper() for i in range(4)],
+                         ['NANOMETALLURGY', 'PLANETARY ECONOMICS', 'UNIFIED FIELD THEORY', 'FIELD MODULATION'])
+        (choice,) = [row for row in clicked if row['checkpoint'] == 'research-chooser']
+        self.assertEqual((choice['control_id'], choice['point']), ('card-0-1', [391, 312]))
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -6033,6 +6033,13 @@ all 15 actual controls and both native and viewport coordinates for
 each of those 18 cells.
 [Fresh Condenser construction and climate](state_trace/workshop-t950-condenser-contract.md)
 
+Two fresh Turn 970 originals reach the Probability Mechanics award,
+then select the original Planetary Economics card. Native target 61
+starts with five labs and reaches 14 after one ordinary turn. The
+trace preserves 28 checkpoints, 27 measured inputs, all four original
+research choices, and both HQ locations throughout the recorded route.
+[Fresh Probability Mechanics and Planetary Economics](state_trace/t970-probability-research-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
