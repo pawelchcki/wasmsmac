@@ -100,6 +100,13 @@ class Trace940LabsAllocationTests(unittest.TestCase):
                             for row in index))
         self.assertTrue(any(row['checkpoint'] == 'MY3042' and row.get('point') == [4, 38] and
                             row['space'] == 'original-map-tile' for row in index))
+        clicks = [row for row in index if row['pointer'].endswith('/pointer_input/click_viewport_point')]
+        self.assertEqual(len(clicks), 29)
+        self.assertEqual({row['checkpoint']: row['point'] for row in clicks}, {
+            stage['id']: stage['pointer_input']['click_viewport_point']
+            for stage in self.points.values() if 'pointer_input' in stage
+        })
+        self.assertEqual({row['space'] for row in clicks}, {'viewport-pixels-top-left'})
 
     def test_changed_native_rate_or_painted_accumulation_fails(self):
         for phase, change in (

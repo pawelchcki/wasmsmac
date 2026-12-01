@@ -5907,6 +5907,15 @@ same raw intake. The readings persist at MY3043. The trace keeps both
 original Hive mining notices and 18 original click locations.
 [Fresh Robotic Assembly Plant purchase and effect](state_trace/t940-oak-robotic-assembly-contract.md)
 
+Two fresh Turn 940 originals record the original Social Engineering
+allocation draft, Cancel, and OK. Opening the panel changes two
+specialist assignments at Resplendent Oak before either arrow click.
+Those assignments persist across Cancel. In that city state, the
+original Laboratory Summary reads eight labs per turn at 50 percent
+Labs and nine at 60 percent. An ordinary turn advances native research
+from 144 to 153 on the same target. The trace preserves 29 real clicks.
+[Fresh research allocation](state_trace/t940-labs-allocation-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
