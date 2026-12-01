@@ -1,8 +1,10 @@
+from collections import Counter
 import copy
 from pathlib import Path
 import unittest
 
 from state_trace import university_elimination_campaign_record as record
+from state_trace.original_route_locations import university_elimination_campaign_locations
 
 
 OBSERVATION = (Path(__file__).parent / 'state_trace' / 'university-elimination-campaign-observations'
@@ -83,6 +85,19 @@ class UniversityEliminationCampaignRecordTest(unittest.TestCase):
     def test_actual_save_provenance(self):
         self.observation['terminal_save']['sha256'] = 'a' * 64
         self.reject('Save Game provenance')
+
+
+class UniversityEliminationLocationTest(unittest.TestCase):
+    def test_notice_geometry_and_owning_city_location_across_observed_phases(self):
+        rows = list(university_elimination_campaign_locations(Path(__file__).parent, ('rectangle', 'point')))
+        self.assertEqual(Counter(row['kind'] for row in rows), {'point': 204, 'rectangle': 8})
+        self.assertEqual(len({(r['checkpoint_pointer'], r['pointer']) for r in rows}), 212)
+        notice, = [r for r in rows if r['checkpoint'] == 'security-chief' and r['label'] == 'OK']
+        self.assertEqual((notice['pointer'], notice['bounds'], notice['viewport_size']),
+                         ('/route/1/paint/3/bounds', [182, 422, 840, 442], [1024, 768]))
+        city = [r for r in rows if r.get('point') == [17, 1] and r.get('actor', {}).get('kind') == 'base']
+        self.assertEqual([(r['checkpoint'], r['actor']['owner_slot']) for r in city],
+                         [('before-turn', 3), ('security-chief', 5), ('settled-after-ok', 5)])
 
 
 if __name__ == '__main__':

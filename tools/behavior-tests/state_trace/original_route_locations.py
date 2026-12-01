@@ -10,6 +10,7 @@ from ui.spatial import VIEWPORT_SPACE
 LAL_SOURCE = Path('state_trace/lal-barter-campaign-observations/citizen-gaian-lal-barter.json')
 PROBE_SOURCE = Path('state_trace/workshop-probe-campaign-observations/citizen-gaian-workshop-probe.json')
 EXPANSION_SOURCE = Path('state_trace/rival-expansion-campaign-observations/citizen-gaian-rival-cities.json')
+ELIMINATION_SOURCE = Path('state_trace/university-elimination-campaign-observations/citizen-gaian-university-elimination.json')
 TRADE_CHECKPOINT = 'barter-confirmed-and-treaty-offered'
 
 
@@ -70,6 +71,16 @@ def workshop_probe_campaign_locations(directory, kinds=('rectangle',)):
         yield from stage_locations(PROBE_SOURCE, document, ('route', index), stage, kinds)
 
 
+def stage_tile_locations(source, path, stage, field, columns):
+    metadata = stage_metadata(source, path, stage)
+    x_index, y_index = columns['x'], columns['y']
+    for index, tile in enumerate(stage[field]):
+        x, y = tile[x_index], tile[y_index]
+        yield dict(metadata, pointer=pointer((*path, field, index)), kind='point', space=MAP_TILE,
+                   label=f'Tile ({x},{y})', fields=[x_index, y_index], point=[x, y],
+                   visibility_mask=tile[columns['visibility_mask']], territory_owner_slot=tile[columns['territory_owner_slot']])
+
+
 def rival_expansion_campaign_locations(directory, kinds=('rectangle',)):
     source = directory / EXPANSION_SOURCE
     if not source.is_file():
@@ -81,12 +92,7 @@ def rival_expansion_campaign_locations(directory, kinds=('rectangle',)):
         path = ('timeline', index)
         yield from stage_locations(EXPANSION_SOURCE, document, path, stage, kinds)
         if 'point' in kinds:
-            metadata = stage_metadata(EXPANSION_SOURCE, path, stage)
-            for i, tile in enumerate(row['site_tiles']):
-                x, y = tile[columns['x']], tile[columns['y']]
-                yield dict(metadata, pointer=pointer((*path, 'site_tiles', i)), kind='point', space=MAP_TILE,
-                           label=f'Tile ({x},{y})', fields=[columns['x'], columns['y']], point=[x, y],
-                           visibility_mask=tile[columns['visibility_mask']], territory_owner_slot=tile[columns['territory_owner_slot']])
+            yield from stage_tile_locations(EXPANSION_SOURCE, path, stage, 'site_tiles', columns)
     if 'point' in kinds:
         names = document['later_names']
         path = ('later_names',)
@@ -97,3 +103,16 @@ def rival_expansion_campaign_locations(directory, kinds=('rectangle',)):
                        label=row['original_name'], point=row['tile'], actor={
                            'kind': 'base', 'owner_slot': row['owner'], 'native_slot': row['native_slot'],
                        })
+
+
+def university_elimination_campaign_locations(directory, kinds=('rectangle',)):
+    source = directory / ELIMINATION_SOURCE
+    if not source.is_file():
+        return
+    document = route_document(source, 'provenance')
+    columns = {key: index for index, key in enumerate(document['terrain_columns'])}
+    for index, stage in enumerate(document['route']):
+        path = ('route', index)
+        yield from stage_locations(ELIMINATION_SOURCE, document, path, stage, kinds)
+        if 'point' in kinds:
+            yield from stage_tile_locations(ELIMINATION_SOURCE, path, stage, 'terrain', columns)

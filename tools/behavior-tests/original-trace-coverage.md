@@ -5049,6 +5049,15 @@ runs vary in neutral unit count and retain the same target city sequence.
 [Original Believer fresh reload](state_trace/ai-believer-reload-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-believer-reload-oscillation.json)
 
+Two original Fusion Production Chief routes add 86 checkpoints at two
+cities. Both Yes and Yes to ALL redirect all three observed Synthmetal
+references and open the next separate Gatling offer. Declining Gatling
+restores its original availability and preserves the fielded Fission unit,
+mineral stocks and faction treasuries. Both routes reach the genuine Fusion
+breakthrough with the same native state and measured selection.
+[Original two-city Fusion replies](state_trace/design-workshop-fusion-all.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-fusion-all.json)
+
 ## Consecutive original campaign
 
 The recorded original Alien Crossfire campaign covers 71 settled mission
@@ -5132,6 +5141,15 @@ this same campaign and keeps the full source receipts local.
 [Original rival city settlements and transfers](state_trace/rival-expansion-original-campaign.md) ·
 [Original observations](state_trace/rival-expansion-campaign-observations/citizen-gaian-rival-cities.json) ·
 [Full private grid locations](state_trace/original-campaign-longitudinal.md#looking-up-locations)
+
+The original MY2460–2461 Security Chief notice records the Spartan
+elimination of the University. The last University city at `(17,1)`
+changes owner and the two remaining University actors disappear before the
+pending turn’s acknowledgment. All seven original faction slots remain.
+The catalogue includes before, pending and settled actor and tile positions,
+and the measured original notice and OK control.
+[Original University elimination](state_trace/university-elimination-original-campaign.md) ·
+[Original observations](state_trace/university-elimination-campaign-observations/citizen-gaian-university-elimination.json)
 
 ## Other gameplay and presentation domains
 
