@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "name": "Private original Classic compact Globe and Map Display toolbar clicks",
+  "cases": [
+    {
+      "id": "classic-conquer-map-toolbar-pilot-800",
+      "algorithm": "ui.classic_compact_map_toolbar_pilot.v3",
+      "input": {
+        "viewport": [800, 600],
+        "source_case": "classic-conquer-rover-fresh-save-resume",
+        "source_checkpoints": 5,
+        "controls": ["globe", "map-display"]
+      }
+    }
+  ]
+}

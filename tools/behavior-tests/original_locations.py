@@ -437,6 +437,31 @@ def compact_minimap_geometry(output, kinds):
                                checkpoint, VIEWPORT_SPACE, point)
 
 
+def compact_toolbar_geometry(output, kinds, geometry):
+    for kind, path, label, checkpoint, space, bounds in geometry:
+        if len(path) >= 3 and path[0] == 'branches':
+            checkpoint = f"{path[1]}-{path[2].replace('_', '-')}"
+        yield kind, path, label, checkpoint, space, bounds
+    for control, branch in output['branches'].items():
+        path = ('branches', control)
+        if 'point' in kinds:
+            yield ('point', (*path, 'input', 'point'), control, f'{control}-input',
+                   VIEWPORT_SPACE, branch['input']['point'])
+        if 'rectangle' in kinds:
+            for phase, paint_path, paint in (
+                ('opening', (*path, 'opening'), branch['opening']),
+                ('after-click', (*path, 'after_click', 'paint'), branch['after_click']['paint']),
+            ):
+                for icon, bounds in paint['toolbar_glyph_bounds'].items():
+                    if bounds is not None:
+                        yield ('rectangle', (*paint_path, 'toolbar_glyph_bounds', icon), icon,
+                               f'{control}-{phase}', VIEWPORT_SPACE, bounds)
+                for area, bounds in paint.get('changed_pixel_bounds', {}).items():
+                    if bounds is not None:
+                        yield ('rectangle', (*paint_path, 'changed_pixel_bounds', area), f'{area} paint changed',
+                               f'{control}-{phase}', VIEWPORT_SPACE, bounds)
+
+
 def locations(directory, kinds=('rectangle',)):
     for domain in ('ui', 'state_trace'):
         for source in sorted((directory / domain / 'observations').glob('smac*.json')):
@@ -462,6 +487,8 @@ def locations(directory, kinds=('rectangle',)):
                     geometry = chain(geometry, hits)
                 if contract == 'ui.classic_compact_minimap_seam_pilot.v1':
                     geometry = chain(geometry, compact_minimap_geometry(output, kinds))
+                if contract == 'ui.classic_compact_map_toolbar_pilot.v3':
+                    geometry = compact_toolbar_geometry(output, kinds, geometry)
                 for kind, path, label, checkpoint, space, value in geometry:
                     presentation_frame = (presentation_viewport and len(path) >= 5 and path[0] == 'checkpoints'
                                           and type(path[1]) is int and path[2:4] == ('state', 'presentation'))

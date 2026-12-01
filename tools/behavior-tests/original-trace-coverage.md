@@ -5362,6 +5362,13 @@ and installation have independent native and viewport records.
 [Original Datalinks and capture sequence](state_trace/datalinks-capture-campaign.md) ·
 [Datalinks reload comparison](state_trace/hive-datalinks-morgan-replay-contract.md)
 
+Two original Classic runs at 800×600 repeat clicks on the Globe and
+Map Display toolbar controls. Map Display removes the earlier sampled
+terrain palettes from its lower pane. Both controls keep the observed
+native camera and actors intact. The catalogue exposes the measured inputs,
+toolbar glyphs, and changed lower-right paint bounds.
+[Classic compact map toolbar](ui/classic-compact-map-toolbar.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
