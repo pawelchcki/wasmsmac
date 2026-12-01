@@ -5768,6 +5768,13 @@ launches at U.N. Headquarters and the Gaian Nanominiaturization award
 and Industrial Nanorobotics choice.
 [Turn 910 campaign](state_trace/post-retirement-t910.md)
 
+Two fresh Turn 890 originals build the road and then the first Mag Tube
+at the sampled farm. Both retain the highlighted Menu button before the
+second click opens the later Terraform menu. The trace records all 14
+original mouse actions, work progression, terrain and recovery of
+movement on the same tile.
+[Fresh road and Mag Tube construction](state_trace/gaian-road-mag-tube-replay-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
