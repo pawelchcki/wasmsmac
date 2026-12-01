@@ -5912,6 +5912,15 @@ facilities at both Gaian city sites. All seven original faction slots
 and 513 final units remain tied to the settled native map.
 [Turn 970 campaign](state_trace/post-retirement-t970.md)
 
+The Turn 970 through Turn 980 campaign preserves the original
+Probability Mechanics award and the four measured research title
+positions. Choosing Nanometallurgy carries five labs into target 15,
+which reaches 63 at the final settlement. Nine original Hive market
+notices retain their painted dates and native deadlines. The trace
+covers 76 checkpoints, 78 physical inputs, 132 installed facility
+sites and the original Save Game panel. The final map has 571 units.
+[Turn 980 campaign](state_trace/post-retirement-t980.md)
+
 The original location index now includes 116 registered Turn 920
 Workshop rectangles, the Hovertank title glyph, and 24 original
 Terraform menu separators. It also exposes the named original city

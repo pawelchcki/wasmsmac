@@ -80,8 +80,10 @@ def stage_locations(source, document, path, stage, kinds):
                             viewport_size=viewport, **state)
         for index, witness in enumerate(stage.get('paint_witnesses', ())):
             source = witness['source']
-            witness_metadata = dict(metadata, viewport_sha256=source['frame_sha256'],
-                                    source_receipt_sha256=source['ocr-lines_sha256'])
+            receipt = source.get('ocr-lines_sha256') or source['save_receipt_sha256']
+            witness_metadata = dict(metadata, viewport_sha256=source['frame_sha256'], source_receipt_sha256=receipt)
+            if 'save_receipt_sha256' in source:
+                witness_metadata['witness_checkpoint'] = witness['id']
             for position, line in enumerate(witness['paint']):
                 yield rectangle(witness_metadata, (*path, 'paint_witnesses', index, 'paint', position, 'bounds'),
                                 line['label'], line['bounds'], viewport_size=witness['viewport_size'])
@@ -868,8 +870,9 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                                    space=MAP_TILE, label='Original city reading', point=[base['x'], base['y']],
                                    actor={'kind': 'base', 'owner_slot': base['owner'], 'native_slot': base['runtime_id']})
                 for position, city in enumerate(stage.get('city_facility_witnesses', ())):
-                    facility_metadata = dict(metadata, city_name=city['city_name'],
-                                             source_receipt_sha256=stage['source']['facility_comparison_sha256'])
+                    receipts = stage['source']
+                    receipt = receipts.get('facility_comparison_sha256') or receipts['facility_stability_sha256']
+                    facility_metadata = dict(metadata, city_name=city['city_name'], source_receipt_sha256=receipt)
                     yield from city_facility_locations(city, (*stage_path, 'city_facility_witnesses', position),
                                                        facility_metadata)
                 if budget := stage.get('budget_witness'):
