@@ -5649,6 +5649,12 @@ retain the same project registry and native research readings, with
 the original actor and city differences preserved across runs.
 [Fresh Living Refinery authorization](state_trace/ai-hive-living-refinery-replay-contract.md)
 
+The original Turn 830 through Turn 840 archive records the Living
+Refinery installation and next actual asteroid notice. Its native
+location index retains both project slot readbacks, four removed city
+sites, 25 changed contours and all surviving-city intake locations.
+[Turn 840 campaign](state_trace/post-retirement-t840.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

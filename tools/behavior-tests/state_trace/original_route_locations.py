@@ -276,6 +276,49 @@ def retirement_campaign_locations(directory, kinds=('rectangle',)):
                        kind='point', space=VIEWPORT_SPACE, label=label, point=point, viewport_size=viewport)
 
 
+
+def project_readback_locations(project, stage_path, metadata):
+    labels = project['original_catalogue_labels']
+    slot = project['project_location_slot']
+    for position, queue in enumerate(project['city_queues_and_names']):
+        installed = slot == queue['base_slot']
+        active = labels.get(str(-queue['project']))
+        if not (installed or active):
+            continue
+        label = labels[str(project['project_id'])] if installed else f'{active} production'
+        entry = dict(metadata, pointer=pointer((*stage_path, 'project_readback', 'city_queues_and_names', position, 'tile')),
+                     kind='point', space=MAP_TILE, label=label, point=queue['tile'], city_name=queue['city_name'],
+                     production_project=queue['project'], production_minerals=queue['minerals'],
+                     actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
+        if installed or queue['project'] == -project['project_id']:
+            entry['project_location_slot'] = slot
+        yield entry
+
+
+def environmental_change_locations(source, document, stage_lookup):
+    audit = document.get('audit', {})
+    if 'terrain_boundaries' not in audit or 'environmental_notice' not in audit:
+        return
+    boundaries, observed = audit['terrain_boundaries'], audit['environmental_notice']
+    before, after = boundaries['before'], boundaries['after']
+    after_path, after_stage = stage_lookup[after]
+    metadata = stage_metadata(source, after_path, after_stage)
+    stem = ('audit', 'environmental_notice')
+    for index, tile in enumerate(observed['changed_contour_tiles']):
+        yield dict(metadata, pointer=pointer((*stem, 'changed_contour_tiles', index, 'tile')),
+                   kind='point', space=MAP_TILE, label='Changed native contour', point=tile['tile'],
+                   previous_checkpoint=before, contour_word_before=tile['contour_word_before'],
+                   contour_word_after=tile['contour_word_after'])
+    before_path, before_stage = stage_lookup[before]
+    metadata = stage_metadata(source, before_path, before_stage)
+    for index, city in enumerate(observed['removed_sites']):
+        base = city['native_before']
+        yield dict(metadata, pointer=pointer((*stem, 'removed_sites', index, 'native_before')),
+                   kind='point', space=MAP_TILE, label=city['historical_name_my2741'], fields=['x', 'y'],
+                   point=[base['x'], base['y']], historical_name_year=2741, absent_at_checkpoint=after,
+                   actor={'kind': 'base', 'owner_slot': base['owner'], 'native_slot': base['runtime_id']})
+
+
 def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
     inputs = {
         1459: ('optical-computers-award', 'OK'),
@@ -472,13 +515,15 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                                        project_location_slot=project['project_location_slot'],
                                        production_project=queue['project'], production_minerals=queue['minerals'],
                                        actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
-                if intake := stage.get('intake_witness'):
-                    for position, city in enumerate(intake['city_stored_intakes']):
-                        yield dict(metadata, pointer=pointer((*stage_path, 'intake_witness',
-                                                              'city_stored_intakes', position, 'tile')),
-                                   kind='point', space=MAP_TILE, label='Stored city intake', point=city['tile'],
-                                   intake=city['intake'], actor={'kind': 'base', 'owner_slot': city['owner'],
-                                                                'native_slot': city['slot']})
+                if readback := stage.get('project_readback'):
+                    yield from project_readback_locations(readback, stage_path, metadata)
+                for field in ('intake_witness', 'dust_cloud'):
+                    if intake := stage.get(field):
+                        for position, city in enumerate(intake['city_stored_intakes']):
+                            yield dict(metadata, pointer=pointer((*stage_path, field, 'city_stored_intakes', position, 'tile')),
+                                       kind='point', space=MAP_TILE, label='Stored city intake', point=city['tile'],
+                                       intake=city['intake'], actor={'kind': 'base', 'owner_slot': city['owner'],
+                                                                    'native_slot': city['slot']})
                 for field, label in (('expansion_tiles', 'Colony route tile'), ('scoped_tiles', 'Deployment tile')):
                     for position, tile in enumerate(stage.get(field, ())):
                         yield dict(metadata, pointer=pointer((*stage_path, field, position)), kind='point',
@@ -493,6 +538,7 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                         yield dict(metadata, pointer=pointer((*stage_path, field)), fields=[1, 2],
                                    kind='point', space=MAP_TILE, label=label, point=stage[field][1:3])
         if 'point' in kinds:
+            yield from environmental_change_locations(source, document, stage_lookup)
             linked_inputs = {link['index']: link for link in document.get('input_control_links', ())}
             for index, action in enumerate(document['original_inputs']):
                 if 'point' not in action:
