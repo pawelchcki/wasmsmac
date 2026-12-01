@@ -1,8 +1,10 @@
+from collections import Counter
 import copy
 from pathlib import Path
 import unittest
 
 from state_trace import weather_paradigm_campaign_record as record
+from state_trace.original_route_locations import weather_paradigm_campaign_locations
 
 
 OBSERVATION = (Path(__file__).parent / 'state_trace' / 'weather-paradigm-campaign-observations'
@@ -78,6 +80,23 @@ class WeatherParadigmCampaignRecordTest(unittest.TestCase):
     def test_source_save_fingerprint(self):
         self.observation['source_save']['sha256'] = 'a' * 64
         self.reject('Save Game provenance')
+
+
+class WeatherParadigmLocationTest(unittest.TestCase):
+    def test_native_capital_queue_and_original_event_controls(self):
+        rows = list(weather_paradigm_campaign_locations(Path(__file__).parent, ('rectangle', 'point')))
+        self.assertEqual(Counter(row['kind'] for row in rows), {'point': 487, 'rectangle': 21})
+        self.assertEqual(len({(r['checkpoint_pointer'], r['pointer']) for r in rows}), 508)
+        capital = [r for r in rows if r['label'] == 'U.N. Headquarters']
+        self.assertEqual(len(capital), 19)
+        self.assertTrue(all(r['point'] == [14, 60] and r['actor']['owner_slot'] == 7 for r in capital))
+        self.assertTrue(any('project_location_slot' not in r for r in capital))
+        self.assertEqual(capital[-1]['project_location_slot'], 6)
+        expected = {'weather-authorized': [182, 422, 840, 442], 'nearing-breakthrough': [182, 422, 840, 442],
+                    'weather-built': [182, 488, 840, 508], 'merchant-authorized': [182, 422, 840, 442]}
+        controls = [r for r in rows if r['kind'] == 'rectangle' and r['label'] == 'OK']
+        self.assertEqual({r['checkpoint']: r['bounds'] for r in controls}, expected)
+        self.assertEqual(len({r['viewport_sha256'] for r in controls}), 4)
 
 
 if __name__ == '__main__':

@@ -5058,6 +5058,15 @@ breakthrough with the same native state and measured selection.
 [Original two-city Fusion replies](state_trace/design-workshop-fusion-all.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-fusion-all.json)
 
+The original Compact Classic I/M switch adds five checkpoints. I clears the
+painted Scout Patrol notice, M restores both lines and displays the actual
+message tooltip. Clicking the caption opens Zoom to message, Erase message
+and Zoom and Erase. Escape closes the popup while the tooltip and event
+caption remain. The original turn label is partly covered and its exposed
+paint stays consistent with the earlier viewport.
+[Original Classic message window](ui/classic-compact-map-messages-pilot.md) ·
+[Original observations](ui/observations/smac-gog-classic-compact-map-messages.json)
+
 ## Consecutive original campaign
 
 The recorded original Alien Crossfire campaign covers 71 settled mission
@@ -5150,6 +5159,15 @@ The catalogue includes before, pending and settled actor and tile positions,
 and the measured original notice and OK control.
 [Original University elimination](state_trace/university-elimination-original-campaign.md) ·
 [Original observations](state_trace/university-elimination-campaign-observations/citizen-gaian-university-elimination.json)
+
+The original Weather Paradigm campaign traces authorization, nearing
+breakthrough, completion, Merchant Exchange authorization and persistent
+installation across seven full native world checkpoints. Nineteen ordinary
+capital records carry queue and mineral progress at `(14,60)`. The measured
+original notices have separate viewport provenance, and the native project
+index changes to the Peacekeeper capital only at actual completion.
+[Original Weather Paradigm campaign](state_trace/weather-paradigm-original-campaign.md) ·
+[Original observations](state_trace/weather-paradigm-campaign-observations/citizen-gaian-weather-paradigm.json)
 
 ## Other gameplay and presentation domains
 

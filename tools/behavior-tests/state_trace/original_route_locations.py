@@ -11,6 +11,7 @@ LAL_SOURCE = Path('state_trace/lal-barter-campaign-observations/citizen-gaian-la
 PROBE_SOURCE = Path('state_trace/workshop-probe-campaign-observations/citizen-gaian-workshop-probe.json')
 EXPANSION_SOURCE = Path('state_trace/rival-expansion-campaign-observations/citizen-gaian-rival-cities.json')
 ELIMINATION_SOURCE = Path('state_trace/university-elimination-campaign-observations/citizen-gaian-university-elimination.json')
+WEATHER_SOURCE = Path('state_trace/weather-paradigm-campaign-observations/citizen-gaian-weather-paradigm.json')
 TRADE_CHECKPOINT = 'barter-confirmed-and-treaty-offered'
 
 
@@ -116,3 +117,25 @@ def university_elimination_campaign_locations(directory, kinds=('rectangle',)):
         yield from stage_locations(ELIMINATION_SOURCE, document, path, stage, kinds)
         if 'point' in kinds:
             yield from stage_tile_locations(ELIMINATION_SOURCE, path, stage, 'terrain', columns)
+
+
+def weather_paradigm_campaign_locations(directory, kinds=('rectangle',)):
+    source = directory / WEATHER_SOURCE
+    if not source.is_file():
+        return
+    document = route_document(source, 'provenance')
+    for index, stage in enumerate(document['route']):
+        yield from stage_locations(WEATHER_SOURCE, document, ('route', index), stage, kinds)
+    if 'point' in kinds:
+        for index, row in enumerate(document['queue_progress']):
+            path = ('queue_progress', index)
+            queue = row['queue']
+            entry = dict(source=WEATHER_SOURCE.as_posix(), edition='alien-crossfire', executable_sha256=EXECUTABLE,
+                         case=source.stem, observation_mode='one-consecutive-original-campaign',
+                         checkpoint=f"MY{row['year']}-capital-queue", checkpoint_pointer=pointer(path),
+                         checkpoint_sha256=row['checkpoint_sha256'], pointer=pointer((*path, 'queue', 'tile')),
+                         kind='point', point=queue['tile'], space=MAP_TILE, label='U.N. Headquarters',
+                         actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
+            if readback := row['weather_readback']:
+                entry['project_location_slot'] = readback['actual_slot']
+            yield entry
