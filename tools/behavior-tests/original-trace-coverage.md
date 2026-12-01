@@ -5890,6 +5890,18 @@ next strict settlement, Adaptive Economics award, Probability Mechanics
 choice, and all 40 final named city locations have linked sources.
 [Turn 950 campaign](state_trace/post-retirement-t950.md)
 
+The Turn 950 through Turn 960 archive keeps 49 original checkpoints,
+48 physical pointer inputs, and seven faction slots. The original
+Laboratory report changes from eight to nine labs per turn after
+applying 60 percent Labs, and the annual native research advances
+from 13 to 103. The three Hive market deadlines have matching native
+and painted readings. The index includes both HQ sites, 123 native
+Social widgets in each of two coordinate spaces, 18 city Labs samples,
+13 Hive Power builder sites, and the capital's newly worked tile.
+Sparta Command retains the installed Planetary Energy Grid at the
+final original Save Game checkpoint.
+[Turn 960 campaign](state_trace/post-retirement-t960.md)
+
 The original location index now includes 116 registered Turn 920
 Workshop rectangles, the Hovertank title glyph, and 24 original
 Terraform menu separators. It also exposes the named original city

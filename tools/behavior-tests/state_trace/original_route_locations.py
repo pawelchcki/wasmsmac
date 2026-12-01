@@ -87,20 +87,39 @@ def stage_locations(source, document, path, stage, kinds):
                                 line['label'], line['bounds'], viewport_size=witness['viewport_size'])
 
 
+def widget_bound_locations(widget, stem, metadata, viewport):
+    label = f"{widget['id']} {widget['kind']}"
+    state = {key: widget[key] for key in ('local_visible', 'subtree_visible')}
+    if 'selection_word' in widget:
+        state['selected'] = widget['selection_word'] == 1
+    observed = dict(metadata, geometry_source='original-native-widget', element_state=state)
+    yield rectangle(observed, (*stem, 'viewport_bounds'), label, widget['viewport_bounds'], viewport_size=viewport)
+    yield dict(observed, pointer=pointer((*stem, 'local_bounds')), kind='rectangle',
+               space='original-element-local', label=label, bounds=widget['local_bounds'])
+
+
 def registered_widget_locations(stage, stage_path, metadata, viewport):
+    observed = dict(metadata, source_receipt_sha256=stage['source']['registered-widgets_sha256'])
     for root, widgets in stage['native_widgets'].items():
         for position, widget in enumerate(widgets):
-            label = f"{widget['id']} {widget['kind']}"
-            state = {key: widget[key] for key in ('local_visible', 'subtree_visible')}
-            if 'selection_word' in widget:
-                state['selected'] = widget['selection_word'] == 1
-            observed = dict(metadata, geometry_source='original-native-widget', element_state=state,
-                            source_receipt_sha256=stage['source']['registered-widgets_sha256'])
             stem = (*stage_path, 'native_widgets', root, position)
-            yield rectangle(observed, (*stem, 'viewport_bounds'), label, widget['viewport_bounds'],
-                            viewport_size=viewport)
-            yield dict(observed, pointer=pointer((*stem, 'local_bounds')), kind='rectangle',
-                       space='original-element-local', label=label, bounds=widget['local_bounds'])
+            yield from widget_bound_locations(widget, stem, observed, viewport)
+
+
+def social_allocation_locations(stage, stage_path, metadata, viewport, kinds):
+    witness = stage['social_witness']
+    stem = (*stage_path, 'social_witness')
+    observed = dict(metadata, source_receipt_sha256=stage['source']['allocation-reading_sha256'])
+    if 'rectangle' in kinds and (registered := witness['registered']):
+        for group in ('widgets', 'allocation_widgets'):
+            for position, widget in enumerate(registered[group]):
+                path = (*stem, 'registered', group, position)
+                yield from widget_bound_locations(widget, path, observed, viewport)
+    if 'point' in kinds:
+        for position, city in enumerate(witness['original_gaian_city_energy_fields']):
+            yield dict(observed, pointer=pointer((*stem, 'original_gaian_city_energy_fields', position, 'tile')),
+                       kind='point', space=MAP_TILE, label='Stored city Labs', point=city['tile'],
+                       labs=city['labs'], actor={'kind': 'base', 'owner_slot': 1, 'native_slot': city['slot']})
 
 
 def workshop_locations(stage, stage_path, metadata, viewport):
@@ -431,7 +450,7 @@ def worked_city_locations(source, document, stage_lookup):
                            label='Worked city tile', point=tile['tile'], worked_tile_bit=tile['bit'],
                            worked_base_slot=city['runtime_id'], owner_slot=city['owner'],
                            terrain_pointer=pointer((*stem, 'terrain')),
-                           source_receipt_sha256=evidence['worked_source_sha256'])
+                           source_receipt_sha256=(evidence.get('worked_source_sha256') or evidence['source_sha256']))
 
 
 def original_city_phase_locations(source, document, stage_lookup):
@@ -635,6 +654,9 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
             stage_lookup[stage['id']] = (stage_path, stage)
             yield from stage_locations(source, document, stage_path, stage, kinds)
             metadata = stage_metadata(source, stage_path, stage)
+            if 'social_witness' in stage:
+                yield from social_allocation_locations(stage, stage_path, metadata,
+                                                       document['coordinates']['viewport_size'], kinds)
             if 'rectangle' in kinds:
                 viewport = document['coordinates']['viewport_size']
                 yield from workshop_locations(stage, stage_path, metadata, viewport)
@@ -669,8 +691,9 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                         yield dict(metadata, pointer=pointer((*stage_path, 'market_witness',
                                                               'original_installed_headquarters', position, 'tile')),
                                    kind='point', space=MAP_TILE, label=f"{city['name']} Headquarters",
-                                   point=city['tile'], actor={'kind': 'base', 'owner_slot': city['owner'],
-                                                             'native_slot': city['native_base_slot']})
+                                   point=city['tile'], source_receipt_sha256=stage['source']['market-campaign_sha256'],
+                                   actor={'kind': 'base', 'owner_slot': city['owner'],
+                                          'native_slot': city['native_base_slot']})
                 if speeder := stage.get('recon_speeder_home', stage.get('recon_speeder')):
                     yield dict(metadata, pointer=pointer((*stage_path, 'recon_speeder_home' if 'recon_speeder_home' in stage else 'recon_speeder')),
                                fields=['x', 'y'],
