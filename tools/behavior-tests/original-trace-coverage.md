@@ -5004,6 +5004,15 @@ observed separately. Yes to ALL is located and remains untested.
 [Original Fusion acquisition](state_trace/design-workshop-fusion-acquisition.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-fusion-acquisition.json)
 
+The original 39- and 40-credit Police State threshold adds 18 checkpoints.
+The original warns that 39 cannot cover the expense and shows only OK.
+With 40 it offers Pay. Paying leaves zero reserves and records the pending
+policy. The ordinary next year activates Police State, clears the ledger
+and leaves one credit. All seven city and fourteen unit locations and
+six rival accounts match the earlier same-source controls.
+[Original Police State threshold](ui/crossfire-upheaval-threshold.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-upheaval-threshold.json)
+
 ## Consecutive original campaign
 
 The recorded original Alien Crossfire campaign covers 71 settled mission
@@ -5036,6 +5045,17 @@ result closes and at MY2291. The campaign catalogue exposes the measured
 seats, choices, result, and all original unit and base locations.
 [Original Lal Council election](state_trace/lal-organic-council-original.md) ·
 [Original observations](state_trace/lal-organic-council-observations/citizen-gaian-lal-governor.json)
+
+Eleven original MY2301 checkpoints capture Lal’s map barter, Treaty offer,
+Commerce tutorial and closure of the discussion. The native barter adds map
+visibility at 1,100 measured tiles and transfers Industrial Economics to Lal.
+His active target remains 53 until the separate MY2305 advance. The later
+MY2321 Gaia’s Landing view paints its Peacekeeper Commerce contribution as
++0 and says the other side gets +1. Actual partner receipts remain unmeasured.
+The separate campaign catalogue includes the actor tiles, changed visibility
+coordinates, painted controls and their selection state.
+[Original Lal barter and Treaty](state_trace/lal-barter-original-campaign.md) ·
+[Original observations](state_trace/lal-barter-campaign-observations/citizen-gaian-lal-barter.json)
 
 ## Other gameplay and presentation domains
 

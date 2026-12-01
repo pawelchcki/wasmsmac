@@ -292,7 +292,8 @@ jobs:
           test_crossfire_human_maintenance test_garden_riot_campaign_record test_garden_riot_locations
           test_crossfire_paid_upheaval test_crossfire_upheaval_limits
           test_lal_organic_council_record test_lal_organic_council_locations
-          test_workshop_fusion_acquisition -v
+          test_workshop_fusion_acquisition test_crossfire_upheaval_threshold
+          test_lal_barter_campaign_record -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v
