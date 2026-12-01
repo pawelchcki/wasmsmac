@@ -133,7 +133,9 @@ class WorkshopCopterRecoveryTests(unittest.TestCase):
             self.assertIn(stage, self.trace)
             self.assertTrue(0 <= left < right <= 1024 and 0 <= top < bottom <= 768)
         indexed_tiles = [entry for entry in geometry if entry[0] == "point" and entry[4] == MAP_TILE]
-        self.assertEqual(len(indexed_tiles), 119)
+        self.assertEqual(len(indexed_tiles), 126)
+        self.assertEqual({row[3]: row[5] for row in indexed_tiles if row[1][-1] == "painted_tile"},
+                         {name: step["readouts"]["painted_tile"] for name, step in self.trace.items()})
         self.assertTrue(any(row[3] == "return-home" and row[5] == [19, 67] for row in indexed_tiles))
         self.assertTrue(any(row[3] == "redeploy-repaired-copter" and row[5] == [21, 67] for row in indexed_tiles))
 

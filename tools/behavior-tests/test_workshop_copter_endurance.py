@@ -148,7 +148,9 @@ class WorkshopCopterEnduranceTests(unittest.TestCase):
             self.assertIn(stage, self.trace)
             self.assertTrue(0 <= left < right <= 1024 and 0 <= top < bottom <= 768)
         tiles = [entry for entry in geometry if entry[0] == "point" and entry[4] == MAP_TILE]
-        self.assertEqual(len(tiles), 169)
+        self.assertEqual(len(tiles), 179)
+        self.assertEqual({row[3]: row[5] for row in tiles if row[1][-1] == "painted_tile"},
+                         {name: step["readouts"]["painted_tile"] for name, step in self.trace.items()})
         self.assertTrue(any(entry[3] == "settle-fourth-away-year" and entry[5] == [21, 67] for entry in tiles))
 
 
