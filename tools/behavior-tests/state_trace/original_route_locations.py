@@ -232,6 +232,19 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
         1495: ('gaia-colony-pod-support', 'OK'),
         1497: ('gaia-laser-penatrator-support', 'PROCEED'),
         1498: ('gaia-laser-penatrator-support', 'OK'),
+        1512: ('campaign-520-collapse-capital-locator', 'Gaia’s Landing'),
+        1513: ('campaign-520-collapse-capital-locator', 'Open capital'),
+        1514: ('campaign-520-collapse-capital-before', 'CHANGE'),
+        1515: ('campaign-520-collapse-production-picker', 'Recycling Tanks'),
+        1516: ('campaign-520-collapse-tanks-highlighted', 'Confirm production'),
+        1517: ('campaign-520-collapse-tanks-queued', 'HURRY'),
+        1518: ('campaign-520-collapse-tanks-hurry-quote', 'Full payment'),
+        1519: ('campaign-520-collapse-tanks-hurry-selected', 'OK'),
+        1521: ('campaign-520-collapse-tanks-before-turn', 'TURN COMPLETE'),
+        1523: ('campaign-my2622-tanks-build-notice', 'OK'),
+        1536: ('campaign-my2627-gaia-creche-protest', 'OK'),
+        1538: ('campaign-my2627-gaia-drone-riots', 'PROCEED'),
+        1539: ('campaign-my2627-gaia-drone-riots', 'OK'),
     }
     for path in sorted((directory / FOLLOW_ON_DIRECTORY).glob('*.json')):
         source = path.relative_to(directory)
@@ -243,6 +256,8 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
             yield from stage_locations(source, document, stage_path, stage, kinds)
         if 'point' in kinds:
             for index, action in enumerate(document['original_inputs']):
+                if 'point' not in action:
+                    continue
                 checkpoint, label = inputs[action['index']]
                 stage_path, stage = stage_lookup[checkpoint]
                 metadata = stage_metadata(source, stage_path, stage)
