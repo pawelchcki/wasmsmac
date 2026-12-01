@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "cases": [{
+    "id": "classic-spartans-destroy-gaian-sky-hydroponics-lab-at-800-by-600",
+    "algorithm": "ui.classic_orbital_attack_viewport.v1",
+    "input": {
+      "viewport": [800, 600],
+      "source_case": "classic-spartans-launch-first-sky-hydroponics-lab-at-800-by-600",
+      "source_checkpoints": 33,
+      "rng_seed_before_attack": 1,
+      "editor_fixture": "In original Satellite Summary, right-click the Gaian Sky Hydroponics Lab cell and the Spartan Orbital Defense Pod cell once each. Close the report and deactivate the original Scenario Editor.",
+      "route": "Reopen the original report normally, select Orbital Attack View and the Gaian Sky Hydroponics Lab, click Attack!, acknowledge the Operations Director, reread Satellite Summary, and close to the map."
+    }
+  }]
+}
