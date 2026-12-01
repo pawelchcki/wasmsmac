@@ -1,0 +1,15 @@
+# Original Fusion Production Chief replies across two cities
+
+The pinned Alien Crossfire executable starts the Gaians on the seed-1 flat arid map with directed research. The private Gaian source preserves Ecology and adds `Algor`, `Super`, `Indust` and the established faction `RESEARCH, 12` bonus. Industrial Base contributes a second original starting Fission design. Automatic design and auto-prune are enabled. The native starting technologies are `[1, 6, 7, 30]`. No live state or credit values are written through the reader.
+
+The original Scenario Editor places a Gatling Infantry at Gaia's Landing `(19, 67)` and a Colony Pod at `(23, 67)`. The real Construct Base command consumes the Pod and founds Garden of Paradise there. The recorded City Change and Queue controls store the following opposing references across the two bases. Both existing field units hold their positions with the editor off. Ordinary Turn Complete inputs give the Gaians Fusion Power in MY2105.
+
+| Original checkpoint | Gaia's Landing active / waiting | Garden of Paradise active / waiting |
+| --- | --- | --- |
+| First Production Chief offer | `65 / [65, 64]` | `64 / [64, 65]` |
+| Yes or Yes to ALL on the first offer | `65 / [65, 66]` | `66 / [66, 65]` |
+| No on the subsequent Gatling offer | `65 / [65, 66]` | `66 / [66, 65]` |
+
+The first offer quotes a free Synthmetal Garrison `64` to Synthmetal Sentinels `66` production retrofit. The original creates the Fusion design and marks the old design obsolete before either choice. Both first replies redirect every observed current or waiting `64` reference. The second offer appears with Yes focused after **either** first reply. It quotes Gatling Infantry `65` to Gatling Squad `67` at no cost. Selecting No restores the original Fission Gatling design's availability bit and preserves its active and waiting references. Both Fusion designs remain in the native roster. The fielded Gatling keeps slot `65`, home base `0`, its original position, Hold order and damage. All seven tracked faction treasuries and both city mineral stocks stay fixed during the replies. The Gaian reserve is 14 and each city has 13 stored minerals at this boundary. The original Chief Engineer notice and Fusion Power report follow both branches.
+
+The physical measurements use half-open top-left coordinates in the original 1024×768 viewport. They include the exercised research cards and editor choices, city founding controls, production picker cells and focus, both offers and the subsequent notice/report. Map anchors are independent native tile positions projected with the original captured camera. Waiting rows can clip long unit names. Their labels come from the corresponding native queue item and their bounds from visible glyphs. Both replies preserve the native positions, current projects and waiting queues of the other factions. The comparison ends at the Fusion breakthrough before additional research and year processing. It establishes how this original responds to Yes to ALL for these two actual production offers. Raw screenshots, logs and disposable game copies remain private.

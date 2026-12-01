@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "name": "Original Fusion production choices across two designs and two cities",
+  "cases": [
+    {
+      "id": "workshop-fusion-all-yes-then-no",
+      "algorithm": "reference.workshop_fusion_all.v1",
+      "input": {"seed": 1, "starting_technologies": ["Algor", "Super", "Indust"],
+                "faction_research_bonus_per_base": 12, "home_tile": [19, 67], "garden_tile": [23, 67],
+                "production_reply": "yes-then-no"}
+    },
+    {
+      "id": "workshop-fusion-all-yes-to-all",
+      "algorithm": "reference.workshop_fusion_all.v1",
+      "input": {"seed": 1, "starting_technologies": ["Algor", "Super", "Indust"],
+                "faction_research_bonus_per_base": 12, "home_tile": [19, 67], "garden_tile": [23, 67],
+                "production_reply": "yes-to-all"}
+    }
+  ]
+}
