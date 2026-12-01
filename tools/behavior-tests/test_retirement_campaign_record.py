@@ -114,6 +114,11 @@ class RetirementCampaignRecordTest(unittest.TestCase):
         self.assertTrue(all(row['space'] == VIEWPORT_SPACE for row in replay))
         click, = [row for row in replay if row['kind'] == 'point']
         self.assertEqual(click['point'], [512, 671])
+        archives_close, = [row for row in rows if row['checkpoint'] == 'archives' and row['kind'] == 'point'
+                           and row['space'] == VIEWPORT_SPACE]
+        self.assertEqual(archives_close['point'], [827, 659])
+        self.assertFalse(any(row['checkpoint'] == 'highest-score' and row['kind'] == 'point'
+                             and row['space'] == VIEWPORT_SPACE for row in rows))
         returned = [row for row in rows if row['checkpoint'] == 'map-resumed' and row['space'] == MAP_TILE]
         self.assertEqual(len(returned), 113)
         self.assertEqual({row['actor']['owner_slot'] for row in returned}, {0, 1, 2, 7})
