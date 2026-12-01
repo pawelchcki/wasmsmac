@@ -5731,6 +5731,13 @@ Monopole Magnets award, Nanominiaturization choice and renewed
 Hercules perihelion notice.
 [Turn 890 campaign](state_trace/post-retirement-t890.md)
 
+Two fresh Turn 870 originals decline the Orbital Power Transmitter
+Hurry quote and reopen it. The original amount is 364 credits. The
+trace records the unchanged treasury and minerals after decline and
+focus, the full payment, next-turn launch and first changed satellite
+counter. All 22 original clicks retain their coordinates.
+[Fresh transmitter decline and launch](state_trace/children-of-earth-orbital-hurry-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
