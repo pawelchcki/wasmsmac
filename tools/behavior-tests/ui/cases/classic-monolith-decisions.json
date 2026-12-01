@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "name": "Original Classic Monolith choices for an unspent damaged Unity Rover",
+  "cases": [
+    {
+      "id": "classic-damaged-rover-monolith-investigate-800",
+      "algorithm": "ui.classic_monolith_decisions.v1",
+      "input": {"choice": "investigate", "viewport": [800, 600], "menu_point": [63, 370], "rover_point": [432, 265], "rng_seed_before_choice": 1}
+    },
+    {
+      "id": "classic-damaged-rover-monolith-leave-800",
+      "algorithm": "ui.classic_monolith_decisions.v1",
+      "input": {"choice": "leave", "viewport": [800, 600], "menu_point": [63, 370], "rover_point": [432, 265], "rng_seed_before_choice": 1}
+    }
+  ]
+}
