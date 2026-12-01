@@ -44,6 +44,18 @@ class Trace1030NeutroniumTests(unittest.TestCase):
             path.parent.mkdir(parents=True)
             copyfile(OBSERVATION, path)
             index = list(locations(directory, ('rectangle', 'point')))
+        by_pointer = {r['pointer']: r for r in index}
+        clicks = [r for r in index if r['pointer'].endswith('/click_viewport_point')]
+        linked = [r for r in clicks if 'control_pointer' in r]
+        self.assertEqual((len(clicks), len(linked)), (9, 8))
+        for entry in linked:
+            control = by_pointer[entry['control_pointer']]
+            self.assertEqual(entry['checkpoint'], control['checkpoint'])
+            x, y = entry['point']
+            left, top, right, bottom = control['bounds']
+            self.assertTrue(left <= x < right and top <= y < bottom)
+        oak, = [r for r in clicks if 'control_pointer' not in r]
+        self.assertEqual((oak['checkpoint'], oak['point']), ('oak-open-located', [576, 288]))
         for stage, control in (('armor-focused', 'cell-1-1'), ('neutronium-draft', 'prototype-quote'),
                                ('oak-design-focused', 'option-0-focus'), ('oak-design-queued', 'active-design')):
             box = contract.elements(self.points[stage])[control]['bounds']

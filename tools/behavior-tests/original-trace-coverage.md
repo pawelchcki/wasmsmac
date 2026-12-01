@@ -6142,6 +6142,14 @@ eight original physical input points, six direct controls, and both
 original city map picks.
 [Fresh Repair Fusion Transport production limits](state_trace/t1000-repair-catalogue-contract.md)
 
+Two fresh Turn 1030 originals apply Neutronium Armor to the vacant
+Shard Rover design. The original material and prototype quote rises
+from 72 to 144 minerals. Oak offers and queues the registered design,
+with one stored mineral, surplus two and zero credits. The original
+production card estimates 72 turns. Nine physical inputs resolve
+with measured controls and the independent original Oak map pick.
+[Fresh Neutronium Armor and Oak production](state_trace/t1030-neutronium-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
