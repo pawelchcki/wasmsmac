@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "cases": [{
+    "id": "classic-conquer-capture-transfers-weather-paradigm",
+    "algorithm": "ui.classic_conquer_project_capture.v1",
+    "input": {
+      "viewport": [1024, 768],
+      "source_case": "classic-conquer-high-garden-land-capture",
+      "source_boundary": "before-attack",
+      "target_city": "Gaia's High Garden",
+      "target_tile": [28, 12],
+      "project": "The Weather Paradigm",
+      "editor_fixture": "In the original target city, use Edit Base, Edit Secret Projects, The Weather Paradigm, then select Gaia's High Garden. Deactivate the original Scenario Editor before normal combat.",
+      "route": "Read the Gaian project in the original HQ report, defeat the defender and reread ownership, enter the actual city using a second north move, acknowledge both original notices, then read the Spartan report and captured city facilities."
+    }
+  }]
+}
