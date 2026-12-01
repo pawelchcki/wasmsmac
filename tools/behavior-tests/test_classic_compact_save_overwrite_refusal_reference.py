@@ -2,9 +2,11 @@
 
 from hashlib import sha256
 from pathlib import Path
+import tempfile
 import unittest
 
 from compare import read_json, validate_observations
+from original_locations import VIEWPORT_SPACE, locations
 
 
 UI = Path(__file__).resolve().parent / 'ui'
@@ -78,3 +80,20 @@ class ClassicCompactSaveOverwriteRefusalReferenceTests(unittest.TestCase):
         })
         self.assertTrue(self.output['dedicated_save_bytes_unchanged'])
         self.assertTrue(self.output['source']['bytes_preserved'])
+
+    def test_warning_faces_and_actual_cancel_input_are_indexed_at_800_by_600(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            directory = root / 'ui' / 'observations'
+            directory.mkdir(parents=True)
+            (directory / RECORD.name).symlink_to(RECORD)
+            indexed = list(locations(root, ('rectangle', 'point')))
+        controls = [row for row in indexed if row['checkpoint'] == 'overwrite-warning'
+                    and '/paint/controls/' in row['pointer'] and row['pointer'].endswith('/bounds')]
+        faces = [row for row in controls if row['bounds'] in ([239, 149, 397, 169], [401, 149, 559, 169])]
+        self.assertEqual([(row['space'], row['bounds']) for row in faces],
+                         [(VIEWPORT_SPACE, [239, 149, 397, 169]), (VIEWPORT_SPACE, [401, 149, 559, 169])])
+        hit, = [row for row in indexed if row['checkpoint'] == 'refusal-return'
+                and row['pointer'].endswith('/input_viewport_point')]
+        self.assertEqual((hit['space'], hit['point']), (VIEWPORT_SPACE, [480, 159]))
+        self.assertTrue(all(row['viewport_size'] == [800, 600] for row in (*faces, hit)))

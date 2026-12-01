@@ -4,8 +4,10 @@ from copy import deepcopy
 from hashlib import sha256
 import json
 from pathlib import Path
+import tempfile
 import unittest
 
+from original_locations import MAP_TILE, VIEWPORT_SPACE, campaign_locations
 from state_trace.command_nexus_campaign_extract import ARCHIVE_SHA, validate
 
 ARCHIVE = (Path(__file__).parent / 'state_trace' / 'command-nexus-campaign-observations'
@@ -46,6 +48,28 @@ class CommandNexusCampaignTest(unittest.TestCase):
             x0, y0, x1, y1 = stage['paint'][1]['bounds']
             x, y = stage['original_acknowledgment']['point']
             self.assertTrue(x0 <= x < x1 and y0 <= y < y1)
+
+    def test_notice_locations_index_distinct_hits_and_both_rival_cities(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            directory = root / 'state_trace' / ARCHIVE.parent.name
+            directory.mkdir(parents=True)
+            (directory / ARCHIVE.name).symlink_to(ARCHIVE.resolve())
+            indexed = list(campaign_locations(root, ('rectangle', 'point')))
+        for stage, bounds, hit in (
+            ('peacekeeper-authorization', [182, 422, 840, 442], [511, 432]),
+            ('hive-completion', [182, 488, 840, 508], [511, 498]),
+        ):
+            with self.subTest(stage=stage):
+                locations = [row for row in indexed if row['checkpoint'] == stage]
+                control, = [row for row in locations if row['label'] == 'OK' and row['kind'] == 'rectangle']
+                acknowledgment, = [row for row in locations if row['label'] == 'OK' and row['kind'] == 'point']
+                self.assertEqual((control['space'], control['bounds'], acknowledgment['space'],
+                                  acknowledgment['point']), (VIEWPORT_SPACE, bounds, VIEWPORT_SPACE, hit))
+                cities = {(row['actor']['owner_slot'], row['actor']['native_slot']): (row['space'], row['point'])
+                          for row in locations if row.get('actor', {}).get('kind') == 'base'}
+                self.assertEqual(cities[7, 2], (MAP_TILE, [37, 53]))
+                self.assertEqual(cities[2, 4], (MAP_TILE, [9, 13]))
 
     def test_queue_race_and_only_measured_registry_witnesses(self):
         expected = [
