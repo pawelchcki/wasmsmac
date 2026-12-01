@@ -5957,6 +5957,15 @@ Hive reserve pairs retain their recorded balances and active market state.
 The final original save has 40 cities and 928 units across all seven slots.
 [Turn 1020 campaign](state_trace/post-retirement-t1020.md)
 
+The Turn 1020 through Turn 1030 campaign preserves 52 checkpoints and
+47 original inputs. Matter Compression awards native technology 19 in
+MY3122. The original two-card chooser offers Unified Field Theory, and
+selecting it sets target 20. Four original Geosynchronous Survey Pod base
+facility notices retain their actual controls and native cities. A later
+installed-facility read identifies the same four sites. The final save
+preserves 40 cities and 1,099 units across all seven native faction slots.
+[Turn 1030 campaign](state_trace/post-retirement-t1030.md)
+
 The original location index now includes 116 registered Turn 920
 Workshop rectangles, the Hovertank title glyph, and 24 original
 Terraform menu separators. It also exposes the named original city

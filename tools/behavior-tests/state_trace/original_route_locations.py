@@ -70,7 +70,7 @@ def stage_locations(source, document, path, stage, kinds):
         if save_proof := stage['source'].get('save_named_proof_sha256'):
             metadata['source_receipt_sha256'] = save_proof
         for index, control in enumerate(stage['paint']):
-            flags = {key: control[key] for key in ('selected', 'focused') if key in control}
+            flags = {key: control[key] for key in ('selected', 'focused', 'visually_focused') if key in control}
             state = {'element_state': flags} if flags else {}
             if crop_hash := control.get('crop_rgb_sha256'):
                 source_frames = stage['source']
@@ -710,6 +710,19 @@ def hive_census_locations(source, document, stage_lookup):
                               'native_slot': city['native_city']['runtime_id']})
 
 
+def survey_pod_facility_locations(source, document, stage_lookup):
+    audit = document.get('audit', {}).get('survey_pods')
+    if not audit:
+        return
+    path, stage = stage_lookup[audit['terminal_stage']]
+    metadata = stage_metadata(source, path, stage)
+    metadata['source_receipt_sha256'] = audit['installed_facilities_source']['sha256']
+    for i, observation in enumerate(audit['observations']):
+        city = observation['terminal_city']
+        yield from city_facility_locations(city, ('audit', 'survey_pods', 'observations', i, 'terminal_city'),
+                                           dict(metadata, city_name=city['city_name']))
+
+
 def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
     inputs = {
         1459: ('optical-computers-award', 'OK'),
@@ -1012,6 +1025,7 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
             yield from environmental_change_locations(source, document, stage_lookup)
             yield from haze_city_locations(source, document, stage_lookup)
             yield from hive_census_locations(source, document, stage_lookup)
+            yield from survey_pod_facility_locations(source, document, stage_lookup)
             yield from keyboard_movement_locations(source, document, stage_lookup)
             yield from worked_city_locations(source, document, stage_lookup)
             yield from original_city_phase_locations(source, document, stage_lookup)
