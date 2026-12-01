@@ -14,6 +14,7 @@ ELIMINATION_SOURCE = Path('state_trace/university-elimination-campaign-observati
 WEATHER_SOURCE = Path('state_trace/weather-paradigm-campaign-observations/citizen-gaian-weather-paradigm.json')
 SUNSPOT_SOURCE = Path('state_trace/sunspot-campaign-observations/citizen-gaian-sunspot-commlink.json')
 AIR_SOURCE = Path('state_trace/workshop-air-campaign-observations/citizen-gaian-first-air-sortie.json')
+PROMETHEUS_SOURCE = Path('state_trace/prometheus-campaign-observations/citizen-gaian-my2534.json')
 TRADE_CHECKPOINT = 'barter-confirmed-and-treaty-offered'
 
 
@@ -170,3 +171,12 @@ def workshop_air_campaign_locations(directory, kinds=('rectangle',)):
                        label=actor['prototype_name'], point=[actor['x'], actor['y']], fields=['x', 'y'],
                        actor={'kind': 'unit', 'owner_slot': actor['owner'], 'native_slot': actor['runtime_id'],
                               'prototype_name': actor['prototype_name']})
+
+
+def prometheus_campaign_locations(directory, kinds=('rectangle',)):
+    source = directory / PROMETHEUS_SOURCE
+    if not source.is_file():
+        return
+    document = route_document(source, 'provenance')
+    for index, stage in enumerate(document['route']):
+        yield from stage_locations(PROMETHEUS_SOURCE, document, ('route', index), stage, kinds)

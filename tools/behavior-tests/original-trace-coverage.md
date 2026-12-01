@@ -5270,6 +5270,14 @@ controls, city selection, notices and fuel paint.
 [Original first Gaian air sortie](state_trace/workshop-air-original-campaign.md) ·
 [Original observations](state_trace/workshop-air-campaign-observations/citizen-gaian-first-air-sortie.json)
 
+Four original MY2533–2535 worlds record the Prometheus Virus notice and
+acknowledgment. New Jerusalem goes from population eight to four and
+another city from four to two on the same pending transition. The next
+settled year records their separate population paths. The original catalogue
+includes all native positions and the measured notice and controls.
+[Original Prometheus notice and city populations](state_trace/prometheus-original-campaign.md) ·
+[Original observations](state_trace/prometheus-campaign-observations/citizen-gaian-my2534.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

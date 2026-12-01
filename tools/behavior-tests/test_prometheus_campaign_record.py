@@ -1,8 +1,10 @@
+from collections import Counter
 import copy
 from pathlib import Path
 import unittest
 
 from state_trace import prometheus_campaign_record as record
+from state_trace.original_route_locations import prometheus_campaign_locations
 
 
 OBSERVATION = (Path(__file__).parent / 'state_trace' / 'prometheus-campaign-observations' / 'citizen-gaian-my2534.json')
@@ -69,6 +71,17 @@ class PrometheusCampaignRecordTest(unittest.TestCase):
     def test_original_ok_action(self):
         self.observed['original_acknowledgment']['point'][0] = 81
         self.validation_fails('acknowledgment timing or point')
+
+
+class PrometheusLocationTest(unittest.TestCase):
+    def test_notice_controls_and_native_affected_city_locations_in_each_sampled_phase(self):
+        rows = list(prometheus_campaign_locations(Path(__file__).parent, ('rectangle', 'point')))
+        self.assertEqual(Counter(row['kind'] for row in rows), {'point': 350, 'rectangle': 12})
+        notice, = [r for r in rows if r['label'] == 'OK' and r['checkpoint'] == 'outbreak-notice']
+        self.assertEqual((notice['bounds'], notice['viewport_size']), ([182, 422, 840, 442], [1024, 768]))
+        for tile in ([9, 13], [12, 8]):
+            stages = [r['checkpoint'] for r in rows if r.get('point') == tile and r.get('actor', {}).get('kind') == 'base']
+            self.assertEqual(stages, ['pre-turn-map', 'outbreak-notice', 'acknowledged-map', 'next-year-map'])
 
 
 if __name__ == '__main__':
