@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "citizen-gaian-farm-my2901-my2904-restore-farm",
+      "algorithm": "game.gaian_restore_farm_replay.v1",
+      "input": {
+        "save": {
+          "name": "TRACE800.SAV",
+          "sha256": "2dcfda5607324da8be0891c070762610b6fc44787a7280e5000ae1fc297876fd",
+          "byte_count": 237812,
+          "receipt_sha256": "011ce5ec9916a80b7060e42a03a220cbb212b096860c645885c954240c0b33ca",
+          "native_turn": 801
+        },
+        "campaign": {
+          "session_sha256": "9640403d1475ff82f1a76a35454953b23857ed83894a7e723ea33addc8c48090",
+          "source_sha256": "e372999aa1c884b152d8918722c6567108bc5b4ae923ac2bc6aec5107b2e662f",
+          "map_sha256": "8019d86073c0bc370b110dc19524c8a567a47d628ab4f734c08d5d70e60f1c29",
+          "seed": 1,
+          "width": 40,
+          "height": 80,
+          "viewport": [
+            1024,
+            768
+          ]
+        },
+        "years": [
+          2901,
+          2902,
+          2903,
+          2904
+        ],
+        "end_turn_click": [
+          890,
+          584
+        ],
+        "primary_seals": {
+          "800": {
+            "name": "manifest-800.private.json",
+            "sha256": "d530430f557b8c6b997b9891e7b257d52be8dbe5c905d33fa6331d69f41e8ce6"
+          },
+          "810": {
+            "name": "manifest-810.private.json",
+            "sha256": "23801c02ff848dbb5bffd52e4521b7b9d88eaf7ea5e61e4f8f0ca08060172191"
+          }
+        },
+        "world_sources": {
+          "MY2901": {
+            "name": "my2901.private.json",
+            "sha256": "8755dd20abc81369ace6a8c6f26fd1b001ebb2734294b45e32bf021c9828e123"
+          },
+          "MY2902": {
+            "name": "my2902.private.json",
+            "sha256": "d6dd3ecbe49ae7e0d7e37631c87854e6c25d76827aaa3ae4653212d1e231491c"
+          },
+          "MY2903": {
+            "name": "my2903.private.json",
+            "sha256": "0324e85a52ff210cff8278101684bf0dad11953c9582285cec21afec10d4b942"
+          },
+          "MY2904": {
+            "name": "my2904.private.json",
+            "sha256": "9e07d775b18ac9c9feb88a61f29d80ec0f23714d792c131d89bfd0179af76cc4"
+          }
+        },
+        "route_tiles": [
+          [
+            0,
+            38
+          ],
+          [
+            0,
+            36
+          ],
+          [
+            0,
+            34
+          ],
+          [
+            0,
+            32
+          ]
+        ],
+        "city": {
+          "native_slot": 44,
+          "owner_slot": 1,
+          "tile_xy": [
+            0,
+            38
+          ],
+          "name": "Children of Earth"
+        },
+        "design": {
+          "prototype_id": 70,
+          "name": "Fungicidal Fusion Formers"
+        },
+        "primary_cycle": {
+          "name": "campaign-fungicide-primary-farm-cycle.private.json",
+          "sha256": "a22c19d2fc1fb4a869ec67cde47166686fb56d4dbff3abc72674574da6978d9e"
+        },
+        "direct_sources": {
+          "MY2901": {
+            "world": {
+              "name": "campaign-my2901-t800-verified-map.private.json",
+              "sha256": "ba79513bb77d22265f751f28aee813f9eaa61d03467f3f5028ef3d7228ae20fe"
+            },
+            "native": {
+              "name": "campaign-my2901-t800-verified-map.fungicide-native.private.json",
+              "sha256": "2fff3cded911f775fc40820b7840579c66a126497acd40e211cbb69638e86d20"
+            }
+          },
+          "assigned": {
+            "world": {
+              "name": "campaign-my2901-fungicide-farm-assigned.private.json",
+              "sha256": "726918f32f11ef456a2a01687629aba6132b1469ab73d427437f3e6b3290c87e"
+            },
+            "native": {
+              "name": "campaign-my2901-fungicide-farm-assigned.fungicide-native.private.json",
+              "sha256": "b55601cfc4d979c2a53b8811cb5366fea828e994b52a85ff9214fb6219b6f3f0"
+            }
+          },
+          "MY2902": {
+            "world": {
+              "name": "campaign-my2902-fungicide-farm-upkeep-and-second-birth.private.json",
+              "sha256": "3bcd44c555c615a920af40ce74f2869e03cccfdafa39d137a2d6bc3a6af36929"
+            },
+            "native": {
+              "name": "campaign-my2902-fungicide-farm-upkeep-and-second-birth.fungicide-native.private.json",
+              "sha256": "6a609b09c2b3c0c5a6157dcb9bffdb1def5cf2d71cd70ee2b1d7d01fe5877da2"
+            }
+          },
+          "MY2904": {
+            "world": {
+              "name": "campaign-my2904-fungicide-farm-restored.private.json",
+              "sha256": "4227d37cabebe7b68a34c4d9980ba6d0e9d31ef8def89f5010504c259922e750"
+            },
+            "native": {
+              "name": "campaign-my2904-fungicide-farm-restored.fungicide-native.private.json",
+              "sha256": "dd8901af04b50dc6fd779f609b48849643b4d839b2b71e0a4811146cf6c2e0dc"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
