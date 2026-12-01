@@ -283,8 +283,9 @@ def capture(args, case, directory):
         shared.original.stable(driver, vision, directory / "editor-on.png", 20, 1)
         ship, world = repair.place_unit(driver, vision, directory, "place-carrier", opening["world"],
                                        DESIGN["slot"], "CARRIER TRANSPORT", SHIP)
-        jet, world = repair.place_unit(driver, vision, directory, "place-needlejet", world,
-                                      base.AIRCRAFT, "GUN NEEDLEJET", JET)
+        jet, placed_world = repair.place_unit(driver, vision, directory, "place-needlejet", world,
+                                             base.AIRCRAFT, "GUN NEEDLEJET", JET)
+        world = deepcopy(placed_world)
         driver.click(24, 538)
         input_control(driver, "ctrl+k")
 

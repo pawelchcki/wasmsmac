@@ -152,9 +152,12 @@ class WorkshopMixedCarrierTests(unittest.TestCase):
             self.assertEqual(row["world"]["units"][1:7], baseline["world"]["units"][1:7])
             self.assertEqual(row["energy"], baseline["energy"])
             self.assertEqual(row["native_minerals"], baseline["native_minerals"])
-        actor = self.output["placement"]["ship"]["unit"]
-        self.assertEqual((actor["runtime_id"], actor["prototype_id"], actor["owner"], actor["home_base_id"]),
-                         (CARRIER, 127, 1, 0))
+        at_home = self.phases["at-home"]["world"]["units"]
+        for role, index, prototype in (("ship", CARRIER, 127), ("aircraft", JET, 67)):
+            actor = self.output["placement"][role]["unit"]
+            self.assertEqual(actor, at_home[index])
+            self.assertEqual((actor["runtime_id"], actor["prototype_id"], actor["owner"], actor["home_base_id"],
+                              actor["x"], actor["y"], actor["movement_spent"]), (index, prototype, 1, 0, 19, 67, 0))
 
 
 if __name__ == "__main__":
