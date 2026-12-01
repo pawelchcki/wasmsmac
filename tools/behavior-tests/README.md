@@ -60,6 +60,14 @@ Flares and Nexus Race traces also expose 1, 1, 1 and 3 prompt clicks.
 Keyboard actions and geometry without a recorded click receipt remain
 outside input coverage.
 
+The original labor and terrain routes add 3 Riot Remedy clicks, 2 Chiron
+Preserve founding clicks, 1 Chiron Preserve turn-replay click, 4 Thorny
+Vineyard Sensor clicks and 1 Recon Speeder activation click.
+“Open worker jobs” describes the Riot Remedy mouse receipt without a
+control ID. The Recon Speeder context-opening right click remains on its
+existing `map_input` path. Keyboard actions, native tile coordinates and
+projected geometry provide no additional mouse receipts.
+
 Eight recorded Load Map source-control profiles now match the bounded
 [first-city native production projection](ui/startup-production-transfer.md):
 project, actual native mineral stock, source-derived recipe price, population and

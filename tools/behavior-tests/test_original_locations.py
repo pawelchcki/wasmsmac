@@ -205,6 +205,66 @@ class OriginalLocationsTests(unittest.TestCase):
              '/observations/0/output/trace/10/turn_input/click_viewport_point': ('second-east', [890, 584], VIEWPORT_SPACE)},
         )
 
+    def test_labor_and_terrain_index_only_original_mouse_receipts(self):
+        receipts = (
+            ('ai-late-riot-remedy', '26d232b08b3b17c56bd4f68a7b9e8d4f987df4ae149bb7fef53e295675113ae0', (
+                (0, 'before-worker', 'Open worker jobs', [289, 652]),
+                (1, 'jobs', 'doctor', [260, 392]), (2, 'doctor-selected', 'ok', [360, 449]),
+            )),
+            ('chiron-preserve-founding', 'b7cabeb8583555c17a135521e217f840c16397394a76f25bdced701b8487f48b', (
+                (1, 'naming', 'ok', [390, 344]), (2, 'founded-notice', 'ok', [511, 432]),
+            )),
+            ('chiron-preserve-turn-replay', '8aa8e5731e7ccd098a7ce7e5cc5214cc2e440d4360cb3e1ff7c24508a5c8207b', (
+                (0, 'loaded', 'turn-complete-label', [890, 584]),
+            )),
+            ('thorny-vineyard-sensor', '6b617bb2d488fd5134eca1da0105584455d52e6baed6147acbf48d2d54d85850', (
+                (1, 'moved-west', 'menu', [60, 539]), (2, 'game-menu', 'terraform', [27, 445]),
+                (3, 'terraform-menu', 'terrain-8', [315, 171]),
+                (4, 'sensor-issued', 'turn-complete', [890, 584]),
+            )),
+            ('recon-speeder-deployment', '15c08a18b52d13b298dde8c83fa86d57a08bcb0e4b08275d01b8e2c98bbe22a2', (
+                (1, 'context', 'activate-unit-here', [620, 343]),
+            )),
+        )
+        expected = {}
+        for name, digest, entries in receipts:
+            source = f'state_trace/observations/smacx-gog-2.0-{name}.json'
+            archive = read_json(ROOT / source)
+            case = read_json(ROOT / f'state_trace/cases/{name}.json')
+            output, = validate_observations(archive, case).values()
+            self.assertEqual((archive['reference']['kind'], archive['reference']['adapter_sha256'], archive['repeat']),
+                             ('original-executable', digest, 2))
+            trace = output['trace']
+            self.assertEqual(tuple(i for i, stage in enumerate(trace)
+                                   if 'click_viewport_point' in stage.get('input', {})),
+                             tuple(i for i, _, _, _ in entries))
+            expected[source] = {}
+            for i, stage, label, point in entries:
+                receipt = {'click_viewport_point': point}
+                if label != 'Open worker jobs':
+                    receipt['control'] = label
+                self.assertEqual((trace[i]['id'], trace[i]['input']), (stage, receipt))
+                expected[source][f'/observations/0/output/trace/{i}/input/click_viewport_point'] = (stage, label, point)
+
+        rows = [row for row in locations(ROOT, ('point',)) if row['source'] in expected]
+        self.assertEqual(len(rows), len({(row['source'], row['pointer']) for row in rows}))
+        clicks = [row for row in rows if '/input/' in row['pointer']]
+        self.assertEqual(len(clicks), 11)
+        for source, pointers in expected.items():
+            found = {row['pointer']: (row['checkpoint'], row['label'], row['point'])
+                     for row in clicks if row['source'] == source}
+            self.assertEqual(found, pointers)
+        for row in clicks:
+            self.assertEqual((row['space'], row['viewport_size'], row['repeat']), (VIEWPORT_SPACE, [1024, 768], 2))
+            self.assertNotIn('actor', row)
+        right_click, = [row for row in rows if row['source'].endswith('recon-speeder-deployment.json')
+                        and row['pointer'].endswith('/right_click_viewport_point')]
+        self.assertEqual((right_click['pointer'], right_click['checkpoint'], right_click['space'],
+                          right_click['point'], right_click['viewport_size']), (
+            '/observations/0/output/trace/0/map_input/right_click_viewport_point',
+            'loaded', VIEWPORT_SPACE, [528, 312], [1024, 768],
+        ))
+
     def test_native_local_tiles_worked_tiles_and_painted_readouts_are_locatable(self):
         case = 'workshop-armored-sea-former-height-refusal-and-lower'
         entries = [row for row in locations(ROOT, ('point',))

@@ -160,10 +160,16 @@ TRACE_CLICK_CONTRACTS = {
     'game.ai_late_dust_expiry.v1',
     'game.ai_late_solar_flares.v1',
     'game.ai_late_nexus_race.v1',
+    'game.ai_late_riot_remedy.v1',
+    'game.chiron_preserve_found.v1',
+    'game.chiron_preserve_turn_replay.v1',
+    'reference.thorny_vineyard_sensor.v1',
+    'game.recon_speeder_deployment.v1',
 }
 
-# These two map clicks have receipt coordinates and no recorded control ID.
+# These clicks have receipt coordinates and no recorded control ID.
 UNNAMED_TRACE_CLICK_LABELS = {
+    'game.ai_late_riot_remedy.v1': {'before-worker': 'Open worker jobs'},
     'game.ai_late_rover_solar.v1': {'loaded': 'Select Rover Formers'},
     'game.children_of_earth_perimeter_defense.v1': {'activate': 'Select stack on map'},
 }
