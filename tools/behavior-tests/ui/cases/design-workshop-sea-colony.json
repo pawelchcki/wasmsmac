@@ -1,0 +1,365 @@
+{
+  "version": 1,
+  "name": "Original armored Sea Colony offshore founding",
+  "cases": [
+    {
+      "id": "workshop-armored-sea-colony-refusal-and-founding",
+      "algorithm": "ui.workshop_sea_colony_founding.v1",
+      "input": {
+        "fixture": {
+          "seed": 1,
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "viewport": [
+            1024,
+            768
+          ],
+          "map": "flat-arid-with-shallow-coast-40-by-80",
+          "added_starting_technologies": [
+            "DocFlex",
+            "Indust"
+          ],
+          "capital_tile": [
+            19,
+            67
+          ],
+          "adjacent_tile": [
+            21,
+            67
+          ],
+          "founding_tile": [
+            23,
+            67
+          ],
+          "placement": "original-scenario-create-unit"
+        },
+        "steps": [
+          {
+            "id": "initial",
+            "view": "map",
+            "input": null
+          },
+          {
+            "id": "open-workshop",
+            "view": "workshop",
+            "input": "u",
+            "draft_armor": 0,
+            "price": 56
+          },
+          {
+            "id": "open-armor",
+            "view": "armor",
+            "input": [
+              295,
+              401
+            ],
+            "target": "armor",
+            "draft_armor": 0
+          },
+          {
+            "id": "choose-synthmetal",
+            "view": "workshop",
+            "input": [
+              402,
+              219
+            ],
+            "target": "cell-0-1",
+            "draft_armor": 1,
+            "price": 64
+          },
+          {
+            "id": "apply-sea-colony",
+            "view": "workshop",
+            "input": [
+              295,
+              500
+            ],
+            "target": "apply",
+            "draft_armor": 1,
+            "price": 64
+          },
+          {
+            "id": "done-workshop",
+            "view": "map",
+            "input": [
+              295,
+              524
+            ],
+            "target": "done"
+          },
+          {
+            "id": "editor-warning",
+            "view": "warning",
+            "input": "ctrl+k",
+            "focus": 0
+          },
+          {
+            "id": "focus-consent",
+            "view": "warning",
+            "input": [
+              229,
+              373
+            ],
+            "target": "option-1",
+            "focus": 1
+          },
+          {
+            "id": "editor-on",
+            "view": "map",
+            "input": [
+              510,
+              402
+            ],
+            "target": "ok"
+          },
+          {
+            "id": "map-view",
+            "view": "map",
+            "input": "v",
+            "selection": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "open-map-menu",
+            "view": "root",
+            "input": [
+              24,
+              538
+            ],
+            "target": "map-menu",
+            "selection": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "open-scenario",
+            "view": "scenario",
+            "input": [
+              26,
+              466
+            ],
+            "target": "menu-6",
+            "selection": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "open-create-unit",
+            "view": "creator",
+            "input": [
+              192,
+              70
+            ],
+            "target": "scenario-row-3",
+            "selection": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "first-creator-scroll",
+            "view": "creator",
+            "input": [
+              839,
+              465
+            ],
+            "target": "scroll-track",
+            "selection": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "final-creator-scroll",
+            "view": "creator",
+            "input": [
+              839,
+              465
+            ],
+            "target": "scroll-track",
+            "selection": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "focus-authored-pod",
+            "view": "creator",
+            "input": [
+              300,
+              373
+            ],
+            "target": "create-option-5",
+            "selection": [
+              0,
+              0
+            ],
+            "selected": "SEA COLONY POD",
+            "focus_row": 5
+          },
+          {
+            "id": "place-authored-pod",
+            "view": "map",
+            "input": [
+              654,
+              520
+            ],
+            "target": "create-ok",
+            "selection": [
+              0,
+              7
+            ]
+          },
+          {
+            "id": "editor-off",
+            "view": "map",
+            "input": "ctrl+k",
+            "selection": [
+              0,
+              7
+            ]
+          },
+          {
+            "id": "select-authored-pod",
+            "view": "map",
+            "input": "Tab",
+            "selection": [
+              1,
+              7
+            ]
+          },
+          {
+            "id": "launch-near",
+            "view": "map",
+            "input": "KP_Right",
+            "selection": [
+              1,
+              7
+            ],
+            "water": [
+              21,
+              488
+            ]
+          },
+          {
+            "id": "attempt-adjacent-base",
+            "view": "map",
+            "input": "b",
+            "selection": [
+              1,
+              7
+            ],
+            "water": [
+              21,
+              488
+            ],
+            "immediate": true
+          },
+          {
+            "id": "launch-offshore",
+            "view": "map",
+            "input": "KP_Right",
+            "selection": [
+              1,
+              7
+            ],
+            "water": [
+              23,
+              462
+            ]
+          },
+          {
+            "id": "open-found-name",
+            "view": "name",
+            "input": "b",
+            "selection": [
+              1,
+              7
+            ]
+          },
+          {
+            "id": "cancel-found-name",
+            "view": "map",
+            "input": [
+              629,
+              345
+            ],
+            "target": "cancel",
+            "selection": [
+              1,
+              7
+            ],
+            "water": [
+              23,
+              462
+            ]
+          },
+          {
+            "id": "reopen-found-name",
+            "view": "name",
+            "input": "b",
+            "selection": [
+              1,
+              7
+            ]
+          },
+          {
+            "id": "confirm-sea-base",
+            "view": "monument",
+            "input": [
+              385,
+              345
+            ],
+            "target": "ok",
+            "selection": [
+              1,
+              -1
+            ],
+            "button": "BACK"
+          },
+          {
+            "id": "dismiss-founding",
+            "view": "monument",
+            "input": "Return",
+            "selection": [
+              1,
+              -1
+            ],
+            "button": "CLOSE"
+          },
+          {
+            "id": "close-monument-gallery",
+            "view": "notice",
+            "input": [
+              926,
+              755
+            ],
+            "target": "monument-control",
+            "selection": [
+              1,
+              -1
+            ]
+          },
+          {
+            "id": "acknowledge-founding",
+            "view": "city",
+            "input": "Return",
+            "selection": [
+              1,
+              -1
+            ]
+          },
+          {
+            "id": "close-founded-city",
+            "view": "map",
+            "input": "Escape"
+          }
+        ]
+      }
+    }
+  ]
+}
