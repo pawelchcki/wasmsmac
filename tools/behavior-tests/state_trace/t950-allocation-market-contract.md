@@ -1,0 +1,17 @@
+# Original TRACE950 Labs allocation and Hive market comparison
+
+Each route uses two fresh GOG Alien Crossfire processes under Wine 11.20. Both routes load the same sealed `TRACE950.SAV` at MY3051, native turn 951. The unchanged route takes two ordinary turns, following the [frozen Grid trace](t950-hive-energy-grid-contract.md) through MY3053. The second route changes Gaian energy allocation once before taking the same two ordinary turns. The [fixture](cases/t950-allocation-market.json) binds the saved source, earlier Grid record and the uninterrupted original’s private Laboratory and market witnesses. The [observation](observations/smacx-gog-2.0-t950-allocation-market.json) retains 22 allocation checkpoints and five unchanged-route checkpoints.
+
+The original Laboratory Status panel shows total cost 222 and accumulated research 13 before the switch. The native research target is ID 29. Social Engineering opens from the measured Headquarters cascade. The six arrows, three locks and footer buttons have matching painted and native bounds. The measured paint also covers the bars, fills and captions. The Labs arrow [738,709,758,729] receives (748,719), shifting Economy / Psych / Labs from 50% / 0% / 50% to 40% / 0% / 60%. The OK at [265,515,427,535] receives (346,525). The reopened Laboratory Status shows 9 labs per turn, up from 8 before the switch.
+
+On fresh Load and the initial Social Engineering open, the native specialist codes read `[1,1]` at Children of Earth (0,38) and `[3,1,1,1,1]` at Resplendent Oak (4,38). Those codes hold through both turns. Children of Earth’s stored Labs rise from 3 to 4 after the arrow click, while Resplendent Oak’s stay at 5. The fresh Social window has 10 entries in its map-parent registry. The source audit from the uninterrupted original reports 11 for its corresponding window.
+
+| Settled original checkpoint | Gaian research, changed | Gaian research, unchanged | Gaian treasury, changed | Gaian treasury, unchanged |
+| --- | ---: | ---: | ---: | ---: |
+| MY3051 | 13 | 13 | 119 | 119 |
+| MY3052 | 22 | 21 | 112 | 114 |
+| MY3053 | 31 | 29 | 105 | 109 |
+
+Both routes show the same Society Grid (17,13) Nessus Mining Station notice and the same U.N. Headquarters (14,60) Orbital Power Transmitter notice. Each notice’s OK [182,422,840,442] receives (511,432). Sparta Command’s sampled mineral stock follows the same sequence, 1, 46, 67, 108 and 165. The unchanged route’s five full world digests match the frozen Grid record. When comparing the two fresh routes at these five checkpoints, all sampled fields in that world match after allowing for the two observed differences in Gaian research accumulation and treasury. The separate readbacks retain all seven factions’ policies and allocations, all city Labs and the visible windows through the route.
+
+Hive’s settled treasuries are 1,094, 963 and 952 in both fresh routes. Its current policy models read `[1,2,2,3]`, `[1,2,1,3]` and `[1,2,2,3]` in the same years. Both fresh routes retain the previous Hive stake 1,000 and deadline turn 726, with no new initiative notice in this window. The uninterrupted original instead shows an actual Hive Market Initiative notice at native 952 pending MY3053, with stake 1,374, deadline 972 and 16 energy held. Its Laboratory estimate of 8 to 9 and first credit of 9 match the changed route. The market observation stays tied to that separate uninterrupted source. This case measures the selected turns and inputs without assigning a cause to the market difference.
