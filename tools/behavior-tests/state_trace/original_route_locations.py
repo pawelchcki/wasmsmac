@@ -436,6 +436,49 @@ def named_project_locations(project, stage_path, metadata):
                    actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['runtime_id']}, **detail)
 
 
+def city_facility_locations(city, path, metadata, indexed_facilities=()):
+    base = city['base']
+    for position, facility in enumerate(city['installed_facility_ids']):
+        if ((base['runtime_id'], facility) not in indexed_facilities
+                and (label := city['labels'].get(str(facility)))):
+            yield dict(metadata, pointer=pointer((*path, 'base')), kind='point', fields=['x', 'y'],
+                       space=MAP_TILE, label=label, point=[base['x'], base['y']], facility_id=facility,
+                       installed=True, installed_facility_pointer=pointer((*path, 'installed_facility_ids', position)),
+                       actor={'kind': 'base', 'owner_slot': base['owner'], 'native_slot': base['runtime_id']})
+
+
+def epidemic_audit_locations(source, document, stage_lookup):
+    audit = document['audit']['epidemic']
+    refusals = audit['strict_refusals']
+    for index, refusal in enumerate(refusals):
+        (path, stage), = (row for row in stage_lookup.values()
+                          if row[1]['source']['frame_sha256'] == refusal['frame_sha256'])
+        metadata = stage_metadata(source, path, stage)
+        for sample_index, sample in enumerate(refusal['samples']):
+            for city_index, city in enumerate(sample):
+                field = ('audit', 'epidemic', 'strict_refusals', index, 'samples', sample_index, city_index, 'tile')
+                yield dict(metadata, pointer=pointer(field), kind='point', space=MAP_TILE,
+                           label=city['native_label'], point=city['tile'], population=city['population'],
+                           specialists=city['specialists'], worked_mask=city['worked_mask'],
+                           source_receipt_sha256=refusal['source_sha256'], raw_record_sha256=city['raw_record_sha256'],
+                           actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['slot']})
+
+    first = refusals[0]
+    (path, stage), = (row for row in stage_lookup.values() if row[1]['source']['frame_sha256'] == first['frame_sha256'])
+    metadata = dict(stage_metadata(source, path, stage), source_receipt_sha256=audit['source_sha256'])
+    names = {(city['owner'], *city['tile']): city['native_label'] for city in first['samples'][0]}
+    bases = document['worlds'][stage['world']]['native']['bases']
+    native_slots = {(city['owner'], city['x'], city['y']): city['runtime_id'] for city in bases}
+    for key in ('exact_affected_native_rows', 'observed_population_deltas'):
+        for index, city in enumerate(audit[key]):
+            site = (city['owner'], *city['tile'])
+            population = {'population_before': city['before'], 'population_pending': city['pending']} if 'before' in city else {}
+            yield dict(metadata, pointer=pointer(('audit', 'epidemic', key, index, 'tile')),
+                       kind='point', space=MAP_TILE, label=names.get(site, 'Observed city population change'),
+                       point=city['tile'], actor={'kind': 'base', 'owner_slot': city['owner'],
+                                                 'native_slot': native_slots[site]}, **population)
+
+
 def worked_city_locations(source, document, stage_lookup):
     audit = document.get('audit', {})
     for domain in ('growth', 'assembly'):
@@ -488,7 +531,39 @@ def recovered_input_location(source, document, stage_lookup):
     return dict(metadata, pointer='/recovered_input/point', kind='point', space=VIEWPORT_SPACE,
                 label=control['label'], point=action['point'], viewport_size=document['coordinates']['viewport_size'],
                 control_pointer=pointer((*stage_path, 'paint', control_index, 'bounds')),
-                after_checkpoint=action['after'], source_receipt_sha256=action['receipt_sha256'])
+                after_checkpoint=action['after'],
+                source_receipt_sha256=(action.get('receipt_sha256') or action['source']['sha256']))
+
+
+def linked_route_input(source, stage_lookup, link):
+    stage_path, stage = stage_lookup[link['stage']]
+    (control_index, control), = ((i, row) for i, row in enumerate(stage['paint']) if row['id'] == link['element'])
+    metadata = stage_metadata(source, stage_path, stage)
+    metadata['control_pointer'] = pointer((*stage_path, 'paint', control_index, 'bounds'))
+    return metadata, control['label']
+
+
+def campaign_save_and_budget_inputs(source, document, stage_lookup):
+    viewport = document['coordinates']['viewport_size']
+    if save := document.get('manual_save_input'):
+        metadata, label = linked_route_input(source, stage_lookup, save)
+        yield dict(metadata, pointer='/manual_save_input/point', kind='point', space=VIEWPORT_SPACE,
+                   label=label, point=save['point'], native_year=save['native_year'], viewport_size=viewport,
+                   source_receipt_sha256=save['source_sha256'])
+    for budget_index, budget in enumerate(document.get('audit', {}).get('budget', ())):
+        links = {link['index']: link for link in budget.get('input_control_links', ())}
+        for index, action in enumerate(budget.get('original_actions', ())):
+            path = ('audit', 'budget', budget_index, 'original_actions', index)
+            if link := links.get(action['index']):
+                metadata, label = linked_route_input(source, stage_lookup, link)
+            else:
+                label = 'Original budget pointer input'
+                metadata = dict(source=source.as_posix(), edition='alien-crossfire', executable_sha256=EXECUTABLE,
+                                case=source.stem, observation_mode='one-consecutive-original-campaign',
+                                checkpoint=f"input-{action['index']}", checkpoint_pointer=pointer(path))
+            yield dict(metadata, pointer=pointer((*path, 'point')), kind='point', space=VIEWPORT_SPACE,
+                       label=label, point=action['point'], native_year=action['native_year'], viewport_size=viewport,
+                       source_receipt_sha256=budget['source_sha256'])
 
 
 def keyboard_movement_locations(source, document, stage_lookup):
@@ -784,17 +859,25 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                                source_receipt_sha256=stage['source']['native-city-names_sha256'],
                                actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['native_slot']})
                 if city := stage.get('city_witness'):
-                    base = city['base']
-                    for position, facility in enumerate(city['installed_facility_ids']):
-                        if ((base['runtime_id'], facility) not in indexed_facilities
-                                and (label := city['labels'].get(str(facility)))):
-                            yield dict(metadata, pointer=pointer((*stage_path, 'city_witness', 'base')),
-                                       kind='point', fields=['x', 'y'], space=MAP_TILE, label=label,
-                                       point=[base['x'], base['y']], facility_id=facility, installed=True,
-                                       installed_facility_pointer=pointer((*stage_path, 'city_witness',
-                                                                           'installed_facility_ids', position)),
-                                       actor={'kind': 'base', 'owner_slot': base['owner'],
-                                              'native_slot': base['runtime_id']})
+                    city_path = (*stage_path, 'city_witness')
+                    if 'installed_facility_ids' in city:
+                        yield from city_facility_locations(city, city_path, metadata, indexed_facilities)
+                    else:
+                        base = city['base']
+                        yield dict(metadata, pointer=pointer((*city_path, 'base')), kind='point', fields=['x', 'y'],
+                                   space=MAP_TILE, label='Original city reading', point=[base['x'], base['y']],
+                                   actor={'kind': 'base', 'owner_slot': base['owner'], 'native_slot': base['runtime_id']})
+                for position, city in enumerate(stage.get('city_facility_witnesses', ())):
+                    facility_metadata = dict(metadata, city_name=city['city_name'],
+                                             source_receipt_sha256=stage['source']['facility_comparison_sha256'])
+                    yield from city_facility_locations(city, (*stage_path, 'city_facility_witnesses', position),
+                                                       facility_metadata)
+                if budget := stage.get('budget_witness'):
+                    city = budget['native_city']
+                    yield dict(metadata, pointer=pointer((*stage_path, 'budget_witness', 'city_budget', 'tile')),
+                               kind='point', space=MAP_TILE, label='Energy Banks city', point=budget['city_budget']['tile'],
+                               source_receipt_sha256=stage['source']['budget_audit_sha256'],
+                               actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['runtime_id']})
                 if tile := stage.get('newly_worked_tile'):
                     stem = (*stage_path, 'newly_worked_tile')
                     yield dict(metadata, pointer=pointer((*stem, 'tile')), kind='point', space=MAP_TILE,
@@ -828,6 +911,10 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
             yield from original_city_phase_locations(source, document, stage_lookup)
             if 'recovered_input' in document:
                 yield recovered_input_location(source, document, stage_lookup)
+            if document.get('audit', {}).get('epidemic', {}).get('strict_refusals'):
+                yield from epidemic_audit_locations(source, document, stage_lookup)
+            yield from campaign_save_and_budget_inputs(source, document, stage_lookup)
+            transports = {witness['before']: witness for witness in document.get('journal_transport_witnesses', ())}
             linked_inputs = {link['index']: link for link in document.get('input_control_links', ())}
             transitions = {link['index']: link for link in document.get('transition_inputs', ())}
             for index, action in enumerate(document['original_inputs']):
@@ -835,12 +922,9 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                     continue
                 target = inputs.get(action['index'])
                 if link := linked_inputs.get(action['index']):
-                    stage_path, stage = stage_lookup[link['stage']]
-                    (control_index, control), = ((i, row) for i, row in enumerate(stage['paint'])
-                                                 if row['id'] == link['element'])
-                    label = control['label']
-                    metadata = stage_metadata(source, stage_path, stage)
-                    metadata['control_pointer'] = pointer((*stage_path, 'paint', control_index, 'bounds'))
+                    metadata, label = linked_route_input(source, stage_lookup, link)
+                    if (witness := transports.get(link['stage'])) and witness['point'] == action['point']:
+                        metadata.update(after_checkpoint=witness['after'], source_receipt_sha256=witness['source']['sha256'])
                 elif transition := transitions.get(action['index']):
                     stage_path, stage = stage_lookup[transition['before']]
                     label = 'Original pointer input'

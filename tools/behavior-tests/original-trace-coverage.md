@@ -5902,6 +5902,16 @@ Sparta Command retains the installed Planetary Energy Grid at the
 final original Save Game checkpoint.
 [Turn 960 campaign](state_trace/post-retirement-t960.md)
 
+The Turn 960 through Turn 970 uninterrupted archive keeps 54 original
+checkpoints and 58 original physical inputs. It records six painted
+Hive market deadlines, the three exact exceptional workforce rows
+at the original Prometheus epidemic, and the strict observation
+recovery. Reserves fall from 49 to zero while both original Energy
+Banks reports retain income 9, maintenance 16, and the same installed
+facilities at both Gaian city sites. All seven original faction slots
+and 513 final units remain tied to the settled native map.
+[Turn 970 campaign](state_trace/post-retirement-t970.md)
+
 The original location index now includes 116 registered Turn 920
 Workshop rectangles, the Hovertank title glyph, and 24 original
 Terraform menu separators. It also exposes the named original city
