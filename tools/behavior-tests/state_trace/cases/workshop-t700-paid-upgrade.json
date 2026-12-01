@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "name": "Original TRACE700 paid standing Recon Rover upgrade",
+  "cases": [
+    {
+      "id": "workshop-t700-recon-speeder-paid-field-upgrade",
+      "algorithm": "reference.workshop_t700_paid_upgrade.v1",
+      "input": {
+        "source_case": "workshop-t700-recon-speeder-free-upgrade-no",
+        "source_archive_sha256": "44b6fe0b37349263080270e6d42cacd1ebe4080efca69907ac91cac60554555d",
+        "save_sha256": "5de8c885077926205c1d952d9bf98c07b9115769a7e7abc6a151a9a972864b55",
+        "pending_native_turn": 705,
+        "source_design_id": 65,
+        "replacement_design_id": 64,
+        "quoted_price": 150,
+        "quoted_reserve": 333,
+        "standing_tile": [0, 38],
+        "target_actor_slots": [42, 43, 44, 45, 46],
+        "production_city_tile": [4, 38]
+      }
+    }
+  ]
+}
