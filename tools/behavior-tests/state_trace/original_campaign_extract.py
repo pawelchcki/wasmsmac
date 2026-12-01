@@ -10,6 +10,7 @@ import re
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from original_locations import is_rectangle
 from state_trace.original_campaign_verify import read, require, verify
 
 
@@ -195,6 +196,32 @@ def extract(campaign, saves, through):
                 human_measured_geometry=geometry, human_native_checkpoints=human_manual(campaign, through))
 
 
+def require_actor_tile(record, owner, width, height, year):
+    require(record['owner'] == owner and record.get('tile') == [record['x'], record['y']]
+            and 0 <= record.get('tile_visibility_mask', -1) <= 255,
+            f'Normalized original actor ownership or tile mismatch at MY{year}')
+    x, y = record['tile']
+    require(0 <= x < width and 0 <= y < height and (x + y) % 2 == 0,
+            f'Normalized original actor tile outside source map at MY{year}')
+
+
+def require_settled_hud(turn, viewport):
+    year = turn['year']
+    hud = turn['settled_hud']
+    labels = {'mission-year': f'MISSION YEAR {year}', 'turn-complete': 'TURN COMPLETE'}
+    require([item['id'] for item in hud] == list(labels), f'Original settled HUD rows differ at MY{year}')
+    width, height = viewport
+    for item in hud:
+        bounds = item['bounds']
+        label = item['painted_label']
+        require(bounds is None or (is_rectangle(bounds) and 0 <= bounds[0] < bounds[2] <= width
+                                   and 0 <= bounds[1] < bounds[3] <= height),
+                f'Original settled HUD bounds outside the viewport at MY{year}')
+        agrees = label == labels[item['id']] if label else None
+        require((bounds is not None or label is None) and item['agrees_with_expected'] is agrees,
+                f'Original settled HUD text agreement differs at MY{year}')
+
+
 def validate(document):
     turns = document['settled_turns']
     complete = document['completed_turns']
@@ -217,6 +244,7 @@ def validate(document):
         year = turn['year']
         require(turn['native_turn'] + 2100 == year and turn['native_turn'] - 1 == turn['completed_turns'],
                 'Normalized original campaign calendar mismatch')
+        require_settled_hud(turn, manifest['viewport'])
         evidence = turn['provenance']
         require(all(SHA256.fullmatch(evidence[field]) for field in ('checkpoint_sha256', 'viewport_frame_sha256')),
                 'Normalized original checkpoint provenance has an invalid digest')
@@ -237,12 +265,7 @@ def validate(document):
         for player in players:
             owner = player['id']
             for record in player['units'] + player['cities']:
-                require(record['owner'] == owner and record.get('tile') == [record['x'], record['y']]
-                        and 0 <= record.get('tile_visibility_mask', -1) <= 255,
-                        f'Normalized original actor ownership or tile mismatch at MY{year}')
-                x, y = record['tile']
-                require(0 <= x < width and 0 <= y < height and (x + y) % 2 == 0,
-                        f'Normalized original actor tile outside source map at MY{year}')
+                require_actor_tile(record, owner, width, height, year)
             units.extend(row['runtime_id'] for row in player['units'])
             cities.extend(row['runtime_id'] for row in player['cities'])
             prior_faction = previous['all_factions'][owner - 1] if previous else None
@@ -250,7 +273,8 @@ def validate(document):
                     f'Normalized original faction activity differs at MY{year}')
         known_prototypes = {row['slot'] for row in registries[turn['prototype_registry_sha256']]}
         for unit in turn['neutral_units']:
-            require(unit['owner'] == 0 and unit['prototype_id'] in known_prototypes,
+            require_actor_tile(unit, 0, width, height, year)
+            require(unit['prototype_id'] in known_prototypes,
                     f'Normalized original neutral actor readback differs at MY{year}')
             units.append(unit['runtime_id'])
         require(all(unit['prototype_id'] in known_prototypes for player in players for unit in player['units']),

@@ -433,6 +433,56 @@ def locations(directory, kinds=('rectangle',)):
                     yield entry
 
 
+def campaign_geometry(elements, path, checkpoint, viewport, metadata, kinds):
+    for kind, field, label, _, space, value in walk_geometry(elements, kinds, space=VIEWPORT_SPACE):
+        entry = dict(metadata, pointer=json_pointer((*path, *field)), checkpoint=checkpoint,
+                     label=label, space=space, kind=kind)
+        entry['bounds' if kind == 'rectangle' else 'point'] = value
+        entry.update(element_metadata(elements, field, space))
+        if space == VIEWPORT_SPACE:
+            entry.setdefault('viewport_size', viewport)
+        yield entry
+
+
+def campaign_locations(directory, kinds=('rectangle',)):
+    """List locations from recorded single campaigns with their own provenance."""
+    for source in sorted((directory / 'state_trace' / 'original-campaign-observations').glob('*.json')):
+        data = read_json(source)
+        manifest = data.get('provenance', {})
+        executable = manifest.get('executable_sha256')
+        mode = data.get('observation_mode')
+        if executable not in ORIGINALS or data.get('schema_version') != 1 or mode != 'one-consecutive-original-campaign':
+            continue
+        viewport = manifest['viewport']
+        metadata = {'source': source.relative_to(directory).as_posix(), 'edition': ORIGINALS[executable],
+                    'executable_sha256': executable, 'case': source.stem, 'observation_mode': mode}
+        for index, turn in enumerate(data['settled_turns']):
+            checkpoint = f"MY{turn['year']}"
+            path = ('settled_turns', index)
+            if 'rectangle' in kinds:
+                yield from campaign_geometry(turn['settled_hud'], (*path, 'settled_hud'), checkpoint,
+                                             viewport, metadata, ('rectangle',))
+            if 'point' in kinds:
+                groups = [(('all_factions', faction_index, series), kind, player[series])
+                          for faction_index, player in enumerate(turn['all_factions'])
+                          for series, kind in (('units', 'unit'), ('cities', 'base'))]
+                groups.append((('neutral_units',), 'unit', turn['neutral_units']))
+                for group, kind, actors in groups:
+                    for actor_index, row in enumerate(actors):
+                        slot = row['runtime_id']
+                        actor = {'kind': kind, 'owner_slot': row['owner'], 'native_slot': slot}
+                        if kind == 'unit':
+                            actor['prototype_name'] = row['prototype_name']
+                        label = row.get('prototype_name', f"Faction {row['owner']} {kind} {slot}")
+                        pointer = json_pointer((*path, *group, actor_index, 'tile'))
+                        yield dict(metadata, checkpoint=checkpoint, pointer=pointer, label=label, kind='point',
+                                   space=MAP_TILE, point=row['tile'], actor=actor)
+        for index, measured in enumerate(data['human_measured_geometry']):
+            path = ('human_measured_geometry', index, 'observed_elements')
+            yield from campaign_geometry(measured['observed_elements'], path, measured['checkpoint'],
+                                         viewport, metadata, kinds)
+
+
 def parse_viewport_size(value):
     match = re.fullmatch(r'([1-9][0-9]*)[x×]([1-9][0-9]*)', value)
     if not match:
@@ -452,6 +502,7 @@ def main(argv=None):
     parser.add_argument('--actor-kind', choices=tuple(ACTOR_GROUPS.values()), help='filter recorded base or unit points')
     parser.add_argument('--owner-slot', type=int, choices=range(8), help='filter original actor points by owner')
     parser.add_argument('--kind', choices=('rectangle', 'point', 'all'))
+    parser.add_argument('--campaigns', action='store_true', help='search single original campaigns')
     parser.add_argument('--summary', action='store_true', help='count records by coordinate space')
     args = parser.parse_args(argv)
     search = args.match.casefold() if args.match else None
@@ -459,7 +510,8 @@ def main(argv=None):
     totals = Counter()
     kind = args.kind or ('point' if args.actor_kind or args.owner_slot is not None else 'rectangle')
     kinds = ('rectangle', 'point') if kind == 'all' else (kind,)
-    for entry in locations(ROOT, kinds):
+    catalogue = campaign_locations if args.campaigns else locations
+    for entry in catalogue(ROOT, kinds):
         actor = entry.get('actor', {})
         if ((args.actor_kind and actor.get('kind') != args.actor_kind)
                 or (args.owner_slot is not None and actor.get('owner_slot') != args.owner_slot)):

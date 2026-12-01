@@ -4899,6 +4899,20 @@ behind the full-screen milestone varies between native modes 0 and 10.
 [Original Infantry Air Superiority](state_trace/design-workshop-ground-sam.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-ground-sam.json)
 
+## Consecutive original campaign
+
+The recorded original Alien Crossfire campaign covers 71 settled mission
+years from MY2101 through MY2171. Each settled record carries all seven
+factions’ research, city queues and actor positions. The Gaians authored
+and built Laser Squad and Recon Rover through the original Workshop and
+city production, then deployed both units using normal orders. Eight save
+receipts cover the opening and every ten completed turns. The asset-free
+location catalogue exposes the measured campaign HUD, city and unit tiles,
+research and Workshop controls, and camera evidence. This record follows
+one continuous original campaign and has a separate observation count.
+[Consecutive original campaign](state_trace/original-campaign-longitudinal.md) ·
+[Original observations](state_trace/original-campaign-observations/citizen-gaian-farm-turn-070.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

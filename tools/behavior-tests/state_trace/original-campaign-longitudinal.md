@@ -27,3 +27,15 @@ The initial Hold under the default preference passed the first checkpoint. The c
 The human selected Applied Physics, Doctrine: Mobility, Industrial Base, Social Psych, Industrial Economics, Doctrine: Flexibility and Ethical Calculus through original measured controls. The first six completed by MY2171. The original Workshop applied Laser Squad in slot 64 and Recon Rover in slot 65. Gaia's Landing finished the two prototypes in MY2124 and MY2156 through regular production. Original controls moved the Laser Squad from `[19, 67]` to `[21, 67]` in MY2124 and the Recon Rover from `[19, 67]` through `[17, 67]` to `[15, 67]` in MY2161. The record carries the native and viewport evidence for these actions. Each rival's research, city projects and settled unit census are recorded by faction and year. Unit-count comparisons establish differences in settled rosters. Identification of underlying orders, combat or allocation substeps requires the corresponding native event observer.
 
 From a checkout with no original assets, run `python3 tools/behavior-tests/state_trace/original_campaign_extract.py validate tools/behavior-tests/state_trace/original-campaign-observations/citizen-gaian-farm-turn-070.json`. The validator checks the pinned recorder, scenario provenance, native year and action order, faction and entity layout, project and research attribution, registry references and Save Game receipt order. Running extraction again from the same raw observations checks projection reproducibility. Independent original playthroughs remain open.
+
+## Looking up locations
+
+Use the location catalogue to look up original native tiles, viewport bounds,
+and the measured camera origin. The returned JSON includes the coordinate
+space and the pointer to the underlying observation. Widget rectangles retain
+the original local and subtree visibility flags where recorded.
+
+```sh
+python3 tools/behavior-tests/original_locations.py --campaigns --checkpoint MY2156 --owner-slot 1 --match 'Recon Rover'
+python3 tools/behavior-tests/original_locations.py --campaigns --checkpoint campaign-fifty-map --kind all
+```

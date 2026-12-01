@@ -7,6 +7,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
+from original_locations import CAMERA_PIXEL, MAP_TILE, VIEWPORT_SPACE, campaign_locations
 from state_trace.original_campaign_extract import validate
 from state_trace.original_campaign_verify import verify
 
@@ -120,6 +121,37 @@ class OriginalCampaignExtractTests(unittest.TestCase):
         record['settled_turns'][-1]['all_factions'][0]['units'][0]['tile'][0] += 2
         with self.assertRaisesRegex(ValueError, 'actor ownership or tile mismatch'):
             validate(record)
+
+    def test_normalized_neutral_actor_requires_observed_tile(self):
+        record = copy.deepcopy(self.record)
+        turn = record['settled_turns'][-1]
+        row = dict(turn['all_factions'][0]['units'][0], owner=0, runtime_id=999, tile=[0, 0])
+        turn['neutral_units'].append(row)
+        with self.assertRaisesRegex(ValueError, 'actor ownership or tile mismatch'):
+            validate(record)
+
+    def test_normalized_painted_hud_bounds_use_client_pixels(self):
+        record = copy.deepcopy(self.record)
+        record['settled_turns'][-1]['settled_hud'][0]['bounds'][2] = 1025
+        with self.assertRaisesRegex(ValueError, 'HUD bounds outside the viewport'):
+            validate(record)
+
+    def test_location_catalogue_exposes_native_actor_viewport_and_camera(self):
+        entries = list(campaign_locations(Path(__file__).parent, ('rectangle', 'point')))
+        rover, = [entry for entry in entries if entry['checkpoint'] == 'MY2156' and entry['label'] == 'Recon Rover']
+        self.assertEqual((rover['space'], rover['point'], rover['actor']['owner_slot']), (MAP_TILE, [19, 67], 1))
+        hud, = [entry for entry in entries if entry['checkpoint'] == 'MY2151' and entry['label'] == 'turn-complete']
+        self.assertEqual((hud['space'], hud['viewport_size'], hud['bounds']),
+                         (VIEWPORT_SPACE, [1024, 768], [839, 579, 957, 589]))
+        camera, = [entry for entry in entries if entry['checkpoint'] == 'campaign-fifty-map'
+                   and entry['space'] == CAMERA_PIXEL]
+        self.assertEqual(camera['point'], [0, 0])
+        self.assertTrue(all(entry['observation_mode'] == 'one-consecutive-original-campaign' for entry in entries))
+        for entry in (rover, hud, camera):
+            field = self.record
+            for part in entry['pointer'].split('/')[1:]:
+                field = field[int(part) if isinstance(field, list) else part]
+            self.assertEqual(field, entry.get('point', entry.get('bounds')))
 
     def test_action_cannot_occur_after_the_observed_turn_settles(self):
         record = copy.deepcopy(self.record)
