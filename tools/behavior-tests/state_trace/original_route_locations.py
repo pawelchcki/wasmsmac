@@ -68,6 +68,8 @@ def stage_locations(source, document, path, stage, kinds):
         yield from actors(document, stage, metadata)
     if 'rectangle' in kinds:
         viewport = document['coordinates']['viewport_size']
+        if save_proof := stage['source'].get('save_named_proof_sha256'):
+            metadata['source_receipt_sha256'] = save_proof
         for index, control in enumerate(stage['paint']):
             flags = {key: control[key] for key in ('selected', 'focused') if key in control}
             state = {'element_state': flags} if flags else {}
@@ -946,6 +948,7 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
             transports = {witness['before']: witness for witness in document.get('journal_transport_witnesses', ())}
             linked_inputs = {link['index']: link for link in document.get('input_control_links', ())}
             transitions = {link['index']: link for link in document.get('transition_inputs', ())}
+            research = document.get('audit', {}).get('research', {})
             for index, action in enumerate(document['original_inputs']):
                 if 'point' not in action:
                     continue
@@ -959,6 +962,11 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                     label = 'Original pointer input'
                     metadata = stage_metadata(source, stage_path, stage)
                     metadata.update(transition_role=transition['role'], after_checkpoint=transition['after'])
+                elif action == research.get('selection_input'):
+                    stage_path, stage = stage_lookup[research['selection_stage']]
+                    label = 'Original research selection'
+                    metadata = stage_metadata(source, stage_path, stage)
+                    metadata['source_receipt_sha256'] = research['source_sha256']
                 elif target is None:
                     label = 'Original pointer input'
                     metadata = dict(source=source.as_posix(), edition='alien-crossfire', executable_sha256=EXECUTABLE,

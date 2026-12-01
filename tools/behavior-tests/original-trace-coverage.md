@@ -5929,6 +5929,15 @@ balances, stakes, and deadlines. The final Save Game records 40 cities
 and 593 units with all seven original faction slots.
 [Turn 990 campaign](state_trace/post-retirement-t990.md)
 
+The Turn 990 through Turn 1000 campaign preserves 58 checkpoints and
+52 journal inputs. Nanometallurgy awards native technology 15 in MY3098,
+and the original Matter Compression choice sets target 19. At Oak,
+the original haze notice names a ten-year penalty. Direct city intake
+samples show two energy at settlement compared with three in the notice.
+Ten original Hive market notices and the four-digit Save Game preserve
+their observed states. The final map records 40 cities and 633 units.
+[Turn 1000 campaign](state_trace/post-retirement-t1000.md)
+
 The original location index now includes 116 registered Turn 920
 Workshop rectangles, the Hovertank title glyph, and 24 original
 Terraform menu separators. It also exposes the named original city
