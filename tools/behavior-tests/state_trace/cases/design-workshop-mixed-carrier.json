@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "name": "Original Carrier Deck and Repair Bay combination with mixed cargo",
+  "cases": [
+    {
+      "id": "workshop-carrier-repair-mixed-cargo",
+      "algorithm": "reference.workshop_mixed_carrier.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "map": "40x80 arid with coastal shallows",
+          "seed": 1,
+          "added_starting_technologies": [
+            "DocFlex",
+            "DocAir",
+            "Metal",
+            "Neural"
+          ],
+          "home": [
+            19,
+            67
+          ],
+          "stack_water": [
+            20,
+            66
+          ],
+          "destination": [
+            22,
+            66
+          ]
+        },
+        "workshop_steps": [
+          {
+            "id": "open-workshop",
+            "control": "u",
+            "screen": "workshop",
+            "slot": 68,
+            "abilities": 32,
+            "focus": null
+          },
+          {
+            "id": "select-stock-foil",
+            "control": [
+              59,
+              731
+            ],
+            "screen": "workshop",
+            "slot": 3,
+            "abilities": 0,
+            "focus": null
+          },
+          {
+            "id": "first-picker",
+            "control": [
+              727,
+              309
+            ],
+            "screen": "first",
+            "slot": 3,
+            "abilities": 0,
+            "focus": 0
+          },
+          {
+            "id": "focus-pressure-hull",
+            "control": "Down",
+            "screen": "first",
+            "slot": 3,
+            "abilities": 0,
+            "focus": 1
+          },
+          {
+            "id": "focus-carrier",
+            "control": "Down",
+            "screen": "first",
+            "slot": 3,
+            "abilities": 0,
+            "focus": 2
+          },
+          {
+            "id": "choose-carrier",
+            "control": "Return",
+            "screen": "workshop",
+            "slot": 3,
+            "abilities": 128,
+            "focus": null
+          },
+          {
+            "id": "second-picker",
+            "control": [
+              727,
+              404
+            ],
+            "screen": "second",
+            "slot": 3,
+            "abilities": 128,
+            "focus": 0
+          },
+          {
+            "id": "focus-second-hull",
+            "control": "Down",
+            "screen": "second",
+            "slot": 3,
+            "abilities": 128,
+            "focus": 1
+          },
+          {
+            "id": "focus-repair",
+            "control": "Down",
+            "screen": "second",
+            "slot": 3,
+            "abilities": 128,
+            "focus": 2
+          },
+          {
+            "id": "cancel-repair",
+            "control": "Escape",
+            "screen": "workshop",
+            "slot": 3,
+            "abilities": 128,
+            "focus": null
+          },
+          {
+            "id": "reopen-second",
+            "control": [
+              727,
+              404
+            ],
+            "screen": "second",
+            "slot": 3,
+            "abilities": 128,
+            "focus": 0
+          },
+          {
+            "id": "reopen-focus-hull",
+            "control": "Down",
+            "screen": "second",
+            "slot": 3,
+            "abilities": 128,
+            "focus": 1
+          },
+          {
+            "id": "reopen-focus-repair",
+            "control": "Down",
+            "screen": "second",
+            "slot": 3,
+            "abilities": 128,
+            "focus": 2
+          },
+          {
+            "id": "draft-carrier-repair",
+            "control": "Return",
+            "screen": "workshop",
+            "slot": 3,
+            "abilities": 2097280,
+            "focus": null
+          },
+          {
+            "id": "apply-carrier-repair",
+            "control": [
+              295,
+              500
+            ],
+            "screen": "workshop",
+            "slot": 127,
+            "abilities": 2097280,
+            "focus": null
+          }
+        ],
+        "mission": {
+          "map_scout_card": [
+            373,
+            727
+          ],
+          "launch": "KP_Prior",
+          "assemble": [
+            575,
+            286
+          ],
+          "carrier_move": "KP_Right",
+          "unload": "shift+u",
+          "depart": "KP_Left",
+          "reopen": [
+            624,
+            312
+          ]
+        }
+      }
+    }
+  ]
+}
