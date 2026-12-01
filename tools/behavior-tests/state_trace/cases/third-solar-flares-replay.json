@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "citizen-gaian-farm-my2761-third-solar-flares-replay",
+      "algorithm": "game.third_solar_flares_replay.v1",
+      "input": {
+        "save": {
+          "name": "TRACE660.SAV",
+          "byte_count": 236992,
+          "sha256": "25bc529f101f85715018387c470ae7dfd99b9edd7e5e408c3be15ba95ae65925",
+          "receipt_sha256": "1a19397b5ed6f2fbe6664b221a973b240c8d1a921ec5453cc7367db4969b6da3",
+          "native_turn": 661
+        },
+        "campaign": {
+          "session_sha256": "9640403d1475ff82f1a76a35454953b23857ed83894a7e723ea33addc8c48090",
+          "source_sha256": "e372999aa1c884b152d8918722c6567108bc5b4ae923ac2bc6aec5107b2e662f",
+          "map_sha256": "8019d86073c0bc370b110dc19524c8a567a47d628ab4f734c08d5d70e60f1c29",
+          "seed": 1,
+          "width": 40,
+          "height": 80,
+          "viewport": [
+            1024,
+            768
+          ]
+        },
+        "years": [
+          2761,
+          2762,
+          2763
+        ],
+        "primary_seal": {
+          "name": "manifest.private.json",
+          "sha256": "f86ec2a4d28a507e11cfe128daae84db52fde7dfd0f77c2b990a31d153f99c4a"
+        },
+        "later_seal": {
+          "name": "later-seal.private.json",
+          "sha256": "5a26812fd7c1dcd0df1d2fd4f972af79e458281c0e7d4f46d0a3b1987735f7ea"
+        },
+        "primary_years": {
+          "2761": {
+            "world": {
+              "name": "my2761.private.json",
+              "sha256": "e8fccfeb288968e3447fd4ce6b2d2d2a53928838c66346ac44e728ec8a730a00"
+            },
+            "flare": {
+              "name": "campaign-my2761-third-solar-flare-announcement.solar-flare.private.json",
+              "sha256": "4bd55184f7b7e249d727f6d14ec696ebe0e41db9175b69a0aeb00f37d4dcadca"
+            },
+            "flare_phase": "pending-notice"
+          },
+          "2762": {
+            "world": {
+              "name": "my2762.private.json",
+              "sha256": "a14d403180fa065f8249999e9f459860f51fde2408e2c627c771a7edd4c2cd44"
+            },
+            "flare": {
+              "name": "my2762.solar-flare.private.json",
+              "sha256": "008072a93468f001df0bdcccb6581a0b21d47e110b71a76732e46814e2a28165"
+            },
+            "flare_phase": "settled"
+          },
+          "2763": {
+            "world": {
+              "name": "my2763.private.json",
+              "sha256": "7add305e4414a70a05cdc1ed13329ae2827ea092e22d54b7cf6bcdadeccac569"
+            },
+            "flare": {
+              "name": "my2763.solar-flare.private.json",
+              "sha256": "b5f88f17f195337ab84920ca0ade739179f71b64041315d33815cf08b39ccc9c"
+            },
+            "flare_phase": "settled"
+          }
+        },
+        "focus": {
+          "name": "Children of Earth",
+          "native_slot": 45,
+          "owner_slot": 1,
+          "tile_xy": [
+            0,
+            38
+          ]
+        },
+        "end_turn_click": [
+          890,
+          584
+        ]
+      }
+    }
+  ]
+}
