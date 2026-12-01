@@ -780,6 +780,36 @@ def theory_queue_locations(source, document, stage_lookup):
                    actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['base_slot']})
 
 
+def original_event_queue_locations(source, document, stage_lookup):
+    audit = document.get('audit', {}).get('events')
+    if not audit or 'society_grid' not in audit:
+        return
+    stem = ('audit', 'events')
+    for i, observation in enumerate(audit['society_grid']):
+        _, builder = stage_lookup[observation['stage']]
+        name = builder['original_builders']['current_original_cities'][0]['city_name']
+        for j, (identity, queue) in enumerate(zip(observation['stages'], observation['native_queues'], strict=True)):
+            path, stage = stage_lookup[identity]
+            yield dict(stage_metadata(source, path, stage),
+                       pointer=pointer((*stem, 'society_grid', i, 'native_queues', j, 'tile')),
+                       kind='point', space=MAP_TILE, label=name, point=queue['tile'],
+                       production_project=queue['project'], production_minerals=queue['minerals'],
+                       source_receipt_sha256=observation['original_checkpoints'][j]['sha256'],
+                       actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
+    observation = audit['discipline_tubes']
+    _, builder = stage_lookup[observation['stage']]
+    name = builder['original_builders']['current_original_cities'][0]['city_name']
+    for i, sample in enumerate(observation['native_queue_samples']):
+        path, stage = stage_lookup[sample['stage']]
+        queue = sample['queue']
+        yield dict(stage_metadata(source, path, stage),
+                   pointer=pointer((*stem, 'discipline_tubes', 'native_queue_samples', i, 'queue', 'tile')),
+                   kind='point', space=MAP_TILE, label=name, point=queue['tile'],
+                   production_project=queue['project'], production_minerals=queue['minerals'],
+                   source_receipt_sha256=sample['checkpoint_sha256'],
+                   actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
+
+
 def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
     inputs = {
         1459: ('optical-computers-award', 'OK'),
@@ -973,7 +1003,8 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                 if builders := stage.get('original_builders'):
                     builder_metadata = dict(metadata)
                     source_fields = stage['source']
-                    if receipt := source_fields.get('original-builders_sha256') or source_fields.get('survey_pod_audit_sha256'):
+                    if receipt := (source_fields.get('original-builders_sha256') or source_fields.get('survey_pod_audit_sha256')
+                                   or source_fields.get('original_events_audit_sha256')):
                         builder_metadata['source_receipt_sha256'] = receipt
                     for i, record in enumerate(builders['current_original_cities']):
                         city = record['city']
@@ -1026,7 +1057,8 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                         yield location
                 if project := stage.get('named_project_readback'):
                     sources = stage['source']
-                    receipt = (sources.get('theory_of_everything_sha256') or sources['named-project_sha256'])
+                    receipt = (sources.get('theory_of_everything_sha256') or sources.get('space_elevator_project_sha256')
+                               or sources['named-project_sha256'])
                     yield from named_project_locations(project, stage_path, dict(metadata, source_receipt_sha256=receipt))
                 for position, city in enumerate(stage.get('original_city_names', ())):
                     yield dict(metadata, pointer=pointer((*stage_path, 'original_city_names', position, 'tile')),
@@ -1096,6 +1128,7 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
             yield from survey_pod_facility_locations(source, document, stage_lookup)
             yield from population_boundary_locations(source, document, stage_lookup)
             yield from theory_queue_locations(source, document, stage_lookup)
+            yield from original_event_queue_locations(source, document, stage_lookup)
             yield from keyboard_movement_locations(source, document, stage_lookup)
             yield from worked_city_locations(source, document, stage_lookup)
             yield from original_city_phase_locations(source, document, stage_lookup)

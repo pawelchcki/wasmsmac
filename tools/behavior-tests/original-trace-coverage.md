@@ -6198,6 +6198,15 @@ embedded path uses the isolated writable shadow, and the primary saves
 remain byte-exact.
 [Original Oak production and save milestones](state_trace/oak-production-milestones.md)
 
+The original MY3161–3171 campaign includes all factions across eleven
+settled maps and 49 journal points. It records the actual Super Tensile
+Solids award, Frictionless Surfaces choice, three original Society Grid
+orbital notices, the Discipline Tubes local Survey Pod, and the original
+Hercules recession notice. The Space Elevator remains queued at the
+Hive headquarters in both observed authorization samples. The original
+primary game verifies its 108th scheduled save.
+[Original MY3161–3171 campaign](state_trace/post-retirement-t1070.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
