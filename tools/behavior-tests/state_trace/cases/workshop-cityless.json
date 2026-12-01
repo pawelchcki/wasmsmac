@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "name": "Original Design Workshop after the Gaian faction loses all cities",
+  "cases": [
+    {
+      "id": "workshop-cityless-gaian-stack",
+      "algorithm": "reference.workshop_cityless.v1",
+      "input": {
+        "save": {
+          "filename": "BR636.SAV",
+          "byte_count": 236656,
+          "sha256": "6036af8dcaa8908a6fcf460d36985e89f89b095a306a20663f7b18b23cc295c9"
+        },
+        "source_receipts": {
+          "session.private.json": "9640403d1475ff82f1a76a35454953b23857ed83894a7e723ea33addc8c48090",
+          "resettlement-636-save.private.json": "d0475c6b05a4bf4d53010e8c3d281353f72de45da6ad10e22b28a2d46365daa6",
+          "resettlement-636-save-confirmed.private.json": "7359878a3f7c4d326b1db9e8481a9af3d6bfd7f40378b474b167e01f746b61df",
+          "save-manifest.private.json": "53d2311cd356e0baa2b9d457ec890a645b7ec751b4ed1b137da421739a7665af"
+        },
+        "owner_slot": 1,
+        "native_turn": 637,
+        "mission_year": 2737,
+        "stack_tile": [5, 29],
+        "stack_design_counts": {"0": 3, "1": 1, "65": 5},
+        "existing_designs": [64, 65, 66, 67, 127]
+      }
+    }
+  ]
+}
