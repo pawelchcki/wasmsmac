@@ -451,11 +451,19 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                         yield dict(metadata, pointer=pointer((*stage_path, field)), fields=[1, 2],
                                    kind='point', space=MAP_TILE, label=label, point=stage[field][1:3])
         if 'point' in kinds:
+            linked_inputs = {link['index']: link for link in document.get('input_control_links', ())}
             for index, action in enumerate(document['original_inputs']):
                 if 'point' not in action:
                     continue
                 target = inputs.get(action['index'])
-                if target is None:
+                if link := linked_inputs.get(action['index']):
+                    stage_path, stage = stage_lookup[link['stage']]
+                    (control_index, control), = ((i, row) for i, row in enumerate(stage['paint'])
+                                                 if row['id'] == link['element'])
+                    label = control['label']
+                    metadata = stage_metadata(source, stage_path, stage)
+                    metadata['control_pointer'] = pointer((*stage_path, 'paint', control_index, 'bounds'))
+                elif target is None:
                     label = 'Original pointer input'
                     metadata = dict(source=source.as_posix(), edition='alien-crossfire', executable_sha256=EXECUTABLE,
                                     case=source.stem, observation_mode='one-consecutive-original-campaign',

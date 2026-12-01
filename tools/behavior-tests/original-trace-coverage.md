@@ -5575,6 +5575,13 @@ settlement. The original source evidence preserves those population
 paths alongside the reproducible locations and later populations.
 [Fresh Manufacturing Warrens epidemic](state_trace/manufacturing-warrens-epidemic-replay-contract.md)
 
+The original Turn 770 through Turn 780 archive records the Fungicide Tanks
+focus and confirmation, applies the Fusion Formers design, and retains the
+city queue and treasury after declining the original Hurry quote. It also
+records the actual Organic Superlubricant award and Orbital Spaceflight
+choice, all seven research records and the next numbered save.
+[Turn 780 campaign](state_trace/post-retirement-t780.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
