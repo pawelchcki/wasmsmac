@@ -914,6 +914,24 @@ def rover_campaign_locations(document, metadata, viewport, kinds):
                        space=MAP_TILE if min(sample['tile_xy']) >= 0 else NATIVE,
                        order_code=sample['order'], movement_spent=sample['movement_spent'],
                        home_base_id=sample['home_base_id'])
+        for i, sample in enumerate(result['screen_samples']):
+            path = ('command_result', 'screen_samples', i)
+            frame_index, frame = next((j, frame) for j, frame in enumerate(sample['screen_frames'])
+                                      if frame['checkpoint'] == command['stage'])
+            anchors = [(('viewport_field',), 'Shard Rover departure', sample['viewport_field'])]
+            if 'viewport_city_centers' in sample:
+                for j, name in enumerate(('actual_arrival_city', 'assigned_home_city')):
+                    anchors.append((('viewport_city_centers', j), result[name]['name'],
+                                    sample['viewport_city_centers'][j]))
+            else:
+                anchors.append((('viewport_assigned_home',), result['assigned_home_city']['name'],
+                                sample['viewport_assigned_home']))
+            for suffix, label, point in anchors:
+                yield dict(metadata, checkpoint=command['stage'], viewport_size=viewport,
+                           viewport_sha256=frame['frame_sha256'], pointer=json_pointer((*path, *suffix)),
+                           frame_pointer=json_pointer((*path, 'screen_frames', frame_index, 'frame_sha256')),
+                           kind='point', space=VIEWPORT_SPACE, label=label, point=point,
+                           role='screen-sample-anchor')
         for name in ('actual_arrival_city', 'assigned_home_city'):
             site = result[name]
             yield dict(metadata, checkpoint=document['stages'][-1]['stage'],

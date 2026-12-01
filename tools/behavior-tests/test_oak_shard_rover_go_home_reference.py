@@ -120,5 +120,14 @@ class OakShardRoverGoHomeTests(unittest.TestCase):
         self.assertEqual([r['point'] for r in transit], [[2, 38], [-2, -2], [0, 38], [0, 38]])
         self.assertEqual([r['order_code'] for r in transit], [0, 24, 24, 0])
         self.assertEqual(transit[1]['space'], 'original-native-unqualified')
+        anchors = [entry for entry in records if entry.get('role') == 'screen-sample-anchor']
+        self.assertEqual([entry['point'] for entry in anchors], [[624, 312], [528, 312], [720, 312]] * 2)
+        for i, sample in enumerate(self.trace['command_result']['screen_samples']):
+            frame = sample['screen_frames'][0]['frame_sha256']
+            for entry in anchors[i * 3:(i + 1) * 3]:
+                self.assertEqual(entry['viewport_sha256'], frame)
+                self.assertEqual(entry['frame_pointer'],
+                                 f'/command_result/screen_samples/{i}/screen_frames/0/frame_sha256')
+                self.assertNotIn('action', entry)
         self.assertEqual(by_pointer['/command_result/actual_arrival_city/tile']['point'], [0, 38])
         self.assertEqual(by_pointer['/command_result/assigned_home_city/tile']['point'], [4, 38])
