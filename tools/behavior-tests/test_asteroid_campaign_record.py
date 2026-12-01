@@ -1,7 +1,9 @@
 import copy
 from pathlib import Path
+import tempfile
 import unittest
 
+from original_locations import MAP_TILE, VIEWPORT_SPACE, campaign_locations
 from state_trace import asteroid_campaign_record as record
 
 
@@ -28,6 +30,33 @@ class AsteroidCampaignRecordTest(unittest.TestCase):
 
     def test_asset_free_normalized_original(self):
         record.validate(self.observed)
+
+    def test_notice_locations_index_all_changed_tiles_and_distinct_confirmation_hits(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            directory = root / 'state_trace' / OBSERVATION.parent.name
+            directory.mkdir(parents=True)
+            (directory / OBSERVATION.name).symlink_to(OBSERVATION.resolve())
+            indexed = list(campaign_locations(root, ('rectangle', 'point')))
+        controls = {entry['checkpoint']: entry['bounds'] for entry in indexed
+                    if entry['space'] == VIEWPORT_SPACE and entry['kind'] == 'rectangle' and entry['label'] == 'OK'}
+        hits = {entry['checkpoint']: entry['point'] for entry in indexed
+                if entry['space'] == VIEWPORT_SPACE and entry['kind'] == 'point' and entry['label'] == 'OK'}
+        self.assertEqual(controls, {
+            'asteroid-notice': [182, 422, 840, 442],
+            'maritime-completion-notice': [182, 488, 840, 508],
+            'dust-abated-notice': [182, 422, 840, 442],
+        })
+        self.assertEqual(hits, {
+            'asteroid-notice': [511, 432],
+            'maritime-completion-notice': [511, 498],
+            'dust-abated-notice': [511, 432],
+        })
+        changed = [entry for entry in indexed if entry['label'] == 'Changed impact tile']
+        self.assertEqual(len(changed), 455)
+        self.assertTrue(all(entry['checkpoint'] == 'asteroid-notice' and entry['space'] == MAP_TILE
+                            for entry in changed))
+        self.assertIn([12, 8], [entry['point'] for entry in changed])
 
     def test_keeps_asteroid_notice_and_confirmation_geometry(self):
         self.stage(1)['paint'][-1]['bounds'][1] += 1

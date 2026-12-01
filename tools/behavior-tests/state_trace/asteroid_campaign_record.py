@@ -264,7 +264,8 @@ def main():
     document = extract(args.owner_only_root) if args.command == 'extract' else read(args.observation)
     validate(document)
     if args.command == 'extract':
-        args.output.write_text(json.dumps(document, indent=2, ensure_ascii=False) + '\n')
+        with args.output.open('x', encoding='utf-8') as output:
+            output.write(json.dumps(document, indent=2, ensure_ascii=False) + '\n')
     print(f"Validated {len(document['route'])} original asteroid and dust-cloud stages")
 
 

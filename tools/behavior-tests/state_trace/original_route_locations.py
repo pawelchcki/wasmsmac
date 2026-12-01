@@ -18,6 +18,7 @@ PROMETHEUS_SOURCE = Path('state_trace/prometheus-campaign-observations/citizen-g
 RETIREMENT_SOURCE = Path('state_trace/retirement-campaign-observations/citizen-gaian-my2600.json')
 FOLLOW_ON_DIRECTORY = Path('state_trace/post-retirement-campaign-observations')
 SOLAR_FLARE_SOURCE = Path('state_trace/solar-flare-campaign-observations/citizen-gaian-my2666.json')
+ASTEROID_SOURCE = Path('state_trace/asteroid-campaign-observations/citizen-gaian-my2682.json')
 TRADE_CHECKPOINT = 'barter-confirmed-and-treaty-offered'
 
 
@@ -327,3 +328,26 @@ def solar_flare_campaign_locations(directory, kinds=('rectangle',)):
             yield dict(metadata, pointer='/original_acknowledgment/point', kind='point',
                        space=VIEWPORT_SPACE, label='OK', point=document['original_acknowledgment']['point'],
                        viewport_size=document['coordinates']['viewport_size'])
+
+
+def asteroid_campaign_locations(directory, kinds=('rectangle',)):
+    source = directory / ASTEROID_SOURCE
+    if not source.is_file():
+        return
+    document = route_document(source, 'provenance')
+    notices = ('asteroid-notice', 'maritime-completion-notice', 'dust-abated-notice')
+    acknowledgment_indices = {notice: index for index, notice in enumerate(notices)}
+    for index, stage in enumerate(document['route']):
+        path = ('route', index)
+        yield from stage_locations(ASTEROID_SOURCE, document, path, stage, kinds)
+        if 'point' not in kinds or stage['id'] not in acknowledgment_indices:
+            continue
+        metadata = stage_metadata(ASTEROID_SOURCE, path, stage)
+        hit = acknowledgment_indices[stage['id']]
+        yield dict(metadata, pointer=pointer(('original_acknowledgments', hit, 'point')), kind='point',
+                   space=VIEWPORT_SPACE, label='OK', point=document['original_acknowledgments'][hit]['point'],
+                   viewport_size=document['coordinates']['viewport_size'])
+        if stage['id'] == 'asteroid-notice':
+            for tile, impact in enumerate(document['scoped_terrain']['impact_changes']):
+                yield dict(metadata, pointer=pointer(('scoped_terrain', 'impact_changes', tile, 'tile')),
+                           kind='point', space=MAP_TILE, label='Changed impact tile', point=impact['tile'])
