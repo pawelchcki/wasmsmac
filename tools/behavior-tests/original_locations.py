@@ -445,13 +445,15 @@ def compact_toolbar_geometry(output, kinds, geometry):
     for control, branch in output['branches'].items():
         path = ('branches', control)
         if 'point' in kinds:
-            yield ('point', (*path, 'input', 'point'), control, f'{control}-input',
-                   VIEWPORT_SPACE, branch['input']['point'])
+            for name in ('input', 'hover_input', 'departure_input'):
+                if action := branch.get(name):
+                    yield ('point', (*path, name, 'point'), control, f"{control}-{name.replace('_', '-')}",
+                           VIEWPORT_SPACE, action['point'])
         if 'rectangle' in kinds:
-            for phase, paint_path, paint in (
-                ('opening', (*path, 'opening'), branch['opening']),
-                ('after-click', (*path, 'after_click', 'paint'), branch['after_click']['paint']),
-            ):
+            phases = [('opening', (*path, 'opening'), branch['opening'])]
+            if after := branch.get('after_click'):
+                phases.append(('after-click', (*path, 'after_click', 'paint'), after['paint']))
+            for phase, paint_path, paint in phases:
                 for icon, bounds in paint['toolbar_glyph_bounds'].items():
                     if bounds is not None:
                         yield ('rectangle', (*paint_path, 'toolbar_glyph_bounds', icon), icon,
@@ -487,7 +489,8 @@ def locations(directory, kinds=('rectangle',)):
                     geometry = chain(geometry, hits)
                 if contract == 'ui.classic_compact_minimap_seam_pilot.v1':
                     geometry = chain(geometry, compact_minimap_geometry(output, kinds))
-                if contract == 'ui.classic_compact_map_toolbar_pilot.v3':
+                if contract in ('ui.classic_compact_map_toolbar_pilot.v3',
+                                'ui.classic_compact_map_toolbar_hover_pilot.v1'):
                     geometry = compact_toolbar_geometry(output, kinds, geometry)
                 for kind, path, label, checkpoint, space, value in geometry:
                     presentation_frame = (presentation_viewport and len(path) >= 5 and path[0] == 'checkpoints'

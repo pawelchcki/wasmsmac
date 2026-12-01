@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "name": "Private original Classic compact toolbar hover and pointer departure",
+  "cases": [
+    {
+      "id": "classic-conquer-map-toolbar-hover-pilot-800",
+      "algorithm": "ui.classic_compact_map_toolbar_hover_pilot.v1",
+      "input": {
+        "viewport": [800, 600],
+        "source_case": "classic-conquer-rover-fresh-save-resume",
+        "source_checkpoints": 5,
+        "controls": ["globe", "map-display"],
+        "neutral_pointer": [10, 10],
+        "samples": {"initial_wait_ms": 210, "between_samples_ms": 180, "count": 7}
+      }
+    }
+  ]
+}
