@@ -1,6 +1,6 @@
 """Asset-free tests for observed private campaign event differences."""
 
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from copy import deepcopy
 from io import StringIO
 import json
@@ -17,9 +17,14 @@ def entry(year, tiles=(), units=(), project=1, waiting=(), tech=(), target=-1, a
     return dict(year=year, state=dict(native=dict(bases=bases, units=list(units), players=players), queues=queues))
 
 
-def compare(before, after, seen=(), actor_slots=False):
+def compare(before, after, seen=(), actor_slots=False, design_slots=False):
     return list(events.changes(before, after, ("campaign/prior.private.json", "campaign/current.private.json"),
-                               set(seen), actor_slots))
+                               set(seen), actor_slots, design_slots))
+
+
+def design(slot, **overrides):
+    return dict(slot=slot, name="Design", chassis=0, weapon=1, armor=1, reactor=1, capacity=0,
+                cost=2, abilities=0, obsolete=0, flags=3, prototyped=True) | overrides
 
 
 class OriginalCampaignEventTests(unittest.TestCase):
@@ -69,6 +74,88 @@ class OriginalCampaignEventTests(unittest.TestCase):
         self.assertEqual(row["after"]["value"]["owner"], 1)
         self.assertEqual(row["after"]["pointer"], "/state/native/units/0")
         self.assertNotIn("cause", row)
+
+    def test_design_change_keeps_independent_source_rows_and_changed_fields(self):
+        before, after = entry(2101), entry(2102)
+        old = design(272)
+        new = design(272, name="Revised Design", armor=2, obsolete=1, flags=1, prototyped=False)
+        global_template = design(0)
+        before["state"]["prototype_registry"] = [old, global_template]
+        after["state"]["prototype_registry"] = [global_template, new]
+        self.assertEqual(compare(before, after), [])
+        row, = compare(before, after, design_slots=True)
+        self.assertEqual((row["event"], row["native_slot"], row["owner_slot"], row["change"], row["identity_scope"]),
+                         (events.DESIGN_EVENT, 272, 4, "changed", "raw-slot-observation"))
+        self.assertEqual(row["changed_fields"], ["armor", "flags", "name", "obsolete", "prototyped"])
+        self.assertEqual(row["recipe_changed_fields"], ["armor"])
+        self.assertEqual(row["status_changed_fields"], ["flags", "obsolete", "prototyped"])
+        self.assertEqual(row["before"], {
+            "source": "campaign/prior.private.json", "pointer": "/state/prototype_registry/0", "value": old,
+        })
+        self.assertEqual(row["after"], {
+            "source": "campaign/current.private.json", "pointer": "/state/prototype_registry/1", "value": new,
+        })
+        self.assertEqual((row["source"], row["pointer"]), (row["after"]["source"], row["after"]["pointer"]))
+        self.assertTrue({"tile", "space", "cause"}.isdisjoint(row))
+
+    def test_design_presence_changes_include_global_and_last_faction_blocks(self):
+        before, after = entry(2101), entry(2102)
+        before["state"]["prototype_registry"] = [design(511)]
+        after["state"]["prototype_registry"] = [design(63)]
+        appeared, disappeared = compare(before, after, design_slots=True)
+        self.assertEqual((appeared["native_slot"], appeared["owner_slot"], appeared["change"]), (63, 0, "appeared"))
+        self.assertEqual((disappeared["native_slot"], disappeared["owner_slot"], disappeared["change"]),
+                         (511, 7, "disappeared"))
+        for row, absent, present in ((appeared, "before", "after"), (disappeared, "after", "before")):
+            self.assertEqual(row[absent]["pointer"], "/state/prototype_registry")
+            self.assertIsNone(row[absent]["value"])
+            self.assertEqual(row[present]["pointer"], "/state/prototype_registry/0")
+            self.assertEqual(row[present]["value"]["slot"], row["native_slot"])
+
+    def test_design_cli_opt_in_and_missing_registry_reject_requested_scope(self):
+        fixture = grid_fixtures.OriginalCampaignGridTests("test_full_scope_summary_and_staggered_filter")
+        self.addCleanup(fixture.doCleanups)
+        fixture.setUp()
+        first, second = fixture.turn(1), fixture.turn(2)
+        for payload, designs in ((first, []), (second, [design(64)])):
+            for player in payload["state"]["native"]["players"]:
+                player["alive"] = True
+            payload["state"]["prototype_registry"] = designs
+            fixture.write(f"my{payload['year']}.private.json", payload)
+        args = ["--root", str(fixture.root), "--checkpoint", "MY2102"]
+
+        def invoke(flags):
+            output = StringIO()
+            with redirect_stdout(output):
+                self.assertEqual(events.main([*args, *flags]), 0)
+            return output.getvalue()
+
+        self.assertEqual(invoke([]), "")
+        explicit = invoke(["--include-design-slots"])
+        self.assertEqual(invoke(["--event", events.DESIGN_EVENT]), explicit)
+        appeared = json.loads(explicit)
+        self.assertEqual((appeared["source"], appeared["pointer"], appeared["owner_slot"]),
+                         ("campaign/my2102.private.json", "/state/prototype_registry/0", 1))
+        del first["state"]["prototype_registry"]
+        fixture.write("my2101.private.json", first)
+        error = StringIO()
+        with redirect_stderr(error), self.assertRaises(SystemExit) as failure:
+            events.main([*args, "--event", events.DESIGN_EVENT])
+        self.assertEqual(failure.exception.code, 1)
+        self.assertIn("prototype_registry", error.getvalue())
+        with self.assertRaisesRegex((ValueError, KeyError), "prototype_registry"):
+            events.lookup(fixture.root, checkpoint=2101, design_slots=True)
+
+    def test_malformed_registry_never_becomes_an_empty_snapshot(self):
+        before, after = entry(2101), entry(2102)
+        before["state"]["prototype_registry"] = []
+        self.assertEqual(compare(before, after), [])
+        with self.assertRaisesRegex(ValueError, "prototype_registry: campaign/current.private.json"):
+            compare(before, after, design_slots=True)
+        for bad in (None, {}, [design(True)], [design(512)], [design(64), design(64)]):
+            after["state"]["prototype_registry"] = bad
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                compare(before, after, design_slots=True)
 
     def test_checkpoint_filters_a_verified_owner_only_synthetic_scope(self):
         fixture = grid_fixtures.OriginalCampaignGridTests("test_full_scope_summary_and_staggered_filter")

@@ -125,6 +125,16 @@ class AerospaceReplayTests(unittest.TestCase):
             self.assertTrue(any(row['checkpoint'] == phase and row.get('label') == label and
                                 row.get('bounds') == bounds for row in index))
         self.assertTrue(any(row['checkpoint'] == 'returned' and row.get('point') == [0, 38] for row in index))
+        clicks = [row for row in index if row['pointer'].endswith('/input/click_viewport_point')]
+        expected = {}
+        for i, stage in enumerate(self.output['trace']):
+            action = stage.get('input', {})
+            if 'click_viewport_point' in action:
+                expected[f'/observations/0/output/trace/{i}/input/click_viewport_point'] = (
+                    stage['id'], action.get('control', 'Open Children of Earth'), action['click_viewport_point'])
+        self.assertEqual(len(clicks), 16)
+        self.assertEqual({row['pointer']: (row['checkpoint'], row['label'], row['point']) for row in clicks}, expected)
+        self.assertTrue(all(row['viewport_size'] == [1024, 768] for row in clicks))
 
 
 if __name__ == '__main__':

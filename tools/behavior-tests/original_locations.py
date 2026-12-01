@@ -152,6 +152,7 @@ TRACE_CLICK_CONTRACTS = {
     'reference.workshop_t810_aerospace_production.v1',
     'reference.workshop_t820_spaceflight_catalogues.v1',
     'reference.workshop_t850_silksteel_armor.v1',
+    'game.children_of_earth_aerospace_replay.v1',
     'game.ai_late_recycling_tanks.v1',
     'game.ai_late_hab_complex.v1',
     'game.ai_late_rover_formers.v1',
@@ -174,6 +175,10 @@ TRACE_CLICK_CONTRACTS = {
 
 # These clicks have receipt coordinates and no recorded control ID.
 UNNAMED_TRACE_CLICK_LABELS = {
+    'game.children_of_earth_aerospace_replay.v1': {
+        'before-capital-located': 'Open Children of Earth',
+        'postinstall-capital-located': 'Open Children of Earth',
+    },
     'game.ai_late_riot_remedy.v1': {'before-worker': 'Open worker jobs'},
     'game.ai_late_rover_solar.v1': {'loaded': 'Select Rover Formers'},
     'game.children_of_earth_perimeter_defense.v1': {'activate': 'Select stack on map'},
