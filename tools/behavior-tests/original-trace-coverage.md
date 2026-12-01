@@ -5463,6 +5463,13 @@ uninterrupted original. Earlier fresh runs had different late production
 at House of Martyrs, retained in the private evidence.
 [Fresh Hive project and communications replays](state_trace/hive-hunter-seeker-communications-contract.md)
 
+Two fresh Turn 700 runs decline both free Recon Speeder prompts. They
+keep the old production queue and its mineral stock and preserve the
+standing Recon Rovers. The uninterrupted free acceptance reaches the
+same Chief Engineer notice with the new production queue. The original
+actor, registry, and painted prompt differences remain queryable.
+[Fresh Workshop upgrade refusals](state_trace/workshop-t700-free-upgrade-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
