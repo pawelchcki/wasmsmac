@@ -4945,6 +4945,17 @@ the original HUD changes from 50% to 25%.
 [Original Fusion retrofit](state_trace/design-workshop-fusion-retrofit.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-fusion-retrofit.json)
 
+The original eligible Crossfire Nerve Staple route adds 19 checkpoints.
+It resumes from the reproduced Police −1 refusal, uses the original
+editor to discover Doctrine: Loyalty, then activates Police State on
+the following ordinary turn. At native Police +1, the city control
+opens a confirmation. No preserves eight painted inhabitants, the red
+icon, and the original native world. Yes opens the original acceptance
+notice. That notice states the prospective effects. Their duration and
+effect on mind control remain open observations.
+[Original eligible Crossfire city command](ui/crossfire-nerve-staple-eligible.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-nerve-staple-eligible.json)
+
 ## Consecutive original campaign
 
 The recorded original Alien Crossfire campaign covers 71 settled mission
