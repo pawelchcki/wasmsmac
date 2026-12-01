@@ -5344,6 +5344,16 @@ after Cyberethics. The preceding city loss remains a separate observation.
 [Chiron Preserve founding reloads](state_trace/chiron-preserve-founding-contract.md) ·
 [Pact termination and Cyberethics](state_trace/pact-break-campaign.md)
 
+The uninterrupted original loses Chiron Preserve between MY2741 and
+MY2742, then accepts the actual founding of Thorny Vineyard at (39,37).
+Two fresh loads of the original turn 640 save instead keep Chiron
+Preserve and all eight Gaian units on its original tile. A separate
+paired route opens the Workshop with zero Gaian cities, applies a new
+Plasma Defensive design, and reselects it after reopening.
+[Second Gaian relocation](state_trace/gaian-second-relocation-campaign.md) ·
+[Chiron Preserve one-turn reloads](state_trace/chiron-preserve-turn-replay-contract.md) ·
+[Cityless Workshop](state_trace/workshop-cityless-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
