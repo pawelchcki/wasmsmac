@@ -5753,6 +5753,13 @@ retains the original draft and Apply stages and twelve mouse clicks,
 including the final Cancel that preserves the city’s queue and stock.
 [Fresh Photon Wall design and production offer](state_trace/workshop-t880-photon-wall-contract.md)
 
+Two fresh Turn 880 originals exercise funded Photon Garrison production.
+The full Hurry charge is 144 energy credits. Confirming it raises
+stored minerals from one to 24. After one ordinary turn the new unit
+spawns at Children of Earth and the design becomes prototyped. The
+trace retains the seven original clicks and the birth location.
+[Fresh funded Photon Garrison birth](state_trace/workshop-t880-photon-funded-production-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

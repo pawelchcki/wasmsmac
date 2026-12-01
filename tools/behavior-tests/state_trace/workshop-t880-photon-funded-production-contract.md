@@ -28,9 +28,8 @@ project with three minerals. The ordinary year also changes balances to
 790 for Gaia and 28 for the Hive. The funded action and the subsequent
 ordinary annual changes are separately sampled.
 
-The full Hurry option is the only payment selected in this route. The
-sequence observes the pending production on the map before the turn and
-the settled actor afterwards. It observed no blocking completion modal.
+The sequence records seven original mouse inputs, the pending production
+on the map before the turn and the new actor on the settled map.
 Painted controls, quote, selected row, message and active unit title use a
 1024×768 physical viewport, upper-left origin and exclusive right and
 bottom edges. Native locations retain all seven faction slots and all
