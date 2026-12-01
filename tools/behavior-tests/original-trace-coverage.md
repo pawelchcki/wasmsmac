@@ -4666,6 +4666,36 @@ Node, city, offer, link result and technology card.
 [Original Alien Artifact link](ui/classic-artifact-link-viewport.md) ·
 [Original observations](ui/observations/smac-gog-classic-artifact-link-viewport.json)
 
+The original Pirates naval attack adds three checkpoints and 18
+native events. The original Gunship commits its attack against the
+Gaian ship at (1,75). The survivor and the original camera are at
+Safe Haven (2,76). The trace records both ships and all factions.
+[Original Pirates naval attack](state_trace/ai-pirate-combat-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-pirate-combat.json)
+
+The original second Artifact link adds 13 checkpoints. Bunker 118
+still offers Link in the arrival dialog. The original Science Officer
+refuses confirmation on the used Network Node. The independent
+Artifact survives at (30,20) and appears in the city tile stack.
+[Original second Artifact link refusal](ui/classic-artifact-reuse-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-artifact-reuse-viewport.json)
+
+The original Monolith automation choice adds 25 checkpoints.
+Always Investigate repairs the Rover, returns directly to the map
+and checks the original Automation Preferences control. The single
+investigation also repairs the Rover, shows the Veteran notice and
+leaves the option unchecked. Both checkbox states survive reopening.
+[Original Always Investigate preference](ui/classic-monolith-automation.md) ·
+[Original observations](ui/observations/smac-gog-classic-monolith-automation.json)
+
+The original Carrier Deck comparison adds 29 checkpoints. The
+carrier moves its boarded Needlejet east without spending the jet's
+movement. Unload activates the jet and a real west flight separates
+it from the ship. The stock transport leaves the jet on its prior
+tile, and its displayed Unload command issues a refusal.
+[Original Carrier Deck relocation](state_trace/design-workshop-carrier-relocation.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-carrier-relocation.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
