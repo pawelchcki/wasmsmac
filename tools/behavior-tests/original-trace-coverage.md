@@ -5667,6 +5667,12 @@ sites. It also retains the original Silksteel Alloys award, Photon/Wave
 Mechanics choice and ordinary Hab Complex completion.
 [Turn 850 campaign](state_trace/post-retirement-t850.md)
 
+Two fresh Turn 830 replays reproduce both original notices. The Living
+Refinery completes one native year earlier in the fresh runs. The
+asteroid notice still occurs at native 840. The same city sites disappear
+and the same 25 tiles change contour, with different final values.
+[Fresh Refinery completion and asteroid](state_trace/ai-hive-refinery-asteroid-replay-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
