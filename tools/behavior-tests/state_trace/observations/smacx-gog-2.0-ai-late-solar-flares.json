@@ -1,0 +1,5288 @@
+{
+  "captured_at": "2026-12-01T10:32:22.727668+00:00",
+  "observations": [
+    {
+      "case_sha256": "2a1858a5846beae25af91bbc645f872ec10d84b53c807347d609153460c60524",
+      "id": "citizen-gaian-farm-my2661-solar-flares-window",
+      "output": {
+        "load": {
+          "fresh_native_turn": 1,
+          "requested_year": 2661,
+          "selector": {
+            "id": "load-selected",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    331,
+                    154,
+                    693,
+                    555
+                  ],
+                  "id": "selector",
+                  "label": "Load",
+                  "measurement": "painted-composite-difference",
+                  "parent": null,
+                  "role": "dialog"
+                },
+                {
+                  "bounds": [
+                    495,
+                    164,
+                    528,
+                    175
+                  ],
+                  "id": "selector-title",
+                  "label": "LOAD",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    359,
+                    230,
+                    664,
+                    246
+                  ],
+                  "id": "file-row",
+                  "label": "TRACE560.SAV",
+                  "measurement": "painted-highlight",
+                  "parent": "selector",
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    384,
+                    234,
+                    470,
+                    243
+                  ],
+                  "id": "filename",
+                  "label": "TRACE560.SAV",
+                  "measurement": "glyph-pixels",
+                  "parent": "file-row",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    364,
+                    502,
+                    510,
+                    522
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    427,
+                    508,
+                    446,
+                    518
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    513,
+                    502,
+                    660,
+                    522
+                  ],
+                  "id": "cancel",
+                  "label": "CANCEL",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    558,
+                    508,
+                    613,
+                    518
+                  ],
+                  "id": "cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cancel",
+                  "role": "text"
+                }
+              ]
+            }
+          },
+          "summary": {
+            "id": "load-summary",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    172,
+                    255,
+                    851,
+                    555
+                  ],
+                  "id": "dialog",
+                  "label": "DIFFICULTY LEVEL: CITIZEN",
+                  "measurement": "painted-composite-difference",
+                  "parent": null,
+                  "role": "dialog"
+                },
+                {
+                  "bounds": [
+                    195,
+                    255,
+                    828,
+                    531
+                  ],
+                  "id": "visible-outline",
+                  "label": "Visible outline",
+                  "measurement": "contiguous-visible-frame",
+                  "parent": "dialog",
+                  "role": "frame"
+                },
+                {
+                  "bounds": [
+                    199,
+                    259,
+                    824,
+                    283
+                  ],
+                  "id": "title-panel",
+                  "label": "Title panel",
+                  "measurement": "painted-frame",
+                  "parent": "visible-outline",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    414,
+                    266,
+                    602,
+                    276
+                  ],
+                  "id": "caption",
+                  "label": "DIFFICULTY LEVEL: CITIZEN",
+                  "measurement": "glyph-pixels",
+                  "parent": "title-panel",
+                  "role": "caption"
+                },
+                {
+                  "bounds": [
+                    200,
+                    287,
+                    331,
+                    444
+                  ],
+                  "id": "portrait",
+                  "label": "Leader portrait",
+                  "measurement": "painted-frame",
+                  "parent": "visible-outline",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    336,
+                    287,
+                    824,
+                    336
+                  ],
+                  "id": "summary-info",
+                  "label": "Loaded game details",
+                  "measurement": "painted-frame",
+                  "parent": "visible-outline",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    489,
+                    293,
+                    672,
+                    308
+                  ],
+                  "id": "leader-and-faction",
+                  "label": "LADY DEIRDRE OF THE GAIANS",
+                  "measurement": "glyph-pixels",
+                  "parent": "summary-info",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    517,
+                    313,
+                    640,
+                    325
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2661",
+                  "measurement": "glyph-pixels",
+                  "parent": "summary-info",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    206,
+                    459,
+                    508,
+                    479
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    347,
+                    463,
+                    366,
+                    475
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    514,
+                    459,
+                    816,
+                    479
+                  ],
+                  "id": "cancel",
+                  "label": "CANCEL",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    637,
+                    463,
+                    694,
+                    475
+                  ],
+                  "id": "cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cancel",
+                  "role": "text"
+                }
+              ]
+            }
+          }
+        },
+        "size": [
+          1024,
+          768
+        ],
+        "space": "viewport-pixels-top-left",
+        "trace": [
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                8,
+                54
+              ],
+              "zoom_factor": 0
+            },
+            "city_intakes": [
+              {
+                "energy": 5,
+                "minerals": 3,
+                "native_slot": 0,
+                "nutrients": 23,
+                "owner_slot": 1,
+                "tile_xy": [
+                  19,
+                  67
+                ]
+              },
+              {
+                "energy": 10,
+                "minerals": 8,
+                "native_slot": 1,
+                "nutrients": 32,
+                "owner_slot": 2,
+                "tile_xy": [
+                  1,
+                  3
+                ]
+              },
+              {
+                "energy": 13,
+                "minerals": 13,
+                "native_slot": 2,
+                "nutrients": 24,
+                "owner_slot": 2,
+                "tile_xy": [
+                  12,
+                  8
+                ]
+              },
+              {
+                "energy": 17,
+                "minerals": 10,
+                "native_slot": 3,
+                "nutrients": 41,
+                "owner_slot": 7,
+                "tile_xy": [
+                  37,
+                  53
+                ]
+              },
+              {
+                "energy": 11,
+                "minerals": 4,
+                "native_slot": 4,
+                "nutrients": 33,
+                "owner_slot": 2,
+                "tile_xy": [
+                  32,
+                  20
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 11,
+                "native_slot": 5,
+                "nutrients": 23,
+                "owner_slot": 2,
+                "tile_xy": [
+                  9,
+                  13
+                ]
+              },
+              {
+                "energy": 49,
+                "minerals": 13,
+                "native_slot": 6,
+                "nutrients": 57,
+                "owner_slot": 7,
+                "tile_xy": [
+                  14,
+                  60
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 7,
+                "nutrients": 20,
+                "owner_slot": 1,
+                "tile_xy": [
+                  13,
+                  67
+                ]
+              },
+              {
+                "energy": 12,
+                "minerals": 9,
+                "native_slot": 8,
+                "nutrients": 25,
+                "owner_slot": 7,
+                "tile_xy": [
+                  4,
+                  76
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 9,
+                "nutrients": 17,
+                "owner_slot": 2,
+                "tile_xy": [
+                  28,
+                  28
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 3,
+                "native_slot": 10,
+                "nutrients": 17,
+                "owner_slot": 2,
+                "tile_xy": [
+                  14,
+                  24
+                ]
+              },
+              {
+                "energy": 10,
+                "minerals": 1,
+                "native_slot": 11,
+                "nutrients": 28,
+                "owner_slot": 7,
+                "tile_xy": [
+                  12,
+                  48
+                ]
+              },
+              {
+                "energy": 8,
+                "minerals": 12,
+                "native_slot": 12,
+                "nutrients": 28,
+                "owner_slot": 2,
+                "tile_xy": [
+                  31,
+                  1
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 5,
+                "native_slot": 13,
+                "nutrients": 17,
+                "owner_slot": 2,
+                "tile_xy": [
+                  17,
+                  1
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 3,
+                "native_slot": 14,
+                "nutrients": 16,
+                "owner_slot": 2,
+                "tile_xy": [
+                  35,
+                  1
+                ]
+              },
+              {
+                "energy": 7,
+                "minerals": 2,
+                "native_slot": 15,
+                "nutrients": 25,
+                "owner_slot": 7,
+                "tile_xy": [
+                  1,
+                  53
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 1,
+                "native_slot": 16,
+                "nutrients": 16,
+                "owner_slot": 2,
+                "tile_xy": [
+                  36,
+                  20
+                ]
+              },
+              {
+                "energy": 9,
+                "minerals": 2,
+                "native_slot": 17,
+                "nutrients": 28,
+                "owner_slot": 7,
+                "tile_xy": [
+                  18,
+                  60
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 4,
+                "native_slot": 18,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  27,
+                  1
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 3,
+                "native_slot": 19,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  32,
+                  28
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 2,
+                "native_slot": 20,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  23,
+                  1
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 5,
+                "native_slot": 21,
+                "nutrients": 20,
+                "owner_slot": 2,
+                "tile_xy": [
+                  27,
+                  5
+                ]
+              },
+              {
+                "energy": 4,
+                "minerals": 1,
+                "native_slot": 22,
+                "nutrients": 16,
+                "owner_slot": 2,
+                "tile_xy": [
+                  37,
+                  5
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 4,
+                "native_slot": 23,
+                "nutrients": 21,
+                "owner_slot": 2,
+                "tile_xy": [
+                  31,
+                  5
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 4,
+                "native_slot": 24,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  24,
+                  28
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 25,
+                "nutrients": 16,
+                "owner_slot": 2,
+                "tile_xy": [
+                  28,
+                  32
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 2,
+                "native_slot": 26,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  23,
+                  5
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 2,
+                "native_slot": 27,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  29,
+                  9
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 3,
+                "native_slot": 28,
+                "nutrients": 16,
+                "owner_slot": 2,
+                "tile_xy": [
+                  25,
+                  9
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 29,
+                "nutrients": 14,
+                "owner_slot": 2,
+                "tile_xy": [
+                  19,
+                  5
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 4,
+                "native_slot": 30,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  15,
+                  5
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 3,
+                "native_slot": 31,
+                "nutrients": 16,
+                "owner_slot": 2,
+                "tile_xy": [
+                  5,
+                  3
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 32,
+                "nutrients": 13,
+                "owner_slot": 2,
+                "tile_xy": [
+                  34,
+                  8
+                ]
+              },
+              {
+                "energy": 4,
+                "minerals": 5,
+                "native_slot": 33,
+                "nutrients": 17,
+                "owner_slot": 2,
+                "tile_xy": [
+                  8,
+                  8
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 2,
+                "native_slot": 34,
+                "nutrients": 11,
+                "owner_slot": 2,
+                "tile_xy": [
+                  20,
+                  28
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 5,
+                "native_slot": 35,
+                "nutrients": 10,
+                "owner_slot": 2,
+                "tile_xy": [
+                  13,
+                  13
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 36,
+                "nutrients": 13,
+                "owner_slot": 2,
+                "tile_xy": [
+                  29,
+                  13
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 1,
+                "native_slot": 37,
+                "nutrients": 10,
+                "owner_slot": 2,
+                "tile_xy": [
+                  1,
+                  7
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 38,
+                "nutrients": 13,
+                "owner_slot": 2,
+                "tile_xy": [
+                  17,
+                  13
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 39,
+                "nutrients": 7,
+                "owner_slot": 2,
+                "tile_xy": [
+                  38,
+                  10
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 40,
+                "nutrients": 7,
+                "owner_slot": 2,
+                "tile_xy": [
+                  13,
+                  1
+                ]
+              }
+            ],
+            "faction_credits": {
+              "player:1": 267,
+              "player:2": 1046,
+              "player:3": 24,
+              "player:4": 110,
+              "player:5": 14,
+              "player:6": 17,
+              "player:7": 298
+            },
+            "flare_word": 0,
+            "id": "loaded",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2661",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    11,
+                    531,
+                    117,
+                    545
+                  ],
+                  "id": "menu",
+                  "label": "Menu",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    44,
+                    533,
+                    84,
+                    543
+                  ],
+                  "id": "menu-label",
+                  "label": "MENU",
+                  "measurement": "glyph-pixels",
+                  "parent": "menu",
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 0,
+            "native_turn": 561
+          },
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                8,
+                54
+              ],
+              "zoom_factor": 0
+            },
+            "city_intakes": [
+              {
+                "energy": 5,
+                "minerals": 3,
+                "native_slot": 0,
+                "nutrients": 23,
+                "owner_slot": 1,
+                "tile_xy": [
+                  19,
+                  67
+                ]
+              },
+              {
+                "energy": 10,
+                "minerals": 8,
+                "native_slot": 1,
+                "nutrients": 32,
+                "owner_slot": 2,
+                "tile_xy": [
+                  1,
+                  3
+                ]
+              },
+              {
+                "energy": 13,
+                "minerals": 13,
+                "native_slot": 2,
+                "nutrients": 24,
+                "owner_slot": 2,
+                "tile_xy": [
+                  12,
+                  8
+                ]
+              },
+              {
+                "energy": 16,
+                "minerals": 10,
+                "native_slot": 3,
+                "nutrients": 38,
+                "owner_slot": 7,
+                "tile_xy": [
+                  37,
+                  53
+                ]
+              },
+              {
+                "energy": 11,
+                "minerals": 4,
+                "native_slot": 4,
+                "nutrients": 33,
+                "owner_slot": 2,
+                "tile_xy": [
+                  32,
+                  20
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 11,
+                "native_slot": 5,
+                "nutrients": 23,
+                "owner_slot": 2,
+                "tile_xy": [
+                  9,
+                  13
+                ]
+              },
+              {
+                "energy": 49,
+                "minerals": 13,
+                "native_slot": 6,
+                "nutrients": 57,
+                "owner_slot": 7,
+                "tile_xy": [
+                  14,
+                  60
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 7,
+                "nutrients": 20,
+                "owner_slot": 1,
+                "tile_xy": [
+                  13,
+                  67
+                ]
+              },
+              {
+                "energy": 12,
+                "minerals": 9,
+                "native_slot": 8,
+                "nutrients": 25,
+                "owner_slot": 7,
+                "tile_xy": [
+                  4,
+                  76
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 9,
+                "nutrients": 17,
+                "owner_slot": 2,
+                "tile_xy": [
+                  28,
+                  28
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 3,
+                "native_slot": 10,
+                "nutrients": 17,
+                "owner_slot": 2,
+                "tile_xy": [
+                  14,
+                  24
+                ]
+              },
+              {
+                "energy": 10,
+                "minerals": 1,
+                "native_slot": 11,
+                "nutrients": 28,
+                "owner_slot": 7,
+                "tile_xy": [
+                  12,
+                  48
+                ]
+              },
+              {
+                "energy": 8,
+                "minerals": 12,
+                "native_slot": 12,
+                "nutrients": 28,
+                "owner_slot": 2,
+                "tile_xy": [
+                  31,
+                  1
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 5,
+                "native_slot": 13,
+                "nutrients": 17,
+                "owner_slot": 2,
+                "tile_xy": [
+                  17,
+                  1
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 3,
+                "native_slot": 14,
+                "nutrients": 16,
+                "owner_slot": 2,
+                "tile_xy": [
+                  35,
+                  1
+                ]
+              },
+              {
+                "energy": 7,
+                "minerals": 2,
+                "native_slot": 15,
+                "nutrients": 25,
+                "owner_slot": 7,
+                "tile_xy": [
+                  1,
+                  53
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 1,
+                "native_slot": 16,
+                "nutrients": 16,
+                "owner_slot": 2,
+                "tile_xy": [
+                  36,
+                  20
+                ]
+              },
+              {
+                "energy": 9,
+                "minerals": 2,
+                "native_slot": 17,
+                "nutrients": 28,
+                "owner_slot": 7,
+                "tile_xy": [
+                  18,
+                  60
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 4,
+                "native_slot": 18,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  27,
+                  1
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 3,
+                "native_slot": 19,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  32,
+                  28
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 2,
+                "native_slot": 20,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  23,
+                  1
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 5,
+                "native_slot": 21,
+                "nutrients": 20,
+                "owner_slot": 2,
+                "tile_xy": [
+                  27,
+                  5
+                ]
+              },
+              {
+                "energy": 4,
+                "minerals": 1,
+                "native_slot": 22,
+                "nutrients": 16,
+                "owner_slot": 2,
+                "tile_xy": [
+                  37,
+                  5
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 4,
+                "native_slot": 23,
+                "nutrients": 21,
+                "owner_slot": 2,
+                "tile_xy": [
+                  31,
+                  5
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 4,
+                "native_slot": 24,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  24,
+                  28
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 25,
+                "nutrients": 16,
+                "owner_slot": 2,
+                "tile_xy": [
+                  28,
+                  32
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 2,
+                "native_slot": 26,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  23,
+                  5
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 2,
+                "native_slot": 27,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  29,
+                  9
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 3,
+                "native_slot": 28,
+                "nutrients": 16,
+                "owner_slot": 2,
+                "tile_xy": [
+                  25,
+                  9
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 29,
+                "nutrients": 14,
+                "owner_slot": 2,
+                "tile_xy": [
+                  19,
+                  5
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 4,
+                "native_slot": 30,
+                "nutrients": 18,
+                "owner_slot": 2,
+                "tile_xy": [
+                  15,
+                  5
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 3,
+                "native_slot": 31,
+                "nutrients": 16,
+                "owner_slot": 2,
+                "tile_xy": [
+                  5,
+                  3
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 32,
+                "nutrients": 13,
+                "owner_slot": 2,
+                "tile_xy": [
+                  34,
+                  8
+                ]
+              },
+              {
+                "energy": 4,
+                "minerals": 5,
+                "native_slot": 33,
+                "nutrients": 17,
+                "owner_slot": 2,
+                "tile_xy": [
+                  8,
+                  8
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 2,
+                "native_slot": 34,
+                "nutrients": 11,
+                "owner_slot": 2,
+                "tile_xy": [
+                  20,
+                  28
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 5,
+                "native_slot": 35,
+                "nutrients": 10,
+                "owner_slot": 2,
+                "tile_xy": [
+                  13,
+                  13
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 36,
+                "nutrients": 13,
+                "owner_slot": 2,
+                "tile_xy": [
+                  29,
+                  13
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 1,
+                "native_slot": 37,
+                "nutrients": 13,
+                "owner_slot": 2,
+                "tile_xy": [
+                  1,
+                  7
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 38,
+                "nutrients": 13,
+                "owner_slot": 2,
+                "tile_xy": [
+                  17,
+                  13
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 39,
+                "nutrients": 7,
+                "owner_slot": 2,
+                "tile_xy": [
+                  38,
+                  10
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 40,
+                "nutrients": 7,
+                "owner_slot": 2,
+                "tile_xy": [
+                  13,
+                  1
+                ]
+              }
+            ],
+            "faction_credits": {
+              "player:1": 271,
+              "player:2": 1037,
+              "player:3": 24,
+              "player:4": 110,
+              "player:5": 14,
+              "player:6": 17,
+              "player:7": 334
+            },
+            "flare_word": 0,
+            "id": "MY2662",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2662",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    11,
+                    531,
+                    117,
+                    545
+                  ],
+                  "id": "menu",
+                  "label": "Menu",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    44,
+                    533,
+                    84,
+                    543
+                  ],
+                  "id": "menu-label",
+                  "label": "MENU",
+                  "measurement": "glyph-pixels",
+                  "parent": "menu",
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 0,
+            "native_turn": 562
+          },
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                8,
+                54
+              ],
+              "zoom_factor": 0
+            },
+            "city_intakes": [
+              {
+                "energy": 5,
+                "minerals": 3,
+                "native_slot": 0,
+                "nutrients": 23,
+                "owner_slot": 1,
+                "tile_xy": [
+                  19,
+                  67
+                ]
+              },
+              {
+                "energy": 10,
+                "minerals": 8,
+                "native_slot": 1,
+                "nutrients": 32,
+                "owner_slot": 2,
+                "tile_xy": [
+                  1,
+                  3
+                ]
+              },
+              {
+                "energy": 13,
+                "minerals": 13,
+                "native_slot": 2,
+                "nutrients": 24,
+                "owner_slot": 2,
+                "tile_xy": [
+                  12,
+                  8
+                ]
+              },
+              {
+                "energy": 16,
+                "minerals": 10,
+                "native_slot": 3,
+                "nutrients": 38,
+                "owner_slot": 7,
+                "tile_xy": [
+                  37,
+                  53
+                ]
+              },
+              {
+                "energy": 11,
+                "minerals": 4,
+                "native_slot": 4,
+                "nutrients": 33,
+                "owner_slot": 2,
+                "tile_xy": [
+                  32,
+                  20
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 11,
+                "native_slot": 5,
+                "nutrients": 23,
+                "owner_slot": 2,
+                "tile_xy": [
+                  9,
+                  13
+                ]
+              },
+              {
+                "energy": 49,
+                "minerals": 13,
+                "native_slot": 6,
+                "nutrients": 57,
+                "owner_slot": 7,
+                "tile_xy": [
+                  14,
+                  60
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 7,
+                "nutrients": 20,
+                "owner_slot": 1,
+                "tile_xy": [
+                  13,
+                  67
+                ]
+              },
+              {
+                "energy": 12,
+                "minerals": 9,
+                "native_slot": 8,
+                "nutrients": 25,
+                "owner_slot": 7,
+                "tile_xy": [
+                  4,
+                  76
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 9,
+                "nutrients": 17,
+                "owner_slot": 2,
+                "tile_xy": [
+                  28,
+                  28
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 3,
+                "native_slot": 10,
+                "nutrients": 17,
+                "owner_slot": 2,
+                "tile_xy": [
+                  14,
+                  24
+                ]
+              },
+              {
+                "energy": 10,
+                "minerals": 1,
+                "native_slot": 11,
+                "nutrients": 28,
+                "owner_slot": 7,
+                "tile_xy": [
+                  12,
+                  48
+                ]
+              },
+              {
+                "energy": 8,
+                "minerals": 12,
+                "native_slot": 12,
+                "nutrients": 28,
+                "owner_slot": 2,
+                "tile_xy": [
+                  31,
+                  1
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 5,
+                "native_slot": 13,
+                "nutrients": 17,
+                "owner_slot": 2,
+                "tile_xy": [
+                  17,
+                  1
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 4,
+                "native_slot": 14,
+                "nutrients": 18,
+                "owner_slot": 2,
+                "tile_xy": [
+                  35,
+                  1
+                ]
+              },
+              {
+                "energy": 7,
+                "minerals": 2,
+                "native_slot": 15,
+                "nutrients": 25,
+                "owner_slot": 7,
+                "tile_xy": [
+                  1,
+                  53
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 1,
+                "native_slot": 16,
+                "nutrients": 16,
+                "owner_slot": 2,
+                "tile_xy": [
+                  36,
+                  20
+                ]
+              },
+              {
+                "energy": 9,
+                "minerals": 2,
+                "native_slot": 17,
+                "nutrients": 28,
+                "owner_slot": 7,
+                "tile_xy": [
+                  18,
+                  60
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 4,
+                "native_slot": 18,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  27,
+                  1
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 3,
+                "native_slot": 19,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  32,
+                  28
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 2,
+                "native_slot": 20,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  23,
+                  1
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 5,
+                "native_slot": 21,
+                "nutrients": 20,
+                "owner_slot": 2,
+                "tile_xy": [
+                  27,
+                  5
+                ]
+              },
+              {
+                "energy": 4,
+                "minerals": 1,
+                "native_slot": 22,
+                "nutrients": 16,
+                "owner_slot": 2,
+                "tile_xy": [
+                  37,
+                  5
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 4,
+                "native_slot": 23,
+                "nutrients": 21,
+                "owner_slot": 2,
+                "tile_xy": [
+                  31,
+                  5
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 4,
+                "native_slot": 24,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  24,
+                  28
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 25,
+                "nutrients": 16,
+                "owner_slot": 2,
+                "tile_xy": [
+                  28,
+                  32
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 2,
+                "native_slot": 26,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  23,
+                  5
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 2,
+                "native_slot": 27,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  29,
+                  9
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 3,
+                "native_slot": 28,
+                "nutrients": 16,
+                "owner_slot": 2,
+                "tile_xy": [
+                  25,
+                  9
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 29,
+                "nutrients": 17,
+                "owner_slot": 2,
+                "tile_xy": [
+                  19,
+                  5
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 4,
+                "native_slot": 30,
+                "nutrients": 18,
+                "owner_slot": 2,
+                "tile_xy": [
+                  15,
+                  5
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 3,
+                "native_slot": 31,
+                "nutrients": 16,
+                "owner_slot": 2,
+                "tile_xy": [
+                  5,
+                  3
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 32,
+                "nutrients": 13,
+                "owner_slot": 2,
+                "tile_xy": [
+                  34,
+                  8
+                ]
+              },
+              {
+                "energy": 4,
+                "minerals": 5,
+                "native_slot": 33,
+                "nutrients": 17,
+                "owner_slot": 2,
+                "tile_xy": [
+                  8,
+                  8
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 2,
+                "native_slot": 34,
+                "nutrients": 11,
+                "owner_slot": 2,
+                "tile_xy": [
+                  20,
+                  28
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 5,
+                "native_slot": 35,
+                "nutrients": 10,
+                "owner_slot": 2,
+                "tile_xy": [
+                  13,
+                  13
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 36,
+                "nutrients": 13,
+                "owner_slot": 2,
+                "tile_xy": [
+                  29,
+                  13
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 1,
+                "native_slot": 37,
+                "nutrients": 13,
+                "owner_slot": 2,
+                "tile_xy": [
+                  1,
+                  7
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 38,
+                "nutrients": 13,
+                "owner_slot": 2,
+                "tile_xy": [
+                  17,
+                  13
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 39,
+                "nutrients": 10,
+                "owner_slot": 2,
+                "tile_xy": [
+                  38,
+                  10
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 40,
+                "nutrients": 7,
+                "owner_slot": 2,
+                "tile_xy": [
+                  13,
+                  1
+                ]
+              }
+            ],
+            "faction_credits": {
+              "player:1": 275,
+              "player:2": 1046,
+              "player:3": 24,
+              "player:4": 110,
+              "player:5": 14,
+              "player:6": 17,
+              "player:7": 368
+            },
+            "flare_word": 0,
+            "id": "MY2663",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2663",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    11,
+                    531,
+                    117,
+                    545
+                  ],
+                  "id": "menu",
+                  "label": "Menu",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    44,
+                    533,
+                    84,
+                    543
+                  ],
+                  "id": "menu-label",
+                  "label": "MENU",
+                  "measurement": "glyph-pixels",
+                  "parent": "menu",
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 0,
+            "native_turn": 563
+          },
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                8,
+                54
+              ],
+              "zoom_factor": 0
+            },
+            "city_intakes": [
+              {
+                "energy": 5,
+                "minerals": 3,
+                "native_slot": 0,
+                "nutrients": 23,
+                "owner_slot": 1,
+                "tile_xy": [
+                  19,
+                  67
+                ]
+              },
+              {
+                "energy": 10,
+                "minerals": 8,
+                "native_slot": 1,
+                "nutrients": 32,
+                "owner_slot": 2,
+                "tile_xy": [
+                  1,
+                  3
+                ]
+              },
+              {
+                "energy": 13,
+                "minerals": 13,
+                "native_slot": 2,
+                "nutrients": 24,
+                "owner_slot": 2,
+                "tile_xy": [
+                  12,
+                  8
+                ]
+              },
+              {
+                "energy": 17,
+                "minerals": 10,
+                "native_slot": 3,
+                "nutrients": 41,
+                "owner_slot": 7,
+                "tile_xy": [
+                  37,
+                  53
+                ]
+              },
+              {
+                "energy": 11,
+                "minerals": 4,
+                "native_slot": 4,
+                "nutrients": 33,
+                "owner_slot": 2,
+                "tile_xy": [
+                  32,
+                  20
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 11,
+                "native_slot": 5,
+                "nutrients": 23,
+                "owner_slot": 2,
+                "tile_xy": [
+                  9,
+                  13
+                ]
+              },
+              {
+                "energy": 49,
+                "minerals": 13,
+                "native_slot": 6,
+                "nutrients": 57,
+                "owner_slot": 7,
+                "tile_xy": [
+                  14,
+                  60
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 7,
+                "nutrients": 20,
+                "owner_slot": 1,
+                "tile_xy": [
+                  13,
+                  67
+                ]
+              },
+              {
+                "energy": 12,
+                "minerals": 9,
+                "native_slot": 8,
+                "nutrients": 25,
+                "owner_slot": 7,
+                "tile_xy": [
+                  4,
+                  76
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 9,
+                "nutrients": 17,
+                "owner_slot": 2,
+                "tile_xy": [
+                  28,
+                  28
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 3,
+                "native_slot": 10,
+                "nutrients": 17,
+                "owner_slot": 2,
+                "tile_xy": [
+                  14,
+                  24
+                ]
+              },
+              {
+                "energy": 10,
+                "minerals": 1,
+                "native_slot": 11,
+                "nutrients": 28,
+                "owner_slot": 7,
+                "tile_xy": [
+                  12,
+                  48
+                ]
+              },
+              {
+                "energy": 8,
+                "minerals": 12,
+                "native_slot": 12,
+                "nutrients": 28,
+                "owner_slot": 2,
+                "tile_xy": [
+                  31,
+                  1
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 5,
+                "native_slot": 13,
+                "nutrients": 17,
+                "owner_slot": 2,
+                "tile_xy": [
+                  17,
+                  1
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 4,
+                "native_slot": 14,
+                "nutrients": 18,
+                "owner_slot": 2,
+                "tile_xy": [
+                  35,
+                  1
+                ]
+              },
+              {
+                "energy": 7,
+                "minerals": 2,
+                "native_slot": 15,
+                "nutrients": 25,
+                "owner_slot": 7,
+                "tile_xy": [
+                  1,
+                  53
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 1,
+                "native_slot": 16,
+                "nutrients": 16,
+                "owner_slot": 2,
+                "tile_xy": [
+                  36,
+                  20
+                ]
+              },
+              {
+                "energy": 9,
+                "minerals": 2,
+                "native_slot": 17,
+                "nutrients": 28,
+                "owner_slot": 7,
+                "tile_xy": [
+                  18,
+                  60
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 4,
+                "native_slot": 18,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  27,
+                  1
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 3,
+                "native_slot": 19,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  32,
+                  28
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 2,
+                "native_slot": 20,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  23,
+                  1
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 5,
+                "native_slot": 21,
+                "nutrients": 20,
+                "owner_slot": 2,
+                "tile_xy": [
+                  27,
+                  5
+                ]
+              },
+              {
+                "energy": 4,
+                "minerals": 1,
+                "native_slot": 22,
+                "nutrients": 16,
+                "owner_slot": 2,
+                "tile_xy": [
+                  37,
+                  5
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 4,
+                "native_slot": 23,
+                "nutrients": 21,
+                "owner_slot": 2,
+                "tile_xy": [
+                  31,
+                  5
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 4,
+                "native_slot": 24,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  24,
+                  28
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 25,
+                "nutrients": 16,
+                "owner_slot": 2,
+                "tile_xy": [
+                  28,
+                  32
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 2,
+                "native_slot": 26,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  23,
+                  5
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 2,
+                "native_slot": 27,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  29,
+                  9
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 3,
+                "native_slot": 28,
+                "nutrients": 16,
+                "owner_slot": 2,
+                "tile_xy": [
+                  25,
+                  9
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 29,
+                "nutrients": 17,
+                "owner_slot": 2,
+                "tile_xy": [
+                  19,
+                  5
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 4,
+                "native_slot": 30,
+                "nutrients": 18,
+                "owner_slot": 2,
+                "tile_xy": [
+                  15,
+                  5
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 3,
+                "native_slot": 31,
+                "nutrients": 16,
+                "owner_slot": 2,
+                "tile_xy": [
+                  5,
+                  3
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 32,
+                "nutrients": 13,
+                "owner_slot": 2,
+                "tile_xy": [
+                  34,
+                  8
+                ]
+              },
+              {
+                "energy": 4,
+                "minerals": 5,
+                "native_slot": 33,
+                "nutrients": 17,
+                "owner_slot": 2,
+                "tile_xy": [
+                  8,
+                  8
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 2,
+                "native_slot": 34,
+                "nutrients": 11,
+                "owner_slot": 2,
+                "tile_xy": [
+                  20,
+                  28
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 5,
+                "native_slot": 35,
+                "nutrients": 10,
+                "owner_slot": 2,
+                "tile_xy": [
+                  13,
+                  13
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 36,
+                "nutrients": 13,
+                "owner_slot": 2,
+                "tile_xy": [
+                  29,
+                  13
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 1,
+                "native_slot": 37,
+                "nutrients": 13,
+                "owner_slot": 2,
+                "tile_xy": [
+                  1,
+                  7
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 38,
+                "nutrients": 10,
+                "owner_slot": 2,
+                "tile_xy": [
+                  17,
+                  13
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 39,
+                "nutrients": 10,
+                "owner_slot": 2,
+                "tile_xy": [
+                  38,
+                  10
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 40,
+                "nutrients": 10,
+                "owner_slot": 2,
+                "tile_xy": [
+                  13,
+                  1
+                ]
+              }
+            ],
+            "faction_credits": {
+              "player:1": 279,
+              "player:2": 1025,
+              "player:3": 24,
+              "player:4": 110,
+              "player:5": 14,
+              "player:6": 17,
+              "player:7": 349
+            },
+            "flare_word": 0,
+            "id": "MY2664",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    890,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2664",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    11,
+                    531,
+                    117,
+                    545
+                  ],
+                  "id": "menu",
+                  "label": "Menu",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    44,
+                    533,
+                    84,
+                    543
+                  ],
+                  "id": "menu-label",
+                  "label": "MENU",
+                  "measurement": "glyph-pixels",
+                  "parent": "menu",
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 0,
+            "native_turn": 564
+          },
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                8,
+                54
+              ],
+              "zoom_factor": 0
+            },
+            "city_intakes": [
+              {
+                "energy": 5,
+                "minerals": 3,
+                "native_slot": 0,
+                "nutrients": 23,
+                "owner_slot": 1,
+                "tile_xy": [
+                  19,
+                  67
+                ]
+              },
+              {
+                "energy": 10,
+                "minerals": 8,
+                "native_slot": 1,
+                "nutrients": 32,
+                "owner_slot": 2,
+                "tile_xy": [
+                  1,
+                  3
+                ]
+              },
+              {
+                "energy": 13,
+                "minerals": 13,
+                "native_slot": 2,
+                "nutrients": 24,
+                "owner_slot": 2,
+                "tile_xy": [
+                  12,
+                  8
+                ]
+              },
+              {
+                "energy": 17,
+                "minerals": 10,
+                "native_slot": 3,
+                "nutrients": 41,
+                "owner_slot": 7,
+                "tile_xy": [
+                  37,
+                  53
+                ]
+              },
+              {
+                "energy": 11,
+                "minerals": 4,
+                "native_slot": 4,
+                "nutrients": 33,
+                "owner_slot": 2,
+                "tile_xy": [
+                  32,
+                  20
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 11,
+                "native_slot": 5,
+                "nutrients": 23,
+                "owner_slot": 2,
+                "tile_xy": [
+                  9,
+                  13
+                ]
+              },
+              {
+                "energy": 49,
+                "minerals": 13,
+                "native_slot": 6,
+                "nutrients": 57,
+                "owner_slot": 7,
+                "tile_xy": [
+                  14,
+                  60
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 7,
+                "nutrients": 20,
+                "owner_slot": 1,
+                "tile_xy": [
+                  13,
+                  67
+                ]
+              },
+              {
+                "energy": 12,
+                "minerals": 9,
+                "native_slot": 8,
+                "nutrients": 25,
+                "owner_slot": 7,
+                "tile_xy": [
+                  4,
+                  76
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 9,
+                "nutrients": 17,
+                "owner_slot": 2,
+                "tile_xy": [
+                  28,
+                  28
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 3,
+                "native_slot": 10,
+                "nutrients": 17,
+                "owner_slot": 2,
+                "tile_xy": [
+                  14,
+                  24
+                ]
+              },
+              {
+                "energy": 10,
+                "minerals": 1,
+                "native_slot": 11,
+                "nutrients": 28,
+                "owner_slot": 7,
+                "tile_xy": [
+                  12,
+                  48
+                ]
+              },
+              {
+                "energy": 8,
+                "minerals": 12,
+                "native_slot": 12,
+                "nutrients": 28,
+                "owner_slot": 2,
+                "tile_xy": [
+                  31,
+                  1
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 5,
+                "native_slot": 13,
+                "nutrients": 17,
+                "owner_slot": 2,
+                "tile_xy": [
+                  17,
+                  1
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 4,
+                "native_slot": 14,
+                "nutrients": 18,
+                "owner_slot": 2,
+                "tile_xy": [
+                  35,
+                  1
+                ]
+              },
+              {
+                "energy": 7,
+                "minerals": 2,
+                "native_slot": 15,
+                "nutrients": 25,
+                "owner_slot": 7,
+                "tile_xy": [
+                  1,
+                  53
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 1,
+                "native_slot": 16,
+                "nutrients": 16,
+                "owner_slot": 2,
+                "tile_xy": [
+                  36,
+                  20
+                ]
+              },
+              {
+                "energy": 9,
+                "minerals": 2,
+                "native_slot": 17,
+                "nutrients": 28,
+                "owner_slot": 7,
+                "tile_xy": [
+                  18,
+                  60
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 4,
+                "native_slot": 18,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  27,
+                  1
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 3,
+                "native_slot": 19,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  32,
+                  28
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 2,
+                "native_slot": 20,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  23,
+                  1
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 5,
+                "native_slot": 21,
+                "nutrients": 20,
+                "owner_slot": 2,
+                "tile_xy": [
+                  27,
+                  5
+                ]
+              },
+              {
+                "energy": 4,
+                "minerals": 1,
+                "native_slot": 22,
+                "nutrients": 16,
+                "owner_slot": 2,
+                "tile_xy": [
+                  37,
+                  5
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 4,
+                "native_slot": 23,
+                "nutrients": 21,
+                "owner_slot": 2,
+                "tile_xy": [
+                  31,
+                  5
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 4,
+                "native_slot": 24,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  24,
+                  28
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 25,
+                "nutrients": 16,
+                "owner_slot": 2,
+                "tile_xy": [
+                  28,
+                  32
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 2,
+                "native_slot": 26,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  23,
+                  5
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 2,
+                "native_slot": 27,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  29,
+                  9
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 3,
+                "native_slot": 28,
+                "nutrients": 16,
+                "owner_slot": 2,
+                "tile_xy": [
+                  25,
+                  9
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 29,
+                "nutrients": 17,
+                "owner_slot": 2,
+                "tile_xy": [
+                  19,
+                  5
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 4,
+                "native_slot": 30,
+                "nutrients": 18,
+                "owner_slot": 2,
+                "tile_xy": [
+                  15,
+                  5
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 3,
+                "native_slot": 31,
+                "nutrients": 16,
+                "owner_slot": 2,
+                "tile_xy": [
+                  5,
+                  3
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 32,
+                "nutrients": 13,
+                "owner_slot": 2,
+                "tile_xy": [
+                  34,
+                  8
+                ]
+              },
+              {
+                "energy": 4,
+                "minerals": 5,
+                "native_slot": 33,
+                "nutrients": 17,
+                "owner_slot": 2,
+                "tile_xy": [
+                  8,
+                  8
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 2,
+                "native_slot": 34,
+                "nutrients": 11,
+                "owner_slot": 2,
+                "tile_xy": [
+                  20,
+                  28
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 5,
+                "native_slot": 35,
+                "nutrients": 10,
+                "owner_slot": 2,
+                "tile_xy": [
+                  13,
+                  13
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 36,
+                "nutrients": 13,
+                "owner_slot": 2,
+                "tile_xy": [
+                  29,
+                  13
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 1,
+                "native_slot": 37,
+                "nutrients": 13,
+                "owner_slot": 2,
+                "tile_xy": [
+                  1,
+                  7
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 38,
+                "nutrients": 13,
+                "owner_slot": 2,
+                "tile_xy": [
+                  17,
+                  13
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 39,
+                "nutrients": 10,
+                "owner_slot": 2,
+                "tile_xy": [
+                  38,
+                  10
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 40,
+                "nutrients": 10,
+                "owner_slot": 2,
+                "tile_xy": [
+                  13,
+                  1
+                ]
+              }
+            ],
+            "faction_credits": {
+              "player:1": 283,
+              "player:2": 1045,
+              "player:3": 24,
+              "player:4": 110,
+              "player:5": 14,
+              "player:6": 17,
+              "player:7": 333
+            },
+            "flare_word": 0,
+            "id": "MY2665",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2665",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    11,
+                    531,
+                    117,
+                    545
+                  ],
+                  "id": "menu",
+                  "label": "Menu",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    44,
+                    533,
+                    84,
+                    543
+                  ],
+                  "id": "menu-label",
+                  "label": "MENU",
+                  "measurement": "glyph-pixels",
+                  "parent": "menu",
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 0,
+            "native_turn": 565
+          },
+          {
+            "city_intakes": [
+              {
+                "energy": 5,
+                "minerals": 3,
+                "native_slot": 0,
+                "nutrients": 23,
+                "owner_slot": 1,
+                "tile_xy": [
+                  19,
+                  67
+                ]
+              },
+              {
+                "energy": 10,
+                "minerals": 8,
+                "native_slot": 1,
+                "nutrients": 32,
+                "owner_slot": 2,
+                "tile_xy": [
+                  1,
+                  3
+                ]
+              },
+              {
+                "energy": 13,
+                "minerals": 13,
+                "native_slot": 2,
+                "nutrients": 24,
+                "owner_slot": 2,
+                "tile_xy": [
+                  12,
+                  8
+                ]
+              },
+              {
+                "energy": 17,
+                "minerals": 10,
+                "native_slot": 3,
+                "nutrients": 41,
+                "owner_slot": 7,
+                "tile_xy": [
+                  37,
+                  53
+                ]
+              },
+              {
+                "energy": 11,
+                "minerals": 4,
+                "native_slot": 4,
+                "nutrients": 33,
+                "owner_slot": 2,
+                "tile_xy": [
+                  32,
+                  20
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 11,
+                "native_slot": 5,
+                "nutrients": 23,
+                "owner_slot": 2,
+                "tile_xy": [
+                  9,
+                  13
+                ]
+              },
+              {
+                "energy": 49,
+                "minerals": 13,
+                "native_slot": 6,
+                "nutrients": 57,
+                "owner_slot": 7,
+                "tile_xy": [
+                  14,
+                  60
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 7,
+                "nutrients": 20,
+                "owner_slot": 1,
+                "tile_xy": [
+                  13,
+                  67
+                ]
+              },
+              {
+                "energy": 12,
+                "minerals": 9,
+                "native_slot": 8,
+                "nutrients": 25,
+                "owner_slot": 7,
+                "tile_xy": [
+                  4,
+                  76
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 9,
+                "nutrients": 17,
+                "owner_slot": 2,
+                "tile_xy": [
+                  28,
+                  28
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 3,
+                "native_slot": 10,
+                "nutrients": 17,
+                "owner_slot": 2,
+                "tile_xy": [
+                  14,
+                  24
+                ]
+              },
+              {
+                "energy": 10,
+                "minerals": 1,
+                "native_slot": 11,
+                "nutrients": 28,
+                "owner_slot": 7,
+                "tile_xy": [
+                  12,
+                  48
+                ]
+              },
+              {
+                "energy": 8,
+                "minerals": 12,
+                "native_slot": 12,
+                "nutrients": 28,
+                "owner_slot": 2,
+                "tile_xy": [
+                  31,
+                  1
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 5,
+                "native_slot": 13,
+                "nutrients": 17,
+                "owner_slot": 2,
+                "tile_xy": [
+                  17,
+                  1
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 4,
+                "native_slot": 14,
+                "nutrients": 18,
+                "owner_slot": 2,
+                "tile_xy": [
+                  35,
+                  1
+                ]
+              },
+              {
+                "energy": 7,
+                "minerals": 2,
+                "native_slot": 15,
+                "nutrients": 25,
+                "owner_slot": 7,
+                "tile_xy": [
+                  1,
+                  53
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 1,
+                "native_slot": 16,
+                "nutrients": 16,
+                "owner_slot": 2,
+                "tile_xy": [
+                  36,
+                  20
+                ]
+              },
+              {
+                "energy": 9,
+                "minerals": 2,
+                "native_slot": 17,
+                "nutrients": 28,
+                "owner_slot": 7,
+                "tile_xy": [
+                  18,
+                  60
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 4,
+                "native_slot": 18,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  27,
+                  1
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 3,
+                "native_slot": 19,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  32,
+                  28
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 2,
+                "native_slot": 20,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  23,
+                  1
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 5,
+                "native_slot": 21,
+                "nutrients": 20,
+                "owner_slot": 2,
+                "tile_xy": [
+                  27,
+                  5
+                ]
+              },
+              {
+                "energy": 4,
+                "minerals": 1,
+                "native_slot": 22,
+                "nutrients": 16,
+                "owner_slot": 2,
+                "tile_xy": [
+                  37,
+                  5
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 4,
+                "native_slot": 23,
+                "nutrients": 21,
+                "owner_slot": 2,
+                "tile_xy": [
+                  31,
+                  5
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 4,
+                "native_slot": 24,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  24,
+                  28
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 25,
+                "nutrients": 16,
+                "owner_slot": 2,
+                "tile_xy": [
+                  28,
+                  32
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 2,
+                "native_slot": 26,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  23,
+                  5
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 2,
+                "native_slot": 27,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  29,
+                  9
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 3,
+                "native_slot": 28,
+                "nutrients": 16,
+                "owner_slot": 2,
+                "tile_xy": [
+                  25,
+                  9
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 29,
+                "nutrients": 17,
+                "owner_slot": 2,
+                "tile_xy": [
+                  19,
+                  5
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 4,
+                "native_slot": 30,
+                "nutrients": 18,
+                "owner_slot": 2,
+                "tile_xy": [
+                  15,
+                  5
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 3,
+                "native_slot": 31,
+                "nutrients": 16,
+                "owner_slot": 2,
+                "tile_xy": [
+                  5,
+                  3
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 32,
+                "nutrients": 13,
+                "owner_slot": 2,
+                "tile_xy": [
+                  34,
+                  8
+                ]
+              },
+              {
+                "energy": 4,
+                "minerals": 5,
+                "native_slot": 33,
+                "nutrients": 17,
+                "owner_slot": 2,
+                "tile_xy": [
+                  8,
+                  8
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 2,
+                "native_slot": 34,
+                "nutrients": 11,
+                "owner_slot": 2,
+                "tile_xy": [
+                  20,
+                  28
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 5,
+                "native_slot": 35,
+                "nutrients": 10,
+                "owner_slot": 2,
+                "tile_xy": [
+                  13,
+                  13
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 36,
+                "nutrients": 13,
+                "owner_slot": 2,
+                "tile_xy": [
+                  29,
+                  13
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 1,
+                "native_slot": 37,
+                "nutrients": 13,
+                "owner_slot": 2,
+                "tile_xy": [
+                  1,
+                  7
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 38,
+                "nutrients": 13,
+                "owner_slot": 2,
+                "tile_xy": [
+                  17,
+                  13
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 39,
+                "nutrients": 10,
+                "owner_slot": 2,
+                "tile_xy": [
+                  38,
+                  10
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 40,
+                "nutrients": 10,
+                "owner_slot": 2,
+                "tile_xy": [
+                  13,
+                  1
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 2,
+                "native_slot": 41,
+                "nutrients": 6,
+                "owner_slot": 2,
+                "tile_xy": [
+                  4,
+                  10
+                ]
+              }
+            ],
+            "faction_credits": {
+              "player:1": 283,
+              "player:2": 1050,
+              "player:3": 24,
+              "player:4": 110,
+              "player:5": 14,
+              "player:6": 17,
+              "player:7": 321
+            },
+            "flare_word": 1,
+            "id": "flare-announcement-MY2666",
+            "input": {
+              "click_viewport_point": [
+                511,
+                432
+              ],
+              "control": "ok"
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    430,
+                    266,
+                    590,
+                    276
+                  ],
+                  "id": "title",
+                  "label": "CHIEF PLANETOLOGIST",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    389,
+                    293,
+                    849,
+                    308
+                  ],
+                  "id": "report-first-line",
+                  "label": "SOLAR FLARES ON ALPHA PRIME! ALL BASES PRODUCE TRIPLE ENERGY NEXT",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    388,
+                    313,
+                    416,
+                    325
+                  ],
+                  "id": "report-last-line",
+                  "label": "TURN!",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    182,
+                    422,
+                    840,
+                    442
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    501,
+                    426,
+                    520,
+                    438
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 1,
+            "native_turn": 566
+          },
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                8,
+                54
+              ],
+              "zoom_factor": 0
+            },
+            "city_intakes": [
+              {
+                "energy": 5,
+                "minerals": 3,
+                "native_slot": 0,
+                "nutrients": 23,
+                "owner_slot": 1,
+                "tile_xy": [
+                  19,
+                  67
+                ]
+              },
+              {
+                "energy": 10,
+                "minerals": 8,
+                "native_slot": 1,
+                "nutrients": 32,
+                "owner_slot": 2,
+                "tile_xy": [
+                  1,
+                  3
+                ]
+              },
+              {
+                "energy": 13,
+                "minerals": 13,
+                "native_slot": 2,
+                "nutrients": 24,
+                "owner_slot": 2,
+                "tile_xy": [
+                  12,
+                  8
+                ]
+              },
+              {
+                "energy": 51,
+                "minerals": 10,
+                "native_slot": 3,
+                "nutrients": 41,
+                "owner_slot": 7,
+                "tile_xy": [
+                  37,
+                  53
+                ]
+              },
+              {
+                "energy": 11,
+                "minerals": 4,
+                "native_slot": 4,
+                "nutrients": 33,
+                "owner_slot": 2,
+                "tile_xy": [
+                  32,
+                  20
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 11,
+                "native_slot": 5,
+                "nutrients": 23,
+                "owner_slot": 2,
+                "tile_xy": [
+                  9,
+                  13
+                ]
+              },
+              {
+                "energy": 49,
+                "minerals": 13,
+                "native_slot": 6,
+                "nutrients": 57,
+                "owner_slot": 7,
+                "tile_xy": [
+                  14,
+                  60
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 7,
+                "nutrients": 20,
+                "owner_slot": 1,
+                "tile_xy": [
+                  13,
+                  67
+                ]
+              },
+              {
+                "energy": 12,
+                "minerals": 9,
+                "native_slot": 8,
+                "nutrients": 25,
+                "owner_slot": 7,
+                "tile_xy": [
+                  4,
+                  76
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 9,
+                "nutrients": 17,
+                "owner_slot": 2,
+                "tile_xy": [
+                  28,
+                  28
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 3,
+                "native_slot": 10,
+                "nutrients": 17,
+                "owner_slot": 2,
+                "tile_xy": [
+                  14,
+                  24
+                ]
+              },
+              {
+                "energy": 10,
+                "minerals": 1,
+                "native_slot": 11,
+                "nutrients": 28,
+                "owner_slot": 7,
+                "tile_xy": [
+                  12,
+                  48
+                ]
+              },
+              {
+                "energy": 8,
+                "minerals": 12,
+                "native_slot": 12,
+                "nutrients": 28,
+                "owner_slot": 2,
+                "tile_xy": [
+                  31,
+                  1
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 5,
+                "native_slot": 13,
+                "nutrients": 17,
+                "owner_slot": 2,
+                "tile_xy": [
+                  17,
+                  1
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 4,
+                "native_slot": 14,
+                "nutrients": 18,
+                "owner_slot": 2,
+                "tile_xy": [
+                  35,
+                  1
+                ]
+              },
+              {
+                "energy": 7,
+                "minerals": 2,
+                "native_slot": 15,
+                "nutrients": 25,
+                "owner_slot": 7,
+                "tile_xy": [
+                  1,
+                  53
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 1,
+                "native_slot": 16,
+                "nutrients": 16,
+                "owner_slot": 2,
+                "tile_xy": [
+                  36,
+                  20
+                ]
+              },
+              {
+                "energy": 9,
+                "minerals": 2,
+                "native_slot": 17,
+                "nutrients": 28,
+                "owner_slot": 7,
+                "tile_xy": [
+                  18,
+                  60
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 4,
+                "native_slot": 18,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  27,
+                  1
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 3,
+                "native_slot": 19,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  32,
+                  28
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 2,
+                "native_slot": 20,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  23,
+                  1
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 5,
+                "native_slot": 21,
+                "nutrients": 20,
+                "owner_slot": 2,
+                "tile_xy": [
+                  27,
+                  5
+                ]
+              },
+              {
+                "energy": 4,
+                "minerals": 1,
+                "native_slot": 22,
+                "nutrients": 16,
+                "owner_slot": 2,
+                "tile_xy": [
+                  37,
+                  5
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 4,
+                "native_slot": 23,
+                "nutrients": 21,
+                "owner_slot": 2,
+                "tile_xy": [
+                  31,
+                  5
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 4,
+                "native_slot": 24,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  24,
+                  28
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 25,
+                "nutrients": 16,
+                "owner_slot": 2,
+                "tile_xy": [
+                  28,
+                  32
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 2,
+                "native_slot": 26,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  23,
+                  5
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 2,
+                "native_slot": 27,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  29,
+                  9
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 3,
+                "native_slot": 28,
+                "nutrients": 16,
+                "owner_slot": 2,
+                "tile_xy": [
+                  25,
+                  9
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 29,
+                "nutrients": 17,
+                "owner_slot": 2,
+                "tile_xy": [
+                  19,
+                  5
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 4,
+                "native_slot": 30,
+                "nutrients": 18,
+                "owner_slot": 2,
+                "tile_xy": [
+                  15,
+                  5
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 3,
+                "native_slot": 31,
+                "nutrients": 16,
+                "owner_slot": 2,
+                "tile_xy": [
+                  5,
+                  3
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 32,
+                "nutrients": 13,
+                "owner_slot": 2,
+                "tile_xy": [
+                  34,
+                  8
+                ]
+              },
+              {
+                "energy": 4,
+                "minerals": 5,
+                "native_slot": 33,
+                "nutrients": 17,
+                "owner_slot": 2,
+                "tile_xy": [
+                  8,
+                  8
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 2,
+                "native_slot": 34,
+                "nutrients": 11,
+                "owner_slot": 2,
+                "tile_xy": [
+                  20,
+                  28
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 5,
+                "native_slot": 35,
+                "nutrients": 10,
+                "owner_slot": 2,
+                "tile_xy": [
+                  13,
+                  13
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 36,
+                "nutrients": 13,
+                "owner_slot": 2,
+                "tile_xy": [
+                  29,
+                  13
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 1,
+                "native_slot": 37,
+                "nutrients": 13,
+                "owner_slot": 2,
+                "tile_xy": [
+                  1,
+                  7
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 38,
+                "nutrients": 13,
+                "owner_slot": 2,
+                "tile_xy": [
+                  17,
+                  13
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 39,
+                "nutrients": 10,
+                "owner_slot": 2,
+                "tile_xy": [
+                  38,
+                  10
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 40,
+                "nutrients": 10,
+                "owner_slot": 2,
+                "tile_xy": [
+                  13,
+                  1
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 2,
+                "native_slot": 41,
+                "nutrients": 6,
+                "owner_slot": 2,
+                "tile_xy": [
+                  4,
+                  10
+                ]
+              }
+            ],
+            "faction_credits": {
+              "player:1": 287,
+              "player:2": 1050,
+              "player:3": 24,
+              "player:4": 110,
+              "player:5": 14,
+              "player:6": 17,
+              "player:7": 321
+            },
+            "flare_word": 1,
+            "id": "MY2666",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2666",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    11,
+                    531,
+                    117,
+                    545
+                  ],
+                  "id": "menu",
+                  "label": "Menu",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    44,
+                    533,
+                    84,
+                    543
+                  ],
+                  "id": "menu-label",
+                  "label": "MENU",
+                  "measurement": "glyph-pixels",
+                  "parent": "menu",
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 0,
+            "native_turn": 566
+          },
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                8,
+                54
+              ],
+              "zoom_factor": 0
+            },
+            "city_intakes": [
+              {
+                "energy": 15,
+                "minerals": 3,
+                "native_slot": 0,
+                "nutrients": 23,
+                "owner_slot": 1,
+                "tile_xy": [
+                  19,
+                  67
+                ]
+              },
+              {
+                "energy": 10,
+                "minerals": 8,
+                "native_slot": 1,
+                "nutrients": 32,
+                "owner_slot": 2,
+                "tile_xy": [
+                  1,
+                  3
+                ]
+              },
+              {
+                "energy": 13,
+                "minerals": 13,
+                "native_slot": 2,
+                "nutrients": 24,
+                "owner_slot": 2,
+                "tile_xy": [
+                  12,
+                  8
+                ]
+              },
+              {
+                "energy": 16,
+                "minerals": 10,
+                "native_slot": 3,
+                "nutrients": 38,
+                "owner_slot": 7,
+                "tile_xy": [
+                  37,
+                  53
+                ]
+              },
+              {
+                "energy": 11,
+                "minerals": 4,
+                "native_slot": 4,
+                "nutrients": 33,
+                "owner_slot": 2,
+                "tile_xy": [
+                  32,
+                  20
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 11,
+                "native_slot": 5,
+                "nutrients": 23,
+                "owner_slot": 2,
+                "tile_xy": [
+                  9,
+                  13
+                ]
+              },
+              {
+                "energy": 49,
+                "minerals": 13,
+                "native_slot": 6,
+                "nutrients": 57,
+                "owner_slot": 7,
+                "tile_xy": [
+                  14,
+                  60
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 1,
+                "native_slot": 7,
+                "nutrients": 20,
+                "owner_slot": 1,
+                "tile_xy": [
+                  13,
+                  67
+                ]
+              },
+              {
+                "energy": 12,
+                "minerals": 9,
+                "native_slot": 8,
+                "nutrients": 25,
+                "owner_slot": 7,
+                "tile_xy": [
+                  4,
+                  76
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 9,
+                "nutrients": 17,
+                "owner_slot": 2,
+                "tile_xy": [
+                  28,
+                  28
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 3,
+                "native_slot": 10,
+                "nutrients": 17,
+                "owner_slot": 2,
+                "tile_xy": [
+                  14,
+                  24
+                ]
+              },
+              {
+                "energy": 10,
+                "minerals": 1,
+                "native_slot": 11,
+                "nutrients": 28,
+                "owner_slot": 7,
+                "tile_xy": [
+                  12,
+                  48
+                ]
+              },
+              {
+                "energy": 8,
+                "minerals": 12,
+                "native_slot": 12,
+                "nutrients": 28,
+                "owner_slot": 2,
+                "tile_xy": [
+                  31,
+                  1
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 5,
+                "native_slot": 13,
+                "nutrients": 17,
+                "owner_slot": 2,
+                "tile_xy": [
+                  17,
+                  1
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 4,
+                "native_slot": 14,
+                "nutrients": 18,
+                "owner_slot": 2,
+                "tile_xy": [
+                  35,
+                  1
+                ]
+              },
+              {
+                "energy": 7,
+                "minerals": 2,
+                "native_slot": 15,
+                "nutrients": 25,
+                "owner_slot": 7,
+                "tile_xy": [
+                  1,
+                  53
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 1,
+                "native_slot": 16,
+                "nutrients": 16,
+                "owner_slot": 2,
+                "tile_xy": [
+                  36,
+                  20
+                ]
+              },
+              {
+                "energy": 9,
+                "minerals": 2,
+                "native_slot": 17,
+                "nutrients": 28,
+                "owner_slot": 7,
+                "tile_xy": [
+                  18,
+                  60
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 4,
+                "native_slot": 18,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  27,
+                  1
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 3,
+                "native_slot": 19,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  32,
+                  28
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 2,
+                "native_slot": 20,
+                "nutrients": 18,
+                "owner_slot": 2,
+                "tile_xy": [
+                  23,
+                  1
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 5,
+                "native_slot": 21,
+                "nutrients": 20,
+                "owner_slot": 2,
+                "tile_xy": [
+                  27,
+                  5
+                ]
+              },
+              {
+                "energy": 4,
+                "minerals": 1,
+                "native_slot": 22,
+                "nutrients": 16,
+                "owner_slot": 2,
+                "tile_xy": [
+                  37,
+                  5
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 4,
+                "native_slot": 23,
+                "nutrients": 21,
+                "owner_slot": 2,
+                "tile_xy": [
+                  31,
+                  5
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 4,
+                "native_slot": 24,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  24,
+                  28
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 25,
+                "nutrients": 16,
+                "owner_slot": 2,
+                "tile_xy": [
+                  28,
+                  32
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 2,
+                "native_slot": 26,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  23,
+                  5
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 2,
+                "native_slot": 27,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  29,
+                  9
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 3,
+                "native_slot": 28,
+                "nutrients": 16,
+                "owner_slot": 2,
+                "tile_xy": [
+                  25,
+                  9
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 29,
+                "nutrients": 17,
+                "owner_slot": 2,
+                "tile_xy": [
+                  19,
+                  5
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 4,
+                "native_slot": 30,
+                "nutrients": 18,
+                "owner_slot": 2,
+                "tile_xy": [
+                  15,
+                  5
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 3,
+                "native_slot": 31,
+                "nutrients": 16,
+                "owner_slot": 2,
+                "tile_xy": [
+                  5,
+                  3
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 32,
+                "nutrients": 13,
+                "owner_slot": 2,
+                "tile_xy": [
+                  34,
+                  8
+                ]
+              },
+              {
+                "energy": 4,
+                "minerals": 5,
+                "native_slot": 33,
+                "nutrients": 17,
+                "owner_slot": 2,
+                "tile_xy": [
+                  8,
+                  8
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 2,
+                "native_slot": 34,
+                "nutrients": 11,
+                "owner_slot": 2,
+                "tile_xy": [
+                  20,
+                  28
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 5,
+                "native_slot": 35,
+                "nutrients": 10,
+                "owner_slot": 2,
+                "tile_xy": [
+                  13,
+                  13
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 36,
+                "nutrients": 10,
+                "owner_slot": 2,
+                "tile_xy": [
+                  29,
+                  13
+                ]
+              },
+              {
+                "energy": 2,
+                "minerals": 1,
+                "native_slot": 37,
+                "nutrients": 13,
+                "owner_slot": 2,
+                "tile_xy": [
+                  1,
+                  7
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 38,
+                "nutrients": 13,
+                "owner_slot": 2,
+                "tile_xy": [
+                  17,
+                  13
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 39,
+                "nutrients": 13,
+                "owner_slot": 2,
+                "tile_xy": [
+                  38,
+                  10
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 40,
+                "nutrients": 10,
+                "owner_slot": 2,
+                "tile_xy": [
+                  13,
+                  1
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 2,
+                "native_slot": 41,
+                "nutrients": 6,
+                "owner_slot": 2,
+                "tile_xy": [
+                  4,
+                  10
+                ]
+              }
+            ],
+            "faction_credits": {
+              "player:1": 297,
+              "player:2": 1045,
+              "player:3": 24,
+              "player:4": 110,
+              "player:5": 14,
+              "player:6": 17,
+              "player:7": 359
+            },
+            "flare_word": 2,
+            "id": "MY2667",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2667",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    11,
+                    531,
+                    117,
+                    545
+                  ],
+                  "id": "menu",
+                  "label": "Menu",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    44,
+                    533,
+                    84,
+                    543
+                  ],
+                  "id": "menu-label",
+                  "label": "MENU",
+                  "measurement": "glyph-pixels",
+                  "parent": "menu",
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 0,
+            "native_turn": 567
+          },
+          {
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                8,
+                54
+              ],
+              "zoom_factor": 0
+            },
+            "city_intakes": [
+              {
+                "energy": 5,
+                "minerals": 3,
+                "native_slot": 0,
+                "nutrients": 23,
+                "owner_slot": 1,
+                "tile_xy": [
+                  19,
+                  67
+                ]
+              },
+              {
+                "energy": 30,
+                "minerals": 8,
+                "native_slot": 1,
+                "nutrients": 32,
+                "owner_slot": 2,
+                "tile_xy": [
+                  1,
+                  3
+                ]
+              },
+              {
+                "energy": 39,
+                "minerals": 13,
+                "native_slot": 2,
+                "nutrients": 24,
+                "owner_slot": 2,
+                "tile_xy": [
+                  12,
+                  8
+                ]
+              },
+              {
+                "energy": 19,
+                "minerals": 9,
+                "native_slot": 3,
+                "nutrients": 47,
+                "owner_slot": 7,
+                "tile_xy": [
+                  37,
+                  53
+                ]
+              },
+              {
+                "energy": 33,
+                "minerals": 4,
+                "native_slot": 4,
+                "nutrients": 36,
+                "owner_slot": 2,
+                "tile_xy": [
+                  32,
+                  20
+                ]
+              },
+              {
+                "energy": 6,
+                "minerals": 11,
+                "native_slot": 5,
+                "nutrients": 23,
+                "owner_slot": 2,
+                "tile_xy": [
+                  9,
+                  13
+                ]
+              },
+              {
+                "energy": 147,
+                "minerals": 13,
+                "native_slot": 6,
+                "nutrients": 57,
+                "owner_slot": 7,
+                "tile_xy": [
+                  14,
+                  60
+                ]
+              },
+              {
+                "energy": 1,
+                "minerals": 1,
+                "native_slot": 7,
+                "nutrients": 20,
+                "owner_slot": 1,
+                "tile_xy": [
+                  13,
+                  67
+                ]
+              },
+              {
+                "energy": 39,
+                "minerals": 10,
+                "native_slot": 8,
+                "nutrients": 27,
+                "owner_slot": 7,
+                "tile_xy": [
+                  4,
+                  76
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 1,
+                "native_slot": 9,
+                "nutrients": 20,
+                "owner_slot": 2,
+                "tile_xy": [
+                  28,
+                  28
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 3,
+                "native_slot": 10,
+                "nutrients": 17,
+                "owner_slot": 2,
+                "tile_xy": [
+                  14,
+                  24
+                ]
+              },
+              {
+                "energy": 36,
+                "minerals": 1,
+                "native_slot": 11,
+                "nutrients": 34,
+                "owner_slot": 7,
+                "tile_xy": [
+                  12,
+                  48
+                ]
+              },
+              {
+                "energy": 24,
+                "minerals": 12,
+                "native_slot": 12,
+                "nutrients": 28,
+                "owner_slot": 2,
+                "tile_xy": [
+                  31,
+                  1
+                ]
+              },
+              {
+                "energy": 6,
+                "minerals": 5,
+                "native_slot": 13,
+                "nutrients": 20,
+                "owner_slot": 2,
+                "tile_xy": [
+                  17,
+                  1
+                ]
+              },
+              {
+                "energy": 9,
+                "minerals": 4,
+                "native_slot": 14,
+                "nutrients": 21,
+                "owner_slot": 2,
+                "tile_xy": [
+                  35,
+                  1
+                ]
+              },
+              {
+                "energy": 33,
+                "minerals": 2,
+                "native_slot": 15,
+                "nutrients": 37,
+                "owner_slot": 7,
+                "tile_xy": [
+                  1,
+                  53
+                ]
+              },
+              {
+                "energy": 9,
+                "minerals": 1,
+                "native_slot": 16,
+                "nutrients": 19,
+                "owner_slot": 2,
+                "tile_xy": [
+                  36,
+                  20
+                ]
+              },
+              {
+                "energy": 48,
+                "minerals": 2,
+                "native_slot": 17,
+                "nutrients": 49,
+                "owner_slot": 7,
+                "tile_xy": [
+                  18,
+                  60
+                ]
+              },
+              {
+                "energy": 6,
+                "minerals": 4,
+                "native_slot": 18,
+                "nutrients": 18,
+                "owner_slot": 2,
+                "tile_xy": [
+                  27,
+                  1
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 3,
+                "native_slot": 19,
+                "nutrients": 18,
+                "owner_slot": 2,
+                "tile_xy": [
+                  32,
+                  28
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 2,
+                "native_slot": 20,
+                "nutrients": 18,
+                "owner_slot": 2,
+                "tile_xy": [
+                  23,
+                  1
+                ]
+              },
+              {
+                "energy": 9,
+                "minerals": 5,
+                "native_slot": 21,
+                "nutrients": 23,
+                "owner_slot": 2,
+                "tile_xy": [
+                  27,
+                  5
+                ]
+              },
+              {
+                "energy": 12,
+                "minerals": 1,
+                "native_slot": 22,
+                "nutrients": 22,
+                "owner_slot": 2,
+                "tile_xy": [
+                  37,
+                  5
+                ]
+              },
+              {
+                "energy": 6,
+                "minerals": 4,
+                "native_slot": 23,
+                "nutrients": 21,
+                "owner_slot": 2,
+                "tile_xy": [
+                  31,
+                  5
+                ]
+              },
+              {
+                "energy": 6,
+                "minerals": 4,
+                "native_slot": 24,
+                "nutrients": 18,
+                "owner_slot": 2,
+                "tile_xy": [
+                  24,
+                  28
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 1,
+                "native_slot": 25,
+                "nutrients": 16,
+                "owner_slot": 2,
+                "tile_xy": [
+                  28,
+                  32
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 2,
+                "native_slot": 26,
+                "nutrients": 18,
+                "owner_slot": 2,
+                "tile_xy": [
+                  23,
+                  5
+                ]
+              },
+              {
+                "energy": 6,
+                "minerals": 2,
+                "native_slot": 27,
+                "nutrients": 15,
+                "owner_slot": 2,
+                "tile_xy": [
+                  29,
+                  9
+                ]
+              },
+              {
+                "energy": 6,
+                "minerals": 3,
+                "native_slot": 28,
+                "nutrients": 19,
+                "owner_slot": 2,
+                "tile_xy": [
+                  25,
+                  9
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 1,
+                "native_slot": 29,
+                "nutrients": 17,
+                "owner_slot": 2,
+                "tile_xy": [
+                  19,
+                  5
+                ]
+              },
+              {
+                "energy": 9,
+                "minerals": 4,
+                "native_slot": 30,
+                "nutrients": 21,
+                "owner_slot": 2,
+                "tile_xy": [
+                  15,
+                  5
+                ]
+              },
+              {
+                "energy": 9,
+                "minerals": 3,
+                "native_slot": 31,
+                "nutrients": 16,
+                "owner_slot": 2,
+                "tile_xy": [
+                  5,
+                  3
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 1,
+                "native_slot": 32,
+                "nutrients": 16,
+                "owner_slot": 2,
+                "tile_xy": [
+                  34,
+                  8
+                ]
+              },
+              {
+                "energy": 12,
+                "minerals": 5,
+                "native_slot": 33,
+                "nutrients": 17,
+                "owner_slot": 2,
+                "tile_xy": [
+                  8,
+                  8
+                ]
+              },
+              {
+                "energy": 6,
+                "minerals": 2,
+                "native_slot": 34,
+                "nutrients": 14,
+                "owner_slot": 2,
+                "tile_xy": [
+                  20,
+                  28
+                ]
+              },
+              {
+                "energy": 6,
+                "minerals": 5,
+                "native_slot": 35,
+                "nutrients": 10,
+                "owner_slot": 2,
+                "tile_xy": [
+                  13,
+                  13
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 1,
+                "native_slot": 36,
+                "nutrients": 13,
+                "owner_slot": 2,
+                "tile_xy": [
+                  29,
+                  13
+                ]
+              },
+              {
+                "energy": 6,
+                "minerals": 1,
+                "native_slot": 37,
+                "nutrients": 13,
+                "owner_slot": 2,
+                "tile_xy": [
+                  1,
+                  7
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 1,
+                "native_slot": 38,
+                "nutrients": 13,
+                "owner_slot": 2,
+                "tile_xy": [
+                  17,
+                  13
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 1,
+                "native_slot": 39,
+                "nutrients": 13,
+                "owner_slot": 2,
+                "tile_xy": [
+                  38,
+                  10
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 1,
+                "native_slot": 40,
+                "nutrients": 10,
+                "owner_slot": 2,
+                "tile_xy": [
+                  13,
+                  1
+                ]
+              },
+              {
+                "energy": 3,
+                "minerals": 2,
+                "native_slot": 41,
+                "nutrients": 6,
+                "owner_slot": 2,
+                "tile_xy": [
+                  4,
+                  10
+                ]
+              }
+            ],
+            "faction_credits": {
+              "player:1": 303,
+              "player:2": 1060,
+              "player:3": 24,
+              "player:4": 110,
+              "player:5": 14,
+              "player:6": 17,
+              "player:7": 385
+            },
+            "flare_word": 0,
+            "id": "MY2668",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2668",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    11,
+                    531,
+                    117,
+                    545
+                  ],
+                  "id": "menu",
+                  "label": "Menu",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    44,
+                    533,
+                    84,
+                    543
+                  ],
+                  "id": "menu-label",
+                  "label": "MENU",
+                  "measurement": "glyph-pixels",
+                  "parent": "menu",
+                  "role": "text"
+                }
+              ]
+            },
+            "modal": 0,
+            "native_turn": 568
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "fe006c13c7556f7d13da1ca467ab00363539804e7f576bd5a4ad906ee581c861",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "game.ai_late_solar_flares.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "name": "smacx-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2",
+    "primary_seal": {
+      "name": "post-retirement-follow-on-570.private.json",
+      "sha256": "c7cc384e0b076a5f3e40d85f456f714ac97586085464ed2f1cacde61b6b4cd10"
+    },
+    "replay_source": {
+      "byte_count": 234344,
+      "name": "TRACE560.SAV",
+      "native_turn": 561,
+      "receipt_sha256": "2c12a6d5004c6dd6540e712c1b04455162f2b5aca1e4d480ecae1696dbdd66ee",
+      "sha256": "779dc908379d2efb798792f0803f14cdc1c4c8341dcff299666f02e37b593d1d"
+    }
+  },
+  "repeat": 2,
+  "suite_sha256": "accc8a174a6cf8d0dc1f4d99c9582452a93a04bc798ea16af7a0e03eb5b93659",
+  "version": 1
+}
