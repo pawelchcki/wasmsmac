@@ -841,6 +841,54 @@ def oak_campaign_event_locations(document, metadata):
                           'prototype_name': unit['prototype_name']})
 
 
+def rover_workshop_campaign_locations(document, metadata, viewport):
+    if 'route_tile_occupants' not in document:
+        return
+    geometry = {row['checkpoint']: (i, row) for i, row in enumerate(document['human_measured_geometry'])}
+    stage_inputs = {row['stage']: row for row in document['actual_inputs']}
+    actor_paths = {}
+    for i, stage in enumerate(document['stages']):
+        checkpoint = stage['stage']
+        entry = dict(metadata, checkpoint=checkpoint, viewport_sha256=stage['first']['frame_sha256'],
+                     source_receipt_sha256=stage['first']['native_receipt_sha256'])
+        for j, unit in enumerate(stage['actor']):
+            target = json_pointer(('stages', i, 'actor', j))
+            actor_paths[checkpoint] = target
+            yield dict(entry, pointer=target, kind='point', space=MAP_TILE,
+                       label=unit['prototype_name'], point=[unit['x'], unit['y']], fields=['x', 'y'],
+                       home_base_id=unit['home_base_id'], order_code=unit['order_code'],
+                       movement_spent=unit['movement_spent'],
+                       actor={'kind': 'unit', 'owner_slot': unit['owner'], 'native_slot': unit['runtime_id'],
+                              'prototype_name': unit['prototype_name']})
+    for i, action in enumerate(document['actual_inputs']):
+        if 'point' not in action:
+            continue
+        checkpoint = action['stage']
+        entry = dict(metadata, checkpoint=checkpoint, label=action['label'], viewport_sha256=action['frame_sha256'],
+                     viewport_size=viewport, action=action['action'])
+        if action['action'] == 'right-click':
+            entry['target_tile_pointer'] = actor_paths[checkpoint]
+        else:
+            j, stage = geometry[checkpoint]
+            controls = [k for k, element in enumerate(stage['observed_elements']) if element['bounds'] == action['bounds']]
+            if stage['viewport_frame_sha256'] != action['frame_sha256'] or len(controls) != 1:
+                raise ValueError('Original Rover action has no unique same-frame control')
+            entry['control_pointer'] = json_pointer(('human_measured_geometry', j, 'observed_elements', controls[0], 'bounds'))
+        yield dict(entry, pointer=json_pointer(('actual_inputs', i, 'point')), kind='point',
+                   space=VIEWPORT_SPACE, point=action['point'])
+    for phase, stage in zip(('before', 'after'), document['stages'][-2:], strict=True):
+        checkpoint = stage['stage']
+        entry = dict(metadata, checkpoint=checkpoint, viewport_sha256=stage['first']['frame_sha256'],
+                     source_receipt_sha256=stage['first']['native_receipt_sha256'])
+        if phase == 'after':
+            entry['original_key'] = stage_inputs[document['stages'][-2]['stage']]['key']
+        for i, unit in enumerate(document['route_tile_occupants'][phase]):
+            yield dict(entry, pointer=json_pointer(('route_tile_occupants', phase, i, 'tile')),
+                       kind='point', space=MAP_TILE, label=unit['prototype_name'], point=unit['tile'],
+                       actor={'kind': 'unit', 'owner_slot': unit['owner'], 'native_slot': unit['runtime_id'],
+                              'prototype_name': unit['prototype_name']})
+
+
 def campaign_locations(directory, kinds=('rectangle',)):
     """List locations from recorded single campaigns with their own provenance."""
     state_trace = directory / 'state_trace'
@@ -917,6 +965,7 @@ def campaign_locations(directory, kinds=('rectangle',)):
                            point=turn['viewport_point'], control_pointer=control)
         if 'point' in kinds:
             yield from oak_campaign_event_locations(data, metadata)
+            yield from rover_workshop_campaign_locations(data, metadata, viewport)
     if 'rectangle' in kinds:
         reload_directory = directory / 'state_trace' / 'original-campaign-reload-observations'
         for source in sorted(reload_directory.glob('*.json')):

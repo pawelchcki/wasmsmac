@@ -28,6 +28,8 @@ class OakShardRoverWorkshopTests(unittest.TestCase):
         }
 
     def test_exact_read_only_source_and_native_repeat(self):
+        self.assertEqual(sha256(OBSERVATION.read_bytes()).hexdigest(),
+                         'c4af7f0da443c46c59e87400ac54e9d0918c92dfb4a684e5233cc7fb97fcec89')
         source = self.trace['provenance']
         self.assertEqual(self.trace['repeat'],2)
         self.assertEqual(source['prior_batch_observation_sha256'],sha256(PREDECESSOR.read_bytes()).hexdigest())
@@ -105,3 +107,19 @@ class OakShardRoverWorkshopTests(unittest.TestCase):
                             row.get('actor',{}).get('prototype_name')=='Shard Rover' for row in records))
         self.assertTrue(any(row['checkpoint']=='live-01' and row.get('bounds')==[441,244,576,253] and
                             row.get('viewport_size')==[1024,768] for row in records))
+        by_pointer = {r['pointer']: r for r in records}
+        clicks = [r for r in records if r['pointer'].startswith('/actual_inputs/')]
+        self.assertEqual([r['point'] for r in clicks], [a['point'] for a in self.trace['actual_inputs'][:-1]])
+        native, = [r for r in clicks if 'target_tile_pointer' in r]
+        self.assertEqual((native['action'], native['point']), ('right-click', [720, 312]))
+        self.assertEqual(by_pointer[native['target_tile_pointer']]['point'], [4, 38])
+        controls = [r for r in clicks if 'control_pointer' in r]
+        self.assertEqual(len(controls), 4)
+        for entry in controls:
+            control = by_pointer[entry['control_pointer']]
+            self.assertEqual(entry['viewport_sha256'], control['viewport_sha256'])
+            self.assertTrue(contains(control['bounds'], entry['point']))
+        actor = [r for r in records if r['pointer'].startswith('/stages/')]
+        self.assertEqual([(r['point'], r['movement_spent']) for r in actor[-2:]], [([4, 38], 0), ([6, 38], 3)])
+        after = [r for r in records if r['pointer'].startswith('/route_tile_occupants/after/')]
+        self.assertTrue(all(r['original_key'] == 'KP_Right' for r in after))

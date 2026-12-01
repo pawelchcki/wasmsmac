@@ -6279,6 +6279,14 @@ and surplus stay zero, and the original facility list stays unchanged.
 The trace keeps each measured load, production and dialog input.
 [Original Habitation Dome queue and first turn](state_trace/workshop-t1070-dome-queue-contract.md)
 
+Two fresh originals reload the exact OAK080 save and inspect its completed
+Shard Rover in the Workshop. The original shows “Prototype Complete” and
+its measured material quote. The original map action activates the held
+Rover and one eastward move changes its native tile [4,38] to [6,38], while
+the nearby Recon Speeder remains. Both original runs preserve the input
+save, all other native actors and the recorded interface locations.
+[Original Shard Rover Workshop and movement](state_trace/oak-shard-rover-workshop.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
