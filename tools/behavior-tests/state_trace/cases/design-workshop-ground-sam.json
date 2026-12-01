@@ -1,0 +1,190 @@
+{
+  "version": 1,
+  "name": "Original ground Air Superiority against an airborne Needlejet",
+  "cases": [
+    {
+      "id": "workshop-ground-sam-stock-scout",
+      "algorithm": "reference.workshop_ground_sam.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "map": "40x80 flat arid",
+          "reference_rng_seed": 1,
+          "seed_before_encounter": 1,
+          "gaian_added_technologies": [
+            "DocAir"
+          ],
+          "home": [
+            19,
+            67
+          ],
+          "defender_tile": [
+            20,
+            68
+          ],
+          "added_relationship_flags": 24
+        },
+        "done": [
+          294,
+          524
+        ],
+        "attack_key": "KP_Next",
+        "attacker_prototype": 2,
+        "workshop_steps": [
+          {
+            "id": "open-workshop",
+            "control": "u",
+            "screen": "workshop",
+            "slot": 65,
+            "abilities": 32,
+            "focus": null
+          },
+          {
+            "id": "select-stock-scout",
+            "control": [
+              275,
+              731
+            ],
+            "screen": "workshop",
+            "slot": 2,
+            "abilities": 0,
+            "focus": null
+          },
+          {
+            "id": "open-sam-picker",
+            "control": [
+              727,
+              309
+            ],
+            "screen": "picker",
+            "slot": 2,
+            "abilities": 0,
+            "focus": 0
+          },
+          {
+            "id": "focus-sam",
+            "control": "Down",
+            "screen": "picker",
+            "slot": 2,
+            "abilities": 0,
+            "focus": 1
+          },
+          {
+            "id": "choose-sam",
+            "control": "Return",
+            "screen": "workshop",
+            "slot": 2,
+            "abilities": 32,
+            "focus": null
+          },
+          {
+            "id": "apply-sam",
+            "control": [
+              295,
+              500
+            ],
+            "screen": "workshop",
+            "slot": 127,
+            "abilities": 32,
+            "focus": null
+          }
+        ],
+        "inspect_key": "KP_Next",
+        "activate_key": "v"
+      }
+    },
+    {
+      "id": "workshop-ground-sam-sam-scout",
+      "algorithm": "reference.workshop_ground_sam.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "map": "40x80 flat arid",
+          "reference_rng_seed": 1,
+          "seed_before_encounter": 1,
+          "gaian_added_technologies": [
+            "DocAir"
+          ],
+          "home": [
+            19,
+            67
+          ],
+          "defender_tile": [
+            20,
+            68
+          ],
+          "added_relationship_flags": 24
+        },
+        "done": [
+          294,
+          524
+        ],
+        "attack_key": "KP_Next",
+        "attacker_prototype": 127,
+        "workshop_steps": [
+          {
+            "id": "open-workshop",
+            "control": "u",
+            "screen": "workshop",
+            "slot": 65,
+            "abilities": 32,
+            "focus": null
+          },
+          {
+            "id": "select-stock-scout",
+            "control": [
+              275,
+              731
+            ],
+            "screen": "workshop",
+            "slot": 2,
+            "abilities": 0,
+            "focus": null
+          },
+          {
+            "id": "open-sam-picker",
+            "control": [
+              727,
+              309
+            ],
+            "screen": "picker",
+            "slot": 2,
+            "abilities": 0,
+            "focus": 0
+          },
+          {
+            "id": "focus-sam",
+            "control": "Down",
+            "screen": "picker",
+            "slot": 2,
+            "abilities": 0,
+            "focus": 1
+          },
+          {
+            "id": "choose-sam",
+            "control": "Return",
+            "screen": "workshop",
+            "slot": 2,
+            "abilities": 32,
+            "focus": null
+          },
+          {
+            "id": "apply-sam",
+            "control": [
+              295,
+              500
+            ],
+            "screen": "workshop",
+            "slot": 127,
+            "abilities": 32,
+            "focus": null
+          }
+        ],
+        "inspect_key": "KP_Next",
+        "activate_key": "v"
+      }
+    }
+  ]
+}
