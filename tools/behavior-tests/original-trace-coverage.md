@@ -4585,8 +4585,8 @@ caption, body and OK control.
 
 The original Monolith and Unity supplies continuations add 26
 checkpoints. Two Gaian dialogs pause human maintenance. The Rover
-recovers its movement and the original Zone of Control guide blocks
-a west attempt. South and north movements return the Rover to its
+recovers its movement. A blocked west attempt opens the original
+Zone of Control guide. South and north movements return the Rover to its
 starting tile in both branches. The trace records the guide and
 map sprite locations and the distinct native item words.
 [Original Rover year and movement](ui/classic-explore-rover-return.md) ·
