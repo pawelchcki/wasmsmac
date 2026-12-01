@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "Original Crossfire T380 reload and one attempted Lal call",
+  "cases": [
+    {
+      "id": "crossfire-t380-reload-lal-commlink",
+      "algorithm": "game.original_sunspot_reload.v1",
+      "input": {
+        "completed_turns": 380,
+        "year": 2481,
+        "native_turn": 381,
+        "save_file": "TRACE380.SAV",
+        "save_sha256": "a9bf215f37327bc6f441c92495933f8566aa824420fd9844a16e822ac455c434",
+        "peer_slot": 7,
+        "lal_clicks": 1,
+        "post_click_samples": 5,
+        "viewport": [1024, 768]
+      }
+    }
+  ]
+}

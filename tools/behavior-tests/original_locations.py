@@ -132,6 +132,7 @@ FIXED_VIEWPORT_CONTRACTS = {
     'ui.classic_workshop_laser_obsolete.v1',
     'ui.classic_workshop_laser_production.v1',
     'ui.colony_founding_audio.v1',
+    'game.original_sunspot_reload.v1',
 }
 
 
@@ -421,6 +422,16 @@ def locations(directory, kinds=('rectangle',)):
                             space, checkpoint = VIEWPORT_SPACE, 'audio-visual-settings'
                         elif path[0] == 'windows' and path[2:3] == ('action',):
                             space, checkpoint = VIEWPORT_SPACE, output['windows'][path[1]]['id']
+                    if reference.get('contract') == 'game.original_sunspot_reload.v1' and kind == 'rectangle':
+                        space = VIEWPORT_SPACE
+                        if path[0] == 'after':
+                            checkpoint = f"after-lal-{output['after'][path[1]]['index']}"
+                        elif path[0] == 'reload':
+                            checkpoint = {'load_controls': 'fresh-load-selector',
+                                          'summary_controls': 'fresh-load-summary'}[path[1]]
+                        else:
+                            checkpoint = {'before': 'reloaded-map', 'open': 'contact-list',
+                                          'open_input': 'open-commlink'}[path[0]]
                     entry = {'source': source_name, 'pointer': json_pointer(('observations', index, 'output', *path)),
                              'edition': ORIGINALS[executable], 'executable_sha256': executable,
                              'repeat': data['repeat'], 'case': observation['id'], 'checkpoint': checkpoint,

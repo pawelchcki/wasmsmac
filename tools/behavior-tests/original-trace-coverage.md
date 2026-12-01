@@ -5108,6 +5108,23 @@ project on the same pending clock, with the Weather Paradigm still present.
 [Original Secret Project replay](state_trace/ai-project-chain-replay-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-project-chain-replay.json)
 
+Fresh original T380 Sunspot replay matches seven measured checkpoints.
+After loading, the original shows five eligible Commlink contacts. One
+click on Lal's live glyph leaves that list open and native session and
+modal remain zero across five samples. The native world stays exact and the
+last-dialog peer resets on Load. The original catalogue includes both
+hidden and visible list bounds and measured contacts and reload controls.
+[Original Sunspot fresh replay](state_trace/original-sunspot-reload.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-original-sunspot-reload-t380.json)
+
+The original Merchant Exchange replay adds eleven checkpoints and matches
+both project assignments at Peacekeeper HQ. The exchange completes while
+the native clock still reads MY2486. By the actual Gaian research notice,
+the HQ is building The Planetary Transit System. The original chooses
+Doctrine: Air Power and records its native follow-up.
+[Original Merchant Exchange replay](state_trace/ai-merchant-exchange-replay-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-merchant-exchange-replay.json)
+
 ## Consecutive original campaign
 
 The recorded original Alien Crossfire campaign covers 71 settled mission

@@ -1,0 +1,422 @@
+{
+  "captured_at": "2026-12-01T08:16:16.718279+00:00",
+  "observations": [
+    {
+      "case_sha256": "505d981b9aad8048526e1c7612cb9945e0654d4e86ce209745ac24e6d52e2b94",
+      "id": "crossfire-t380-reload-lal-commlink",
+      "output": {
+        "after": [
+          {
+            "commlink_window": {
+              "bounds": [
+                886,
+                357,
+                1024,
+                513
+              ],
+              "visible": true
+            },
+            "exact_native_world": true,
+            "index": 0,
+            "native": {
+              "commlink": 0,
+              "modal": 0,
+              "peer_slot": 0,
+              "session": 0
+            }
+          },
+          {
+            "commlink_window": {
+              "bounds": [
+                886,
+                357,
+                1024,
+                513
+              ],
+              "visible": true
+            },
+            "exact_native_world": true,
+            "index": 1,
+            "native": {
+              "commlink": 0,
+              "modal": 0,
+              "peer_slot": 0,
+              "session": 0
+            }
+          },
+          {
+            "commlink_window": {
+              "bounds": [
+                886,
+                357,
+                1024,
+                513
+              ],
+              "visible": true
+            },
+            "exact_native_world": true,
+            "index": 2,
+            "native": {
+              "commlink": 0,
+              "modal": 0,
+              "peer_slot": 0,
+              "session": 0
+            }
+          },
+          {
+            "commlink_window": {
+              "bounds": [
+                886,
+                357,
+                1024,
+                513
+              ],
+              "visible": true
+            },
+            "exact_native_world": true,
+            "index": 3,
+            "native": {
+              "commlink": 0,
+              "modal": 0,
+              "peer_slot": 0,
+              "session": 0
+            }
+          },
+          {
+            "commlink_window": {
+              "bounds": [
+                886,
+                357,
+                1024,
+                513
+              ],
+              "visible": true
+            },
+            "exact_native_world": true,
+            "index": 4,
+            "native": {
+              "commlink": 0,
+              "modal": 0,
+              "peer_slot": 0,
+              "session": 0
+            }
+          }
+        ],
+        "before": {
+          "commlink_window": {
+            "bounds": [
+              886,
+              357,
+              1024,
+              513
+            ],
+            "visible": false
+          },
+          "native": {
+            "commlink": 0,
+            "modal": 0,
+            "peer_slot": 0,
+            "session": 0
+          }
+        },
+        "click": {
+          "count": 1,
+          "owner_slot": 7,
+          "point": [
+            909,
+            444
+          ]
+        },
+        "native_turn": 381,
+        "open": {
+          "commlink_window": {
+            "bounds": [
+              886,
+              357,
+              1024,
+              513
+            ],
+            "visible": true
+          },
+          "native": {
+            "commlink": 0,
+            "modal": 0,
+            "peer_slot": 0,
+            "session": 0
+          },
+          "paint": {
+            "council": {
+              "bounds": [
+                896,
+                474,
+                1017,
+                492
+              ],
+              "label": "COUNCIL"
+            },
+            "rows": [
+              {
+                "glyph_bounds": [
+                  897,
+                  369,
+                  932,
+                  378
+                ],
+                "label": "1. YANG",
+                "leader": "YANG",
+                "owner_slot": 2
+              },
+              {
+                "glyph_bounds": [
+                  897,
+                  387,
+                  943,
+                  396
+                ],
+                "label": "2. MORGAN",
+                "leader": "MORGAN",
+                "owner_slot": 4
+              },
+              {
+                "glyph_bounds": [
+                  896,
+                  405,
+                  951,
+                  414
+                ],
+                "label": "3. SANTIAGO",
+                "leader": "SANTIAGO",
+                "owner_slot": 5
+              },
+              {
+                "glyph_bounds": [
+                  896,
+                  423,
+                  940,
+                  430
+                ],
+                "label": "4. MIRIAM",
+                "leader": "MIRIAM",
+                "owner_slot": 6
+              },
+              {
+                "glyph_bounds": [
+                  897,
+                  441,
+                  922,
+                  448
+                ],
+                "label": "5. LAL",
+                "leader": "LAL",
+                "owner_slot": 7
+              }
+            ],
+            "votes": {
+              "bounds": [
+                927,
+                500,
+                984,
+                507
+              ],
+              "text": "VOTES: 14"
+            }
+          },
+          "target": {
+            "glyph_bounds": [
+              897,
+              441,
+              922,
+              448
+            ],
+            "label": "5. LAL",
+            "leader": "LAL",
+            "owner_slot": 7,
+            "point": [
+              909,
+              444
+            ]
+          }
+        },
+        "open_input": {
+          "bounds": [
+            908,
+            533,
+            1014,
+            547
+          ],
+          "label": "COMMLINK",
+          "point": [
+            961,
+            540
+          ]
+        },
+        "outcome": "list-open-and-no-session-at-sampled-boundaries",
+        "reload": {
+          "dialog_peer_slot_before_after": [
+            7,
+            0
+          ],
+          "exact_diplomacy_fields": {
+            "commlink": true,
+            "modal": true,
+            "peer_slot": false,
+            "relationships": true,
+            "session": true
+          },
+          "exact_extended_fields": {
+            "all_faction_diplomacy": false,
+            "entity_locations": true,
+            "prototype_registry": true,
+            "queues": true,
+            "world_tiles": true
+          },
+          "exact_native_fields": {
+            "bases": true,
+            "map": true,
+            "players": true,
+            "turn": true,
+            "units": true
+          },
+          "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+          "fresh_native_turn": 1,
+          "fresh_process": true,
+          "load_controls": [
+            {
+              "bounds": [
+                364,
+                502,
+                510,
+                522
+              ],
+              "id": "ok",
+              "label": "OK",
+              "measurement": "painted-control",
+              "parent": "visible-outline",
+              "role": "button"
+            },
+            {
+              "bounds": [
+                427,
+                508,
+                446,
+                518
+              ],
+              "id": "ok-label",
+              "label": "OK",
+              "measurement": "glyph-pixels",
+              "parent": "ok",
+              "role": "text"
+            },
+            {
+              "bounds": [
+                513,
+                502,
+                660,
+                522
+              ],
+              "id": "cancel",
+              "label": "CANCEL",
+              "measurement": "painted-control",
+              "parent": "visible-outline",
+              "role": "button"
+            },
+            {
+              "bounds": [
+                558,
+                508,
+                613,
+                518
+              ],
+              "id": "cancel-label",
+              "label": "CANCEL",
+              "measurement": "glyph-pixels",
+              "parent": "cancel",
+              "role": "text"
+            }
+          ],
+          "native_turn": 381,
+          "original_summary_year": "MISSION YEAR 2481",
+          "save_sha256": "a9bf215f37327bc6f441c92495933f8566aa824420fd9844a16e822ac455c434",
+          "summary_controls": [
+            {
+              "bounds": [
+                206,
+                459,
+                508,
+                479
+              ],
+              "id": "ok",
+              "label": "OK",
+              "measurement": "painted-control",
+              "parent": "visible-outline",
+              "role": "button"
+            },
+            {
+              "bounds": [
+                347,
+                463,
+                366,
+                475
+              ],
+              "id": "ok-label",
+              "label": "OK",
+              "measurement": "glyph-pixels",
+              "parent": "ok",
+              "role": "text"
+            },
+            {
+              "bounds": [
+                514,
+                459,
+                816,
+                479
+              ],
+              "id": "cancel",
+              "label": "CANCEL",
+              "measurement": "painted-control",
+              "parent": "visible-outline",
+              "role": "button"
+            },
+            {
+              "bounds": [
+                637,
+                463,
+                694,
+                475
+              ],
+              "id": "cancel-label",
+              "label": "CANCEL",
+              "measurement": "glyph-pixels",
+              "parent": "cancel",
+              "role": "text"
+            }
+          ],
+          "year": 2481
+        },
+        "viewport_size": [
+          1024,
+          768
+        ],
+        "year": 2481
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "8d0ca2cd2fa28c2ad28694daff6eaf47acbbf8507f44feb702d3cfe8939f3f8d",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "campaign_source_sha256": "e372999aa1c884b152d8918722c6567108bc5b4ae923ac2bc6aec5107b2e662f",
+    "contract": "game.original_sunspot_reload.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "name": "smacx-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2",
+    "reload_adapter_sha256": "8df7330306a6ea80323bc87ca6e58d6a373a02afc00c9ddc7f5670e2dcd60d8e"
+  },
+  "repeat": 2,
+  "suite_sha256": "345c86c5e3094d823c74839e5283cbff23924fde8f860933e47f86bfb24fc8d0",
+  "version": 1
+}
