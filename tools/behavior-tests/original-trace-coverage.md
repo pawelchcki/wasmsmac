@@ -6063,6 +6063,14 @@ two to six and its quote from 72 to 120 minerals. All 11 original
 clicks, including both independent map projections, are indexed.
 [Fresh Tachyon Field catalogues and Probability Sheath](state_trace/t980-tachyon-field-contract.md)
 
+Two fresh Turn 980 originals apply a Probability Sheath Shard Rover,
+then queue the exact unprototyped design at Oak. The queue retains one
+mineral and the sampled stored economy falls from six to five. Original
+Hurry quotes 1,892 energy. Its partial-payment field allows zero, and
+Cancel preserves the original post-queue state. The trace keeps all 13
+measured physical clicks and the original Oak map site.
+[Fresh Probability Sheath Apply and zero-reserve Hurry](state_trace/t980-probability-rover-apply-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
