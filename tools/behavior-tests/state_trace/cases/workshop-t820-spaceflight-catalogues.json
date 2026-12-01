@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "name": "Original TRACE820 two-city production catalogues after Advanced Spaceflight",
+  "cases": [
+    {
+      "id": "workshop-t820-two-city-spaceflight-catalogues",
+      "algorithm": "reference.workshop_t820_spaceflight_catalogues.v1",
+      "input": {
+        "save": {"filename": "TRACE820.SAV", "byte_count": 239736, "sha256": "8270b64cc2eb11894356a82b5131545a7fe19db29cf6b7815a07e716be413ca0"},
+        "native_turn": 821,
+        "advanced_spaceflight_technology": 66,
+        "cities": {"oak": {"slot": 45, "tile": [4, 38]}, "capital": {"slot": 44, "tile": [0, 38]}},
+        "recorded_sources": {
+          "session.private.json": "9640403d1475ff82f1a76a35454953b23857ed83894a7e723ea33addc8c48090",
+          "save-820.private.json": "c1a53ff65329fc425634185d6abe2a8e57229db839c2c0c302b4eddfab70775e",
+          "campaign-my2921-t820-verified-map.private.json": "d9704be6b44f8f81d32e85a160e167f4a07675178fdc703e803f6f45ce25e77d",
+          "campaign-my2921-orbit-oak-picker.private.json": "ea4b447948c52a9482b351d2ba10702ba466e1252ce6e01b2527da70054d62a2",
+          "campaign-my2921-orbit-oak-picker.native-picker.private.json": "f42a4109fc609b685c884d15b1f47ce14d8e1d3ac57f0d04259189193a5fbb19",
+          "campaign-my2921-orbit-oak-picker-cancelled.private.json": "d9704be6b44f8f81d32e85a160e167f4a07675178fdc703e803f6f45ce25e77d",
+          "campaign-my2921-orbit-capital-picker.private.json": "ea4b447948c52a9482b351d2ba10702ba466e1252ce6e01b2527da70054d62a2",
+          "campaign-my2921-orbit-capital-picker.native-picker.private.json": "d018e865c6cc9d256a6154f427208be2687f1e9a9ec2506f7b57e70594ee063a",
+          "campaign-my2921-orbit-capital-picker-cancelled.private.json": "d9704be6b44f8f81d32e85a160e167f4a07675178fdc703e803f6f45ce25e77d",
+          "campaign-my2921-orbit-both-catalogues-map-return.private.json": "d9704be6b44f8f81d32e85a160e167f4a07675178fdc703e803f6f45ce25e77d"
+        }
+      }
+    }
+  ]
+}
