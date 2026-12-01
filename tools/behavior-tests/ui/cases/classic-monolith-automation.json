@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "name": "Original Classic Monolith choice and Automation Preferences reopening",
+  "cases": [
+    {
+      "id": "classic-monolith-always-investigate-preference-800",
+      "algorithm": "ui.classic_monolith_automation.v1",
+      "input": {"choice": "always", "viewport": [800, 600], "rng_seed_before_choice": 1}
+    },
+    {
+      "id": "classic-monolith-investigate-once-preference-800",
+      "algorithm": "ui.classic_monolith_automation.v1",
+      "input": {"choice": "investigate", "viewport": [800, 600], "rng_seed_before_choice": 1}
+    }
+  ]
+}
