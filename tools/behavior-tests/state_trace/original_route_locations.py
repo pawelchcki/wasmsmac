@@ -69,7 +69,10 @@ def stage_locations(source, document, path, stage, kinds):
             flags = {key: control[key] for key in ('selected', 'focused') if key in control}
             state = {'element_state': flags} if flags else {}
             if crop_hash := control.get('crop_rgb_sha256'):
-                state.update(crop_rgb_sha256=crop_hash, measurement_frame_sha256=stage['source']['paint_frame_sha256'])
+                source_frames = stage['source']
+                measurement = (source_frames['control_frame_sha256'] if 'control_frame_sha256' in source_frames
+                               else source_frames['paint_frame_sha256'])
+                state.update(crop_rgb_sha256=crop_hash, measurement_frame_sha256=measurement)
             yield rectangle(metadata, (*path, 'paint', index, 'bounds'), control['label'], control['bounds'],
                             viewport_size=viewport, **state)
 
@@ -324,6 +327,10 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
         2044: ('campaign-my2783-second-city-route-returned-map', 'Turn Complete'),
         2046: ('campaign-my2784-second-city-route-first-turn-research-breakthrough', 'OK'),
         2047: ('campaign-my2784-second-city-route-research-chooser', 'Fusion Power'),
+        2066: ('campaign-my2792-house-of-martyrs-epidemic', 'OK'),
+        2074: ('campaign-my2795-hive-hunter-seeker-completion', 'OK'),
+        2076: ('campaign-my2795-hive-hunter-seeker-acknowledged', 'OK'),
+        2090: ('campaign-my2801-sunspots-communications-restored', 'OK'),
     }
     for path in sorted((directory / FOLLOW_ON_DIRECTORY).glob('*.json')):
         source = path.relative_to(directory)
@@ -356,6 +363,17 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
             if 'point' in kinds:
                 if camera := stage.get('native_camera'):
                     yield from camera_points(camera, (*stage_path, 'native_camera'), metadata)
+                for position, city in enumerate(stage.get('city_population_changes', ())):
+                    yield dict(metadata, pointer=pointer((*stage_path, 'city_population_changes', position, 'tile')),
+                               kind='point', space=MAP_TILE, label=city['name'], point=city['tile'],
+                               population_before=city['population_before'], population_after=city['population_after'],
+                               actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['native_slot']})
+                if project := stage.get('project_registry'):
+                    for position, queue in enumerate(project['project_city_queues']):
+                        yield dict(metadata, pointer=pointer((*stage_path, 'project_registry', 'project_city_queues',
+                                                              position, 'tile')),
+                                   kind='point', space=MAP_TILE, label=project['project_name'], point=queue['tile'],
+                                   actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
                 for position, tile in enumerate(stage.get('expansion_tiles', ())):
                     yield dict(metadata, pointer=pointer((*stage_path, 'expansion_tiles', position)), kind='point',
                                fields=['x', 'y'], space=MAP_TILE, label='Colony route tile', point=[tile['x'], tile['y']],

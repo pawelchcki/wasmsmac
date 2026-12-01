@@ -5430,6 +5430,14 @@ visible at the verified neutral point. The guarded experiment stops
 before a second click.
 [Classic Detail Map click and departure](ui/classic-compact-detail-map-round-trip.md)
 
+The original Turn 690 through Turn 700 archive records the House of
+Martyrs epidemic notice, the Hive's completion of the Hunter-Seeker
+Algorithm, the Peacekeepers' elimination, and the Sunspots
+communications restoration notice across separate original inputs.
+The original city and project readbacks retain their locations and
+the Maritime Control Center stays at the captured base.
+[Turn 700 campaign](state_trace/post-retirement-t700.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
