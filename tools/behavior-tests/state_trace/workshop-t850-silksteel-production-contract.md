@@ -8,8 +8,8 @@ Sentinels card at Children of Earth. Click the original production OK at
 (561,515). The capital's active project changes from Aerospace Complex
 (−29) to design 71. It keeps 49 stored minerals, an empty waiting queue
 and 1,149 energy credits in the Gaian treasury. The original city shows
-Silksteel Sentinels and Turns: 0. No living unit uses design 71 at
-confirmation or on the map before the next turn.
+Silksteel Sentinels and Turns: 0. The native actor census first shows
+design 71 on the map after the next turn settles.
 
 Click the original map Turn Complete at (890,584). One ordinary year
 settles at MY2952. The original message reports that Children of Earth
@@ -25,12 +25,11 @@ Gaia's treasury reads 1,154 after the ordinary annual interval. The turn
 also contains changes in the rest of the world, including the Hive reserve
 reading 47 before and 0 after. The trace retains all seven native faction
 rows, every observed base and unit location, native design registry and
-queue states. It records stored mineral balances, with no production
-purchase, stock edit or formula for resource consumption.
+queue states. The measured route uses ordinary annual production and
+records stored mineral balances before and after the turn.
 
 The chosen-production, pending project before the turn and settled birth
-are measured separately. The replay observed no blocking completion
-modal. Original map/city controls, roster/production focus, the build
+are measured separately. The first measured post-turn screen is the settled original map. Original map/city controls, roster/production focus, the build
 message and the unit title use a physical 1024×768 viewport with a top-left
 origin and exclusive right and bottom bounds. The build-message wording is
 anchored to the original painted Builds and Silksteel Sentinels glyphs,

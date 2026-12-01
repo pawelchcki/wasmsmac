@@ -5716,6 +5716,13 @@ by source and native slot. The original records through MY2981 include
 block.
 [Original campaign events](state_trace/original-campaign-longitudinal.md)
 
+Two fresh Turn 850 originals confirm the Silksteel Sentinels project at
+Children of Earth and build it in one ordinary turn. The original unit
+spawns at (0,38) with home slot 39. The design becomes prototyped. The
+trace records the four original clicks, city stock, all faction reserves
+and the original build message.
+[Fresh Silksteel Sentinels birth](state_trace/workshop-t850-silksteel-production-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
