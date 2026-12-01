@@ -331,6 +331,14 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
         2074: ('campaign-my2795-hive-hunter-seeker-completion', 'OK'),
         2076: ('campaign-my2795-hive-hunter-seeker-acknowledged', 'OK'),
         2090: ('campaign-my2801-sunspots-communications-restored', 'OK'),
+        2101: ('campaign-my2805-recon-speeder-free-upgrade-proposal', 'Yes To All'),
+        2102: ('campaign-my2805-recon-speeder-free-upgrade-proposal', 'OK'),
+        2103: ('campaign-my2805-recon-speeder-free-upgrade-accepted', 'No'),
+        2104: ('campaign-my2805-recon-speeder-free-upgrade-accepted', 'OK'),
+        2105: ('campaign-my2805-recon-speeder-paid-upgrade-declined', 'OK'),
+        2106: ('campaign-my2805-fusion-reactor-notice-acknowledged', 'OK'),
+        2107: ('campaign-my2805-fusion-power-research-chooser', 'Advanced Subatomic Theory'),
+        2113: ('campaign-my2807-hive-economic-countdown-notice', 'OK'),
     }
     for path in sorted((directory / FOLLOW_ON_DIRECTORY).glob('*.json')):
         source = path.relative_to(directory)
@@ -363,6 +371,18 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
             if 'point' in kinds:
                 if camera := stage.get('native_camera'):
                     yield from camera_points(camera, (*stage_path, 'native_camera'), metadata)
+                if market := stage.get('market_witness'):
+                    for position, city in enumerate(market['original_installed_headquarters']):
+                        yield dict(metadata, pointer=pointer((*stage_path, 'market_witness',
+                                                              'original_installed_headquarters', position, 'tile')),
+                                   kind='point', space=MAP_TILE, label=f"{city['name']} Headquarters",
+                                   point=city['tile'], actor={'kind': 'base', 'owner_slot': city['owner'],
+                                                             'native_slot': city['native_base_slot']})
+                if speeder := stage.get('recon_speeder_home'):
+                    yield dict(metadata, pointer=pointer((*stage_path, 'recon_speeder_home')), fields=['x', 'y'],
+                               kind='point', space=MAP_TILE, label=speeder['prototype_name'],
+                               point=[speeder['x'], speeder['y']], home_base_id=speeder['home_base_id'],
+                               actor={'kind': 'unit', 'owner_slot': speeder['owner'], 'native_slot': speeder['runtime_id']})
                 for position, city in enumerate(stage.get('city_population_changes', ())):
                     yield dict(metadata, pointer=pointer((*stage_path, 'city_population_changes', position, 'tile')),
                                kind='point', space=MAP_TILE, label=city['name'], point=city['tile'],

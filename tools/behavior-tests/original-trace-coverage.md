@@ -5450,6 +5450,13 @@ have no detected tooltip. Both monitored pane crops remain at their
 first-click readings and the native world and camera remain fixed.
 [Classic Detail Map second click](ui/classic-compact-detail-map-second-click.md)
 
+The original Turn 700 through Turn 710 archive captures the free switch
+to future Recon Speeder production, the separate paid upgrade decline,
+and the actual Fusion Power award, next research choice and new Speeder
+build. The Hive simultaneously begins an economic countdown, with both
+native headquarters and all seven stakes located in the original trace.
+[Turn 710 campaign](state_trace/post-retirement-t710.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
