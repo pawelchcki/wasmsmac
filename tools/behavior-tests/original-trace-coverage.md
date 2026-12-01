@@ -4927,6 +4927,24 @@ actors, factions, and terrain.
 [Original Crossfire drone riot and denial](ui/crossfire-drone-riot-staple-denial.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-crossfire-drone-riot-staple-denial.json)
 
+The full original Classic Drone Riot Details tour adds 12 checkpoints at
+physical 800×600. Seven measured Continue actions display six further
+guide panels and then end the tour. The city OK control returns to the
+map. The recorder measures the rendered guide rails, tab focus, text,
+and footer faces at each supported placement. The final guide points at
+Psych while the Resource tab remains selected.
+[Original full Drone Riot Details tour](ui/classic-compact-drone-riot-continue-pilot.md) ·
+[Original observations](ui/observations/smac-gog-classic-compact-drone-riot-continue.json)
+
+The original Scout Fusion retrofit adds 21 checkpoints. A stock Scout
+first receives the original no-prototype refusal. Workshop Apply makes the
+matching Fusion target available. The original Upgrade quote is 30 credits.
+Cancel preserves the native Scout and reserves. Confirm replaces its
+prototype in the same native slot and tile. Stored damage stays 5 while
+the original HUD changes from 50% to 25%.
+[Original Fusion retrofit](state_trace/design-workshop-fusion-retrofit.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-fusion-retrofit.json)
+
 ## Consecutive original campaign
 
 The recorded original Alien Crossfire campaign covers 71 settled mission
