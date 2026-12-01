@@ -5856,6 +5856,14 @@ movement points, and clears selection. The index preserves the actual
 pointer motions and four original clicks.
 [Fresh Shard Battery targeting and bombardment](state_trace/workshop-t930-shard-battery-targeting-contract.md)
 
+Fresh Turn 930 originals reproduce the spent Shard Battery, its native
+stack activation, the same-turn refusal, and the next ordinary turn's
+restored fire order. The original reports a failed bombardment when
+firing again at the cleared farm tile and spends six movement points.
+The trace preserves the actor slot at each observation, 11 original
+clicks, and the pointer move to the cleared target.
+[Fresh Shard Battery turn recovery](state_trace/workshop-t930-shard-battery-recovery-contract.md)
+
 Two fresh Turn 930 originals separately move the pointer over Yang's
 contact and click it. The original hover highlights the row. The click
 leaves the list open and call fields at zero across 17 samples per
