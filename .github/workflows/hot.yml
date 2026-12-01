@@ -341,7 +341,8 @@ jobs:
           test_classic_compact_minimap_seam_pilot test_classic_compact_minimap_recenter
           test_classic_compact_map_toolbar_pilot test_classic_compact_map_toolbar
           test_classic_compact_map_toolbar_hover_pilot test_classic_compact_map_toolbar_hover
-          test_classic_compact_detail_map_round_trip_pilot test_classic_compact_detail_map_round_trip -v
+          test_classic_compact_detail_map_round_trip_pilot test_classic_compact_detail_map_round_trip
+          test_classic_compact_detail_map_second_click_pilot test_classic_compact_detail_map_second_click -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v

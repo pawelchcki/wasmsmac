@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "name": "Private original Classic compact Detail Map second click",
+  "cases": [
+    {
+      "id": "classic-conquer-detail-map-second-click-pilot-800",
+      "algorithm": "ui.classic_compact_detail_map_second_click_pilot.v2",
+      "input": {
+        "viewport": [800, 600],
+        "source_case": "classic-conquer-rover-fresh-save-resume",
+        "source_checkpoints": 5,
+        "neutral_pointer": [10, 10],
+        "samples": {"initial_wait_ms": 210, "between_samples_ms": 180, "count": 7}
+      }
+    }
+  ]
+}

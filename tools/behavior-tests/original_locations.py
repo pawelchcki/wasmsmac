@@ -517,7 +517,8 @@ def locations(directory, kinds=('rectangle',)):
                 if contract in ('ui.classic_compact_map_toolbar_pilot.v3',
                                 'ui.classic_compact_map_toolbar_hover_pilot.v1'):
                     geometry = compact_toolbar_geometry(output, kinds, geometry)
-                if contract == 'ui.classic_compact_detail_map_round_trip_pilot.v1':
+                if contract in ('ui.classic_compact_detail_map_round_trip_pilot.v1',
+                                'ui.classic_compact_detail_map_second_click_pilot.v2'):
                     geometry = compact_detail_map_geometry(output, kinds, geometry)
                 for kind, path, label, checkpoint, space, value in geometry:
                     presentation_frame = (presentation_viewport and len(path) >= 5 and path[0] == 'checkpoints'

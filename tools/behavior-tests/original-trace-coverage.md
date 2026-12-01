@@ -5444,6 +5444,12 @@ loses that city and actor, leaving no observed Sensor Array at the site.
 The fresh and uninterrupted Gaian stacks reappear at different sites.
 [Thorny Vineyard Sensor Array order](state_trace/thorny-vineyard-sensor-contract.md)
 
+A separate paired Classic branch verifies the original second Detail Map
+click using the remaining control paint. Its eventual neutral samples
+have no detected tooltip. Both monitored pane crops remain at their
+first-click readings and the native world and camera remain fixed.
+[Classic Detail Map second click](ui/classic-compact-detail-map-second-click.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
