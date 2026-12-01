@@ -111,6 +111,17 @@ class RoadMagTubeReplayTests(unittest.TestCase):
         for phase, xy in (('site-located', [384, 144]), ('context', [511, 215]), ('pre-road-menu', [315, 131]),
                           ('post-road-menu', [315, 151]), ('tube-completed', [890, 584]), ('movement-ready', [0, 32])):
             self.assertTrue(any(row['checkpoint'] == phase and row.get('point') == xy for row in index))
+        mouse = [row for row in index if row['pointer'].endswith(('/pointer_input/click_viewport_point',
+                                                                 '/pointer_input/right_click_viewport_point'))]
+        expected = {}
+        for i, stage in enumerate(self.output['trace']):
+            action = stage.get('pointer_input', {})
+            for key in ('click_viewport_point', 'right_click_viewport_point'):
+                if key in action:
+                    expected[f'/observations/0/output/trace/{i}/pointer_input/{key}'] = (stage['id'], action[key])
+        self.assertEqual(len(mouse), 14)
+        self.assertEqual({row['pointer']: (row['checkpoint'], row['point']) for row in mouse}, expected)
+        self.assertTrue(all(row['viewport_size'] == [1024, 768] for row in mouse))
 
 
 if __name__ == '__main__':
