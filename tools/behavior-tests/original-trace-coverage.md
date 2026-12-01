@@ -5133,6 +5133,23 @@ native terrain, cities, units and camera match the saved world.
 [Original Classic message Save and Load](ui/classic-compact-message-save-load-pilot.md) ·
 [Original observations](ui/observations/smac-gog-classic-compact-message-save-load.json)
 
+Fresh original replays from MY2501 record the Planetary Transit System
+progress and completion notices. Weather Paradigm and Merchant Exchange
+remain at U.N. Headquarters when the Planetary Transit System is added.
+The city selects Chaos Artillery afterward. The replay's mineral stocks
+differ from the original uninterrupted campaign and the exact values are
+recorded separately. The later perihelion notice has its own pending clock.
+[Original Planetary Transit replay](state_trace/ai-planetary-transit-replay-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-planetary-transit-replay.json)
+
+The original replay from MY2471 follows the Spartan Chaos Penetrator
+queued at University Base. The observed stocks rise from 47 to 50 to 53.
+The original fields aircraft 45 at the same city tile `(12,8)` in MY2474,
+then the city selects Recreation Commons with one mineral. The separate
+prior original evidence preserves Doctrine: Air Power and design slot 327.
+[Original Spartan aircraft production](state_trace/ai-spartan-air-production-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-spartan-air-production.json)
+
 ## Consecutive original campaign
 
 The recorded original Alien Crossfire campaign covers 71 settled mission
