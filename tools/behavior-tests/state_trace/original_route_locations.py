@@ -13,6 +13,7 @@ EXPANSION_SOURCE = Path('state_trace/rival-expansion-campaign-observations/citiz
 ELIMINATION_SOURCE = Path('state_trace/university-elimination-campaign-observations/citizen-gaian-university-elimination.json')
 WEATHER_SOURCE = Path('state_trace/weather-paradigm-campaign-observations/citizen-gaian-weather-paradigm.json')
 SUNSPOT_SOURCE = Path('state_trace/sunspot-campaign-observations/citizen-gaian-sunspot-commlink.json')
+AIR_SOURCE = Path('state_trace/workshop-air-campaign-observations/citizen-gaian-first-air-sortie.json')
 TRADE_CHECKPOINT = 'barter-confirmed-and-treaty-offered'
 
 
@@ -149,3 +150,23 @@ def sunspot_campaign_locations(directory, kinds=('rectangle',)):
     document = route_document(source, 'provenance')
     for index, stage in enumerate(document['route']):
         yield from stage_locations(SUNSPOT_SOURCE, document, ('route', index), stage, kinds)
+
+
+def workshop_air_campaign_locations(directory, kinds=('rectangle',)):
+    source = directory / AIR_SOURCE
+    if not source.is_file():
+        return
+    document = route_document(source, 'provenance')
+    for index, stage in enumerate(document['route']):
+        yield from stage_locations(AIR_SOURCE, document, ('route', index), stage, kinds)
+    if 'point' in kinds:
+        later = document['later_home']
+        for index, actor in enumerate(later['actors']):
+            yield dict(source=AIR_SOURCE.as_posix(), edition='alien-crossfire', executable_sha256=EXECUTABLE,
+                       case=source.stem, observation_mode='one-consecutive-original-campaign',
+                       checkpoint=f"MY{2100 + later['native_turn']}-separate-home-readback",
+                       checkpoint_pointer=pointer(('later_home',)), checkpoint_sha256=later['native_source_sha256'],
+                       pointer=pointer(('later_home', 'actors', index)), kind='point', space=MAP_TILE,
+                       label=actor['prototype_name'], point=[actor['x'], actor['y']], fields=['x', 'y'],
+                       actor={'kind': 'unit', 'owner_slot': actor['owner'], 'native_slot': actor['runtime_id'],
+                              'prototype_name': actor['prototype_name']})

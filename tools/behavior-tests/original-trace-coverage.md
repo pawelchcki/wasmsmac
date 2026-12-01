@@ -5125,6 +5125,14 @@ Doctrine: Air Power and records its native follow-up.
 [Original Merchant Exchange replay](state_trace/ai-merchant-exchange-replay-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-merchant-exchange-replay.json)
 
+The original Compact Classic M message Save and fresh Load route adds seven
+checkpoints and rechecks the I/M baseline. The Bunker 118 notification paints
+before Save. The first map after original Save OK shows faction information.
+The earlier build lines are absent on the fresh map and after M. The sampled
+native terrain, cities, units and camera match the saved world.
+[Original Classic message Save and Load](ui/classic-compact-message-save-load-pilot.md) ·
+[Original observations](ui/observations/smac-gog-classic-compact-message-save-load.json)
+
 ## Consecutive original campaign
 
 The recorded original Alien Crossfire campaign covers 71 settled mission
@@ -5234,6 +5242,16 @@ and opens a session after the restoration notice. The later choices record
 the bilateral status change after declining Lal's request for help.
 [Original Sunspot and Commlink episode](state_trace/sunspot-original-campaign.md) ·
 [Original observations](state_trace/sunspot-campaign-observations/citizen-gaian-sunspot-commlink.json)
+
+The original Gaian first aircraft route records 15 consecutive campaign
+stages. Laser Penetrator is designed in Workshop, hurried with 88 credits
+and fielded at Gaia’s Landing in MY2522. The same native actor flies to
+`(21,67)` and returns to `(19,67)`, with measured fuel 20, 19 and 18 and
+no damage. The later home-base readback keeps its separate native slot and
+provenance. The original catalogue includes all actor locations, Workshop
+controls, city selection, notices and fuel paint.
+[Original first Gaian air sortie](state_trace/workshop-air-original-campaign.md) ·
+[Original observations](state_trace/workshop-air-campaign-observations/citizen-gaian-first-air-sortie.json)
 
 ## Other gameplay and presentation domains
 

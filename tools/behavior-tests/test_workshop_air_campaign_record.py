@@ -1,8 +1,10 @@
+from collections import Counter
 import copy
 from pathlib import Path
 import unittest
 
 from state_trace import workshop_air_campaign_record as record
+from state_trace.original_route_locations import workshop_air_campaign_locations
 
 
 OBSERVATION = (Path(__file__).parent / 'state_trace' / 'workshop-air-campaign-observations'
@@ -103,6 +105,24 @@ class WorkshopAirCampaignRecordTest(unittest.TestCase):
     def test_later_compacted_native_slot_and_home(self):
         self.observation['later_home']['actors'][0]['runtime_id'] = 55
         self.reject('later unique design home-base readback')
+
+
+class WorkshopAirLocationTest(unittest.TestCase):
+    def test_exact_fuel_paint_and_same_flight_actor_at_each_observed_site(self):
+        rows = list(workshop_air_campaign_locations(Path(__file__).parent, ('rectangle', 'point')))
+        self.assertEqual(Counter(row['kind'] for row in rows), {'point': 1166, 'rectangle': 49})
+        self.assertEqual(len({(r['checkpoint_pointer'], r['pointer']) for r in rows}), 1215)
+        phases = ('aircraft-present', 'sortie-east', 'sortie-return')
+        fuel = [r for r in rows if r['label'] in ('20/20', '19/20', '18/20')]
+        self.assertEqual([(r['checkpoint'], r['label'], r['bounds']) for r in fuel],
+                         [(phase, value, [45, 712, 75, 721]) for phase, value in zip(phases, ('20/20', '19/20', '18/20'), strict=True)])
+        sorties = [r for r in rows if r.get('actor', {}).get('native_slot') == 55 and r['label'] == 'Laser Penetrator']
+        self.assertEqual([(r['checkpoint'], r['point']) for r in sorties], [
+            ('first-gaian-air-notice', [19, 67]), ('gallery', [19, 67]),
+            ('aircraft-present', [19, 67]), ('sortie-east', [21, 67]), ('sortie-return', [19, 67]),
+        ])
+        later, = [r for r in rows if r['checkpoint'] == 'MY2531-separate-home-readback']
+        self.assertEqual((later['actor']['native_slot'], later['point'], later['fields']), (47, [19, 67], ['x', 'y']))
 
 
 if __name__ == '__main__':
