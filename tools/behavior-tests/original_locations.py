@@ -151,6 +151,7 @@ TRACE_CLICK_CONTRACTS = {
     'reference.workshop_t770_fungicidal_formers.v1',
     'reference.workshop_t810_aerospace_production.v1',
     'reference.workshop_t820_spaceflight_catalogues.v1',
+    'reference.workshop_t850_silksteel_armor.v1',
     'game.ai_late_recycling_tanks.v1',
     'game.ai_late_hab_complex.v1',
     'game.ai_late_rover_formers.v1',
