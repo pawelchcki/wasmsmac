@@ -97,6 +97,14 @@ class Trace950AllocationMarketTests(unittest.TestCase):
                             and row.get('element_state', {}).get('selected') for row in index))
         self.assertTrue(any(row['checkpoint'] == 'MY3053' and row.get('point') == [32, 20]
                             and row['space'] == 'original-map-tile' for row in index))
+        clicks = [row for row in index if row['pointer'].endswith('/pointer_input/click_viewport_point')]
+        self.assertEqual(len(clicks), 25)
+        self.assertEqual({(row['case'], row['checkpoint']): row['point'] for row in clicks}, {
+            (case['id'], stage['id']): stage['pointer_input']['click_viewport_point']
+            for case in self.cases
+            for stage in self.outputs[case['input']['variant']]['trace'] if 'pointer_input' in stage
+        })
+        self.assertEqual({row['space'] for row in clicks}, {'viewport-pixels-top-left'})
 
     def test_mutated_settlement_is_rejected(self):
         fixture = self.cases[0]['input']

@@ -5944,6 +5944,14 @@ following notice and settled map show Pressure Dome with 52 minerals.
 The trace keeps all six original Hive notices and ten physical clicks.
 [Fresh Hive Planetary Energy Grid](state_trace/t950-hive-energy-grid-contract.md)
 
+Four fresh Turn 950 originals record two matched runs with a Labs
+increase and two with unchanged spending. By MY3053, the increased
+Labs route has 31 research and 105 energy. The unchanged route has
+29 research and 109 energy. The original Hive notice sequence,
+policies, treasury and recorded market fields agree across these
+scoped routes. The trace retains all 25 original clicks.
+[Fresh research allocation and Hive comparison](state_trace/t950-allocation-market-contract.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
