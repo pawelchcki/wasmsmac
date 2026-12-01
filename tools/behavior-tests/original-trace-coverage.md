@@ -6262,6 +6262,15 @@ source evidence. The same fork records the original asteroid notice,
 three missing Hive city sites and 18 measured contour changes.
 [Original Shard Rover birth and persistence](state_trace/oak-production-milestones.md)
 
+The original MY3191–3201 campaign records the actual Frictionless
+Surfaces award and the sole subsequent Secrets of the Human Brain choice.
+The original asteroid notice at Proletarian Knot links to measured terrain
+and three missing native city sites, and the post-strike dust and city
+intakes have direct native receipts. One separately measured original
+checkpoint contains 2,048 actors. The primary game verifies 111 scheduled
+saves and finishes this interval at 37 cities and 1,674 native actors.
+[Original MY3191–3201 campaign](state_trace/post-retirement-t1100.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

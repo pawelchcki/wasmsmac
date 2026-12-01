@@ -780,6 +780,46 @@ def theory_queue_locations(source, document, stage_lookup):
                    actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['base_slot']})
 
 
+def asteroid_boundary_locations(source, document, stage_lookup):
+    audit = document.get('audit', {}).get('asteroid', {})
+    if 'original_named_removed_site' not in audit:
+        return
+    stem = ('audit', 'asteroid')
+    notice = audit['notice']['stage']
+    prior = audit['native_points'][1]['world']
+    before = prior['name'].removesuffix('.private.json')
+    path, stage = stage_lookup[before]
+    metadata = stage_metadata(source, path, stage)
+    observed = audit['original_named_removed_site']
+    for i, record in enumerate(audit['missing_city_records']):
+        city = record['native_before']
+        identity = {}
+        label = f"Hive city slot {city['runtime_id']}"
+        if city['runtime_id'] == observed['native_slot']:
+            label = observed['city_name']
+            identity['original_name_receipt_sha256'] = observed['observed_previous_name_source']['sha256']
+        yield dict(metadata, pointer=pointer((*stem, 'missing_city_records', i, 'tile')),
+                   kind='point', space=MAP_TILE, label=label, point=record['tile'], absent_at_checkpoint=notice,
+                   source_receipt_sha256=prior['sha256'],
+                   actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['runtime_id']}, **identity)
+    path, stage = stage_lookup[notice]
+    metadata = stage_metadata(source, path, stage)
+    contour = audit['tile_columns'].index('contour')
+    for i, tile in enumerate(audit['contour_changes']):
+        yield dict(metadata, pointer=pointer((*stem, 'contour_changes', i, 'tile')),
+                   kind='point', space=MAP_TILE, label='Changed native contour', point=tile['tile'],
+                   previous_checkpoint=before, contour_word_before=tile['previous'][contour],
+                   contour_word_after=tile['appearing'][contour], source_receipt_sha256=audit['source_sha256'])
+    for i, phase in enumerate(audit['weather']):
+        path, stage = stage_lookup[f"MY{2100 + phase['native_turn']}"]
+        metadata = stage_metadata(source, path, stage)
+        for j, (name, tile, intake, slot) in enumerate(phase['observed_city_rows']):
+            yield dict(metadata, pointer=pointer((*stem, 'weather', i, 'observed_city_rows', j, 1)),
+                       kind='point', space=MAP_TILE, label=name, point=tile, intake=intake,
+                       stored_global_dust=phase['stored_global_dust'], source_receipt_sha256=phase['receipt']['sha256'],
+                       actor={'kind': 'base', 'owner_slot': 1, 'native_slot': slot})
+
+
 def hail_radius_locations(source, document, stage_lookup):
     audit = document.get('audit', {}).get('hail', {})
     if 'radius_tiles' not in audit:
@@ -1184,6 +1224,7 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
             yield from original_event_queue_locations(source, document, stage_lookup)
             yield from named_project_queue_locations(source, document, stage_lookup)
             yield from hail_radius_locations(source, document, stage_lookup)
+            yield from asteroid_boundary_locations(source, document, stage_lookup)
             yield from keyboard_movement_locations(source, document, stage_lookup)
             yield from worked_city_locations(source, document, stage_lookup)
             yield from original_city_phase_locations(source, document, stage_lookup)
