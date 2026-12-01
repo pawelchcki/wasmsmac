@@ -462,16 +462,16 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                                point=[base['x'], base['y']], population_before=prior['population'],
                                population_after=base['population'], actor={'kind': 'base', 'owner_slot': base['owner'],
                                                                            'native_slot': base['runtime_id']})
-                if project := stage.get('project_registry'):
-                    for position, queue in enumerate(project['project_city_queues']):
-                        installed_here = project['project_location_slot'] == queue['base_slot']
-                        label = project['project_name'] if installed_here else f"{project['project_name']} production"
-                        yield dict(metadata, pointer=pointer((*stage_path, 'project_registry', 'project_city_queues',
-                                                              position, 'tile')),
-                                   kind='point', space=MAP_TILE, label=label, point=queue['tile'],
-                                   project_location_slot=project['project_location_slot'],
-                                   production_project=queue['project'], production_minerals=queue['minerals'],
-                                   actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
+                for field, name in (('project_registry', 'project_name'), ('secret_project', 'native_name')):
+                    if project := stage.get(field):
+                        for position, queue in enumerate(project['project_city_queues']):
+                            installed_here = project['project_location_slot'] == queue['base_slot']
+                            label = project[name] if installed_here else f"{project[name]} production"
+                            yield dict(metadata, pointer=pointer((*stage_path, field, 'project_city_queues', position, 'tile')),
+                                       kind='point', space=MAP_TILE, label=label, point=queue['tile'],
+                                       project_location_slot=project['project_location_slot'],
+                                       production_project=queue['project'], production_minerals=queue['minerals'],
+                                       actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
                 if intake := stage.get('intake_witness'):
                     for position, city in enumerate(intake['city_stored_intakes']):
                         yield dict(metadata, pointer=pointer((*stage_path, 'intake_witness',

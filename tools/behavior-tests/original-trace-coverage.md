@@ -5637,6 +5637,12 @@ retain their original focus, temporary tooltip, queue, native stocks and
 treasury readbacks.
 [Fresh Aerospace Complex production choice](state_trace/workshop-t810-aerospace-production-contract.md)
 
+The original Turn 820 through Turn 830 archive retains both cancelled
+production catalogues, Living Refinery authorization, and two observed
+Hive queue sites. It locates the original Hercules recession and the
+changed native city census through the next numbered save.
+[Turn 830 campaign](state_trace/post-retirement-t830.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
