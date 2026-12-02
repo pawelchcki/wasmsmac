@@ -6353,6 +6353,15 @@ place. The separately measured Retire prompt shows one operating unit
 and the default acknowledgment preserves it.
 [Original Workshop status and catalogue](state_trace/oak-shard-rover-workshop-status.md)
 
+The original MY3221–3231 campaign retains 114 scheduled primary saves,
+an actual Secrets of the Human Brain discovery and the subsequent
+Planetary Economics selection. The solar storm notice, energy transition,
+four Satellite Survey views and 78 orbital completion notices preserve
+their observed original frames and measurements. Twelve notices also
+resolve to original city and queue records. The remaining notices retain
+their own native census and exact original acknowledgment geometry.
+[Original MY3221–3231 campaign](state_trace/post-retirement-t1130.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

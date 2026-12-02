@@ -76,6 +76,9 @@ def stage_locations(source, document, path, stage, kinds):
                 state['role'] = role
             if measurement := control.get('measurement'):
                 state['measurement'] = measurement
+            for field in ('owner_slot', 'column', 'original_ocr'):
+                if field in control:
+                    state[field] = control[field]
             if crop_hash := control.get('crop_rgb_sha256'):
                 source_frames = stage['source']
                 measurement = (source_frames['control_frame_sha256'] if 'control_frame_sha256' in source_frames
@@ -573,7 +576,11 @@ def linked_route_input(source, stage_lookup, link):
     (control_index, control), = ((i, row) for i, row in enumerate(stage['paint']) if row['id'] == link['element'])
     metadata = stage_metadata(source, stage_path, stage)
     metadata['control_pointer'] = pointer((*stage_path, 'paint', control_index, 'bounds'))
-    if link['element'] == 'ok' and (input_frame := stage['source'].get('ack_before_frame_sha256')):
+    before_frame = link.get('before_frame')
+    input_frame = before_frame.get('sha256') if isinstance(before_frame, dict) else None
+    if not input_frame and link['element'] == 'ok':
+        input_frame = stage['source'].get('ack_before_frame_sha256')
+    if input_frame and input_frame != metadata['viewport_sha256']:
         metadata['control_viewport_sha256'] = metadata['viewport_sha256']
         metadata['viewport_sha256'] = input_frame
     return metadata, control['label']
@@ -986,6 +993,73 @@ def capital_nutrient_locations(source, document, stage_lookup):
                    source_receipt_sha256=sample['world']['sha256'], **fields)
 
 
+def compact_orbital_metadata(source, path, notice):
+    return dict(source=source.as_posix(), edition='alien-crossfire', executable_sha256=EXECUTABLE,
+                case=source.stem, observation_mode='one-consecutive-original-campaign',
+                checkpoint=notice['id'], checkpoint_pointer=pointer(path),
+                viewport_sha256=notice['source']['frame_sha256'],
+                source_receipt_sha256=notice['measured_control']['sha256'])
+
+
+def late_orbital_locations(source, document, stage_lookup, kinds):
+    for i, notice in enumerate(document.get('audit', {}).get('orbital', ())):
+        path = ('audit', 'orbital', i)
+        if 'stage' not in notice:
+            if 'rectangle' in kinds:
+                metadata = compact_orbital_metadata(source, path, notice)
+                for j, element in enumerate(notice['paint']):
+                    yield rectangle(metadata, (*path, 'paint', j, 'bounds'),
+                                    element.get('label', 'Notice image'), element['bounds'],
+                                    viewport_size=document['coordinates']['viewport_size'],
+                                    role=element.get('role', 'text'), measurement=element['measurement'])
+            continue
+        if 'point' not in kinds:
+            continue
+        _, stage = stage_lookup[notice['stage']]
+        city, = stage['original_builders']['current_original_cities']
+        phases = (
+            (f"MY{notice['year'] - 1}", (*path, 'prior_queue'), notice['prior_queue']),
+            (notice['stage'], (*path, 'current_queue'), notice['current_queue']),
+            (notice['first_settled']['stage'], (*path, 'first_settled', 'same_site_queue'),
+             notice['first_settled']['same_site_queue']),
+        )
+        for identity, queue_path, queue in phases:
+            if queue is None:
+                continue
+            stage_path, sample = stage_lookup[identity]
+            yield dict(stage_metadata(source, stage_path, sample), pointer=pointer((*queue_path, 'tile')),
+                       kind='point', space=MAP_TILE, label=city['city_name'], point=queue['tile'],
+                       source_receipt_sha256=sample['source']['checkpoint_sha256'],
+                       production_project=queue['project'], production_minerals=queue['minerals'],
+                       actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
+
+
+def orbital_notice_input(source, stages, index, notice):
+    if 'stage' in notice:
+        return linked_route_input(source, stages,
+                                  {'stage': notice['stage'], 'element': 'ok', 'before_frame': notice['input']['before_frame']})
+    path = ('audit', 'orbital', index)
+    metadata = compact_orbital_metadata(source, path, notice)
+    button, = [j for j, element in enumerate(notice['paint']) if element['id'] == 'ok']
+    metadata.update(control_pointer=pointer((*path, 'paint', button, 'bounds')),
+                    measured_pending_journal_index=notice['measured_pending_journal_index'])
+    return metadata, 'OK'
+
+
+def storm_intake_locations(source, document, stage_lookup):
+    for i, sample in enumerate(document.get('audit', {}).get('storm', {}).get('settled', ())):
+        stage_path, stage = stage_lookup[f"MY{sample['year']}"]
+        world = document['worlds'][stage['world']]['native']['bases']
+        seen = {(city['x'], city['y']): city for city in world if city['owner'] == 1}
+        for j, (name, tile, intake) in enumerate(zip(sample['city_names'], sample['city_tiles'],
+                                                    sample['intake_nutrient_mineral_energy'], strict=True)):
+            yield dict(stage_metadata(source, stage_path, stage),
+                       pointer=pointer(('audit', 'storm', 'settled', i, 'city_tiles', j)),
+                       kind='point', space=MAP_TILE, label=name, point=tile, intake=intake,
+                       source_receipt_sha256=sample['source']['sha256'],
+                       actor={'kind': 'base', 'owner_slot': 1, 'native_slot': seen[tuple(tile)]['runtime_id']})
+
+
 def additional_notice_layouts(directory, source, document):
     from state_trace.post_retirement_t1120_notice_layouts import CASE, RECORD, validate
 
@@ -1333,6 +1407,11 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                     if field in stage:
                         yield dict(metadata, pointer=pointer((*stage_path, field)), fields=[1, 2],
                                    kind='point', space=MAP_TILE, label=label, point=stage[field][1:3])
+        late_campaign = source.stem == 'citizen-gaian-my3231'
+        if late_campaign:
+            yield from late_orbital_locations(source, document, stage_lookup, kinds)
+            if 'point' in kinds:
+                yield from storm_intake_locations(source, document, stage_lookup)
         if 'point' in kinds:
             yield from environmental_change_locations(source, document, stage_lookup)
             yield from haze_city_locations(source, document, stage_lookup)
@@ -1358,8 +1437,16 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
             linked_inputs = {link['index']: link for link in document.get('input_control_links', ())}
             transitions = {link['index']: link for link in document.get('transition_inputs', ())}
             research = document.get('audit', {}).get('research', {})
-            seam = document.get('audit', {}).get('seam_input', {})
-            extension = document.get('audit', {}).get('same_year_extension')
+            audit = document.get('audit', {})
+            seam = audit.get('seam_input', {})
+            extension = audit.get('same_year_extension')
+            original_late_audit = audit if late_campaign else {}
+            orbital_inputs = {item['input']['index']: (i, item)
+                              for i, item in enumerate(original_late_audit.get('orbital', ()))}
+            click_frames = {item['index']: item['before_frame']['sha256']
+                            for item in original_late_audit.get('click_frames', ())}
+            driver_receipts = {item['journal_index']: item['sha256']
+                               for item in original_late_audit.get('transport', ())}
             sidecar_inputs = {}
             if extension:
                 from state_trace.habitation_dome_availability import original_locations as extension_locations
@@ -1374,6 +1461,8 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                     metadata, label = linked_route_input(source, stage_lookup, link)
                     if (witness := transports.get(link['stage'])) and witness['point'] == action['point']:
                         metadata.update(after_checkpoint=witness['after'], source_receipt_sha256=witness['source']['sha256'])
+                elif orbital := orbital_inputs.get(action['index']):
+                    metadata, label = orbital_notice_input(source, stage_lookup, *orbital)
                 elif transition := transitions.get(action['index']):
                     stage_path, stage = stage_lookup[transition['before']]
                     label = 'Original pointer input'
@@ -1408,6 +1497,13 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                     if supplemental_control['viewport_sha256'] != metadata['viewport_sha256']:
                         raise ValueError('Supplemental original control frame differs from the original action')
                     metadata['related_control'] = supplemental_control
+                if receipt := driver_receipts.get(action['index']):
+                    metadata['transport_receipt_sha256'] = receipt
+                if before_frame := click_frames.get(action['index']):
+                    prior_frame = metadata.get('viewport_sha256')
+                    if prior_frame and prior_frame != before_frame:
+                        metadata.setdefault('control_viewport_sha256', prior_frame)
+                    metadata['viewport_sha256'] = before_frame
                 if 'native_year' in action:
                     metadata['native_year'] = action['native_year']
                 yield dict(metadata, pointer=pointer(('original_inputs', index, 'point')),
