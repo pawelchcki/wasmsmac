@@ -1471,6 +1471,15 @@ def campaign_locations(directory, kinds=('rectangle',)):
                         yield dict(frame, pointer=json_pointer((*control, 'input_xy')), label=element['label'],
                                    kind='point', point=element['input_xy'], space=VIEWPORT_SPACE,
                                    viewport_size=viewport, control_pointer=json_pointer((*control, 'bounds')))
+        if 'rectangle' in kinds and classic_colony and (selector := data.get('unconfirmed_t60_selector')):
+            evidence = dict(metadata, checkpoint='my2161-save-selector', kind='rectangle', space=VIEWPORT_SPACE,
+                            viewport_size=viewport, viewport_sha256=selector['original_frame_sha256'],
+                            comparison_viewport_sha256=selector['pretyping_frame_sha256'],
+                            source_receipt_sha256=selector['native_pending_receipt_sha256'])
+            for field, label in (('caret_difference_bounds', 'Painted filename caret difference'),
+                                 ('unchanged_original_selection_excluding_caret_bounds', 'Painted selection excluding caret')):
+                yield dict(evidence, pointer=json_pointer(('unconfirmed_t60_selector', field)),
+                           label=label, bounds=selector[field])
         if 'point' in kinds and classic_colony:
             yield from classic_colony_campaign_pointers(data, metadata, viewport)
         for index, turn in enumerate(data.get('original_turn_inputs', ())):
