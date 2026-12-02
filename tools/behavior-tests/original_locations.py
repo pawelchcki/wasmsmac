@@ -19,7 +19,7 @@ from state_trace.original_resonance_locations import resonance_workshop_location
 from state_trace.original_route_locations import (
     RECOVERED_ARMOR_CANCEL_SOURCE, RECOVERED_BIO_ENGINEERING_SOURCE,
     RECOVERED_BOOM_EXPIRY_SOURCE, RECOVERED_FIELD_MODULATION_SOURCE, RECOVERED_HAIL_SOURCE,
-    RECOVERED_MMI_SOURCE, RECOVERED_NETWORK_NODE_SOURCE,
+    RECOVERED_MMI_SOURCE, RECOVERED_NETWORK_NODE_SOURCE, RECOVERED_OAK_STOCK_SOURCE,
     RECOVERED_NETWORK_OVERLOAD_SOURCE,
     RECOVERED_OAK_ROLLOVER_SOURCE,
     RECOVERED_RESEARCH_SOURCE, RECOVERED_RESERVE_SOURCE, RECOVERED_SUNSPOT_SOURCE, RECOVERED_VACCINE_SOURCE,
@@ -972,7 +972,8 @@ def locations(directory, kinds=('rectangle',)):
                                 entry['target_tile_pointer'] = json_pointer(('observations', index, 'output', *stage_path,
                                                                              'queue', 'tile'))
                             if (contract in (QUANTUM_TWO_PROJECTS_CONTRACT, QUANTUM_WAITING_PROJECT_CONTRACT,
-                                             CAPITAL_QUEUE_EDIT_CONTRACT) and control == 'capital-map-tile'):
+                                             CAPITAL_QUEUE_EDIT_CONTRACT, CAPITAL_QUEUE_CAPACITY_CONTRACT)
+                                    and control == 'capital-map-tile'):
                                 capital = (*stage_path, 'city_projection', 'capital')
                                 entry['target_tile_pointer'] = json_pointer(('observations', index, 'output', *capital, 'tile_xy'))
                                 entry['target_canvas_pointer'] = json_pointer(('observations', index, 'output', *capital, 'tile_viewport_point'))
@@ -1621,6 +1622,7 @@ def campaign_locations(directory, kinds=('rectangle',)):
     yield from recovered_save_campaign_locations(directory, kinds, source=RECOVERED_HAIL_SOURCE)
     yield from recovered_save_campaign_locations(directory, kinds, source=RECOVERED_MMI_SOURCE)
     yield from recovered_save_campaign_locations(directory, kinds, source=RECOVERED_BOOM_EXPIRY_SOURCE)
+    yield from recovered_save_campaign_locations(directory, kinds, source=RECOVERED_OAK_STOCK_SOURCE)
     yield from solar_flare_campaign_locations(directory, kinds)
     yield from asteroid_campaign_locations(directory, kinds)
     yield from acknowledged_campaign_locations(directory, kinds)

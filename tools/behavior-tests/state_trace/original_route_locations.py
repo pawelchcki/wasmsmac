@@ -39,6 +39,7 @@ RECOVERED_NETWORK_NODE_SOURCE = RECOVERED_NETWORK_OVERLOAD_SOURCE.with_name('cit
 RECOVERED_HAIL_SOURCE = RECOVERED_NETWORK_NODE_SOURCE.with_name('citizen-gaian-my3431.json')
 RECOVERED_MMI_SOURCE = RECOVERED_HAIL_SOURCE.with_name('citizen-gaian-my3441.json')
 RECOVERED_BOOM_EXPIRY_SOURCE = RECOVERED_MMI_SOURCE.with_name('citizen-gaian-my3451.json')
+RECOVERED_OAK_STOCK_SOURCE = RECOVERED_BOOM_EXPIRY_SOURCE.with_name('citizen-gaian-my3461.json')
 SOLAR_FLARE_SOURCE = Path('state_trace/solar-flare-campaign-observations/citizen-gaian-my2666.json')
 ASTEROID_SOURCE = Path('state_trace/asteroid-campaign-observations/citizen-gaian-my2682.json')
 COMMAND_NEXUS_SOURCE = Path('state_trace/command-nexus-campaign-observations/citizen-gaian-command-nexus.json')
@@ -2252,11 +2253,13 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
                 matching_frames = {measured.get('original_pending_frame_sha256'), measured.get('current_frame_sha256'),
                                    measured.get('measured_paint', {}).get('sha256'),
                                    measured.get('source_original_frame', {}).get('sha256'),
-                                   measured.get('notice_frame', {}).get('sha256')}
+                                   measured.get('notice_frame', {}).get('sha256'),
+                                   measured.get('original_frame_sha256')}
                 for key in ('sources', 'source_frames', 'original_sources'):
                     matching_frames.update(row['sha256'] for row in measured.get(key, ()) if row['name'].endswith('.png'))
                 matching_points = tuple(measured.get(key) for key in ('next_actual_ok_point', 'original_ack',
-                                                                       'next_measured_original_input', 'next_original_point'))
+                                                                       'next_measured_original_input', 'next_original_point',
+                                                                       'next_measured_point'))
                 if named not in matching_frames or named == frame or actions[index]['point'] not in matching_points:
                     raise ValueError('Matched episode color regions differ from their original receipt')
                 meta['measurement_reference_viewport_sha256'] = named
