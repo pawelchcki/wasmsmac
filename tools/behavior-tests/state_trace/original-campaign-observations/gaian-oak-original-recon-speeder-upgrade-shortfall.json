@@ -1,0 +1,4602 @@
+{
+  "schema_version": 1,
+  "observation_mode": "one-consecutive-original-campaign",
+  "repeat": 2,
+  "public_projection": "Two protected fresh originals match the sampled whole worlds. The projection lists all city locations and identified actor locations. Full original worlds stay private.",
+  "provenance": {
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "engine_version": "wine-11.20",
+    "viewport": [
+      1024,
+      768
+    ],
+    "original_save_observation_sha256": "a8f6afe4ea9042cabdce0beaa2a1bbe396ae35adc6bbad7ef84b803cd644cdbf",
+    "actual_original_save_sha256": "9e06664f79997f0b156ac7d4946265432ed6d84e942d366b14aa4e080027944a",
+    "first_private_route_sha256": "c8ecbd62ebe50e53e455e9b97b2ac3e46e147b8c027d89a6e94831d67f0f1a01",
+    "second_private_route_sha256": "e5abd4322ba8b9c52150f877186f7919da49dd824906359e5d5e6d7a75c2a499",
+    "first_isolation_sha256": "170d8f20bb3e7b5553c5a7e4599c5f496b9e7a54513d9f73baddb9317175431f",
+    "second_isolation_sha256": "170d8f20bb3e7b5553c5a7e4599c5f496b9e7a54513d9f73baddb9317175431f"
+  },
+  "settled_turns": [
+    {
+      "year": 3211,
+      "native_turn": 1111,
+      "batch": 11,
+      "provenance": {
+        "native_receipt_sha256": "ad91259590653f4e9404f9f31645940b9cf9741153fc59a7afd36d04290e3b1c",
+        "frame_sha256": "2de4dd2cdc2d48c8d9bd205e6c28e42b82fc418f449652dd00b805c128a5717f",
+        "exact_independent_native_receipt_sha256": "ad91259590653f4e9404f9f31645940b9cf9741153fc59a7afd36d04290e3b1c"
+      },
+      "all_factions": [
+        {
+          "owner_slot": 1,
+          "alive": true,
+          "credits": 0,
+          "research_target": 48,
+          "research_accumulated": 155,
+          "owned_technology_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            22,
+            29,
+            30,
+            31,
+            32,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            42,
+            43,
+            44,
+            45,
+            46,
+            49,
+            53,
+            59,
+            60,
+            62,
+            66,
+            68,
+            72,
+            73,
+            77,
+            78,
+            80,
+            81
+          ],
+          "unit_count": 14,
+          "units": [
+            {
+              "runtime_id": 29,
+              "owner": 1,
+              "prototype_name": "Recon Speeder",
+              "tile": [
+                6,
+                38
+              ],
+              "home_slot": 36
+            },
+            {
+              "runtime_id": 40,
+              "owner": 1,
+              "prototype_name": "Recon Speeder",
+              "tile": [
+                4,
+                38
+              ],
+              "home_slot": 36
+            },
+            {
+              "runtime_id": 148,
+              "owner": 1,
+              "prototype_name": "Fusion Speeder Probe Team",
+              "tile": [
+                4,
+                38
+              ],
+              "home_slot": 36
+            },
+            {
+              "runtime_id": 1786,
+              "owner": 1,
+              "prototype_name": "Shard Rover",
+              "tile": [
+                4,
+                38
+              ],
+              "home_slot": 36
+            }
+          ],
+          "cities": [
+            {
+              "runtime_id": 35,
+              "owner": 1,
+              "name": "Children of Earth",
+              "tile": [
+                0,
+                38
+              ]
+            },
+            {
+              "runtime_id": 36,
+              "owner": 1,
+              "name": "Resplendent Oak",
+              "tile": [
+                4,
+                38
+              ]
+            }
+          ]
+        },
+        {
+          "owner_slot": 2,
+          "alive": true,
+          "credits": 199700,
+          "research_target": 88,
+          "research_accumulated": 796,
+          "owned_technology_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            88
+          ],
+          "unit_count": 1902,
+          "units": [],
+          "cities": [
+            {
+              "runtime_id": 0,
+              "owner": 2,
+              "name": "The Hive",
+              "tile": [
+                1,
+                3
+              ]
+            },
+            {
+              "runtime_id": 1,
+              "owner": 2,
+              "name": "Sparta Command",
+              "tile": [
+                32,
+                20
+              ]
+            },
+            {
+              "runtime_id": 2,
+              "owner": 2,
+              "name": "New Jerusalem",
+              "tile": [
+                9,
+                13
+              ]
+            },
+            {
+              "runtime_id": 3,
+              "owner": 2,
+              "name": "U.N. Headquarters",
+              "tile": [
+                14,
+                60
+              ]
+            },
+            {
+              "runtime_id": 4,
+              "owner": 2,
+              "name": "Morgan Antimatter",
+              "tile": [
+                4,
+                76
+              ]
+            },
+            {
+              "runtime_id": 5,
+              "owner": 2,
+              "name": "House of Martyrs",
+              "tile": [
+                14,
+                24
+              ]
+            },
+            {
+              "runtime_id": 6,
+              "owner": 2,
+              "name": "U.N. Information Agency",
+              "tile": [
+                12,
+                48
+              ]
+            },
+            {
+              "runtime_id": 7,
+              "owner": 2,
+              "name": "Buran Prospect",
+              "tile": [
+                17,
+                1
+              ]
+            },
+            {
+              "runtime_id": 8,
+              "owner": 2,
+              "name": "Morgan Collections",
+              "tile": [
+                1,
+                53
+              ]
+            },
+            {
+              "runtime_id": 9,
+              "owner": 2,
+              "name": "Bunker 118",
+              "tile": [
+                36,
+                20
+              ]
+            },
+            {
+              "runtime_id": 10,
+              "owner": 2,
+              "name": "U.N. Equality Village",
+              "tile": [
+                18,
+                60
+              ]
+            },
+            {
+              "runtime_id": 11,
+              "owner": 2,
+              "name": "Chairman's Burrow",
+              "tile": [
+                23,
+                1
+              ]
+            },
+            {
+              "runtime_id": 12,
+              "owner": 2,
+              "name": "Social Artery",
+              "tile": [
+                27,
+                5
+              ]
+            },
+            {
+              "runtime_id": 13,
+              "owner": 2,
+              "name": "People's Endeavor",
+              "tile": [
+                37,
+                5
+              ]
+            },
+            {
+              "runtime_id": 14,
+              "owner": 2,
+              "name": "The Drone Mound",
+              "tile": [
+                23,
+                5
+              ]
+            },
+            {
+              "runtime_id": 15,
+              "owner": 2,
+              "name": "Social Engineering Den",
+              "tile": [
+                29,
+                9
+              ]
+            },
+            {
+              "runtime_id": 16,
+              "owner": 2,
+              "name": "Labor Network",
+              "tile": [
+                25,
+                9
+              ]
+            },
+            {
+              "runtime_id": 17,
+              "owner": 2,
+              "name": "The Leader's Horde",
+              "tile": [
+                19,
+                5
+              ]
+            },
+            {
+              "runtime_id": 18,
+              "owner": 2,
+              "name": "Socialism Tunnels",
+              "tile": [
+                5,
+                3
+              ]
+            },
+            {
+              "runtime_id": 19,
+              "owner": 2,
+              "name": "Fecundity Tower",
+              "tile": [
+                34,
+                8
+              ]
+            },
+            {
+              "runtime_id": 20,
+              "owner": 2,
+              "name": "Seat of Proper Thought",
+              "tile": [
+                20,
+                28
+              ]
+            },
+            {
+              "runtime_id": 21,
+              "owner": 2,
+              "name": "Manufacturing Warrens",
+              "tile": [
+                29,
+                13
+              ]
+            },
+            {
+              "runtime_id": 22,
+              "owner": 2,
+              "name": "Hole of Aspiration",
+              "tile": [
+                1,
+                7
+              ]
+            },
+            {
+              "runtime_id": 23,
+              "owner": 2,
+              "name": "Society Grid",
+              "tile": [
+                17,
+                13
+              ]
+            },
+            {
+              "runtime_id": 24,
+              "owner": 2,
+              "name": "Huddling of the People",
+              "tile": [
+                13,
+                1
+              ]
+            },
+            {
+              "runtime_id": 25,
+              "owner": 2,
+              "name": "Paradise Swarming",
+              "tile": [
+                4,
+                10
+              ]
+            },
+            {
+              "runtime_id": 26,
+              "owner": 2,
+              "name": "Yang Mine",
+              "tile": [
+                21,
+                9
+              ]
+            },
+            {
+              "runtime_id": 27,
+              "owner": 2,
+              "name": "Deep Passages",
+              "tile": [
+                4,
+                14
+              ]
+            },
+            {
+              "runtime_id": 28,
+              "owner": 2,
+              "name": "Factory Maze",
+              "tile": [
+                8,
+                6
+              ]
+            },
+            {
+              "runtime_id": 29,
+              "owner": 2,
+              "name": "Discipline Tubes",
+              "tile": [
+                9,
+                1
+              ]
+            },
+            {
+              "runtime_id": 30,
+              "owner": 2,
+              "name": "Great Clustering",
+              "tile": [
+                33,
+                13
+              ]
+            },
+            {
+              "runtime_id": 31,
+              "owner": 2,
+              "name": "Worker's Nest",
+              "tile": [
+                0,
+                20
+              ]
+            },
+            {
+              "runtime_id": 32,
+              "owner": 2,
+              "name": "Sheng-ji Yang Base",
+              "tile": [
+                18,
+                24
+              ]
+            },
+            {
+              "runtime_id": 33,
+              "owner": 2,
+              "name": "Plex Anthill",
+              "tile": [
+                25,
+                13
+              ]
+            },
+            {
+              "runtime_id": 34,
+              "owner": 2,
+              "name": "Working Man Hold",
+              "tile": [
+                38,
+                14
+              ]
+            }
+          ]
+        },
+        {
+          "owner_slot": 3,
+          "alive": false,
+          "credits": 24,
+          "research_target": 17,
+          "research_accumulated": 209,
+          "owned_technology_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            12,
+            13,
+            22,
+            32,
+            36,
+            37,
+            38,
+            43,
+            44,
+            45,
+            46,
+            48,
+            49,
+            53,
+            60,
+            72,
+            80
+          ],
+          "unit_count": 0,
+          "units": [],
+          "cities": []
+        },
+        {
+          "owner_slot": 4,
+          "alive": false,
+          "credits": 110,
+          "research_target": 39,
+          "research_accumulated": 12,
+          "owned_technology_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            13,
+            16,
+            30,
+            32,
+            36,
+            37,
+            38,
+            43,
+            44,
+            45,
+            46,
+            48,
+            49,
+            53,
+            59,
+            60,
+            77,
+            78,
+            79,
+            81
+          ],
+          "unit_count": 0,
+          "units": [],
+          "cities": []
+        },
+        {
+          "owner_slot": 5,
+          "alive": false,
+          "credits": 14,
+          "research_target": 10,
+          "research_accumulated": 243,
+          "owned_technology_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            16,
+            17,
+            22,
+            30,
+            32,
+            36,
+            37,
+            38,
+            39,
+            43,
+            44,
+            45,
+            46,
+            48,
+            49,
+            53,
+            60,
+            72,
+            77,
+            78,
+            80
+          ],
+          "unit_count": 0,
+          "units": [],
+          "cities": []
+        },
+        {
+          "owner_slot": 6,
+          "alive": false,
+          "credits": 17,
+          "research_target": 60,
+          "research_accumulated": 159,
+          "owned_technology_ids": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            13,
+            32,
+            35,
+            36,
+            38,
+            39,
+            43,
+            45,
+            46,
+            49,
+            78
+          ],
+          "unit_count": 0,
+          "units": [],
+          "cities": []
+        },
+        {
+          "owner_slot": 7,
+          "alive": false,
+          "credits": 17,
+          "research_target": 73,
+          "research_accumulated": 274,
+          "owned_technology_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            15,
+            16,
+            17,
+            18,
+            20,
+            22,
+            29,
+            30,
+            32,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            58,
+            59,
+            60,
+            61,
+            66,
+            67,
+            68,
+            72,
+            74,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82
+          ],
+          "unit_count": 0,
+          "units": [],
+          "cities": []
+        }
+      ],
+      "neutral_units": [],
+      "neutral_unit_count": 0,
+      "world_counts": {
+        "factions": 7,
+        "cities": 37,
+        "actors": 1916,
+        "tiles": 1600
+      },
+      "settled_hud": [
+        {
+          "id": "menu",
+          "role": "text",
+          "label": "MENU",
+          "bounds": [
+            44,
+            533,
+            84,
+            543
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "oak",
+          "role": "text",
+          "label": "RESPLENDENT OAK",
+          "bounds": [
+            674,
+            331,
+            769,
+            342
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null,
+          "city_projected_viewport_point": [
+            720,
+            312
+          ]
+        },
+        {
+          "id": "mission-year",
+          "role": "text",
+          "label": "MISSION YEAR 3211",
+          "bounds": [
+            789,
+            729,
+            889,
+            738
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "treasury",
+          "role": "text",
+          "label": "ENERGY: 0",
+          "bounds": [
+            789,
+            743,
+            839,
+            754
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "unit-name",
+          "role": "text",
+          "label": "RECON SPEEDER",
+          "bounds": [
+            29,
+            642,
+            115,
+            657
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "moves",
+          "role": "text",
+          "label": "MOVES: 2",
+          "bounds": [
+            15,
+            698,
+            61,
+            707
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        }
+      ],
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          0,
+          38
+        ],
+        "top_left_tile_xy": [
+          29,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "design": {
+        "slot": 72,
+        "name": "Shard Rover",
+        "chassis": 1,
+        "weapon": 8,
+        "armor": 6,
+        "reactor": 2,
+        "capacity": 0,
+        "cost": 18,
+        "abilities": 0,
+        "obsolete": 0,
+        "flags": 5,
+        "prototyped": true
+      },
+      "oak": {
+        "native_slot": 36,
+        "name": "Resplendent Oak",
+        "owner_slot": 1,
+        "tile_xy": [
+          4,
+          38
+        ],
+        "project": 72,
+        "waiting": [],
+        "minerals": 9,
+        "facilities": [
+          3,
+          6,
+          11,
+          19,
+          24
+        ],
+        "population": 14,
+        "surplus": 1,
+        "treasury": 0,
+        "site_actors": [
+          40,
+          148,
+          1786
+        ],
+        "home_actors": [
+          29,
+          40,
+          148,
+          1786
+        ],
+        "new_design_actors": [
+          1786
+        ]
+      }
+    }
+  ],
+  "human_measured_geometry": [
+    {
+      "checkpoint": "load-selector",
+      "viewport_frame_sha256": "b4ae99c1eb5c5f71bc36ea617c423bba47220a52d8ba0abeadbeeb970721c622",
+      "observed_elements": [
+        {
+          "id": "source-name",
+          "label": "OAK080.SAV",
+          "role": "text",
+          "bounds": [
+            385,
+            234,
+            454,
+            243
+          ]
+        },
+        {
+          "id": "ok",
+          "role": "button",
+          "label": "OK",
+          "bounds": [
+            364,
+            502,
+            510,
+            522
+          ],
+          "measurement": "painted-control",
+          "parent": "visible-outline"
+        },
+        {
+          "id": "ok-label",
+          "role": "text",
+          "label": "OK",
+          "bounds": [
+            427,
+            508,
+            446,
+            518
+          ],
+          "measurement": "glyph-pixels",
+          "parent": "ok"
+        },
+        {
+          "id": "cancel",
+          "role": "button",
+          "label": "CANCEL",
+          "bounds": [
+            513,
+            502,
+            660,
+            522
+          ],
+          "measurement": "painted-control",
+          "parent": "visible-outline"
+        },
+        {
+          "id": "cancel-label",
+          "role": "text",
+          "label": "CANCEL",
+          "bounds": [
+            558,
+            508,
+            613,
+            518
+          ],
+          "measurement": "glyph-pixels",
+          "parent": "cancel"
+        }
+      ],
+      "repeat_frame_sha256": "b4ae99c1eb5c5f71bc36ea617c423bba47220a52d8ba0abeadbeeb970721c622"
+    },
+    {
+      "checkpoint": "load-summary",
+      "viewport_frame_sha256": "1e1c86c26c698a763457f4fa47d6b7ce42c3b82fabca54ab6089456119d8649b",
+      "observed_elements": [
+        {
+          "id": "dialog",
+          "role": "dialog",
+          "label": "DIFFICULTY LEVEL: CITIZEN",
+          "bounds": [
+            172,
+            255,
+            851,
+            555
+          ],
+          "measurement": "painted-composite-difference",
+          "parent": null
+        },
+        {
+          "id": "visible-outline",
+          "role": "frame",
+          "label": "Visible outline",
+          "bounds": [
+            195,
+            255,
+            828,
+            531
+          ],
+          "measurement": "contiguous-visible-frame",
+          "parent": "dialog"
+        },
+        {
+          "id": "title-panel",
+          "role": "panel",
+          "label": "Title panel",
+          "bounds": [
+            199,
+            259,
+            824,
+            283
+          ],
+          "measurement": "painted-frame",
+          "parent": "visible-outline"
+        },
+        {
+          "id": "caption",
+          "role": "caption",
+          "label": "DIFFICULTY LEVEL: CITIZEN",
+          "bounds": [
+            414,
+            266,
+            602,
+            276
+          ],
+          "measurement": "glyph-pixels",
+          "parent": "title-panel"
+        },
+        {
+          "id": "portrait",
+          "role": "image",
+          "label": "Leader portrait",
+          "bounds": [
+            200,
+            287,
+            331,
+            444
+          ],
+          "measurement": "painted-frame",
+          "parent": "visible-outline"
+        },
+        {
+          "id": "summary-info",
+          "role": "panel",
+          "label": "Loaded game details",
+          "bounds": [
+            336,
+            287,
+            824,
+            336
+          ],
+          "measurement": "painted-frame",
+          "parent": "visible-outline"
+        },
+        {
+          "id": "leader-and-faction",
+          "role": "text",
+          "label": "LADY DEIRDRE OF THE GAIANS",
+          "bounds": [
+            489,
+            293,
+            672,
+            308
+          ],
+          "measurement": "glyph-pixels",
+          "parent": "summary-info"
+        },
+        {
+          "id": "mission-year",
+          "role": "text",
+          "label": "MISSION YEAR 3211",
+          "bounds": [
+            517,
+            313,
+            640,
+            325
+          ],
+          "measurement": "glyph-pixels",
+          "parent": "summary-info"
+        },
+        {
+          "id": "ok",
+          "role": "button",
+          "label": "OK",
+          "bounds": [
+            206,
+            459,
+            508,
+            479
+          ],
+          "measurement": "painted-control",
+          "parent": "visible-outline"
+        },
+        {
+          "id": "ok-label",
+          "role": "text",
+          "label": "OK",
+          "bounds": [
+            347,
+            463,
+            366,
+            475
+          ],
+          "measurement": "glyph-pixels",
+          "parent": "ok"
+        },
+        {
+          "id": "cancel",
+          "role": "button",
+          "label": "CANCEL",
+          "bounds": [
+            514,
+            459,
+            816,
+            479
+          ],
+          "measurement": "painted-control",
+          "parent": "visible-outline"
+        },
+        {
+          "id": "cancel-label",
+          "role": "text",
+          "label": "CANCEL",
+          "bounds": [
+            637,
+            463,
+            694,
+            475
+          ],
+          "measurement": "glyph-pixels",
+          "parent": "cancel"
+        }
+      ],
+      "repeat_frame_sha256": "12b5cbfbb44e1f05892295338caf76d8c181376a734fe663c00bfe2bb688ca78"
+    },
+    {
+      "checkpoint": "live-00",
+      "viewport_frame_sha256": "76c0c5a954d2101b749cd148df528f84def77746a39fe7e743644c31c9fd8ba3",
+      "observed_elements": [
+        {
+          "id": "menu",
+          "role": "text",
+          "label": "MENU",
+          "bounds": [
+            44,
+            533,
+            84,
+            543
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "oak",
+          "role": "text",
+          "label": "RESPLENDENT OAK",
+          "bounds": [
+            674,
+            331,
+            769,
+            342
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null,
+          "city_projected_viewport_point": [
+            720,
+            312
+          ]
+        },
+        {
+          "id": "mission-year",
+          "role": "text",
+          "label": "MISSION YEAR 3211",
+          "bounds": [
+            789,
+            729,
+            889,
+            738
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "treasury",
+          "role": "text",
+          "label": "ENERGY: 0",
+          "bounds": [
+            789,
+            743,
+            839,
+            754
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        }
+      ],
+      "repeat_frame_sha256": "9a632b45d4e8ece73669e5c8ba2a42268258fa4094bb3d3b4b6528176bf02fde",
+      "phase": "load-map"
+    },
+    {
+      "checkpoint": "live-01",
+      "viewport_frame_sha256": "6596ef8ba92ecd5f19a5e5f059e0e8b3ae48ee2b9f063755ed05443ff3493bb9",
+      "observed_elements": [
+        {
+          "id": "row-0",
+          "role": "option",
+          "label": "MOVE CURSOR TO HERE",
+          "bounds": [
+            721,
+            313,
+            974,
+            333
+          ],
+          "measurement": "painted-control",
+          "parent": null,
+          "label_bounds": [
+            733,
+            318,
+            871,
+            330
+          ]
+        },
+        {
+          "id": "activate-units-here",
+          "role": "option",
+          "label": "ACTIVATE UNITS HERE",
+          "bounds": [
+            721,
+            333,
+            974,
+            353
+          ],
+          "measurement": "painted-control",
+          "parent": null,
+          "label_bounds": [
+            732,
+            338,
+            859,
+            350
+          ]
+        },
+        {
+          "id": "row-2",
+          "role": "separator",
+          "label": null,
+          "bounds": [
+            722,
+            364,
+            974,
+            366
+          ],
+          "measurement": "painted-frame",
+          "parent": null
+        },
+        {
+          "id": "row-3",
+          "role": "option",
+          "label": "ZOOM TO BASE",
+          "bounds": [
+            721,
+            373,
+            974,
+            393
+          ],
+          "measurement": "painted-control",
+          "parent": null,
+          "label_bounds": [
+            732,
+            378,
+            832,
+            390
+          ]
+        },
+        {
+          "id": "row-4",
+          "role": "option",
+          "label": "CHANGE PRODUCTION",
+          "bounds": [
+            721,
+            393,
+            974,
+            413
+          ],
+          "measurement": "painted-control",
+          "parent": null,
+          "label_bounds": [
+            738,
+            398,
+            866,
+            412
+          ]
+        },
+        {
+          "id": "row-5",
+          "role": "option",
+          "label": "HURRY SHARD ROVER",
+          "bounds": [
+            721,
+            413,
+            974,
+            433
+          ],
+          "measurement": "painted-control",
+          "parent": null,
+          "label_bounds": [
+            738,
+            418,
+            864,
+            432
+          ]
+        },
+        {
+          "id": "row-6",
+          "role": "option",
+          "label": "SET TO EXPLORE",
+          "bounds": [
+            721,
+            433,
+            974,
+            453
+          ],
+          "measurement": "painted-control",
+          "parent": null,
+          "label_bounds": [
+            738,
+            438,
+            850,
+            450
+          ]
+        },
+        {
+          "id": "row-7",
+          "role": "option",
+          "label": "SET TO DISCOVER",
+          "bounds": [
+            721,
+            453,
+            974,
+            473
+          ],
+          "measurement": "painted-control",
+          "parent": null,
+          "label_bounds": [
+            738,
+            458,
+            858,
+            470
+          ]
+        },
+        {
+          "id": "row-8",
+          "role": "option",
+          "label": "SET TO BUILD",
+          "bounds": [
+            721,
+            473,
+            974,
+            493
+          ],
+          "measurement": "painted-control",
+          "parent": null,
+          "label_bounds": [
+            738,
+            478,
+            824,
+            490
+          ]
+        },
+        {
+          "id": "row-9",
+          "role": "option",
+          "label": "SET TO CONQUER",
+          "bounds": [
+            721,
+            493,
+            974,
+            513
+          ],
+          "measurement": "painted-control",
+          "parent": null,
+          "label_bounds": [
+            738,
+            498,
+            855,
+            511
+          ]
+        },
+        {
+          "id": "row-10",
+          "role": "separator",
+          "label": null,
+          "bounds": [
+            722,
+            524,
+            974,
+            526
+          ],
+          "measurement": "painted-frame",
+          "parent": null
+        },
+        {
+          "id": "row-11",
+          "role": "option",
+          "label": "FIND A UNIT TO MOVE",
+          "bounds": [
+            721,
+            533,
+            974,
+            553
+          ],
+          "measurement": "painted-control",
+          "parent": null,
+          "label_bounds": [
+            733,
+            538,
+            864,
+            550
+          ]
+        },
+        {
+          "id": "row-12",
+          "role": "option",
+          "label": "END THE TURN",
+          "bounds": [
+            721,
+            553,
+            974,
+            573
+          ],
+          "measurement": "painted-control",
+          "parent": null,
+          "label_bounds": [
+            733,
+            558,
+            814,
+            570
+          ]
+        },
+        {
+          "id": "row-13",
+          "role": "separator",
+          "label": null,
+          "bounds": [
+            722,
+            584,
+            974,
+            586
+          ],
+          "measurement": "painted-frame",
+          "parent": null
+        },
+        {
+          "id": "row-14",
+          "role": "option",
+          "label": "INFO ON THIS SQUARE",
+          "bounds": [
+            721,
+            593,
+            974,
+            613
+          ],
+          "measurement": "painted-control",
+          "parent": null,
+          "label_bounds": [
+            733,
+            598,
+            859,
+            612
+          ]
+        },
+        {
+          "id": "row-15",
+          "role": "option",
+          "label": "HELP",
+          "bounds": [
+            721,
+            613,
+            974,
+            633
+          ],
+          "measurement": "painted-control",
+          "parent": null,
+          "label_bounds": [
+            733,
+            618,
+            763,
+            632
+          ]
+        }
+      ],
+      "repeat_frame_sha256": "2175ffed5416c3a4387616638ad65a307687623556ce946ffad37e6d051ff8dc",
+      "phase": "oak-context"
+    },
+    {
+      "checkpoint": "live-02",
+      "viewport_frame_sha256": "f13d97092990412a6734200ad7d7af7817c470146167349f38c71a8f1395699d",
+      "observed_elements": [
+        {
+          "id": "activation-title",
+          "role": "text",
+          "label": "SELECT UNIT TO ACTIVATE",
+          "bounds": [
+            417,
+            294,
+            598,
+            304
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "unit-row-0",
+          "role": "option",
+          "label": "GREEN SHARD ROVER",
+          "bounds": [
+            266,
+            336,
+            398,
+            348
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null,
+          "selected": true
+        },
+        {
+          "id": "focused-icon",
+          "role": "selection-highlight",
+          "label": "GREEN SHARD ROVER",
+          "bounds": [
+            211,
+            324,
+            261,
+            362
+          ],
+          "measurement": "painted-highlight",
+          "parent": null
+        },
+        {
+          "id": "unit-row-1",
+          "role": "option",
+          "label": "VERY GREEN (+) RECON SPEEDER",
+          "bounds": [
+            265,
+            376,
+            482,
+            391
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null,
+          "selected": false
+        },
+        {
+          "id": "unit-row-2",
+          "role": "option",
+          "label": "HARDENED FUSION SPEEDER PROBE TEAM",
+          "bounds": [
+            266,
+            416,
+            536,
+            431
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null,
+          "selected": false
+        },
+        {
+          "id": "activate-ok",
+          "role": "button",
+          "label": "OK",
+          "bounds": [
+            211,
+            459,
+            508,
+            479
+          ],
+          "measurement": "painted-control",
+          "parent": null
+        },
+        {
+          "id": "activate-cancel",
+          "role": "button",
+          "label": "Cancel",
+          "bounds": [
+            514,
+            459,
+            811,
+            479
+          ],
+          "measurement": "painted-control",
+          "parent": null
+        },
+        {
+          "id": "recon-icon-pixels",
+          "role": "image",
+          "label": "Recon Speeder sprite",
+          "bounds": [
+            230,
+            380,
+            249,
+            388
+          ],
+          "measurement": "painted-sprite-sample",
+          "parent": null
+        }
+      ],
+      "repeat_frame_sha256": "c2efef50e09ec3db1583450d80d692b4f20000c54055a028fc440fbc1576f346",
+      "phase": "activate-default"
+    },
+    {
+      "checkpoint": "live-03",
+      "viewport_frame_sha256": "7950f2767fef3a151a4913cce024f2bf336f7e40df1029a3e005fcb8f3853d5b",
+      "observed_elements": [
+        {
+          "id": "activation-title",
+          "role": "text",
+          "label": "SELECT UNIT TO ACTIVATE",
+          "bounds": [
+            417,
+            294,
+            598,
+            304
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "unit-row-0",
+          "role": "option",
+          "label": "GREEN SHARD ROVER",
+          "bounds": [
+            266,
+            336,
+            398,
+            348
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null,
+          "selected": false
+        },
+        {
+          "id": "unit-row-1",
+          "role": "option",
+          "label": "VERY GREEN (+) RECON SPEEDER",
+          "bounds": [
+            265,
+            376,
+            482,
+            391
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null,
+          "selected": true
+        },
+        {
+          "id": "focused-icon",
+          "role": "selection-highlight",
+          "label": "VERY GREEN (+) RECON SPEEDER",
+          "bounds": [
+            211,
+            364,
+            261,
+            402
+          ],
+          "measurement": "painted-highlight",
+          "parent": null
+        },
+        {
+          "id": "unit-row-2",
+          "role": "option",
+          "label": "HARDENED FUSION SPEEDER PROBE TEAM",
+          "bounds": [
+            266,
+            416,
+            536,
+            431
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null,
+          "selected": false
+        },
+        {
+          "id": "activate-ok",
+          "role": "button",
+          "label": "OK",
+          "bounds": [
+            211,
+            459,
+            508,
+            479
+          ],
+          "measurement": "painted-control",
+          "parent": null
+        },
+        {
+          "id": "activate-cancel",
+          "role": "button",
+          "label": "Cancel",
+          "bounds": [
+            514,
+            459,
+            811,
+            479
+          ],
+          "measurement": "painted-control",
+          "parent": null
+        },
+        {
+          "id": "recon-icon-pixels",
+          "role": "image",
+          "label": "Recon Speeder sprite",
+          "bounds": [
+            230,
+            380,
+            249,
+            388
+          ],
+          "measurement": "painted-sprite-sample",
+          "parent": null
+        }
+      ],
+      "repeat_frame_sha256": "cb8b7d179ea32df6b85fef394dcb48681b9858d9aea1a91e43dca88e21ddf0ef",
+      "phase": "activate-focused"
+    },
+    {
+      "checkpoint": "live-04",
+      "viewport_frame_sha256": "ce416db6ad8ed36f278d1f599c6cefb84b67abc8467e33878a1bf9cbde94d6e0",
+      "observed_elements": [
+        {
+          "id": "menu",
+          "role": "text",
+          "label": "MENU",
+          "bounds": [
+            44,
+            533,
+            84,
+            543
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "oak",
+          "role": "text",
+          "label": "RESPLENDENT OAK",
+          "bounds": [
+            674,
+            331,
+            769,
+            342
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null,
+          "city_projected_viewport_point": [
+            720,
+            312
+          ]
+        },
+        {
+          "id": "home-guide-line-1",
+          "role": "text",
+          "label": "Recon Speeder home suggestion",
+          "bounds": [
+            399,
+            676,
+            982,
+            691
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "home-guide-line-2",
+          "role": "text",
+          "label": "POTENTIAL DANGER. PRESS THE 'H' KEY TO TELL IT TO \"HOLD\" HERE.",
+          "bounds": [
+            399,
+            696,
+            809,
+            711
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "home-guide-never",
+          "role": "button",
+          "label": "Don't show again",
+          "bounds": [
+            398,
+            725,
+            695,
+            745
+          ],
+          "measurement": "painted-control",
+          "parent": null
+        },
+        {
+          "id": "home-guide-never-label",
+          "role": "text",
+          "label": "DON'T SHOW AGAIN",
+          "bounds": [
+            488,
+            729,
+            607,
+            742
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "home-guide-close",
+          "role": "button",
+          "label": "Close",
+          "bounds": [
+            701,
+            725,
+            998,
+            745
+          ],
+          "measurement": "painted-control",
+          "parent": null
+        },
+        {
+          "id": "home-guide-close-label",
+          "role": "text",
+          "label": "CLOSE",
+          "bounds": [
+            831,
+            729,
+            869,
+            741
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "unit-name",
+          "role": "text",
+          "label": "RECON SPEEDER",
+          "bounds": [
+            29,
+            642,
+            115,
+            657
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "moves",
+          "role": "text",
+          "label": "MOVES: 2",
+          "bounds": [
+            15,
+            698,
+            61,
+            707
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        }
+      ],
+      "repeat_frame_sha256": "ce416db6ad8ed36f278d1f599c6cefb84b67abc8467e33878a1bf9cbde94d6e0",
+      "phase": "selected"
+    },
+    {
+      "checkpoint": "live-05",
+      "viewport_frame_sha256": "89248df82fa2335422c25c9e3743915998636e30b044a74a90acd746ae84549b",
+      "observed_elements": [
+        {
+          "id": "root-menu",
+          "role": "menu",
+          "label": "Main Menu",
+          "bounds": [
+            5,
+            346,
+            133,
+            510
+          ],
+          "measurement": "painted-menu",
+          "parent": null
+        },
+        {
+          "id": "header-0",
+          "role": "option",
+          "label": "GAME",
+          "bounds": [
+            5,
+            349,
+            133,
+            366
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            352,
+            50,
+            364
+          ],
+          "selected": false
+        },
+        {
+          "id": "header-1",
+          "role": "option",
+          "label": "HQ",
+          "bounds": [
+            5,
+            367,
+            133,
+            384
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            370,
+            28,
+            383
+          ],
+          "selected": false
+        },
+        {
+          "id": "header-2",
+          "role": "option",
+          "label": "NETWORK",
+          "bounds": [
+            5,
+            385,
+            133,
+            402
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            388,
+            79,
+            400
+          ],
+          "selected": false
+        },
+        {
+          "id": "header-3",
+          "role": "option",
+          "label": "MAP",
+          "bounds": [
+            5,
+            403,
+            133,
+            420
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            406,
+            39,
+            418
+          ],
+          "selected": false
+        },
+        {
+          "id": "action-header",
+          "role": "option",
+          "label": "ACTION",
+          "bounds": [
+            5,
+            421,
+            133,
+            438
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            8,
+            424,
+            60,
+            436
+          ],
+          "selected": false
+        },
+        {
+          "id": "header-5",
+          "role": "option",
+          "label": "TERRAFORM",
+          "bounds": [
+            5,
+            439,
+            133,
+            456
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            8,
+            442,
+            97,
+            454
+          ],
+          "selected": false
+        },
+        {
+          "id": "header-6",
+          "role": "option",
+          "label": "SCENARIO",
+          "bounds": [
+            5,
+            457,
+            133,
+            474
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            460,
+            82,
+            472
+          ],
+          "selected": false
+        },
+        {
+          "id": "header-7",
+          "role": "option",
+          "label": "EDIT MAP",
+          "bounds": [
+            5,
+            475,
+            133,
+            492
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            478,
+            76,
+            490
+          ],
+          "selected": false
+        },
+        {
+          "id": "header-8",
+          "role": "option",
+          "label": "HELP",
+          "bounds": [
+            5,
+            493,
+            133,
+            510
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            496,
+            45,
+            508
+          ],
+          "selected": false
+        }
+      ],
+      "repeat_frame_sha256": "aa30230852a88a539427d119777310f2fcea705ce7b11947a71701aa1717259f",
+      "phase": "root-menu"
+    },
+    {
+      "checkpoint": "live-06",
+      "viewport_frame_sha256": "58d750856166205794e93dbcd5bb6d42d7e08008fd192b6c15d22c0e5a03e763",
+      "observed_elements": [
+        {
+          "id": "root-menu",
+          "role": "menu",
+          "label": "Main Menu",
+          "bounds": [
+            5,
+            346,
+            133,
+            510
+          ],
+          "measurement": "painted-menu",
+          "parent": null
+        },
+        {
+          "id": "header-0",
+          "role": "option",
+          "label": "GAME",
+          "bounds": [
+            5,
+            349,
+            133,
+            366
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            352,
+            50,
+            364
+          ],
+          "selected": false
+        },
+        {
+          "id": "header-1",
+          "role": "option",
+          "label": "HQ",
+          "bounds": [
+            5,
+            367,
+            133,
+            384
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            370,
+            28,
+            383
+          ],
+          "selected": false
+        },
+        {
+          "id": "header-2",
+          "role": "option",
+          "label": "NETWORK",
+          "bounds": [
+            5,
+            385,
+            133,
+            402
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            388,
+            79,
+            400
+          ],
+          "selected": false
+        },
+        {
+          "id": "header-3",
+          "role": "option",
+          "label": "MAP",
+          "bounds": [
+            5,
+            403,
+            133,
+            420
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            406,
+            39,
+            418
+          ],
+          "selected": false
+        },
+        {
+          "id": "action-header",
+          "role": "option",
+          "label": "ACTION",
+          "bounds": [
+            5,
+            421,
+            133,
+            439
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            8,
+            424,
+            60,
+            436
+          ],
+          "selected": true
+        },
+        {
+          "id": "header-5",
+          "role": "option",
+          "label": "TERRAFORM",
+          "bounds": [
+            5,
+            439,
+            133,
+            456
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            8,
+            442,
+            97,
+            454
+          ],
+          "selected": false
+        },
+        {
+          "id": "header-6",
+          "role": "option",
+          "label": "SCENARIO",
+          "bounds": [
+            5,
+            457,
+            133,
+            474
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            460,
+            82,
+            472
+          ],
+          "selected": false
+        },
+        {
+          "id": "header-7",
+          "role": "option",
+          "label": "EDIT MAP",
+          "bounds": [
+            5,
+            475,
+            133,
+            492
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            478,
+            76,
+            490
+          ],
+          "selected": false
+        },
+        {
+          "id": "header-8",
+          "role": "option",
+          "label": "HELP",
+          "bounds": [
+            5,
+            493,
+            133,
+            510
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            496,
+            45,
+            508
+          ],
+          "selected": false
+        },
+        {
+          "id": "action-menu",
+          "role": "menu",
+          "label": "Action",
+          "bounds": [
+            140,
+            1,
+            418,
+            461
+          ],
+          "measurement": "painted-menu",
+          "parent": null
+        },
+        {
+          "id": "action-0",
+          "role": "option",
+          "label": "OBLITERATE BASE",
+          "bounds": [
+            140,
+            1,
+            418,
+            21
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            152,
+            5,
+            406,
+            18
+          ],
+          "shortcut_bounds": [
+            398,
+            5,
+            406,
+            17
+          ]
+        },
+        {
+          "id": "action-1",
+          "role": "option",
+          "label": "DESTROY ENHANCEMENTS",
+          "bounds": [
+            140,
+            21,
+            418,
+            41
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            151,
+            25,
+            406,
+            40
+          ],
+          "shortcut_bounds": [
+            398,
+            25,
+            406,
+            37
+          ]
+        },
+        {
+          "id": "action-2",
+          "role": "option",
+          "label": "DISBAND UNIT",
+          "bounds": [
+            140,
+            41,
+            418,
+            61
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            152,
+            45,
+            404,
+            57
+          ],
+          "shortcut_bounds": [
+            357,
+            45,
+            404,
+            57
+          ]
+        },
+        {
+          "id": "action-3",
+          "role": "separator",
+          "label": null,
+          "bounds": [
+            140,
+            61,
+            418,
+            81
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu"
+        },
+        {
+          "id": "action-4",
+          "role": "option",
+          "label": "AUTOMATE UNIT",
+          "bounds": [
+            140,
+            81,
+            418,
+            101
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            151,
+            85,
+            405,
+            97
+          ],
+          "shortcut_bounds": [
+            357,
+            85,
+            405,
+            97
+          ]
+        },
+        {
+          "id": "action-5",
+          "role": "option",
+          "label": "EXPLORE AUTOMATICALLY",
+          "bounds": [
+            140,
+            101,
+            418,
+            121
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            151,
+            105,
+            407,
+            120
+          ],
+          "shortcut_bounds": [
+            402,
+            105,
+            407,
+            117
+          ]
+        },
+        {
+          "id": "action-6",
+          "role": "option",
+          "label": "PATROL",
+          "bounds": [
+            140,
+            121,
+            418,
+            141
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            151,
+            125,
+            406,
+            138
+          ],
+          "shortcut_bounds": [
+            398,
+            125,
+            406,
+            137
+          ]
+        },
+        {
+          "id": "action-7",
+          "role": "separator",
+          "label": null,
+          "bounds": [
+            140,
+            141,
+            418,
+            161
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu"
+        },
+        {
+          "id": "action-8",
+          "role": "option",
+          "label": "GO TO BASE...",
+          "bounds": [
+            140,
+            161,
+            418,
+            181
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            151,
+            165,
+            406,
+            178
+          ],
+          "shortcut_bounds": [
+            397,
+            165,
+            406,
+            177
+          ]
+        },
+        {
+          "id": "action-9",
+          "role": "option",
+          "label": "GROUP GO TO...",
+          "bounds": [
+            140,
+            181,
+            418,
+            201
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            151,
+            185,
+            406,
+            200
+          ],
+          "shortcut_bounds": [
+            400,
+            185,
+            406,
+            197
+          ]
+        },
+        {
+          "id": "action-10",
+          "role": "option",
+          "label": "ASSEMBLE GROUP",
+          "bounds": [
+            140,
+            201,
+            418,
+            221
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            151,
+            205,
+            404,
+            220
+          ],
+          "shortcut_bounds": [
+            359,
+            205,
+            404,
+            217
+          ]
+        },
+        {
+          "id": "action-11",
+          "role": "option",
+          "label": "SET HOME BASE",
+          "bounds": [
+            140,
+            221,
+            418,
+            241
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            152,
+            225,
+            405,
+            238
+          ],
+          "shortcut_bounds": [
+            365,
+            225,
+            405,
+            237
+          ]
+        },
+        {
+          "id": "action-12",
+          "role": "separator",
+          "label": null,
+          "bounds": [
+            140,
+            241,
+            418,
+            261
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu"
+        },
+        {
+          "id": "action-13",
+          "role": "option",
+          "label": "ACTIVATE (MOVE NOW)",
+          "bounds": [
+            140,
+            261,
+            418,
+            281
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            151,
+            265,
+            407,
+            280
+          ],
+          "shortcut_bounds": [
+            397,
+            265,
+            407,
+            277
+          ]
+        },
+        {
+          "id": "action-14",
+          "role": "option",
+          "label": "WAIT (MOVE LATER)",
+          "bounds": [
+            140,
+            281,
+            418,
+            301
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            151,
+            285,
+            406,
+            300
+          ],
+          "shortcut_bounds": [
+            394,
+            285,
+            406,
+            297
+          ]
+        },
+        {
+          "id": "upgrade-command",
+          "role": "option",
+          "label": "UPGRADE UNIT",
+          "bounds": [
+            140,
+            301,
+            418,
+            321
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            152,
+            305,
+            405,
+            320
+          ],
+          "shortcut_bounds": [
+            365,
+            305,
+            405,
+            317
+          ],
+          "shortcut": "CTRL+U"
+        },
+        {
+          "id": "action-16",
+          "role": "option",
+          "label": "DESIGNATE DEFENDER",
+          "bounds": [
+            140,
+            321,
+            418,
+            341
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            152,
+            325,
+            405,
+            340
+          ],
+          "shortcut_bounds": [
+            365,
+            325,
+            405,
+            337
+          ]
+        },
+        {
+          "id": "action-17",
+          "role": "separator",
+          "label": null,
+          "bounds": [
+            140,
+            341,
+            418,
+            361
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu"
+        },
+        {
+          "id": "action-18",
+          "role": "option",
+          "label": "SENTRY/BOARD TRANSPORT",
+          "bounds": [
+            140,
+            361,
+            418,
+            381
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            152,
+            365,
+            407,
+            380
+          ],
+          "shortcut_bounds": [
+            400,
+            365,
+            407,
+            377
+          ]
+        },
+        {
+          "id": "action-19",
+          "role": "option",
+          "label": "PLACE UNIT \"ON ALERT",
+          "bounds": [
+            140,
+            381,
+            418,
+            401
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            152,
+            385,
+            405,
+            397
+          ],
+          "shortcut_bounds": [
+            359,
+            385,
+            405,
+            397
+          ]
+        },
+        {
+          "id": "action-20",
+          "role": "option",
+          "label": "HOLD 10 TURNS",
+          "bounds": [
+            140,
+            401,
+            418,
+            421
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            152,
+            405,
+            404,
+            417
+          ],
+          "shortcut_bounds": [
+            357,
+            405,
+            404,
+            417
+          ]
+        },
+        {
+          "id": "action-21",
+          "role": "option",
+          "label": "HOLD THIS POSITION",
+          "bounds": [
+            140,
+            421,
+            418,
+            441
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            151,
+            425,
+            406,
+            438
+          ],
+          "shortcut_bounds": [
+            398,
+            425,
+            406,
+            437
+          ]
+        },
+        {
+          "id": "action-22",
+          "role": "option",
+          "label": "SKIP TURN",
+          "bounds": [
+            140,
+            441,
+            418,
+            461
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            152,
+            445,
+            408,
+            460
+          ],
+          "shortcut_bounds": [
+            366,
+            445,
+            408,
+            460
+          ]
+        }
+      ],
+      "repeat_frame_sha256": "f27a47881f7dbbaff4a83b9bd1507958e512e0ed3cb156ff785ad99a8d85e58a",
+      "phase": "action-menu"
+    },
+    {
+      "checkpoint": "live-07",
+      "viewport_frame_sha256": "895f74fc8570d3d8f4ab380f71eca0699143f279b2ff487b3995a5f88c3ce343",
+      "observed_elements": [
+        {
+          "id": "dialog",
+          "role": "dialog",
+          "label": "Operations Director",
+          "bounds": [
+            172,
+            255,
+            852,
+            546
+          ],
+          "measurement": "painted-outline",
+          "parent": null
+        },
+        {
+          "id": "title-panel",
+          "role": "panel",
+          "label": "Caption",
+          "bounds": [
+            176,
+            259,
+            848,
+            283
+          ],
+          "measurement": "painted-frame",
+          "parent": "dialog"
+        },
+        {
+          "id": "caption",
+          "role": "text",
+          "label": "OPERATIONS DIRECTOR",
+          "bounds": [
+            428,
+            266,
+            592,
+            276
+          ],
+          "measurement": "glyph-pixels",
+          "parent": "title-panel"
+        },
+        {
+          "id": "portrait",
+          "role": "image",
+          "label": "Operations Director illustration",
+          "bounds": [
+            177,
+            287,
+            377,
+            407
+          ],
+          "measurement": "painted-frame",
+          "parent": "dialog"
+        },
+        {
+          "id": "message-panel",
+          "role": "panel",
+          "label": "Upgrade message",
+          "bounds": [
+            382,
+            287,
+            848,
+            356
+          ],
+          "measurement": "painted-frame",
+          "parent": "dialog"
+        },
+        {
+          "id": "line-0",
+          "role": "text",
+          "label": "THIS RECON SPEEDER (2-2-2*2) UNIT COULD BE UPGRADED TO THE SHARD",
+          "bounds": [
+            388,
+            293,
+            847,
+            308
+          ],
+          "measurement": "glyph-pixels",
+          "parent": "message-panel"
+        },
+        {
+          "id": "line-1",
+          "role": "text",
+          "label": "ROVER (13-8-2*2) MODEL AT A COST OF 350 ENERGY CREDITS, BUT WE",
+          "bounds": [
+            389,
+            313,
+            818,
+            328
+          ],
+          "measurement": "glyph-pixels",
+          "parent": "message-panel"
+        },
+        {
+          "id": "line-2",
+          "role": "text",
+          "label": "PRESENTLY HAVE ONLY 0 CREDITS IN RESERVE.",
+          "bounds": [
+            389,
+            333,
+            667,
+            348
+          ],
+          "measurement": "glyph-pixels",
+          "parent": "message-panel"
+        },
+        {
+          "id": "notice-ok",
+          "role": "button",
+          "label": "OK",
+          "bounds": [
+            182,
+            422,
+            840,
+            442
+          ],
+          "measurement": "painted-control",
+          "parent": "dialog"
+        },
+        {
+          "id": "notice-ok-label",
+          "role": "text",
+          "label": "OK",
+          "bounds": [
+            501,
+            426,
+            520,
+            438
+          ],
+          "measurement": "glyph-pixels",
+          "parent": "notice-ok"
+        }
+      ],
+      "repeat_frame_sha256": "895f74fc8570d3d8f4ab380f71eca0699143f279b2ff487b3995a5f88c3ce343",
+      "phase": "shortfall"
+    },
+    {
+      "checkpoint": "live-08",
+      "viewport_frame_sha256": "2de4dd2cdc2d48c8d9bd205e6c28e42b82fc418f449652dd00b805c128a5717f",
+      "observed_elements": [
+        {
+          "id": "menu",
+          "role": "text",
+          "label": "MENU",
+          "bounds": [
+            44,
+            533,
+            84,
+            543
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "oak",
+          "role": "text",
+          "label": "RESPLENDENT OAK",
+          "bounds": [
+            674,
+            331,
+            769,
+            342
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null,
+          "city_projected_viewport_point": [
+            720,
+            312
+          ]
+        },
+        {
+          "id": "mission-year",
+          "role": "text",
+          "label": "MISSION YEAR 3211",
+          "bounds": [
+            789,
+            729,
+            889,
+            738
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "treasury",
+          "role": "text",
+          "label": "ENERGY: 0",
+          "bounds": [
+            789,
+            743,
+            839,
+            754
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "unit-name",
+          "role": "text",
+          "label": "RECON SPEEDER",
+          "bounds": [
+            29,
+            642,
+            115,
+            657
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "moves",
+          "role": "text",
+          "label": "MOVES: 2",
+          "bounds": [
+            15,
+            698,
+            61,
+            707
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        }
+      ],
+      "repeat_frame_sha256": "f046ebfea1f32011c55e8a5f89e540c6eb7b803c264bdf09134a8321df7f3511",
+      "phase": "return-map"
+    }
+  ],
+  "stages": [
+    {
+      "stage": "live-00",
+      "native_modal": 0,
+      "selection": {
+        "mode": 0,
+        "selected_native_slot": -1
+      },
+      "actor": {
+        "runtime_id": 40,
+        "owner": 1,
+        "x": 4,
+        "y": 38,
+        "prototype_id": 64,
+        "prototype_name": "Recon Speeder",
+        "damage": 0,
+        "order_code": 2,
+        "movement_spent": 0,
+        "work": 0,
+        "home_base_id": 36
+      },
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          0,
+          38
+        ],
+        "top_left_tile_xy": [
+          29,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "faction_credits": {
+        "player:1": 0,
+        "player:2": 199700,
+        "player:3": 24,
+        "player:4": 110,
+        "player:5": 14,
+        "player:6": 17,
+        "player:7": 17
+      },
+      "phase": "load-map",
+      "screen": "map",
+      "oak_project": {
+        "base_slot": 36,
+        "owner": 1,
+        "tile": [
+          4,
+          38
+        ],
+        "project": 72,
+        "waiting": [],
+        "minerals": 9
+      },
+      "oak_support": {
+        "home_actors": [
+          {
+            "runtime_id": 29,
+            "owner": 1,
+            "x": 6,
+            "y": 38,
+            "prototype_id": 64,
+            "prototype_name": "Recon Speeder",
+            "damage": 0,
+            "order_code": 2,
+            "movement_spent": 0,
+            "work": 0,
+            "home_base_id": 36
+          },
+          {
+            "runtime_id": 40,
+            "owner": 1,
+            "x": 4,
+            "y": 38,
+            "prototype_id": 64,
+            "prototype_name": "Recon Speeder",
+            "damage": 0,
+            "order_code": 2,
+            "movement_spent": 0,
+            "work": 0,
+            "home_base_id": 36
+          },
+          {
+            "runtime_id": 148,
+            "owner": 1,
+            "x": 4,
+            "y": 38,
+            "prototype_id": 67,
+            "prototype_name": "Fusion Speeder Probe Team",
+            "damage": 0,
+            "order_code": 2,
+            "movement_spent": 0,
+            "work": 0,
+            "home_base_id": 36
+          },
+          {
+            "runtime_id": 1786,
+            "owner": 1,
+            "x": 4,
+            "y": 38,
+            "prototype_id": 72,
+            "prototype_name": "Shard Rover",
+            "damage": 0,
+            "order_code": 2,
+            "movement_spent": 0,
+            "work": 0,
+            "home_base_id": 36
+          }
+        ],
+        "mineral_fields": {
+          "minerals_stored": 9,
+          "mineral_intake": 2,
+          "mineral_intake_2": 3,
+          "mineral_surplus": 1
+        }
+      },
+      "first": {
+        "native_receipt_sha256": "407715619c4e7064bb8b43743f91487413577a42fd4dba8cbe860b6fbb8014e7",
+        "frame_sha256": "76c0c5a954d2101b749cd148df528f84def77746a39fe7e743644c31c9fd8ba3"
+      },
+      "second": {
+        "native_receipt_sha256": "407715619c4e7064bb8b43743f91487413577a42fd4dba8cbe860b6fbb8014e7",
+        "frame_sha256": "9a632b45d4e8ece73669e5c8ba2a42268258fa4094bb3d3b4b6528176bf02fde"
+      }
+    },
+    {
+      "stage": "live-01",
+      "native_modal": 1,
+      "selection": {
+        "mode": 0,
+        "selected_native_slot": -1
+      },
+      "actor": {
+        "runtime_id": 40,
+        "owner": 1,
+        "x": 4,
+        "y": 38,
+        "prototype_id": 64,
+        "prototype_name": "Recon Speeder",
+        "damage": 0,
+        "order_code": 2,
+        "movement_spent": 0,
+        "work": 0,
+        "home_base_id": 36
+      },
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          0,
+          38
+        ],
+        "top_left_tile_xy": [
+          29,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "faction_credits": {
+        "player:1": 0,
+        "player:2": 199700,
+        "player:3": 24,
+        "player:4": 110,
+        "player:5": 14,
+        "player:6": 17,
+        "player:7": 17
+      },
+      "phase": "oak-context",
+      "screen": "context",
+      "oak_project": {
+        "base_slot": 36,
+        "owner": 1,
+        "tile": [
+          4,
+          38
+        ],
+        "project": 72,
+        "waiting": [],
+        "minerals": 9
+      },
+      "oak_support": {
+        "home_actors": [
+          {
+            "runtime_id": 29,
+            "owner": 1,
+            "x": 6,
+            "y": 38,
+            "prototype_id": 64,
+            "prototype_name": "Recon Speeder",
+            "damage": 0,
+            "order_code": 2,
+            "movement_spent": 0,
+            "work": 0,
+            "home_base_id": 36
+          },
+          {
+            "runtime_id": 40,
+            "owner": 1,
+            "x": 4,
+            "y": 38,
+            "prototype_id": 64,
+            "prototype_name": "Recon Speeder",
+            "damage": 0,
+            "order_code": 2,
+            "movement_spent": 0,
+            "work": 0,
+            "home_base_id": 36
+          },
+          {
+            "runtime_id": 148,
+            "owner": 1,
+            "x": 4,
+            "y": 38,
+            "prototype_id": 67,
+            "prototype_name": "Fusion Speeder Probe Team",
+            "damage": 0,
+            "order_code": 2,
+            "movement_spent": 0,
+            "work": 0,
+            "home_base_id": 36
+          },
+          {
+            "runtime_id": 1786,
+            "owner": 1,
+            "x": 4,
+            "y": 38,
+            "prototype_id": 72,
+            "prototype_name": "Shard Rover",
+            "damage": 0,
+            "order_code": 2,
+            "movement_spent": 0,
+            "work": 0,
+            "home_base_id": 36
+          }
+        ],
+        "mineral_fields": {
+          "minerals_stored": 9,
+          "mineral_intake": 2,
+          "mineral_intake_2": 3,
+          "mineral_surplus": 1
+        }
+      },
+      "first": {
+        "native_receipt_sha256": "df52b610d3451fb94145e378787fb8d308a94fbd0aefa8796cd8748d805c77e3",
+        "frame_sha256": "6596ef8ba92ecd5f19a5e5f059e0e8b3ae48ee2b9f063755ed05443ff3493bb9"
+      },
+      "second": {
+        "native_receipt_sha256": "df52b610d3451fb94145e378787fb8d308a94fbd0aefa8796cd8748d805c77e3",
+        "frame_sha256": "2175ffed5416c3a4387616638ad65a307687623556ce946ffad37e6d051ff8dc"
+      }
+    },
+    {
+      "stage": "live-02",
+      "native_modal": 1,
+      "selection": {
+        "mode": 0,
+        "selected_native_slot": -1
+      },
+      "actor": {
+        "runtime_id": 40,
+        "owner": 1,
+        "x": 4,
+        "y": 38,
+        "prototype_id": 64,
+        "prototype_name": "Recon Speeder",
+        "damage": 0,
+        "order_code": 2,
+        "movement_spent": 0,
+        "work": 0,
+        "home_base_id": 36
+      },
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          0,
+          38
+        ],
+        "top_left_tile_xy": [
+          29,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "faction_credits": {
+        "player:1": 0,
+        "player:2": 199700,
+        "player:3": 24,
+        "player:4": 110,
+        "player:5": 14,
+        "player:6": 17,
+        "player:7": 17
+      },
+      "phase": "activate-default",
+      "screen": "activate",
+      "oak_project": {
+        "base_slot": 36,
+        "owner": 1,
+        "tile": [
+          4,
+          38
+        ],
+        "project": 72,
+        "waiting": [],
+        "minerals": 9
+      },
+      "oak_support": {
+        "home_actors": [
+          {
+            "runtime_id": 29,
+            "owner": 1,
+            "x": 6,
+            "y": 38,
+            "prototype_id": 64,
+            "prototype_name": "Recon Speeder",
+            "damage": 0,
+            "order_code": 2,
+            "movement_spent": 0,
+            "work": 0,
+            "home_base_id": 36
+          },
+          {
+            "runtime_id": 40,
+            "owner": 1,
+            "x": 4,
+            "y": 38,
+            "prototype_id": 64,
+            "prototype_name": "Recon Speeder",
+            "damage": 0,
+            "order_code": 2,
+            "movement_spent": 0,
+            "work": 0,
+            "home_base_id": 36
+          },
+          {
+            "runtime_id": 148,
+            "owner": 1,
+            "x": 4,
+            "y": 38,
+            "prototype_id": 67,
+            "prototype_name": "Fusion Speeder Probe Team",
+            "damage": 0,
+            "order_code": 2,
+            "movement_spent": 0,
+            "work": 0,
+            "home_base_id": 36
+          },
+          {
+            "runtime_id": 1786,
+            "owner": 1,
+            "x": 4,
+            "y": 38,
+            "prototype_id": 72,
+            "prototype_name": "Shard Rover",
+            "damage": 0,
+            "order_code": 2,
+            "movement_spent": 0,
+            "work": 0,
+            "home_base_id": 36
+          }
+        ],
+        "mineral_fields": {
+          "minerals_stored": 9,
+          "mineral_intake": 2,
+          "mineral_intake_2": 3,
+          "mineral_surplus": 1
+        }
+      },
+      "first": {
+        "native_receipt_sha256": "266809ceaab3f7746f6306abf34577313a6a5042f7cafab37465e070e595573b",
+        "frame_sha256": "f13d97092990412a6734200ad7d7af7817c470146167349f38c71a8f1395699d"
+      },
+      "second": {
+        "native_receipt_sha256": "266809ceaab3f7746f6306abf34577313a6a5042f7cafab37465e070e595573b",
+        "frame_sha256": "c2efef50e09ec3db1583450d80d692b4f20000c54055a028fc440fbc1576f346"
+      }
+    },
+    {
+      "stage": "live-03",
+      "native_modal": 1,
+      "selection": {
+        "mode": 0,
+        "selected_native_slot": -1
+      },
+      "actor": {
+        "runtime_id": 40,
+        "owner": 1,
+        "x": 4,
+        "y": 38,
+        "prototype_id": 64,
+        "prototype_name": "Recon Speeder",
+        "damage": 0,
+        "order_code": 0,
+        "movement_spent": 0,
+        "work": 0,
+        "home_base_id": 36
+      },
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          0,
+          38
+        ],
+        "top_left_tile_xy": [
+          29,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "faction_credits": {
+        "player:1": 0,
+        "player:2": 199700,
+        "player:3": 24,
+        "player:4": 110,
+        "player:5": 14,
+        "player:6": 17,
+        "player:7": 17
+      },
+      "phase": "activate-focused",
+      "screen": "activate",
+      "oak_project": {
+        "base_slot": 36,
+        "owner": 1,
+        "tile": [
+          4,
+          38
+        ],
+        "project": 72,
+        "waiting": [],
+        "minerals": 9
+      },
+      "oak_support": {
+        "home_actors": [
+          {
+            "runtime_id": 29,
+            "owner": 1,
+            "x": 6,
+            "y": 38,
+            "prototype_id": 64,
+            "prototype_name": "Recon Speeder",
+            "damage": 0,
+            "order_code": 2,
+            "movement_spent": 0,
+            "work": 0,
+            "home_base_id": 36
+          },
+          {
+            "runtime_id": 40,
+            "owner": 1,
+            "x": 4,
+            "y": 38,
+            "prototype_id": 64,
+            "prototype_name": "Recon Speeder",
+            "damage": 0,
+            "order_code": 0,
+            "movement_spent": 0,
+            "work": 0,
+            "home_base_id": 36
+          },
+          {
+            "runtime_id": 148,
+            "owner": 1,
+            "x": 4,
+            "y": 38,
+            "prototype_id": 67,
+            "prototype_name": "Fusion Speeder Probe Team",
+            "damage": 0,
+            "order_code": 2,
+            "movement_spent": 0,
+            "work": 0,
+            "home_base_id": 36
+          },
+          {
+            "runtime_id": 1786,
+            "owner": 1,
+            "x": 4,
+            "y": 38,
+            "prototype_id": 72,
+            "prototype_name": "Shard Rover",
+            "damage": 0,
+            "order_code": 2,
+            "movement_spent": 0,
+            "work": 0,
+            "home_base_id": 36
+          }
+        ],
+        "mineral_fields": {
+          "minerals_stored": 9,
+          "mineral_intake": 2,
+          "mineral_intake_2": 3,
+          "mineral_surplus": 1
+        }
+      },
+      "first": {
+        "native_receipt_sha256": "a0606491284b49eddeb031c0ef87f6a2184f713c6d9a8b9956ce38d8d0b6b341",
+        "frame_sha256": "7950f2767fef3a151a4913cce024f2bf336f7e40df1029a3e005fcb8f3853d5b"
+      },
+      "second": {
+        "native_receipt_sha256": "a0606491284b49eddeb031c0ef87f6a2184f713c6d9a8b9956ce38d8d0b6b341",
+        "frame_sha256": "cb8b7d179ea32df6b85fef394dcb48681b9858d9aea1a91e43dca88e21ddf0ef"
+      }
+    },
+    {
+      "stage": "live-04",
+      "native_modal": 0,
+      "selection": {
+        "mode": 1,
+        "selected_native_slot": 40
+      },
+      "actor": {
+        "runtime_id": 40,
+        "owner": 1,
+        "x": 4,
+        "y": 38,
+        "prototype_id": 64,
+        "prototype_name": "Recon Speeder",
+        "damage": 0,
+        "order_code": 0,
+        "movement_spent": 0,
+        "work": 0,
+        "home_base_id": 36
+      },
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          0,
+          38
+        ],
+        "top_left_tile_xy": [
+          29,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "faction_credits": {
+        "player:1": 0,
+        "player:2": 199700,
+        "player:3": 24,
+        "player:4": 110,
+        "player:5": 14,
+        "player:6": 17,
+        "player:7": 17
+      },
+      "phase": "selected",
+      "screen": "map",
+      "oak_project": {
+        "base_slot": 36,
+        "owner": 1,
+        "tile": [
+          4,
+          38
+        ],
+        "project": 72,
+        "waiting": [],
+        "minerals": 9
+      },
+      "oak_support": {
+        "home_actors": [
+          {
+            "runtime_id": 29,
+            "owner": 1,
+            "x": 6,
+            "y": 38,
+            "prototype_id": 64,
+            "prototype_name": "Recon Speeder",
+            "damage": 0,
+            "order_code": 2,
+            "movement_spent": 0,
+            "work": 0,
+            "home_base_id": 36
+          },
+          {
+            "runtime_id": 40,
+            "owner": 1,
+            "x": 4,
+            "y": 38,
+            "prototype_id": 64,
+            "prototype_name": "Recon Speeder",
+            "damage": 0,
+            "order_code": 0,
+            "movement_spent": 0,
+            "work": 0,
+            "home_base_id": 36
+          },
+          {
+            "runtime_id": 148,
+            "owner": 1,
+            "x": 4,
+            "y": 38,
+            "prototype_id": 67,
+            "prototype_name": "Fusion Speeder Probe Team",
+            "damage": 0,
+            "order_code": 2,
+            "movement_spent": 0,
+            "work": 0,
+            "home_base_id": 36
+          },
+          {
+            "runtime_id": 1786,
+            "owner": 1,
+            "x": 4,
+            "y": 38,
+            "prototype_id": 72,
+            "prototype_name": "Shard Rover",
+            "damage": 0,
+            "order_code": 2,
+            "movement_spent": 0,
+            "work": 0,
+            "home_base_id": 36
+          }
+        ],
+        "mineral_fields": {
+          "minerals_stored": 9,
+          "mineral_intake": 2,
+          "mineral_intake_2": 3,
+          "mineral_surplus": 1
+        }
+      },
+      "first": {
+        "native_receipt_sha256": "7fcf65d7be24c0a960bb4ed5d306700105cb9289c5ca4b8e9b8644fdbc040328",
+        "frame_sha256": "ce416db6ad8ed36f278d1f599c6cefb84b67abc8467e33878a1bf9cbde94d6e0"
+      },
+      "second": {
+        "native_receipt_sha256": "7fcf65d7be24c0a960bb4ed5d306700105cb9289c5ca4b8e9b8644fdbc040328",
+        "frame_sha256": "ce416db6ad8ed36f278d1f599c6cefb84b67abc8467e33878a1bf9cbde94d6e0"
+      }
+    },
+    {
+      "stage": "live-05",
+      "native_modal": 0,
+      "selection": {
+        "mode": 1,
+        "selected_native_slot": 40
+      },
+      "actor": {
+        "runtime_id": 40,
+        "owner": 1,
+        "x": 4,
+        "y": 38,
+        "prototype_id": 64,
+        "prototype_name": "Recon Speeder",
+        "damage": 0,
+        "order_code": 0,
+        "movement_spent": 0,
+        "work": 0,
+        "home_base_id": 36
+      },
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          0,
+          38
+        ],
+        "top_left_tile_xy": [
+          29,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "faction_credits": {
+        "player:1": 0,
+        "player:2": 199700,
+        "player:3": 24,
+        "player:4": 110,
+        "player:5": 14,
+        "player:6": 17,
+        "player:7": 17
+      },
+      "phase": "root-menu",
+      "screen": "menu",
+      "oak_project": {
+        "base_slot": 36,
+        "owner": 1,
+        "tile": [
+          4,
+          38
+        ],
+        "project": 72,
+        "waiting": [],
+        "minerals": 9
+      },
+      "oak_support": {
+        "home_actors": [
+          {
+            "runtime_id": 29,
+            "owner": 1,
+            "x": 6,
+            "y": 38,
+            "prototype_id": 64,
+            "prototype_name": "Recon Speeder",
+            "damage": 0,
+            "order_code": 2,
+            "movement_spent": 0,
+            "work": 0,
+            "home_base_id": 36
+          },
+          {
+            "runtime_id": 40,
+            "owner": 1,
+            "x": 4,
+            "y": 38,
+            "prototype_id": 64,
+            "prototype_name": "Recon Speeder",
+            "damage": 0,
+            "order_code": 0,
+            "movement_spent": 0,
+            "work": 0,
+            "home_base_id": 36
+          },
+          {
+            "runtime_id": 148,
+            "owner": 1,
+            "x": 4,
+            "y": 38,
+            "prototype_id": 67,
+            "prototype_name": "Fusion Speeder Probe Team",
+            "damage": 0,
+            "order_code": 2,
+            "movement_spent": 0,
+            "work": 0,
+            "home_base_id": 36
+          },
+          {
+            "runtime_id": 1786,
+            "owner": 1,
+            "x": 4,
+            "y": 38,
+            "prototype_id": 72,
+            "prototype_name": "Shard Rover",
+            "damage": 0,
+            "order_code": 2,
+            "movement_spent": 0,
+            "work": 0,
+            "home_base_id": 36
+          }
+        ],
+        "mineral_fields": {
+          "minerals_stored": 9,
+          "mineral_intake": 2,
+          "mineral_intake_2": 3,
+          "mineral_surplus": 1
+        }
+      },
+      "first": {
+        "native_receipt_sha256": "916baf4627737c96e6fa96133c6603906f89d7e03b097458b370d2259868e5c9",
+        "frame_sha256": "89248df82fa2335422c25c9e3743915998636e30b044a74a90acd746ae84549b"
+      },
+      "second": {
+        "native_receipt_sha256": "916baf4627737c96e6fa96133c6603906f89d7e03b097458b370d2259868e5c9",
+        "frame_sha256": "aa30230852a88a539427d119777310f2fcea705ce7b11947a71701aa1717259f"
+      }
+    },
+    {
+      "stage": "live-06",
+      "native_modal": 1,
+      "selection": {
+        "mode": 1,
+        "selected_native_slot": 40
+      },
+      "actor": {
+        "runtime_id": 40,
+        "owner": 1,
+        "x": 4,
+        "y": 38,
+        "prototype_id": 64,
+        "prototype_name": "Recon Speeder",
+        "damage": 0,
+        "order_code": 0,
+        "movement_spent": 0,
+        "work": 0,
+        "home_base_id": 36
+      },
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          0,
+          38
+        ],
+        "top_left_tile_xy": [
+          29,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "faction_credits": {
+        "player:1": 0,
+        "player:2": 199700,
+        "player:3": 24,
+        "player:4": 110,
+        "player:5": 14,
+        "player:6": 17,
+        "player:7": 17
+      },
+      "phase": "action-menu",
+      "screen": "menu",
+      "oak_project": {
+        "base_slot": 36,
+        "owner": 1,
+        "tile": [
+          4,
+          38
+        ],
+        "project": 72,
+        "waiting": [],
+        "minerals": 9
+      },
+      "oak_support": {
+        "home_actors": [
+          {
+            "runtime_id": 29,
+            "owner": 1,
+            "x": 6,
+            "y": 38,
+            "prototype_id": 64,
+            "prototype_name": "Recon Speeder",
+            "damage": 0,
+            "order_code": 2,
+            "movement_spent": 0,
+            "work": 0,
+            "home_base_id": 36
+          },
+          {
+            "runtime_id": 40,
+            "owner": 1,
+            "x": 4,
+            "y": 38,
+            "prototype_id": 64,
+            "prototype_name": "Recon Speeder",
+            "damage": 0,
+            "order_code": 0,
+            "movement_spent": 0,
+            "work": 0,
+            "home_base_id": 36
+          },
+          {
+            "runtime_id": 148,
+            "owner": 1,
+            "x": 4,
+            "y": 38,
+            "prototype_id": 67,
+            "prototype_name": "Fusion Speeder Probe Team",
+            "damage": 0,
+            "order_code": 2,
+            "movement_spent": 0,
+            "work": 0,
+            "home_base_id": 36
+          },
+          {
+            "runtime_id": 1786,
+            "owner": 1,
+            "x": 4,
+            "y": 38,
+            "prototype_id": 72,
+            "prototype_name": "Shard Rover",
+            "damage": 0,
+            "order_code": 2,
+            "movement_spent": 0,
+            "work": 0,
+            "home_base_id": 36
+          }
+        ],
+        "mineral_fields": {
+          "minerals_stored": 9,
+          "mineral_intake": 2,
+          "mineral_intake_2": 3,
+          "mineral_surplus": 1
+        }
+      },
+      "first": {
+        "native_receipt_sha256": "d570cdf98b828982d4e958f9f86923ad1013a08ec4f7ab89387c8cb82fbf82e0",
+        "frame_sha256": "58d750856166205794e93dbcd5bb6d42d7e08008fd192b6c15d22c0e5a03e763"
+      },
+      "second": {
+        "native_receipt_sha256": "d570cdf98b828982d4e958f9f86923ad1013a08ec4f7ab89387c8cb82fbf82e0",
+        "frame_sha256": "f27a47881f7dbbaff4a83b9bd1507958e512e0ed3cb156ff785ad99a8d85e58a"
+      }
+    },
+    {
+      "stage": "live-07",
+      "native_modal": 1,
+      "selection": {
+        "mode": 1,
+        "selected_native_slot": 40
+      },
+      "actor": {
+        "runtime_id": 40,
+        "owner": 1,
+        "x": 4,
+        "y": 38,
+        "prototype_id": 64,
+        "prototype_name": "Recon Speeder",
+        "damage": 0,
+        "order_code": 0,
+        "movement_spent": 0,
+        "work": 0,
+        "home_base_id": 36
+      },
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          0,
+          38
+        ],
+        "top_left_tile_xy": [
+          29,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "faction_credits": {
+        "player:1": 0,
+        "player:2": 199700,
+        "player:3": 24,
+        "player:4": 110,
+        "player:5": 14,
+        "player:6": 17,
+        "player:7": 17
+      },
+      "phase": "shortfall",
+      "screen": "notice",
+      "oak_project": {
+        "base_slot": 36,
+        "owner": 1,
+        "tile": [
+          4,
+          38
+        ],
+        "project": 72,
+        "waiting": [],
+        "minerals": 9
+      },
+      "oak_support": {
+        "home_actors": [
+          {
+            "runtime_id": 29,
+            "owner": 1,
+            "x": 6,
+            "y": 38,
+            "prototype_id": 64,
+            "prototype_name": "Recon Speeder",
+            "damage": 0,
+            "order_code": 2,
+            "movement_spent": 0,
+            "work": 0,
+            "home_base_id": 36
+          },
+          {
+            "runtime_id": 40,
+            "owner": 1,
+            "x": 4,
+            "y": 38,
+            "prototype_id": 64,
+            "prototype_name": "Recon Speeder",
+            "damage": 0,
+            "order_code": 0,
+            "movement_spent": 0,
+            "work": 0,
+            "home_base_id": 36
+          },
+          {
+            "runtime_id": 148,
+            "owner": 1,
+            "x": 4,
+            "y": 38,
+            "prototype_id": 67,
+            "prototype_name": "Fusion Speeder Probe Team",
+            "damage": 0,
+            "order_code": 2,
+            "movement_spent": 0,
+            "work": 0,
+            "home_base_id": 36
+          },
+          {
+            "runtime_id": 1786,
+            "owner": 1,
+            "x": 4,
+            "y": 38,
+            "prototype_id": 72,
+            "prototype_name": "Shard Rover",
+            "damage": 0,
+            "order_code": 2,
+            "movement_spent": 0,
+            "work": 0,
+            "home_base_id": 36
+          }
+        ],
+        "mineral_fields": {
+          "minerals_stored": 9,
+          "mineral_intake": 2,
+          "mineral_intake_2": 3,
+          "mineral_surplus": 1
+        }
+      },
+      "first": {
+        "native_receipt_sha256": "ca97494f5119e718f81639bf8e71ae5e347ab1b52460632d7e683b480d3fda2c",
+        "frame_sha256": "895f74fc8570d3d8f4ab380f71eca0699143f279b2ff487b3995a5f88c3ce343"
+      },
+      "second": {
+        "native_receipt_sha256": "ca97494f5119e718f81639bf8e71ae5e347ab1b52460632d7e683b480d3fda2c",
+        "frame_sha256": "895f74fc8570d3d8f4ab380f71eca0699143f279b2ff487b3995a5f88c3ce343"
+      }
+    },
+    {
+      "stage": "live-08",
+      "native_modal": 0,
+      "selection": {
+        "mode": 1,
+        "selected_native_slot": 40
+      },
+      "actor": {
+        "runtime_id": 40,
+        "owner": 1,
+        "x": 4,
+        "y": 38,
+        "prototype_id": 64,
+        "prototype_name": "Recon Speeder",
+        "damage": 0,
+        "order_code": 0,
+        "movement_spent": 0,
+        "work": 0,
+        "home_base_id": 36
+      },
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          0,
+          38
+        ],
+        "top_left_tile_xy": [
+          29,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "faction_credits": {
+        "player:1": 0,
+        "player:2": 199700,
+        "player:3": 24,
+        "player:4": 110,
+        "player:5": 14,
+        "player:6": 17,
+        "player:7": 17
+      },
+      "phase": "return-map",
+      "screen": "map",
+      "oak_project": {
+        "base_slot": 36,
+        "owner": 1,
+        "tile": [
+          4,
+          38
+        ],
+        "project": 72,
+        "waiting": [],
+        "minerals": 9
+      },
+      "oak_support": {
+        "home_actors": [
+          {
+            "runtime_id": 29,
+            "owner": 1,
+            "x": 6,
+            "y": 38,
+            "prototype_id": 64,
+            "prototype_name": "Recon Speeder",
+            "damage": 0,
+            "order_code": 2,
+            "movement_spent": 0,
+            "work": 0,
+            "home_base_id": 36
+          },
+          {
+            "runtime_id": 40,
+            "owner": 1,
+            "x": 4,
+            "y": 38,
+            "prototype_id": 64,
+            "prototype_name": "Recon Speeder",
+            "damage": 0,
+            "order_code": 0,
+            "movement_spent": 0,
+            "work": 0,
+            "home_base_id": 36
+          },
+          {
+            "runtime_id": 148,
+            "owner": 1,
+            "x": 4,
+            "y": 38,
+            "prototype_id": 67,
+            "prototype_name": "Fusion Speeder Probe Team",
+            "damage": 0,
+            "order_code": 2,
+            "movement_spent": 0,
+            "work": 0,
+            "home_base_id": 36
+          },
+          {
+            "runtime_id": 1786,
+            "owner": 1,
+            "x": 4,
+            "y": 38,
+            "prototype_id": 72,
+            "prototype_name": "Shard Rover",
+            "damage": 0,
+            "order_code": 2,
+            "movement_spent": 0,
+            "work": 0,
+            "home_base_id": 36
+          }
+        ],
+        "mineral_fields": {
+          "minerals_stored": 9,
+          "mineral_intake": 2,
+          "mineral_intake_2": 3,
+          "mineral_surplus": 1
+        }
+      },
+      "first": {
+        "native_receipt_sha256": "ad91259590653f4e9404f9f31645940b9cf9741153fc59a7afd36d04290e3b1c",
+        "frame_sha256": "2de4dd2cdc2d48c8d9bd205e6c28e42b82fc418f449652dd00b805c128a5717f"
+      },
+      "second": {
+        "native_receipt_sha256": "ad91259590653f4e9404f9f31645940b9cf9741153fc59a7afd36d04290e3b1c",
+        "frame_sha256": "f046ebfea1f32011c55e8a5f89e540c6eb7b803c264bdf09134a8321df7f3511"
+      }
+    }
+  ],
+  "actual_inputs": [
+    {
+      "stage": "live-00",
+      "phase": "load-map",
+      "screen": "map",
+      "frame_sha256": "76c0c5a954d2101b749cd148df528f84def77746a39fe7e743644c31c9fd8ba3",
+      "action": "right-click",
+      "element": "oak-map-anchor",
+      "label": "Oak map",
+      "bounds": [
+        710,
+        301,
+        731,
+        324
+      ],
+      "point": [
+        720,
+        312
+      ]
+    },
+    {
+      "stage": "live-01",
+      "phase": "oak-context",
+      "screen": "context",
+      "frame_sha256": "6596ef8ba92ecd5f19a5e5f059e0e8b3ae48ee2b9f063755ed05443ff3493bb9",
+      "action": "click",
+      "element": "activate-units-here",
+      "label": "Activate Units Here",
+      "bounds": [
+        721,
+        333,
+        974,
+        353
+      ],
+      "point": [
+        810,
+        343
+      ]
+    },
+    {
+      "stage": "live-02",
+      "phase": "activate-default",
+      "screen": "activate",
+      "frame_sha256": "f13d97092990412a6734200ad7d7af7817c470146167349f38c71a8f1395699d",
+      "action": "click",
+      "element": "recon-icon-pixels",
+      "label": "Select Recon Speeder",
+      "bounds": [
+        230,
+        380,
+        249,
+        388
+      ],
+      "point": [
+        237,
+        383
+      ]
+    },
+    {
+      "stage": "live-03",
+      "phase": "activate-focused",
+      "screen": "activate",
+      "frame_sha256": "7950f2767fef3a151a4913cce024f2bf336f7e40df1029a3e005fcb8f3853d5b",
+      "action": "click",
+      "element": "activate-ok",
+      "label": "Activate Recon Speeder",
+      "bounds": [
+        211,
+        459,
+        508,
+        479
+      ],
+      "point": [
+        360,
+        469
+      ]
+    },
+    {
+      "stage": "live-04",
+      "phase": "selected",
+      "screen": "map",
+      "frame_sha256": "ce416db6ad8ed36f278d1f599c6cefb84b67abc8467e33878a1bf9cbde94d6e0",
+      "action": "click",
+      "element": "menu",
+      "label": "Menu",
+      "bounds": [
+        44,
+        533,
+        84,
+        543
+      ],
+      "point": [
+        60,
+        539
+      ]
+    },
+    {
+      "stage": "live-05",
+      "phase": "root-menu",
+      "screen": "menu",
+      "frame_sha256": "89248df82fa2335422c25c9e3743915998636e30b044a74a90acd746ae84549b",
+      "action": "click",
+      "element": "action-header",
+      "label": "Action",
+      "bounds": [
+        5,
+        421,
+        133,
+        438
+      ],
+      "point": [
+        25,
+        430
+      ]
+    },
+    {
+      "stage": "live-06",
+      "phase": "action-menu",
+      "screen": "menu",
+      "frame_sha256": "58d750856166205794e93dbcd5bb6d42d7e08008fd192b6c15d22c0e5a03e763",
+      "action": "click",
+      "element": "upgrade-command",
+      "label": "Upgrade Unit",
+      "bounds": [
+        140,
+        301,
+        418,
+        321
+      ],
+      "point": [
+        270,
+        311
+      ]
+    },
+    {
+      "stage": "live-07",
+      "phase": "shortfall",
+      "screen": "notice",
+      "frame_sha256": "895f74fc8570d3d8f4ab380f71eca0699143f279b2ff487b3995a5f88c3ce343",
+      "action": "click",
+      "element": "notice-ok",
+      "label": "Dismiss upgrade notice",
+      "bounds": [
+        182,
+        422,
+        840,
+        442
+      ],
+      "point": [
+        512,
+        432
+      ]
+    }
+  ],
+  "upgrade": {
+    "source_actor": {
+      "runtime_id": 40,
+      "owner": 1,
+      "x": 4,
+      "y": 38,
+      "prototype_id": 64,
+      "prototype_name": "Recon Speeder",
+      "damage": 0,
+      "order_code": 0,
+      "movement_spent": 0,
+      "work": 0,
+      "home_base_id": 36
+    },
+    "source_design": {
+      "slot": 64,
+      "name": "Recon Speeder",
+      "chassis": 1,
+      "weapon": 1,
+      "armor": 1,
+      "reactor": 2,
+      "capacity": 0,
+      "cost": 3,
+      "abilities": 0,
+      "obsolete": 0,
+      "flags": 133,
+      "prototyped": true
+    },
+    "quoted_source_stats": "2-2-2*2",
+    "quoted_destination_name": "Shard Rover",
+    "quoted_destination_stats": "13-8-2*2",
+    "same_name_gaian_registry_record": {
+      "slot": 72,
+      "name": "Shard Rover",
+      "chassis": 1,
+      "weapon": 8,
+      "armor": 6,
+      "reactor": 2,
+      "capacity": 0,
+      "cost": 18,
+      "abilities": 0,
+      "obsolete": 0,
+      "flags": 5,
+      "prototyped": true
+    },
+    "price_energy": 350,
+    "available_energy": 0,
+    "result": "original-shortfall-acknowledged",
+    "observed_intermediate_target_chooser": false,
+    "observed_confirmation_choice": false,
+    "final_original_world_equals_pre_request": true
+  },
+  "activation": {
+    "first_observed_hold_clear": "activate-focused",
+    "first_observed_map_selection": "selected",
+    "order_sequence": [
+      2,
+      0,
+      0
+    ]
+  },
+  "world_comparison": {
+    "equal_native_checkpoint_count": 10,
+    "same_fields_across_full_activation_route": [
+      "all_faction_diplomacy",
+      "queues",
+      "prototype_registry",
+      "world_tiles",
+      "entity_locations"
+    ],
+    "changed_world_fields_from_activation": [
+      "native",
+      "active_selection"
+    ],
+    "original_actor_changes": [
+      {
+        "before": {
+          "runtime_id": 40,
+          "owner": 1,
+          "x": 4,
+          "y": 38,
+          "prototype_id": 64,
+          "prototype_name": "Recon Speeder",
+          "damage": 0,
+          "order_code": 2,
+          "movement_spent": 0,
+          "work": 0,
+          "home_base_id": 36
+        },
+        "after": {
+          "runtime_id": 40,
+          "owner": 1,
+          "x": 4,
+          "y": 38,
+          "prototype_id": 64,
+          "prototype_name": "Recon Speeder",
+          "damage": 0,
+          "order_code": 0,
+          "movement_spent": 0,
+          "work": 0,
+          "home_base_id": 36
+        }
+      }
+    ]
+  },
+  "parents": {
+    "input_original_save_read_only": true,
+    "original_turn_advance_actions": 0,
+    "original_save_actions": 0
+  }
+}
