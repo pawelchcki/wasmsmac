@@ -884,6 +884,11 @@ def locations(directory, kinds=('rectangle',)):
                               and contract == 'game.state_trace.v1' else None)
             for index, observation in enumerate(data['observations']):
                 output = observation.get('output')
+                case_viewport = None
+                if compound_former:
+                    case_viewport = output['locations']['size']
+                elif contract in (MILITARY_TERRAFORMING_CONTRACT, ECHELON_MIRROR_CONTRACT):
+                    case_viewport = output['trace'][-1]['viewport_size']
                 if 'rectangle' in kinds and contract == QUANTUM_DRAFT_CANCEL_CONTRACT:
                     yield from quantum_draft_title_locations(directory, observation['id'], reference)
                 if 'point' in kinds and contract in CLASSIC_PAIRED_UI_CONTRACTS:
@@ -994,7 +999,6 @@ def locations(directory, kinds=('rectangle',)):
                         if compound_former:
                             row, = (i for i, item in enumerate(before['locations']['elements']) if item['bounds'] == bounds)
                             target = ('locations', 'elements', row, 'bounds')
-                            entry.setdefault('viewport_size', output['locations']['size'])
                         elif action['control'] == 'ok':
                             target = ('panel', 'buttons', 'OK', 'painted_bounds')
                         else:
@@ -1032,6 +1036,8 @@ def locations(directory, kinds=('rectangle',)):
                     if space == VIEWPORT_SPACE:
                         if presentation_frame:
                             entry.setdefault('viewport_size', list(presentation_viewport))
+                        elif case_viewport:
+                            entry.setdefault('viewport_size', case_viewport)
                         elif fixed_viewport:
                             entry.setdefault('viewport_size', [1024, 768])
                     if (kind == 'point' and space == VIEWPORT_SPACE and len(path) >= 2

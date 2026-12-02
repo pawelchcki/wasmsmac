@@ -126,6 +126,8 @@ class OriginalCompoundFormerTests(unittest.TestCase):
             path.symlink_to(OBSERVATION.resolve())
             indexed = list(locations(Path(scratch), ('point', 'rectangle')))
         rows = {row['pointer']: row for row in indexed}
+        self.assertEqual({tuple(row['viewport_size']) for row in indexed if row['space'] == VIEWPORT_SPACE},
+                         {tuple(VIEWPORT)})
         clicks = [row for row in indexed if row['pointer'].endswith('/action/input_viewport_point')]
         self.assertEqual(len(clicks), 12)
         for click, (phase, control, xy, bounds) in zip(clicks, expected, strict=True):

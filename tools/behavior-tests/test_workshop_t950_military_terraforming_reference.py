@@ -105,6 +105,8 @@ class WorkshopMilitaryTerraformingReferenceTests(unittest.TestCase):
             with self.subTest(case=case['id']):
                 trace = self.outputs[case['id']]['trace']
                 found = [entry for entry in indexed if entry['case'] == case['id']]
+                self.assertEqual({tuple(row['viewport_size']) for row in found if row['space'] == VIEWPORT_SPACE},
+                                 {(1024, 768)})
                 clicks = [entry for entry in found if entry['pointer'].endswith('/input/click_viewport_point')
                           and '/trace/' in entry['pointer']]
                 expected = [(point['id'], point['input']['control'], point['input']['click_viewport_point'])
