@@ -108,3 +108,24 @@ class ClassicRivalColonyDominanceReplayTests(unittest.TestCase):
                               ('dominance-who', [308, 590, 376, 601])]:
             self.assertTrue(any(row['space'] == VIEWPORT_SPACE and row['checkpoint'] == stage and
                                 row['bounds'] == bounds for row in records), (stage, bounds))
+
+    def test_original_input_and_faction_links_resolve(self):
+        rows = [r for r in campaign_locations(ROOT, ('point', 'rectangle')) if r['case'] == self.case]
+        locations = {(r['checkpoint'], r['pointer']): r for r in rows}
+        clicks = [r for r in rows if 'control_pointer' in r]
+        self.assertEqual(len(clicks), 18)
+        self.assertEqual(sum(r.get('input_kind') == 'move' for r in clicks), 5)
+        for click in clicks:
+            left, top, right, bottom = locations[click['checkpoint'], click['control_pointer']]['bounds']
+            x, y = click['point']
+            self.assertTrue(left <= x < right and top <= y < bottom)
+        reports = [r for r in rows if 'related_native_faction' in r]
+        for stage, expected in (('dominance-chart', {1, 3, 4, 6}), ('dominance-graph', {1, 3, 4, 6}),
+                                ('dominance-who', {4, 6})):
+            self.assertEqual({r['observed_faction_slot'] for r in reports if r['checkpoint'] == stage}, expected)
+        settled, = self.record['settled_turns']
+        receipt = settled['provenance']['native_world_sha256']
+        for row in reports:
+            link = row['related_native_faction']
+            self.assertEqual(link['source_receipt_sha256'], receipt)
+            self.assertEqual(link['pointer'], f"/settled_turns/0/all_factions/{row['observed_faction_slot'] - 1}")

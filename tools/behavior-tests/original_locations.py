@@ -1104,6 +1104,10 @@ def campaign_geometry(elements, path, checkpoint, viewport, metadata, kinds):
             reading = at_path(elements, field[:2])
             entry.update({key: reading[key] for key in ('painted_value', 'painted_years', 'painted_year',
                                                        'painted_percent', 'discipline') if key in reading})
+        if kind == 'rectangle' and len(field) >= 3 and field[0] in ('slots', 'measured_series', 'rows'):
+            if elements.get('view') in ('faction-dominance-chart', 'faction-dominance-graph', 'faction-who-is-who'):
+                if 'native_faction_slot' in (reported := at_path(elements, field[:2])):
+                    entry['observed_faction_slot'] = reported['native_faction_slot']
         if kind == 'rectangle' and field[:1] == ('visible_contacts',):
             contact = at_path(elements, field[:2])
             if 'native_faction_slot' in contact:
@@ -1901,6 +1905,16 @@ def campaign_locations(directory, kinds=('rectangle',)):
             elif classic_colony:
                 frame['viewport_sha256'] = measured['frame_sha256']
             for entry in campaign_geometry(elements, path, checkpoint, viewport, frame, kinds):
+                if (faction := entry.get('observed_faction_slot')) is not None:
+                    settled, = data['settled_turns']
+                    receipt = settled['provenance']['native_world_sha256']
+                    if receipt != measured['native_world_sha256']:
+                        raise ValueError('Original faction report differs from its settled roster')
+                    position, = (i for i, owner in enumerate(settled['all_factions']) if owner['slot'] == faction)
+                    entry['related_native_faction'] = {
+                        'source': frame['source'], 'source_receipt_sha256': receipt,
+                        'pointer': json_pointer(('settled_turns', 0, 'all_factions', position)),
+                    }
                 if (slot := entry.get('observed_contact_faction_slot')) is not None and (
                         readback := data.get('pre_advance_commlink')):
                     if any(check['frame_sha256'] == frame.get('viewport_sha256')
