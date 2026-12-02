@@ -1,0 +1,3427 @@
+{
+  "version": 1,
+  "case": "citizen-gaian-my3371",
+  "campaign_sha256": "762794f6ae0b062714687d8721dda08e42f9b892149b56d610b59397427fef00",
+  "original_notice_phases": [
+    {
+      "notice_index": 1,
+      "phase_index": 0,
+      "stage": "recovery:MY3362:civil-disorder",
+      "phase": "offer",
+      "actual_input_index": 472,
+      "actual_frame_sha256": "23b6ce6e563cf3cd89c0841973ae1fe43cbfcb9e0867d85c72ccccc6a831c64a",
+      "activated_control": "proceed",
+      "paint": [
+        {
+          "id": "notice",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "role": "dialog",
+          "measurement": "painted-outline",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-title",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "role": "image",
+          "measurement": "painted-frame",
+          "label": "Notice image"
+        },
+        {
+          "id": "riot-line",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS"
+        },
+        {
+          "id": "riot-continuation",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "SUSPENDED."
+        },
+        {
+          "id": "zoom",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": true,
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "zoom-label",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "proceed",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": false,
+          "label": "PROCEED"
+        },
+        {
+          "id": "proceed-label",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PROCEED"
+        },
+        {
+          "id": "no-popup",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "no-popup-label",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "ok",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "OK"
+        },
+        {
+          "id": "ok-label",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "OK"
+        }
+      ]
+    },
+    {
+      "notice_index": 1,
+      "phase_index": 1,
+      "stage": "recovery:MY3362:civil-disorder",
+      "phase": "proceed-focused",
+      "actual_input_index": 473,
+      "actual_frame_sha256": "d3038f833036dbd37476c3f85e599fd43d31ebc81b18ba2ff59f0e42755a8bba",
+      "activated_control": "ok",
+      "paint": [
+        {
+          "id": "notice",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "role": "dialog",
+          "measurement": "painted-outline",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-title",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "role": "image",
+          "measurement": "painted-frame",
+          "label": "Notice image"
+        },
+        {
+          "id": "riot-line",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS"
+        },
+        {
+          "id": "riot-continuation",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "SUSPENDED."
+        },
+        {
+          "id": "zoom",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": false,
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "zoom-label",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "proceed",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": true,
+          "label": "PROCEED"
+        },
+        {
+          "id": "proceed-label",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PROCEED"
+        },
+        {
+          "id": "no-popup",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "no-popup-label",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "ok",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "OK"
+        },
+        {
+          "id": "ok-label",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "OK"
+        }
+      ]
+    },
+    {
+      "notice_index": 3,
+      "phase_index": 0,
+      "stage": "recovery:MY3363:civil-disorder",
+      "phase": "offer",
+      "actual_input_index": 479,
+      "actual_frame_sha256": "bb65ef0169e999812a1cfcd3be8b9a46886c29d5fa6d686cf837a130414dba37",
+      "activated_control": "proceed",
+      "paint": [
+        {
+          "id": "notice",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "role": "dialog",
+          "measurement": "painted-outline",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-title",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "role": "image",
+          "measurement": "painted-frame",
+          "label": "Notice image"
+        },
+        {
+          "id": "riot-line",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS"
+        },
+        {
+          "id": "riot-continuation",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "SUSPENDED."
+        },
+        {
+          "id": "zoom",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": true,
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "zoom-label",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "proceed",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": false,
+          "label": "PROCEED"
+        },
+        {
+          "id": "proceed-label",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PROCEED"
+        },
+        {
+          "id": "no-popup",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "no-popup-label",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "ok",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "OK"
+        },
+        {
+          "id": "ok-label",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "OK"
+        }
+      ]
+    },
+    {
+      "notice_index": 3,
+      "phase_index": 1,
+      "stage": "recovery:MY3363:civil-disorder",
+      "phase": "proceed-focused",
+      "actual_input_index": 480,
+      "actual_frame_sha256": "3032a9425ce80f6583d17dd3d7058d414ef1a21d45a4a3baf5cb4027a27aede3",
+      "activated_control": "ok",
+      "paint": [
+        {
+          "id": "notice",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "role": "dialog",
+          "measurement": "painted-outline",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-title",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "role": "image",
+          "measurement": "painted-frame",
+          "label": "Notice image"
+        },
+        {
+          "id": "riot-line",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS"
+        },
+        {
+          "id": "riot-continuation",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "SUSPENDED."
+        },
+        {
+          "id": "zoom",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": false,
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "zoom-label",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "proceed",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": true,
+          "label": "PROCEED"
+        },
+        {
+          "id": "proceed-label",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PROCEED"
+        },
+        {
+          "id": "no-popup",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "no-popup-label",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "ok",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "OK"
+        },
+        {
+          "id": "ok-label",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "OK"
+        }
+      ]
+    },
+    {
+      "notice_index": 5,
+      "phase_index": 0,
+      "stage": "recovery:MY3364:civil-disorder",
+      "phase": "offer",
+      "actual_input_index": 486,
+      "actual_frame_sha256": "e5deda6afe175897b37a7266c0d121c68c292614deca5dd642ec419a408dfa3a",
+      "activated_control": "proceed",
+      "paint": [
+        {
+          "id": "notice",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "role": "dialog",
+          "measurement": "painted-outline",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-title",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "role": "image",
+          "measurement": "painted-frame",
+          "label": "Notice image"
+        },
+        {
+          "id": "riot-line",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS"
+        },
+        {
+          "id": "riot-continuation",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "SUSPENDED."
+        },
+        {
+          "id": "zoom",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": true,
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "zoom-label",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "proceed",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": false,
+          "label": "PROCEED"
+        },
+        {
+          "id": "proceed-label",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PROCEED"
+        },
+        {
+          "id": "no-popup",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "no-popup-label",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "ok",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "OK"
+        },
+        {
+          "id": "ok-label",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "OK"
+        }
+      ]
+    },
+    {
+      "notice_index": 5,
+      "phase_index": 1,
+      "stage": "recovery:MY3364:civil-disorder",
+      "phase": "proceed-focused",
+      "actual_input_index": 487,
+      "actual_frame_sha256": "7de009052dd0e040a2ec8b99a4e7302a30046f3f6dd90d377ba9edcd25dfdbcc",
+      "activated_control": "ok",
+      "paint": [
+        {
+          "id": "notice",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "role": "dialog",
+          "measurement": "painted-outline",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-title",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "role": "image",
+          "measurement": "painted-frame",
+          "label": "Notice image"
+        },
+        {
+          "id": "riot-line",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS"
+        },
+        {
+          "id": "riot-continuation",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "SUSPENDED."
+        },
+        {
+          "id": "zoom",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": false,
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "zoom-label",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "proceed",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": true,
+          "label": "PROCEED"
+        },
+        {
+          "id": "proceed-label",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PROCEED"
+        },
+        {
+          "id": "no-popup",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "no-popup-label",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "ok",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "OK"
+        },
+        {
+          "id": "ok-label",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "OK"
+        }
+      ]
+    },
+    {
+      "notice_index": 7,
+      "phase_index": 0,
+      "stage": "recovery:MY3365:civil-disorder",
+      "phase": "offer",
+      "actual_input_index": 493,
+      "actual_frame_sha256": "8b3ec2e7d3ce58da1d6f08a78559ffd936d38bb0fd4e54207f6a26409ac15189",
+      "activated_control": "proceed",
+      "paint": [
+        {
+          "id": "notice",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "role": "dialog",
+          "measurement": "painted-outline",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-title",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "role": "image",
+          "measurement": "painted-frame",
+          "label": "Notice image"
+        },
+        {
+          "id": "riot-line",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS"
+        },
+        {
+          "id": "riot-continuation",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "SUSPENDED."
+        },
+        {
+          "id": "zoom",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": true,
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "zoom-label",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "proceed",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": false,
+          "label": "PROCEED"
+        },
+        {
+          "id": "proceed-label",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PROCEED"
+        },
+        {
+          "id": "no-popup",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "no-popup-label",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "ok",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "OK"
+        },
+        {
+          "id": "ok-label",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "OK"
+        }
+      ]
+    },
+    {
+      "notice_index": 7,
+      "phase_index": 1,
+      "stage": "recovery:MY3365:civil-disorder",
+      "phase": "proceed-focused",
+      "actual_input_index": 494,
+      "actual_frame_sha256": "bf92d95ca65ba26a6170d7f788dec0a735eb80a1e6e96a774a11095bdcd1f678",
+      "activated_control": "ok",
+      "paint": [
+        {
+          "id": "notice",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "role": "dialog",
+          "measurement": "painted-outline",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-title",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "role": "image",
+          "measurement": "painted-frame",
+          "label": "Notice image"
+        },
+        {
+          "id": "riot-line",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS"
+        },
+        {
+          "id": "riot-continuation",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "SUSPENDED."
+        },
+        {
+          "id": "zoom",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": false,
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "zoom-label",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "proceed",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": true,
+          "label": "PROCEED"
+        },
+        {
+          "id": "proceed-label",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PROCEED"
+        },
+        {
+          "id": "no-popup",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "no-popup-label",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "ok",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "OK"
+        },
+        {
+          "id": "ok-label",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "OK"
+        }
+      ]
+    },
+    {
+      "notice_index": 9,
+      "phase_index": 0,
+      "stage": "recovery:MY3366:civil-disorder",
+      "phase": "offer",
+      "actual_input_index": 500,
+      "actual_frame_sha256": "214a61abffbdc1a3592f98aec09d58defb1eefc25ee4bdd2ff26688b092919cd",
+      "activated_control": "proceed",
+      "paint": [
+        {
+          "id": "notice",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "role": "dialog",
+          "measurement": "painted-outline",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-title",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "role": "image",
+          "measurement": "painted-frame",
+          "label": "Notice image"
+        },
+        {
+          "id": "riot-line",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS"
+        },
+        {
+          "id": "riot-continuation",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "SUSPENDED."
+        },
+        {
+          "id": "zoom",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": true,
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "zoom-label",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "proceed",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": false,
+          "label": "PROCEED"
+        },
+        {
+          "id": "proceed-label",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PROCEED"
+        },
+        {
+          "id": "no-popup",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "no-popup-label",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "ok",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "OK"
+        },
+        {
+          "id": "ok-label",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "OK"
+        }
+      ]
+    },
+    {
+      "notice_index": 9,
+      "phase_index": 1,
+      "stage": "recovery:MY3366:civil-disorder",
+      "phase": "proceed-focused",
+      "actual_input_index": 501,
+      "actual_frame_sha256": "853f6a6646b52e583a4c337121d5f7728f815f656ada542d5df7b967f97da576",
+      "activated_control": "ok",
+      "paint": [
+        {
+          "id": "notice",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "role": "dialog",
+          "measurement": "painted-outline",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-title",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "role": "image",
+          "measurement": "painted-frame",
+          "label": "Notice image"
+        },
+        {
+          "id": "riot-line",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS"
+        },
+        {
+          "id": "riot-continuation",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "SUSPENDED."
+        },
+        {
+          "id": "zoom",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": false,
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "zoom-label",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "proceed",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": true,
+          "label": "PROCEED"
+        },
+        {
+          "id": "proceed-label",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PROCEED"
+        },
+        {
+          "id": "no-popup",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "no-popup-label",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "ok",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "OK"
+        },
+        {
+          "id": "ok-label",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "OK"
+        }
+      ]
+    },
+    {
+      "notice_index": 11,
+      "phase_index": 0,
+      "stage": "recovery:MY3367:civil-disorder",
+      "phase": "offer",
+      "actual_input_index": 507,
+      "actual_frame_sha256": "80272da2d7133b1be97654b0358935c063c36ddfd92a54f62cb9542de4cd3662",
+      "activated_control": "proceed",
+      "paint": [
+        {
+          "id": "notice",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "role": "dialog",
+          "measurement": "painted-outline",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-title",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "role": "image",
+          "measurement": "painted-frame",
+          "label": "Notice image"
+        },
+        {
+          "id": "riot-line",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS"
+        },
+        {
+          "id": "riot-continuation",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "SUSPENDED."
+        },
+        {
+          "id": "zoom",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": true,
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "zoom-label",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "proceed",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": false,
+          "label": "PROCEED"
+        },
+        {
+          "id": "proceed-label",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PROCEED"
+        },
+        {
+          "id": "no-popup",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "no-popup-label",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "ok",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "OK"
+        },
+        {
+          "id": "ok-label",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "OK"
+        }
+      ]
+    },
+    {
+      "notice_index": 11,
+      "phase_index": 1,
+      "stage": "recovery:MY3367:civil-disorder",
+      "phase": "proceed-focused",
+      "actual_input_index": 508,
+      "actual_frame_sha256": "0f3f8c306a885fac4b8ab57646ffd619c6b5169e262928e89ad1fdea7e76c7a3",
+      "activated_control": "ok",
+      "paint": [
+        {
+          "id": "notice",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "role": "dialog",
+          "measurement": "painted-outline",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-title",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "role": "image",
+          "measurement": "painted-frame",
+          "label": "Notice image"
+        },
+        {
+          "id": "riot-line",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS"
+        },
+        {
+          "id": "riot-continuation",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "SUSPENDED."
+        },
+        {
+          "id": "zoom",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": false,
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "zoom-label",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "proceed",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": true,
+          "label": "PROCEED"
+        },
+        {
+          "id": "proceed-label",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PROCEED"
+        },
+        {
+          "id": "no-popup",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "no-popup-label",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "ok",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "OK"
+        },
+        {
+          "id": "ok-label",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "OK"
+        }
+      ]
+    },
+    {
+      "notice_index": 13,
+      "phase_index": 0,
+      "stage": "recovery:MY3368:civil-disorder",
+      "phase": "offer",
+      "actual_input_index": 514,
+      "actual_frame_sha256": "e5be5f7ed424a17f14864a56632a111ede4aec9f5dedacc19bffd37cc68a728f",
+      "activated_control": "proceed",
+      "paint": [
+        {
+          "id": "notice",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "role": "dialog",
+          "measurement": "painted-outline",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-title",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "role": "image",
+          "measurement": "painted-frame",
+          "label": "Notice image"
+        },
+        {
+          "id": "riot-line",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS"
+        },
+        {
+          "id": "riot-continuation",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "SUSPENDED."
+        },
+        {
+          "id": "zoom",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": true,
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "zoom-label",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "proceed",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": false,
+          "label": "PROCEED"
+        },
+        {
+          "id": "proceed-label",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PROCEED"
+        },
+        {
+          "id": "no-popup",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "no-popup-label",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "ok",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "OK"
+        },
+        {
+          "id": "ok-label",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "OK"
+        }
+      ]
+    },
+    {
+      "notice_index": 13,
+      "phase_index": 1,
+      "stage": "recovery:MY3368:civil-disorder",
+      "phase": "proceed-focused",
+      "actual_input_index": 515,
+      "actual_frame_sha256": "5a54aa95b0178971bd4969b907690a8ce8d60c4d63c00a745a8166c1f9b1988f",
+      "activated_control": "ok",
+      "paint": [
+        {
+          "id": "notice",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "role": "dialog",
+          "measurement": "painted-outline",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-title",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "role": "image",
+          "measurement": "painted-frame",
+          "label": "Notice image"
+        },
+        {
+          "id": "riot-line",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS"
+        },
+        {
+          "id": "riot-continuation",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "SUSPENDED."
+        },
+        {
+          "id": "zoom",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": false,
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "zoom-label",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "proceed",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": true,
+          "label": "PROCEED"
+        },
+        {
+          "id": "proceed-label",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PROCEED"
+        },
+        {
+          "id": "no-popup",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "no-popup-label",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "ok",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "OK"
+        },
+        {
+          "id": "ok-label",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "OK"
+        }
+      ]
+    },
+    {
+      "notice_index": 15,
+      "phase_index": 0,
+      "stage": "recovery:MY3369:civil-disorder",
+      "phase": "offer",
+      "actual_input_index": 521,
+      "actual_frame_sha256": "fba181fcf3c8de12b39f205f7a3a9599fd645c401178503b54d23564322ca8f4",
+      "activated_control": "proceed",
+      "paint": [
+        {
+          "id": "notice",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "role": "dialog",
+          "measurement": "painted-outline",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-title",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "role": "image",
+          "measurement": "painted-frame",
+          "label": "Notice image"
+        },
+        {
+          "id": "riot-line",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS"
+        },
+        {
+          "id": "riot-continuation",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "SUSPENDED."
+        },
+        {
+          "id": "zoom",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": true,
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "zoom-label",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "proceed",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": false,
+          "label": "PROCEED"
+        },
+        {
+          "id": "proceed-label",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PROCEED"
+        },
+        {
+          "id": "no-popup",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "no-popup-label",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "ok",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "OK"
+        },
+        {
+          "id": "ok-label",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "OK"
+        }
+      ]
+    },
+    {
+      "notice_index": 15,
+      "phase_index": 1,
+      "stage": "recovery:MY3369:civil-disorder",
+      "phase": "proceed-focused",
+      "actual_input_index": 522,
+      "actual_frame_sha256": "b485c21cfd6bffa9a897dae972f2a37cda219b03877857348ddeb0372bee0eac",
+      "activated_control": "ok",
+      "paint": [
+        {
+          "id": "notice",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "role": "dialog",
+          "measurement": "painted-outline",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-title",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "role": "image",
+          "measurement": "painted-frame",
+          "label": "Notice image"
+        },
+        {
+          "id": "riot-line",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS"
+        },
+        {
+          "id": "riot-continuation",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "SUSPENDED."
+        },
+        {
+          "id": "zoom",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": false,
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "zoom-label",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "proceed",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": true,
+          "label": "PROCEED"
+        },
+        {
+          "id": "proceed-label",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PROCEED"
+        },
+        {
+          "id": "no-popup",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "no-popup-label",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "ok",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "OK"
+        },
+        {
+          "id": "ok-label",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "OK"
+        }
+      ]
+    },
+    {
+      "notice_index": 17,
+      "phase_index": 0,
+      "stage": "recovery:MY3370:civil-disorder",
+      "phase": "offer",
+      "actual_input_index": 528,
+      "actual_frame_sha256": "0f7cddc6515f23c36c3b780c21108d457b5b00f984a1b41fce3faf01c78748f0",
+      "activated_control": "proceed",
+      "paint": [
+        {
+          "id": "notice",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "role": "dialog",
+          "measurement": "painted-outline",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-title",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "role": "image",
+          "measurement": "painted-frame",
+          "label": "Notice image"
+        },
+        {
+          "id": "riot-line",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS"
+        },
+        {
+          "id": "riot-continuation",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "SUSPENDED."
+        },
+        {
+          "id": "zoom",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": true,
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "zoom-label",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "proceed",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": false,
+          "label": "PROCEED"
+        },
+        {
+          "id": "proceed-label",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PROCEED"
+        },
+        {
+          "id": "no-popup",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "no-popup-label",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "ok",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "OK"
+        },
+        {
+          "id": "ok-label",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "OK"
+        }
+      ]
+    },
+    {
+      "notice_index": 17,
+      "phase_index": 1,
+      "stage": "recovery:MY3370:civil-disorder",
+      "phase": "proceed-focused",
+      "actual_input_index": 529,
+      "actual_frame_sha256": "7724239ee3572aa8c23d33edf15aff687e8e9edcb32e85c751f980dc7e726f23",
+      "activated_control": "ok",
+      "paint": [
+        {
+          "id": "notice",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "role": "dialog",
+          "measurement": "painted-outline",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-title",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "role": "image",
+          "measurement": "painted-frame",
+          "label": "Notice image"
+        },
+        {
+          "id": "riot-line",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS"
+        },
+        {
+          "id": "riot-continuation",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "SUSPENDED."
+        },
+        {
+          "id": "zoom",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": false,
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "zoom-label",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "proceed",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": true,
+          "label": "PROCEED"
+        },
+        {
+          "id": "proceed-label",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PROCEED"
+        },
+        {
+          "id": "no-popup",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "no-popup-label",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "ok",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "OK"
+        },
+        {
+          "id": "ok-label",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "OK"
+        }
+      ]
+    },
+    {
+      "notice_index": 19,
+      "phase_index": 0,
+      "stage": "recovery:MY3371:civil-disorder",
+      "phase": "offer",
+      "actual_input_index": 535,
+      "actual_frame_sha256": "42f58ff1a7e016dd75ce39e54ccd4a336a43a80c65dc5a265b3c271c697b0ba0",
+      "activated_control": "proceed",
+      "paint": [
+        {
+          "id": "notice",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "role": "dialog",
+          "measurement": "painted-outline",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-title",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "role": "image",
+          "measurement": "painted-frame",
+          "label": "Notice image"
+        },
+        {
+          "id": "riot-line",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS"
+        },
+        {
+          "id": "riot-continuation",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "SUSPENDED."
+        },
+        {
+          "id": "zoom",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": true,
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "zoom-label",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "proceed",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": false,
+          "label": "PROCEED"
+        },
+        {
+          "id": "proceed-label",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PROCEED"
+        },
+        {
+          "id": "no-popup",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "no-popup-label",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "ok",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "OK"
+        },
+        {
+          "id": "ok-label",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "OK"
+        }
+      ]
+    },
+    {
+      "notice_index": 19,
+      "phase_index": 1,
+      "stage": "recovery:MY3371:civil-disorder",
+      "phase": "proceed-focused",
+      "actual_input_index": 536,
+      "actual_frame_sha256": "1365fe6ab727fe6f25a971666894bead70c5c00d5c7bb6d05b13da09c4c6d7ed",
+      "activated_control": "ok",
+      "paint": [
+        {
+          "id": "notice",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "role": "dialog",
+          "measurement": "painted-outline",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-title",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "role": "image",
+          "measurement": "painted-frame",
+          "label": "Notice image"
+        },
+        {
+          "id": "riot-line",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS"
+        },
+        {
+          "id": "riot-continuation",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "SUSPENDED."
+        },
+        {
+          "id": "zoom",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": false,
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "zoom-label",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "proceed",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": true,
+          "label": "PROCEED"
+        },
+        {
+          "id": "proceed-label",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PROCEED"
+        },
+        {
+          "id": "no-popup",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "no-popup-label",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "ok",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "OK"
+        },
+        {
+          "id": "ok-label",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "OK"
+        }
+      ]
+    }
+  ]
+}

@@ -30,6 +30,7 @@ RECOVERED_RESEARCH_SOURCE = RECOVERED_RESERVE_SOURCE.with_name('citizen-gaian-my
 DUAL_WORKSHOP_SOURCE = RECOVERED_RESEARCH_SOURCE.with_name('citizen-gaian-my3341-dual-workshop-and-oak.json')
 RECOVERED_OAK_ROLLOVER_SOURCE = RECOVERED_RESEARCH_SOURCE.with_name('citizen-gaian-my3351.json')
 RECOVERED_FIELD_MODULATION_SOURCE = RECOVERED_OAK_ROLLOVER_SOURCE.with_name('citizen-gaian-my3361.json')
+RECOVERED_ARMOR_CANCEL_SOURCE = RECOVERED_FIELD_MODULATION_SOURCE.with_name('citizen-gaian-my3371.json')
 SOLAR_FLARE_SOURCE = Path('state_trace/solar-flare-campaign-observations/citizen-gaian-my2666.json')
 ASTEROID_SOURCE = Path('state_trace/asteroid-campaign-observations/citizen-gaian-my2682.json')
 COMMAND_NEXUS_SOURCE = Path('state_trace/command-nexus-campaign-observations/citizen-gaian-command-nexus.json')
