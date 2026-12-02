@@ -107,7 +107,7 @@ class ResetPublishedTests(unittest.TestCase):
     def test_exact_published_original_and_independent_geometry(self):
         sidecars = {
             1590: (54_807, 'eb578dde68485923fd8b59fe9f5c05cc47413d0c6c625f7ebbbcef8057538cb1'),
-            1600: (77_768, '1d438565297b78000869f408433db602704727a96df1718102f5cfb1f5b23fd3'),
+            1600: (89_986, '0e946df8a20027639ef97bf4d61f71c5172b81d09be2e85f73a25025424d440d'),
         }
         for turn, raw in self.raw.items():
             self.assertEqual((len(raw), sha256(raw).hexdigest()), PINS[turn])
@@ -149,3 +149,16 @@ class ResetPublishedTests(unittest.TestCase):
                          [('prior_settled', 47), ('market_pending', 47), ('riot_pending', 47),
                           ('riot_proceed_focused', 47), ('next_settled', 0)])
         self.assertTrue(all(r['prototype_flags'] == 5 and r['production_project'] == 75 for r in reset))
+
+    def test_selected_original_actor_slots_link_to_all_four_present_native_phases(self):
+        rows = [r for r in self.rows[1600] if r['pointer'].startswith('/original_pending_actor_locations/')]
+        self.assertEqual(len(rows), 32)
+        phases = {name: [r for r in rows if r['checkpoint'] == name] for name in (
+            'market_pending', 'riot_pending', 'riot_proceed_focused', 'next_settled')}
+        self.assertEqual(sum(map(len, phases.values())), len(rows))
+        for present in phases.values():
+            self.assertEqual([r['actor']['native_slot'] for r in present], list(range(2040, 2048)))
+            self.assertEqual({r['actor']['owner_slot'] for r in present}, {2})
+        self.assertEqual([(r['native_design_id'], r['point']) for r in phases['market_pending']],
+                         [(162, [1, 3]), (181, [32, 20]), (155, [9, 13]), (131, [14, 60]),
+                          (131, [4, 76]), (131, [14, 24]), (131, [12, 48]), (131, [17, 1])])

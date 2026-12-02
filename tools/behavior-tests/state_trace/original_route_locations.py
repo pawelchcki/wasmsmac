@@ -2505,6 +2505,28 @@ def oak_stock_reset_locations(audit, metadata, ordinal):
                        actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
 
 
+def oak_pending_actor_locations(audit, geometry, metadata):
+    proof = geometry['original_pending_actor_locations']
+    reset = next(event for event in audit['episodes'] if event['source']['sha256'] == proof['source_episode_sha256'])
+    observations = reset['measurement']['native_original_samples']
+    for i, (phase, witness) in enumerate(zip(proof['phases'], observations, strict=True)):
+        checkpoint = phase['role']
+        frame = phase['viewport_sha256']
+        receipt = phase['source_receipt_sha256']
+        turn = phase['native_turn']
+        if (checkpoint, frame, receipt, turn) != (witness['role'], witness['source_frame']['sha256'],
+                                                   witness['source']['sha256'], witness['native_turn']):
+            raise ValueError('Original actor locations differ from the sampled Oak reset phase')
+        for j, unit in enumerate(phase['actors']):
+            path = ('original_pending_actor_locations', 'phases', i, 'actors', j, 'tile')
+            yield dict(metadata, checkpoint=checkpoint, kind='point', space=MAP_TILE,
+                       label=unit['prototype_name'], point=unit['tile'], native_turn=turn,
+                       viewport_sha256=frame, source_receipt_sha256=receipt, pointer=pointer(path),
+                       native_design_id=unit['native_design_id'], order_code=unit['order_code'],
+                       damage=unit['damage'], movement_spent=unit['movement_spent'],
+                       actor={'kind': 'unit', 'owner_slot': unit['owner'], 'native_slot': unit['runtime_id']})
+
+
 def gaian_growth_locations(document, metadata):
     measurements = document['audit']['growth_city_samples']
     for stage in document['route']:
@@ -2573,6 +2595,7 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
             yield from original_project_site_locations(document, common, 'pholus-mutagen', 86, 'The Pholus Mutagen')
         if source == RECOVERED_FOURTH_OAK_RESET_SOURCE:
             yield from oak_stock_reset_locations(audit, common, 'fourth')
+            yield from oak_pending_actor_locations(audit, geometry, dict(common, source=geometry_source.as_posix()))
     if source == RECOVERED_OAK_GRAVSHIP_SOURCE:
         provenance = dict(common, source=geometry_source.as_posix(), case=f'{source.stem}-oak-gravship')
         yield from oak_gravship_locations(document, geometry['same_year_oak_gravship'],
