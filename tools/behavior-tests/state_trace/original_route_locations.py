@@ -32,6 +32,7 @@ RECOVERED_OAK_ROLLOVER_SOURCE = RECOVERED_RESEARCH_SOURCE.with_name('citizen-gai
 RECOVERED_FIELD_MODULATION_SOURCE = RECOVERED_OAK_ROLLOVER_SOURCE.with_name('citizen-gaian-my3361.json')
 RECOVERED_ARMOR_CANCEL_SOURCE = RECOVERED_FIELD_MODULATION_SOURCE.with_name('citizen-gaian-my3371.json')
 RECOVERED_SUNSPOT_SOURCE = RECOVERED_ARMOR_CANCEL_SOURCE.with_name('citizen-gaian-my3381.json')
+RECOVERED_BIO_ENGINEERING_SOURCE = RECOVERED_SUNSPOT_SOURCE.with_name('citizen-gaian-my3391.json')
 SOLAR_FLARE_SOURCE = Path('state_trace/solar-flare-campaign-observations/citizen-gaian-my2666.json')
 ASTEROID_SOURCE = Path('state_trace/asteroid-campaign-observations/citizen-gaian-my2682.json')
 COMMAND_NEXUS_SOURCE = Path('state_trace/command-nexus-campaign-observations/citizen-gaian-command-nexus.json')
@@ -2036,9 +2037,10 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
                     stage = settled_stages[settled['stage']]
                     witnesses.append((('audit', 'episodes', i, 'first_settled', 'queue'), settled['queue'],
                                       settled['source']['sha256'], stage['id'], stage['source']['frame_sha256']))
+                project_name = {84: 'Longevity Vaccine'}.get(measured.get('original_project_id'), 'Neural Amplifier')
                 for path, queue, receipt, checkpoint, frame in witnesses:
                     yield dict(common, pointer=pointer((*path, 'tile')), kind='point', space=MAP_TILE,
-                               checkpoint=checkpoint, viewport_sha256=frame, label='The Hive Neural Amplifier queue',
+                               checkpoint=checkpoint, viewport_sha256=frame, label=f'The Hive {project_name} queue',
                                point=queue['tile'], source_receipt_sha256=receipt,
                                production_project=queue['project'], production_minerals=queue['minerals'],
                                actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
@@ -2054,8 +2056,9 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
                         source_receipt_sha256=episode['source']['sha256'])
             if named := stage.get('named_frame_sha256'):
                 measured = episode['measurement']
-                if (named != measured['original_pending_frame_sha256'] or named == frame
-                        or measured['next_actual_ok_point'] != actions[index]['point']):
+                measured_frame = measured.get('original_pending_frame_sha256', measured.get('current_frame_sha256'))
+                measured_point = measured.get('next_actual_ok_point', measured.get('original_ack'))
+                if named != measured_frame or named == frame or measured_point != actions[index]['point']:
                     raise ValueError('Matched episode color regions differ from their original receipt')
                 meta['measurement_reference_viewport_sha256'] = named
             elif (index, frame) != (episode['input']['index'], episode['input']['before_frame']['sha256']):
