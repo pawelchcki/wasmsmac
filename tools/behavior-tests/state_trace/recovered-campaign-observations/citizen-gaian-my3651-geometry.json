@@ -1,0 +1,1421 @@
+{
+  "version": 1,
+  "case": "citizen-gaian-my3651",
+  "campaign_sha256": "cea562f83cc4eeb9a4e08b1131b933110989124b8e3c3868b8b3d42c22072a33",
+  "original_notice_phases": [
+    {
+      "notice_index": 1,
+      "phase_index": 0,
+      "stage": "recovery:MY3642:civil-disorder",
+      "phase": "offer",
+      "actual_input_index": 3091,
+      "actual_frame_sha256": "89965d5326329cfdd4fcecc1ef0f038b4e0dd287f7b430f723b278bf9a8f9fab",
+      "activated_control": "proceed",
+      "paint": [
+        {
+          "id": "notice",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "role": "dialog",
+          "measurement": "painted-outline",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-title",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "role": "image",
+          "measurement": "painted-frame",
+          "label": "Notice image"
+        },
+        {
+          "id": "riot-line",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS"
+        },
+        {
+          "id": "riot-continuation",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "SUSPENDED."
+        },
+        {
+          "id": "zoom",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": true,
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "zoom-label",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "proceed",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": false,
+          "label": "PROCEED"
+        },
+        {
+          "id": "proceed-label",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PROCEED"
+        },
+        {
+          "id": "no-popup",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "no-popup-label",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "ok",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "OK"
+        },
+        {
+          "id": "ok-label",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "OK"
+        }
+      ]
+    },
+    {
+      "notice_index": 1,
+      "phase_index": 1,
+      "stage": "recovery:MY3642:civil-disorder",
+      "phase": "proceed-focused",
+      "actual_input_index": 3092,
+      "actual_frame_sha256": "87e723555b9da850aab3fab641cc5e9e9f1ac9eec88e9f4bb6c0733ec0849404",
+      "activated_control": "ok",
+      "paint": [
+        {
+          "id": "notice",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "role": "dialog",
+          "measurement": "painted-outline",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-title",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "role": "image",
+          "measurement": "painted-frame",
+          "label": "Notice image"
+        },
+        {
+          "id": "riot-line",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS"
+        },
+        {
+          "id": "riot-continuation",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "SUSPENDED."
+        },
+        {
+          "id": "zoom",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": false,
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "zoom-label",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "proceed",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": true,
+          "label": "PROCEED"
+        },
+        {
+          "id": "proceed-label",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PROCEED"
+        },
+        {
+          "id": "no-popup",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "no-popup-label",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "ok",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "OK"
+        },
+        {
+          "id": "ok-label",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "OK"
+        }
+      ]
+    },
+    {
+      "notice_index": 3,
+      "phase_index": 0,
+      "stage": "recovery:MY3643:civil-disorder",
+      "phase": "offer",
+      "actual_input_index": 3098,
+      "actual_frame_sha256": "9bc9c18a1e0360f2ad0f4e18a903d28e23baad3fc82f6433e74bfe744000a1e8",
+      "activated_control": "proceed",
+      "paint": [
+        {
+          "id": "notice",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "role": "dialog",
+          "measurement": "painted-outline",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-title",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "role": "image",
+          "measurement": "painted-frame",
+          "label": "Notice image"
+        },
+        {
+          "id": "riot-line",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS"
+        },
+        {
+          "id": "riot-continuation",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "SUSPENDED."
+        },
+        {
+          "id": "zoom",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": true,
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "zoom-label",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "proceed",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": false,
+          "label": "PROCEED"
+        },
+        {
+          "id": "proceed-label",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PROCEED"
+        },
+        {
+          "id": "no-popup",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "no-popup-label",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "ok",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "OK"
+        },
+        {
+          "id": "ok-label",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "OK"
+        }
+      ]
+    },
+    {
+      "notice_index": 3,
+      "phase_index": 1,
+      "stage": "recovery:MY3643:civil-disorder",
+      "phase": "proceed-focused",
+      "actual_input_index": 3099,
+      "actual_frame_sha256": "c6fa77cd05058e84e21155cb9b5b74bcf9498ec4f83c3e2c8db1a9b6d09a9752",
+      "activated_control": "ok",
+      "paint": [
+        {
+          "id": "notice",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "role": "dialog",
+          "measurement": "painted-outline",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-title",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "role": "image",
+          "measurement": "painted-frame",
+          "label": "Notice image"
+        },
+        {
+          "id": "riot-line",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS"
+        },
+        {
+          "id": "riot-continuation",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "SUSPENDED."
+        },
+        {
+          "id": "zoom",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": false,
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "zoom-label",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "proceed",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": true,
+          "label": "PROCEED"
+        },
+        {
+          "id": "proceed-label",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PROCEED"
+        },
+        {
+          "id": "no-popup",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "no-popup-label",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "ok",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "OK"
+        },
+        {
+          "id": "ok-label",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "OK"
+        }
+      ]
+    }
+  ],
+  "original_episode_phases": [
+    {
+      "notice_index": 0,
+      "stage": "recovery:MY3642:market",
+      "actual_input_index": 3089,
+      "actual_frame_sha256": "0b37fdbf21c743191607edaeababa19f8cb4bdabacb37ee58394ba679c148287",
+      "activated_control": "ok",
+      "paint": [
+        {
+          "bounds": [
+            389,
+            333,
+            718,
+            348
+          ],
+          "id": "deadline",
+          "label": "BEFORE M.Y. 3661, WE WILL BE FORCE TO CAPITULATE!",
+          "role": "text"
+        },
+        {
+          "bounds": [
+            182,
+            422,
+            840,
+            442
+          ],
+          "id": "ok",
+          "label": "OK",
+          "role": "button"
+        }
+      ],
+      "named_frame_sha256": "9df9d51c1836707ff45f5041dba5baf71997ebe273f8232e3bceb90bb8fb9a2f",
+      "matched_rgb_regions": {
+        "deadline": "2aa0d8241499830b73b92b48f214596ec31be3d1491afbbb5e78bde224190eb5",
+        "ok": "3829b29dd7580f147a74bd272c7a7bd34658bbeba6a29f7c602764700e1d440b"
+      }
+    },
+    {
+      "episode_index": 0,
+      "stage": "campaign-my3644-recovered-prometheus-epidemic-oak-notice.measured-control",
+      "actual_input_index": 3105,
+      "actual_frame_sha256": "2202bd12beb56c82a801dc41b7cffa038232e3e294fd146b5d61442e0278b2b5",
+      "activated_control": "ok",
+      "paint": [
+        {
+          "bounds": [
+            428,
+            266,
+            592,
+            276
+          ],
+          "id": "line-0",
+          "label": "OPERATIONS DIRECTOR",
+          "role": "text"
+        },
+        {
+          "bounds": [
+            389,
+            293,
+            824,
+            305
+          ],
+          "id": "line-1",
+          "label": "PROMETHEUS VIRUS EPIDEMIC BREAKS OUT AT RESPLENDENT OAK! ALL",
+          "role": "text"
+        },
+        {
+          "bounds": [
+            389,
+            313,
+            847,
+            325
+          ],
+          "id": "line-2",
+          "label": "BASES WITHIN 7 SAUARES OF RESPLENDENT OAK AFFECTED. EXCEPT THOSE",
+          "role": "text"
+        },
+        {
+          "bounds": [
+            388,
+            333,
+            814,
+            345
+          ],
+          "id": "line-3",
+          "label": "WITH HOSPITALS OR OTHER ADVANCED MEDICAL FACILITIES! (RADIUS OF",
+          "role": "text"
+        },
+        {
+          "bounds": [
+            389,
+            353,
+            642,
+            365
+          ],
+          "id": "line-4",
+          "label": "EFFECT EAUALS HALF BASE\u2019S POPULATION).",
+          "role": "text"
+        },
+        {
+          "bounds": [
+            182,
+            422,
+            840,
+            442
+          ],
+          "id": "ok",
+          "label": "OK",
+          "role": "button"
+        }
+      ],
+      "named_frame_sha256": "ec1d1fb08c08437851a4fb922d30dc13b437871f7f81ff6c49a4bbf4be31fddf",
+      "matched_rgb_regions": {
+        "line-0": "809c3d978c923f1273e4ffe8df77837c64f23f8b367fc878e03197a98e136e1e",
+        "line-1": "25519872ecc09f1e58ff5fe1ec5d0e3152f673373d3a1c65b0d3ecee647cf68a",
+        "line-2": "b502df7465b3b35f3d630394762b79aa74b37e82197cd77c20469ffecdac2fa7",
+        "line-3": "b9a69b2d383e0b130bd1a58107df348c53d6d905e64322a02b5a45abbcca36b0",
+        "line-4": "cc4bab6080dfb48bc3afe65f6de2e8bb5b2fe245ac0bc3e91765d342a882cb83",
+        "ok": "3829b29dd7580f147a74bd272c7a7bd34658bbeba6a29f7c602764700e1d440b"
+      }
+    },
+    {
+      "episode_index": 2,
+      "stage": "campaign-my3645-recovered-oak-starvation-proceed.measured-control",
+      "actual_input_index": 3111,
+      "actual_frame_sha256": "0a79d1576ef9dc1e795a29fe9fc332f0eaa88b40473bcdf7f62d578ef5025eca",
+      "activated_control": "proceed",
+      "paint": [
+        {
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "id": "line-0",
+          "label": "PSYCH CHAPLAIN",
+          "role": "text"
+        },
+        {
+          "bounds": [
+            390,
+            293,
+            770,
+            308
+          ],
+          "id": "line-1",
+          "label": "OUR CITIZENS ARE STARVING AT RESPLENDENT OAK! FACTORIES",
+          "role": "text"
+        },
+        {
+          "bounds": [
+            390,
+            313,
+            601,
+            328
+          ],
+          "id": "line-2",
+          "label": "ABANDONED BY HUNGRY WORKERS.",
+          "role": "text"
+        },
+        {
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "id": "zoom-to-base-control",
+          "label": "ZOOM TO BASE CONTROL",
+          "role": "button"
+        },
+        {
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "id": "proceed",
+          "label": "PROCEED",
+          "role": "button"
+        },
+        {
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "id": "ok",
+          "label": "OK",
+          "role": "button"
+        }
+      ]
+    },
+    {
+      "episode_index": 1,
+      "stage": "campaign-my3645-recovered-oak-starvation-proceed-selected.measured-control",
+      "actual_input_index": 3112,
+      "actual_frame_sha256": "5d6629b5e005c2ea33beb759f987bfec1ad7b9079d68680a902f97dd532dc28d",
+      "activated_control": "ok",
+      "paint": [
+        {
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "id": "ok",
+          "label": "OK",
+          "role": "button"
+        }
+      ]
+    },
+    {
+      "episode_index": 7,
+      "stage": "campaign-my3646-recovered-oak-starvation-3117.measured-control",
+      "actual_input_index": 3118,
+      "actual_frame_sha256": "57ac10d31eb352cc9ee276318fc316d3574a1f8d20819ec746e74f98653c0ba1",
+      "activated_control": "proceed",
+      "paint": [
+        {
+          "bounds": [
+            175,
+            255,
+            843,
+            497
+          ],
+          "id": "dialog-region",
+          "label": "Measured starvation dialog region",
+          "role": "dialog"
+        },
+        {
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "id": "proceed",
+          "label": "PROCEED",
+          "role": "button"
+        }
+      ],
+      "episode_phase_index": 0,
+      "earlier_original_control": {
+        "input_index": 3111,
+        "frame_sha256": "0a79d1576ef9dc1e795a29fe9fc332f0eaa88b40473bcdf7f62d578ef5025eca",
+        "rgb_sha256": "4d9d340bf76e9ce65283ef132d445b54b34b38232081f29e54300b97e9fa4831",
+        "dialog_rgb_sha256": "d1bf40a76660bb3a1485a0ed71d23e6b2e48f8cf7b1b76e8ad6fb04b990cc327"
+      }
+    },
+    {
+      "episode_index": 7,
+      "stage": "campaign-my3646-recovered-oak-starvation-3117.measured-control",
+      "actual_input_index": 3119,
+      "actual_frame_sha256": "ab7afc3e834115520d676df42de57c496c2bdba69db8d53d28a7c4958293d2e9",
+      "activated_control": "ok",
+      "paint": [
+        {
+          "bounds": [
+            175,
+            255,
+            843,
+            497
+          ],
+          "id": "dialog-region",
+          "label": "Measured starvation dialog region",
+          "role": "dialog"
+        },
+        {
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "id": "ok",
+          "label": "OK",
+          "role": "button"
+        }
+      ],
+      "episode_phase_index": 1,
+      "earlier_original_control": {
+        "input_index": 3112,
+        "frame_sha256": "5d6629b5e005c2ea33beb759f987bfec1ad7b9079d68680a902f97dd532dc28d",
+        "rgb_sha256": "c72508114822ec839aa07e2a7f4f6c2a4d4667ee79454769e76b450d79c509d9",
+        "dialog_rgb_sha256": "7ea480a2ab071902bd2875a73e740412073e32a05cb62241ccf6d38fa78d1a3a"
+      }
+    },
+    {
+      "episode_index": 6,
+      "stage": "campaign-my3646-recovered-oak-intellectual-golden-age.measured-control",
+      "actual_input_index": 3121,
+      "actual_frame_sha256": "ab490a4c9fddf2b3f6eed013bee85db5cd401baa64826fe75ba2c79ee599f5e8",
+      "activated_control": "proceed",
+      "paint": [
+        {
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "id": "line-0",
+          "label": "PSYCH CHAPLAIN",
+          "role": "text"
+        },
+        {
+          "bounds": [
+            390,
+            293,
+            841,
+            305
+          ],
+          "id": "line-1",
+          "label": "RESPLENDENT OAK HAS ENTERED AN INTELLECTUAL GOLDEN AGEL ENERAY",
+          "role": "text"
+        },
+        {
+          "bounds": [
+            390,
+            313,
+            664,
+            325
+          ],
+          "id": "line-2",
+          "label": "OUTPUT AND POPULATION AROWTH INCREASED!",
+          "role": "text"
+        },
+        {
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "id": "zoom-to-base-control",
+          "label": "ZOOM TO BASE CONTROL",
+          "role": "button"
+        },
+        {
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "id": "proceed",
+          "label": "PROCEED",
+          "role": "button"
+        },
+        {
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "id": "ok",
+          "label": "OK",
+          "role": "button"
+        }
+      ]
+    },
+    {
+      "episode_index": 5,
+      "stage": "campaign-my3646-recovered-oak-intellectual-golden-age-selected.measured-control",
+      "actual_input_index": 3122,
+      "actual_frame_sha256": "7e2c9a80d627e741ea9240d9013fd0f2a043674639450f950105400d91a852b5",
+      "activated_control": "ok",
+      "paint": [
+        {
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "id": "ok",
+          "label": "OK",
+          "role": "button"
+        }
+      ]
+    },
+    {
+      "notice_index": 8,
+      "stage": "recovery:MY3648:market",
+      "actual_input_index": 3130,
+      "actual_frame_sha256": "14ede83be872f61bea49f02acad7bcb5bec5e1f573c42209a7f47589b89daec3",
+      "activated_control": "ok",
+      "paint": [
+        {
+          "bounds": [
+            389,
+            333,
+            718,
+            348
+          ],
+          "id": "deadline",
+          "label": "BEFORE M.Y. 3667, WE WILL BE FORCE TO CAPITULATE!",
+          "role": "text"
+        },
+        {
+          "bounds": [
+            182,
+            422,
+            840,
+            442
+          ],
+          "id": "ok",
+          "label": "OK",
+          "role": "button"
+        }
+      ],
+      "named_frame_sha256": "c71a0cc2daee109a541cca8ca1124c97cb21dfbeecbda10195d02c905ce57ff8",
+      "matched_rgb_regions": {
+        "deadline": "864da94d048567db3d5762fc2eacda04d6d3e47dd8c4116bbffb8df5493aa6b8",
+        "ok": "3829b29dd7580f147a74bd272c7a7bd34658bbeba6a29f7c602764700e1d440b"
+      }
+    },
+    {
+      "episode_index": 12,
+      "stage": "campaign-my3648-recovered-retroviral-engineering-award.native-and-unlock",
+      "actual_input_index": 3132,
+      "actual_frame_sha256": "bf044455f71473aeb8e4901e65d5e860435731c03fb2b42ca7e4f78d791ce266",
+      "activated_control": "ok",
+      "paint": [
+        {
+          "bounds": [
+            321,
+            104,
+            701,
+            116
+          ],
+          "id": "line-0",
+          "label": "OUR RESEARCHERS HAVE MADE A BREAKTHROUGH!",
+          "role": "text"
+        },
+        {
+          "bounds": [
+            342,
+            136,
+            682,
+            174
+          ],
+          "id": "line-1",
+          "label": "RETROVIRAL ENGINEERING",
+          "role": "text"
+        },
+        {
+          "bounds": [
+            319,
+            349,
+            439,
+            361
+          ],
+          "id": "line-2",
+          "label": "BASE FACILITIES",
+          "role": "text"
+        },
+        {
+          "bounds": [
+            256,
+            372,
+            361,
+            386
+          ],
+          "id": "line-3",
+          "label": "GENEJACK FACTORY",
+          "role": "text"
+        },
+        {
+          "bounds": [
+            322,
+            451,
+            437,
+            463
+          ],
+          "id": "line-4",
+          "label": "UNIT ADVANCES",
+          "role": "text"
+        },
+        {
+          "bounds": [
+            585,
+            349,
+            697,
+            361
+          ],
+          "id": "line-5",
+          "label": "TECHNOLOGIES",
+          "role": "text"
+        },
+        {
+          "bounds": [
+            517,
+            372,
+            599,
+            386
+          ],
+          "id": "line-6",
+          "label": "BIOMACHINERY",
+          "role": "text"
+        },
+        {
+          "bounds": [
+            517,
+            389,
+            624,
+            402
+          ],
+          "id": "line-7",
+          "label": "CENTAURI GENETICS",
+          "role": "text"
+        },
+        {
+          "bounds": [
+            581,
+            451,
+            702,
+            463
+          ],
+          "id": "line-8",
+          "label": "MISCELLANEOUS",
+          "role": "text"
+        },
+        {
+          "bounds": [
+            518,
+            474,
+            759,
+            488
+          ],
+          "id": "line-9",
+          "label": "GENETIC WARFARE ATROCITY CAN BE COMMITED",
+          "role": "text"
+        },
+        {
+          "bounds": [
+            517,
+            491,
+            610,
+            505
+          ],
+          "id": "line-10",
+          "label": "BY PROBE TEAMS.",
+          "role": "text"
+        },
+        {
+          "bounds": [
+            252,
+            649,
+            772,
+            669
+          ],
+          "id": "ok",
+          "label": "OK",
+          "role": "button"
+        }
+      ]
+    },
+    {
+      "episode_index": 10,
+      "stage": "campaign-my3648-recovered-post-retroviral-engineering-surface.actual-route",
+      "actual_input_index": 3133,
+      "actual_frame_sha256": "9a099d274d82432057550a0a4728893eb488a77d39929b0216288808224b04eb",
+      "activated_control": "card-74",
+      "paint": [
+        {
+          "bounds": [
+            173,
+            143,
+            507,
+            651
+          ],
+          "id": "card-74",
+          "label": "CENTAURI GENETICS",
+          "role": "option",
+          "native_id": 74
+        },
+        {
+          "bounds": [
+            513,
+            143,
+            849,
+            651
+          ],
+          "id": "card-51",
+          "label": "BIOMACHINERY",
+          "role": "option",
+          "native_id": 51
+        }
+      ]
+    },
+    {
+      "notice_index": 9,
+      "stage": "recovery:MY3649:market",
+      "actual_input_index": 3137,
+      "actual_frame_sha256": "3df54db0319e01b9cf31d3bda0a64c5095fd46205ebc25fb9b63ab378738136c",
+      "activated_control": "ok",
+      "paint": [
+        {
+          "bounds": [
+            389,
+            333,
+            718,
+            348
+          ],
+          "id": "deadline",
+          "label": "BEFORE M.Y. 3668, WE WILL BE FORCE TO CAPITULATE!",
+          "role": "text"
+        },
+        {
+          "bounds": [
+            182,
+            422,
+            840,
+            442
+          ],
+          "id": "ok",
+          "label": "OK",
+          "role": "button"
+        }
+      ],
+      "named_frame_sha256": "621e043d8b5f7681da82815e521a4b28921f87a088efd7ec33de1733a862d235",
+      "matched_rgb_regions": {
+        "deadline": "06446bcb042fcf8f2a4fc09eea9a2f350705fedcb0cf7139a57cd441c6bcce61",
+        "ok": "3829b29dd7580f147a74bd272c7a7bd34658bbeba6a29f7c602764700e1d440b"
+      }
+    },
+    {
+      "notice_index": 10,
+      "stage": "recovery:MY3650:market",
+      "actual_input_index": 3141,
+      "actual_frame_sha256": "10639dd463b6fabf45f0c392f29346e1f640af387c62e9daf6ca19e979201cf0",
+      "activated_control": "ok",
+      "paint": [
+        {
+          "bounds": [
+            389,
+            333,
+            718,
+            348
+          ],
+          "id": "deadline",
+          "label": "BEFORE M.Y. 3669, WE WILL BE FORCE TO CAPITULATE!",
+          "role": "text"
+        },
+        {
+          "bounds": [
+            182,
+            422,
+            840,
+            442
+          ],
+          "id": "ok",
+          "label": "OK",
+          "role": "button"
+        }
+      ],
+      "named_frame_sha256": "3c63663f1810b800968396aed7470ada81562b9f4880438c0f0f0f9ecbe295d4",
+      "matched_rgb_regions": {
+        "deadline": "e729eb9d7a9837407059b23a6bd1290e138571210ddb782bb84c12adfc03524d",
+        "ok": "3829b29dd7580f147a74bd272c7a7bd34658bbeba6a29f7c602764700e1d440b"
+      }
+    },
+    {
+      "episode_index": 13,
+      "stage": "campaign-my3650-recovered-hercules-receded.measured-control",
+      "actual_input_index": 3143,
+      "actual_frame_sha256": "e0fa9fbcec03fc7a795779e8637411b679380b59b342c4f16397ea5611993a57",
+      "activated_control": "ok",
+      "paint": [
+        {
+          "bounds": [
+            430,
+            266,
+            590,
+            276
+          ],
+          "id": "line-0",
+          "label": "CHIEF PLANETOLOGIST",
+          "role": "text"
+        },
+        {
+          "bounds": [
+            389,
+            293,
+            832,
+            308
+          ],
+          "id": "line-1",
+          "label": "HERCULES HAS RECEDED FROM PERIHELION. NATIVE LIFE ACTIVITY SHOULD",
+          "role": "text"
+        },
+        {
+          "bounds": [
+            389,
+            313,
+            546,
+            325
+          ],
+          "id": "line-2",
+          "label": "RETURN TO NORMAL LEVELS.",
+          "role": "text"
+        },
+        {
+          "bounds": [
+            182,
+            422,
+            840,
+            442
+          ],
+          "id": "ok",
+          "label": "OK",
+          "role": "button"
+        }
+      ],
+      "named_frame_sha256": "5e81f26401d8dd8740f2b3cfea7d30019b929c492f858c7573632e574801307d",
+      "matched_rgb_regions": {
+        "line-0": "7e41c255540bf5ebe0b1468aaaceef772665dbd09cba386cd2eafbbd94f40b15",
+        "line-1": "23179eda31a15c2cab1549d394b2d3c7958bc715d084019cf04e2e0d801f9329",
+        "line-2": "c65df9416fce1410296e277576e6ca71ce37ffb22375efc16193ceeb367287e2",
+        "ok": "3829b29dd7580f147a74bd272c7a7bd34658bbeba6a29f7c602764700e1d440b"
+      }
+    }
+  ]
+}

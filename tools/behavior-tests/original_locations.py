@@ -19,7 +19,8 @@ from state_trace.original_resonance_locations import resonance_workshop_location
 from state_trace.original_route_locations import (
     RECOVERED_APPLIED_GRAVITONICS_SOURCE, RECOVERED_ARMOR_CANCEL_SOURCE, RECOVERED_BIO_ENGINEERING_SOURCE,
     RECOVERED_CAPITAL_HAZE_SOURCE, RECOVERED_CENTAURI_EMPATHY_SOURCE, RECOVERED_CROPS_SOURCE,
-    RECOVERED_STASIS_GARRISON_SOURCE, RECOVERED_XENOEMPATHY_SOURCE,
+    RECOVERED_EPIDEMIC_SOURCE, RECOVERED_LATE_MARKET_SOURCE, RECOVERED_STASIS_GARRISON_SOURCE,
+    RECOVERED_XENOEMPATHY_SOURCE,
     RECOVERED_BOOM_EXPIRY_SOURCE, RECOVERED_CYBERNETIC_SOURCE, RECOVERED_DIGITAL_SENTIENCE_SOURCE,
     RECOVERED_FIELD_MODULATION_SOURCE, RECOVERED_GRAVSHIP_SOURCE, RECOVERED_HAIL_SOURCE,
     RECOVERED_HERCULES_MARKET_SOURCE, RECOVERED_HERCULES_RECESSION_SOURCE, RECOVERED_MARKET_DEADLINES_SOURCE,
@@ -1998,6 +1999,8 @@ def campaign_locations(directory, kinds=('rectangle',)):
     yield from recovered_save_campaign_locations(directory, kinds, source=RECOVERED_CROPS_SOURCE)
     yield from recovered_save_campaign_locations(directory, kinds, source=RECOVERED_XENOEMPATHY_SOURCE)
     yield from recovered_save_campaign_locations(directory, kinds, source=RECOVERED_STASIS_GARRISON_SOURCE)
+    yield from recovered_save_campaign_locations(directory, kinds, source=RECOVERED_LATE_MARKET_SOURCE)
+    yield from recovered_save_campaign_locations(directory, kinds, source=RECOVERED_EPIDEMIC_SOURCE)
     yield from solar_flare_campaign_locations(directory, kinds)
     yield from asteroid_campaign_locations(directory, kinds)
     yield from acknowledged_campaign_locations(directory, kinds)

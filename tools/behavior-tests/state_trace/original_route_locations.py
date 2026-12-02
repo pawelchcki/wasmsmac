@@ -57,6 +57,8 @@ RECOVERED_CAPITAL_HAZE_SOURCE = RECOVERED_CENTAURI_EMPATHY_SOURCE.with_name('cit
 RECOVERED_CROPS_SOURCE = RECOVERED_CAPITAL_HAZE_SOURCE.with_name('citizen-gaian-my3611.json')
 RECOVERED_XENOEMPATHY_SOURCE = RECOVERED_CROPS_SOURCE.with_name('citizen-gaian-my3621.json')
 RECOVERED_STASIS_GARRISON_SOURCE = RECOVERED_XENOEMPATHY_SOURCE.with_name('citizen-gaian-my3631.json')
+RECOVERED_LATE_MARKET_SOURCE = RECOVERED_STASIS_GARRISON_SOURCE.with_name('citizen-gaian-my3641.json')
+RECOVERED_EPIDEMIC_SOURCE = RECOVERED_LATE_MARKET_SOURCE.with_name('citizen-gaian-my3651.json')
 SOLAR_FLARE_SOURCE = Path('state_trace/solar-flare-campaign-observations/citizen-gaian-my2666.json')
 ASTEROID_SOURCE = Path('state_trace/asteroid-campaign-observations/citizen-gaian-my2682.json')
 COMMAND_NEXUS_SOURCE = Path('state_trace/command-nexus-campaign-observations/citizen-gaian-command-nexus.json')
@@ -2446,6 +2448,53 @@ def hercules_and_stasis_locations(document, geometry, metadata, kinds, viewport)
                        native_design_id=131, owner_slot=queue['owner'], cohort_tile_actor_count=count)
 
 
+def epidemic_and_starvation_locations(document, metadata):
+    audit = document['audit']
+    episodes = {event['source_id']: (i, event) for i, event in enumerate(audit['episodes'])}
+    i, closure = next(value for key, value in episodes.items() if key.endswith('epidemic-starvation-golden-age-settled'))
+    collected = closure['measurement']
+    controls = {e['source']['sha256']: e for e in audit['episodes']}
+    outbreak, starving, _, repeated, golden, _ = [controls[ref['sha256']]
+                                                 for ref in collected['actual_measured_original_controls']]
+    confirmed = (outbreak, starving, repeated, golden)
+    stages = {stage['year']: stage for stage in document['route']}
+    for key in ('actual_original_pending_worlds', 'actual_original_settlements'):
+        for j, phase in enumerate(collected[key]):
+            native = dict(metadata, kind='point', space=MAP_TILE, native_turn=phase['native_turn'],
+                          source_receipt_sha256=phase['world']['sha256'])
+            if key == 'actual_original_pending_worlds':
+                event = confirmed[j]
+                observed = event['phases'][0] if 'phases' in event else event
+                acknowledgment = observed['acknowledgment']
+                native.update(checkpoint=event['source_id'], original_action_index=acknowledgment['index'],
+                              viewport_sha256=acknowledgment['actual_frame']['sha256'])
+            else:
+                stage = stages[phase['year']]
+                if phase['world']['sha256'] != stage['source']['checkpoint_sha256']:
+                    raise ValueError('Original epidemic location differs from its strict settlement')
+                native.update(checkpoint=stage['id'], viewport_sha256=stage['source']['frame_sha256'])
+            path = ('audit', 'episodes', i, 'measurement', key, j, 'gaian_cities')
+            for k, (city, name) in enumerate(zip(phase['gaian_cities'], ('Children of Earth', 'Resplendent Oak'), strict=True)):
+                yield dict(native, label=name, point=[city['x'], city['y']], fields=['x', 'y'],
+                           pointer=pointer((*path, k)), observed_city_population=city['population'],
+                           stored_nutrients=city['raw_nutrients'], production_project=city['project_id'],
+                           production_minerals=city['raw_minerals'],
+                           actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['runtime_id']})
+    i, reset = next(value for key, value in episodes.items() if key.endswith('third-stock-reset-no-observed-actor'))
+    for j, phase in enumerate(reset['measurement']['native_original_samples']):
+        path = ('audit', 'episodes', i, 'measurement', 'native_original_samples', j)
+        for k, queue in enumerate(phase['observed_gaian_queues']):
+            yield dict(metadata, checkpoint=phase['role'], kind='point', space=MAP_TILE,
+                       label=('Children of Earth', 'Resplendent Oak')[k], point=queue['tile'], native_turn=phase['native_turn'],
+                       viewport_sha256=phase['source_frame']['sha256'], source_receipt_sha256=phase['source']['sha256'],
+                       pointer=pointer((*path, 'observed_gaian_queues', k, 'tile')),
+                       observed_city_population=phase['observed_gaian_populations'][k],
+                       production_project=queue['project'], production_minerals=queue['minerals'],
+                       prototype_flags=phase['observed_prototype']['flags'],
+                       prototype_actor_count=len(phase['observed_gaian_actors_design75']),
+                       actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
+
+
 def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source=RECOVERED_SAVE_SOURCE):
     geometry_source = source.with_name(f'{source.stem}-geometry.json')
     path = directory / source
@@ -2484,6 +2533,8 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
             yield from crop_expiry_locations(document, common)
     if source == RECOVERED_STASIS_GARRISON_SOURCE:
         yield from hercules_and_stasis_locations(document, geometry, common, kinds, viewport)
+    if 'point' in kinds and source == RECOVERED_EPIDEMIC_SOURCE:
+        yield from epidemic_and_starvation_locations(document, common)
     if source == RECOVERED_OAK_GRAVSHIP_SOURCE:
         provenance = dict(common, source=geometry_source.as_posix(), case=f'{source.stem}-oak-gravship')
         yield from oak_gravship_locations(document, geometry['same_year_oak_gravship'],
@@ -2732,10 +2783,13 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
                                actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
     if phases := geometry.get('original_episode_phases'):
         actions = {action['index']: action for action in document['original_inputs']}
+        measured_by_action = {stage['actual_input_index']: stage for stage in phases}
         for i, stage in enumerate(phases):
             if 'episode_index' in stage:
                 event = audit['episodes'][stage['episode_index']]
                 event_id = event['source_id']
+                if 'episode_phase_index' in stage:
+                    event = dict(event['phases'][stage['episode_phase_index']], source=event['source'])
             else:
                 event = audit['ui_measurements'][stage['notice_index']]
                 event_id = event['id']
@@ -2766,6 +2820,10 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
                 meta['measurement_reference_viewport_sha256'] = named
             elif (index, frame) != (event['input']['index'], event['input']['before_frame']['sha256']):
                 raise ValueError('Measured episode lacks the same original input frame')
+            if earlier := stage.get('earlier_original_control'):
+                calibrated = measured_by_action[earlier['input_index']]
+                if earlier['frame_sha256'] != calibrated['actual_frame_sha256']:
+                    raise ValueError('Earlier original starvation dialog frame differs')
             for j, element in enumerate(stage['paint']):
                 fields = {k: element[k] for k in ('role', 'measurement', 'selected', 'native_id',
                                                    'owner_slot', 'value', 'column') if k in element}
@@ -2774,6 +2832,13 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
                 if named:
                     record['matched_region_rgb_sha256'] = stage['matched_rgb_regions'][element['id']]
                 if element['id'] == stage['activated_control']:
+                    if earlier:
+                        prior_control, = (r for r in calibrated['paint'] if r['id'] == calibrated['activated_control'])
+                        if prior_control['bounds'] != element['bounds']:
+                            raise ValueError('Repeated original starvation control differs from its measured bounds')
+                        record.update(earlier_original_action=earlier['input_index'],
+                                      earlier_original_viewport_sha256=earlier['frame_sha256'],
+                                      earlier_original_region_rgb_sha256=earlier['rgb_sha256'])
                     controls[index] = record
                 if 'rectangle' in kinds:
                     yield record
@@ -2845,7 +2910,8 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
     if 'point' in kinds:
         market_readbacks = {}
         if source in (RECOVERED_HERCULES_MARKET_SOURCE, RECOVERED_MARKET_DEADLINES_SOURCE,
-                      RECOVERED_CENTAURI_EMPATHY_SOURCE, RECOVERED_CAPITAL_HAZE_SOURCE):
+                      RECOVERED_CENTAURI_EMPATHY_SOURCE, RECOVERED_CAPITAL_HAZE_SOURCE,
+                      RECOVERED_LATE_MARKET_SOURCE, RECOVERED_EPIDEMIC_SOURCE):
             episode_index, chain = next((i, episode) for i, episode in enumerate(audit['episodes'])
                                         if episode['source_id'].endswith('market-notice-chain'))
             for i, sample in enumerate(chain['measurement']['original_samples']):
