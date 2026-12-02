@@ -28,6 +28,7 @@ RECOVERED_SAVE_GEOMETRY = RECOVERED_SAVE_SOURCE.with_name('citizen-gaian-my3321-
 RECOVERED_RESERVE_SOURCE = RECOVERED_SAVE_SOURCE.with_name('citizen-gaian-my3331.json')
 RECOVERED_RESEARCH_SOURCE = RECOVERED_RESERVE_SOURCE.with_name('citizen-gaian-my3341.json')
 DUAL_WORKSHOP_SOURCE = RECOVERED_RESEARCH_SOURCE.with_name('citizen-gaian-my3341-dual-workshop-and-oak.json')
+RECOVERED_OAK_ROLLOVER_SOURCE = RECOVERED_RESEARCH_SOURCE.with_name('citizen-gaian-my3351.json')
 SOLAR_FLARE_SOURCE = Path('state_trace/solar-flare-campaign-observations/citizen-gaian-my2666.json')
 ASTEROID_SOURCE = Path('state_trace/asteroid-campaign-observations/citizen-gaian-my2682.json')
 COMMAND_NEXUS_SOURCE = Path('state_trace/command-nexus-campaign-observations/citizen-gaian-command-nexus.json')
@@ -1955,12 +1956,15 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
         if 'phases' in measurement:
             continue
         actual = measurement['input']
-        meta = dict(common, checkpoint=measurement['id'], original_action_index=actual['index'],
-                    viewport_sha256=actual['before_frame']['sha256'], source_receipt_sha256=measurement['source']['sha256'])
+        frame = actual['before_frame'] if actual else measurement['measurement']['measured_paint']
+        meta = dict(common, checkpoint=measurement['id'], viewport_sha256=frame['sha256'],
+                    source_receipt_sha256=measurement['source']['sha256'])
+        if actual:
+            meta['original_action_index'] = actual['index']
         for j, element in enumerate(measurement['paint']):
             record = rectangle(meta, ('audit', 'ui_measurements', i, 'paint', j, 'bounds'),
                                element['label'], element['bounds'], viewport_size=viewport)
-            if element['id'] == 'ok':
+            if actual and element['id'] == 'ok':
                 controls[actual['index']] = record
             if 'rectangle' in kinds:
                 yield record
@@ -2019,6 +2023,16 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
                                point=queue['tile'], source_receipt_sha256=receipt,
                                production_project=queue['project'], production_minerals=queue['minerals'],
                                actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
+    if 'point' in kinds and (rollover := audit.get('oak_rollover')):
+        for i, stage in enumerate(rollover['measurement']['actual_stages']):
+            city = stage['observed_city']
+            yield dict(common, checkpoint=f"{rollover['source_id']}:{i}",
+                       pointer=pointer(('audit', 'oak_rollover', 'measurement', 'actual_stages', i, 'observed_city', 'tile')),
+                       kind='point', space=MAP_TILE, label='Oak Workshop design production', point=city['tile'],
+                       viewport_sha256=stage['frame_sha256'], source_receipt_sha256=stage['sha256'],
+                       native_turn=stage['observed_native_turn'], modal=stage['observed_modal'],
+                       production_project=city['project'], production_minerals=city['minerals'],
+                       actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['base_slot']})
     matched_controls = {}
     save = audit['save_game']
     if 'confirmation' in save:
