@@ -1556,9 +1556,11 @@ def classic_city_readback_native_locations(document, frames, metadata):
         for i, phase in enumerate(phases):
             path = ('measured_rival_city_phases', site, i)
             checkpoint, receipt = phase['checkpoint'], phase['native_world_sha256']
-            yield city_location((*path, 'city'), checkpoint, phase['city'], receipt)
-            for j, unit in enumerate(phase['measured_home_actors']):
-                yield unit_location((*path, 'measured_home_actors', j), checkpoint, unit, receipt)
+            if city := phase['city']:
+                yield city_location((*path, 'city'), checkpoint, city, receipt)
+            for field in ('measured_home_actors', 'site_actors', 'home_actors'):
+                for j, unit in enumerate(phase.get(field, ())):
+                    yield unit_location((*path, field, j), checkpoint, unit, receipt)
     for i, site in enumerate(document.get('morgan_site_phases', ())):
         path = ('morgan_site_phases', i)
         checkpoint, receipt = site['checkpoint'], site['native_world_sha256']
@@ -1733,6 +1735,17 @@ def campaign_locations(directory, kinds=('rectangle',)):
             elif classic_colony:
                 frame['viewport_sha256'] = measured['frame_sha256']
             yield from campaign_geometry(elements, path, checkpoint, viewport, frame, kinds)
+            if ('point' in kinds and classic_colony and isinstance(elements, dict)
+                    and elements.get('view') == 'laboratory-summary' and elements['selected_tab'] == 'bases'):
+                for j, row in enumerate(elements['rows']):
+                    if 'native_city_tile' not in row:
+                        continue
+                    yield dict(frame, kind='point', space=MAP_TILE, label=row['name']['label'],
+                               point=row['native_city_tile'], pointer=json_pointer((*path, 'rows', j, 'native_city_tile')),
+                               source_receipt_sha256=measured['native_world_sha256'],
+                               related_paint_pointer=json_pointer((*path, 'rows', j, 'name', 'bounds')),
+                               painted_labs_per_year=row['per_year']['painted_value'],
+                               actor={'kind': 'base', 'owner_slot': 1, 'native_slot': row['native_city_slot']})
             if 'point' in kinds:
                 for element_index, element in enumerate(elements):
                     if 'input_xy' in element:

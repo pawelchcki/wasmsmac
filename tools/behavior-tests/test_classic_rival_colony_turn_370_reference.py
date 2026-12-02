@@ -126,3 +126,26 @@ class ClassicRivalColonyTurn370Tests(ContinuingReportCadence, unittest.TestCase)
         original = {r['year']:r['gaian_rover_formers'][0] for r in self.record['rover_formers_native_samples']}
         self.assertEqual([(original[y]['damage'],original[y]['spent']) for y in range(2466,2472)],
                          [(0,0),(7,3),(5,0),(3,0),(2,0),(2,0)])
+
+
+    def test_public_laboratory_and_rival_sites_keep_separate_location_evidence(self):
+        rows = [r for r in campaign_locations(ROOT, ('point', 'rectangle')) if r['case'] == self.case]
+        rectangles = {r['pointer']: r for r in rows if r['kind'] == 'rectangle'}
+        lab_inputs = [r for r in rows if r['kind'] == 'point' and r['space'] == VIEWPORT_SPACE
+                      and r['checkpoint'].startswith('pre370-')]
+        self.assertEqual([r['point'] for r in lab_inputs],
+                         [[60,539],[25,376],[280,510],[175,585],[69,585],[635,520]])
+        self.assertTrue(all(r['viewport_sha256'] == rectangles[r['control_pointer']]['viewport_sha256']
+                            for r in lab_inputs))
+        labs, = (r for r in rows if r['kind'] == 'point' and r.get('painted_labs_per_year') == 2)
+        self.assertEqual((labs['space'], labs['point'], labs['actor']['native_slot']), (MAP_TILE, [67,57], 0))
+        self.assertEqual(rectangles[labs['related_paint_pointer']]['bounds'], [15,609,96,619])
+        scoped = [r for r in rows if r['pointer'].startswith('/measured_rival_city_phases/')]
+        previous, = (r for r in scoped if r['checkpoint'] == 'my2461-adopted-same-process-map'
+                     and r['pointer'].startswith('/measured_rival_city_phases/morgan_solarfex/'))
+        self.assertEqual((previous['label'], previous['point']), ('Colony Pod', [44,56]))
+        founded, = (r for r in scoped if r['checkpoint'] == 'my2462-advance' and r['label'] == 'Morgan Solarfex')
+        self.assertEqual((founded['point'], founded['production_minerals']), ([44,56], 10))
+        loss = [r for r in scoped if r['label'] == 'Hole of Aspiration' and r['checkpoint'] in (
+                'my2462-advance', 'my2463-advance', 'my2463-advance-after-security-chief-hive-eradication')]
+        self.assertEqual([(r['point'], r['actor']['owner_slot']) for r in loss], [([70,20],2),([70,20],6),([70,20],6)])
