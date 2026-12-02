@@ -111,8 +111,16 @@ class ClassicRivalColonyQueueReplayTests(unittest.TestCase):
     def test_public_original_queue_inputs_and_native_base_positions(self):
         rows = [r for r in campaign_locations(ROOT, ('point', 'rectangle')) if r['case'] == self.case]
         rectangles = {r['pointer']: r for r in rows if r['kind'] == 'rectangle'}
-        clicks = [r for r in rows if r['kind'] == 'point' and r['space'] == VIEWPORT_SPACE]
+        clicks = [r for r in rows if r['kind'] == 'point' and r['space'] == VIEWPORT_SPACE and 'control_pointer' in r]
         self.assertEqual(len(clicks), 29)
+        self.assertEqual(len([r for r in clicks if r.get('target_tile_pointer', '').endswith('/capital_hit/native_tile')]), 3)
+        for click in clicks:
+            if not click.get('target_tile_pointer', '').endswith('/capital_hit/native_tile'):
+                continue
+            tile, = (r for r in rows if r['pointer'] == click['target_tile_pointer'])
+            canvas, = (r for r in rows if r['pointer'] == click['target_canvas_pointer'])
+            self.assertEqual((click['point'], canvas['point'], tile['point']), ([528, 312], [528, 312], [67, 57]))
+
         slot = [r for r in clicks if r['label'] in ('OPEN WAITING SLOT 1 CONTEXT', 'WAITING SLOT 1')]
         self.assertEqual([r['point'] for r in slot], [[182, 605]] * 2)
         self.assertEqual([rectangles[r['control_pointer']]['bounds'] for r in slot], [[149, 602, 232, 609]] * 2)

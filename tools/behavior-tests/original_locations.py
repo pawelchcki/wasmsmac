@@ -352,6 +352,8 @@ def point_space(key, parent_key, node, value):
         return VIEWPORT_SPACE
     if key == 'viewport_point' and all(field in node for field in ('after', 'control', 'control_bounds')):
         return VIEWPORT_SPACE
+    if (parent_key, key) == ('capital_hit', 'point') and is_rectangle(node.get('camera_linked_bounds')):
+        return VIEWPORT_SPACE
     if key.endswith('_local_point') and node.get('space') == LOCAL:
         return LOCAL
     if ((key == 'projected_center' and 'tile_xy' in node and 'after_terrain_pixels' in node)
@@ -1532,6 +1534,9 @@ def classic_colony_campaign_pointers(document, metadata, viewport, kinds=('point
             if control == pick_control:
                 entry['target_tile_pointer'] = json_pointer((*path, 'map_pick', 'tile_xy'))
                 entry['target_canvas_pointer'] = json_pointer((*path, 'map_pick', 'point'))
+            elif (hit := elements.get('capital_hit')) and (hit['point'], hit['camera_linked_bounds']) == (point, action['bounds']):
+                entry['target_tile_pointer'] = json_pointer((*path, 'capital_hit', 'native_tile'))
+                entry['target_canvas_pointer'] = json_pointer((*path, 'capital_hit', 'point'))
             if 'input_kind' in action:
                 entry['input_kind'] = action['input_kind']
             if 'mouse_button' in action:

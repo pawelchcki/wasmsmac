@@ -100,8 +100,16 @@ class ClassicRivalColonyHurryReplayTests(unittest.TestCase):
 
     def test_public_original_hurry_controls_and_native_stock_positions(self):
         rows = [r for r in campaign_locations(ROOT, ('point', 'rectangle')) if r['case'] == self.case]
-        clicks = [r for r in rows if r['kind'] == 'point' and r['space'] == VIEWPORT_SPACE]
+        clicks = [r for r in rows if r['kind'] == 'point' and r['space'] == VIEWPORT_SPACE and 'control_pointer' in r]
         self.assertEqual(len(clicks), 20)
+        self.assertEqual(len([r for r in clicks if r.get('target_tile_pointer', '').endswith('/capital_hit/native_tile')]), 2)
+        for click in clicks:
+            if not click.get('target_tile_pointer', '').endswith('/capital_hit/native_tile'):
+                continue
+            tile, = (r for r in rows if r['pointer'] == click['target_tile_pointer'])
+            canvas, = (r for r in rows if r['pointer'] == click['target_canvas_pointer'])
+            self.assertEqual((click['point'], canvas['point'], tile['point']), ([528, 312], [528, 312], [67, 57]))
+
         indexes = {r['pointer']: r for r in rows if r['kind'] == 'rectangle'}
         by_checkpoint = {r['checkpoint']: r for r in clicks}
         for name in ('hurry-payment-draft', 'hurry-payment-draft-repeat'):
