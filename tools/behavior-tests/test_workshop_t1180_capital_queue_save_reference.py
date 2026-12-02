@@ -5,7 +5,7 @@ from pathlib import Path
 import unittest
 
 from compare import read_json, validate_observations
-from original_locations import VIEWPORT_SPACE, element_metadata, trace_input_clicks, walk_geometry
+from original_locations import MAP_TILE, VIEWPORT_SPACE, element_metadata, locations, trace_input_clicks, walk_geometry
 from test_workshop_t1180_capital_queue_capacity_reference import BOUNDARY, FULL
 from test_workshop_t1180_quantum_apply_no_reference import OAK_QUEUE
 from test_workshop_t1180_quantum_draft_cancel_reference import SOURCE, SIZE, elements
@@ -102,6 +102,30 @@ class WorkshopT1180CapitalQueueSaveTests(unittest.TestCase):
         for _, path, _, _, space, _ in [*inputs, *walk_geometry(self.output, ('rectangle', 'point'))]:
             if space == VIEWPORT_SPACE:
                 self.assertEqual(element_metadata(self.output, path, space)['viewport_size'], SIZE, path)
+
+
+    def test_public_locations_link_all_original_physical_inputs(self):
+        rows = [row for row in locations(ROOT.parent, ('point', 'rectangle')) if row['case'] == STEM]
+        locations_by_path = {row['pointer']: row for row in rows}
+        clicks = [row for row in rows if row['kind'] == 'point' and 'control_id' in row]
+        self.assertEqual(len(clicks), 13)
+        self.assertTrue(all(row['repeat'] == 2 and row['viewport_size'] == SIZE for row in clicks))
+        source_selectors = [(row['checkpoint'], row['point']) for row in clicks if '/source_load/' in row['pointer']]
+        self.assertEqual(source_selectors, [('source-load-selector', [425, 216]), ('source-load-selector', [438, 512]),
+                                            ('source-load-summary', [357, 469])])
+        for row in clicks:
+            self.assertEqual(row['space'], VIEWPORT_SPACE)
+            if row['control_id'] == 'capital-map-tile':
+                tile = locations_by_path[row['target_tile_pointer']]
+                origin = locations_by_path[row['target_canvas_pointer']]
+                self.assertEqual((tile['space'], tile['point']), (MAP_TILE, [0, 38]))
+                self.assertEqual((origin['space'], origin['point']), (VIEWPORT_SPACE, [528, 312]))
+                continue
+            control = locations_by_path[row['control_pointer']]
+            self.assertEqual((control['checkpoint'], control['space']), (row['checkpoint'], VIEWPORT_SPACE))
+            left, top, right, bottom = control['bounds']
+            x, y = row['point']
+            self.assertTrue(left <= x < right and top <= y < bottom)
 
 
 if __name__ == '__main__':

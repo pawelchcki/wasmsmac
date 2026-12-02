@@ -156,6 +156,7 @@ CAPITAL_QUEUE_EDIT_CONTRACT = 'reference.workshop_t1180_capital_queue_edit.v1'
 CAPITAL_QUEUE_CANCEL_CONTRACT = 'reference.workshop_t1180_capital_queue_cancel.v1'
 CAPITAL_QUEUE_CAPACITY_CONTRACT = 'reference.workshop_t1180_capital_queue_capacity.v1'
 CAPITAL_QUEUE_MIDDLE_CONTRACT = 'reference.workshop_t1180_capital_queue_middle.v1'
+CAPITAL_QUEUE_SAVE_CONTRACT = 'reference.workshop_t1180_capital_queue_save.v1'
 QUANTUM_DRAFT_TITLE_GEOMETRY = Path('state_trace/workshop-t1180-quantum-draft-title-geometry.json')
 WORKSHOP_SAVE_LOAD_CONTRACTS = {
     TRANCE_ALLOCATION_CONTRACT,
@@ -219,6 +220,7 @@ TRACE_CLICK_CONTRACTS = {
     CAPITAL_QUEUE_CANCEL_CONTRACT,
     CAPITAL_QUEUE_CAPACITY_CONTRACT,
     CAPITAL_QUEUE_MIDDLE_CONTRACT,
+    CAPITAL_QUEUE_SAVE_CONTRACT,
     'reference.workshop_cityless.v1',
     'reference.workshop_plasma_probe.v1',
     'reference.workshop_t700_free_upgrade.v1',
@@ -870,6 +872,13 @@ def locations(directory, kinds=('rectangle',)):
                 if 'point' in kinds and contract in TRACE_CLICK_CONTRACTS:
                     geometry = chain(geometry, trace_input_clicks(
                         output, unnamed_labels=UNNAMED_TRACE_CLICK_LABELS.get(contract)))
+                if 'point' in kinds and contract == CAPITAL_QUEUE_SAVE_CONTRACT:
+                    geometry = chain(geometry, (
+                        ('point', ('source_load', phase, receipt, 'click_viewport_point'),
+                         output['source_load'][phase][receipt]['control'], f'source-load-{phase}', VIEWPORT_SPACE,
+                         output['source_load'][phase][receipt]['click_viewport_point'])
+                        for phase, receipt in (('selector', 'input'), ('summary', 'input'))
+                    ))
                 if 'point' in kinds and contract in WORKSHOP_SAVE_LOAD_CONTRACTS:
                     for phase, receipt in (('selector', 'input'), ('summary', 'input')):
                         stage = output['load'][phase]
@@ -926,6 +935,8 @@ def locations(directory, kinds=('rectangle',)):
                             space = VIEWPORT_SPACE
                     if contract in WORKSHOP_SAVE_LOAD_CONTRACTS and path[:1] == ('load',):
                         checkpoint = f'load-{path[1]}'
+                    if contract == CAPITAL_QUEUE_SAVE_CONTRACT and path[:1] == ('source_load',):
+                        checkpoint = f'source-load-{path[1]}'
                     entry = {'source': source_name, 'pointer': json_pointer(('observations', index, 'output', *path)),
                              'edition': ORIGINALS[executable], 'executable_sha256': executable,
                              'repeat': data['repeat'], 'case': observation['id'], 'checkpoint': checkpoint,
@@ -976,7 +987,8 @@ def locations(directory, kinds=('rectangle',)):
                                 entry['target_tile_pointer'] = json_pointer(('observations', index, 'output', *stage_path,
                                                                              'queue', 'tile'))
                             if (contract in (QUANTUM_TWO_PROJECTS_CONTRACT, QUANTUM_WAITING_PROJECT_CONTRACT,
-                                             CAPITAL_QUEUE_EDIT_CONTRACT, CAPITAL_QUEUE_CAPACITY_CONTRACT)
+                                             CAPITAL_QUEUE_EDIT_CONTRACT, CAPITAL_QUEUE_CAPACITY_CONTRACT,
+                                             CAPITAL_QUEUE_SAVE_CONTRACT)
                                     and control == 'capital-map-tile'):
                                 capital = (*stage_path, 'city_projection', 'capital')
                                 entry['target_tile_pointer'] = json_pointer(('observations', index, 'output', *capital, 'tile_xy'))
