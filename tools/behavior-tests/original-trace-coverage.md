@@ -107,6 +107,33 @@ proof](ui/unit-workshop-browser-proof-v1.md)
 
 ## Original captures added since the baseline
 
+The paired Alien Crossfire Workshop route follows the applied Recon Rover
+through 20 ordinary turns, two original Save Game confirmations and 21
+settled all-faction worlds. The location index links 89 measured mouse
+inputs and 77,385 paired native placements, including 43,008 actor
+positions, 777 city positions and 33,600 tiles. A new copy of this design
+was not observed during the sampled interval.
+[Original Workshop role and progress](state_trace/workshop-t1180-role-progress-contract.md)
+
+The Classic Economy Scan records two selections, an automatic Who’s Who
+rotation and a return to the Main Scan in one original mission year. Its
+12 input locations resolve to measured controls. The actor index binds
+both native capital readbacks and the 33 native rival cities shown by the
+roster receipt. The painted economy totals and the capital’s local
+Economy, Psych and Labs values retain their separate scopes.
+[Original Economy Scan](state_trace/classic-rival-colony-cadence-economy-scan-turn-420.md)
+
+The Classic orbital attack captures 16 sampled burst poses and the
+transition to the result notice. Two matched pairs at different SFX
+gains confirm audio signal at stock gain and digital silence at the
+original left stop. All four runs keep the same 13 mechanics checkpoints.
+The Human Genome trace captures the Datalinks title, construction notice
+and two locator pulses at the native project city. Individual sounds and
+full-screen original movie playback remain open.
+[Orbital attack presentation](ui/classic-orbital-attack-presentation.md) ·
+[Controlled SFX gain](ui/classic-orbital-attack-sfx-gain.md) ·
+[Human Genome presentation](ui/classic-human-genome-presentation.md)
+
 The AI opening trace records one repeat-2 original scenario and five
 checkpoints across Mission Years 2101–2103. It retains all seven factions
 and their units and bases, including movement, orders, damage, worked tiles, actual
