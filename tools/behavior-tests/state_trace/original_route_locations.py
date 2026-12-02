@@ -1146,7 +1146,7 @@ def morgan_queue_locations(source, document, stage_lookup):
 
 def measured_save_confirmation(directory, source, document):
     case = source.stem
-    if case not in ('citizen-gaian-my3231', 'citizen-gaian-my3241', 'citizen-gaian-my3251'):
+    if case not in ('citizen-gaian-my3231', 'citizen-gaian-my3241', 'citizen-gaian-my3251', 'citizen-gaian-my3261'):
         return
     audit = document['audit']
     save = audit['save_game']
@@ -1223,6 +1223,36 @@ def t1150_riot_locations(directory, source, document):
                             viewport_size=record['viewport_size'], role=element['role'], measurement=element['measurement'],
                             element_state=state, crop_rgb_sha256=element['region_rgb_sha256'],
                             originally_activated=element['id'] == activated_control(checkpoint))
+
+
+def t1160_production_locations(source, document, stage_lookup):
+    audit = document['audit']
+    workshop = audit['workshop']
+    for i, sample in enumerate(workshop['settled_build']):
+        queue = sample['native_oak']
+        yield dict(stage_metadata(source, *stage_lookup[f"MY{sample['year']}"]),
+                   pointer=pointer(('audit', 'workshop', 'settled_build', i, 'native_oak', 'tile')),
+                   kind='point', space=MAP_TILE, label='Resplendent Oak', point=queue['tile'],
+                   source_receipt_sha256=sample['world']['sha256'], production_project=queue['project'],
+                   production_minerals=queue['minerals'], scoped_actor_count=sample['scoped_actor_count'],
+                   actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
+    for i, original in enumerate(workshop['rollovers']):
+        scope = original['native_scope']
+        stage = stage_metadata(source, *stage_lookup[original['settled_stage']])
+        evidence = dict(stage, source_receipt_sha256=original['direct_source']['sha256'])
+        for j, tile in enumerate(scope['route_terrain_and_occupants']):
+            yield dict(evidence, pointer=pointer(('audit', 'workshop', 'rollovers', i, 'native_scope',
+                                                 'route_terrain_and_occupants', j, 'tile')),
+                       kind='point', space=MAP_TILE, label='Original Oak production-site tile', point=tile['tile'],
+                       occupant_slot=tile['native_terrain']['occupant_slot'])
+    for i, sample in enumerate(audit['ascetic_virtues']['stages']):
+        queue = sample['queue']
+        yield dict(stage_metadata(source, *stage_lookup[sample['stage']]),
+                   pointer=pointer(('audit', 'ascetic_virtues', 'stages', i, 'queue', 'tile')),
+                   kind='point', space=MAP_TILE, label=queue['city_name'], point=queue['tile'],
+                   source_receipt_sha256=sample['source']['sha256'], production_project=queue['project'],
+                   production_minerals=queue['minerals'], original_project_registry_slot=sample['registry'],
+                   actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
 
 
 def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
@@ -1497,7 +1527,7 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                 if project := stage.get('named_project_readback'):
                     sources = stage['source']
                     receipt = (sources.get('theory_of_everything_sha256') or sources.get('space_elevator_project_sha256')
-                               or sources['named-project_sha256'])
+                               or sources.get('ascetic-virtues_sha256') or sources['named-project_sha256'])
                     yield from named_project_locations(project, stage_path, dict(metadata, source_receipt_sha256=receipt))
                 for position, city in enumerate(stage.get('original_city_names', ())):
                     yield dict(metadata, pointer=pointer((*stage_path, 'original_city_names', position, 'tile')),
@@ -1566,6 +1596,8 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
             if 'point' in kinds:
                 yield from storm_intake_locations(source, document, stage_lookup)
         if 'point' in kinds:
+            if source.stem == 'citizen-gaian-my3261':
+                yield from t1160_production_locations(source, document, stage_lookup)
             if source.stem == 'citizen-gaian-my3241':
                 yield from oak_collapse_locations(source, document, stage_lookup)
                 yield from morgan_queue_locations(source, document, stage_lookup)
@@ -1597,7 +1629,7 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
             audit = document.get('audit', {})
             seam = audit.get('seam_input', {})
             extension = audit.get('same_year_extension')
-            original_late_audit = audit if late_campaign or source.stem == 'citizen-gaian-my3241' else {}
+            original_late_audit = audit if late_campaign or source.stem in ('citizen-gaian-my3241', 'citizen-gaian-my3261') else {}
             orbital_inputs = {item['input']['index']: (i, item)
                               for i, item in enumerate(audit.get('orbital', ()) if late_campaign else ())}
             click_frames = {item['index']: item['before_frame']['sha256']
