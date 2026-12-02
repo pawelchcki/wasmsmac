@@ -1,6 +1,7 @@
 """Index native locations and measured paint from original campaign routes."""
 
 from collections import Counter
+from hashlib import sha256
 import json
 import re
 from itertools import chain
@@ -20,6 +21,8 @@ AIR_SOURCE = Path('state_trace/workshop-air-campaign-observations/citizen-gaian-
 PROMETHEUS_SOURCE = Path('state_trace/prometheus-campaign-observations/citizen-gaian-my2534.json')
 RETIREMENT_SOURCE = Path('state_trace/retirement-campaign-observations/citizen-gaian-my2600.json')
 FOLLOW_ON_DIRECTORY = Path('state_trace/post-retirement-campaign-observations')
+RECOVERED_CAMPAIGN_SOURCE = Path('state_trace/recovered-campaign-observations/citizen-gaian-my3311.json')
+RECOVERED_CAMPAIGN_GEOMETRY = RECOVERED_CAMPAIGN_SOURCE.with_name('citizen-gaian-my3311-geometry.json')
 SOLAR_FLARE_SOURCE = Path('state_trace/solar-flare-campaign-observations/citizen-gaian-my2666.json')
 ASTEROID_SOURCE = Path('state_trace/asteroid-campaign-observations/citizen-gaian-my2682.json')
 COMMAND_NEXUS_SOURCE = Path('state_trace/command-nexus-campaign-observations/citizen-gaian-command-nexus.json')
@@ -1810,6 +1813,114 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                 yield dict(metadata, pointer=pointer(('original_inputs', index, 'point')),
                            kind='point', space=VIEWPORT_SPACE, label=label, point=action['point'],
                            viewport_size=document['coordinates']['viewport_size'])
+
+
+
+def recovered_campaign_locations(directory, kinds=('rectangle',)):
+    source = RECOVERED_CAMPAIGN_SOURCE
+    path = directory / source
+    if not path.is_file():
+        return
+    raw = path.read_bytes()
+    document = json.loads(raw)
+    provenance = document['provenance']
+    viewport = document['coordinates']['viewport_size']
+    if (document['version'] != 1 or document['mode'] != 'original campaign with authenticated restart'
+            or provenance['executable_sha256'] != EXECUTABLE or viewport != [1024, 768]):
+        raise ValueError(f'Unsupported original campaign location schema at {source.name}')
+    common = dict(source=source.as_posix(), edition='alien-crossfire', executable_sha256=EXECUTABLE,
+                  case=source.stem, observation_mode=document['mode'])
+    audit = document['audit']
+    save = audit['save_game']
+    save_bounds = ('audit', 'save_game', 'original_controls')
+    ok, = [index for index, control in enumerate(save['original_controls']) if control['id'] == 'ok']
+    controls = {}
+    geometry = json.loads((directory / RECOVERED_CAMPAIGN_GEOMETRY).read_bytes())
+    if (geometry['version'], geometry['case'], geometry['campaign_sha256']) != (1, source.stem, sha256(raw).hexdigest()):
+        raise ValueError('Measured original geometry belongs to a different campaign')
+    for i, stage in enumerate(geometry['research_paint']):
+        meta = dict(common, source=RECOVERED_CAMPAIGN_GEOMETRY.as_posix(), original_epoch=stage['epoch'],
+                    checkpoint=stage['checkpoint'], original_action_index=stage['input_index'],
+                    viewport_sha256=stage['frame_sha256'])
+        for j, element in enumerate(stage['paint']):
+            record = rectangle(meta, ('research_paint', i, 'paint', j, 'bounds'), element['label'], element['bounds'],
+                               viewport_size=viewport, role=element['role'], measurement=element['measurement'],
+                               crop_rgb_sha256=element['crop_rgb_sha256'])
+            if element['id'] == stage['activated_control']:
+                controls[stage['epoch'], stage['input_index']] = record
+            if 'rectangle' in kinds:
+                yield record
+    matches = {(r['epoch'], r['input_index']): r for r in geometry['actual_control_matches']}
+    notice_controls = {}
+    for i, notice in enumerate(audit['recovery_notices']):
+        ok_index, = [j for j, item in enumerate(notice['paint']) if item['id'] == 'ok']
+        notice_controls[notice['id']] = (pointer(('audit', 'recovery_notices', i, 'paint', ok_index, 'bounds')),
+                                         notice.get('original_frame_sha256') or notice['current_frame_sha256'])
+    for i, stage in enumerate(document['route']):
+        for entry in stage_locations(source, document, ('route', i), stage, kinds):
+            yield dict(entry, observation_mode=document['mode'], original_epoch=stage['epoch'],
+                       source_receipt_sha256=stage['source']['checkpoint_sha256'])
+    if 'rectangle' in kinds:
+        for i, load in enumerate(audit['seam']['loads']):
+            for geometry, frame, name in (('original_load_controls', 'original_load_selector', 'load-selector'),
+                                          ('original_summary_controls', 'original_load_summary', 'load-summary')):
+                metadata = dict(common, original_epoch=load['epoch'], checkpoint=name,
+                                viewport_sha256=load[frame]['sha256'], source_receipt_sha256=load['receipt']['sha256'])
+                for j, element in enumerate(load[geometry]):
+                    yield rectangle(metadata, ('audit', 'seam', 'loads', i, geometry, j, 'bounds'),
+                                    element['label'], element['bounds'], viewport_size=viewport,
+                                    role=element['role'], measurement=element['measurement'])
+        for i, notice in enumerate(audit['recovery_notices']):
+            frame = notice.get('original_frame_sha256') or notice['current_frame_sha256']
+            metadata = dict(common, original_epoch=notice['epoch'], checkpoint=notice['id'], viewport_sha256=frame,
+                            source_receipt_sha256=notice['source']['sha256'])
+            for j, element in enumerate(notice['paint']):
+                yield rectangle(metadata, ('audit', 'recovery_notices', i, 'paint', j, 'bounds'),
+                                element['label'], element['bounds'], viewport_size=viewport)
+        metadata = dict(common, original_epoch=save['epoch'], checkpoint='save-name-verified',
+                        viewport_sha256=save['original_named_frame']['sha256'],
+                        source_receipt_sha256=save['receipt']['sha256'])
+        for i, element in enumerate(save['original_controls']):
+            yield rectangle(metadata, (*save_bounds, i, 'bounds'), element['label'], element['bounds'],
+                            viewport_size=viewport, role=element['role'], measurement=element['measurement'])
+    if 'point' in kinds:
+        for i, action in enumerate(document['original_inputs']):
+            if 'point' not in action:
+                continue
+            epoch, index = action['epoch'], action['index']
+            metadata = dict(common, original_epoch=epoch, checkpoint=f'{epoch}:input-{index}',
+                            original_action_index=index, native_year=action.get('native_year', action.get('year')),
+                            source_receipt_sha256=audit['journal_sources'][epoch]['sha256'])
+            label = 'Turn Complete' if action['action'] == 'turn-complete' else 'Original pointer input'
+            if before := action.get('before_frame'):
+                metadata['viewport_sha256'] = before['sha256']
+            if control := controls.get((epoch, index)):
+                if metadata['viewport_sha256'] != control['viewport_sha256']:
+                    raise ValueError('Measured original research control frame differs')
+                label = control['label']
+                metadata['related_control'] = {key: control[key] for key in ('source', 'pointer', 'viewport_sha256')}
+            if matched := matches.get((epoch, index)):
+                if matched['checkpoint'] == 'save-name-verified':
+                    label = 'Save confirmation'
+                    control_path = pointer((*save_bounds, ok, 'bounds'))
+                    named_frame = save['original_named_frame']['sha256']
+                    metadata['transport_receipt_sha256'] = save['save_transport']['sha256']
+                else:
+                    label = 'Hercules announcement OK'
+                    control_path, named_frame = notice_controls[matched['checkpoint']]
+                if (metadata['viewport_sha256'], named_frame) != (matched['actual_before_frame_sha256'],
+                                                                 matched['named_frame_sha256']):
+                    raise ValueError('Matched original control crop source frames differ')
+                metadata.update(control_pointer=control_path, control_viewport_sha256=named_frame,
+                                control_measurement_frame_sha256=metadata['viewport_sha256'],
+                                control_region_rgb_sha256=matched['matched_rgb_regions'][matched['activated_control']])
+            yield dict(metadata, pointer=pointer(('original_inputs', i, 'point')), kind='point',
+                       space=VIEWPORT_SPACE, label=label, point=action['point'], viewport_size=viewport)
+        (notice_index, nessus), = [(i, notice) for i, notice in enumerate(audit['recovery_notices']) if notice['id'] == 'nessus']
+        yield dict(common, original_epoch=nessus['epoch'], checkpoint='nessus', kind='point', space=MAP_TILE,
+                   pointer=pointer(('audit', 'recovery_notices', notice_index, 'original_tile')), label=nessus['original_city_name'],
+                   point=nessus['original_tile'], source_receipt_sha256=nessus['source']['sha256'],
+                   actor={'kind': 'base', 'owner_slot': nessus['prior_queue']['owner'], 'native_slot': nessus['native_slot']})
 
 
 def solar_flare_campaign_locations(directory, kinds=('rectangle',)):

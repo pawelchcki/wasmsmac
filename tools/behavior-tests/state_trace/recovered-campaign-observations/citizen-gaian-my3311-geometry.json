@@ -1,0 +1,225 @@
+{
+  "version": 1,
+  "case": "citizen-gaian-my3311",
+  "campaign_sha256": "6452936e3589bd24029b043cf4ab8193f077edc26ef9fa04e9cb9904f8594ef0",
+  "research_paint": [
+    {
+      "epoch": "first",
+      "checkpoint": "quantum-machinery-award",
+      "input_index": 5569,
+      "frame_sha256": "c6dce671e9c859176478bdbcc2de6341e6398561e13ab3f583a49d362ed9807f",
+      "activated_control": "ok",
+      "paint": [
+        {
+          "id": "breakthrough",
+          "label": "OUR RESEARCHERS HAVE MADE A BREAKTHROUGH!",
+          "bounds": [
+            321,
+            104,
+            701,
+            116
+          ],
+          "role": "text",
+          "measurement": "ocr-glyph-span",
+          "crop_rgb_sha256": "2e21945c00c4f92e8844a8607a020a04c14781fe1859ce828995c3f9fe1c8160"
+        },
+        {
+          "id": "title",
+          "label": "QUANTUM MACHINERY",
+          "bounds": [
+            359,
+            136,
+            666,
+            175
+          ],
+          "role": "text",
+          "measurement": "ocr-glyph-span",
+          "crop_rgb_sha256": "ae8df3f7543140c503870af02a12bf442d7ff084cdcbcdb5f51c1b1db7603eee"
+        },
+        {
+          "id": "converter",
+          "label": "QUANTUM CONVERTER",
+          "bounds": [
+            256,
+            372,
+            368,
+            385
+          ],
+          "role": "text",
+          "measurement": "ocr-glyph-span",
+          "crop_rgb_sha256": "cfe32af7dc9112330053938d6db80bee315508f526e1f316f712cca602f6e6a8"
+        },
+        {
+          "id": "graviton",
+          "label": "GRAVITON THEORY",
+          "bounds": [
+            518,
+            372,
+            610,
+            386
+          ],
+          "role": "text",
+          "measurement": "ocr-glyph-span",
+          "crop_rgb_sha256": "9b515ff9b457a3325069ad4baffe93ee56f5777827e2774d01b57a1b9b60a9e5"
+        },
+        {
+          "id": "laser",
+          "label": "QUANTUM LASER (16)",
+          "bounds": [
+            253,
+            461,
+            389,
+            487
+          ],
+          "role": "text",
+          "measurement": "ocr-readout-region",
+          "crop_rgb_sha256": "0b9c467df8ff7838717c5002e91abb6184fede81a990f86ae6b58d1d4425890e"
+        },
+        {
+          "id": "ok",
+          "label": "OK",
+          "bounds": [
+            252,
+            649,
+            772,
+            669
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "crop_rgb_sha256": "1393d390b94c0825a226b8e06904669b3ef8b0f00cb52d33652868dec922ba57"
+        }
+      ]
+    },
+    {
+      "epoch": "first",
+      "checkpoint": "quantum-machinery-chooser",
+      "input_index": 5570,
+      "frame_sha256": "886f8cc9b8772359b8e985536f708339dab42dde2819475b15182982b83090c1",
+      "activated_control": "card-1",
+      "paint": [
+        {
+          "id": "title",
+          "label": "SELECT RESEARCH GOAL",
+          "bounds": [
+            407,
+            125,
+            615,
+            149
+          ],
+          "role": "text",
+          "measurement": "ocr-glyph-span",
+          "crop_rgb_sha256": "644006fb8b77b5b07d40e005b037e212ff8f81e478167b92110816061d0081cd"
+        },
+        {
+          "id": "card-0",
+          "label": "CENTAURI EMPATHY",
+          "bounds": [
+            31,
+            159,
+            347,
+            635
+          ],
+          "role": "technology-card",
+          "measurement": "painted-control",
+          "crop_rgb_sha256": "f76f1f5b8b247ce22158561e6cc55bd704dae252c22fc698f54593fd6b6e482e"
+        },
+        {
+          "id": "title-0",
+          "label": "CENTAURI EMPATHY",
+          "bounds": [
+            115,
+            168,
+            262,
+            187
+          ],
+          "role": "text",
+          "measurement": "ocr-glyph-span",
+          "crop_rgb_sha256": "361da855b70259589cebbbbef29d99b496bda738bfe507b50a820f4766427bb2"
+        },
+        {
+          "id": "card-1",
+          "label": "NEURAL GRAFTING",
+          "bounds": [
+            351,
+            159,
+            669,
+            635
+          ],
+          "role": "technology-card",
+          "measurement": "painted-control",
+          "crop_rgb_sha256": "3f67d06a792e33dc2d92f4776d58ac97e987bed8ca51772fb35eeb8ff2fdc7f0"
+        },
+        {
+          "id": "title-1",
+          "label": "NEURAL GRAFTING",
+          "bounds": [
+            446,
+            168,
+            569,
+            187
+          ],
+          "role": "text",
+          "measurement": "ocr-glyph-span",
+          "crop_rgb_sha256": "850447b39e46d8c2dd2c5e8649fc6bea3cae73f9edf91d04a2b0e75ed9f7872b"
+        },
+        {
+          "id": "card-2",
+          "label": "FIELD MODULATION",
+          "bounds": [
+            673,
+            159,
+            991,
+            635
+          ],
+          "role": "technology-card",
+          "measurement": "painted-control",
+          "crop_rgb_sha256": "5bfd2a8efa8ea89bbbd5446d04a8f2c741e6857f9fb3ea1cfd27eeb283c7c5a3"
+        },
+        {
+          "id": "title-2",
+          "label": "FIELD MODULATION",
+          "bounds": [
+            763,
+            168,
+            896,
+            183
+          ],
+          "role": "text",
+          "measurement": "ocr-glyph-span",
+          "crop_rgb_sha256": "ce991a46e5ff85a6961214f983849e28021e28acb19500b243bf538ae61be4bb"
+        }
+      ]
+    }
+  ],
+  "actual_control_matches": [
+    {
+      "epoch": "recovery",
+      "checkpoint": "save-name-verified",
+      "input_index": 37,
+      "named_frame_sha256": "d5a1f0e2bfc6f70840b862f41956688150cccdcd21af7886058cb5fba5d0e1a8",
+      "actual_before_frame_sha256": "b8a77080d391401536d145b08eb0e9b81201a4d340e0fd9575362224afa9e7f6",
+      "activated_control": "ok",
+      "matched_rgb_regions": {
+        "ok": "d8ef9b1b39e62bd820bb0785e39a46b4b518dffbf01f44f14818c4f3d7234449",
+        "ok-label": "c2638b98d238fc1afe261e55d86b238c61b92f1b0e5846ccba08a17cad0b3248",
+        "cancel": "7cc3a2b96b75a21b3ca6c580594c3a2726ea79cb8c0899233a8b8a39d98520f0",
+        "cancel-label": "46d9b30dd0cbb4bc743a358b1bbb05a6dc64499fdb0a67de9c8c1da29dad5ade"
+      }
+    },
+    {
+      "epoch": "recovery",
+      "checkpoint": "hercules",
+      "input_index": 23,
+      "named_frame_sha256": "41c3109504d219d47bcee1027f6680fc314e62c19dde750868a55f68cecb2633",
+      "actual_before_frame_sha256": "856133fe5789ecf1656011f67c3cd0f716e04e72bb17bbdb4439349cb2a10d99",
+      "activated_control": "ok",
+      "matched_rgb_regions": {
+        "line-0": "7e41c255540bf5ebe0b1468aaaceef772665dbd09cba386cd2eafbbd94f40b15",
+        "line-1": "a5a1beacdbee7b0d9f2c32aa10027af0f2f33aa62bf81251d3605660fbbfc091",
+        "line-2": "e1e2a0ecb5eead8ea985d5845385afb0bc094301ec54c22354b5b0e6daace88c",
+        "line-3": "48c12b379e1967346609d99df008afbde58eefdec7b2d9adde03608fe4fcb6b7",
+        "ok": "3829b29dd7580f147a74bd272c7a7bd34658bbeba6a29f7c602764700e1d440b"
+      }
+    }
+  ]
+}
