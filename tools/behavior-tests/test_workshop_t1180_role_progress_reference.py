@@ -4,7 +4,7 @@ from collections import Counter
 from pathlib import Path
 import unittest
 
-from original_locations import VIEWPORT_SPACE, element_metadata, trace_input_clicks, walk_geometry
+from original_locations import VIEWPORT_SPACE, element_metadata, locations, trace_input_clicks, walk_geometry
 from state_trace.original_route_locations import MAP_TILE, workshop_role_progress_locations
 from test_workshop_t1180_quantum_draft_cancel_reference import SIZE, SOURCE, bundle, elements
 
@@ -103,3 +103,18 @@ class WorkshopT1180RoleProgressTests(unittest.TestCase):
             self.assertEqual((oak['point'], oak['production_project'], oak['production_minerals']),
                              ([4, 38], 74, expected['oak']['minerals']))
             self.assertFalse(any(r.get('native_design_id') == 74 and r['actor']['owner_slot'] == 1 for r in cohort))
+
+    def test_public_original_input_points_resolve_each_measured_control(self):
+        rows = [r for r in locations(Path(__file__).parent, ('point', 'rectangle')) if r['case'] == STEM]
+        rectangles = {r['pointer']: r for r in rows if r['kind'] == 'rectangle'}
+        clicks = [r for r in rows if r['kind'] == 'point' and 'control_pointer' in r]
+        self.assertEqual(len(clicks), 89)
+        loads = [r['point'] for r in clicks if r['checkpoint'].startswith('load-')]
+        self.assertEqual(sorted(loads), [[357, 469], [425, 216], [438, 512]])
+        self.assertEqual([r['point'] for r in clicks if r['checkpoint'].endswith('-save-dialog')], [[437, 512]] * 2)
+        for click in clicks:
+            control = rectangles[click['control_pointer']]
+            self.assertEqual(click['checkpoint'], control['checkpoint'])
+            left, top, right, bottom = control['bounds']
+            x, y = click['point']
+            self.assertTrue(left <= x < right and top <= y < bottom)

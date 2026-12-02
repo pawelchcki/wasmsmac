@@ -169,6 +169,7 @@ CAPITAL_QUEUE_SAVE_CONTRACT = 'reference.workshop_t1180_capital_queue_save.v1'
 NAMED_REACTOR_CONTRACT = 'reference.workshop_t1180_named_reactor.v1'
 WORKSHOP_ROLE_ABILITY_CONTRACT = 'reference.workshop_t1180_role_ability.v1'
 WORKSHOP_ROLE_APPLY_CONTRACT = 'reference.workshop_t1180_role_apply.v1'
+WORKSHOP_ROLE_PROGRESS_CONTRACT = 'reference.workshop_t1180_role_progress.v1'
 QUANTUM_DRAFT_TITLE_GEOMETRY = Path('state_trace/workshop-t1180-quantum-draft-title-geometry.json')
 WORKSHOP_SAVE_LOAD_CONTRACTS = {
     TRANCE_ALLOCATION_CONTRACT,
@@ -187,6 +188,7 @@ WORKSHOP_SAVE_LOAD_CONTRACTS = {
     NAMED_REACTOR_CONTRACT,
     WORKSHOP_ROLE_ABILITY_CONTRACT,
     WORKSHOP_ROLE_APPLY_CONTRACT,
+    WORKSHOP_ROLE_PROGRESS_CONTRACT,
     'reference.workshop_t1070_dome_queue.v1',
     'reference.workshop_t1070_dome_workforce.v1',
     'reference.workshop_t1070_dome_overlap.v1',
@@ -238,6 +240,7 @@ TRACE_CLICK_CONTRACTS = {
     NAMED_REACTOR_CONTRACT,
     WORKSHOP_ROLE_ABILITY_CONTRACT,
     WORKSHOP_ROLE_APPLY_CONTRACT,
+    WORKSHOP_ROLE_PROGRESS_CONTRACT,
     CAPITAL_QUEUE_SAVE_CONTRACT,
     'reference.workshop_cityless.v1',
     'reference.workshop_plasma_probe.v1',
