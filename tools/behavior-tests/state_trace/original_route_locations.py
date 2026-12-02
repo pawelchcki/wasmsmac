@@ -50,6 +50,8 @@ RECOVERED_APPLIED_GRAVITONICS_SOURCE = RECOVERED_OAK_GRAVSHIP_SOURCE.with_name('
 RECOVERED_REPEAT_SUNSPOT_SOURCE = RECOVERED_APPLIED_GRAVITONICS_SOURCE.with_name('citizen-gaian-my3541.json')
 RECOVERED_OAK_THRESHOLD_SOURCE = RECOVERED_REPEAT_SUNSPOT_SOURCE.with_name('citizen-gaian-my3551.json')
 RECOVERED_SENTIENT_ECONOMETRICS_SOURCE = RECOVERED_OAK_THRESHOLD_SOURCE.with_name('citizen-gaian-my3561.json')
+RECOVERED_HERCULES_MARKET_SOURCE = RECOVERED_SENTIENT_ECONOMETRICS_SOURCE.with_name('citizen-gaian-my3571.json')
+RECOVERED_MARKET_DEADLINES_SOURCE = RECOVERED_HERCULES_MARKET_SOURCE.with_name('citizen-gaian-my3581.json')
 SOLAR_FLARE_SOURCE = Path('state_trace/solar-flare-campaign-observations/citizen-gaian-my2666.json')
 ASTEROID_SOURCE = Path('state_trace/asteroid-campaign-observations/citizen-gaian-my2682.json')
 COMMAND_NEXUS_SOURCE = Path('state_trace/command-nexus-campaign-observations/citizen-gaian-command-nexus.json')
@@ -2223,7 +2225,8 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
     audit = document['audit']
     linked_nessus_actions = set()
     if 'point' in kinds and source in (RECOVERED_APPLIED_GRAVITONICS_SOURCE, RECOVERED_REPEAT_SUNSPOT_SOURCE,
-                                      RECOVERED_OAK_THRESHOLD_SOURCE, RECOVERED_SENTIENT_ECONOMETRICS_SOURCE):
+                                      RECOVERED_OAK_THRESHOLD_SOURCE, RECOVERED_SENTIENT_ECONOMETRICS_SOURCE,
+                                      RECOVERED_HERCULES_MARKET_SOURCE, RECOVERED_MARKET_DEADLINES_SOURCE):
         yield from settled_gravship_city_locations(document, common)
     if 'point' in kinds and source == RECOVERED_OAK_THRESHOLD_SOURCE:
         yield from sampled_gravship_threshold_locations(document, common)
