@@ -3,6 +3,7 @@
 from collections import Counter
 import json
 import re
+from itertools import chain
 from pathlib import Path
 
 from state_trace.garden_riot_locations import EXECUTABLE, MAP_TILE, actors, camera_points, pointer, rectangle
@@ -1147,7 +1148,7 @@ def morgan_queue_locations(source, document, stage_lookup):
 def measured_save_confirmation(directory, source, document):
     case = source.stem
     if case not in ('citizen-gaian-my3231', 'citizen-gaian-my3241', 'citizen-gaian-my3251',
-                    'citizen-gaian-my3261', 'citizen-gaian-my3271'):
+                    'citizen-gaian-my3261', 'citizen-gaian-my3271', 'citizen-gaian-my3281'):
         return
     audit = document['audit']
     save = audit['save_game']
@@ -1273,6 +1274,38 @@ def t1170_production_locations(source, document, stage_lookup):
     yield from oak_rollover_site_locations(source, stage_lookup, (*path, 'rollovers'), oak['rollovers'])
 
 
+def t1180_sunspot_locations(source, document):
+    if source.stem != 'citizen-gaian-my3281':
+        return
+    observed = document['audit']['sunspot']
+    layout = observed['ack_layout']
+    metadata = dict(source=source.as_posix(), edition='alien-crossfire', executable_sha256=EXECUTABLE,
+                    case=source.stem, observation_mode='one-consecutive-original-campaign',
+                    checkpoint=observed['stage'], viewport_sha256=layout['before_frame']['sha256'],
+                    frame_purposes=['pre-action'], original_action_index=observed['ack']['real_action']['index'])
+    for i, element in enumerate(layout['paint']):
+        yield rectangle(metadata, ('audit', 'sunspot', 'ack_layout', 'paint', i, 'bounds'),
+                        element['label'], element['bounds'], viewport_size=document['coordinates']['viewport_size'],
+                        role=element['role'], measurement=element['measurement'],
+                        crop_rgb_sha256=element['region_rgb_sha256'], originally_activated=element['id'] == 'ok')
+
+
+def t1180_production_locations(source, document, stage_lookup):
+    oak = document['audit']['oak_trance']
+    path = ('audit', 'oak_trance')
+    for i, sample in enumerate(oak['settled']):
+        queue = sample['queue']
+        yield dict(stage_metadata(source, *stage_lookup[sample['stage']]),
+                   pointer=pointer((*path, 'settled', i, 'queue', 'tile')), kind='point', space=MAP_TILE,
+                   label='Resplendent Oak', point=queue['tile'], source_receipt_sha256=sample['source']['sha256'],
+                   production_project=queue['project'], production_minerals=queue['minerals'],
+                   scoped_actor_count=sample['gaian_slot72_count'],
+                   actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
+    sites = ({'settled_stage': row['stage'], 'direct_source': row['source'], 'native_scope': row['native_scope']}
+             for row in oak['native_home_observations'])
+    yield from oak_rollover_site_locations(source, stage_lookup, (*path, 'native_home_observations'), sites)
+
+
 def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
     inputs = {
         1459: ('optical-computers-award', 'OK'),
@@ -1394,7 +1427,7 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                     }
                 if 'rectangle' in kinds:
                     yield entry
-        for entry in t1150_riot_locations(directory, source, document):
+        for entry in chain(t1150_riot_locations(directory, source, document), t1180_sunspot_locations(source, document)):
             if entry['originally_activated']:
                 notice_controls[entry['original_action_index']] = {
                     field: entry[field] for field in ('source', 'pointer', 'viewport_sha256', 'label')
@@ -1618,6 +1651,8 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                 yield from t1160_production_locations(source, document, stage_lookup)
             if source.stem == 'citizen-gaian-my3271':
                 yield from t1170_production_locations(source, document, stage_lookup)
+            if source.stem == 'citizen-gaian-my3281':
+                yield from t1180_production_locations(source, document, stage_lookup)
             if source.stem == 'citizen-gaian-my3241':
                 yield from oak_collapse_locations(source, document, stage_lookup)
                 yield from morgan_queue_locations(source, document, stage_lookup)
@@ -1649,7 +1684,8 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
             audit = document.get('audit', {})
             seam = audit.get('seam_input', {})
             extension = audit.get('same_year_extension')
-            original_late_audit = audit if late_campaign or source.stem in ('citizen-gaian-my3241', 'citizen-gaian-my3261') else {}
+            original_late_audit = audit if late_campaign or source.stem in (
+                'citizen-gaian-my3241', 'citizen-gaian-my3261', 'citizen-gaian-my3281') else {}
             orbital_inputs = {item['input']['index']: (i, item)
                               for i, item in enumerate(audit.get('orbital', ()) if late_campaign else ())}
             click_frames = {item['index']: item['before_frame']['sha256']
