@@ -1203,6 +1203,28 @@ def supplemental_notice_locations(source, record):
                                 viewport_size=record['viewport_size'], role=element['role'], measurement=element['measurement'])
 
 
+def t1150_riot_locations(directory, source, document):
+    from state_trace.post_retirement_t1150_riot_layouts import CASE, RECORD, activated_control, validate
+
+    path = directory / RECORD
+    if source.stem != CASE or not path.is_file():
+        return
+    record = json.loads(path.read_text())
+    validate(record, document)
+    for i, layout in enumerate(record['layouts']):
+        checkpoint = layout['stage']
+        metadata = dict(source=RECORD.as_posix(), edition='alien-crossfire', executable_sha256=EXECUTABLE,
+                        case=source.stem, observation_mode='one-consecutive-original-campaign',
+                        checkpoint=checkpoint, viewport_sha256=layout['before_frame']['sha256'],
+                        frame_purposes=['pre-action'], original_action_index=layout['original_action_index'])
+        for j, element in enumerate(layout['paint']):
+            state = {'selected': element['selected']} if 'selected' in element else {}
+            yield rectangle(metadata, ('layouts', i, 'paint', j, 'bounds'), element['label'], element['bounds'],
+                            viewport_size=record['viewport_size'], role=element['role'], measurement=element['measurement'],
+                            element_state=state, crop_rgb_sha256=element['region_rgb_sha256'],
+                            originally_activated=element['id'] == activated_control(checkpoint))
+
+
 def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
     inputs = {
         1459: ('optical-computers-award', 'OK'),
@@ -1324,6 +1346,13 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                     }
                 if 'rectangle' in kinds:
                     yield entry
+        for entry in t1150_riot_locations(directory, source, document):
+            if entry['originally_activated']:
+                notice_controls[entry['original_action_index']] = {
+                    field: entry[field] for field in ('source', 'pointer', 'viewport_sha256', 'label')
+                }
+            if 'rectangle' in kinds:
+                yield entry
         for entry in measured_save_confirmation(directory, source, document):
             if entry['label'] == 'OK' and entry['role'] == 'button':
                 notice_controls[entry['original_action_index']] = {
@@ -1625,7 +1654,9 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                     known_frame = click_frames.get(action['index'], metadata.get('viewport_sha256'))
                     if supplemental_control['viewport_sha256'] != known_frame:
                         raise ValueError('Supplemental original control frame differs from the original action')
-                    metadata['related_control'] = supplemental_control
+                    metadata['related_control'] = {field: supplemental_control[field]
+                                                   for field in ('source', 'pointer', 'viewport_sha256')}
+                    label = supplemental_control.get('label', label)
                 if receipt := driver_receipts.get(action['index']):
                     metadata['transport_receipt_sha256'] = receipt
                 if before_frame := click_frames.get(action['index']):

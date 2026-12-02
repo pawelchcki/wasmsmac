@@ -34,7 +34,8 @@ The three approach text lines and OK region match the actual original pre-ACK
 frame. That action is a historical reference outside the T1150 journal.
 Routine market notices preserve both HQs, all seven native channels and
 original paint. Routine riot stages retain exact pre-click frames and
-points, with rectangles omitted where current typed measurement is unavailable.
+points. The [measured Riot layout supplement](post-retirement-t1150-riot-layouts.md) adds
+the original control and notice geometry for all twenty frames.
 
 The location index exposes 31,509 points and 440 rectangles. Every current
 physical action has its original transport witness. The 131 current clicks

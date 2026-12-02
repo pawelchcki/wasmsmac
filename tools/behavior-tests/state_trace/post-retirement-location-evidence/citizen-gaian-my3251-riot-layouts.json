@@ -1,0 +1,3672 @@
+{
+  "schema_version": 1,
+  "case": "citizen-gaian-my3251",
+  "viewport_size": [
+    1024,
+    768
+  ],
+  "prior_archive_sha256": "da46865ac038c2ddd8c48083aeabac49dab28267433467bef8bd3a485f1e7b0b",
+  "archive_sha256": "5bba62f1377c6b66ec778e9fab81eb927a5f157b6454e701b30d0abd17ec20e4",
+  "layouts": [
+    {
+      "stage": "campaign-my3242-capital-riot-proceed-offer-t1150",
+      "original_action_index": 4857,
+      "before_frame": {
+        "name": "action-4857-before.png",
+        "sha256": "6056fec4ea39b91f75245aaf2cace9951ccd954c333db2fddf496a4ed3a5beca"
+      },
+      "matched_prior_checkpoint": "campaign-my3241-capital-riot-proceed-offer-t1140",
+      "matched_prior_frame_sha256": "d1ba628525593f4e33c2b240a939505715d01096981353a9d7edf9065ddec7f8",
+      "paint": [
+        {
+          "id": "notice",
+          "role": "dialog",
+          "label": "PSYCH CHAPLAIN",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "measurement": "painted-outline",
+          "region_rgb_sha256": "5516140e1226051d6e4357638c9975fd7e46caf0826efef5589ed4fd26f0fd48"
+        },
+        {
+          "id": "notice-title",
+          "role": "text",
+          "label": "PSYCH CHAPLAIN",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "5a50a6a674f88ebe8549c8c9875398fc769a49daf9819afd3514e7c684d3eeab"
+        },
+        {
+          "id": "notice-image",
+          "role": "image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "measurement": "painted-frame",
+          "label": "Notice image",
+          "region_rgb_sha256": "e8615ea6d4691ea3faeaf3553b524daf0419bb8929ce427179cd7ad2eecc2563"
+        },
+        {
+          "id": "riot-line",
+          "role": "text",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "b8b7ec35901161014a957b26b497ecb609e1c79df3f6fc9174adc0d263d5675c"
+        },
+        {
+          "id": "riot-continuation",
+          "role": "text",
+          "label": "SUSPENDED.",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "d95dc72567fcae34f83a9573467e4ed63bf82b29d4c5ba2bcafdc20b7b60ec87"
+        },
+        {
+          "id": "zoom",
+          "role": "button",
+          "label": "ZOOM TO BASE CONTROL",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "measurement": "painted-control",
+          "selected": true,
+          "region_rgb_sha256": "b64bddb9de2401b23380a50f28ab2f38415e119b1eea051d2a4c4a0d755457b7"
+        },
+        {
+          "id": "zoom-label",
+          "role": "text",
+          "label": "ZOOM TO BASE CONTROL",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "2756248a84f150888bb3fb0b0ef3cc71dff68b006b47eb333a2cf312944681de"
+        },
+        {
+          "id": "proceed",
+          "role": "button",
+          "label": "PROCEED",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "measurement": "painted-control",
+          "selected": false,
+          "region_rgb_sha256": "4d9d340bf76e9ce65283ef132d445b54b34b38232081f29e54300b97e9fa4831"
+        },
+        {
+          "id": "proceed-label",
+          "role": "text",
+          "label": "PROCEED",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "30fd3edb2fba2c80b09ff020fafb473b373208d28f6fab510a48c5c617965dc0"
+        },
+        {
+          "id": "no-popup",
+          "role": "button",
+          "label": "DON\u2019T SHOW AS POPUP",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "measurement": "painted-control",
+          "region_rgb_sha256": "2aa5fb982cba590a9d7f7409550ad17fc374c6f075349bb726b3e236e9f2a3a2"
+        },
+        {
+          "id": "no-popup-label",
+          "role": "text",
+          "label": "DON\u2019T SHOW AS POPUP",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "e4194095a8a3ca0bb3da3a6ae4fa6a343e8fb57f091aa0eb5cc87a7bb8c35edb"
+        },
+        {
+          "id": "ok",
+          "role": "button",
+          "label": "OK",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "measurement": "painted-control",
+          "region_rgb_sha256": "c72508114822ec839aa07e2a7f4f6c2a4d4667ee79454769e76b450d79c509d9"
+        },
+        {
+          "id": "ok-label",
+          "role": "text",
+          "label": "OK",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "78c492688e0d14558aa1006a4e87bf5af9fe94dd6b1b2ec13eef802975c189bd"
+        }
+      ]
+    },
+    {
+      "stage": "campaign-my3242-capital-riot-proceed-selected-t1150",
+      "original_action_index": 4858,
+      "before_frame": {
+        "name": "action-4858-before.png",
+        "sha256": "11a2c9e84ab3a36d3327fe117cd7e43789de3f6dc47c453493a58ab8b728c2e9"
+      },
+      "matched_prior_checkpoint": "campaign-my3241-capital-riot-proceed-selected-t1140",
+      "matched_prior_frame_sha256": "47fd949c2821696d735e7f16bcbe4e3a04e30e13e106b941d630f47916858e28",
+      "paint": [
+        {
+          "id": "notice",
+          "role": "dialog",
+          "label": "PSYCH CHAPLAIN",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "measurement": "painted-outline",
+          "region_rgb_sha256": "47f19a45ceafe592802c4fa8926b680967c50296d3e8fc9bf36c5a8086d3b613"
+        },
+        {
+          "id": "notice-title",
+          "role": "text",
+          "label": "PSYCH CHAPLAIN",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "5a50a6a674f88ebe8549c8c9875398fc769a49daf9819afd3514e7c684d3eeab"
+        },
+        {
+          "id": "notice-image",
+          "role": "image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "measurement": "painted-frame",
+          "label": "Notice image",
+          "region_rgb_sha256": "e8615ea6d4691ea3faeaf3553b524daf0419bb8929ce427179cd7ad2eecc2563"
+        },
+        {
+          "id": "riot-line",
+          "role": "text",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "b8b7ec35901161014a957b26b497ecb609e1c79df3f6fc9174adc0d263d5675c"
+        },
+        {
+          "id": "riot-continuation",
+          "role": "text",
+          "label": "SUSPENDED.",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "d95dc72567fcae34f83a9573467e4ed63bf82b29d4c5ba2bcafdc20b7b60ec87"
+        },
+        {
+          "id": "zoom",
+          "role": "button",
+          "label": "ZOOM TO BASE CONTROL",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "measurement": "painted-control",
+          "selected": false,
+          "region_rgb_sha256": "54ed09c1d298a0befe994d0e38d6dd9b071f278cc60e7c0772de62199d205df0"
+        },
+        {
+          "id": "zoom-label",
+          "role": "text",
+          "label": "ZOOM TO BASE CONTROL",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "fbea10ece326fad505b5e7e837b713578dd91c8e8ad88ca326149d3d05eb9024"
+        },
+        {
+          "id": "proceed",
+          "role": "button",
+          "label": "PROCEED",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "measurement": "painted-control",
+          "selected": true,
+          "region_rgb_sha256": "b241338b1b302eec81e0d0d0af88a9a636b8827db5ce895c47f7ca3074ab40ab"
+        },
+        {
+          "id": "proceed-label",
+          "role": "text",
+          "label": "PROCEED",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "e2c99e50a339fdfbf6c94f3d13e27950da3732aa5e5eb9b29376c255d889c6aa"
+        },
+        {
+          "id": "no-popup",
+          "role": "button",
+          "label": "DON\u2019T SHOW AS POPUP",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "measurement": "painted-control",
+          "region_rgb_sha256": "2aa5fb982cba590a9d7f7409550ad17fc374c6f075349bb726b3e236e9f2a3a2"
+        },
+        {
+          "id": "no-popup-label",
+          "role": "text",
+          "label": "DON\u2019T SHOW AS POPUP",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "e4194095a8a3ca0bb3da3a6ae4fa6a343e8fb57f091aa0eb5cc87a7bb8c35edb"
+        },
+        {
+          "id": "ok",
+          "role": "button",
+          "label": "OK",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "measurement": "painted-control",
+          "region_rgb_sha256": "c72508114822ec839aa07e2a7f4f6c2a4d4667ee79454769e76b450d79c509d9"
+        },
+        {
+          "id": "ok-label",
+          "role": "text",
+          "label": "OK",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "78c492688e0d14558aa1006a4e87bf5af9fe94dd6b1b2ec13eef802975c189bd"
+        }
+      ]
+    },
+    {
+      "stage": "campaign-my3243-capital-riot-proceed-offer-t1150",
+      "original_action_index": 4866,
+      "before_frame": {
+        "name": "action-4866-before.png",
+        "sha256": "c810b3d0fa0499aeb46b37d6bab2c133247360661cc61c3f947af3fdae04be7b"
+      },
+      "matched_prior_checkpoint": "campaign-my3241-capital-riot-proceed-offer-t1140",
+      "matched_prior_frame_sha256": "d1ba628525593f4e33c2b240a939505715d01096981353a9d7edf9065ddec7f8",
+      "paint": [
+        {
+          "id": "notice",
+          "role": "dialog",
+          "label": "PSYCH CHAPLAIN",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "measurement": "painted-outline",
+          "region_rgb_sha256": "5516140e1226051d6e4357638c9975fd7e46caf0826efef5589ed4fd26f0fd48"
+        },
+        {
+          "id": "notice-title",
+          "role": "text",
+          "label": "PSYCH CHAPLAIN",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "5a50a6a674f88ebe8549c8c9875398fc769a49daf9819afd3514e7c684d3eeab"
+        },
+        {
+          "id": "notice-image",
+          "role": "image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "measurement": "painted-frame",
+          "label": "Notice image",
+          "region_rgb_sha256": "e8615ea6d4691ea3faeaf3553b524daf0419bb8929ce427179cd7ad2eecc2563"
+        },
+        {
+          "id": "riot-line",
+          "role": "text",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "b8b7ec35901161014a957b26b497ecb609e1c79df3f6fc9174adc0d263d5675c"
+        },
+        {
+          "id": "riot-continuation",
+          "role": "text",
+          "label": "SUSPENDED.",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "d95dc72567fcae34f83a9573467e4ed63bf82b29d4c5ba2bcafdc20b7b60ec87"
+        },
+        {
+          "id": "zoom",
+          "role": "button",
+          "label": "ZOOM TO BASE CONTROL",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "measurement": "painted-control",
+          "selected": true,
+          "region_rgb_sha256": "b64bddb9de2401b23380a50f28ab2f38415e119b1eea051d2a4c4a0d755457b7"
+        },
+        {
+          "id": "zoom-label",
+          "role": "text",
+          "label": "ZOOM TO BASE CONTROL",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "2756248a84f150888bb3fb0b0ef3cc71dff68b006b47eb333a2cf312944681de"
+        },
+        {
+          "id": "proceed",
+          "role": "button",
+          "label": "PROCEED",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "measurement": "painted-control",
+          "selected": false,
+          "region_rgb_sha256": "4d9d340bf76e9ce65283ef132d445b54b34b38232081f29e54300b97e9fa4831"
+        },
+        {
+          "id": "proceed-label",
+          "role": "text",
+          "label": "PROCEED",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "30fd3edb2fba2c80b09ff020fafb473b373208d28f6fab510a48c5c617965dc0"
+        },
+        {
+          "id": "no-popup",
+          "role": "button",
+          "label": "DON\u2019T SHOW AS POPUP",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "measurement": "painted-control",
+          "region_rgb_sha256": "2aa5fb982cba590a9d7f7409550ad17fc374c6f075349bb726b3e236e9f2a3a2"
+        },
+        {
+          "id": "no-popup-label",
+          "role": "text",
+          "label": "DON\u2019T SHOW AS POPUP",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "e4194095a8a3ca0bb3da3a6ae4fa6a343e8fb57f091aa0eb5cc87a7bb8c35edb"
+        },
+        {
+          "id": "ok",
+          "role": "button",
+          "label": "OK",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "measurement": "painted-control",
+          "region_rgb_sha256": "c72508114822ec839aa07e2a7f4f6c2a4d4667ee79454769e76b450d79c509d9"
+        },
+        {
+          "id": "ok-label",
+          "role": "text",
+          "label": "OK",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "78c492688e0d14558aa1006a4e87bf5af9fe94dd6b1b2ec13eef802975c189bd"
+        }
+      ]
+    },
+    {
+      "stage": "campaign-my3243-capital-riot-proceed-selected-t1150",
+      "original_action_index": 4867,
+      "before_frame": {
+        "name": "action-4867-before.png",
+        "sha256": "8d1b8c36553b3f6323feca9e8e481ea26db5e6c1f683978c9139e111429365d4"
+      },
+      "matched_prior_checkpoint": "campaign-my3241-capital-riot-proceed-selected-t1140",
+      "matched_prior_frame_sha256": "47fd949c2821696d735e7f16bcbe4e3a04e30e13e106b941d630f47916858e28",
+      "paint": [
+        {
+          "id": "notice",
+          "role": "dialog",
+          "label": "PSYCH CHAPLAIN",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "measurement": "painted-outline",
+          "region_rgb_sha256": "47f19a45ceafe592802c4fa8926b680967c50296d3e8fc9bf36c5a8086d3b613"
+        },
+        {
+          "id": "notice-title",
+          "role": "text",
+          "label": "PSYCH CHAPLAIN",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "5a50a6a674f88ebe8549c8c9875398fc769a49daf9819afd3514e7c684d3eeab"
+        },
+        {
+          "id": "notice-image",
+          "role": "image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "measurement": "painted-frame",
+          "label": "Notice image",
+          "region_rgb_sha256": "e8615ea6d4691ea3faeaf3553b524daf0419bb8929ce427179cd7ad2eecc2563"
+        },
+        {
+          "id": "riot-line",
+          "role": "text",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "b8b7ec35901161014a957b26b497ecb609e1c79df3f6fc9174adc0d263d5675c"
+        },
+        {
+          "id": "riot-continuation",
+          "role": "text",
+          "label": "SUSPENDED.",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "d95dc72567fcae34f83a9573467e4ed63bf82b29d4c5ba2bcafdc20b7b60ec87"
+        },
+        {
+          "id": "zoom",
+          "role": "button",
+          "label": "ZOOM TO BASE CONTROL",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "measurement": "painted-control",
+          "selected": false,
+          "region_rgb_sha256": "54ed09c1d298a0befe994d0e38d6dd9b071f278cc60e7c0772de62199d205df0"
+        },
+        {
+          "id": "zoom-label",
+          "role": "text",
+          "label": "ZOOM TO BASE CONTROL",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "fbea10ece326fad505b5e7e837b713578dd91c8e8ad88ca326149d3d05eb9024"
+        },
+        {
+          "id": "proceed",
+          "role": "button",
+          "label": "PROCEED",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "measurement": "painted-control",
+          "selected": true,
+          "region_rgb_sha256": "b241338b1b302eec81e0d0d0af88a9a636b8827db5ce895c47f7ca3074ab40ab"
+        },
+        {
+          "id": "proceed-label",
+          "role": "text",
+          "label": "PROCEED",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "e2c99e50a339fdfbf6c94f3d13e27950da3732aa5e5eb9b29376c255d889c6aa"
+        },
+        {
+          "id": "no-popup",
+          "role": "button",
+          "label": "DON\u2019T SHOW AS POPUP",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "measurement": "painted-control",
+          "region_rgb_sha256": "2aa5fb982cba590a9d7f7409550ad17fc374c6f075349bb726b3e236e9f2a3a2"
+        },
+        {
+          "id": "no-popup-label",
+          "role": "text",
+          "label": "DON\u2019T SHOW AS POPUP",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "e4194095a8a3ca0bb3da3a6ae4fa6a343e8fb57f091aa0eb5cc87a7bb8c35edb"
+        },
+        {
+          "id": "ok",
+          "role": "button",
+          "label": "OK",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "measurement": "painted-control",
+          "region_rgb_sha256": "c72508114822ec839aa07e2a7f4f6c2a4d4667ee79454769e76b450d79c509d9"
+        },
+        {
+          "id": "ok-label",
+          "role": "text",
+          "label": "OK",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "78c492688e0d14558aa1006a4e87bf5af9fe94dd6b1b2ec13eef802975c189bd"
+        }
+      ]
+    },
+    {
+      "stage": "campaign-my3244-capital-riot-proceed-offer-t1150",
+      "original_action_index": 4921,
+      "before_frame": {
+        "name": "action-4921-before.png",
+        "sha256": "62287b97cbd572e02ad5e284038d7d80b53515c751a231b5e5e645c82a97fbcc"
+      },
+      "matched_prior_checkpoint": "campaign-my3241-capital-riot-proceed-offer-t1140",
+      "matched_prior_frame_sha256": "d1ba628525593f4e33c2b240a939505715d01096981353a9d7edf9065ddec7f8",
+      "paint": [
+        {
+          "id": "notice",
+          "role": "dialog",
+          "label": "PSYCH CHAPLAIN",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "measurement": "painted-outline",
+          "region_rgb_sha256": "5516140e1226051d6e4357638c9975fd7e46caf0826efef5589ed4fd26f0fd48"
+        },
+        {
+          "id": "notice-title",
+          "role": "text",
+          "label": "PSYCH CHAPLAIN",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "5a50a6a674f88ebe8549c8c9875398fc769a49daf9819afd3514e7c684d3eeab"
+        },
+        {
+          "id": "notice-image",
+          "role": "image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "measurement": "painted-frame",
+          "label": "Notice image",
+          "region_rgb_sha256": "e8615ea6d4691ea3faeaf3553b524daf0419bb8929ce427179cd7ad2eecc2563"
+        },
+        {
+          "id": "riot-line",
+          "role": "text",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "b8b7ec35901161014a957b26b497ecb609e1c79df3f6fc9174adc0d263d5675c"
+        },
+        {
+          "id": "riot-continuation",
+          "role": "text",
+          "label": "SUSPENDED.",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "d95dc72567fcae34f83a9573467e4ed63bf82b29d4c5ba2bcafdc20b7b60ec87"
+        },
+        {
+          "id": "zoom",
+          "role": "button",
+          "label": "ZOOM TO BASE CONTROL",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "measurement": "painted-control",
+          "selected": true,
+          "region_rgb_sha256": "b64bddb9de2401b23380a50f28ab2f38415e119b1eea051d2a4c4a0d755457b7"
+        },
+        {
+          "id": "zoom-label",
+          "role": "text",
+          "label": "ZOOM TO BASE CONTROL",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "2756248a84f150888bb3fb0b0ef3cc71dff68b006b47eb333a2cf312944681de"
+        },
+        {
+          "id": "proceed",
+          "role": "button",
+          "label": "PROCEED",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "measurement": "painted-control",
+          "selected": false,
+          "region_rgb_sha256": "4d9d340bf76e9ce65283ef132d445b54b34b38232081f29e54300b97e9fa4831"
+        },
+        {
+          "id": "proceed-label",
+          "role": "text",
+          "label": "PROCEED",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "30fd3edb2fba2c80b09ff020fafb473b373208d28f6fab510a48c5c617965dc0"
+        },
+        {
+          "id": "no-popup",
+          "role": "button",
+          "label": "DON\u2019T SHOW AS POPUP",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "measurement": "painted-control",
+          "region_rgb_sha256": "2aa5fb982cba590a9d7f7409550ad17fc374c6f075349bb726b3e236e9f2a3a2"
+        },
+        {
+          "id": "no-popup-label",
+          "role": "text",
+          "label": "DON\u2019T SHOW AS POPUP",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "e4194095a8a3ca0bb3da3a6ae4fa6a343e8fb57f091aa0eb5cc87a7bb8c35edb"
+        },
+        {
+          "id": "ok",
+          "role": "button",
+          "label": "OK",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "measurement": "painted-control",
+          "region_rgb_sha256": "c72508114822ec839aa07e2a7f4f6c2a4d4667ee79454769e76b450d79c509d9"
+        },
+        {
+          "id": "ok-label",
+          "role": "text",
+          "label": "OK",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "78c492688e0d14558aa1006a4e87bf5af9fe94dd6b1b2ec13eef802975c189bd"
+        }
+      ]
+    },
+    {
+      "stage": "campaign-my3244-capital-riot-proceed-selected-t1150",
+      "original_action_index": 4922,
+      "before_frame": {
+        "name": "action-4922-before.png",
+        "sha256": "57fd7cf460103dc948b55b33ea8132835ad96f344405faac3f9522a88a256c98"
+      },
+      "matched_prior_checkpoint": "campaign-my3241-capital-riot-proceed-selected-t1140",
+      "matched_prior_frame_sha256": "47fd949c2821696d735e7f16bcbe4e3a04e30e13e106b941d630f47916858e28",
+      "paint": [
+        {
+          "id": "notice",
+          "role": "dialog",
+          "label": "PSYCH CHAPLAIN",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "measurement": "painted-outline",
+          "region_rgb_sha256": "47f19a45ceafe592802c4fa8926b680967c50296d3e8fc9bf36c5a8086d3b613"
+        },
+        {
+          "id": "notice-title",
+          "role": "text",
+          "label": "PSYCH CHAPLAIN",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "5a50a6a674f88ebe8549c8c9875398fc769a49daf9819afd3514e7c684d3eeab"
+        },
+        {
+          "id": "notice-image",
+          "role": "image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "measurement": "painted-frame",
+          "label": "Notice image",
+          "region_rgb_sha256": "e8615ea6d4691ea3faeaf3553b524daf0419bb8929ce427179cd7ad2eecc2563"
+        },
+        {
+          "id": "riot-line",
+          "role": "text",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "b8b7ec35901161014a957b26b497ecb609e1c79df3f6fc9174adc0d263d5675c"
+        },
+        {
+          "id": "riot-continuation",
+          "role": "text",
+          "label": "SUSPENDED.",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "d95dc72567fcae34f83a9573467e4ed63bf82b29d4c5ba2bcafdc20b7b60ec87"
+        },
+        {
+          "id": "zoom",
+          "role": "button",
+          "label": "ZOOM TO BASE CONTROL",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "measurement": "painted-control",
+          "selected": false,
+          "region_rgb_sha256": "54ed09c1d298a0befe994d0e38d6dd9b071f278cc60e7c0772de62199d205df0"
+        },
+        {
+          "id": "zoom-label",
+          "role": "text",
+          "label": "ZOOM TO BASE CONTROL",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "fbea10ece326fad505b5e7e837b713578dd91c8e8ad88ca326149d3d05eb9024"
+        },
+        {
+          "id": "proceed",
+          "role": "button",
+          "label": "PROCEED",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "measurement": "painted-control",
+          "selected": true,
+          "region_rgb_sha256": "b241338b1b302eec81e0d0d0af88a9a636b8827db5ce895c47f7ca3074ab40ab"
+        },
+        {
+          "id": "proceed-label",
+          "role": "text",
+          "label": "PROCEED",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "e2c99e50a339fdfbf6c94f3d13e27950da3732aa5e5eb9b29376c255d889c6aa"
+        },
+        {
+          "id": "no-popup",
+          "role": "button",
+          "label": "DON\u2019T SHOW AS POPUP",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "measurement": "painted-control",
+          "region_rgb_sha256": "2aa5fb982cba590a9d7f7409550ad17fc374c6f075349bb726b3e236e9f2a3a2"
+        },
+        {
+          "id": "no-popup-label",
+          "role": "text",
+          "label": "DON\u2019T SHOW AS POPUP",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "e4194095a8a3ca0bb3da3a6ae4fa6a343e8fb57f091aa0eb5cc87a7bb8c35edb"
+        },
+        {
+          "id": "ok",
+          "role": "button",
+          "label": "OK",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "measurement": "painted-control",
+          "region_rgb_sha256": "c72508114822ec839aa07e2a7f4f6c2a4d4667ee79454769e76b450d79c509d9"
+        },
+        {
+          "id": "ok-label",
+          "role": "text",
+          "label": "OK",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "78c492688e0d14558aa1006a4e87bf5af9fe94dd6b1b2ec13eef802975c189bd"
+        }
+      ]
+    },
+    {
+      "stage": "campaign-my3245-capital-riot-proceed-offer-t1150",
+      "original_action_index": 5002,
+      "before_frame": {
+        "name": "action-5002-before.png",
+        "sha256": "b1ae7d10758100c6430c5dd4cb1c28e810d78e51f070b601d4694034ebd6fbaa"
+      },
+      "matched_prior_checkpoint": "campaign-my3241-capital-riot-proceed-offer-t1140",
+      "matched_prior_frame_sha256": "d1ba628525593f4e33c2b240a939505715d01096981353a9d7edf9065ddec7f8",
+      "paint": [
+        {
+          "id": "notice",
+          "role": "dialog",
+          "label": "PSYCH CHAPLAIN",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "measurement": "painted-outline",
+          "region_rgb_sha256": "5516140e1226051d6e4357638c9975fd7e46caf0826efef5589ed4fd26f0fd48"
+        },
+        {
+          "id": "notice-title",
+          "role": "text",
+          "label": "PSYCH CHAPLAIN",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "5a50a6a674f88ebe8549c8c9875398fc769a49daf9819afd3514e7c684d3eeab"
+        },
+        {
+          "id": "notice-image",
+          "role": "image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "measurement": "painted-frame",
+          "label": "Notice image",
+          "region_rgb_sha256": "e8615ea6d4691ea3faeaf3553b524daf0419bb8929ce427179cd7ad2eecc2563"
+        },
+        {
+          "id": "riot-line",
+          "role": "text",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "b8b7ec35901161014a957b26b497ecb609e1c79df3f6fc9174adc0d263d5675c"
+        },
+        {
+          "id": "riot-continuation",
+          "role": "text",
+          "label": "SUSPENDED.",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "d95dc72567fcae34f83a9573467e4ed63bf82b29d4c5ba2bcafdc20b7b60ec87"
+        },
+        {
+          "id": "zoom",
+          "role": "button",
+          "label": "ZOOM TO BASE CONTROL",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "measurement": "painted-control",
+          "selected": true,
+          "region_rgb_sha256": "b64bddb9de2401b23380a50f28ab2f38415e119b1eea051d2a4c4a0d755457b7"
+        },
+        {
+          "id": "zoom-label",
+          "role": "text",
+          "label": "ZOOM TO BASE CONTROL",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "2756248a84f150888bb3fb0b0ef3cc71dff68b006b47eb333a2cf312944681de"
+        },
+        {
+          "id": "proceed",
+          "role": "button",
+          "label": "PROCEED",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "measurement": "painted-control",
+          "selected": false,
+          "region_rgb_sha256": "4d9d340bf76e9ce65283ef132d445b54b34b38232081f29e54300b97e9fa4831"
+        },
+        {
+          "id": "proceed-label",
+          "role": "text",
+          "label": "PROCEED",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "30fd3edb2fba2c80b09ff020fafb473b373208d28f6fab510a48c5c617965dc0"
+        },
+        {
+          "id": "no-popup",
+          "role": "button",
+          "label": "DON\u2019T SHOW AS POPUP",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "measurement": "painted-control",
+          "region_rgb_sha256": "2aa5fb982cba590a9d7f7409550ad17fc374c6f075349bb726b3e236e9f2a3a2"
+        },
+        {
+          "id": "no-popup-label",
+          "role": "text",
+          "label": "DON\u2019T SHOW AS POPUP",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "e4194095a8a3ca0bb3da3a6ae4fa6a343e8fb57f091aa0eb5cc87a7bb8c35edb"
+        },
+        {
+          "id": "ok",
+          "role": "button",
+          "label": "OK",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "measurement": "painted-control",
+          "region_rgb_sha256": "c72508114822ec839aa07e2a7f4f6c2a4d4667ee79454769e76b450d79c509d9"
+        },
+        {
+          "id": "ok-label",
+          "role": "text",
+          "label": "OK",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "78c492688e0d14558aa1006a4e87bf5af9fe94dd6b1b2ec13eef802975c189bd"
+        }
+      ]
+    },
+    {
+      "stage": "campaign-my3245-capital-riot-proceed-selected-t1150",
+      "original_action_index": 5003,
+      "before_frame": {
+        "name": "action-5003-before.png",
+        "sha256": "8fc0badbf1a3e87d598f888dda6bd15fadbed4dc998dc66fdc076e43fb1e1bb2"
+      },
+      "matched_prior_checkpoint": "campaign-my3241-capital-riot-proceed-selected-t1140",
+      "matched_prior_frame_sha256": "47fd949c2821696d735e7f16bcbe4e3a04e30e13e106b941d630f47916858e28",
+      "paint": [
+        {
+          "id": "notice",
+          "role": "dialog",
+          "label": "PSYCH CHAPLAIN",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "measurement": "painted-outline",
+          "region_rgb_sha256": "47f19a45ceafe592802c4fa8926b680967c50296d3e8fc9bf36c5a8086d3b613"
+        },
+        {
+          "id": "notice-title",
+          "role": "text",
+          "label": "PSYCH CHAPLAIN",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "5a50a6a674f88ebe8549c8c9875398fc769a49daf9819afd3514e7c684d3eeab"
+        },
+        {
+          "id": "notice-image",
+          "role": "image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "measurement": "painted-frame",
+          "label": "Notice image",
+          "region_rgb_sha256": "e8615ea6d4691ea3faeaf3553b524daf0419bb8929ce427179cd7ad2eecc2563"
+        },
+        {
+          "id": "riot-line",
+          "role": "text",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "b8b7ec35901161014a957b26b497ecb609e1c79df3f6fc9174adc0d263d5675c"
+        },
+        {
+          "id": "riot-continuation",
+          "role": "text",
+          "label": "SUSPENDED.",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "d95dc72567fcae34f83a9573467e4ed63bf82b29d4c5ba2bcafdc20b7b60ec87"
+        },
+        {
+          "id": "zoom",
+          "role": "button",
+          "label": "ZOOM TO BASE CONTROL",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "measurement": "painted-control",
+          "selected": false,
+          "region_rgb_sha256": "54ed09c1d298a0befe994d0e38d6dd9b071f278cc60e7c0772de62199d205df0"
+        },
+        {
+          "id": "zoom-label",
+          "role": "text",
+          "label": "ZOOM TO BASE CONTROL",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "fbea10ece326fad505b5e7e837b713578dd91c8e8ad88ca326149d3d05eb9024"
+        },
+        {
+          "id": "proceed",
+          "role": "button",
+          "label": "PROCEED",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "measurement": "painted-control",
+          "selected": true,
+          "region_rgb_sha256": "b241338b1b302eec81e0d0d0af88a9a636b8827db5ce895c47f7ca3074ab40ab"
+        },
+        {
+          "id": "proceed-label",
+          "role": "text",
+          "label": "PROCEED",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "e2c99e50a339fdfbf6c94f3d13e27950da3732aa5e5eb9b29376c255d889c6aa"
+        },
+        {
+          "id": "no-popup",
+          "role": "button",
+          "label": "DON\u2019T SHOW AS POPUP",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "measurement": "painted-control",
+          "region_rgb_sha256": "2aa5fb982cba590a9d7f7409550ad17fc374c6f075349bb726b3e236e9f2a3a2"
+        },
+        {
+          "id": "no-popup-label",
+          "role": "text",
+          "label": "DON\u2019T SHOW AS POPUP",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "e4194095a8a3ca0bb3da3a6ae4fa6a343e8fb57f091aa0eb5cc87a7bb8c35edb"
+        },
+        {
+          "id": "ok",
+          "role": "button",
+          "label": "OK",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "measurement": "painted-control",
+          "region_rgb_sha256": "c72508114822ec839aa07e2a7f4f6c2a4d4667ee79454769e76b450d79c509d9"
+        },
+        {
+          "id": "ok-label",
+          "role": "text",
+          "label": "OK",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "78c492688e0d14558aa1006a4e87bf5af9fe94dd6b1b2ec13eef802975c189bd"
+        }
+      ]
+    },
+    {
+      "stage": "campaign-my3246-capital-riot-proceed-offer-t1150",
+      "original_action_index": 5059,
+      "before_frame": {
+        "name": "action-5059-before.png",
+        "sha256": "6304deecae2cff20a8b26f1ee3d6751a1240d064d07238c1c3687867e7c68dd9"
+      },
+      "matched_prior_checkpoint": "campaign-my3241-capital-riot-proceed-offer-t1140",
+      "matched_prior_frame_sha256": "d1ba628525593f4e33c2b240a939505715d01096981353a9d7edf9065ddec7f8",
+      "paint": [
+        {
+          "id": "notice",
+          "role": "dialog",
+          "label": "PSYCH CHAPLAIN",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "measurement": "painted-outline",
+          "region_rgb_sha256": "5516140e1226051d6e4357638c9975fd7e46caf0826efef5589ed4fd26f0fd48"
+        },
+        {
+          "id": "notice-title",
+          "role": "text",
+          "label": "PSYCH CHAPLAIN",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "5a50a6a674f88ebe8549c8c9875398fc769a49daf9819afd3514e7c684d3eeab"
+        },
+        {
+          "id": "notice-image",
+          "role": "image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "measurement": "painted-frame",
+          "label": "Notice image",
+          "region_rgb_sha256": "e8615ea6d4691ea3faeaf3553b524daf0419bb8929ce427179cd7ad2eecc2563"
+        },
+        {
+          "id": "riot-line",
+          "role": "text",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "b8b7ec35901161014a957b26b497ecb609e1c79df3f6fc9174adc0d263d5675c"
+        },
+        {
+          "id": "riot-continuation",
+          "role": "text",
+          "label": "SUSPENDED.",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "d95dc72567fcae34f83a9573467e4ed63bf82b29d4c5ba2bcafdc20b7b60ec87"
+        },
+        {
+          "id": "zoom",
+          "role": "button",
+          "label": "ZOOM TO BASE CONTROL",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "measurement": "painted-control",
+          "selected": true,
+          "region_rgb_sha256": "b64bddb9de2401b23380a50f28ab2f38415e119b1eea051d2a4c4a0d755457b7"
+        },
+        {
+          "id": "zoom-label",
+          "role": "text",
+          "label": "ZOOM TO BASE CONTROL",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "2756248a84f150888bb3fb0b0ef3cc71dff68b006b47eb333a2cf312944681de"
+        },
+        {
+          "id": "proceed",
+          "role": "button",
+          "label": "PROCEED",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "measurement": "painted-control",
+          "selected": false,
+          "region_rgb_sha256": "4d9d340bf76e9ce65283ef132d445b54b34b38232081f29e54300b97e9fa4831"
+        },
+        {
+          "id": "proceed-label",
+          "role": "text",
+          "label": "PROCEED",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "30fd3edb2fba2c80b09ff020fafb473b373208d28f6fab510a48c5c617965dc0"
+        },
+        {
+          "id": "no-popup",
+          "role": "button",
+          "label": "DON\u2019T SHOW AS POPUP",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "measurement": "painted-control",
+          "region_rgb_sha256": "2aa5fb982cba590a9d7f7409550ad17fc374c6f075349bb726b3e236e9f2a3a2"
+        },
+        {
+          "id": "no-popup-label",
+          "role": "text",
+          "label": "DON\u2019T SHOW AS POPUP",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "e4194095a8a3ca0bb3da3a6ae4fa6a343e8fb57f091aa0eb5cc87a7bb8c35edb"
+        },
+        {
+          "id": "ok",
+          "role": "button",
+          "label": "OK",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "measurement": "painted-control",
+          "region_rgb_sha256": "c72508114822ec839aa07e2a7f4f6c2a4d4667ee79454769e76b450d79c509d9"
+        },
+        {
+          "id": "ok-label",
+          "role": "text",
+          "label": "OK",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "78c492688e0d14558aa1006a4e87bf5af9fe94dd6b1b2ec13eef802975c189bd"
+        }
+      ]
+    },
+    {
+      "stage": "campaign-my3246-capital-riot-proceed-selected-t1150",
+      "original_action_index": 5060,
+      "before_frame": {
+        "name": "action-5060-before.png",
+        "sha256": "488242b9590241eecf19c58ee80eb8fc69964e474a2dbc3d922299aa6dde88a8"
+      },
+      "matched_prior_checkpoint": "campaign-my3241-capital-riot-proceed-selected-t1140",
+      "matched_prior_frame_sha256": "47fd949c2821696d735e7f16bcbe4e3a04e30e13e106b941d630f47916858e28",
+      "paint": [
+        {
+          "id": "notice",
+          "role": "dialog",
+          "label": "PSYCH CHAPLAIN",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "measurement": "painted-outline",
+          "region_rgb_sha256": "47f19a45ceafe592802c4fa8926b680967c50296d3e8fc9bf36c5a8086d3b613"
+        },
+        {
+          "id": "notice-title",
+          "role": "text",
+          "label": "PSYCH CHAPLAIN",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "5a50a6a674f88ebe8549c8c9875398fc769a49daf9819afd3514e7c684d3eeab"
+        },
+        {
+          "id": "notice-image",
+          "role": "image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "measurement": "painted-frame",
+          "label": "Notice image",
+          "region_rgb_sha256": "e8615ea6d4691ea3faeaf3553b524daf0419bb8929ce427179cd7ad2eecc2563"
+        },
+        {
+          "id": "riot-line",
+          "role": "text",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "b8b7ec35901161014a957b26b497ecb609e1c79df3f6fc9174adc0d263d5675c"
+        },
+        {
+          "id": "riot-continuation",
+          "role": "text",
+          "label": "SUSPENDED.",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "d95dc72567fcae34f83a9573467e4ed63bf82b29d4c5ba2bcafdc20b7b60ec87"
+        },
+        {
+          "id": "zoom",
+          "role": "button",
+          "label": "ZOOM TO BASE CONTROL",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "measurement": "painted-control",
+          "selected": false,
+          "region_rgb_sha256": "54ed09c1d298a0befe994d0e38d6dd9b071f278cc60e7c0772de62199d205df0"
+        },
+        {
+          "id": "zoom-label",
+          "role": "text",
+          "label": "ZOOM TO BASE CONTROL",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "fbea10ece326fad505b5e7e837b713578dd91c8e8ad88ca326149d3d05eb9024"
+        },
+        {
+          "id": "proceed",
+          "role": "button",
+          "label": "PROCEED",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "measurement": "painted-control",
+          "selected": true,
+          "region_rgb_sha256": "b241338b1b302eec81e0d0d0af88a9a636b8827db5ce895c47f7ca3074ab40ab"
+        },
+        {
+          "id": "proceed-label",
+          "role": "text",
+          "label": "PROCEED",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "e2c99e50a339fdfbf6c94f3d13e27950da3732aa5e5eb9b29376c255d889c6aa"
+        },
+        {
+          "id": "no-popup",
+          "role": "button",
+          "label": "DON\u2019T SHOW AS POPUP",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "measurement": "painted-control",
+          "region_rgb_sha256": "2aa5fb982cba590a9d7f7409550ad17fc374c6f075349bb726b3e236e9f2a3a2"
+        },
+        {
+          "id": "no-popup-label",
+          "role": "text",
+          "label": "DON\u2019T SHOW AS POPUP",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "e4194095a8a3ca0bb3da3a6ae4fa6a343e8fb57f091aa0eb5cc87a7bb8c35edb"
+        },
+        {
+          "id": "ok",
+          "role": "button",
+          "label": "OK",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "measurement": "painted-control",
+          "region_rgb_sha256": "c72508114822ec839aa07e2a7f4f6c2a4d4667ee79454769e76b450d79c509d9"
+        },
+        {
+          "id": "ok-label",
+          "role": "text",
+          "label": "OK",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "78c492688e0d14558aa1006a4e87bf5af9fe94dd6b1b2ec13eef802975c189bd"
+        }
+      ]
+    },
+    {
+      "stage": "campaign-my3247-capital-riot-proceed-offer-t1150",
+      "original_action_index": 5074,
+      "before_frame": {
+        "name": "action-5074-before.png",
+        "sha256": "7e8b644cd8abae705037e83d4e42d2e828cd7d61d201ceb07d8a94977e0939b0"
+      },
+      "matched_prior_checkpoint": "campaign-my3241-capital-riot-proceed-offer-t1140",
+      "matched_prior_frame_sha256": "d1ba628525593f4e33c2b240a939505715d01096981353a9d7edf9065ddec7f8",
+      "paint": [
+        {
+          "id": "notice",
+          "role": "dialog",
+          "label": "PSYCH CHAPLAIN",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "measurement": "painted-outline",
+          "region_rgb_sha256": "5516140e1226051d6e4357638c9975fd7e46caf0826efef5589ed4fd26f0fd48"
+        },
+        {
+          "id": "notice-title",
+          "role": "text",
+          "label": "PSYCH CHAPLAIN",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "5a50a6a674f88ebe8549c8c9875398fc769a49daf9819afd3514e7c684d3eeab"
+        },
+        {
+          "id": "notice-image",
+          "role": "image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "measurement": "painted-frame",
+          "label": "Notice image",
+          "region_rgb_sha256": "e8615ea6d4691ea3faeaf3553b524daf0419bb8929ce427179cd7ad2eecc2563"
+        },
+        {
+          "id": "riot-line",
+          "role": "text",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "b8b7ec35901161014a957b26b497ecb609e1c79df3f6fc9174adc0d263d5675c"
+        },
+        {
+          "id": "riot-continuation",
+          "role": "text",
+          "label": "SUSPENDED.",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "d95dc72567fcae34f83a9573467e4ed63bf82b29d4c5ba2bcafdc20b7b60ec87"
+        },
+        {
+          "id": "zoom",
+          "role": "button",
+          "label": "ZOOM TO BASE CONTROL",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "measurement": "painted-control",
+          "selected": true,
+          "region_rgb_sha256": "b64bddb9de2401b23380a50f28ab2f38415e119b1eea051d2a4c4a0d755457b7"
+        },
+        {
+          "id": "zoom-label",
+          "role": "text",
+          "label": "ZOOM TO BASE CONTROL",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "2756248a84f150888bb3fb0b0ef3cc71dff68b006b47eb333a2cf312944681de"
+        },
+        {
+          "id": "proceed",
+          "role": "button",
+          "label": "PROCEED",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "measurement": "painted-control",
+          "selected": false,
+          "region_rgb_sha256": "4d9d340bf76e9ce65283ef132d445b54b34b38232081f29e54300b97e9fa4831"
+        },
+        {
+          "id": "proceed-label",
+          "role": "text",
+          "label": "PROCEED",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "30fd3edb2fba2c80b09ff020fafb473b373208d28f6fab510a48c5c617965dc0"
+        },
+        {
+          "id": "no-popup",
+          "role": "button",
+          "label": "DON\u2019T SHOW AS POPUP",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "measurement": "painted-control",
+          "region_rgb_sha256": "2aa5fb982cba590a9d7f7409550ad17fc374c6f075349bb726b3e236e9f2a3a2"
+        },
+        {
+          "id": "no-popup-label",
+          "role": "text",
+          "label": "DON\u2019T SHOW AS POPUP",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "e4194095a8a3ca0bb3da3a6ae4fa6a343e8fb57f091aa0eb5cc87a7bb8c35edb"
+        },
+        {
+          "id": "ok",
+          "role": "button",
+          "label": "OK",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "measurement": "painted-control",
+          "region_rgb_sha256": "c72508114822ec839aa07e2a7f4f6c2a4d4667ee79454769e76b450d79c509d9"
+        },
+        {
+          "id": "ok-label",
+          "role": "text",
+          "label": "OK",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "78c492688e0d14558aa1006a4e87bf5af9fe94dd6b1b2ec13eef802975c189bd"
+        }
+      ]
+    },
+    {
+      "stage": "campaign-my3247-capital-riot-proceed-selected-t1150",
+      "original_action_index": 5075,
+      "before_frame": {
+        "name": "action-5075-before.png",
+        "sha256": "11d4c7643f3f81903c31dab30c2dc7cdfdfee55b5b00aa432ea3d5d05f15c581"
+      },
+      "matched_prior_checkpoint": "campaign-my3241-capital-riot-proceed-selected-t1140",
+      "matched_prior_frame_sha256": "47fd949c2821696d735e7f16bcbe4e3a04e30e13e106b941d630f47916858e28",
+      "paint": [
+        {
+          "id": "notice",
+          "role": "dialog",
+          "label": "PSYCH CHAPLAIN",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "measurement": "painted-outline",
+          "region_rgb_sha256": "47f19a45ceafe592802c4fa8926b680967c50296d3e8fc9bf36c5a8086d3b613"
+        },
+        {
+          "id": "notice-title",
+          "role": "text",
+          "label": "PSYCH CHAPLAIN",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "5a50a6a674f88ebe8549c8c9875398fc769a49daf9819afd3514e7c684d3eeab"
+        },
+        {
+          "id": "notice-image",
+          "role": "image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "measurement": "painted-frame",
+          "label": "Notice image",
+          "region_rgb_sha256": "e8615ea6d4691ea3faeaf3553b524daf0419bb8929ce427179cd7ad2eecc2563"
+        },
+        {
+          "id": "riot-line",
+          "role": "text",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "b8b7ec35901161014a957b26b497ecb609e1c79df3f6fc9174adc0d263d5675c"
+        },
+        {
+          "id": "riot-continuation",
+          "role": "text",
+          "label": "SUSPENDED.",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "d95dc72567fcae34f83a9573467e4ed63bf82b29d4c5ba2bcafdc20b7b60ec87"
+        },
+        {
+          "id": "zoom",
+          "role": "button",
+          "label": "ZOOM TO BASE CONTROL",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "measurement": "painted-control",
+          "selected": false,
+          "region_rgb_sha256": "54ed09c1d298a0befe994d0e38d6dd9b071f278cc60e7c0772de62199d205df0"
+        },
+        {
+          "id": "zoom-label",
+          "role": "text",
+          "label": "ZOOM TO BASE CONTROL",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "fbea10ece326fad505b5e7e837b713578dd91c8e8ad88ca326149d3d05eb9024"
+        },
+        {
+          "id": "proceed",
+          "role": "button",
+          "label": "PROCEED",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "measurement": "painted-control",
+          "selected": true,
+          "region_rgb_sha256": "b241338b1b302eec81e0d0d0af88a9a636b8827db5ce895c47f7ca3074ab40ab"
+        },
+        {
+          "id": "proceed-label",
+          "role": "text",
+          "label": "PROCEED",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "e2c99e50a339fdfbf6c94f3d13e27950da3732aa5e5eb9b29376c255d889c6aa"
+        },
+        {
+          "id": "no-popup",
+          "role": "button",
+          "label": "DON\u2019T SHOW AS POPUP",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "measurement": "painted-control",
+          "region_rgb_sha256": "2aa5fb982cba590a9d7f7409550ad17fc374c6f075349bb726b3e236e9f2a3a2"
+        },
+        {
+          "id": "no-popup-label",
+          "role": "text",
+          "label": "DON\u2019T SHOW AS POPUP",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "e4194095a8a3ca0bb3da3a6ae4fa6a343e8fb57f091aa0eb5cc87a7bb8c35edb"
+        },
+        {
+          "id": "ok",
+          "role": "button",
+          "label": "OK",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "measurement": "painted-control",
+          "region_rgb_sha256": "c72508114822ec839aa07e2a7f4f6c2a4d4667ee79454769e76b450d79c509d9"
+        },
+        {
+          "id": "ok-label",
+          "role": "text",
+          "label": "OK",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "78c492688e0d14558aa1006a4e87bf5af9fe94dd6b1b2ec13eef802975c189bd"
+        }
+      ]
+    },
+    {
+      "stage": "campaign-my3248-capital-riot-proceed-offer-t1150",
+      "original_action_index": 5081,
+      "before_frame": {
+        "name": "action-5081-before.png",
+        "sha256": "e46e445587331f27d426664809d7c63c05a8615cd24d15600f06fd18c73f75c9"
+      },
+      "matched_prior_checkpoint": "campaign-my3241-capital-riot-proceed-offer-t1140",
+      "matched_prior_frame_sha256": "d1ba628525593f4e33c2b240a939505715d01096981353a9d7edf9065ddec7f8",
+      "paint": [
+        {
+          "id": "notice",
+          "role": "dialog",
+          "label": "PSYCH CHAPLAIN",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "measurement": "painted-outline",
+          "region_rgb_sha256": "5516140e1226051d6e4357638c9975fd7e46caf0826efef5589ed4fd26f0fd48"
+        },
+        {
+          "id": "notice-title",
+          "role": "text",
+          "label": "PSYCH CHAPLAIN",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "5a50a6a674f88ebe8549c8c9875398fc769a49daf9819afd3514e7c684d3eeab"
+        },
+        {
+          "id": "notice-image",
+          "role": "image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "measurement": "painted-frame",
+          "label": "Notice image",
+          "region_rgb_sha256": "e8615ea6d4691ea3faeaf3553b524daf0419bb8929ce427179cd7ad2eecc2563"
+        },
+        {
+          "id": "riot-line",
+          "role": "text",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "b8b7ec35901161014a957b26b497ecb609e1c79df3f6fc9174adc0d263d5675c"
+        },
+        {
+          "id": "riot-continuation",
+          "role": "text",
+          "label": "SUSPENDED.",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "d95dc72567fcae34f83a9573467e4ed63bf82b29d4c5ba2bcafdc20b7b60ec87"
+        },
+        {
+          "id": "zoom",
+          "role": "button",
+          "label": "ZOOM TO BASE CONTROL",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "measurement": "painted-control",
+          "selected": true,
+          "region_rgb_sha256": "b64bddb9de2401b23380a50f28ab2f38415e119b1eea051d2a4c4a0d755457b7"
+        },
+        {
+          "id": "zoom-label",
+          "role": "text",
+          "label": "ZOOM TO BASE CONTROL",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "2756248a84f150888bb3fb0b0ef3cc71dff68b006b47eb333a2cf312944681de"
+        },
+        {
+          "id": "proceed",
+          "role": "button",
+          "label": "PROCEED",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "measurement": "painted-control",
+          "selected": false,
+          "region_rgb_sha256": "4d9d340bf76e9ce65283ef132d445b54b34b38232081f29e54300b97e9fa4831"
+        },
+        {
+          "id": "proceed-label",
+          "role": "text",
+          "label": "PROCEED",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "30fd3edb2fba2c80b09ff020fafb473b373208d28f6fab510a48c5c617965dc0"
+        },
+        {
+          "id": "no-popup",
+          "role": "button",
+          "label": "DON\u2019T SHOW AS POPUP",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "measurement": "painted-control",
+          "region_rgb_sha256": "2aa5fb982cba590a9d7f7409550ad17fc374c6f075349bb726b3e236e9f2a3a2"
+        },
+        {
+          "id": "no-popup-label",
+          "role": "text",
+          "label": "DON\u2019T SHOW AS POPUP",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "e4194095a8a3ca0bb3da3a6ae4fa6a343e8fb57f091aa0eb5cc87a7bb8c35edb"
+        },
+        {
+          "id": "ok",
+          "role": "button",
+          "label": "OK",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "measurement": "painted-control",
+          "region_rgb_sha256": "c72508114822ec839aa07e2a7f4f6c2a4d4667ee79454769e76b450d79c509d9"
+        },
+        {
+          "id": "ok-label",
+          "role": "text",
+          "label": "OK",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "78c492688e0d14558aa1006a4e87bf5af9fe94dd6b1b2ec13eef802975c189bd"
+        }
+      ]
+    },
+    {
+      "stage": "campaign-my3248-capital-riot-proceed-selected-t1150",
+      "original_action_index": 5082,
+      "before_frame": {
+        "name": "action-5082-before.png",
+        "sha256": "64fd6298367daefa0e6981173870f904043dd97305e93abea82a27ddb01d619d"
+      },
+      "matched_prior_checkpoint": "campaign-my3241-capital-riot-proceed-selected-t1140",
+      "matched_prior_frame_sha256": "47fd949c2821696d735e7f16bcbe4e3a04e30e13e106b941d630f47916858e28",
+      "paint": [
+        {
+          "id": "notice",
+          "role": "dialog",
+          "label": "PSYCH CHAPLAIN",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "measurement": "painted-outline",
+          "region_rgb_sha256": "47f19a45ceafe592802c4fa8926b680967c50296d3e8fc9bf36c5a8086d3b613"
+        },
+        {
+          "id": "notice-title",
+          "role": "text",
+          "label": "PSYCH CHAPLAIN",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "5a50a6a674f88ebe8549c8c9875398fc769a49daf9819afd3514e7c684d3eeab"
+        },
+        {
+          "id": "notice-image",
+          "role": "image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "measurement": "painted-frame",
+          "label": "Notice image",
+          "region_rgb_sha256": "e8615ea6d4691ea3faeaf3553b524daf0419bb8929ce427179cd7ad2eecc2563"
+        },
+        {
+          "id": "riot-line",
+          "role": "text",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "b8b7ec35901161014a957b26b497ecb609e1c79df3f6fc9174adc0d263d5675c"
+        },
+        {
+          "id": "riot-continuation",
+          "role": "text",
+          "label": "SUSPENDED.",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "d95dc72567fcae34f83a9573467e4ed63bf82b29d4c5ba2bcafdc20b7b60ec87"
+        },
+        {
+          "id": "zoom",
+          "role": "button",
+          "label": "ZOOM TO BASE CONTROL",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "measurement": "painted-control",
+          "selected": false,
+          "region_rgb_sha256": "54ed09c1d298a0befe994d0e38d6dd9b071f278cc60e7c0772de62199d205df0"
+        },
+        {
+          "id": "zoom-label",
+          "role": "text",
+          "label": "ZOOM TO BASE CONTROL",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "fbea10ece326fad505b5e7e837b713578dd91c8e8ad88ca326149d3d05eb9024"
+        },
+        {
+          "id": "proceed",
+          "role": "button",
+          "label": "PROCEED",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "measurement": "painted-control",
+          "selected": true,
+          "region_rgb_sha256": "b241338b1b302eec81e0d0d0af88a9a636b8827db5ce895c47f7ca3074ab40ab"
+        },
+        {
+          "id": "proceed-label",
+          "role": "text",
+          "label": "PROCEED",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "e2c99e50a339fdfbf6c94f3d13e27950da3732aa5e5eb9b29376c255d889c6aa"
+        },
+        {
+          "id": "no-popup",
+          "role": "button",
+          "label": "DON\u2019T SHOW AS POPUP",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "measurement": "painted-control",
+          "region_rgb_sha256": "2aa5fb982cba590a9d7f7409550ad17fc374c6f075349bb726b3e236e9f2a3a2"
+        },
+        {
+          "id": "no-popup-label",
+          "role": "text",
+          "label": "DON\u2019T SHOW AS POPUP",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "e4194095a8a3ca0bb3da3a6ae4fa6a343e8fb57f091aa0eb5cc87a7bb8c35edb"
+        },
+        {
+          "id": "ok",
+          "role": "button",
+          "label": "OK",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "measurement": "painted-control",
+          "region_rgb_sha256": "c72508114822ec839aa07e2a7f4f6c2a4d4667ee79454769e76b450d79c509d9"
+        },
+        {
+          "id": "ok-label",
+          "role": "text",
+          "label": "OK",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "78c492688e0d14558aa1006a4e87bf5af9fe94dd6b1b2ec13eef802975c189bd"
+        }
+      ]
+    },
+    {
+      "stage": "campaign-my3249-capital-riot-proceed-offer-t1150",
+      "original_action_index": 5088,
+      "before_frame": {
+        "name": "action-5088-before.png",
+        "sha256": "14947e6a25f276d961e8956b552d9662bdd607c828963564de6e4ddd71543026"
+      },
+      "matched_prior_checkpoint": "campaign-my3241-capital-riot-proceed-offer-t1140",
+      "matched_prior_frame_sha256": "d1ba628525593f4e33c2b240a939505715d01096981353a9d7edf9065ddec7f8",
+      "paint": [
+        {
+          "id": "notice",
+          "role": "dialog",
+          "label": "PSYCH CHAPLAIN",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "measurement": "painted-outline",
+          "region_rgb_sha256": "5516140e1226051d6e4357638c9975fd7e46caf0826efef5589ed4fd26f0fd48"
+        },
+        {
+          "id": "notice-title",
+          "role": "text",
+          "label": "PSYCH CHAPLAIN",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "5a50a6a674f88ebe8549c8c9875398fc769a49daf9819afd3514e7c684d3eeab"
+        },
+        {
+          "id": "notice-image",
+          "role": "image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "measurement": "painted-frame",
+          "label": "Notice image",
+          "region_rgb_sha256": "e8615ea6d4691ea3faeaf3553b524daf0419bb8929ce427179cd7ad2eecc2563"
+        },
+        {
+          "id": "riot-line",
+          "role": "text",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "b8b7ec35901161014a957b26b497ecb609e1c79df3f6fc9174adc0d263d5675c"
+        },
+        {
+          "id": "riot-continuation",
+          "role": "text",
+          "label": "SUSPENDED.",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "d95dc72567fcae34f83a9573467e4ed63bf82b29d4c5ba2bcafdc20b7b60ec87"
+        },
+        {
+          "id": "zoom",
+          "role": "button",
+          "label": "ZOOM TO BASE CONTROL",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "measurement": "painted-control",
+          "selected": true,
+          "region_rgb_sha256": "b64bddb9de2401b23380a50f28ab2f38415e119b1eea051d2a4c4a0d755457b7"
+        },
+        {
+          "id": "zoom-label",
+          "role": "text",
+          "label": "ZOOM TO BASE CONTROL",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "2756248a84f150888bb3fb0b0ef3cc71dff68b006b47eb333a2cf312944681de"
+        },
+        {
+          "id": "proceed",
+          "role": "button",
+          "label": "PROCEED",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "measurement": "painted-control",
+          "selected": false,
+          "region_rgb_sha256": "4d9d340bf76e9ce65283ef132d445b54b34b38232081f29e54300b97e9fa4831"
+        },
+        {
+          "id": "proceed-label",
+          "role": "text",
+          "label": "PROCEED",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "30fd3edb2fba2c80b09ff020fafb473b373208d28f6fab510a48c5c617965dc0"
+        },
+        {
+          "id": "no-popup",
+          "role": "button",
+          "label": "DON\u2019T SHOW AS POPUP",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "measurement": "painted-control",
+          "region_rgb_sha256": "2aa5fb982cba590a9d7f7409550ad17fc374c6f075349bb726b3e236e9f2a3a2"
+        },
+        {
+          "id": "no-popup-label",
+          "role": "text",
+          "label": "DON\u2019T SHOW AS POPUP",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "e4194095a8a3ca0bb3da3a6ae4fa6a343e8fb57f091aa0eb5cc87a7bb8c35edb"
+        },
+        {
+          "id": "ok",
+          "role": "button",
+          "label": "OK",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "measurement": "painted-control",
+          "region_rgb_sha256": "c72508114822ec839aa07e2a7f4f6c2a4d4667ee79454769e76b450d79c509d9"
+        },
+        {
+          "id": "ok-label",
+          "role": "text",
+          "label": "OK",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "78c492688e0d14558aa1006a4e87bf5af9fe94dd6b1b2ec13eef802975c189bd"
+        }
+      ]
+    },
+    {
+      "stage": "campaign-my3249-capital-riot-proceed-selected-t1150",
+      "original_action_index": 5089,
+      "before_frame": {
+        "name": "action-5089-before.png",
+        "sha256": "e6947a5cf2f56013b09b1fcf5c028d5905bb9b13dc70013eacee757a9e444ff1"
+      },
+      "matched_prior_checkpoint": "campaign-my3241-capital-riot-proceed-selected-t1140",
+      "matched_prior_frame_sha256": "47fd949c2821696d735e7f16bcbe4e3a04e30e13e106b941d630f47916858e28",
+      "paint": [
+        {
+          "id": "notice",
+          "role": "dialog",
+          "label": "PSYCH CHAPLAIN",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "measurement": "painted-outline",
+          "region_rgb_sha256": "47f19a45ceafe592802c4fa8926b680967c50296d3e8fc9bf36c5a8086d3b613"
+        },
+        {
+          "id": "notice-title",
+          "role": "text",
+          "label": "PSYCH CHAPLAIN",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "5a50a6a674f88ebe8549c8c9875398fc769a49daf9819afd3514e7c684d3eeab"
+        },
+        {
+          "id": "notice-image",
+          "role": "image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "measurement": "painted-frame",
+          "label": "Notice image",
+          "region_rgb_sha256": "e8615ea6d4691ea3faeaf3553b524daf0419bb8929ce427179cd7ad2eecc2563"
+        },
+        {
+          "id": "riot-line",
+          "role": "text",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "b8b7ec35901161014a957b26b497ecb609e1c79df3f6fc9174adc0d263d5675c"
+        },
+        {
+          "id": "riot-continuation",
+          "role": "text",
+          "label": "SUSPENDED.",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "d95dc72567fcae34f83a9573467e4ed63bf82b29d4c5ba2bcafdc20b7b60ec87"
+        },
+        {
+          "id": "zoom",
+          "role": "button",
+          "label": "ZOOM TO BASE CONTROL",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "measurement": "painted-control",
+          "selected": false,
+          "region_rgb_sha256": "54ed09c1d298a0befe994d0e38d6dd9b071f278cc60e7c0772de62199d205df0"
+        },
+        {
+          "id": "zoom-label",
+          "role": "text",
+          "label": "ZOOM TO BASE CONTROL",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "fbea10ece326fad505b5e7e837b713578dd91c8e8ad88ca326149d3d05eb9024"
+        },
+        {
+          "id": "proceed",
+          "role": "button",
+          "label": "PROCEED",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "measurement": "painted-control",
+          "selected": true,
+          "region_rgb_sha256": "b241338b1b302eec81e0d0d0af88a9a636b8827db5ce895c47f7ca3074ab40ab"
+        },
+        {
+          "id": "proceed-label",
+          "role": "text",
+          "label": "PROCEED",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "e2c99e50a339fdfbf6c94f3d13e27950da3732aa5e5eb9b29376c255d889c6aa"
+        },
+        {
+          "id": "no-popup",
+          "role": "button",
+          "label": "DON\u2019T SHOW AS POPUP",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "measurement": "painted-control",
+          "region_rgb_sha256": "2aa5fb982cba590a9d7f7409550ad17fc374c6f075349bb726b3e236e9f2a3a2"
+        },
+        {
+          "id": "no-popup-label",
+          "role": "text",
+          "label": "DON\u2019T SHOW AS POPUP",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "e4194095a8a3ca0bb3da3a6ae4fa6a343e8fb57f091aa0eb5cc87a7bb8c35edb"
+        },
+        {
+          "id": "ok",
+          "role": "button",
+          "label": "OK",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "measurement": "painted-control",
+          "region_rgb_sha256": "c72508114822ec839aa07e2a7f4f6c2a4d4667ee79454769e76b450d79c509d9"
+        },
+        {
+          "id": "ok-label",
+          "role": "text",
+          "label": "OK",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "78c492688e0d14558aa1006a4e87bf5af9fe94dd6b1b2ec13eef802975c189bd"
+        }
+      ]
+    },
+    {
+      "stage": "campaign-my3250-capital-riot-proceed-offer-t1150",
+      "original_action_index": 5097,
+      "before_frame": {
+        "name": "action-5097-before.png",
+        "sha256": "0ad0b275c40db7e0a1296687f366c061b2680e9bc0ab11c3a7ea7aacc87ccfc2"
+      },
+      "matched_prior_checkpoint": "campaign-my3241-capital-riot-proceed-offer-t1140",
+      "matched_prior_frame_sha256": "d1ba628525593f4e33c2b240a939505715d01096981353a9d7edf9065ddec7f8",
+      "paint": [
+        {
+          "id": "notice",
+          "role": "dialog",
+          "label": "PSYCH CHAPLAIN",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "measurement": "painted-outline",
+          "region_rgb_sha256": "5516140e1226051d6e4357638c9975fd7e46caf0826efef5589ed4fd26f0fd48"
+        },
+        {
+          "id": "notice-title",
+          "role": "text",
+          "label": "PSYCH CHAPLAIN",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "5a50a6a674f88ebe8549c8c9875398fc769a49daf9819afd3514e7c684d3eeab"
+        },
+        {
+          "id": "notice-image",
+          "role": "image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "measurement": "painted-frame",
+          "label": "Notice image",
+          "region_rgb_sha256": "e8615ea6d4691ea3faeaf3553b524daf0419bb8929ce427179cd7ad2eecc2563"
+        },
+        {
+          "id": "riot-line",
+          "role": "text",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "b8b7ec35901161014a957b26b497ecb609e1c79df3f6fc9174adc0d263d5675c"
+        },
+        {
+          "id": "riot-continuation",
+          "role": "text",
+          "label": "SUSPENDED.",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "d95dc72567fcae34f83a9573467e4ed63bf82b29d4c5ba2bcafdc20b7b60ec87"
+        },
+        {
+          "id": "zoom",
+          "role": "button",
+          "label": "ZOOM TO BASE CONTROL",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "measurement": "painted-control",
+          "selected": true,
+          "region_rgb_sha256": "b64bddb9de2401b23380a50f28ab2f38415e119b1eea051d2a4c4a0d755457b7"
+        },
+        {
+          "id": "zoom-label",
+          "role": "text",
+          "label": "ZOOM TO BASE CONTROL",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "2756248a84f150888bb3fb0b0ef3cc71dff68b006b47eb333a2cf312944681de"
+        },
+        {
+          "id": "proceed",
+          "role": "button",
+          "label": "PROCEED",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "measurement": "painted-control",
+          "selected": false,
+          "region_rgb_sha256": "4d9d340bf76e9ce65283ef132d445b54b34b38232081f29e54300b97e9fa4831"
+        },
+        {
+          "id": "proceed-label",
+          "role": "text",
+          "label": "PROCEED",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "30fd3edb2fba2c80b09ff020fafb473b373208d28f6fab510a48c5c617965dc0"
+        },
+        {
+          "id": "no-popup",
+          "role": "button",
+          "label": "DON\u2019T SHOW AS POPUP",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "measurement": "painted-control",
+          "region_rgb_sha256": "2aa5fb982cba590a9d7f7409550ad17fc374c6f075349bb726b3e236e9f2a3a2"
+        },
+        {
+          "id": "no-popup-label",
+          "role": "text",
+          "label": "DON\u2019T SHOW AS POPUP",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "e4194095a8a3ca0bb3da3a6ae4fa6a343e8fb57f091aa0eb5cc87a7bb8c35edb"
+        },
+        {
+          "id": "ok",
+          "role": "button",
+          "label": "OK",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "measurement": "painted-control",
+          "region_rgb_sha256": "c72508114822ec839aa07e2a7f4f6c2a4d4667ee79454769e76b450d79c509d9"
+        },
+        {
+          "id": "ok-label",
+          "role": "text",
+          "label": "OK",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "78c492688e0d14558aa1006a4e87bf5af9fe94dd6b1b2ec13eef802975c189bd"
+        }
+      ]
+    },
+    {
+      "stage": "campaign-my3250-capital-riot-proceed-selected-t1150",
+      "original_action_index": 5098,
+      "before_frame": {
+        "name": "action-5098-before.png",
+        "sha256": "0ed55270738490a973147a8d6f4c1052bff96751c92b7bb41257014769089685"
+      },
+      "matched_prior_checkpoint": "campaign-my3241-capital-riot-proceed-selected-t1140",
+      "matched_prior_frame_sha256": "47fd949c2821696d735e7f16bcbe4e3a04e30e13e106b941d630f47916858e28",
+      "paint": [
+        {
+          "id": "notice",
+          "role": "dialog",
+          "label": "PSYCH CHAPLAIN",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "measurement": "painted-outline",
+          "region_rgb_sha256": "47f19a45ceafe592802c4fa8926b680967c50296d3e8fc9bf36c5a8086d3b613"
+        },
+        {
+          "id": "notice-title",
+          "role": "text",
+          "label": "PSYCH CHAPLAIN",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "5a50a6a674f88ebe8549c8c9875398fc769a49daf9819afd3514e7c684d3eeab"
+        },
+        {
+          "id": "notice-image",
+          "role": "image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "measurement": "painted-frame",
+          "label": "Notice image",
+          "region_rgb_sha256": "e8615ea6d4691ea3faeaf3553b524daf0419bb8929ce427179cd7ad2eecc2563"
+        },
+        {
+          "id": "riot-line",
+          "role": "text",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "b8b7ec35901161014a957b26b497ecb609e1c79df3f6fc9174adc0d263d5675c"
+        },
+        {
+          "id": "riot-continuation",
+          "role": "text",
+          "label": "SUSPENDED.",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "d95dc72567fcae34f83a9573467e4ed63bf82b29d4c5ba2bcafdc20b7b60ec87"
+        },
+        {
+          "id": "zoom",
+          "role": "button",
+          "label": "ZOOM TO BASE CONTROL",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "measurement": "painted-control",
+          "selected": false,
+          "region_rgb_sha256": "54ed09c1d298a0befe994d0e38d6dd9b071f278cc60e7c0772de62199d205df0"
+        },
+        {
+          "id": "zoom-label",
+          "role": "text",
+          "label": "ZOOM TO BASE CONTROL",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "fbea10ece326fad505b5e7e837b713578dd91c8e8ad88ca326149d3d05eb9024"
+        },
+        {
+          "id": "proceed",
+          "role": "button",
+          "label": "PROCEED",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "measurement": "painted-control",
+          "selected": true,
+          "region_rgb_sha256": "b241338b1b302eec81e0d0d0af88a9a636b8827db5ce895c47f7ca3074ab40ab"
+        },
+        {
+          "id": "proceed-label",
+          "role": "text",
+          "label": "PROCEED",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "e2c99e50a339fdfbf6c94f3d13e27950da3732aa5e5eb9b29376c255d889c6aa"
+        },
+        {
+          "id": "no-popup",
+          "role": "button",
+          "label": "DON\u2019T SHOW AS POPUP",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "measurement": "painted-control",
+          "region_rgb_sha256": "2aa5fb982cba590a9d7f7409550ad17fc374c6f075349bb726b3e236e9f2a3a2"
+        },
+        {
+          "id": "no-popup-label",
+          "role": "text",
+          "label": "DON\u2019T SHOW AS POPUP",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "e4194095a8a3ca0bb3da3a6ae4fa6a343e8fb57f091aa0eb5cc87a7bb8c35edb"
+        },
+        {
+          "id": "ok",
+          "role": "button",
+          "label": "OK",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "measurement": "painted-control",
+          "region_rgb_sha256": "c72508114822ec839aa07e2a7f4f6c2a4d4667ee79454769e76b450d79c509d9"
+        },
+        {
+          "id": "ok-label",
+          "role": "text",
+          "label": "OK",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "78c492688e0d14558aa1006a4e87bf5af9fe94dd6b1b2ec13eef802975c189bd"
+        }
+      ]
+    },
+    {
+      "stage": "campaign-my3251-capital-riot-proceed-offer-t1150",
+      "original_action_index": 5104,
+      "before_frame": {
+        "name": "action-5104-before.png",
+        "sha256": "77d68de7cc9b0a852711f248e82ec48ef42154846d07c04863e141ad6a0ca3ea"
+      },
+      "matched_prior_checkpoint": "campaign-my3241-capital-riot-proceed-offer-t1140",
+      "matched_prior_frame_sha256": "d1ba628525593f4e33c2b240a939505715d01096981353a9d7edf9065ddec7f8",
+      "paint": [
+        {
+          "id": "notice",
+          "role": "dialog",
+          "label": "PSYCH CHAPLAIN",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "measurement": "painted-outline",
+          "region_rgb_sha256": "5516140e1226051d6e4357638c9975fd7e46caf0826efef5589ed4fd26f0fd48"
+        },
+        {
+          "id": "notice-title",
+          "role": "text",
+          "label": "PSYCH CHAPLAIN",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "5a50a6a674f88ebe8549c8c9875398fc769a49daf9819afd3514e7c684d3eeab"
+        },
+        {
+          "id": "notice-image",
+          "role": "image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "measurement": "painted-frame",
+          "label": "Notice image",
+          "region_rgb_sha256": "e8615ea6d4691ea3faeaf3553b524daf0419bb8929ce427179cd7ad2eecc2563"
+        },
+        {
+          "id": "riot-line",
+          "role": "text",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "b8b7ec35901161014a957b26b497ecb609e1c79df3f6fc9174adc0d263d5675c"
+        },
+        {
+          "id": "riot-continuation",
+          "role": "text",
+          "label": "SUSPENDED.",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "d95dc72567fcae34f83a9573467e4ed63bf82b29d4c5ba2bcafdc20b7b60ec87"
+        },
+        {
+          "id": "zoom",
+          "role": "button",
+          "label": "ZOOM TO BASE CONTROL",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "measurement": "painted-control",
+          "selected": true,
+          "region_rgb_sha256": "b64bddb9de2401b23380a50f28ab2f38415e119b1eea051d2a4c4a0d755457b7"
+        },
+        {
+          "id": "zoom-label",
+          "role": "text",
+          "label": "ZOOM TO BASE CONTROL",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "2756248a84f150888bb3fb0b0ef3cc71dff68b006b47eb333a2cf312944681de"
+        },
+        {
+          "id": "proceed",
+          "role": "button",
+          "label": "PROCEED",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "measurement": "painted-control",
+          "selected": false,
+          "region_rgb_sha256": "4d9d340bf76e9ce65283ef132d445b54b34b38232081f29e54300b97e9fa4831"
+        },
+        {
+          "id": "proceed-label",
+          "role": "text",
+          "label": "PROCEED",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "30fd3edb2fba2c80b09ff020fafb473b373208d28f6fab510a48c5c617965dc0"
+        },
+        {
+          "id": "no-popup",
+          "role": "button",
+          "label": "DON\u2019T SHOW AS POPUP",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "measurement": "painted-control",
+          "region_rgb_sha256": "2aa5fb982cba590a9d7f7409550ad17fc374c6f075349bb726b3e236e9f2a3a2"
+        },
+        {
+          "id": "no-popup-label",
+          "role": "text",
+          "label": "DON\u2019T SHOW AS POPUP",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "e4194095a8a3ca0bb3da3a6ae4fa6a343e8fb57f091aa0eb5cc87a7bb8c35edb"
+        },
+        {
+          "id": "ok",
+          "role": "button",
+          "label": "OK",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "measurement": "painted-control",
+          "region_rgb_sha256": "c72508114822ec839aa07e2a7f4f6c2a4d4667ee79454769e76b450d79c509d9"
+        },
+        {
+          "id": "ok-label",
+          "role": "text",
+          "label": "OK",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "78c492688e0d14558aa1006a4e87bf5af9fe94dd6b1b2ec13eef802975c189bd"
+        }
+      ]
+    },
+    {
+      "stage": "campaign-my3251-capital-riot-proceed-selected-t1150",
+      "original_action_index": 5105,
+      "before_frame": {
+        "name": "action-5105-before.png",
+        "sha256": "409a1f994067388174e252278ade52bc0b63a29d4aea61684b5fffbe7e1c7d7f"
+      },
+      "matched_prior_checkpoint": "campaign-my3241-capital-riot-proceed-selected-t1140",
+      "matched_prior_frame_sha256": "47fd949c2821696d735e7f16bcbe4e3a04e30e13e106b941d630f47916858e28",
+      "paint": [
+        {
+          "id": "notice",
+          "role": "dialog",
+          "label": "PSYCH CHAPLAIN",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "measurement": "painted-outline",
+          "region_rgb_sha256": "47f19a45ceafe592802c4fa8926b680967c50296d3e8fc9bf36c5a8086d3b613"
+        },
+        {
+          "id": "notice-title",
+          "role": "text",
+          "label": "PSYCH CHAPLAIN",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "5a50a6a674f88ebe8549c8c9875398fc769a49daf9819afd3514e7c684d3eeab"
+        },
+        {
+          "id": "notice-image",
+          "role": "image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "measurement": "painted-frame",
+          "label": "Notice image",
+          "region_rgb_sha256": "e8615ea6d4691ea3faeaf3553b524daf0419bb8929ce427179cd7ad2eecc2563"
+        },
+        {
+          "id": "riot-line",
+          "role": "text",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "b8b7ec35901161014a957b26b497ecb609e1c79df3f6fc9174adc0d263d5675c"
+        },
+        {
+          "id": "riot-continuation",
+          "role": "text",
+          "label": "SUSPENDED.",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "d95dc72567fcae34f83a9573467e4ed63bf82b29d4c5ba2bcafdc20b7b60ec87"
+        },
+        {
+          "id": "zoom",
+          "role": "button",
+          "label": "ZOOM TO BASE CONTROL",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "measurement": "painted-control",
+          "selected": false,
+          "region_rgb_sha256": "54ed09c1d298a0befe994d0e38d6dd9b071f278cc60e7c0772de62199d205df0"
+        },
+        {
+          "id": "zoom-label",
+          "role": "text",
+          "label": "ZOOM TO BASE CONTROL",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "fbea10ece326fad505b5e7e837b713578dd91c8e8ad88ca326149d3d05eb9024"
+        },
+        {
+          "id": "proceed",
+          "role": "button",
+          "label": "PROCEED",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "measurement": "painted-control",
+          "selected": true,
+          "region_rgb_sha256": "b241338b1b302eec81e0d0d0af88a9a636b8827db5ce895c47f7ca3074ab40ab"
+        },
+        {
+          "id": "proceed-label",
+          "role": "text",
+          "label": "PROCEED",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "e2c99e50a339fdfbf6c94f3d13e27950da3732aa5e5eb9b29376c255d889c6aa"
+        },
+        {
+          "id": "no-popup",
+          "role": "button",
+          "label": "DON\u2019T SHOW AS POPUP",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "measurement": "painted-control",
+          "region_rgb_sha256": "2aa5fb982cba590a9d7f7409550ad17fc374c6f075349bb726b3e236e9f2a3a2"
+        },
+        {
+          "id": "no-popup-label",
+          "role": "text",
+          "label": "DON\u2019T SHOW AS POPUP",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "e4194095a8a3ca0bb3da3a6ae4fa6a343e8fb57f091aa0eb5cc87a7bb8c35edb"
+        },
+        {
+          "id": "ok",
+          "role": "button",
+          "label": "OK",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "measurement": "painted-control",
+          "region_rgb_sha256": "c72508114822ec839aa07e2a7f4f6c2a4d4667ee79454769e76b450d79c509d9"
+        },
+        {
+          "id": "ok-label",
+          "role": "text",
+          "label": "OK",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "measurement": "glyph-pixels",
+          "region_rgb_sha256": "78c492688e0d14558aa1006a4e87bf5af9fe94dd6b1b2ec13eef802975c189bd"
+        }
+      ]
+    }
+  ]
+}
