@@ -63,7 +63,7 @@ def stage_metadata(source, path, stage):
 
 def stage_locations(source, document, path, stage, kinds):
     metadata = stage_metadata(source, path, stage)
-    if 'point' in kinds:
+    if 'point' in kinds and 'world' in stage:
         yield from actors(document, stage, metadata)
     if 'rectangle' in kinds:
         viewport = document['coordinates']['viewport_size']
@@ -460,6 +460,29 @@ def city_facility_locations(city, path, metadata, indexed_facilities=()):
 
 def historical_hercules_locations(source, document, kinds):
     audit = document.get('audit', {}).get('hercules', {})
+    if observed := audit.get('historical_observation'):
+        if observed['activation_frame_matches_measured_regions'] is not True:
+            raise ValueError('Historical original Hercules control regions differ')
+        path = ('audit', 'hercules', 'historical_observation')
+        action = observed['activation']
+        viewport = document['coordinates']['viewport_size']
+        metadata = dict(source=source.as_posix(), edition='alien-crossfire', executable_sha256=EXECUTABLE,
+                        case=source.stem, observation_mode='one-consecutive-original-campaign',
+                        checkpoint=observed['native']['name'].removesuffix('.private.json'),
+                        checkpoint_pointer=pointer(path), viewport_sha256=action['actual_paint']['sha256'],
+                        source_receipt_sha256=observed['native']['sha256'], native_year=action['native_year_after_input'],
+                        historical_reference=True, original_action_index=action['index'])
+        if 'rectangle' in kinds:
+            for i, glyph in enumerate(observed['glyphs']):
+                yield rectangle(metadata, (*path, 'glyphs', i, 'bounds'), glyph['text'], glyph['bounds'],
+                                viewport_size=viewport, role='text', measurement='glyph-pixels')
+            yield rectangle(metadata, (*path, 'bounds'), 'OK', observed['bounds'], viewport_size=viewport,
+                            role='button', measurement='painted-control')
+        if 'point' in kinds:
+            yield dict(metadata, pointer=pointer((*path, 'activation', 'point')), kind='point',
+                       space=VIEWPORT_SPACE, label='OK', point=action['point'], viewport_size=viewport,
+                       control_pointer=pointer((*path, 'bounds')))
+        return
     notices = audit.get('notices')
     if not notices:
         return
@@ -700,7 +723,7 @@ def haze_city_locations(source, document, stage_lookup):
 
 def hive_census_locations(source, document, stage_lookup):
     census = document.get('audit', {}).get('census')
-    if not census:
+    if not isinstance(census, dict):
         return
     stem = ('audit', 'census', 'recorded_turns')
     for i, sample in enumerate(census['recorded_turns']):
@@ -1123,7 +1146,7 @@ def morgan_queue_locations(source, document, stage_lookup):
 
 def measured_save_confirmation(directory, source, document):
     case = source.stem
-    if case not in ('citizen-gaian-my3231', 'citizen-gaian-my3241'):
+    if case not in ('citizen-gaian-my3231', 'citizen-gaian-my3241', 'citizen-gaian-my3251'):
         return
     audit = document['audit']
     save = audit['save_game']
@@ -1508,7 +1531,7 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                     if field in stage:
                         yield dict(metadata, pointer=pointer((*stage_path, field)), fields=[1, 2],
                                    kind='point', space=MAP_TILE, label=label, point=stage[field][1:3])
-        late_campaign = source.stem == 'citizen-gaian-my3231'
+        late_campaign = source.stem in ('citizen-gaian-my3231', 'citizen-gaian-my3251')
         if late_campaign:
             yield from late_orbital_locations(source, document, stage_lookup, kinds)
             if 'point' in kinds:
@@ -1545,7 +1568,7 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
             audit = document.get('audit', {})
             seam = audit.get('seam_input', {})
             extension = audit.get('same_year_extension')
-            original_late_audit = audit if source.stem in ('citizen-gaian-my3231', 'citizen-gaian-my3241') else {}
+            original_late_audit = audit if late_campaign or source.stem == 'citizen-gaian-my3241' else {}
             orbital_inputs = {item['input']['index']: (i, item)
                               for i, item in enumerate(audit.get('orbital', ()) if late_campaign else ())}
             click_frames = {item['index']: item['before_frame']['sha256']
