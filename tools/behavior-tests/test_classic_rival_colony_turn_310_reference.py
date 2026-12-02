@@ -62,6 +62,10 @@ class ClassicRivalColonyTurn310Tests(CadenceSlice, unittest.TestCase):
         self.assertEqual((occupant['point'], sprite['bounds']), ([380, 729], [369, 717, 398, 740]))
         movement, = (r for r in indexed if r.get('original_key') == 'KP_Next')
         self.assertEqual((movement['space'], movement['point']), ('original-map-tile', [68, 58]))
+        target_rows = [r for r in indexed if r['pointer'].startswith('/post_save_field/native_samples/')]
+        self.assertEqual(len(target_rows), 18)
+        self.assertEqual([r['point'] for r in target_rows], [[67, 59], [68, 58]] * 9)
+        self.assertTrue(all(not r['terrain_state']['solar'] for r in target_rows))
         native = [r for r in indexed if r['pointer'].startswith('/observed_virtual_world_build/')]
         self.assertEqual([(r['point'], r['production_project']) for r in native], [([78, 60], q) for q in (-45, -45, 390, 390)])
 

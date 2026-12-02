@@ -1530,6 +1530,17 @@ def campaign_locations(directory, kinds=('rectangle',)):
                                native_world_sha256=sample['native_world_sha256'],
                                pointer=json_pointer((field, j, 'target', 'tile')),
                                terrain_state={k: tile[k] for k in ('items', 'road', 'farm', 'solar') if k in tile})
+            field_samples = data.get('post_save_field', {}).get('native_samples', ())
+            for j, sample in enumerate(field_samples):
+                for field, label in (('older_tile', 'Original farm target'), ('new_tile', 'Original Solar Collector target')):
+                    if field not in sample:
+                        continue
+                    checkpoint, tile = sample['checkpoint'], sample[field]
+                    yield dict(metadata, checkpoint=checkpoint, kind='point', space=MAP_TILE,
+                               label=label, point=tile['tile'], viewport_sha256=frames[checkpoint],
+                               source_receipt_sha256=sample['native_world_sha256'], native_tile_sha256=tile['raw_tile_sha256'],
+                               pointer=json_pointer(('post_save_field', 'native_samples', j, field, 'tile')),
+                               terrain_state={k: tile[k] for k in ('items', 'road', 'farm', 'solar')})
             if project := data.get('observed_virtual_world_build'):
                 for j, phase in enumerate(project['measured_city_phases']):
                     checkpoint, city = phase['checkpoint'], phase['town']
