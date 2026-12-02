@@ -13,6 +13,7 @@ from state_trace.original_route_locations import (
     RECOVERED_ARMOR_CANCEL_SOURCE,
     recovered_save_campaign_locations,
 )
+from test_post_retirement_t1220 import assert_civil_disorder_regions
 
 
 class T1270Tests(unittest.TestCase):
@@ -84,12 +85,14 @@ class T1270PublishedTests(unittest.TestCase):
         document = json.loads(raw)
         trace.validate(document)
         sidecar = source.with_name('citizen-gaian-my3371-geometry.json')
-        self.assertEqual(sha256((root / sidecar).read_bytes()).hexdigest(),
+        measured = (root / sidecar).read_bytes()
+        self.assertEqual(sha256(measured).hexdigest(),
                          '6d3afacd3939a9cde0933fdefd3ccbde3a639c912bccdcfa1f87219bf1102702')
         rows = list(recovered_save_campaign_locations(root, ('point', 'rectangle'), source=source))
         clicks = {row['original_action_index']: row for row in rows if row['pointer'].startswith('/original_inputs/')}
         regions = {(row['source'], row['pointer']): row for row in rows if row['kind'] == 'rectangle'}
-        self.assertEqual((len(clicks), len(regions), sum(bool(row.get('actor')) for row in rows)), (41, 297, 22_957))
+        assert_civil_disorder_regions(self, rows, document, json.loads(measured), source)
+        self.assertEqual((len(clicks), len(regions), sum(bool(row.get('actor')) for row in rows)), (41, 317, 22_957))
         self.assertEqual(sum(name == sidecar.as_posix() for name, _ in regions), 260)
         self.assertTrue(all(468 <= action <= 540 for action in clicks))
         linked = [row for row in clicks.values() if 'related_control' in row]

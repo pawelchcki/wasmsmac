@@ -2897,6 +2897,9 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
                 yield record
     expanded_episode_paint = {phase['actual_input_index'] for phase in geometry.get('original_episode_phases', ())}
     if episodes := audit.get('episodes'):
+        vaccine_readbacks = [episode['measurement'] for episode in episodes
+                             if episode['measurement'].get('project_id') == 84
+                             and 'project_city_queues' in episode['measurement']]
         actions = {action['index']: action for action in document['original_inputs']}
         settled_stages = {stage['id']: stage for stage in document['route']}
         for i, episode in enumerate(episodes):
@@ -2950,7 +2953,11 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
                                                                                'native_slot': queue['base_slot']})
                 for field in ('registries', 'settled_after_both'):
                     for j, stage in enumerate(measured.get(field, ())):
+                        standalone = stage in vaccine_readbacks
                         for k, queue in enumerate(stage['project_city_queues']):
+                            # The standalone Vaccine readback indexes this registered site below.
+                            if standalone and queue['base_slot'] == stage['project_location_slot']:
+                                continue
                             yield dict(common, checkpoint=episode['source_id'], kind='point', space=MAP_TILE,
                                        label=stage['native_name'], point=queue['tile'], viewport_sha256=stage['frame_sha256'],
                                        source_receipt_sha256=stage['checkpoint_sha256'],
@@ -2988,8 +2995,10 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
                     yield dict(common, pointer=pointer(path), kind='point', space=MAP_TILE, point=queue['tile'],
                                checkpoint=episode['source_id'], viewport_sha256=measured['frame_sha256'],
                                label='The Hive Longevity Vaccine queue', source_receipt_sha256=episode['source']['sha256'],
-                               native_turn=measured['native_turn'], production_project=queue['project'],
-                               production_minerals=queue['minerals'], installed_project=measured['project_id'],
+                               native_world_sha256=measured['checkpoint_sha256'], native_turn=measured['native_turn'],
+                               project=measured['project_id'], project_location_slot=measured['project_location_slot'],
+                               production_project=queue['project'], production_minerals=queue['minerals'],
+                               installed_project=measured['project_id'],
                                actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
             info = episode.get('input')
             if info is None or info['index'] in linked_nessus_actions:

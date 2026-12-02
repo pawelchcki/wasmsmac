@@ -13,6 +13,7 @@ from state_trace.original_route_locations import (
     RECOVERED_SUNSPOT_SOURCE,
     recovered_save_campaign_locations,
 )
+from test_post_retirement_t1220 import assert_civil_disorder_regions
 
 
 class T1280Tests(unittest.TestCase):
@@ -98,7 +99,8 @@ class T1280PublishedTests(unittest.TestCase):
         rows = list(recovered_save_campaign_locations(root, ('point', 'rectangle'), source=source))
         clicks = {row['original_action_index']: row for row in rows if row['pointer'].startswith('/original_inputs/')}
         regions = {(row['source'], row['pointer']): row for row in rows if row['kind'] == 'rectangle'}
-        self.assertEqual((len(clicks), len(regions), sum(bool(row.get('actor')) for row in rows)), (44, 304, 22_957))
+        assert_civil_disorder_regions(self, rows, document, json.loads(geometry), source)
+        self.assertEqual((len(clicks), len(regions), sum(bool(row.get('actor')) for row in rows)), (44, 322, 22_957))
         self.assertEqual(sum(name == sidecar.as_posix() for name, _ in regions), 265)
         self.assertEqual(sum('related_control' in row for row in clicks.values()), 30)
         for action_no, label, point in ((564, 'OK', [511, 432]), (566, 'OK', [511, 432]),

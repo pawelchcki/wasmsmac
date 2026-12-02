@@ -9,6 +9,7 @@ import unittest
 
 from state_trace import post_retirement_t1250_extract as trace
 from state_trace.original_route_locations import RECOVERED_OAK_ROLLOVER_SOURCE, recovered_save_campaign_locations
+from test_post_retirement_t1220 import assert_civil_disorder_regions
 
 
 class T1250Tests(unittest.TestCase):
@@ -94,7 +95,8 @@ class T1250PublishedTests(unittest.TestCase):
         rows = list(recovered_save_campaign_locations(root, ('point', 'rectangle'), source=source))
         clicks = {row['original_action_index']: row for row in rows if row['pointer'].startswith('/original_inputs/')}
         regions = {(row['source'], row['pointer']): row for row in rows if row['kind'] == 'rectangle'}
-        self.assertEqual((len(clicks), len(regions), sum(bool(row.get('actor')) for row in rows)), (41, 297, 22_962))
+        assert_civil_disorder_regions(self, rows, document, json.loads(geometry), source)
+        self.assertEqual((len(clicks), len(regions), sum(bool(row.get('actor')) for row in rows)), (41, 317, 22_962))
         self.assertEqual(sum(name == geometry_source.as_posix() for name, _ in regions), 260)
         linked = [row for row in clicks.values() if 'related_control' in row]
         self.assertEqual(len(linked), 29)

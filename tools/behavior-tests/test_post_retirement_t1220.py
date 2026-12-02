@@ -14,6 +14,26 @@ from state_trace.original_route_locations import (RECOVERED_SAVE_GEOMETRY, RECOV
 NORMALIZED_SHA = 'c6cef2c0fe57e23bbbe45cbf20e40d03eaa964a3f60de20e48be76e743b96c63'
 
 
+def assert_civil_disorder_regions(test, indexed, document, geometry, source):
+    measurements = document['audit']['ui_measurements']
+    expected = {}
+    for phase in geometry['original_notice_phases']:
+        notice_id, phase_id = phase['notice_index'], phase['phase_index']
+        notice = measurements[notice_id]
+        observed = notice['phases'][phase_id]
+        click = observed['input']
+        for i, element in enumerate(observed['paint']):
+            pointer = f'/audit/ui_measurements/{notice_id}/phases/{phase_id}/paint/{i}/bounds'
+            expected[pointer] = (element['bounds'], element['label'], click['before_frame']['sha256'],
+                                 notice['source']['sha256'], click['index'], f"{phase['stage']}:{phase['phase']}")
+    rows = [row for row in indexed if row.get('role') == 'dialog-region']
+    test.assertEqual(len(rows), len(expected))
+    test.assertEqual({row['source'] for row in rows}, {source.as_posix()})
+    test.assertEqual({row['pointer']: (row['bounds'], row['label'], row['viewport_sha256'],
+                                      row['source_receipt_sha256'], row['original_action_index'], row['checkpoint'])
+                      for row in rows}, expected)
+
+
 class T1220Tests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -88,7 +108,8 @@ class T1220PublishedTests(unittest.TestCase):
         raw = (root / RECOVERED_SAVE_SOURCE).read_bytes()
         self.assertEqual(len(raw), 5_094_353)
         self.assertEqual(sha256(raw).hexdigest(), NORMALIZED_SHA)
-        trace.validate(json.loads(raw))
+        document = json.loads(raw)
+        trace.validate(document)
         measured = (root / RECOVERED_SAVE_GEOMETRY).read_bytes()
         self.assertEqual(sha256(measured).hexdigest(),
                          '62e23d5cdd514e83426a5c01676a6835d557e94f25819679089de466fd09d72c')
@@ -98,7 +119,8 @@ class T1220PublishedTests(unittest.TestCase):
         self.assertEqual(len([row for row in rows if row.get('actor')]), 22_935)
         self.assertEqual({row['original_epoch'] for row in rows}, {'recovery'})
         rects = {(row['source'], row['pointer']): row for row in rows if row['kind'] == 'rectangle'}
-        self.assertEqual(len(rects), 303)
+        assert_civil_disorder_regions(self, rows, document, json.loads(measured), RECOVERED_SAVE_SOURCE)
+        self.assertEqual(len(rects), 323)
         matched = [row for row in actual.values() if 'related_control' in row]
         self.assertEqual(len(matched), 30)
         for original in matched:

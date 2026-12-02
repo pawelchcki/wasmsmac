@@ -13,6 +13,7 @@ from state_trace.original_route_locations import (
     RECOVERED_BIO_ENGINEERING_SOURCE,
     recovered_save_campaign_locations,
 )
+from test_post_retirement_t1220 import assert_civil_disorder_regions
 
 
 class T1290Tests(unittest.TestCase):
@@ -100,7 +101,8 @@ class T1290PublishedTests(unittest.TestCase):
         rows = list(recovered_save_campaign_locations(root, ('point', 'rectangle'), source=source))
         clicks = {row['original_action_index']: row for row in rows if row['pointer'].startswith('/original_inputs/')}
         regions = {(row['source'], row['pointer']): row for row in rows if row['kind'] == 'rectangle'}
-        self.assertEqual((len(clicks), len(regions), sum(bool(row.get('actor')) for row in rows)), (47, 327, 22_959))
+        assert_civil_disorder_regions(self, rows, document, json.loads(geometry), source)
+        self.assertEqual((len(clicks), len(regions), sum(bool(row.get('actor')) for row in rows)), (47, 347, 22_959))
         self.assertEqual(sum(name == sidecar.as_posix() for name, _ in regions), 269)
         self.assertEqual(sum('related_control' in row for row in clicks.values()), 34)
         for action_no, point in ((654, [511, 432]), (682, [511, 432]), (684, [511, 432]),

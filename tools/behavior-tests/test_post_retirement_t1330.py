@@ -10,6 +10,7 @@ import unittest
 
 from state_trace import post_retirement_t1330_extract as trace
 from state_trace.original_route_locations import RECOVERED_HAIL_SOURCE, recovered_save_campaign_locations
+from test_post_retirement_t1220 import assert_civil_disorder_regions
 
 
 class T1330Tests(unittest.TestCase):
@@ -93,8 +94,9 @@ class T1330PublishedTests(unittest.TestCase):
         rows = list(recovered_save_campaign_locations(root, ('point', 'rectangle'), source=source))
         clicks = {row['original_action_index']: row for row in rows if row['pointer'].startswith('/original_inputs/')}
         regions = {(row['source'], row['pointer']): row for row in rows if row['kind'] == 'rectangle'}
+        assert_civil_disorder_regions(self, rows, document, json.loads(raw_geometry), source)
         native = [r for r in rows if r['space'] == 'original-map-tile']
-        self.assertEqual((len(clicks), len(regions), len(native)), (46, 315, 22_964))
+        self.assertEqual((len(clicks), len(regions), len(native)), (46, 335, 22_964))
         self.assertEqual(sum(name == sidecar.as_posix() for name, _ in regions), 269)
         for phase in json.loads(raw_geometry)['original_episode_phases']:
             index = phase['actual_input_index']

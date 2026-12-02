@@ -10,6 +10,7 @@ import unittest
 
 from state_trace import post_retirement_t1300_extract as trace
 from state_trace.original_route_locations import RECOVERED_VACCINE_SOURCE, recovered_save_campaign_locations
+from test_post_retirement_t1220 import assert_civil_disorder_regions
 
 
 class T1300Tests(unittest.TestCase):
@@ -97,7 +98,8 @@ class T1300PublishedTests(unittest.TestCase):
         rows = list(recovered_save_campaign_locations(root, ('point', 'rectangle'), source=source))
         clicks = {row['original_action_index']: row for row in rows if row['pointer'].startswith('/original_inputs/')}
         regions = {(row['source'], row['pointer']): row for row in rows if row['kind'] == 'rectangle'}
-        self.assertEqual((len(clicks), len(regions), sum(bool(row.get('actor')) for row in rows)), (42, 307, 22_959))
+        assert_civil_disorder_regions(self, rows, document, json.loads(geometry), source)
+        self.assertEqual((len(clicks), len(regions), sum(bool(row.get('actor')) for row in rows)), (42, 327, 22_960))
         self.assertEqual(sum(name == sidecar.as_posix() for name, _ in regions), 270)
         self.assertEqual(sum('related_control' in row for row in clicks.values()), 31)
         for phase in json.loads(geometry)['original_episode_phases']:
@@ -115,3 +117,13 @@ class T1300PublishedTests(unittest.TestCase):
         vaccine = [row for row in rows if row.get('installed_project') == 84]
         self.assertEqual([(r['point'], r['production_project'], r['production_minerals']) for r in vaccine],
                          [([1, 3], -84, 11142), ([1, 3], 131, 11142)])
+        preinstall, installed = document['audit']['episodes'][1]['measurement']['registries']
+        self.assertEqual(installed, document['audit']['episodes'][2]['measurement'])
+        registry, = [row for row in rows if row['pointer'].startswith('/audit/episodes/1/measurement/registries/')]
+        self.assertEqual(registry['pointer'], '/audit/episodes/1/measurement/registries/0/project_city_queues/0/tile')
+        self.assertEqual((registry['point'], registry['project_location_slot'], registry['production_minerals']),
+                         ([1, 3], -1, 11262))
+        self.assertEqual(registry['source_receipt_sha256'], preinstall['checkpoint_sha256'])
+        self.assertEqual(vaccine[0]['viewport_sha256'], installed['frame_sha256'])
+        self.assertEqual(vaccine[0]['native_world_sha256'], installed['checkpoint_sha256'])
+        self.assertEqual(vaccine[0]['project_location_slot'], installed['project_location_slot'])

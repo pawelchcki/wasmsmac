@@ -10,6 +10,7 @@ import unittest
 
 from state_trace import post_retirement_t1320_extract as trace
 from state_trace.original_route_locations import RECOVERED_NETWORK_NODE_SOURCE, recovered_save_campaign_locations
+from test_post_retirement_t1220 import assert_civil_disorder_regions
 
 
 class T1320Tests(unittest.TestCase):
@@ -95,7 +96,8 @@ class T1320PublishedTests(unittest.TestCase):
         ordinary = [r for r in indexed if r['case'] == source.stem]
         clicks = {r['original_action_index']: r for r in ordinary if r['pointer'].startswith('/original_inputs/')}
         regions = [r for r in ordinary if r['kind'] == 'rectangle']
-        self.assertEqual((len(clicks), len(regions), sum(bool(r.get('actor')) for r in ordinary)), (41, 297, 22_957))
+        assert_civil_disorder_regions(self, ordinary, document, json.loads(geometry), source)
+        self.assertEqual((len(clicks), len(regions), sum(bool(r.get('actor')) for r in ordinary)), (41, 317, 22_957))
         self.assertEqual(sum(r['source'] == sidecar.as_posix() for r in regions), 260)
         self.assertEqual(clicks[947]['transport_receipt_sha256'], document['audit']['save_game']['original_transport']['sha256'])
         same_year = [r for r in indexed if r['case'].endswith('-same-year-node')]

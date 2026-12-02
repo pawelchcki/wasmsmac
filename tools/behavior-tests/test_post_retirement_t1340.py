@@ -10,6 +10,7 @@ import unittest
 
 from state_trace import post_retirement_t1340_extract as trace
 from state_trace.original_route_locations import RECOVERED_MMI_SOURCE, recovered_save_campaign_locations
+from test_post_retirement_t1220 import assert_civil_disorder_regions
 
 
 class T1340Tests(unittest.TestCase):
@@ -103,8 +104,9 @@ class T1340PublishedTests(unittest.TestCase):
         rows = [r for r in indexed if r['case'] == source.stem]
         clicks = {row['original_action_index']: row for row in rows if row['pointer'].startswith('/original_inputs/')}
         regions = {(row['source'], row['pointer']): row for row in rows if row['kind'] == 'rectangle'}
+        assert_civil_disorder_regions(self, rows, document, json.loads(raw_geometry), source)
         native = [r for r in rows if r['space'] == 'original-map-tile']
-        self.assertEqual((len(clicks), len(regions), len(native)), (48, 350, 22_967))
+        self.assertEqual((len(clicks), len(regions), len(native)), (48, 370, 22_967))
         self.assertEqual(sum(name == sidecar.as_posix() for name, _ in regions), 264)
         self.assertEqual(sum('related_control' in r for r in clicks.values()), 37)
         choice = clicks[1078]

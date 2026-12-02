@@ -9,6 +9,7 @@ import unittest
 
 from state_trace import post_retirement_t1240_extract as trace
 from state_trace.original_route_locations import RECOVERED_RESEARCH_SOURCE, recovered_save_campaign_locations
+from test_post_retirement_t1220 import assert_civil_disorder_regions
 
 NORMALIZED_SHA = '1c4570edf6430efb1f7583cd3b2261e3237bd3ebe0b1ec985f4957fda9a0173b'
 
@@ -86,7 +87,8 @@ class T1240PublishedTests(unittest.TestCase):
         raw = (root / RECOVERED_RESEARCH_SOURCE).read_bytes()
         self.assertEqual(len(raw), 5_145_724)
         self.assertEqual(sha256(raw).hexdigest(), NORMALIZED_SHA)
-        trace.validate(json.loads(raw))
+        document = json.loads(raw)
+        trace.validate(document)
         base = RECOVERED_RESEARCH_SOURCE.with_name('citizen-gaian-my3341-geometry.json')
         geometry = (root / base).read_bytes()
         self.assertEqual(sha256(geometry).hexdigest(),
@@ -94,7 +96,8 @@ class T1240PublishedTests(unittest.TestCase):
         rows = list(recovered_save_campaign_locations(root, ('point', 'rectangle'), source=RECOVERED_RESEARCH_SOURCE))
         clicks = {row['original_action_index']: row for row in rows if row['pointer'].startswith('/original_inputs/')}
         rects = {(row['source'], row['pointer']): row for row in rows if row['kind'] == 'rectangle'}
-        self.assertEqual((len(clicks), len(rects), sum(bool(row.get('actor')) for row in rows)), (45, 322, 22_962))
+        assert_civil_disorder_regions(self, rows, document, json.loads(geometry), RECOVERED_RESEARCH_SOURCE)
+        self.assertEqual((len(clicks), len(rects), sum(bool(row.get('actor')) for row in rows)), (45, 342, 22_962))
         self.assertEqual(sum('related_control' in row for row in clicks.values()), 34)
         for ordinal, label in ((211, 'OK'), (213, 'FIELD MODULATION'), (224, 'OK'), (233, 'OK')):
             clicked = clicks[ordinal]

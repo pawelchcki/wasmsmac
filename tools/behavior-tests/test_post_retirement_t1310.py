@@ -10,6 +10,7 @@ import unittest
 
 from state_trace import post_retirement_t1310_extract as trace
 from state_trace.original_route_locations import RECOVERED_NETWORK_OVERLOAD_SOURCE, recovered_save_campaign_locations
+from test_post_retirement_t1220 import assert_civil_disorder_regions
 
 
 class T1310Tests(unittest.TestCase):
@@ -97,7 +98,8 @@ class T1310PublishedTests(unittest.TestCase):
         rows = list(recovered_save_campaign_locations(root, ('point', 'rectangle'), source=source))
         clicks = {row['original_action_index']: row for row in rows if row['pointer'].startswith('/original_inputs/')}
         regions = {(row['source'], row['pointer']): row for row in rows if row['kind'] == 'rectangle'}
-        self.assertEqual((len(clicks), len(regions), sum(bool(row.get('actor')) for row in rows)), (46, 323, 22_962))
+        assert_civil_disorder_regions(self, rows, document, json.loads(geometry), source)
+        self.assertEqual((len(clicks), len(regions), sum(bool(row.get('actor')) for row in rows)), (46, 343, 22_962))
         self.assertEqual(sum(name == sidecar.as_posix() for name, _ in regions), 265)
         self.assertEqual(sum('related_control' in row for row in clicks.values()), 35)
         overload = clicks[837]
