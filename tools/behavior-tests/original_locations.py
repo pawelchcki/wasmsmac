@@ -137,7 +137,7 @@ TRANCE_ALLOCATION_CONTRACT = 'reference.workshop_t1160_trance_allocation.v1'
 CLASSIC_PAIRED_UI_CONTRACTS = {'ui.classic_music_toggle.v1', 'ui.classic_queue_replace.v1',
                                'ui.classic_laboratory_datalinks.v1', 'ui.classic_research_priorities.v1'}
 CLASSIC_OPPONENT_OPENING_CONTRACT = 'ui.classic_opponent_opening.v1'
-CLASSIC_RIVAL_FOUNDING_CONTRACT = 'ui.classic_rival_founding.v1'
+CLASSIC_RIVAL_FOUNDING_CONTRACTS = {'ui.classic_rival_founding.v1', 'ui.classic_rival_founding_cadence.v1'}
 QUANTUM_DRAFT_CANCEL_CONTRACT = 'reference.workshop_t1180_quantum_draft_cancel.v1'
 QUANTUM_DRAFT_TITLE_GEOMETRY = Path('state_trace/workshop-t1180-quantum-draft-title-geometry.json')
 WORKSHOP_SAVE_LOAD_CONTRACTS = {
@@ -760,6 +760,9 @@ def classic_rival_founding_metadata(output, reference, path, observation_index):
     if category == 'checkpoints':
         result['source_receipt_sha256'] = receipt['native_world_sha256_by_stage'][checkpoint]
     if category == 'actual_inputs' and path[-1] == 'input_viewport_point':
+        for save in original.get('original_save_receipts', ()):
+            if save['save_input_from'] == checkpoint and row['label'] == 'OK':
+                result.update(original_save_sha256=save['sha256'], original_save_completed_turns=save['turns'])
         stage_index, = [i for i, stage in enumerate(original['trace']) if stage['id'] == checkpoint]
         stage = original['trace'][stage_index]
         controls = [field for _, field, _, _, _, bounds in walk_geometry(stage, ('rectangle',))
@@ -867,7 +870,7 @@ def locations(directory, kinds=('rectangle',)):
                 if contract == 'game.alien_crossfire_late_economic_terminal_pilot.v4':
                     geometry = economic_deadline_geometry(output, kinds, geometry)
                 for kind, path, label, checkpoint, space, value in geometry:
-                    if contract == CLASSIC_RIVAL_FOUNDING_CONTRACT and path[0] == 'matched_original_controls':
+                    if contract in CLASSIC_RIVAL_FOUNDING_CONTRACTS and path[0] == 'matched_original_controls':
                         continue
                     presentation_frame = (presentation_viewport and len(path) >= 5 and path[0] == 'checkpoints'
                                           and type(path[1]) is int and path[2:4] == ('state', 'presentation'))
@@ -902,7 +905,7 @@ def locations(directory, kinds=('rectangle',)):
                         entry.update(original_run=run_index + 1,
                                      source_receipt_sha256=receipt['native_world_sha256_by_stage'][original_checkpoint],
                                      viewport_sha256=receipt['frame_sha256_by_stage'][original_checkpoint])
-                    if contract == CLASSIC_RIVAL_FOUNDING_CONTRACT:
+                    if contract in CLASSIC_RIVAL_FOUNDING_CONTRACTS:
                         entry.update(classic_rival_founding_metadata(output, reference, path, index))
                     if contract == 'ui.classic_opening_presentation.v1' and 'actions' in output:
                         witness = reference['credits_timing_witnesses'][0]
