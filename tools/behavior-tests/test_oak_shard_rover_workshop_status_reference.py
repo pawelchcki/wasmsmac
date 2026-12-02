@@ -148,7 +148,8 @@ class OakShardRoverWorkshopStatusTests(unittest.TestCase):
                             and row.get('actor', {}).get('prototype_name') == 'Shard Rover' for row in records))
 
         by_pointer = {entry['pointer']: entry for entry in records}
-        options = [entry for entry in records if entry['kind'] == 'rectangle' and 'native_id' in entry]
+        options = [entry for entry in records if entry['kind'] == 'rectangle'
+                   and 'native_id' in entry and 'option_pointer' not in entry]
         self.assertEqual(len(options), 60)
         source_rows = self.trace['human_measured_geometry']
         for entry in options:

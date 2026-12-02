@@ -138,6 +138,7 @@ DOME_REPLAY_CONTRACTS = {
     'reference.workshop_t1070_dome_workforce.v1',
     'reference.workshop_t1070_dome_overlap.v1',
     'reference.workshop_t1070_dome_transfer.v1',
+    'reference.workshop_t1070_dome_hurry_shortfall.v1',
 }
 
 DOME_RADIUS_CONTRACTS = {
@@ -191,6 +192,7 @@ TRACE_CLICK_CONTRACTS = {
     'reference.workshop_t1070_dome_workforce.v1',
     'reference.workshop_t1070_dome_overlap.v1',
     'reference.workshop_t1070_dome_transfer.v1',
+    'reference.workshop_t1070_dome_hurry_shortfall.v1',
     'game.children_of_earth_aerospace_replay.v1',
     'game.ai_late_recycling_tanks.v1',
     'game.ai_late_hab_complex.v1',
@@ -788,6 +790,10 @@ def locations(directory, kinds=('rectangle',)):
                                 mask_bit = stage[path[-2]]['mask_bit']
                                 entry['target_tile_pointer'] = json_pointer(('observations', index, 'output', *stage_path,
                                                                              'radius', mask_bit, 'tile_xy'))
+                            if (contract == 'reference.workshop_t1070_dome_hurry_shortfall.v1'
+                                    and control in ('hurry', 'ok') and path[0] == 'trace'):
+                                entry['target_tile_pointer'] = json_pointer(('observations', index, 'output',
+                                                                             *stage_path, 'queue', 'tile'))
                             if contract == DOME_TRANSFER_CONTRACT:
                                 if control == 'resource-map':
                                     city, = [name for name, row in stage['workforce'].items()
@@ -818,11 +824,20 @@ def locations(directory, kinds=('rectangle',)):
 
 
 def campaign_geometry(elements, path, checkpoint, viewport, metadata, kinds):
+    options = {row['id']: (i, row['native_id']) for i, row in enumerate(elements)
+               if isinstance(row, dict) and row.get('role') == 'option' and type(row.get('native_id')) is int
+               and isinstance(row.get('id'), str) and is_rectangle(row.get('bounds'))}
     for kind, field, label, _, space, value in walk_geometry(elements, kinds, space=VIEWPORT_SPACE):
         entry = dict(metadata, pointer=json_pointer((*path, *field)), checkpoint=checkpoint,
                      label=label, space=space, kind=kind)
         entry['bounds' if kind == 'rectangle' else 'point'] = value
         entry.update(element_metadata(elements, field, space))
+        if kind == 'rectangle' and field[-1] == 'bounds' and 'native_id' not in entry:
+            element = at_path(elements, field[:-1])
+            parent = element.get('parent') if isinstance(element, dict) else None
+            if isinstance(parent, str) and parent in options:
+                index, entry['native_id'] = options[parent]
+                entry['option_pointer'] = json_pointer((*path, index, 'bounds'))
         if space == VIEWPORT_SPACE:
             entry.setdefault('viewport_size', viewport)
         yield entry

@@ -177,6 +177,14 @@ class OakShardRoverRetirementTests(unittest.TestCase):
                             and row.get('bounds') == [183, 479, 838, 499]
                             and row.get('viewport_size') == [1024, 768] for row in records))
         by_pointer = {entry['pointer']: entry for entry in records}
+        estimates = [entry for entry in records if entry.get('native_id') == 7
+                     and entry['label'] in ('55 turns', '28 turns')]
+        self.assertEqual([(entry['label'], entry['bounds']) for entry in estimates],
+                         [('55 turns', [629, 369, 665, 376]), ('28 turns', [494, 261, 530, 268])])
+        for estimate in estimates:
+            option = by_pointer[estimate['option_pointer']]
+            self.assertEqual((option['label'], option['native_id']), ('Energy Bank', 7))
+            self.assertEqual(option['viewport_sha256'], estimate['viewport_sha256'])
         inputs = [entry for entry in records if entry['kind'] == 'point'
                   and entry['pointer'].startswith('/actual_inputs/')]
         self.assertEqual(len(inputs), 11)
