@@ -107,6 +107,42 @@ proof](ui/unit-workshop-browser-proof-v1.md)
 
 ## Original captures added since the baseline
 
+Two fresh Alien Crossfire fog runs cover 11 checkpoints. The original
+Scout reveals six tiles on the eastward route and keeps all six explored
+after returning. Five darken when the Scout leaves and regain their
+original bright paint when the preference is turned off. The trace
+compares all seven factions' discovered sets and the full 1,600-tile
+native sampling at each checkpoint. The index links four measured
+preference clicks and 41 viewport sample centers to their bounds.
+[Original fog exploration](ui/crossfire-fog-exploration.md)
+
+Two TRACE920 originals trace the Photon Wall component, the new roster
+icon after Apply, the distinct production art and the living unit's HUD
+portrait. The selected unit's two-state map blink translates 96 pixels
+with the native move from `[4,38]` to `[6,38]`. The Workshop preview
+records its measured orbit and silhouette placement. Exact preview
+phase order and movement frames between tiles remain open.
+[Original Workshop and map art](state_trace/workshop-t920-photon-art-contract.md)
+
+The original TRACE950 Super Former menu test covers its 28 enabled
+choices and six separators. Fresh original Bunker, Airbase and Echelon
+Mirror forks preserve their actual clicks, all-faction world state and
+the target's first item-word change after 2, 4 and 5 ordinary advances.
+The coverage inventory links earlier land and sea work and identifies
+original execution still needed for other orders.
+[Former action inventory](state_trace/original-former-action-coverage.md) ·
+[Original improvement work](state_trace/workshop-t950-advanced-improvements.md)
+
+In paired originals at Gaia's Landing `[19,67]`, the land Colony Pod
+joins at population one, while the authored Sea Colony Pod receives the
+land-and-sea refusal and stays in place. A separate protected TRACE930
+case records the stock Pod joining Children of Earth `[0,38]` at
+population seven. The original immediately reaches eight with the Hab
+Complex still absent, keeps the other actor rows through slot compaction,
+and paints its original population tutorial.
+[Original coastal-port control](ui/colony-port-build.md) ·
+[Original population-seven join](state_trace/colony-t930-capped-join.md)
+
 The recovered Alien Crossfire campaign through turn 1640 adds the
 Secrets of the Human Brain award, the Biomachinery choice and the
 Morgan Antimatter asteroid notice. Its paired archive checks preserve

@@ -15,10 +15,11 @@ world fixture](workshop-t950-condenser-contract.md) · [Menu verifier](../test_o
 | Construct Mag Tube | Road, two next original Mag Tube improvements and the first connected movement readback. [Road and tube replay](gaian-road-mag-tube-replay-contract.md) |
 | Construct Sensor Array | The original human Former and AI routes preserve target sites and work/completion samples. [Human Former](thorny-vineyard-sensor-contract.md) · [AI Former](ai-peacekeeper-sensor-contract.md) |
 | Plant Fungus | Original target, job progression, completion and resulting tile state. [Original planting](gaian-plant-fungus-replay-contract.md) |
-| Remove Fungus | The Super Former menu presents the row. Direct land and sea work, disappearance and cancellation remain open in this inventory. |
+| Remove Fungus | Land work and clearing are recorded for stock and Fungicidal Formers. Sea removal and cancellation need their own cases. [Land clearing](design-workshop-fungicide-tanks.md) |
 | Construct Condenser | Original assignment, completion and eighteen measured climate changes. [Original Condenser](workshop-t950-condenser-contract.md) |
 | Construct Thermal Borehole | Original replace warning, cancel, Continue, progress and completed map changes. [Original Borehole](workshop-t950-thermal-borehole-contract.md) |
-| Construct Bunker, Construct Airbase, Construct Echelon Mirror, Drill to Aquifer, Terraform Level | The Super Former menu presents the rows. Direct execution is the next coverage boundary for the verified stock fixture. |
+| Construct Bunker, Construct Airbase, Construct Echelon Mirror | Original menu input, work progression, completion and first target item change. [Super Former improvements](workshop-t950-advanced-improvements.md) |
+| Drill to Aquifer, Terraform Level | The Super Former menu presents the rows. Direct original assignment, progress and completion remain open in this inventory. |
 | Terraform Up, Terraform Down | Original unaffordable land Raise, Sea Former Raise refusal and paid Sea Former Lower. Successful land height changes and any successful sea Raise require their own original witnesses. [Land quote](workshop-t950-land-raise-shortfall-contract.md) · [Sea orders](../ui/design-workshop-sea-floor.md) |
 | Cultivate Kelp Farm, Construct Mining Platform, Construct Tidal Harness | Completed by the original authored Sea Former in separate traces, including cancel and replacement at one shared sea tile. [Kelp](../ui/design-workshop-sea-former.md) · [Mining](../ui/design-workshop-mining-platform.md) · [Tidal](../ui/design-workshop-tidal-harness.md) |
 | Plant Sea Fungus, Remove Sea Fungus | Original initiation, progress and completion remain open in this inventory. |

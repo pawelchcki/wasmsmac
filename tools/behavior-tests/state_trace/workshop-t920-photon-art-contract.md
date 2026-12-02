@@ -50,7 +50,7 @@ preview result covers the painted orbit and bounded sprite placement.
 Bounds use physical top-left viewport pixels with exclusive right and
 bottom edges. Native unit coordinates use original map tiles. An explicit
 invisible icon entry describes the measured empty region before Apply.
-No original artwork, save data or other raw game materials are published.
+Original artwork, saves and other raw game materials remain private.
 
 ## Re-record
 

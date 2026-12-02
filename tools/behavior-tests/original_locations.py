@@ -170,6 +170,8 @@ NAMED_REACTOR_CONTRACT = 'reference.workshop_t1180_named_reactor.v1'
 WORKSHOP_ROLE_ABILITY_CONTRACT = 'reference.workshop_t1180_role_ability.v1'
 WORKSHOP_ROLE_APPLY_CONTRACT = 'reference.workshop_t1180_role_apply.v1'
 WORKSHOP_ROLE_PROGRESS_CONTRACT = 'reference.workshop_t1180_role_progress.v1'
+MILITARY_TERRAFORMING_CONTRACT = 'reference.workshop_t950_military_terraforming.v1'
+ECHELON_MIRROR_CONTRACT = 'reference.workshop_t950_echelon_mirror.v1'
 QUANTUM_DRAFT_TITLE_GEOMETRY = Path('state_trace/workshop-t1180-quantum-draft-title-geometry.json')
 WORKSHOP_SAVE_LOAD_CONTRACTS = {
     TRANCE_ALLOCATION_CONTRACT,
@@ -224,6 +226,8 @@ FIXED_VIEWPORT_CONTRACTS = {
 
 
 TRACE_CLICK_CONTRACTS = {
+    MILITARY_TERRAFORMING_CONTRACT,
+    ECHELON_MIRROR_CONTRACT,
     TRANCE_ALLOCATION_CONTRACT,
     'reference.workshop_quantum_reactor.v1',
     QUANTUM_DRAFT_CANCEL_CONTRACT,
