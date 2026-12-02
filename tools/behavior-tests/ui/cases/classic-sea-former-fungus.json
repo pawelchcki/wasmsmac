@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "Original Classic Sea Former Workshop, depth choices and fungus cycle",
+  "cases": [
+    {
+      "id": "classic-sea-former-workshop-and-fungus",
+      "algorithm": "ui.classic_sea_former_fungus.v1",
+      "input": {
+        "edition": "Classic",
+        "viewport": [1024, 768],
+        "generated_map": [40, 80],
+        "reference_seed": 1,
+        "private_starting_tech": ["DocFlex", "Indust", "EcoEng", "EnvEcon"],
+        "private_starting_bonus": 350,
+        "remote_fixture_contours": [[38, 52, 50], [38, 54, 36]],
+        "city_tile": [23, 29],
+        "editor_single_square_site": [25, 29],
+        "work_turn_limit": 7
+      }
+    }
+  ]
+}
