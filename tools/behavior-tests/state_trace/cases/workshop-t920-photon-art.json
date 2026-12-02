@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "Original Photon Evasive preview, icon updates and selected map blink",
+  "cases": [
+    {
+      "id": "workshop-t920-photon-art",
+      "algorithm": "reference.workshop_t920_photon_art.v1",
+      "input": {
+        "production_case": "workshop-t920-photon-hovertank-production",
+        "production_archive_sha256": "3c7169a30ef012b1c17df5126758cce049a2a01a3154419f6463ed99e754c2cb",
+        "source_save_sha256": "f1afde802d08d3bce100e67e3cab1a442dfec749c0c40796dff15829738b70d8",
+        "viewport_size": [
+          1024,
+          768
+        ],
+        "quiet_sample_ms": 2400,
+        "poll_pause_ms": 12,
+        "minimum_polls_per_second": 45,
+        "old_design_slot": 71,
+        "new_design_slot": 72,
+        "original_born_slot": 302
+      }
+    }
+  ]
+}
