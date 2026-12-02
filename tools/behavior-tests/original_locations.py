@@ -1362,6 +1362,33 @@ def garrison_campaign_locations(document, metadata, viewport):
                    control_pointer=json_pointer(('human_measured_geometry', j, 'observed_elements', k, 'bounds')))
 
 
+
+def classic_colony_campaign_pointers(document, metadata, viewport):
+    measured = {row['checkpoint']: (i, row) for i, row in enumerate(document['human_measured_geometry'])}
+    saves = {row['save_input_from']: row for row in document['original_save_receipts']}
+    for key in ('load_inputs', 'actual_inputs'):
+        for i, action in enumerate(document.get(key, ())):
+            if 'input_viewport_point' not in action:
+                continue
+            checkpoint = action['from']
+            stage_index, stage = measured[checkpoint]
+            path = ('human_measured_geometry', stage_index, 'observed_elements')
+            candidates = [row['pointer'] for row in campaign_geometry(stage['observed_elements'], path, checkpoint,
+                                                                     viewport, metadata, ('rectangle',))
+                          if row['bounds'] == action['bounds']]
+            if len(candidates) > 1:
+                controls = json_pointer((*path, 'controls')) + '/'
+                candidates = [ptr for ptr in candidates if ptr.startswith(controls)]
+            control, = candidates
+            entry = dict(metadata, checkpoint=checkpoint, viewport_sha256=stage['frame_sha256'],
+                         point=action['input_viewport_point'], control_pointer=control, kind='point',
+                         space=VIEWPORT_SPACE, label=action['label'], viewport_size=viewport,
+                         pointer=json_pointer((key, i, 'input_viewport_point')))
+            if stored := saves.get(checkpoint):
+                entry.update(original_save_sha256=stored['sha256'], original_save_completed_turns=stored['turns'])
+            yield entry
+
+
 def campaign_locations(directory, kinds=('rectangle',)):
     """List locations from recorded single campaigns with their own provenance."""
     state_trace = directory / 'state_trace'
@@ -1390,6 +1417,8 @@ def campaign_locations(directory, kinds=('rectangle',)):
         viewport = manifest['viewport']
         metadata = {'source': source.relative_to(directory).as_posix(), 'edition': ORIGINALS[executable],
                     'executable_sha256': executable, 'case': source.stem, 'observation_mode': mode}
+        classic_colony = metadata['edition'] == 'classic' and source.stem.startswith(
+            'classic-rival-colony-cadence-')
         for index, turn in enumerate(data['settled_turns']):
             checkpoint = f"MY{turn['year']}"
             path = ('settled_turns', index)
@@ -1397,6 +1426,9 @@ def campaign_locations(directory, kinds=('rectangle',)):
                 yield from campaign_geometry(turn['settled_hud'], (*path, 'settled_hud'), checkpoint,
                                              viewport, metadata, ('rectangle',))
             if 'point' in kinds:
+                native = dict(metadata)
+                if classic_colony:
+                    native['source_receipt_sha256'] = turn['provenance']['native_world_sha256']
                 groups = [(('all_factions', faction_index, series), kind, player[series])
                           for faction_index, player in enumerate(turn['all_factions'])
                           for series, kind in (('units', 'unit'), ('cities', 'base'))]
@@ -1409,7 +1441,7 @@ def campaign_locations(directory, kinds=('rectangle',)):
                             actor['prototype_name'] = row['prototype_name']
                         label = row.get('prototype_name', f"Faction {row['owner']} {kind} {slot}")
                         pointer = json_pointer((*path, *group, actor_index, 'tile'))
-                        yield dict(metadata, checkpoint=checkpoint, pointer=pointer, label=label, kind='point',
+                        yield dict(native, checkpoint=checkpoint, pointer=pointer, label=label, kind='point',
                                    space=MAP_TILE, point=row['tile'], actor=actor)
         for index, measured in enumerate(data['human_measured_geometry']):
             path = ('human_measured_geometry', index, 'observed_elements')
@@ -1418,6 +1450,8 @@ def campaign_locations(directory, kinds=('rectangle',)):
             frame = dict(metadata, checkpoint=checkpoint)
             if 'viewport_frame_sha256' in measured:
                 frame['viewport_sha256'] = measured['viewport_frame_sha256']
+            elif classic_colony:
+                frame['viewport_sha256'] = measured['frame_sha256']
             yield from campaign_geometry(elements, path, checkpoint, viewport, frame, kinds)
             if 'point' in kinds:
                 for element_index, element in enumerate(elements):
@@ -1426,6 +1460,8 @@ def campaign_locations(directory, kinds=('rectangle',)):
                         yield dict(frame, pointer=json_pointer((*control, 'input_xy')), label=element['label'],
                                    kind='point', point=element['input_xy'], space=VIEWPORT_SPACE,
                                    viewport_size=viewport, control_pointer=json_pointer((*control, 'bounds')))
+        if 'point' in kinds and classic_colony:
+            yield from classic_colony_campaign_pointers(data, metadata, viewport)
         for index, turn in enumerate(data.get('original_turn_inputs', ())):
             path = ('original_turn_inputs', index)
             frame = dict(metadata, checkpoint=f"MY{2100 + turn['from_native']}", label='TURN COMPLETE',
