@@ -225,7 +225,21 @@ FIXED_VIEWPORT_CONTRACTS = {
 }
 
 
+FORMER_CONTROL_TRACE_CONTRACTS = {
+    'state_trace.gaian_compound_former.v1',
+    'state_trace.gaian_former_aquifer_and_mine.v1',
+    'state_trace.gaian_former_construction_to.v1',
+    'state_trace.gaian_former_automation.v1',
+}
+LAND_FORMER_HEIGHT_CONTRACTS = {
+    'state_trace.land_former_height_raise.v1',
+    'state_trace.land_former_height_lower.v1',
+    'state_trace.land_former_height_level.v1',
+}
+
+
 TRACE_CLICK_CONTRACTS = {
+    'ui.workshop_sea_fungus.v1',
     MILITARY_TERRAFORMING_CONTRACT,
     ECHELON_MIRROR_CONTRACT,
     TRANCE_ALLOCATION_CONTRACT,
@@ -876,8 +890,9 @@ def locations(directory, kinds=('rectangle',)):
             source_name = source.relative_to(directory).as_posix()
             contract = reference.get('contract')
             fog_exploration = contract == 'ui.crossfire_fog_exploration.v1'
-            compound_former = contract == 'state_trace.gaian_compound_former.v1'
-            preceding_painted_actions = fog_exploration or compound_former
+            former_control_trace = contract in FORMER_CONTROL_TRACE_CONTRACTS
+            land_former_height = contract in LAND_FORMER_HEIGHT_CONTRACTS
+            preceding_control_actions = fog_exploration or former_control_trace
             fixed_viewport = contract in FIXED_VIEWPORT_CONTRACTS
             recovered_commlink = contract == 'game.original_sunspot_recovered_reload.v1'
             packed_profile = (reference.get('profile') if domain == 'state_trace'
@@ -885,8 +900,10 @@ def locations(directory, kinds=('rectangle',)):
             for index, observation in enumerate(data['observations']):
                 output = observation.get('output')
                 case_viewport = None
-                if compound_former:
+                if former_control_trace:
                     case_viewport = output['locations']['size']
+                elif land_former_height:
+                    case_viewport = output['viewport_size']
                 elif contract in (MILITARY_TERRAFORMING_CONTRACT, ECHELON_MIRROR_CONTRACT):
                     case_viewport = output['trace'][-1]['viewport_size']
                 if 'rectangle' in kinds and contract == QUANTUM_DRAFT_CANCEL_CONTRACT:
@@ -906,12 +923,20 @@ def locations(directory, kinds=('rectangle',)):
                          stage['id'], VIEWPORT_SPACE, stage['original_click']['point'])
                         for i, stage in enumerate(output['route'])
                     ))
-                if 'point' in kinds and preceding_painted_actions:
+                if 'point' in kinds and preceding_control_actions:
                     trace = output['trace']
                     geometry = chain(geometry, (
                         ('point', ('trace', i, 'action', 'input_viewport_point'), action['control'],
                          trace[i - 1]['id' if fog_exploration else 'phase'], VIEWPORT_SPACE, action['input_viewport_point'])
                         for i, stage in enumerate(trace) if 'input_viewport_point' in (action := stage.get('action', {}))
+                    ))
+                if 'point' in kinds and land_former_height:
+                    trace = output['trace']
+                    geometry = chain(geometry, (
+                        ('point', ('trace', i, 'input', 'click_viewport_point'),
+                         action.get('source_element', 'Menu'), trace[i - 1]['id'] if i else stage['id'],
+                         VIEWPORT_SPACE, action['click_viewport_point'])
+                        for i, stage in enumerate(trace) if 'click_viewport_point' in (action := stage.get('input') or {})
                     ))
                 if 'point' in kinds and contract in TRACE_CLICK_CONTRACTS:
                     geometry = chain(geometry, trace_input_clicks(
@@ -960,7 +985,7 @@ def locations(directory, kinds=('rectangle',)):
                 if contract == 'game.alien_crossfire_late_economic_terminal_pilot.v4':
                     geometry = economic_deadline_geometry(output, kinds, geometry)
                 for kind, path, label, checkpoint, space, value in geometry:
-                    if preceding_painted_actions and path[-2:] == ('action', 'input_target_bounds'):
+                    if preceding_control_actions and path[-2:] == ('action', 'input_target_bounds'):
                         continue
                     if contract in CLASSIC_RIVAL_FOUNDING_CONTRACTS and path[0] == 'matched_original_controls':
                         continue
@@ -968,8 +993,11 @@ def locations(directory, kinds=('rectangle',)):
                                           and type(path[1]) is int and path[2:4] == ('state', 'presentation'))
                     if presentation_frame and kind == 'rectangle' and space == UNSPECIFIED:
                         space = VIEWPORT_SPACE
-                    if compound_former and path[2:3] == ('compound_row',) and kind == 'rectangle':
-                        space = VIEWPORT_SPACE
+                    if former_control_trace and kind == 'rectangle' and path[:1] == ('trace',):
+                        if path[2:3] in (('compound_row',), ('order_row',), ('chosen_row',)):
+                            space = VIEWPORT_SPACE
+                        elif space == UNSPECIFIED and path[2:4] == ('locations', 'elements'):
+                            space = VIEWPORT_SPACE
                     if contract == 'ui.colony_founding_audio.v1' and kind == 'rectangle':
                         if path[0] == 'settings':
                             space, checkpoint = VIEWPORT_SPACE, 'audio-visual-settings'
@@ -991,12 +1019,12 @@ def locations(directory, kinds=('rectangle',)):
                              'label': label, 'space': space, 'kind': kind,
                              ('bounds' if kind == 'rectangle' else 'point'): value}
                     entry.update(element_metadata(output, path, space))
-                    if preceding_painted_actions and path[-2:] == ('action', 'input_viewport_point'):
+                    if preceding_control_actions and path[-2:] == ('action', 'input_viewport_point'):
                         action = output['trace'][path[1]]['action']
                         previous = path[1] - 1
                         before = output['trace'][previous]
                         bounds = action['input_target_bounds']
-                        if compound_former:
+                        if former_control_trace:
                             row, = (i for i, item in enumerate(before['locations']['elements']) if item['bounds'] == bounds)
                             target = ('locations', 'elements', row, 'bounds')
                         elif action['control'] == 'ok':
@@ -1006,8 +1034,18 @@ def locations(directory, kinds=('rectangle',)):
                             target = ('panel', 'rows', row, 'checkbox_paint')
                         if at_path(before, target) != bounds:
                             raise ValueError('Original input differs from its measured preceding control')
-                        entry.update(control_id=action['control'], control_pointer=json_pointer(
-                            ('observations', index, 'output', 'trace', previous, *target)))
+                        source_path = ('observations', index, 'output', 'trace', previous, *target)
+                        entry.update(control_id=action['control'], control_pointer=json_pointer(source_path))
+                        if former_control_trace and 'tile_xy' in at_path(before, target[:-1]):
+                            entry['target_tile_pointer'] = json_pointer((*source_path[:-1], 'tile_xy'))
+                    if land_former_height and path[:1] == ('trace',) and path[2:] == ('input', 'click_viewport_point'):
+                        trace = output['trace']
+                        control = trace[path[1]]['input'].get('source_element')
+                        if control:
+                            entry['control_id'] = control
+                            if path[1] and (target := measured_control_path(trace[path[1] - 1], control, value)):
+                                entry['control_pointer'] = json_pointer(
+                                    ('observations', index, 'output', 'trace', path[1] - 1, *target))
                     if contract in CLASSIC_PAIRED_UI_CONTRACTS or contract == CLASSIC_OPPONENT_OPENING_CONTRACT:
                         entry.update(classic_paired_ui_metadata(output, reference, path, index))
                     if contract == CLASSIC_OPPONENT_OPENING_CONTRACT and path[0] == 'original_world_runs':

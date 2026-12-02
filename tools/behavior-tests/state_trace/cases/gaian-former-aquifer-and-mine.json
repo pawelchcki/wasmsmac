@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "name": "Original stock Gaian Formers Drill to Aquifer and Farm+Mine+Road",
+  "cases": [
+    {
+      "id": "gaian-former-drill-to-aquifer",
+      "algorithm": "state_trace.gaian_former_aquifer_and_mine.v1",
+      "input": {"command": "DRILL TO AQUIFER", "starting_technologies": ["EcoEng"], "final_native_turn": 24}
+    },
+    {
+      "id": "gaian-former-farm-mine-road",
+      "algorithm": "state_trace.gaian_former_aquifer_and_mine.v1",
+      "input": {"command": "FARM+MINE+ROAD", "starting_technologies": [], "final_native_turn": 16}
+    }
+  ]
+}

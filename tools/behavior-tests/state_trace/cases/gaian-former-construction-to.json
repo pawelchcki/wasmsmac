@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "name": "Original stock Gaian Formers Construct Road To and Construct Tube To",
+  "cases": [
+    {
+      "id": "gaian-former-construct-road-to",
+      "algorithm": "state_trace.gaian_former_construction_to.v1",
+      "input": {"command": "CONSTRUCT ROAD TO", "technology": null, "destination": [22, 68], "last_year": 2110}
+    },
+    {
+      "id": "gaian-former-construct-tube-to",
+      "algorithm": "state_trace.gaian_former_construction_to.v1",
+      "input": {"command": "CONSTRUCT TUBE TO", "technology": "Magnets", "destination": [22, 68], "last_year": 2112}
+    }
+  ]
+}

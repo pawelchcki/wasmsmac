@@ -141,6 +141,24 @@ boundary. The index links 12 actual pointer actions to the controls that
 preceded them. Isolated menu glyphs resolve both plus signs in the label.
 [Original compound Former order](state_trace/gaian-compound-former-contract.md)
 
+The original Aquifer changes 59 river flags and 124 climate bytes in the
+seeded fixture. Farm + Mine + Road completes all three improvements at
+`[20,68]`. Destination work preserves the exact original selection of
+`[22,68]`. Road To builds two roads and clears in MY2105. Tube To first
+lays roads on the bare tiles and then builds their tubes before clearing
+in MY2111. [Original work and destination orders](state_trace/gaian-former-work-and-routes.md)
+
+Original paid Terraform Up and Down each quote nine credits at `[21,67]`
+and finish at different contours. Terraform Level changes the same starting
+site from Rocky to Rolling at constant elevation. A separate authored Sea
+Former plants and removes sea fungus on the same shelf tile. [Land height and
+leveling](state_trace/land-former-height.md) · [Sea fungus](ui/design-workshop-sea-fungus.md)
+
+The six original automation routes capture network refusals with one city,
+a completed sensor, movement and cancellation during fungus removal, and
+distinct Home Base and Fully Automate road sequences. [Original Former
+automation](state_trace/gaian-former-automation-contract.md)
+
 In paired originals at Gaia's Landing `[19,67]`, the land Colony Pod
 joins at population one, while the authored Sea Colony Pod receives the
 land-and-sea refusal and stays in place. A separate protected TRACE930
