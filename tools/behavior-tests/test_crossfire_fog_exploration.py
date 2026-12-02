@@ -3,10 +3,12 @@
 from hashlib import sha256
 import os
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
 from compare import read_json, validate_observations
+from original_locations import VIEWPORT_SPACE, locations
 
 
 with patch.dict(os.environ, {'SMAC_UI_WINDOWS_PYTHON_ROOT': str(Path(__file__).parent)}):
@@ -146,6 +148,34 @@ class CrossfireFogExplorationTests(unittest.TestCase):
                 self.assertEqual(draft_step['action']['input_viewport_point'], [315, 22])
                 self.assertEqual(committed['action']['input_target_bounds'], [83, 287, 297, 307])
                 self.assertEqual(committed['action']['input_viewport_point'], [190, 297])
+
+    def test_index_preserves_painted_inputs_and_sample_positions(self):
+        with TemporaryDirectory() as scratch:
+            path = Path(scratch) / 'ui' / 'observations' / REFERENCE.name
+            path.parent.mkdir(parents=True)
+            path.symlink_to(REFERENCE.resolve())
+            indexed = list(locations(Path(scratch), ('point', 'rectangle')))
+        rows = {row['pointer']: row for row in indexed}
+        clicks = [row for row in indexed if row['pointer'].endswith('/action/input_viewport_point')]
+        self.assertEqual([(row['checkpoint'], row['control_id'], row['point']) for row in clicks], [
+            ('open-off', 'show-fog', [315, 22]), ('draft-on', 'ok', [190, 297]),
+            ('open-on', 'show-fog', [315, 22]), ('draft-off', 'ok', [190, 297]),
+        ])
+        for row in clicks:
+            control = rows[row['control_pointer']]
+            self.assertEqual((control['checkpoint'], control['space']), (row['checkpoint'], VIEWPORT_SPACE))
+            self.assertEqual(row['viewport_size'], [800, 600])
+            x, y = row['point']
+            left, top, right, bottom = control['bounds']
+            self.assertTrue(left <= x < right and top <= y < bottom)
+        centers = [row for row in indexed if row['pointer'].endswith('/projected_center')]
+        self.assertEqual(len(centers), 41)
+        for center in centers:
+            crop = rows[center['pointer'].removesuffix('/projected_center') + '/sample_bounds']
+            self.assertEqual((center['space'], center['viewport_size']), (VIEWPORT_SPACE, [800, 600]))
+            left, top, right, bottom = crop['bounds']
+            x, y = center['point']
+            self.assertTrue(left <= x < right and top <= y < bottom)
 
 
 if __name__ == '__main__':
