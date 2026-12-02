@@ -986,6 +986,32 @@ def capital_nutrient_locations(source, document, stage_lookup):
                    source_receipt_sha256=sample['world']['sha256'], **fields)
 
 
+def additional_notice_layouts(directory, source, document):
+    from state_trace.post_retirement_t1120_notice_layouts import CASE, RECORD, validate
+
+    path = directory / RECORD
+    if source.stem != CASE or not path.is_file():
+        return None
+    record = json.loads(path.read_text())
+    validate(record, document)
+    return record
+
+
+def supplemental_notice_locations(source, record):
+    from state_trace.post_retirement_t1120_notice_layouts import RECORD
+
+    for i, notice in enumerate(record['notices']):
+        for j, frame in enumerate(notice['frames']):
+            metadata = dict(source=RECORD.as_posix(), edition='alien-crossfire', executable_sha256=EXECUTABLE,
+                            case=source.stem, observation_mode='one-consecutive-original-campaign',
+                            checkpoint=notice['stage'], viewport_sha256=frame['sha256'],
+                            frame_purposes=frame['purposes'], original_action_index=notice['action_index'])
+            for k, element in enumerate(frame['paint']):
+                yield rectangle(metadata, ('notices', i, 'frames', j, 'paint', k, 'bounds'),
+                                element.get('label', 'Notice image'), element['bounds'],
+                                viewport_size=record['viewport_size'], role=element['role'], measurement=element['measurement'])
+
+
 def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
     inputs = {
         1459: ('optical-computers-award', 'OK'),
@@ -1098,6 +1124,15 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
     for path in sorted((directory / FOLLOW_ON_DIRECTORY).glob('*.json')):
         source = path.relative_to(directory)
         document = route_document(path, 'provenance')
+        notice_controls = {}
+        if supplemental := additional_notice_layouts(directory, source, document):
+            for entry in supplemental_notice_locations(source, supplemental):
+                if entry['label'] == 'OK' and entry['role'] == 'button' and 'pre-action' in entry['frame_purposes']:
+                    notice_controls[entry['original_action_index']] = {
+                        field: entry[field] for field in ('source', 'pointer', 'viewport_sha256')
+                    }
+                if 'rectangle' in kinds:
+                    yield entry
         yield from historical_hercules_locations(source, document, kinds)
         yield from recovery_riot_locations(source, document, kinds)
         selected_project = document.get('audit', {}).get('selected_original_entry', {}).get('option')
@@ -1369,6 +1404,10 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                                     source_receipt_sha256=related['source_receipt_sha256'],
                                     related_input={k: related[k] for k in ('source', 'case', 'pointer')})
                     label = related['label']
+                if supplemental_control := notice_controls.get(action['index']):
+                    if supplemental_control['viewport_sha256'] != metadata['viewport_sha256']:
+                        raise ValueError('Supplemental original control frame differs from the original action')
+                    metadata['related_control'] = supplemental_control
                 if 'native_year' in action:
                     metadata['native_year'] = action['native_year']
                 yield dict(metadata, pointer=pointer(('original_inputs', index, 'point')),
