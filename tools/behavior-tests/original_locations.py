@@ -1566,7 +1566,8 @@ def classic_colony_campaign_pointers(document, metadata, viewport, kinds=('point
             elif (hit := elements.get('capital_hit')) and (hit['point'], hit['camera_linked_bounds']) == (point, action['bounds']):
                 entry['target_tile_pointer'] = json_pointer((*path, 'capital_hit', 'native_tile'))
                 entry['target_canvas_pointer'] = json_pointer((*path, 'capital_hit', 'point'))
-            elif elements.get('view') == 'classic-gaian-base-operations' and control == json_pointer((*path, 'row', 'bounds')):
+            elif (isinstance(elements, dict) and elements.get('view') == 'classic-gaian-base-operations'
+                  and control == json_pointer((*path, 'row', 'bounds'))):
                 entry['target_tile_pointer'] = json_pointer((*path, 'row', 'native_city', 'tile_xy'))
             if 'input_kind' in action:
                 entry['input_kind'] = action['input_kind']
@@ -1947,8 +1948,9 @@ def campaign_locations(directory, kinds=('rectangle',)):
             for entry in campaign_geometry(elements, path, checkpoint, viewport, frame, kinds):
                 if link := entry.get('related_native_city'):
                     link['source_receipt_sha256'] = measured['native_world_sha256']
-                elif entry.get('actor', {}).get('kind') == 'base':
-                    entry.setdefault('source_receipt_sha256', measured.get('native_world_sha256'))
+                elif (entry.get('actor', {}).get('kind') == 'base'
+                      and data.get('base_operations_report_scope')):
+                    entry.setdefault('source_receipt_sha256', measured['native_world_sha256'])
                 if (faction := entry.get('observed_faction_slot')) is not None:
                     settled, = data['settled_turns']
                     receipt = settled['provenance']['native_world_sha256']
