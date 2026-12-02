@@ -1417,13 +1417,26 @@ def classic_colony_campaign_pointers(document, metadata, viewport):
     saves = {row['save_input_from']: row for row in document.get('original_save_receipts', ())}
     for key in ('load_inputs', 'actual_inputs'):
         for i, action in enumerate(document.get(key, ())):
-            if 'input_viewport_point' not in action:
-                continue
             checkpoint = action['from']
+            if 'input_viewport_point' not in action:
+                if 'native_destination' in action:
+                    yield dict(metadata, checkpoint=checkpoint, kind='point', space=MAP_TILE,
+                               label=action['label'], point=action['native_destination'],
+                               viewport_sha256=measured[checkpoint][2],
+                               pointer=json_pointer((key, i, 'native_destination')), original_key=action['key'])
+                continue
             path, elements, viewport_sha = measured[checkpoint]
-            candidates = [row['pointer'] for row in campaign_geometry(elements, path, checkpoint,
-                                                                     viewport, metadata, ('rectangle',))
-                          if row['bounds'] == action['bounds']]
+            boxes = list(campaign_geometry(elements, path, checkpoint, viewport, metadata, ('rectangle',)))
+            candidates = [row['pointer'] for row in boxes if row['bounds'] == action['bounds']]
+            if not candidates and action['label'] == 'ROVER FORMERS OCCUPANT':
+                x, y = action['input_viewport_point']
+                x0, y0, x1, y1 = action['bounds']
+                for j, icon in enumerate(elements.get('elements', ())):
+                    if icon.get('id') != 'rover-occupant' or icon.get('role') != 'image':
+                        continue
+                    left, top, right, bottom = icon['bounds']
+                    if x0 <= left <= x < right <= x1 and y0 <= top <= y < bottom <= y1:
+                        candidates.append(json_pointer((*path, 'elements', j, 'bounds')))
             if len(candidates) > 1:
                 controls = json_pointer((*path, 'controls')) + '/'
                 candidates = [ptr for ptr in candidates if ptr.startswith(controls)]
@@ -1506,7 +1519,8 @@ def campaign_locations(directory, kinds=('rectangle',)):
             frames = {row['checkpoint']: row['frame_sha256'] for row in data['human_measured_geometry']}
             targets = (('road_target_native_samples', 'Original road target'),
                        ('cultivation_target_native_samples', 'Original farm target'),
-                       ('farm_target_native_samples', 'Original farm target'))
+                       ('farm_target_native_samples', 'Original farm target'),
+                       ('new_improvement_native_samples', 'Original Solar Collector target'))
             for field, label in targets:
                 for j, sample in enumerate(data.get(field, ())):
                     checkpoint, tile = sample['checkpoint'], sample['target']
@@ -1515,7 +1529,16 @@ def campaign_locations(directory, kinds=('rectangle',)):
                                source_receipt_sha256=sample['target_tile_receipt_sha256'],
                                native_world_sha256=sample['native_world_sha256'],
                                pointer=json_pointer((field, j, 'target', 'tile')),
-                               terrain_state={k: tile[k] for k in ('items', 'road', 'farm') if k in tile})
+                               terrain_state={k: tile[k] for k in ('items', 'road', 'farm', 'solar') if k in tile})
+            if project := data.get('observed_virtual_world_build'):
+                for j, phase in enumerate(project['measured_city_phases']):
+                    checkpoint, city = phase['checkpoint'], phase['town']
+                    yield dict(metadata, checkpoint=checkpoint, kind='point', space=MAP_TILE,
+                               label=city['name'], point=city['tile'], viewport_sha256=frames[checkpoint],
+                               source_receipt_sha256=phase['native_world_sha256'],
+                               pointer=json_pointer(('observed_virtual_world_build', 'measured_city_phases', j, 'town', 'tile')),
+                               production_project=city['project'], production_minerals=city['minerals'],
+                               actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['runtime_id']})
             if birth := data.get('second_rover_birth'):
                 for j, sample in enumerate(birth['native_samples']):
                     checkpoint, city = sample['checkpoint'], sample['city']

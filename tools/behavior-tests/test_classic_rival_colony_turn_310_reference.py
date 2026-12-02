@@ -54,8 +54,16 @@ class ClassicRivalColonyTurn310Tests(CadenceSlice, unittest.TestCase):
         self.assertEqual(choice['shortcut']['label'],'S')
         self.assertEqual(self.actions[prefix+'solar-order-menu-closed']['bounds'],[327,725,624,745])
         self.assertEqual(self.checkpoints[prefix+'solar-order-map']['observed_elements']['selected_actor']['label'],'SCOUT PATROL')
-        indexed = [p for p in campaign_locations(ROOT,('rectangle',)) if p['case']==self.case]
-        self.assertTrue(any(r['space']==VIEWPORT_SPACE and r['checkpoint']==action['from'] and r['bounds']==action['bounds'] for r in indexed))
+        indexed = [r for r in campaign_locations(ROOT, ('point', 'rectangle')) if r['case'] == self.case]
+        self.assertTrue(any(r['space'] == VIEWPORT_SPACE and r['checkpoint'] == action['from']
+                            and r.get('bounds') == action['bounds'] for r in indexed))
+        occupant, = (r for r in indexed if r['label'] == 'ROVER FORMERS OCCUPANT')
+        sprite, = (r for r in indexed if r['pointer'] == occupant['control_pointer'])
+        self.assertEqual((occupant['point'], sprite['bounds']), ([380, 729], [369, 717, 398, 740]))
+        movement, = (r for r in indexed if r.get('original_key') == 'KP_Next')
+        self.assertEqual((movement['space'], movement['point']), ('original-map-tile', [68, 58]))
+        native = [r for r in indexed if r['pointer'].startswith('/observed_virtual_world_build/')]
+        self.assertEqual([(r['point'], r['production_project']) for r in native], [([78, 60], q) for q in (-45, -45, 390, 390)])
 
     def test_project_completion_actual_pending_readback_and_research(self):
         result = self.record['observed_virtual_world_build']
