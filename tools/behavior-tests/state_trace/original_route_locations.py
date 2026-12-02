@@ -52,6 +52,7 @@ RECOVERED_OAK_THRESHOLD_SOURCE = RECOVERED_REPEAT_SUNSPOT_SOURCE.with_name('citi
 RECOVERED_SENTIENT_ECONOMETRICS_SOURCE = RECOVERED_OAK_THRESHOLD_SOURCE.with_name('citizen-gaian-my3561.json')
 RECOVERED_HERCULES_MARKET_SOURCE = RECOVERED_SENTIENT_ECONOMETRICS_SOURCE.with_name('citizen-gaian-my3571.json')
 RECOVERED_MARKET_DEADLINES_SOURCE = RECOVERED_HERCULES_MARKET_SOURCE.with_name('citizen-gaian-my3581.json')
+RECOVERED_CENTAURI_EMPATHY_SOURCE = RECOVERED_MARKET_DEADLINES_SOURCE.with_name('citizen-gaian-my3591.json')
 SOLAR_FLARE_SOURCE = Path('state_trace/solar-flare-campaign-observations/citizen-gaian-my2666.json')
 ASTEROID_SOURCE = Path('state_trace/asteroid-campaign-observations/citizen-gaian-my2682.json')
 COMMAND_NEXUS_SOURCE = Path('state_trace/command-nexus-campaign-observations/citizen-gaian-command-nexus.json')
@@ -2206,6 +2207,58 @@ def sampled_gravship_threshold_locations(document, metadata):
                        actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
 
 
+def empathy_story_and_project_locations(document, geometry, metadata, kinds, viewport):
+    episodes = document['audit']['episodes']
+    index, story = next((i, event) for i, event in enumerate(episodes) if 'physical_input' in event)
+    witness = geometry['original_book_story_transport']
+    physical = story['physical_input']
+    if any(witness[k] != value for k, value in physical.items()):
+        raise ValueError('Measured Book of Planet click differs from the original transport')
+    body, = story['paint']
+    body_path = ('audit', 'episodes', index, 'paint', 0, 'bounds')
+    context = dict(metadata, checkpoint=story['source_id'], viewport_sha256=physical['original_story_frame_sha256'],
+                   native_year=story['year'], source_receipt_sha256=story['source']['sha256'])
+    if 'rectangle' in kinds:
+        yield rectangle(context, body_path, body['label'], body['bounds'], viewport_size=viewport, role='text')
+    if 'point' not in kinds:
+        return
+    x, y = physical['point']
+    left, top, right, bottom = body['bounds']
+    if not (left <= x < right and top <= y < bottom):
+        raise ValueError('Original Book of Planet click falls outside the measured body')
+    yield dict(context, pointer=pointer(('audit', 'episodes', index, 'physical_input', 'point')),
+               kind='point', space=VIEWPORT_SPACE, label='Original story dismissal', point=[x, y], viewport_size=viewport,
+               control_pointer=pointer(body_path), transport_receipt_sha256=physical['original_transport_sha256'],
+               window_geometry_receipt_sha256=witness['original_transport_window_geometry_sha256'],
+               preceding_original_action=physical['original_primary_preceding_action'],
+               following_original_action=physical['original_primary_following_action'])
+    stages = {s['year']:s for s in document['route']}
+    for i, event in enumerate(episodes):
+        if 'hive-empath-guild-' not in event['source_id']:
+            continue
+        row = event['measurement']
+        prior, pending, frame, *_ = row['original_sources']
+        label = 'The Hive Empath Guild production'
+        frame_digests = (stages[event['year'] - 1]['source']['frame_sha256'], frame['sha256'])
+        for j, (queue, receipt, viewport_digest) in enumerate(zip(row['original_prior_and_pending_queues'],
+                                                                (prior, pending), frame_digests, strict=True)):
+            yield dict(metadata, checkpoint=event['source_id'], kind='point', space=MAP_TILE,
+                       label=label, point=queue['tile'], viewport_sha256=viewport_digest,
+                       source_receipt_sha256=receipt['sha256'], native_turn=row['native_pending_turn'],
+                       pointer=pointer(('audit', 'episodes', i, 'measurement', 'original_prior_and_pending_queues', j, 'tile')),
+                       production_project=queue['project'], production_minerals=queue['minerals'],
+                       actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
+
+        if project := event.get('named_project_readback'):
+            site = project['installed_at']['state']
+            yield dict(metadata, checkpoint=event['source_id'], kind='point', space=MAP_TILE,
+                       label=project['original_catalogue_label'], point=[site['x'], site['y']], fields=['x', 'y'],
+                       viewport_sha256=frame['sha256'], source_receipt_sha256=row['original_sources'][-1]['sha256'],
+                       pointer=pointer(('audit', 'episodes', i, 'named_project_readback', 'installed_at', 'state')),
+                       installed_project=project['original_catalogue_id'], project_location_slot=site['runtime_id'],
+                       actor={'kind': 'base', 'owner_slot': site['owner'], 'native_slot': site['runtime_id']})
+
+
 def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source=RECOVERED_SAVE_SOURCE):
     geometry_source = source.with_name(f'{source.stem}-geometry.json')
     path = directory / source
@@ -2226,8 +2279,11 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
     linked_nessus_actions = set()
     if 'point' in kinds and source in (RECOVERED_APPLIED_GRAVITONICS_SOURCE, RECOVERED_REPEAT_SUNSPOT_SOURCE,
                                       RECOVERED_OAK_THRESHOLD_SOURCE, RECOVERED_SENTIENT_ECONOMETRICS_SOURCE,
-                                      RECOVERED_HERCULES_MARKET_SOURCE, RECOVERED_MARKET_DEADLINES_SOURCE):
+                                      RECOVERED_HERCULES_MARKET_SOURCE, RECOVERED_MARKET_DEADLINES_SOURCE,
+                                      RECOVERED_CENTAURI_EMPATHY_SOURCE):
         yield from settled_gravship_city_locations(document, common)
+    if source == RECOVERED_CENTAURI_EMPATHY_SOURCE:
+        yield from empathy_story_and_project_locations(document, geometry, common, kinds, viewport)
     if 'point' in kinds and source == RECOVERED_OAK_THRESHOLD_SOURCE:
         yield from sampled_gravship_threshold_locations(document, common)
     if source == RECOVERED_OAK_GRAVSHIP_SOURCE:
@@ -2587,7 +2643,8 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
                 yield record
     if 'point' in kinds:
         market_readbacks = {}
-        if source in (RECOVERED_HERCULES_MARKET_SOURCE, RECOVERED_MARKET_DEADLINES_SOURCE):
+        if source in (RECOVERED_HERCULES_MARKET_SOURCE, RECOVERED_MARKET_DEADLINES_SOURCE,
+                      RECOVERED_CENTAURI_EMPATHY_SOURCE):
             episode_index, chain = next((i, episode) for i, episode in enumerate(audit['episodes'])
                                         if episode['source_id'].endswith('market-notice-chain'))
             for i, sample in enumerate(chain['measurement']['original_samples']):
