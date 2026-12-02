@@ -233,6 +233,7 @@ FORMER_CONTROL_TRACE_CONTRACTS = {
     'state_trace.classic_former_work.v1',
     'state_trace.classic_former_automation.v1',
     'state_trace.classic_former_tube_completion.v1',
+    'state_trace.classic_former_activation.v1',
 }
 LAND_FORMER_HEIGHT_CONTRACTS = {
     'state_trace.land_former_height_raise.v1',
@@ -998,6 +999,8 @@ def locations(directory, kinds=('rectangle',)):
                     geometry = economic_deadline_geometry(output, kinds, geometry)
                 for kind, path, label, checkpoint, space, value in geometry:
                     if preceding_control_actions and path[-2:] == ('action', 'input_target_bounds'):
+                        continue
+                    if classic_extended_former and path[-2:] == ('input', 'target_bounds'):
                         continue
                     if contract in CLASSIC_RIVAL_FOUNDING_CONTRACTS and path[0] == 'matched_original_controls':
                         continue
