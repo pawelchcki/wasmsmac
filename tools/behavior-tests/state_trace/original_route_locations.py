@@ -41,6 +41,7 @@ RECOVERED_MMI_SOURCE = RECOVERED_HAIL_SOURCE.with_name('citizen-gaian-my3441.jso
 RECOVERED_BOOM_EXPIRY_SOURCE = RECOVERED_MMI_SOURCE.with_name('citizen-gaian-my3451.json')
 RECOVERED_OAK_STOCK_SOURCE = RECOVERED_BOOM_EXPIRY_SOURCE.with_name('citizen-gaian-my3461.json')
 RECOVERED_DIGITAL_SENTIENCE_SOURCE = RECOVERED_OAK_STOCK_SOURCE.with_name('citizen-gaian-my3471.json')
+RECOVERED_CYBERNETIC_SOURCE = RECOVERED_DIGITAL_SENTIENCE_SOURCE.with_name('citizen-gaian-my3481.json')
 SOLAR_FLARE_SOURCE = Path('state_trace/solar-flare-campaign-observations/citizen-gaian-my2666.json')
 ASTEROID_SOURCE = Path('state_trace/asteroid-campaign-observations/citizen-gaian-my2682.json')
 COMMAND_NEXUS_SOURCE = Path('state_trace/command-nexus-campaign-observations/citizen-gaian-command-nexus.json')
@@ -2062,6 +2063,26 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
         provenance = dict(common, source=geometry_source.as_posix(), case=f'{source.stem}-same-year-satellite')
         yield from same_year_view_locations(satellite, 'same_year_satellite', audit['same_year_satellite_actions'],
                                             provenance, kinds, viewport)
+    if social := geometry.get('same_year_cybernetic_preview'):
+        receipt = next(episode for episode in audit['episodes'] if episode['source']['sha256'] == social['receipt_sha256'])
+        witness = receipt['measurement']
+        phases = social['native_readback_phases']
+        source_receipts = [phase['source']['sha256'] for phase in phases.values()]
+        if (social['terminal'] != witness['terminal_original_world_sha256']
+                or source_receipts != [r['sha256'] for r in witness['observed_original_policies']]):
+            raise ValueError('Measured Cybernetic policy reads differ from the original return receipt')
+        key = 'same_year_cybernetic_preview'
+        provenance = dict(common, source=geometry_source.as_posix(), case=f'{source.stem}-same-year-cybernetic')
+        yield from same_year_view_locations(social, key, audit['same_year_social_engineering_actions'],
+                                            provenance, kinds, viewport)
+        if 'point' in kinds:
+            baseline = phases['before']
+            for i, city in enumerate(social['constant_native_readbacks']['original_city_energy_fields']):
+                yield dict(provenance, kind='point', space=MAP_TILE, checkpoint='cybernetic-native-city-readbacks',
+                           label='Original Gaian city labs', point=city['tile'], native_turn=witness['native_turn'],
+                           pointer=pointer((key, 'constant_native_readbacks', 'original_city_energy_fields', i, 'tile')),
+                           viewport_sha256=baseline['original_frame']['sha256'], source_receipt_sha256=baseline['source']['sha256'],
+                           actor={'kind': 'base', 'owner_slot': 1, 'native_slot': city['slot']}, labs=city['labs'])
     if market := geometry.get('same_year_zero_reserve_market'):
         command_index, command = next((i, event) for i, event in enumerate(audit['episodes'])
                                       if event['source']['sha256'] == market['receipt_sha256'])
