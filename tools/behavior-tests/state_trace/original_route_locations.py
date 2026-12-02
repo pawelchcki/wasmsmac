@@ -34,6 +34,7 @@ RECOVERED_ARMOR_CANCEL_SOURCE = RECOVERED_FIELD_MODULATION_SOURCE.with_name('cit
 RECOVERED_SUNSPOT_SOURCE = RECOVERED_ARMOR_CANCEL_SOURCE.with_name('citizen-gaian-my3381.json')
 RECOVERED_BIO_ENGINEERING_SOURCE = RECOVERED_SUNSPOT_SOURCE.with_name('citizen-gaian-my3391.json')
 RECOVERED_VACCINE_SOURCE = RECOVERED_BIO_ENGINEERING_SOURCE.with_name('citizen-gaian-my3401.json')
+RECOVERED_NETWORK_OVERLOAD_SOURCE = RECOVERED_VACCINE_SOURCE.with_name('citizen-gaian-my3411.json')
 SOLAR_FLARE_SOURCE = Path('state_trace/solar-flare-campaign-observations/citizen-gaian-my2666.json')
 ASTEROID_SOURCE = Path('state_trace/asteroid-campaign-observations/citizen-gaian-my2682.json')
 COMMAND_NEXUS_SOURCE = Path('state_trace/command-nexus-campaign-observations/citizen-gaian-command-nexus.json')
@@ -2003,6 +2004,32 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
         settled_stages = {stage['id']: stage for stage in document['route']}
         for i, episode in enumerate(episodes):
             measured = episode['measurement']
+            measured_path = ('audit', 'episodes', i, 'measurement')
+            if 'rectangle' in kinds:
+                for j, quote in enumerate(measured.get('paint_quotes', ())):
+                    frame = quote['original_paint']['sha256']
+                    meta = dict(common, checkpoint=quote['stage'], viewport_sha256=frame,
+                                source_receipt_sha256=episode['source']['sha256'])
+                    for field, readback in quote['original_quotes'].items():
+                        for bounds, role in (('painted_bounds', 'quote'), ('numeral_bounds', 'quote-numeral')):
+                            path = (*measured_path, 'paint_quotes', j, 'original_quotes', field, bounds)
+                            yield rectangle(meta, path, field.replace('_', ' ').title(), readback[bounds],
+                                            viewport_size=viewport, role=role, value=readback['value'])
+            if 'point' in kinds:
+                for j, city in enumerate(measured.get('facility_native_pending', ())):
+                    meta = dict(common, checkpoint=episode['source_id'], source_receipt_sha256=episode['source']['sha256'],
+                                viewport_sha256=measured['source_original_frame']['sha256'])
+                    yield dict(meta, pointer=pointer((*measured_path, 'facility_native_pending', j, 'tile')),
+                               kind='point', space=MAP_TILE, label=city['name'], point=city['tile'],
+                               facility=city['network_node_facility_id'], facility_installed=city['network_node_installed'],
+                               actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['native_slot']})
+                if 'calibrated_build_text' in measured and (queue := measured.get('pending_queue')):
+                    meta = dict(common, checkpoint=episode['source_id'], viewport_sha256=measured['original_frame_sha256'],
+                                source_receipt_sha256=measured['pending_snapshot_sha256'])
+                    yield dict(meta, pointer=pointer((*measured_path, 'pending_queue', 'tile')), kind='point', space=MAP_TILE,
+                               label=measured['original_city_name'], point=queue['tile'], production_project=queue['project'],
+                               production_minerals=queue['minerals'], actor={'kind': 'base', 'owner_slot': queue['owner'],
+                                                                           'native_slot': queue['base_slot']})
             if 'point' in kinds and measured.get('project_id') == 84:
                 for j, queue in enumerate(measured.get('project_city_queues', ())):
                     if queue['base_slot'] != measured['project_location_slot']:
@@ -2075,7 +2102,8 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
             if named := stage.get('named_frame_sha256'):
                 measured = event['measurement']
                 matching_frames = {measured.get('original_pending_frame_sha256'), measured.get('current_frame_sha256'),
-                                   measured.get('measured_paint', {}).get('sha256')}
+                                   measured.get('measured_paint', {}).get('sha256'),
+                                   measured.get('source_original_frame', {}).get('sha256')}
                 matching_frames.update(row['sha256'] for row in measured.get('sources', ()) if row['name'].endswith('.png'))
                 matching_points = tuple(measured.get(key) for key in ('next_actual_ok_point', 'original_ack',
                                                                        'next_measured_original_input', 'next_original_point'))
