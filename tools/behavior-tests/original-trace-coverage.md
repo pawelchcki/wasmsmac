@@ -143,6 +143,14 @@ and paints its original population tutorial.
 [Original coastal-port control](ui/colony-port-build.md) ·
 [Original population-seven join](state_trace/colony-t930-capped-join.md)
 
+In the paired deep-ocean variant, the same original armored Sea Colony
+Pod receives an adjacency refusal west of the target. At `[23,67]`
+the original HUD reads Ocean, depth 1,162 m. Cancel preserves the pod.
+Confirming the original naming prompt consumes it and creates Garden of
+the Deep with a Pressure Dome. The trace compares all 1,600 tiles and
+records the 28 observed territory-owner changes.
+[Original deep-ocean founding](ui/colony-deep-ocean-found.md)
+
 The recovered Alien Crossfire campaign through turn 1640 adds the
 Secrets of the Human Brain award, the Biomachinery choice and the
 Morgan Antimatter asteroid notice. Its paired archive checks preserve
