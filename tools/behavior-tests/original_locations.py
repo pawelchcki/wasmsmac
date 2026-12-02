@@ -134,6 +134,8 @@ RECTANGLE_SOURCE_SPACES = {
 
 # These original capture adapters use a fixed 1024×768 display.
 TRANCE_ALLOCATION_CONTRACT = 'reference.workshop_t1160_trance_allocation.v1'
+CLASSIC_PAIRED_UI_CONTRACTS = {'ui.classic_music_toggle.v1', 'ui.classic_queue_replace.v1',
+                               'ui.classic_laboratory_datalinks.v1'}
 WORKSHOP_SAVE_LOAD_CONTRACTS = {
     TRANCE_ALLOCATION_CONTRACT,
     'reference.workshop_t1070_dome_queue.v1',
@@ -755,7 +757,7 @@ def locations(directory, kinds=('rectangle',)):
                               and contract == 'game.state_trace.v1' else None)
             for index, observation in enumerate(data['observations']):
                 output = observation.get('output')
-                if 'point' in kinds and contract in ('ui.classic_music_toggle.v1', 'ui.classic_queue_replace.v1'):
+                if 'point' in kinds and contract in CLASSIC_PAIRED_UI_CONTRACTS:
                     yield from classic_reference_sites(source_name, observation['id'], reference, data['repeat'])
                 presentation_viewport = RECORDED_PRESENTATION_VIEWPORTS.get((reference.get('profile'), observation['id']))
                 geometry = walk_geometry(output, kinds, packed_profile=packed_profile)
@@ -833,7 +835,7 @@ def locations(directory, kinds=('rectangle',)):
                              'label': label, 'space': space, 'kind': kind,
                              ('bounds' if kind == 'rectangle' else 'point'): value}
                     entry.update(element_metadata(output, path, space))
-                    if contract in ('ui.classic_music_toggle.v1', 'ui.classic_queue_replace.v1'):
+                    if contract in CLASSIC_PAIRED_UI_CONTRACTS:
                         entry.update(classic_paired_ui_metadata(output, reference, path, index))
                     if contract == 'ui.classic_opening_presentation.v1' and 'actions' in output:
                         witness = reference['credits_timing_witnesses'][0]

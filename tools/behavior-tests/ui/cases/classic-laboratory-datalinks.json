@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "name": "Original stock Classic Laboratory selection and contextual Datalinks return",
+  "cases": [
+    {
+      "id": "classic-gaian-laboratory-contextual-datalinks",
+      "algorithm": "ui.classic_laboratory_datalinks.v1",
+      "input": {
+        "executable": "terran.exe",
+        "landing_prefix": "classic-gaian-planetfall-first-base-and-tour-close",
+        "viewport": [
+          1024,
+          768
+        ],
+        "opening_movie_disabled": true,
+        "ordinary_turn_advances": 0,
+        "save_inputs": 0,
+        "source": "Stock first-year Gaian game with Standard Rules",
+        "actions": [
+          "open Menu",
+          "open HQ",
+          "open Laboratories Status",
+          "click Centauri Ecology in Technology",
+          "select Bases",
+          "open Datalinks",
+          "follow Centauri Empathy",
+          "Back",
+          "Exit",
+          "close Laboratory",
+          "open Menu",
+          "open HQ",
+          "reopen Laboratories Status",
+          "close Laboratory"
+        ]
+      }
+    }
+  ]
+}
