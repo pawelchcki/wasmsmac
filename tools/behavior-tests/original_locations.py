@@ -1078,6 +1078,10 @@ def campaign_geometry(elements, path, checkpoint, viewport, metadata, kinds):
                      label=label, space=space, kind=kind)
         entry['bounds' if kind == 'rectangle' else 'point'] = value
         entry.update(element_metadata(elements, field, space))
+        if kind == 'rectangle' and field[:1] == ('visible_contacts',):
+            contact = at_path(elements, field[:2])
+            if 'native_faction_slot' in contact:
+                entry['observed_contact_faction_slot'] = contact['native_faction_slot']
         if kind == 'rectangle' and field[-1] == 'bounds' and 'native_id' not in entry:
             element = at_path(elements, field[:-1])
             parent = element.get('parent') if isinstance(element, dict) else None
@@ -1562,6 +1566,15 @@ def classic_city_readback_native_locations(document, frames, metadata):
             for field in ('measured_home_actors', 'site_actors', 'home_actors'):
                 for j, unit in enumerate(phase.get(field, ())):
                     yield unit_location((*path, field, j), checkpoint, unit, receipt)
+    for i, change in enumerate(document.get('observed_city_ownership_changes', ())):
+        path = ('observed_city_ownership_changes', i)
+        for phase in ('from', 'to'):
+            checkpoint = change[f'{phase}_checkpoint']
+            receipt = frames[checkpoint]['native_world_sha256']
+            city_field, actor_field = f'{phase}_city', f'{phase}_site_actors'
+            yield city_location((*path, city_field), checkpoint, change[city_field], receipt)
+            for j, unit in enumerate(change[actor_field]):
+                yield unit_location((*path, actor_field, j), checkpoint, unit, receipt)
     for i, site in enumerate(document.get('morgan_site_phases', ())):
         path = ('morgan_site_phases', i)
         checkpoint, receipt = site['checkpoint'], site['native_world_sha256']

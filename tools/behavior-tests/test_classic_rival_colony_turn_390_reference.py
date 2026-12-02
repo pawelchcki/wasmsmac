@@ -2,7 +2,7 @@
 
 import unittest
 
-from original_locations import VIEWPORT_SPACE, campaign_locations
+from original_locations import MAP_TILE, VIEWPORT_SPACE, campaign_locations
 from state_trace.oak_production_milestones_contract import digest
 from test_classic_rival_colony_turn_180_reference import ROOT, cities
 from test_classic_rival_colony_turn_370_reference import ContinuingReportCadence
@@ -91,3 +91,27 @@ class ClassicRivalColonyTurn390Tests(ContinuingReportCadence, unittest.TestCase)
         self.assertTrue(digest(witness['original_immutable_waiting_frame_sha256']))
         self.assertEqual((witness['original_default_frame_sha256'],witness['original_no_focused_frame_sha256']),
                          (before['frame_sha256'], after['frame_sha256']))
+
+
+    def test_public_commlink_and_ownership_changes(self):
+        rows = [r for r in campaign_locations(ROOT, ('point', 'rectangle')) if r['case'] == self.case]
+        rectangles = {r['pointer']: r for r in rows if r['kind'] == 'rectangle'}
+        commlink = [r for r in rows if r['kind'] == 'point' and r['space'] == VIEWPORT_SPACE
+                    and r['checkpoint'].startswith('pre390-')]
+        self.assertEqual(len(commlink), 4)
+        for action in commlink:
+            control = rectangles[action['control_pointer']]
+            self.assertEqual((action['point'], control['bounds']), ([961,540], [896,530,1014,552]))
+            self.assertEqual(action['viewport_sha256'], control['viewport_sha256'])
+        for checkpoint in ('pre390-commlink-open', 'pre390-commlink-reopened'):
+            contacts = [r for r in rectangles.values() if r['checkpoint'] == checkpoint
+                        and 'observed_contact_faction_slot' in r]
+            self.assertEqual({r['observed_contact_faction_slot'] for r in contacts}, {6})
+            self.assertTrue(any(r['label'] == 'TRUCE' for r in contacts))
+        changes = [r for r in rows if r['space'] == MAP_TILE and
+                   r['pointer'].startswith('/observed_city_ownership_changes/')]
+        bases = [r for r in changes if r['actor']['kind'] == 'base']
+        self.assertEqual([(r['point'],r['actor']['owner_slot']) for r in bases],
+                         [([66,34],owner) for owner in (6,3,3,6)])
+        recapture = [r for r in changes if r['pointer'].startswith('/observed_city_ownership_changes/1/to_site_actors/')]
+        self.assertEqual(sorted(r['home_base_id'] for r in recapture), [13,15,34])
