@@ -40,6 +40,7 @@ RECOVERED_HAIL_SOURCE = RECOVERED_NETWORK_NODE_SOURCE.with_name('citizen-gaian-m
 RECOVERED_MMI_SOURCE = RECOVERED_HAIL_SOURCE.with_name('citizen-gaian-my3441.json')
 RECOVERED_BOOM_EXPIRY_SOURCE = RECOVERED_MMI_SOURCE.with_name('citizen-gaian-my3451.json')
 RECOVERED_OAK_STOCK_SOURCE = RECOVERED_BOOM_EXPIRY_SOURCE.with_name('citizen-gaian-my3461.json')
+RECOVERED_DIGITAL_SENTIENCE_SOURCE = RECOVERED_OAK_STOCK_SOURCE.with_name('citizen-gaian-my3471.json')
 SOLAR_FLARE_SOURCE = Path('state_trace/solar-flare-campaign-observations/citizen-gaian-my2666.json')
 ASTEROID_SOURCE = Path('state_trace/asteroid-campaign-observations/citizen-gaian-my2682.json')
 COMMAND_NEXUS_SOURCE = Path('state_trace/command-nexus-campaign-observations/citizen-gaian-command-nexus.json')
@@ -2061,6 +2062,22 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
         provenance = dict(common, source=geometry_source.as_posix(), case=f'{source.stem}-same-year-satellite')
         yield from same_year_view_locations(satellite, 'same_year_satellite', audit['same_year_satellite_actions'],
                                             provenance, kinds, viewport)
+    if market := geometry.get('same_year_zero_reserve_market'):
+        command_index, command = next((i, event) for i, event in enumerate(audit['episodes'])
+                                      if event['source']['sha256'] == market['receipt_sha256'])
+        witness = command['measurement']
+        if market['terminal'] != witness['terminal_original_world_sha256']:
+            raise ValueError('Measured zero-reserve Market differs from the original return receipt')
+        provenance = dict(common, source=geometry_source.as_posix(), case=f'{source.stem}-same-year-market')
+        yield from same_year_view_locations(market, 'same_year_zero_reserve_market',
+                                            audit['same_year_market_command_actions'], provenance, kinds, viewport)
+        if 'rectangle' in kinds:
+            frame = witness['returned_map_original_frame']
+            meta = dict(common, checkpoint='market-returned-map', viewport_sha256=frame['sha256'],
+                        source_receipt_sha256=command['source']['sha256'])
+            for i, element in enumerate(command['paint']):
+                yield rectangle(meta, ('audit', 'episodes', command_index, 'paint', i, 'bounds'),
+                                element['label'], element['bounds'], viewport_size=viewport)
     if workshop := geometry.get('same_year_drop_pods_copter'):
         receipt = next(episode for episode in audit['episodes'] if episode['source']['sha256'] == workshop['receipt_sha256'])
         if workshop['terminal_original_world_sha256'] != receipt['measurement']['terminal_original_world_sha256']:
@@ -2170,6 +2187,19 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
                                        project=stage['project_id'], project_location_slot=stage['project_location_slot'],
                                        production_project=queue['project'], production_minerals=queue['minerals'],
                                        actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
+                if 'project_placement' in measured and (queue := measured.get('final_queue')):
+                    if queue['tile'] != measured['project_placement']:
+                        raise ValueError('Measured final project site differs from the original queue')
+                    completion = next(e for e in episodes if e['source']['sha256'] == measured['original_completion']['sha256'])
+                    final = completion['measurement']['registries'][-1]
+                    checkpoint = measured['source_strict_worlds'][-1]['sha256']
+                    settled = next(stage for stage in settled_stages.values() if stage['source']['checkpoint_sha256'] == checkpoint)
+                    yield dict(common, checkpoint=episode['source_id'], kind='point', space=MAP_TILE,
+                               label=final['native_name'], point=queue['tile'], viewport_sha256=settled['source']['frame_sha256'],
+                               source_receipt_sha256=measured['native_registries'][-1]['sha256'],
+                               pointer=pointer((*measured_path, 'final_queue', 'tile')), project=final['project_id'],
+                               project_location_slot=measured['original_settled_placements'][-1], production_minerals=queue['minerals'],
+                               actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
                 if 'calibrated_build_text' in measured and (queue := measured.get('pending_queue')):
                     meta = dict(common, checkpoint=episode['source_id'], viewport_sha256=measured['original_frame_sha256'],
                                 source_receipt_sha256=measured['pending_snapshot_sha256'])
