@@ -139,6 +139,7 @@ DOME_REPLAY_CONTRACTS = {
     'reference.workshop_t1070_dome_overlap.v1',
     'reference.workshop_t1070_dome_transfer.v1',
     'reference.workshop_t1070_dome_hurry_shortfall.v1',
+    'reference.workshop_t1070_dome_hurry_partial_cancel.v1',
 }
 
 DOME_RADIUS_CONTRACTS = {
@@ -146,6 +147,10 @@ DOME_RADIUS_CONTRACTS = {
     'reference.workshop_t1070_dome_overlap.v1',
 }
 DOME_TRANSFER_CONTRACT = 'reference.workshop_t1070_dome_transfer.v1'
+DOME_HURRY_CONTRACTS = {
+    'reference.workshop_t1070_dome_hurry_shortfall.v1',
+    'reference.workshop_t1070_dome_hurry_partial_cancel.v1',
+}
 
 FIXED_VIEWPORT_CONTRACTS = {
     'reference.workshop_deep_radar.v1',
@@ -193,6 +198,7 @@ TRACE_CLICK_CONTRACTS = {
     'reference.workshop_t1070_dome_overlap.v1',
     'reference.workshop_t1070_dome_transfer.v1',
     'reference.workshop_t1070_dome_hurry_shortfall.v1',
+    'reference.workshop_t1070_dome_hurry_partial_cancel.v1',
     'game.children_of_earth_aerospace_replay.v1',
     'game.ai_late_recycling_tanks.v1',
     'game.ai_late_hab_complex.v1',
@@ -790,8 +796,7 @@ def locations(directory, kinds=('rectangle',)):
                                 mask_bit = stage[path[-2]]['mask_bit']
                                 entry['target_tile_pointer'] = json_pointer(('observations', index, 'output', *stage_path,
                                                                              'radius', mask_bit, 'tile_xy'))
-                            if (contract == 'reference.workshop_t1070_dome_hurry_shortfall.v1'
-                                    and control in ('hurry', 'ok') and path[0] == 'trace'):
+                            if contract in DOME_HURRY_CONTRACTS and path[0] == 'trace':
                                 entry['target_tile_pointer'] = json_pointer(('observations', index, 'output',
                                                                              *stage_path, 'queue', 'tile'))
                             if contract == DOME_TRANSFER_CONTRACT:
