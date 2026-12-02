@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "name": "Original stock Classic first rival city or fifteen ordinary turns",
+  "cases": [
+    {
+      "id": "classic-stock-gaian-rival-colony-first-fifteen-turns",
+      "algorithm": "ui.classic_rival_founding.v1",
+      "input": {
+        "executable": "terran.exe",
+        "landing_prefix": "classic-gaian-planetfall-first-base-and-tour-close",
+        "viewport": [
+          1024,
+          768
+        ],
+        "opening_movie_disabled": true,
+        "starting_year": 2101,
+        "max_ordinary_turns": 15,
+        "map": "Two fresh, independently generated stock Classic worlds",
+        "direct_actor_orders": 0,
+        "save_inputs": 0,
+        "each_turn": [
+          "click original Turn Complete",
+          "focus actual Yes when required",
+          "click measured OK"
+        ],
+        "supported_research_interruptions": [
+          "About Research OK",
+          "Research breakthrough OK",
+          "Original Explore-only priority OK",
+          "First-research Monument Back",
+          "Monument gallery Close"
+        ],
+        "stop_on": [
+          "first observed new rival city site",
+          "fifteenth settled ordinary turn"
+        ]
+      }
+    }
+  ]
+}

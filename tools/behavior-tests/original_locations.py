@@ -137,6 +137,7 @@ TRANCE_ALLOCATION_CONTRACT = 'reference.workshop_t1160_trance_allocation.v1'
 CLASSIC_PAIRED_UI_CONTRACTS = {'ui.classic_music_toggle.v1', 'ui.classic_queue_replace.v1',
                                'ui.classic_laboratory_datalinks.v1', 'ui.classic_research_priorities.v1'}
 CLASSIC_OPPONENT_OPENING_CONTRACT = 'ui.classic_opponent_opening.v1'
+CLASSIC_RIVAL_FOUNDING_CONTRACT = 'ui.classic_rival_founding.v1'
 WORKSHOP_SAVE_LOAD_CONTRACTS = {
     TRANCE_ALLOCATION_CONTRACT,
     'reference.workshop_quantum_reactor.v1',
@@ -743,6 +744,31 @@ def classic_paired_ui_metadata(output, reference, path, index):
                 repeat_viewport_sha256=repeated['frame_sha256_by_stage'][checkpoint])
 
 
+
+def classic_rival_founding_metadata(output, reference, path, observation_index):
+    _, run_index, category, stage_index, *_ = path
+    original = output['original_runs'][run_index]
+    receipt = reference['independent_capture_receipts'][run_index]
+    row = original[category][stage_index]
+    checkpoint = row['from'] if category == 'actual_inputs' else row['id']
+    result = dict(checkpoint=checkpoint, original_run=run_index + 1,
+                  viewport_sha256=receipt['frame_sha256_by_stage'][checkpoint])
+    if category == 'checkpoints':
+        result['source_receipt_sha256'] = receipt['native_world_sha256_by_stage'][checkpoint]
+    if category == 'actual_inputs' and path[-1] == 'input_viewport_point':
+        stage_index, = [i for i, stage in enumerate(original['trace']) if stage['id'] == checkpoint]
+        stage = original['trace'][stage_index]
+        controls = [field for _, field, _, _, _, bounds in walk_geometry(stage, ('rectangle',))
+                    if bounds == row['bounds']]
+        # The research screens expose the same OK as a measured row and an alias.
+        if len(controls) > 1:
+            controls = [field for field in controls if field[:2] == ('geometry', 'controls')]
+        control, = controls
+        result['control_pointer'] = json_pointer(('observations', observation_index, 'output', 'original_runs',
+                                                  run_index, 'trace', stage_index, *control))
+    return result
+
+
 def locations(directory, kinds=('rectangle',)):
     for domain in ('ui', 'state_trace'):
         for source in sorted((directory / domain / 'observations').glob('smac*.json')):
@@ -815,6 +841,8 @@ def locations(directory, kinds=('rectangle',)):
                 if contract == 'game.alien_crossfire_late_economic_terminal_pilot.v4':
                     geometry = economic_deadline_geometry(output, kinds, geometry)
                 for kind, path, label, checkpoint, space, value in geometry:
+                    if contract == CLASSIC_RIVAL_FOUNDING_CONTRACT and path[0] == 'matched_original_controls':
+                        continue
                     presentation_frame = (presentation_viewport and len(path) >= 5 and path[0] == 'checkpoints'
                                           and type(path[1]) is int and path[2:4] == ('state', 'presentation'))
                     if presentation_frame and kind == 'rectangle' and space == UNSPECIFIED:
@@ -848,6 +876,8 @@ def locations(directory, kinds=('rectangle',)):
                         entry.update(original_run=run_index + 1,
                                      source_receipt_sha256=receipt['native_world_sha256_by_stage'][original_checkpoint],
                                      viewport_sha256=receipt['frame_sha256_by_stage'][original_checkpoint])
+                    if contract == CLASSIC_RIVAL_FOUNDING_CONTRACT:
+                        entry.update(classic_rival_founding_metadata(output, reference, path, index))
                     if contract == 'ui.classic_opening_presentation.v1' and 'actions' in output:
                         witness = reference['credits_timing_witnesses'][0]
                         if path[:2] in (('trace', 0), ('actions', 0)):
