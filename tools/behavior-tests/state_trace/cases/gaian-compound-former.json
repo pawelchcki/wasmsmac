@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "Original stock Gaian Formers composite Farm+Solar+Road on bare land",
+  "cases": [
+    {
+      "id": "gaian-former-farm-solar-road-arid",
+      "algorithm": "state_trace.gaian_compound_former.v1",
+      "input": {
+        "viewport": [1024, 768],
+        "fixture": {
+          "map": "seeded-40x80-arid",
+          "reference_rng_seed": 1,
+          "owner": 1,
+          "design": 1,
+          "created_at": [19, 67],
+          "home_slot": 0,
+          "placement": "original-scenario-editor-deactivated-before-work"
+        },
+        "site": [20, 68],
+        "move_key": "KP_Next",
+        "command": "FARM+SOLAR+ROAD",
+        "last_native_turn": 13
+      }
+    }
+  ]
+}
