@@ -2,8 +2,8 @@
 
 import unittest
 
-from original_locations import VIEWPORT_SPACE, element_metadata, trace_input_clicks, walk_geometry
-from test_workshop_t1180_quantum_draft_cancel_reference import SIZE, SOURCE, bundle, elements
+from original_locations import MAP_TILE, VIEWPORT_SPACE, element_metadata, locations, trace_input_clicks, walk_geometry
+from test_workshop_t1180_quantum_draft_cancel_reference import ROOT, SIZE, SOURCE, bundle, elements
 
 
 STEM = 'workshop-t1180-role-apply'
@@ -83,3 +83,25 @@ class WorkshopT1180RoleApplyTests(unittest.TestCase):
         for _, path, _, _, space, _ in [*clicks, *walk_geometry(self.output, ('rectangle', 'point'))]:
             if space == VIEWPORT_SPACE:
                 self.assertEqual(element_metadata(self.output, path, space)['viewport_size'], SIZE, path)
+
+    def test_public_locations_link_all_original_apply_and_production_clicks(self):
+        rows = [r for r in locations(ROOT.parent, ('point', 'rectangle')) if r['case'] == STEM]
+        clicks = [r for r in rows if r['kind'] == 'point' and 'control_id' in r]
+        self.assertEqual(len(clicks), len({r['pointer'] for r in clicks}))
+        self.assertEqual(len(clicks), 15)
+        self.assertEqual([r['point'] for r in clicks if '/load/' in r['pointer']], [[425, 216], [438, 512], [357, 469]])
+        indexed = {r['pointer']: r for r in rows}
+        city, = (r for r in clicks if r['control_id'] == 'oak-map-tile')
+        target = indexed[city['target_tile_pointer']]
+        projected = indexed[city['target_canvas_pointer']]
+        self.assertEqual((city['point'], projected['point']), ([720, 312], [720, 312]))
+        self.assertEqual((target['space'], target['point']), (MAP_TILE, [4, 38]))
+        for click in clicks:
+            self.assertEqual((click['space'], click['viewport_size'], click['repeat']), (VIEWPORT_SPACE, SIZE, 2))
+            if click is city:
+                continue
+            control = indexed[click['control_pointer']]
+            self.assertEqual(click['checkpoint'], control['checkpoint'])
+            x, y = click['point']
+            left, top, right, bottom = control['bounds']
+            self.assertTrue(left <= x < right and top <= y < bottom)

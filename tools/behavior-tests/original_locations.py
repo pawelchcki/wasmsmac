@@ -165,6 +165,7 @@ CAPITAL_QUEUE_MIDDLE_CONTRACT = 'reference.workshop_t1180_capital_queue_middle.v
 CAPITAL_QUEUE_SAVE_CONTRACT = 'reference.workshop_t1180_capital_queue_save.v1'
 NAMED_REACTOR_CONTRACT = 'reference.workshop_t1180_named_reactor.v1'
 WORKSHOP_ROLE_ABILITY_CONTRACT = 'reference.workshop_t1180_role_ability.v1'
+WORKSHOP_ROLE_APPLY_CONTRACT = 'reference.workshop_t1180_role_apply.v1'
 QUANTUM_DRAFT_TITLE_GEOMETRY = Path('state_trace/workshop-t1180-quantum-draft-title-geometry.json')
 WORKSHOP_SAVE_LOAD_CONTRACTS = {
     TRANCE_ALLOCATION_CONTRACT,
@@ -182,6 +183,7 @@ WORKSHOP_SAVE_LOAD_CONTRACTS = {
     CAPITAL_QUEUE_MIDDLE_CONTRACT,
     NAMED_REACTOR_CONTRACT,
     WORKSHOP_ROLE_ABILITY_CONTRACT,
+    WORKSHOP_ROLE_APPLY_CONTRACT,
     'reference.workshop_t1070_dome_queue.v1',
     'reference.workshop_t1070_dome_workforce.v1',
     'reference.workshop_t1070_dome_overlap.v1',
@@ -232,6 +234,7 @@ TRACE_CLICK_CONTRACTS = {
     CAPITAL_QUEUE_MIDDLE_CONTRACT,
     NAMED_REACTOR_CONTRACT,
     WORKSHOP_ROLE_ABILITY_CONTRACT,
+    WORKSHOP_ROLE_APPLY_CONTRACT,
     CAPITAL_QUEUE_SAVE_CONTRACT,
     'reference.workshop_cityless.v1',
     'reference.workshop_plasma_probe.v1',
@@ -1005,6 +1008,10 @@ def locations(directory, kinds=('rectangle',)):
                                 capital = (*stage_path, 'city_projection', 'capital')
                                 entry['target_tile_pointer'] = json_pointer(('observations', index, 'output', *capital, 'tile_xy'))
                                 entry['target_canvas_pointer'] = json_pointer(('observations', index, 'output', *capital, 'tile_viewport_point'))
+                            if contract == WORKSHOP_ROLE_APPLY_CONTRACT and control == 'oak-map-tile':
+                                oak = (*stage_path, 'city_projection', 'oak')
+                                entry['target_tile_pointer'] = json_pointer(('observations', index, 'output', *oak, 'tile_xy'))
+                                entry['target_canvas_pointer'] = json_pointer(('observations', index, 'output', *oak, 'tile_viewport_point'))
                             if contract in DOME_RADIUS_CONTRACTS and control == 'resource-map':
                                 mask_bit = stage[path[-2]]['mask_bit']
                                 entry['target_tile_pointer'] = json_pointer(('observations', index, 'output', *stage_path,
