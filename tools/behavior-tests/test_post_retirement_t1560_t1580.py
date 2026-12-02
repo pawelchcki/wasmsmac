@@ -94,7 +94,9 @@ class GrowthPublishedTests(unittest.TestCase):
     def setUpClass(cls):
         root = Path(__file__).parent
         cls.raw, cls.geometry, cls.rows = {}, {}, {}
-        for turn, source in zip(PINS, RECOVERED_GAIAN_GROWTH_SOURCES, strict=True):
+        sources = {int(source.stem.rsplit('my', 1)[-1]) - 2101: source for source in RECOVERED_GAIAN_GROWTH_SOURCES}
+        for turn in PINS:
+            source = sources[turn]
             cls.raw[turn] = (root / source).read_bytes()
             cls.geometry[turn] = (root / source.with_name(f'{source.stem}-geometry.json')).read_bytes()
             cls.rows[turn] = list(recovered_save_campaign_locations(root, ('point', 'rectangle'), source=source))

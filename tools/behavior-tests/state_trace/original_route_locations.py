@@ -60,8 +60,9 @@ RECOVERED_STASIS_GARRISON_SOURCE = RECOVERED_XENOEMPATHY_SOURCE.with_name('citiz
 RECOVERED_LATE_MARKET_SOURCE = RECOVERED_STASIS_GARRISON_SOURCE.with_name('citizen-gaian-my3641.json')
 RECOVERED_EPIDEMIC_SOURCE = RECOVERED_LATE_MARKET_SOURCE.with_name('citizen-gaian-my3651.json')
 RECOVERED_GAIAN_GROWTH_SOURCES = tuple(RECOVERED_EPIDEMIC_SOURCE.with_name(f'citizen-gaian-my{year}.json')
-                                      for year in (3661, 3671, 3681))
-RECOVERED_PHOLUS_SOURCE = RECOVERED_GAIAN_GROWTH_SOURCES[-1]
+                                      for year in (3661, 3671, 3681, 3691, 3701))
+RECOVERED_PHOLUS_SOURCE = RECOVERED_GAIAN_GROWTH_SOURCES[2]
+RECOVERED_FOURTH_OAK_RESET_SOURCE = RECOVERED_GAIAN_GROWTH_SOURCES[-1]
 SOLAR_FLARE_SOURCE = Path('state_trace/solar-flare-campaign-observations/citizen-gaian-my2666.json')
 ASTEROID_SOURCE = Path('state_trace/asteroid-campaign-observations/citizen-gaian-my2682.json')
 COMMAND_NEXUS_SOURCE = Path('state_trace/command-nexus-campaign-observations/citizen-gaian-command-nexus.json')
@@ -2484,7 +2485,12 @@ def epidemic_and_starvation_locations(document, metadata):
                            stored_nutrients=city['raw_nutrients'], production_project=city['project_id'],
                            production_minerals=city['raw_minerals'],
                            actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['runtime_id']})
-    i, reset = next(value for key, value in episodes.items() if key.endswith('third-stock-reset-no-observed-actor'))
+    yield from oak_stock_reset_locations(audit, metadata, 'third')
+
+
+def oak_stock_reset_locations(audit, metadata, ordinal):
+    suffix = f'{ordinal}-stock-reset-no-observed-actor'
+    i, reset = next((i, event) for i, event in enumerate(audit['episodes']) if event['source_id'].endswith(suffix))
     for j, phase in enumerate(reset['measurement']['native_original_samples']):
         path = ('audit', 'episodes', i, 'measurement', 'native_original_samples', j)
         for k, queue in enumerate(phase['observed_gaian_queues']):
@@ -2565,6 +2571,8 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
         yield from gaian_growth_locations(document, common)
         if source == RECOVERED_PHOLUS_SOURCE:
             yield from original_project_site_locations(document, common, 'pholus-mutagen', 86, 'The Pholus Mutagen')
+        if source == RECOVERED_FOURTH_OAK_RESET_SOURCE:
+            yield from oak_stock_reset_locations(audit, common, 'fourth')
     if source == RECOVERED_OAK_GRAVSHIP_SOURCE:
         provenance = dict(common, source=geometry_source.as_posix(), case=f'{source.stem}-oak-gravship')
         yield from oak_gravship_locations(document, geometry['same_year_oak_gravship'],
