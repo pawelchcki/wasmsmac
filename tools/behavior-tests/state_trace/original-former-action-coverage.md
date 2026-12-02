@@ -23,7 +23,8 @@ world fixture](workshop-t950-condenser-contract.md) · [Menu verifier](../test_o
 | Terraform Up, Terraform Down | Original unaffordable land Raise, Sea Former Raise refusal and paid Sea Former Lower. Successful land height changes and any successful sea Raise require their own original witnesses. [Land quote](workshop-t950-land-raise-shortfall-contract.md) · [Sea orders](../ui/design-workshop-sea-floor.md) |
 | Cultivate Kelp Farm, Construct Mining Platform, Construct Tidal Harness | Completed by the original authored Sea Former in separate traces, including cancel and replacement at one shared sea tile. [Kelp](../ui/design-workshop-sea-former.md) · [Mining](../ui/design-workshop-mining-platform.md) · [Tidal](../ui/design-workshop-tidal-harness.md) |
 | Plant Sea Fungus, Remove Sea Fungus | Original initiation, progress and completion remain open in this inventory. |
-| Farm + Solar + Road, Farm + Mine + Road, Construct Road To, Construct Tube To | Measured Super Former menu rows. Original task order, routing, interruption and completion remain open. |
+| Farm + Solar + Road | One original pointer order completes all three improvements. The endpoint keeps the compound HUD and native state word `0x200`. [Compound original route](gaian-compound-former-contract.md) |
+| Farm + Mine + Road, Construct Road To, Construct Tube To | Measured Super Former menu rows. Original task order, routing, interruption and completion remain open. |
 | Automatic Roads, Automatic Tubes, Automatic Sensors, Automatic Fungus Removal, Autoimprove Home Base, Fully Automate Former | Measured Super Former menu rows. Original choice, work, movement, stop and cancellation sequences remain open. |
 
 The 26 terrain variants and ten worker commands in the candidate terrain

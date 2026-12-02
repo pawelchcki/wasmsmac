@@ -876,6 +876,8 @@ def locations(directory, kinds=('rectangle',)):
             source_name = source.relative_to(directory).as_posix()
             contract = reference.get('contract')
             fog_exploration = contract == 'ui.crossfire_fog_exploration.v1'
+            compound_former = contract == 'state_trace.gaian_compound_former.v1'
+            preceding_painted_actions = fog_exploration or compound_former
             fixed_viewport = contract in FIXED_VIEWPORT_CONTRACTS
             recovered_commlink = contract == 'game.original_sunspot_recovered_reload.v1'
             packed_profile = (reference.get('profile') if domain == 'state_trace'
@@ -899,11 +901,11 @@ def locations(directory, kinds=('rectangle',)):
                          stage['id'], VIEWPORT_SPACE, stage['original_click']['point'])
                         for i, stage in enumerate(output['route'])
                     ))
-                if 'point' in kinds and fog_exploration:
+                if 'point' in kinds and preceding_painted_actions:
                     trace = output['trace']
                     geometry = chain(geometry, (
                         ('point', ('trace', i, 'action', 'input_viewport_point'), action['control'],
-                         trace[i - 1]['id'], VIEWPORT_SPACE, action['input_viewport_point'])
+                         trace[i - 1]['id' if fog_exploration else 'phase'], VIEWPORT_SPACE, action['input_viewport_point'])
                         for i, stage in enumerate(trace) if 'input_viewport_point' in (action := stage.get('action', {}))
                     ))
                 if 'point' in kinds and contract in TRACE_CLICK_CONTRACTS:
@@ -953,13 +955,15 @@ def locations(directory, kinds=('rectangle',)):
                 if contract == 'game.alien_crossfire_late_economic_terminal_pilot.v4':
                     geometry = economic_deadline_geometry(output, kinds, geometry)
                 for kind, path, label, checkpoint, space, value in geometry:
-                    if fog_exploration and path[-2:] == ('action', 'input_target_bounds'):
+                    if preceding_painted_actions and path[-2:] == ('action', 'input_target_bounds'):
                         continue
                     if contract in CLASSIC_RIVAL_FOUNDING_CONTRACTS and path[0] == 'matched_original_controls':
                         continue
                     presentation_frame = (presentation_viewport and len(path) >= 5 and path[0] == 'checkpoints'
                                           and type(path[1]) is int and path[2:4] == ('state', 'presentation'))
                     if presentation_frame and kind == 'rectangle' and space == UNSPECIFIED:
+                        space = VIEWPORT_SPACE
+                    if compound_former and path[2:3] == ('compound_row',) and kind == 'rectangle':
                         space = VIEWPORT_SPACE
                     if contract == 'ui.colony_founding_audio.v1' and kind == 'rectangle':
                         if path[0] == 'settings':
@@ -982,20 +986,24 @@ def locations(directory, kinds=('rectangle',)):
                              'label': label, 'space': space, 'kind': kind,
                              ('bounds' if kind == 'rectangle' else 'point'): value}
                     entry.update(element_metadata(output, path, space))
-                    if fog_exploration and path[-2:] == ('action', 'input_viewport_point'):
-                        stage = output['trace'][path[1]]
-                        action = stage['action']
+                    if preceding_painted_actions and path[-2:] == ('action', 'input_viewport_point'):
+                        action = output['trace'][path[1]]['action']
                         previous = path[1] - 1
-                        panel = output['trace'][previous]['panel']
-                        if action['control'] == 'ok':
-                            target = ('buttons', 'OK', 'painted_bounds')
+                        before = output['trace'][previous]
+                        bounds = action['input_target_bounds']
+                        if compound_former:
+                            row, = (i for i, item in enumerate(before['locations']['elements']) if item['bounds'] == bounds)
+                            target = ('locations', 'elements', row, 'bounds')
+                            entry.setdefault('viewport_size', output['locations']['size'])
+                        elif action['control'] == 'ok':
+                            target = ('panel', 'buttons', 'OK', 'painted_bounds')
                         else:
-                            row, = (i for i, item in enumerate(panel['rows']) if item['label'] == 'SHOW FOG OF WAR.')
-                            target = ('rows', row, 'checkbox_paint')
-                        if at_path(panel, target) != action['input_target_bounds']:
-                            raise ValueError('Original Fog of War input differs from its measured preceding control')
+                            row, = (i for i, item in enumerate(before['panel']['rows']) if item['label'] == 'SHOW FOG OF WAR.')
+                            target = ('panel', 'rows', row, 'checkbox_paint')
+                        if at_path(before, target) != bounds:
+                            raise ValueError('Original input differs from its measured preceding control')
                         entry.update(control_id=action['control'], control_pointer=json_pointer(
-                            ('observations', index, 'output', 'trace', previous, 'panel', *target)))
+                            ('observations', index, 'output', 'trace', previous, *target)))
                     if contract in CLASSIC_PAIRED_UI_CONTRACTS or contract == CLASSIC_OPPONENT_OPENING_CONTRACT:
                         entry.update(classic_paired_ui_metadata(output, reference, path, index))
                     if contract == CLASSIC_OPPONENT_OPENING_CONTRACT and path[0] == 'original_world_runs':

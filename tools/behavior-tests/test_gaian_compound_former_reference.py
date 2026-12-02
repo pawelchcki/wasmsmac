@@ -3,10 +3,12 @@
 from hashlib import sha256
 import os
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
 from compare import read_json, validate_observations
+from original_locations import VIEWPORT_SPACE, locations
 
 
 with patch.dict(os.environ, {'SMAC_UI_WINDOWS_PYTHON_ROOT': str(Path(__file__).parent)}):
@@ -112,6 +114,26 @@ class OriginalCompoundFormerTests(unittest.TestCase):
         self.assertEqual((new['owner'], new['prototype_id'], new['home_base_id'], new['x'], new['y']), (1, 1, 0, 19, 67))
         self.assertEqual(held['world'], dict(before['world'], units=[
             dict(unit, order_code=2) if unit is new else unit for unit in before['world']['units']]))
+
+
+    def test_index_preserves_every_original_pointer_action(self):
+        trace = self.output['trace']
+        expected = [(trace[i - 1]['phase'], action['control'], action['input_viewport_point'], action['input_target_bounds'])
+                    for i, point in enumerate(trace) if 'input_viewport_point' in (action := point.get('action', {}))]
+        with TemporaryDirectory() as scratch:
+            path = Path(scratch) / 'state_trace' / 'observations' / OBSERVATION.name
+            path.parent.mkdir(parents=True)
+            path.symlink_to(OBSERVATION.resolve())
+            indexed = list(locations(Path(scratch), ('point', 'rectangle')))
+        rows = {row['pointer']: row for row in indexed}
+        clicks = [row for row in indexed if row['pointer'].endswith('/action/input_viewport_point')]
+        self.assertEqual(len(clicks), 12)
+        for click, (phase, control, xy, bounds) in zip(clicks, expected, strict=True):
+            self.assertEqual((click['checkpoint'], click['control_id'], click['point']), (phase, control, xy))
+            self.assertEqual((click['space'], click['viewport_size']), (VIEWPORT_SPACE, VIEWPORT))
+            measured = rows[click['control_pointer']]
+            self.assertEqual((measured['checkpoint'], measured['space'], measured['bounds']),
+                             (phase, VIEWPORT_SPACE, bounds))
 
 
 if __name__ == '__main__':

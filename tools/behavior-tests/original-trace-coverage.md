@@ -133,6 +133,14 @@ original execution still needed for other orders.
 [Former action inventory](state_trace/original-former-action-coverage.md) ·
 [Original improvement work](state_trace/workshop-t950-advanced-improvements.md)
 
+In two original Farm + Solar + Road runs, one menu click starts work at
+`[20,68]`. Farm completes in MY2105, Solar Collector in MY2109 and Road
+in MY2110. The order and work counters are cleared at the first state
+with all three improvements. The compound status stays painted at that
+boundary. The index links 12 actual pointer actions to the controls that
+preceded them. Isolated menu glyphs resolve both plus signs in the label.
+[Original compound Former order](state_trace/gaian-compound-former-contract.md)
+
 In paired originals at Gaia's Landing `[19,67]`, the land Colony Pod
 joins at population one, while the authored Sea Colony Pod receives the
 land-and-sea refusal and stays in place. A separate protected TRACE930
