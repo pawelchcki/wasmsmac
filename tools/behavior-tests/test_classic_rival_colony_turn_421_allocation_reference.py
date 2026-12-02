@@ -98,7 +98,8 @@ class ClassicRivalColonyAllocationReplayTests(unittest.TestCase):
         self.assertEqual(self.geometry('my2522-advance')['painted_net_income']['label'], 'NET INCOME: -1/TURN')
 
         index = [row for row in campaign_locations(ROOT, ('rectangle',)) if row['case'] == self.case]
-        for stage, bounds in [('energy-allocation-start', [738, 709, 758, 729]),
+        for stage, bounds in [('energy-social-open', [324, 239, 436, 570]),
+                              ('energy-allocation-start', [738, 709, 758, 729]),
                               ('energy-labs-up-twice', [595, 515, 757, 535]),
                               ('energy-labs-up-twice-repeat', [265, 515, 427, 535])]:
             self.assertTrue(any(row['space'] == VIEWPORT_SPACE and row['checkpoint'] == stage and

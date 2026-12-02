@@ -81,6 +81,7 @@ MEASURED_FIELDS = {
     'defense_pods': {'lines'},
     'description': {'lines'},
     'dialog': {'filename_field', 'filename_selection', 'illustration'},
+    'introduction': {'pointer'},
     'locations': {'description', 'illustration', 'pointer', 'turn_complete'},
     'main_paint': {'vote'},
     'orbital_view': {'globe'},
