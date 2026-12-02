@@ -2687,12 +2687,18 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
                 yield record
     for i, phase in enumerate(geometry['original_notice_phases']):
         measurement = audit['ui_measurements'][phase['notice_index']]
-        native = measurement['phases'][phase['phase_index']]['input']
+        observed = measurement['phases'][phase['phase_index']]
+        native = observed['input']
         if (native['index'], native['before_frame']['sha256']) != (phase['actual_input_index'], phase['actual_frame_sha256']):
             raise ValueError('Measured original Civil Disorder pre-click frame differs')
         meta = dict(common, source=geometry_source.as_posix(), viewport_sha256=phase['actual_frame_sha256'],
                     checkpoint=f"{phase['stage']}:{phase['phase']}", original_action_index=native['index'],
                     source_receipt_sha256=measurement['source']['sha256'])
+        if 'rectangle' in kinds:
+            original = dict(meta, source=source.as_posix())
+            for j, element in enumerate(observed['paint']):
+                path = ('audit', 'ui_measurements', phase['notice_index'], 'phases', phase['phase_index'], 'paint', j, 'bounds')
+                yield rectangle(original, path, element['label'], element['bounds'], viewport_size=viewport, role='dialog-region')
         for j, element in enumerate(phase['paint']):
             state = {'selected': element['selected']} if 'selected' in element else {}
             record = rectangle(meta, ('original_notice_phases', i, 'paint', j, 'bounds'), element['label'], element['bounds'],

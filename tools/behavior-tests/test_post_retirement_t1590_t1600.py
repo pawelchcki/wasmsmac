@@ -127,6 +127,11 @@ class ResetPublishedTests(unittest.TestCase):
                              [3306 if turn == 1590 else 3358])
             phases = [phase for notice in doc['audit']['ui_measurements'] for phase in notice.get('phases', ())]
             self.assertEqual(len(phases), 14 if turn == 1590 else 20)
+            original_dialogs = [r for r in rows if r.get('role') == 'dialog-region']
+            self.assertEqual(len(original_dialogs), len(phases))
+            self.assertTrue(all(r['bounds'] == [175, 255, 843, 497] for r in original_dialogs))
+            self.assertEqual({r['original_action_index'] for r in original_dialogs},
+                             {p['acknowledgment']['index'] for p in phases})
             for phase in phases:
                 ack = phase['acknowledgment']
                 click = clicks[ack['index']]
