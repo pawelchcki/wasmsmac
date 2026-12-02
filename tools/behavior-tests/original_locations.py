@@ -1913,6 +1913,14 @@ def campaign_locations(directory, kinds=('rectangle',)):
                             'source_receipt_sha256': measured['native_world_sha256'],
                         }
                 yield entry
+            if 'point' in kinds and 'native_capital_energy_words' in measured:
+                city = measured['native_capital']
+                receipt = (measured.get('full_base_record_receipt_sha256')
+                           or measured['native_capital_energy_words_receipt_sha256'])
+                yield dict(frame, kind='point', space=MAP_TILE, label=city['name'], point=city['native_tile'],
+                           pointer=json_pointer(('human_measured_geometry', index, 'native_capital', 'native_tile')),
+                           source_receipt_sha256=receipt, native_energy_words=measured['native_capital_energy_words'],
+                           actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['slot']})
             if ('point' in kinds and classic_colony and isinstance(elements, dict)
                     and elements.get('view') == 'laboratory-summary' and elements['selected_tab'] == 'bases'):
                 for j, row in enumerate(elements['rows']):

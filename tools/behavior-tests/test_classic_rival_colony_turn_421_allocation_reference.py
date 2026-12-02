@@ -3,7 +3,7 @@
 import unittest
 
 from compare import read_json
-from original_locations import VIEWPORT_SPACE, campaign_locations
+from original_locations import MAP_TILE, VIEWPORT_SPACE, campaign_locations
 from test_classic_rival_colony_turn_180_reference import ROOT, RECORDS
 
 
@@ -103,3 +103,30 @@ class ClassicRivalColonyAllocationReplayTests(unittest.TestCase):
                               ('energy-labs-up-twice-repeat', [265, 515, 427, 535])]:
             self.assertTrue(any(row['space'] == VIEWPORT_SPACE and row['checkpoint'] == stage and
                                 row['bounds'] == bounds for row in index), (stage, bounds))
+
+    def test_original_clicks_and_energy_samples_link_to_the_capital(self):
+        rows = [r for r in campaign_locations(ROOT, ('point', 'rectangle')) if r['case'] == self.case]
+        locations = {(r['checkpoint'], r['pointer']): r for r in rows}
+        clicks = [r for r in rows if 'control_pointer' in r]
+        self.assertEqual(len(clicks), 25)
+        city_clicks = [r for r in clicks if 'target_tile_pointer' in r]
+        self.assertEqual(len(city_clicks), 3)
+        for click in clicks:
+            stage = click['checkpoint']
+            left, top, right, bottom = locations[stage, click['control_pointer']]['bounds']
+            x, y = click['point']
+            self.assertTrue(left <= x < right and top <= y < bottom)
+        for click in city_clicks:
+            stage = click['checkpoint']
+            canvas = locations[stage, click['target_canvas_pointer']]
+            tile = locations[stage, click['target_tile_pointer']]
+            self.assertEqual((click['point'], canvas['point'], tile['point']), ([528, 312], [528, 312], [67, 57]))
+        samples = {r['checkpoint']: r for r in rows if 'native_energy_words' in r}
+        self.assertEqual(len(samples), 21)
+        for stage, sample in samples.items():
+            recorded = self.points[stage]
+            receipt = (recorded.get('full_base_record_receipt_sha256')
+                       or recorded['native_capital_energy_words_receipt_sha256'])
+            self.assertEqual((sample['space'], sample['point'], sample['source_receipt_sha256']),
+                             (MAP_TILE, [67, 57], receipt))
+            self.assertEqual(sample['native_energy_words'], recorded['native_capital_energy_words'])
