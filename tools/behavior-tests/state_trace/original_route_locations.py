@@ -48,6 +48,8 @@ RECOVERED_GRAVSHIP_SOURCE = RECOVERED_NESSUS_ASTEROID_SOURCE.with_name('citizen-
 RECOVERED_OAK_GRAVSHIP_SOURCE = RECOVERED_GRAVSHIP_SOURCE.with_name('citizen-gaian-my3521.json')
 RECOVERED_APPLIED_GRAVITONICS_SOURCE = RECOVERED_OAK_GRAVSHIP_SOURCE.with_name('citizen-gaian-my3531.json')
 RECOVERED_REPEAT_SUNSPOT_SOURCE = RECOVERED_APPLIED_GRAVITONICS_SOURCE.with_name('citizen-gaian-my3541.json')
+RECOVERED_OAK_THRESHOLD_SOURCE = RECOVERED_REPEAT_SUNSPOT_SOURCE.with_name('citizen-gaian-my3551.json')
+RECOVERED_SENTIENT_ECONOMETRICS_SOURCE = RECOVERED_OAK_THRESHOLD_SOURCE.with_name('citizen-gaian-my3561.json')
 SOLAR_FLARE_SOURCE = Path('state_trace/solar-flare-campaign-observations/citizen-gaian-my2666.json')
 ASTEROID_SOURCE = Path('state_trace/asteroid-campaign-observations/citizen-gaian-my2682.json')
 COMMAND_NEXUS_SOURCE = Path('state_trace/command-nexus-campaign-observations/citizen-gaian-command-nexus.json')
@@ -2185,6 +2187,23 @@ def settled_gravship_city_locations(document, metadata):
                        actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
 
 
+def sampled_gravship_threshold_locations(document, metadata):
+    index, event = next((i, event) for i, event in enumerate(document['audit']['episodes'])
+                        if event['source_id'].endswith('prototyped-no-observed-actor'))
+    for i, sample in enumerate(event['measurement']['actual_original_sources']):
+        base_path = ('audit', 'episodes', index, 'measurement', 'actual_original_sources', i, 'original_gaian_queues')
+        for j, queue in enumerate(sample['original_gaian_queues']):
+            yield dict(metadata, checkpoint=sample['phase'], kind='point', space=MAP_TILE,
+                       label=('Children of Earth', 'Resplendent Oak')[j], point=queue['tile'],
+                       pointer=pointer((*base_path, j, 'tile')),
+                       source_receipt_sha256=sample['original_snapshot']['sha256'],
+                       viewport_sha256=sample['original_frame']['sha256'], native_turn=sample['native_turn'],
+                       modal=sample['original_native_modal'], production_project=queue['project'],
+                       production_minerals=queue['minerals'], prototype_flags=sample['prototype_registry_design']['flags'],
+                       prototype_actor_count=len(sample['observed_gaian_actors_design75']),
+                       actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
+
+
 def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source=RECOVERED_SAVE_SOURCE):
     geometry_source = source.with_name(f'{source.stem}-geometry.json')
     path = directory / source
@@ -2203,8 +2222,11 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
                   case=source.stem, observation_mode=document['mode'], original_epoch='recovery')
     audit = document['audit']
     linked_nessus_actions = set()
-    if 'point' in kinds and source in (RECOVERED_APPLIED_GRAVITONICS_SOURCE, RECOVERED_REPEAT_SUNSPOT_SOURCE):
+    if 'point' in kinds and source in (RECOVERED_APPLIED_GRAVITONICS_SOURCE, RECOVERED_REPEAT_SUNSPOT_SOURCE,
+                                      RECOVERED_OAK_THRESHOLD_SOURCE, RECOVERED_SENTIENT_ECONOMETRICS_SOURCE):
         yield from settled_gravship_city_locations(document, common)
+    if 'point' in kinds and source == RECOVERED_OAK_THRESHOLD_SOURCE:
+        yield from sampled_gravship_threshold_locations(document, common)
     if source == RECOVERED_OAK_GRAVSHIP_SOURCE:
         provenance = dict(common, source=geometry_source.as_posix(), case=f'{source.stem}-oak-gravship')
         yield from oak_gravship_locations(document, geometry['same_year_oak_gravship'],
