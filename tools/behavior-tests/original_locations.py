@@ -1473,6 +1473,13 @@ def campaign_locations(directory, kinds=('rectangle',)):
                 native = dict(metadata, source_receipt_sha256=world['native_world_sha256'],
                               viewport_sha256=frames[checkpoint])
                 yield from campaign_native_locations(world, ('same_year_native_boundaries', i), checkpoint, native)
+        if 'point' in kinds and classic_colony and (interlude := data.get('same_year_interlude_native')):
+            frames = {row['checkpoint']: row['frame_sha256'] for row in data['human_measured_geometry']}
+            for checkpoint, receipt in interlude['native_sha256_by_checkpoint'].items():
+                world = interlude['observed_worlds'][receipt]
+                native = dict(metadata, source_receipt_sha256=receipt, viewport_sha256=frames[checkpoint])
+                path = ('same_year_interlude_native', 'observed_worlds', receipt)
+                yield from campaign_native_locations(world, path, checkpoint, native)
         for index, measured in enumerate(data['human_measured_geometry']):
             path = ('human_measured_geometry', index, 'observed_elements')
             elements = measured['observed_elements']

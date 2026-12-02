@@ -1,6 +1,8 @@
 """Verify same-process original Classic city, actor, interlude and save locations."""
 
 from pathlib import Path
+from shutil import copyfile
+from tempfile import TemporaryDirectory
 import unittest
 
 from compare import read_json
@@ -185,3 +187,29 @@ class ClassicRivalColonyTurn130Tests(unittest.TestCase):
             scroll = geometry['scroll_part']
             self.assertEqual(scroll['top_visible_entry'], 'AUTO')
             self.assertEqual(len(scroll['elements']), 3)
+
+    def test_scoped_original_location_index_keeps_interlude_world_boundaries(self):
+        relative = RECORDS.relative_to(ROOT) / f'{CASE}.json'
+        with TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            destination = root / relative
+            destination.parent.mkdir(parents=True)
+            copyfile(ROOT / relative, destination)
+            indexed = list(campaign_locations(root, ('point', 'rectangle')))
+        archive = read_json(ROOT / relative)
+        measured = archive['same_year_interlude_native']
+        self.assertEqual(sum(r.get('actor') is not None for r in indexed), 2184)
+        self.assertEqual(sum(r['kind'] == 'rectangle' for r in indexed), 958)
+        physical = [r for r in indexed if r['pointer'].startswith('/actual_inputs/')]
+        self.assertEqual(len(physical), 69)
+        regions = {r['pointer']: r for r in indexed if r['kind'] == 'rectangle'}
+        for click in physical:
+            control = regions[click['control_pointer']]
+            self.assertEqual(control['viewport_sha256'], click['viewport_sha256'])
+            self.assertTrue(contains(control['bounds'], click['point']))
+        samples = [r for r in indexed if r['pointer'].startswith('/same_year_interlude_native/')]
+        for checkpoint, receipt in measured['native_sha256_by_checkpoint'].items():
+            points = [r for r in samples if r['checkpoint'] == checkpoint]
+            self.assertEqual(len(points), 88)
+            self.assertEqual({r['source_receipt_sha256'] for r in points}, {receipt})
+            self.assertTrue(any(r['point'] == [67, 57] and r['actor']['kind'] == 'base' for r in points))
