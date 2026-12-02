@@ -83,3 +83,31 @@ class ClassicRivalColonySensorReplayStopTests(unittest.TestCase):
         self.assertEqual(first['observed_elements'],last['observed_elements'])
         self.assertEqual(self.actions[first['checkpoint']]['bounds'],[182,459,840,479])
         self.assertEqual(sum(r[1] for r in pending['native_faction_city_and_actor_counts'])+pending['native_neutral_actor_count'],177)
+
+    def test_both_epochs_index_sensor_terrain_and_actual_input_controls(self):
+        self.assertNotEqual(self.record['epoch'], self.first['epoch'])
+        cases = (self.case, 'classic-rival-colony-cadence-stop-turn-426')
+        indexed = [r for r in campaign_locations(ROOT, ('point', 'rectangle')) if r['case'] in cases]
+        for case in cases:
+            with self.subTest(case=case):
+                rows = [r for r in indexed if r['case'] == case]
+                viewport = [r for r in rows if r['space'] == VIEWPORT_SPACE]
+                rectangles = {r['pointer']: r for r in viewport if r['kind'] == 'rectangle'}
+                points = [r for r in viewport if r['kind'] == 'point']
+                order, = (r for r in points if r['label'] == 'CONSTRUCT SENSOR ARRAY (4 TURNS)')
+                self.assertEqual(order['point'], [315, 131])
+                self.assertEqual(rectangles[order['control_pointer']]['bounds'], [140, 121, 491, 141])
+                toggle = [r for r in points if r['label'] in ('MENU', 'CLOSE MENU') and '-third-rover-' in r['checkpoint']]
+                self.assertEqual([r['point'] for r in toggle], [[60, 539]] * 2)
+                self.assertEqual([rectangles[r['control_pointer']]['bounds'] for r in toggle], [[11, 531, 117, 545]] * 2)
+                terrain = [r for r in rows if r['label'] == 'Original Sensor Array target']
+                self.assertEqual(len(terrain), 20)
+                self.assertTrue(all(r['point'] == [66, 56] and not r['terrain_state']['sensor'] for r in terrain))
+                final = [r for r in rows if r['pointer'].startswith('/sensor_native_follow_through/')
+                         and r.get('order_code') == 13]
+                self.assertEqual(len(final), 9)
+                self.assertEqual([r['movement_spent'] for r in final], [6] + [0] * 8)
+                self.assertTrue(all(r['point'] == [66, 56] and r['native_design_id'] == 68 for r in final))
+                pending, = (r for r in points if r['checkpoint'] == 'my2528-advance')
+                self.assertEqual(pending['point'], [511, 469])
+                self.assertEqual(rectangles[pending['control_pointer']]['bounds'], [182, 459, 840, 479])

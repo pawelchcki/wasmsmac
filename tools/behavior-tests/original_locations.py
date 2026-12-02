@@ -1491,6 +1491,10 @@ def classic_colony_campaign_pointers(document, metadata, viewport, kinds=('point
                         left, top, right, bottom = box['bounds']
                         if left <= point[0] < right and top <= point[1] < bottom:
                             candidates.append(box['pointer'])
+            if not candidates and action['label'] in ('MENU', 'CLOSE MENU') and (toggle := elements.get('menu_toggle')):
+                left, top, right, bottom = toggle['bounds']
+                if toggle['label'] == 'MENU' and left <= point[0] < right and top <= point[1] < bottom:
+                    candidates.append(json_pointer((*path, 'menu_toggle', 'bounds')))
             if not candidates and action['label'].endswith(' CITIZEN JOB'):
                 for j, portrait in enumerate(elements['citizen_portraits']):
                     left, top, right, bottom = portrait['bounds']
@@ -1510,12 +1514,15 @@ def classic_colony_campaign_pointers(document, metadata, viewport, kinds=('point
                 entry['input_kind'] = action['input_kind']
             if 'mouse_button' in action:
                 entry['mouse_button'] = action['mouse_button']
+            if 'pointer_button' in action:
+                entry['mouse_button'] = action['pointer_button']
             if stored := saves.get(checkpoint):
                 entry.update(original_save_sha256=stored['sha256'], original_save_completed_turns=stored['turns'])
             if checkpoint in ('reload-title', 'reload-selector', 'reload-confirm-year') and (
                     handoff := document.get('source_load_handoff')):
                 entry.update(original_source_save_sha256=handoff['source_save_sha256'],
-                             original_load_preamble_sha256=handoff['load_preamble_sha256'])
+                             original_load_preamble_sha256=(handoff.get('load_preamble_sha256')
+                                                           or handoff['original_load_preamble_sha256']))
             yield entry
 
 
@@ -1602,6 +1609,36 @@ def classic_city_readback_native_locations(document, frames, metadata):
             yield city_location((*path, 'cities_here', j), checkpoint, city, receipt)
         for j, unit in enumerate(site['local_city_home_actors']):
             yield unit_location((*path, 'local_city_home_actors', j), checkpoint, unit, receipt)
+
+
+def classic_sensor_order_locations(document, geometry, metadata):
+    series = ((('field_sensor_order', 'native_samples'), document['field_sensor_order']['native_samples']),
+              (('sensor_native_follow_through',), document['sensor_native_follow_through']))
+    for path, samples in series:
+        for i, sample in enumerate(samples):
+            checkpoint = sample['checkpoint']
+            frame = geometry[checkpoint]
+            receipt = sample.get('native_world_sha256', sample.get('world_sha256'))
+            if receipt != frame['native_world_sha256']:
+                raise ValueError(f'Original Sensor sample and checkpoint world differ at {checkpoint}')
+            native = dict(metadata, checkpoint=checkpoint, kind='point', space=MAP_TILE,
+                          viewport_sha256=frame['frame_sha256'], native_world_sha256=receipt)
+            target = sample['target_tile']
+            yield dict(native, label='Original Sensor Array target', point=target['tile'],
+                       source_receipt_sha256=sample.get('tile_sample_sha256') or frame['tile_observation_receipt_sha256'],
+                       native_tile_sha256=target['raw_tile_sha256'],
+                       pointer=json_pointer((*path, i, 'target_tile', 'tile')),
+                       terrain_state={k: target[k] for k in ('items', 'sensor')})
+            if 'third_rover' in sample:
+                unit, unit_path = sample['third_rover'], (*path, i, 'third_rover', 'tile')
+            else:
+                unit, = sample['actor_at_site']
+                unit_path = (*path, i, 'actor_at_site', 0, 'tile')
+            yield dict(native, label=unit['prototype_name'], point=unit['tile'],
+                       source_receipt_sha256=receipt, pointer=json_pointer(unit_path),
+                       native_design_id=unit['prototype'], home_base_id=unit['home'], order_code=unit['order'],
+                       movement_spent=unit['spent'],
+                       actor={'kind': 'unit', 'owner_slot': unit['owner'], 'native_slot': unit['runtime_id']})
 
 
 def campaign_native_locations(turn, path, checkpoint, metadata):
@@ -1715,6 +1752,9 @@ def campaign_locations(directory, kinds=('rectangle',)):
                                    label=unit['prototype_name'], point=unit['tile'], native_design_id=unit['prototype'],
                                    home_base_id=unit['home'], order_code=unit['order'], first_observed_at_birth=born_here,
                                    actor={'kind': 'unit', 'owner_slot': unit['owner'], 'native_slot': unit['runtime_id']})
+        if 'point' in kinds and classic_colony and 'field_sensor_order' in data:
+            geometry = {row['checkpoint']: row for row in data['human_measured_geometry']}
+            yield from classic_sensor_order_locations(data, geometry, metadata)
         if 'point' in kinds and classic_colony and (boundaries := data.get('same_year_native_boundaries')):
             frames = {row['checkpoint']: row['frame_sha256'] for row in data['human_measured_geometry']}
             for i, world in enumerate(boundaries):
