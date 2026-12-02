@@ -54,6 +54,7 @@ RECOVERED_HERCULES_MARKET_SOURCE = RECOVERED_SENTIENT_ECONOMETRICS_SOURCE.with_n
 RECOVERED_MARKET_DEADLINES_SOURCE = RECOVERED_HERCULES_MARKET_SOURCE.with_name('citizen-gaian-my3581.json')
 RECOVERED_CENTAURI_EMPATHY_SOURCE = RECOVERED_MARKET_DEADLINES_SOURCE.with_name('citizen-gaian-my3591.json')
 RECOVERED_CAPITAL_HAZE_SOURCE = RECOVERED_CENTAURI_EMPATHY_SOURCE.with_name('citizen-gaian-my3601.json')
+RECOVERED_CROPS_SOURCE = RECOVERED_CAPITAL_HAZE_SOURCE.with_name('citizen-gaian-my3611.json')
 SOLAR_FLARE_SOURCE = Path('state_trace/solar-flare-campaign-observations/citizen-gaian-my2666.json')
 ASTEROID_SOURCE = Path('state_trace/asteroid-campaign-observations/citizen-gaian-my2682.json')
 COMMAND_NEXUS_SOURCE = Path('state_trace/command-nexus-campaign-observations/citizen-gaian-command-nexus.json')
@@ -2294,6 +2295,49 @@ def capital_haze_city_locations(document, metadata):
                        actor={'kind': 'base', 'owner_slot': 1, 'native_slot': city['slot']})
 
 
+def crops_and_satellite_native_locations(document, metadata):
+    audit = document['audit']
+    for i, episode in enumerate(audit['episodes']):
+        event = episode['measurement']
+        path = ('audit', 'episodes', i, 'measurement')
+        if episode['source_id'].endswith('capital-bumper-crops-notice.measured-control'):
+            for j, city in enumerate(event['twice_exact_pending_original_native']['cities']):
+                yield dict(metadata, checkpoint=episode['source_id'], kind='point', space=MAP_TILE,
+                           label=city['name'], point=city['tile'], native_turn=event['native_turn'],
+                           viewport_sha256=event['original_frame']['sha256'], source_receipt_sha256=episode['source']['sha256'],
+                           pointer=pointer((*path, 'twice_exact_pending_original_native', 'cities', j, 'tile')),
+                           original_action_index=episode['acknowledgment']['index'],
+                           native_city_effect_byte=city['raw_290_to_299'][2], original_city_row_sha256=city['row_sha256'],
+                           stored_intakes=city['stored_intakes'],
+                           actor={'kind': 'base', 'owner_slot': 1, 'native_slot': city['slot']})
+        if episode['source_id'].endswith('capital-haze-expiry-and-bumper-crops'):
+            stages = {stage['year']: stage for stage in document['route']}
+            for j, sample in enumerate(event['original_settlements']):
+                if (stage := stages.get(sample['year'])) is None:
+                    continue
+                if sample['world']['sha256'] != stage['source']['checkpoint_sha256']:
+                    raise ValueError('Original city effect location differs from its strict settlement')
+                for k, city in enumerate(sample['cities']):
+                    yield dict(metadata, checkpoint=stage['id'], kind='point', space=MAP_TILE,
+                               label=city['name'], point=city['tile'], native_turn=sample['native_turn'],
+                               viewport_sha256=stage['source']['frame_sha256'],
+                               source_receipt_sha256=sample['native_city_receipt']['sha256'],
+                               pointer=pointer((*path, 'original_settlements', j, 'cities', k, 'tile')),
+                               native_city_effect_byte=city['raw_city_byte_292'], original_city_row_sha256=city['raw_row_sha256'],
+                               stored_intakes=city['stored_intakes'],
+                               actor={'kind': 'base', 'owner_slot': 1, 'native_slot': city['slot']})
+        if event.get('project_id') == 74:
+            queue, = event['project_city_queues']
+            if queue['base_slot'] != event['project_location_slot']:
+                raise ValueError('Original Empath Guild report location differs from the native registry')
+            yield dict(metadata, checkpoint=episode['source_id'], kind='point', space=MAP_TILE,
+                       label=event['native_name'], point=queue['tile'], native_turn=event['native_turn'],
+                       viewport_sha256=event['frame_sha256'], source_receipt_sha256=episode['source']['sha256'],
+                       pointer=pointer((*path, 'project_city_queues', 0, 'tile')), installed_project=event['project_id'],
+                       production_project=queue['project'], production_minerals=queue['minerals'],
+                       actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
+
+
 def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source=RECOVERED_SAVE_SOURCE):
     geometry_source = source.with_name(f'{source.stem}-geometry.json')
     path = directory / source
@@ -2323,6 +2367,8 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
         yield from sampled_gravship_threshold_locations(document, common)
     if 'point' in kinds and source == RECOVERED_CAPITAL_HAZE_SOURCE:
         yield from capital_haze_city_locations(document, common)
+    if 'point' in kinds and source == RECOVERED_CROPS_SOURCE:
+        yield from crops_and_satellite_native_locations(document, common)
     if source == RECOVERED_OAK_GRAVSHIP_SOURCE:
         provenance = dict(common, source=geometry_source.as_posix(), case=f'{source.stem}-oak-gravship')
         yield from oak_gravship_locations(document, geometry['same_year_oak_gravship'],
@@ -2592,19 +2638,22 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
                                    measured.get('notice_frame', {}).get('sha256'),
                                    measured.get('original_notice_frame', {}).get('sha256'),
                                    measured.get('original_frame_sha256')}
+                if isinstance(original_frame := measured.get('original_frame'), dict):
+                    matching_frames.add(original_frame['sha256'])
                 for key in ('sources', 'source_frames', 'original_sources'):
                     matching_frames.update(row['sha256'] for row in measured.get(key, ()) if row['name'].endswith('.png'))
                 matching_points = tuple(measured.get(key) for key in ('next_actual_ok_point', 'original_ack',
                                                                        'next_measured_original_input', 'next_original_point',
                                                                        'next_measured_point', 'next_measured_input',
-                                                                       'next_actual_original_input'))
+                                                                       'measured_next_point', 'next_actual_original_input'))
                 if named not in matching_frames or named == frame or actions[index]['point'] not in matching_points:
                     raise ValueError('Matched episode color regions differ from their original receipt')
                 meta['measurement_reference_viewport_sha256'] = named
             elif (index, frame) != (event['input']['index'], event['input']['before_frame']['sha256']):
                 raise ValueError('Measured episode lacks the same original input frame')
             for j, element in enumerate(stage['paint']):
-                fields = {k: element[k] for k in ('role', 'measurement', 'selected', 'native_id') if k in element}
+                fields = {k: element[k] for k in ('role', 'measurement', 'selected', 'native_id',
+                                                   'owner_slot', 'value', 'column') if k in element}
                 record = rectangle(meta, ('original_episode_phases', i, 'paint', j, 'bounds'),
                                    element['label'], element['bounds'], viewport_size=viewport, **fields)
                 if named:
@@ -2698,6 +2747,26 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
                     'following': dict(source=source.as_posix(), pointer=pointer((*paths, 'followed_ordinary')),
                                       source_receipt_sha256=sample['followed_ordinary']['source']['sha256']),
                 })
+        if chain := audit.get('market_notice_chain'):
+            settlements = {r['stage']: i for i, r in enumerate(audit['settled_market'])}
+            notices = {r['id']: i for i, r in enumerate(audit['ui_measurements'])}
+            for readback in chain:
+                action = readback['acknowledgment']
+                i = notices[readback['notice']]
+                pending = audit['ui_measurements'][i]
+                if pending['source'] != readback['notice_source'] or action['index'] in market_readbacks:
+                    raise ValueError('Original Market chain differs from its measured notice')
+                native = pending['measurement']['native_market_before_ack']['source_captured_world']
+                readbacks = {'pending': dict(source=source.as_posix(), source_receipt_sha256=native['sha256'],
+                                             pointer=pointer(('audit', 'ui_measurements', i, 'measurement', 'native_market_before_ack')))}
+                for phase in ('prior', 'following'):
+                    j = settlements[readback[f'{phase}_stage']]
+                    receipt = audit['settled_market'][j]['source']
+                    if receipt != readback[f'{phase}_source']:
+                        raise ValueError('Original Market chain differs from its strict settlement')
+                    readbacks[phase] = dict(source=source.as_posix(), source_receipt_sha256=receipt['sha256'],
+                                            pointer=pointer(('audit', 'settled_market', j)))
+                market_readbacks[action['index']] = (action, readbacks)
         for i, action in enumerate(document['original_inputs']):
             index = action['index']
             if 'point' not in action or index in linked_nessus_actions:
