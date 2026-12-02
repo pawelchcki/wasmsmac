@@ -43,6 +43,7 @@ RECOVERED_OAK_STOCK_SOURCE = RECOVERED_BOOM_EXPIRY_SOURCE.with_name('citizen-gai
 RECOVERED_DIGITAL_SENTIENCE_SOURCE = RECOVERED_OAK_STOCK_SOURCE.with_name('citizen-gaian-my3471.json')
 RECOVERED_CYBERNETIC_SOURCE = RECOVERED_DIGITAL_SENTIENCE_SOURCE.with_name('citizen-gaian-my3481.json')
 RECOVERED_HERCULES_RECESSION_SOURCE = RECOVERED_CYBERNETIC_SOURCE.with_name('citizen-gaian-my3491.json')
+RECOVERED_NESSUS_ASTEROID_SOURCE = RECOVERED_HERCULES_RECESSION_SOURCE.with_name('citizen-gaian-my3501.json')
 SOLAR_FLARE_SOURCE = Path('state_trace/solar-flare-campaign-observations/citizen-gaian-my2666.json')
 ASTEROID_SOURCE = Path('state_trace/asteroid-campaign-observations/citizen-gaian-my2682.json')
 COMMAND_NEXUS_SOURCE = Path('state_trace/command-nexus-campaign-observations/citizen-gaian-command-nexus.json')
@@ -1954,6 +1955,7 @@ def oak_production_location(metadata, path, checkpoint, city, frame, receipt, na
 
 def same_year_view_locations(geometry, source_key, actions, metadata, kinds, viewport):
     original_actions = {row['index']: row for row in actions}
+    root = (source_key,) if isinstance(source_key, str) else source_key
     for i, stage in enumerate(geometry['original_views']):
         ordinal, point = stage['action_index'], stage['input_point']
         if point != original_actions[ordinal]['point']:
@@ -1961,10 +1963,10 @@ def same_year_view_locations(geometry, source_key, actions, metadata, kinds, vie
         meta = dict(metadata, checkpoint=stage['id'], original_action_index=ordinal,
                     source_receipt_sha256=stage['source_receipt_sha256'])
         for j, element in enumerate(stage['paint']):
-            path = (source_key, 'original_views', i, 'paint', j, 'bounds')
+            path = (*root, 'original_views', i, 'paint', j, 'bounds')
             named = stage['measured_frame_sha256']
             if 'rectangle' in kinds:
-                fields = {'role': element['role']}
+                fields = {k: element[k] for k in ('role', 'value', 'owner_slot') if k in element}
                 if 'selected' in element:
                     fields['element_state'] = {'selected': element['selected']}
                 yield rectangle(dict(meta, viewport_sha256=named), path, element['label'], element['bounds'],
@@ -1975,7 +1977,7 @@ def same_year_view_locations(geometry, source_key, actions, metadata, kinds, vie
                 if not (x0 <= x < x1 and y0 <= y < y1):
                     raise ValueError('Original same-year input falls outside its observed control')
                 actual = stage['actual_frame_sha256']
-                yield dict(meta, pointer=pointer((source_key, 'original_views', i, 'input_point')),
+                yield dict(meta, pointer=pointer((*root, 'original_views', i, 'input_point')),
                            kind='point', space=VIEWPORT_SPACE, label=element['label'], point=point,
                            viewport_size=viewport, viewport_sha256=actual, control_pointer=pointer(path),
                            control_viewport_sha256=named, control_measurement_frame_sha256=actual,
@@ -2037,6 +2039,58 @@ def interlude_and_fungus_locations(audit, metadata, kinds, viewport):
                    removed_item_mask=old & ~new, added_item_mask=new & ~old)
 
 
+def pre_graviton_locations(document, geometry, metadata, kinds, viewport):
+    audit = document['audit']
+    episode = next(e for e in audit['episodes'] if e['source']['sha256'] == geometry['receipt_sha256'])
+    if geometry['terminal'] != episode['measurement']['terminal_original_world_sha256']:
+        raise ValueError('Measured Workshop baseline differs from its original return receipt')
+    key = 'before_graviton_workshop'
+    yield from same_year_view_locations(geometry, key, audit['same_year_pre_graviton_actions'], metadata, kinds, viewport)
+    if 'rectangle' in kinds:
+        chassis = geometry['chassis_view']
+        context = dict(metadata, checkpoint='pre-graviton-chassis-picker', viewport_sha256=chassis['frame'],
+                       source_receipt_sha256=chassis['source'])
+        for i, element in enumerate(chassis['paint']):
+            yield rectangle(context, (key, 'chassis_view', 'paint', i, 'bounds'), element['label'], element['bounds'],
+                            viewport_size=viewport, role=element['role'])
+
+
+def nessus_report_locations(document, geometry, metadata, kinds, viewport, linked_actions):
+    audit = document['audit']
+    episodes = {e['source']['sha256']: e['measurement'] for e in audit['episodes']}
+    actions = {a['index']: a for a in document['original_inputs']}
+    for i, report in enumerate(geometry['original_nessus_reports']):
+        witness = episodes[report['receipt_sha256']]
+        if report['terminal'] != witness['terminal_original_world_sha256']:
+            raise ValueError('Measured Satellite Summary differs from its original returned map')
+        scope = dict(metadata, case=f"{metadata['case']}-nessus-{report['id']}")
+        values = witness.get('original_actual_report_actions') or witness['actual_report_actions']
+        for view in report['original_views']:
+            number = view['action_index']
+            if view['actual_frame_sha256'] != actions[number]['actual_frame']['sha256']:
+                raise ValueError('Measured Satellite Summary differs from its original action frame')
+            linked_actions.add(number)
+        yield from same_year_view_locations(report, ('original_nessus_reports', i), values, scope, kinds, viewport)
+    first = geometry['original_first_nessus_relaunch']
+    witness = episodes[first['receipt_sha256']]['original_relaunch_notices'][0]
+    view, = first['original_views']
+    number = view['action_index']
+    queue = first['pending_queue']
+    if (view['source_receipt_sha256'] != witness['source']['sha256'] or first['city'] != witness['city']
+            or view['actual_frame_sha256'] != actions[number]['actual_frame']['sha256']
+            or queue != witness['observed_queues'][1]):
+        raise ValueError('Measured first Nessus relaunch differs from its original notice or native queue')
+    linked_actions.add(number)
+    key = 'original_first_nessus_relaunch'
+    yield from same_year_view_locations(first, key, [witness['original_action']], metadata, kinds, viewport)
+    if 'point' in kinds:
+        yield dict(metadata, checkpoint=view['id'], kind='point', space=MAP_TILE, label=first['city'], point=queue['tile'],
+                   pointer=pointer((key, 'pending_queue', 'tile')), source_receipt_sha256=witness['world']['sha256'],
+                   viewport_sha256=view['actual_frame_sha256'], production_project=queue['project'],
+                   production_minerals=queue['minerals'], actor={'kind': 'base', 'owner_slot': queue['owner'],
+                                                               'native_slot': queue['base_slot']})
+
+
 def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source=RECOVERED_SAVE_SOURCE):
     geometry_source = source.with_name(f'{source.stem}-geometry.json')
     path = directory / source
@@ -2054,6 +2108,12 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
     common = dict(source=source.as_posix(), edition='alien-crossfire', executable_sha256=EXECUTABLE,
                   case=source.stem, observation_mode=document['mode'], original_epoch='recovery')
     audit = document['audit']
+    linked_nessus_actions = set()
+    if source == RECOVERED_NESSUS_ASTEROID_SOURCE:
+        provenance = dict(common, source=geometry_source.as_posix())
+        yield from pre_graviton_locations(document, geometry['before_graviton_workshop'],
+                                         dict(provenance, case=f'{source.stem}-pre-graviton-workshop'), kinds, viewport)
+        yield from nessus_report_locations(document, geometry, provenance, kinds, viewport, linked_nessus_actions)
     if node := geometry.get('same_year_node'):
         provenance = dict(common, source=geometry_source.as_posix(), case=f'{source.stem}-same-year-node')
         yield from same_year_network_node_locations(document, node, provenance, kinds, viewport)
@@ -2241,7 +2301,7 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
                                production_minerals=queue['minerals'], installed_project=measured['project_id'],
                                actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
             info = episode.get('input')
-            if info is None:
+            if info is None or info['index'] in linked_nessus_actions:
                 continue
             actual = actions[info['index']]
             point = actual['point']
@@ -2306,12 +2366,13 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
                                    measured.get('measured_paint', {}).get('sha256'),
                                    measured.get('source_original_frame', {}).get('sha256'),
                                    measured.get('notice_frame', {}).get('sha256'),
+                                   measured.get('original_notice_frame', {}).get('sha256'),
                                    measured.get('original_frame_sha256')}
                 for key in ('sources', 'source_frames', 'original_sources'):
                     matching_frames.update(row['sha256'] for row in measured.get(key, ()) if row['name'].endswith('.png'))
                 matching_points = tuple(measured.get(key) for key in ('next_actual_ok_point', 'original_ack',
                                                                        'next_measured_original_input', 'next_original_point',
-                                                                       'next_measured_point'))
+                                                                       'next_measured_point', 'next_actual_original_input'))
                 if named not in matching_frames or named == frame or actions[index]['point'] not in matching_points:
                     raise ValueError('Matched episode color regions differ from their original receipt')
                 meta['measurement_reference_viewport_sha256'] = named
@@ -2394,9 +2455,9 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
                 yield record
     if 'point' in kinds:
         for i, action in enumerate(document['original_inputs']):
-            if 'point' not in action:
-                continue
             index = action['index']
+            if 'point' not in action or index in linked_nessus_actions:
+                continue
             meta = dict(common, checkpoint=f'recovery:input-{index}', original_action_index=index,
                         native_year=action.get('native_year', action.get('year')),
                         source_receipt_sha256=audit['journal_source']['sha256'])
