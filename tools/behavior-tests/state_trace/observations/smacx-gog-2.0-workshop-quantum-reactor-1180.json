@@ -1,0 +1,6219 @@
+{
+  "captured_at": "2026-12-02T02:34:37.236925+00:00",
+  "observations": [
+    {
+      "case_sha256": "9d7fea0123f77cfaa717eceac0ec7c32f66868ebf6ad7d7b5a26cff7b1330abd",
+      "id": "workshop-quantum-reactor-1180",
+      "output": {
+        "isolation": {
+          "native_wine_source_sha256": "0b10e6e6329de0dab136580a5ea996ef73bf72976d4fcd4241665b1020eb8989",
+          "older_original_trees_hidden": true,
+          "source_read_only": true
+        },
+        "load": {
+          "filename": "TRACE1180.SAV",
+          "selector": {
+            "focus_input": {
+              "click_viewport_point": [
+                425,
+                216
+              ],
+              "control": "file-row"
+            },
+            "input": {
+              "click_viewport_point": [
+                438,
+                512
+              ],
+              "control": "ok"
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    331,
+                    154,
+                    693,
+                    555
+                  ],
+                  "id": "selector",
+                  "label": "Load",
+                  "measurement": "painted-composite-difference",
+                  "parent": null,
+                  "role": "dialog"
+                },
+                {
+                  "bounds": [
+                    495,
+                    164,
+                    528,
+                    175
+                  ],
+                  "id": "selector-title",
+                  "label": "LOAD",
+                  "measurement": "glyph-pixels",
+                  "parent": "selector",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    359,
+                    208,
+                    664,
+                    224
+                  ],
+                  "id": "file-row",
+                  "label": "TRACE1180.SAV",
+                  "measurement": "painted-highlight",
+                  "parent": "selector",
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    384,
+                    212,
+                    477,
+                    221
+                  ],
+                  "id": "filename",
+                  "label": "TRACE1180.SAV",
+                  "measurement": "glyph-pixels",
+                  "parent": "file-row",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    366,
+                    482,
+                    459,
+                    491
+                  ],
+                  "id": "input-field-text",
+                  "label": "TRACE1180.SAV",
+                  "measurement": "glyph-pixels",
+                  "parent": "selector",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    364,
+                    502,
+                    510,
+                    522
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    427,
+                    508,
+                    446,
+                    518
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    513,
+                    502,
+                    660,
+                    522
+                  ],
+                  "id": "cancel",
+                  "label": "CANCEL",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    558,
+                    508,
+                    613,
+                    518
+                  ],
+                  "id": "cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cancel",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "viewport_size": [
+              1024,
+              768
+            ]
+          },
+          "summary": {
+            "input": {
+              "click_viewport_point": [
+                357,
+                469
+              ],
+              "control": "ok"
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    172,
+                    255,
+                    851,
+                    555
+                  ],
+                  "id": "dialog",
+                  "label": "DIFFICULTY LEVEL: CITIZEN",
+                  "measurement": "painted-composite-difference",
+                  "parent": null,
+                  "role": "dialog"
+                },
+                {
+                  "bounds": [
+                    195,
+                    255,
+                    828,
+                    531
+                  ],
+                  "id": "visible-outline",
+                  "label": "Visible outline",
+                  "measurement": "contiguous-visible-frame",
+                  "parent": "dialog",
+                  "role": "frame"
+                },
+                {
+                  "bounds": [
+                    199,
+                    259,
+                    824,
+                    283
+                  ],
+                  "id": "title-panel",
+                  "label": "Title panel",
+                  "measurement": "painted-frame",
+                  "parent": "visible-outline",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    414,
+                    266,
+                    602,
+                    276
+                  ],
+                  "id": "caption",
+                  "label": "DIFFICULTY LEVEL: CITIZEN",
+                  "measurement": "glyph-pixels",
+                  "parent": "title-panel",
+                  "role": "caption"
+                },
+                {
+                  "bounds": [
+                    200,
+                    287,
+                    331,
+                    444
+                  ],
+                  "id": "portrait",
+                  "label": "Leader portrait",
+                  "measurement": "painted-frame",
+                  "parent": "visible-outline",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    336,
+                    287,
+                    824,
+                    336
+                  ],
+                  "id": "summary-info",
+                  "label": "Loaded game details",
+                  "measurement": "painted-frame",
+                  "parent": "visible-outline",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    489,
+                    293,
+                    672,
+                    308
+                  ],
+                  "id": "leader-and-faction",
+                  "label": "LADY DEIRDRE OF THE GAIANS",
+                  "measurement": "glyph-pixels",
+                  "parent": "summary-info",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    517,
+                    313,
+                    640,
+                    325
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 3281",
+                  "measurement": "glyph-pixels",
+                  "parent": "summary-info",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    206,
+                    459,
+                    508,
+                    479
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    347,
+                    463,
+                    366,
+                    475
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    514,
+                    459,
+                    816,
+                    479
+                  ],
+                  "id": "cancel",
+                  "label": "CANCEL",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    637,
+                    463,
+                    694,
+                    475
+                  ],
+                  "id": "cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cancel",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "viewport_size": [
+              1024,
+              768
+            ]
+          }
+        },
+        "registered_recipes_final": [
+          {
+            "abilities": 0,
+            "armor": 0,
+            "capacity": 0,
+            "chassis": 2,
+            "cost": 3,
+            "flags": 5,
+            "name": "Recon Tank",
+            "obsolete": 2,
+            "prototyped": true,
+            "reactor": 2,
+            "slot": 71,
+            "weapon": 1
+          },
+          {
+            "abilities": 262144,
+            "armor": 0,
+            "capacity": 0,
+            "chassis": 0,
+            "cost": 1,
+            "flags": 5,
+            "name": "Trance Scout Infantry",
+            "obsolete": 0,
+            "prototyped": true,
+            "reactor": 1,
+            "slot": 72,
+            "weapon": 0
+          },
+          {
+            "abilities": 0,
+            "armor": 0,
+            "capacity": 0,
+            "chassis": 2,
+            "cost": 5,
+            "flags": 69,
+            "name": "Recon Hovertank",
+            "obsolete": 0,
+            "prototyped": true,
+            "reactor": 3,
+            "slot": 73,
+            "weapon": 1
+          }
+        ],
+        "registered_recipes_initial": [
+          {
+            "abilities": 0,
+            "armor": 0,
+            "capacity": 0,
+            "chassis": 2,
+            "cost": 3,
+            "flags": 5,
+            "name": "Recon Tank",
+            "obsolete": 2,
+            "prototyped": true,
+            "reactor": 2,
+            "slot": 71,
+            "weapon": 1
+          },
+          {
+            "abilities": 262144,
+            "armor": 0,
+            "capacity": 0,
+            "chassis": 0,
+            "cost": 1,
+            "flags": 5,
+            "name": "Trance Scout Infantry",
+            "obsolete": 0,
+            "prototyped": true,
+            "reactor": 1,
+            "slot": 72,
+            "weapon": 0
+          },
+          {
+            "abilities": 0,
+            "armor": 0,
+            "capacity": 0,
+            "chassis": 2,
+            "cost": 5,
+            "flags": 197,
+            "name": "Recon Hovertank",
+            "obsolete": 0,
+            "prototyped": true,
+            "reactor": 3,
+            "slot": 73,
+            "weapon": 1
+          }
+        ],
+        "trace": [
+          {
+            "all_faction_energy": {
+              "player:1": 0,
+              "player:2": 400938,
+              "player:3": 24,
+              "player:4": 110,
+              "player:5": 14,
+              "player:6": 17,
+              "player:7": 17
+            },
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                0,
+                38
+              ],
+              "top_left_tile_xy": [
+                29,
+                25
+              ],
+              "zoom_factor": 0
+            },
+            "city_projection": {
+              "capital": {
+                "tile_viewport_point": [
+                  528,
+                  312
+                ],
+                "tile_xy": [
+                  0,
+                  38
+                ]
+              },
+              "oak": {
+                "tile_viewport_point": [
+                  720,
+                  312
+                ],
+                "tile_xy": [
+                  4,
+                  38
+                ]
+              }
+            },
+            "city_queues": [
+              {
+                "base_slot": 35,
+                "minerals": 0,
+                "owner": 1,
+                "project": -69,
+                "tile": [
+                  0,
+                  38
+                ],
+                "waiting": []
+              },
+              {
+                "base_slot": 36,
+                "minerals": 5,
+                "owner": 1,
+                "project": 72,
+                "tile": [
+                  4,
+                  38
+                ],
+                "waiting": []
+              }
+            ],
+            "draft": null,
+            "faction_vehicle_counts": {
+              "player:1": 13,
+              "player:2": 2035,
+              "player:3": 0,
+              "player:4": 0,
+              "player:5": 0,
+              "player:6": 0,
+              "player:7": 0
+            },
+            "guarded_world_sha256": "543aedad5d3af2273fadc983d20d273787d36157e1249596bfd39dcbd5de5e76",
+            "id": "loaded-map",
+            "input": {
+              "control": "design-workshop",
+              "key": "u"
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 3281",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    783,
+                    572,
+                    1016,
+                    595
+                  ],
+                  "id": "turn-complete",
+                  "label": "Turn Complete",
+                  "measurement": "painted-outline",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": "turn-complete",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    483,
+                    331,
+                    573,
+                    340
+                  ],
+                  "id": "capital-label",
+                  "label": "Children of Earth",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    674,
+                    331,
+                    769,
+                    342
+                  ],
+                  "id": "oak-label",
+                  "label": "Resplendent Oak",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal": 0,
+            "native_recipe_slots": [
+              71,
+              72,
+              73
+            ],
+            "native_turn": 1181,
+            "native_world_sha256": "543aedad5d3af2273fadc983d20d273787d36157e1249596bfd39dcbd5de5e76",
+            "quantum_power_owned": {
+              "player:1": true,
+              "player:2": true,
+              "player:3": false,
+              "player:4": false,
+              "player:5": false,
+              "player:6": false,
+              "player:7": false
+            },
+            "recon_raw_flags": 197,
+            "viewport_size": [
+              1024,
+              768
+            ]
+          },
+          {
+            "all_faction_energy": {
+              "player:1": 0,
+              "player:2": 400938,
+              "player:3": 24,
+              "player:4": 110,
+              "player:5": 14,
+              "player:6": 17,
+              "player:7": 17
+            },
+            "city_queues": [
+              {
+                "base_slot": 35,
+                "minerals": 0,
+                "owner": 1,
+                "project": -69,
+                "tile": [
+                  0,
+                  38
+                ],
+                "waiting": []
+              },
+              {
+                "base_slot": 36,
+                "minerals": 5,
+                "owner": 1,
+                "project": 72,
+                "tile": [
+                  4,
+                  38
+                ],
+                "waiting": []
+              }
+            ],
+            "draft": {
+              "ability_flags": 0,
+              "armor_id": 1,
+              "chassis_id": 1,
+              "custom_name": "",
+              "reactor_id": 3,
+              "slot": 74,
+              "weapon_id": 8
+            },
+            "faction_vehicle_counts": {
+              "player:1": 13,
+              "player:2": 2035,
+              "player:3": 0,
+              "player:4": 0,
+              "player:5": 0,
+              "player:6": 0,
+              "player:7": 0
+            },
+            "guarded_world_sha256": "543aedad5d3af2273fadc983d20d273787d36157e1249596bfd39dcbd5de5e76",
+            "id": "workshop-default-draft",
+            "input": {
+              "click_viewport_point": [
+                206,
+                731
+              ],
+              "control": "roster-2",
+              "messages": [
+                512,
+                513,
+                514
+              ],
+              "window_title": "Sid Meier's Alpha Centauri"
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    216,
+                    168,
+                    839,
+                    555
+                  ],
+                  "id": "workshop",
+                  "label": "Design Workshop",
+                  "measurement": "native-rect",
+                  "parent": null,
+                  "role": "window"
+                },
+                {
+                  "bounds": [
+                    243,
+                    172,
+                    348,
+                    263
+                  ],
+                  "id": "chassis",
+                  "label": "CHASSIS",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    243,
+                    266,
+                    348,
+                    357
+                  ],
+                  "id": "weapon-slot",
+                  "label": "WEAPON SLOT",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    243,
+                    360,
+                    348,
+                    451
+                  ],
+                  "id": "armor",
+                  "label": "ARMOR",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    675,
+                    172,
+                    780,
+                    263
+                  ],
+                  "id": "reactor",
+                  "label": "REACTOR",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    675,
+                    266,
+                    780,
+                    357
+                  ],
+                  "id": "ability-1",
+                  "label": "ABILITY 1",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    675,
+                    360,
+                    780,
+                    451
+                  ],
+                  "id": "ability-2",
+                  "label": "ABILITY 2",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    675,
+                    489,
+                    780,
+                    509
+                  ],
+                  "id": "retire",
+                  "label": "RETIRE",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    703,
+                    494,
+                    751,
+                    504
+                  ],
+                  "id": "retire-label",
+                  "label": "RETIRE",
+                  "measurement": "glyph-pixels",
+                  "parent": "retire",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    243,
+                    489,
+                    348,
+                    509
+                  ],
+                  "id": "apply",
+                  "label": "APPLY",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    272,
+                    494,
+                    316,
+                    504
+                  ],
+                  "id": "apply-label",
+                  "label": "APPLY",
+                  "measurement": "glyph-pixels",
+                  "parent": "apply",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    243,
+                    515,
+                    348,
+                    535
+                  ],
+                  "id": "done",
+                  "label": "DONE",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    276,
+                    520,
+                    314,
+                    530
+                  ],
+                  "id": "done-label",
+                  "label": "DONE",
+                  "measurement": "glyph-pixels",
+                  "parent": "done",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    351,
+                    515,
+                    456,
+                    535
+                  ],
+                  "id": "rename",
+                  "label": "RENAME",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    374,
+                    520,
+                    432,
+                    530
+                  ],
+                  "id": "rename-label",
+                  "label": "RENAME",
+                  "measurement": "glyph-pixels",
+                  "parent": "rename",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    459,
+                    515,
+                    564,
+                    535
+                  ],
+                  "id": "obsolete",
+                  "label": "OBSOLETE",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    474,
+                    520,
+                    547,
+                    530
+                  ],
+                  "id": "obsolete-label",
+                  "label": "OBSOLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": "obsolete",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    567,
+                    515,
+                    672,
+                    535
+                  ],
+                  "id": "upgrade",
+                  "label": "UPGRADE",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    586,
+                    520,
+                    652,
+                    530
+                  ],
+                  "id": "upgrade-label",
+                  "label": "UPGRADE",
+                  "measurement": "glyph-pixels",
+                  "parent": "upgrade",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    675,
+                    515,
+                    780,
+                    535
+                  ],
+                  "id": "cancel",
+                  "label": "CANCEL",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    699,
+                    520,
+                    754,
+                    530
+                  ],
+                  "id": "cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cancel",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    280,
+                    251,
+                    311,
+                    258
+                  ],
+                  "id": "chassis-current-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "chassis",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    268,
+                    345,
+                    321,
+                    354
+                  ],
+                  "id": "weapon-slot-current-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "weapon-slot",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    279,
+                    439,
+                    312,
+                    446
+                  ],
+                  "id": "armor-current-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "armor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    714,
+                    324,
+                    742,
+                    331
+                  ],
+                  "id": "ability-1-current-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "ability-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    714,
+                    418,
+                    742,
+                    425
+                  ],
+                  "id": "ability-2-current-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "ability-2",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    422,
+                    592,
+                    602,
+                    604
+                  ],
+                  "id": "title",
+                  "label": "DESIGN WORKSHOP",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    366,
+                    653,
+                    659,
+                    670
+                  ],
+                  "id": "draft-status",
+                  "label": "DESIGNING NEW UNIT (SLOT #11)",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    441,
+                    209,
+                    580,
+                    221
+                  ],
+                  "id": "preview-name",
+                  "label": "SHARD SPEEDER",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    481,
+                    229,
+                    541,
+                    238
+                  ],
+                  "id": "preview-cost",
+                  "label": "COST: 40!",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    444,
+                    244,
+                    579,
+                    253
+                  ],
+                  "id": "preview-prototype",
+                  "label": "PROTOTYPE COST: 40!",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    698,
+                    178,
+                    751,
+                    187
+                  ],
+                  "id": "reactor-heading",
+                  "label": "REACTOR",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    709,
+                    248,
+                    745,
+                    255
+                  ],
+                  "id": "reactor-power",
+                  "label": "POWER 3",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    701,
+                    226,
+                    752,
+                    235
+                  ],
+                  "id": "reactor-name-1",
+                  "label": "QUANTUM",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    702,
+                    237,
+                    752,
+                    244
+                  ],
+                  "id": "reactor-name-2",
+                  "label": "CHAMBER",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    715,
+                    191,
+                    745,
+                    226
+                  ],
+                  "id": "reactor-illustration",
+                  "label": "QUANTUM CHAMBER",
+                  "measurement": "painted-illustration-pixels",
+                  "parent": "reactor",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    27,
+                    706,
+                    97,
+                    756
+                  ],
+                  "id": "roster-0",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    33,
+                    710,
+                    87,
+                    719
+                  ],
+                  "id": "roster-0-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    99,
+                    706,
+                    169,
+                    756
+                  ],
+                  "id": "roster-1",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    105,
+                    710,
+                    164,
+                    719
+                  ],
+                  "id": "roster-1-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    171,
+                    706,
+                    241,
+                    756
+                  ],
+                  "id": "roster-2",
+                  "label": "9. TRANCE",
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    176,
+                    710,
+                    222,
+                    717
+                  ],
+                  "id": "roster-2-label",
+                  "label": "9. TRANCE",
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-2",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    243,
+                    706,
+                    313,
+                    756
+                  ],
+                  "id": "roster-3",
+                  "label": "10. RECON",
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    249,
+                    710,
+                    296,
+                    717
+                  ],
+                  "id": "roster-3-label",
+                  "label": "10. RECON",
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-3",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    315,
+                    706,
+                    385,
+                    756
+                  ],
+                  "id": "roster-4",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    321,
+                    710,
+                    363,
+                    717
+                  ],
+                  "id": "roster-4-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-4",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    387,
+                    706,
+                    457,
+                    756
+                  ],
+                  "id": "roster-5",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    396,
+                    709,
+                    447,
+                    721
+                  ],
+                  "id": "roster-5-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-5",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    459,
+                    706,
+                    529,
+                    756
+                  ],
+                  "id": "roster-6",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    468,
+                    709,
+                    519,
+                    721
+                  ],
+                  "id": "roster-6-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-6",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    531,
+                    706,
+                    601,
+                    756
+                  ],
+                  "id": "roster-7",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    540,
+                    709,
+                    591,
+                    721
+                  ],
+                  "id": "roster-7-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-7",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    603,
+                    706,
+                    673,
+                    756
+                  ],
+                  "id": "roster-8",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    612,
+                    709,
+                    663,
+                    721
+                  ],
+                  "id": "roster-8-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-8",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    675,
+                    706,
+                    745,
+                    756
+                  ],
+                  "id": "roster-9",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    684,
+                    709,
+                    735,
+                    721
+                  ],
+                  "id": "roster-9-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-9",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal": 1,
+            "native_recipe_slots": [
+              71,
+              72,
+              73
+            ],
+            "native_turn": 1181,
+            "native_world_sha256": "543aedad5d3af2273fadc983d20d273787d36157e1249596bfd39dcbd5de5e76",
+            "preview": {
+              "cost_minerals": 40,
+              "name": "SHARD SPEEDER",
+              "power": 3,
+              "prototype_text": "PROTOTYPE COST: 40!",
+              "reactor": "QUANTUM CHAMBER",
+              "status": "DESIGNING NEW UNIT (SLOT #11)"
+            },
+            "quantum_power_owned": {
+              "player:1": true,
+              "player:2": true,
+              "player:3": false,
+              "player:4": false,
+              "player:5": false,
+              "player:6": false,
+              "player:7": false
+            },
+            "recon_raw_flags": 197,
+            "roster": [
+              {
+                "column": 0,
+                "id": "roster-0",
+                "label": null,
+                "selected": false
+              },
+              {
+                "column": 1,
+                "id": "roster-1",
+                "label": null,
+                "selected": false
+              },
+              {
+                "column": 2,
+                "id": "roster-2",
+                "label": "9. TRANCE",
+                "selected": false
+              },
+              {
+                "column": 3,
+                "id": "roster-3",
+                "label": "10. RECON",
+                "selected": false
+              },
+              {
+                "column": 4,
+                "id": "roster-4",
+                "label": null,
+                "selected": false
+              },
+              {
+                "column": 5,
+                "id": "roster-5",
+                "label": null,
+                "selected": true
+              },
+              {
+                "column": 6,
+                "id": "roster-6",
+                "label": null,
+                "selected": false
+              },
+              {
+                "column": 7,
+                "id": "roster-7",
+                "label": null,
+                "selected": false
+              },
+              {
+                "column": 8,
+                "id": "roster-8",
+                "label": null,
+                "selected": false
+              },
+              {
+                "column": 9,
+                "id": "roster-9",
+                "label": null,
+                "selected": false
+              }
+            ],
+            "viewport_size": [
+              1024,
+              768
+            ],
+            "workshop_window": {
+              "client_bounds": [
+                216,
+                168,
+                839,
+                555
+              ],
+              "local_surface": [
+                0,
+                0,
+                623,
+                387
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            }
+          },
+          {
+            "all_faction_energy": {
+              "player:1": 0,
+              "player:2": 400938,
+              "player:3": 24,
+              "player:4": 110,
+              "player:5": 14,
+              "player:6": 17,
+              "player:7": 17
+            },
+            "city_queues": [
+              {
+                "base_slot": 35,
+                "minerals": 0,
+                "owner": 1,
+                "project": -69,
+                "tile": [
+                  0,
+                  38
+                ],
+                "waiting": []
+              },
+              {
+                "base_slot": 36,
+                "minerals": 5,
+                "owner": 1,
+                "project": 72,
+                "tile": [
+                  4,
+                  38
+                ],
+                "waiting": []
+              }
+            ],
+            "draft": {
+              "ability_flags": 262144,
+              "armor_id": 0,
+              "chassis_id": 0,
+              "custom_name": "",
+              "reactor_id": 1,
+              "slot": 72,
+              "weapon_id": 0
+            },
+            "faction_vehicle_counts": {
+              "player:1": 13,
+              "player:2": 2035,
+              "player:3": 0,
+              "player:4": 0,
+              "player:5": 0,
+              "player:6": 0,
+              "player:7": 0
+            },
+            "guarded_world_sha256": "543aedad5d3af2273fadc983d20d273787d36157e1249596bfd39dcbd5de5e76",
+            "id": "fission-trance",
+            "input": {
+              "click_viewport_point": [
+                727,
+                217
+              ],
+              "control": "reactor",
+              "messages": [
+                512,
+                513,
+                514
+              ],
+              "window_title": "Sid Meier's Alpha Centauri"
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    216,
+                    168,
+                    839,
+                    555
+                  ],
+                  "id": "workshop",
+                  "label": "Design Workshop",
+                  "measurement": "native-rect",
+                  "parent": null,
+                  "role": "window"
+                },
+                {
+                  "bounds": [
+                    243,
+                    172,
+                    348,
+                    263
+                  ],
+                  "id": "chassis",
+                  "label": "CHASSIS",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    243,
+                    266,
+                    348,
+                    357
+                  ],
+                  "id": "weapon-slot",
+                  "label": "WEAPON SLOT",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    243,
+                    360,
+                    348,
+                    451
+                  ],
+                  "id": "armor",
+                  "label": "ARMOR",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    675,
+                    172,
+                    780,
+                    263
+                  ],
+                  "id": "reactor",
+                  "label": "REACTOR",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    675,
+                    266,
+                    780,
+                    357
+                  ],
+                  "id": "ability-1",
+                  "label": "ABILITY 1",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    675,
+                    360,
+                    780,
+                    451
+                  ],
+                  "id": "ability-2",
+                  "label": "ABILITY 2",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    675,
+                    489,
+                    780,
+                    509
+                  ],
+                  "id": "retire",
+                  "label": "RETIRE",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    703,
+                    494,
+                    751,
+                    504
+                  ],
+                  "id": "retire-label",
+                  "label": "RETIRE",
+                  "measurement": "glyph-pixels",
+                  "parent": "retire",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    243,
+                    489,
+                    348,
+                    509
+                  ],
+                  "id": "apply",
+                  "label": "APPLY",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    272,
+                    494,
+                    316,
+                    504
+                  ],
+                  "id": "apply-label",
+                  "label": "APPLY",
+                  "measurement": "glyph-pixels",
+                  "parent": "apply",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    243,
+                    515,
+                    348,
+                    535
+                  ],
+                  "id": "done",
+                  "label": "DONE",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    276,
+                    520,
+                    314,
+                    530
+                  ],
+                  "id": "done-label",
+                  "label": "DONE",
+                  "measurement": "glyph-pixels",
+                  "parent": "done",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    351,
+                    515,
+                    456,
+                    535
+                  ],
+                  "id": "rename",
+                  "label": "RENAME",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    374,
+                    520,
+                    432,
+                    530
+                  ],
+                  "id": "rename-label",
+                  "label": "RENAME",
+                  "measurement": "glyph-pixels",
+                  "parent": "rename",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    459,
+                    515,
+                    564,
+                    535
+                  ],
+                  "id": "obsolete",
+                  "label": "OBSOLETE",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    474,
+                    520,
+                    547,
+                    530
+                  ],
+                  "id": "obsolete-label",
+                  "label": "OBSOLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": "obsolete",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    567,
+                    515,
+                    672,
+                    535
+                  ],
+                  "id": "upgrade",
+                  "label": "UPGRADE",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    586,
+                    520,
+                    652,
+                    530
+                  ],
+                  "id": "upgrade-label",
+                  "label": "UPGRADE",
+                  "measurement": "glyph-pixels",
+                  "parent": "upgrade",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    675,
+                    515,
+                    780,
+                    535
+                  ],
+                  "id": "cancel",
+                  "label": "CANCEL",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    699,
+                    520,
+                    754,
+                    530
+                  ],
+                  "id": "cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cancel",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    280,
+                    251,
+                    311,
+                    258
+                  ],
+                  "id": "chassis-current-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "chassis",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    271,
+                    345,
+                    318,
+                    354
+                  ],
+                  "id": "weapon-slot-current-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "weapon-slot",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    279,
+                    439,
+                    312,
+                    446
+                  ],
+                  "id": "armor-current-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "armor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    686,
+                    322,
+                    766,
+                    331
+                  ],
+                  "id": "ability-1-current-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "ability-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    714,
+                    418,
+                    742,
+                    425
+                  ],
+                  "id": "ability-2-current-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "ability-2",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    422,
+                    592,
+                    602,
+                    604
+                  ],
+                  "id": "title",
+                  "label": "DESIGN WORKSHOP",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    376,
+                    654,
+                    649,
+                    666
+                  ],
+                  "id": "draft-status",
+                  "label": "EXAMINING PREVIOUS DESIGN",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    403,
+                    209,
+                    617,
+                    221
+                  ],
+                  "id": "preview-name",
+                  "label": "TRANCE SCOUT INFANTRY",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    486,
+                    229,
+                    536,
+                    238
+                  ],
+                  "id": "preview-cost",
+                  "label": "COST: 8",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    441,
+                    244,
+                    576,
+                    253
+                  ],
+                  "id": "preview-prototype",
+                  "label": "PROTOTYPE COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    698,
+                    178,
+                    751,
+                    187
+                  ],
+                  "id": "reactor-heading",
+                  "label": "REACTOR",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    709,
+                    248,
+                    745,
+                    255
+                  ],
+                  "id": "reactor-power",
+                  "label": "POWER 1",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    690,
+                    237,
+                    767,
+                    244
+                  ],
+                  "id": "reactor-name-1",
+                  "label": "FISSION PLANT",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    715,
+                    197,
+                    740,
+                    232
+                  ],
+                  "id": "reactor-illustration",
+                  "label": "FISSION PLANT",
+                  "measurement": "painted-illustration-pixels",
+                  "parent": "reactor",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    27,
+                    706,
+                    97,
+                    756
+                  ],
+                  "id": "roster-0",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    33,
+                    710,
+                    87,
+                    719
+                  ],
+                  "id": "roster-0-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    99,
+                    706,
+                    169,
+                    756
+                  ],
+                  "id": "roster-1",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    105,
+                    710,
+                    164,
+                    719
+                  ],
+                  "id": "roster-1-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    171,
+                    706,
+                    241,
+                    756
+                  ],
+                  "id": "roster-2",
+                  "label": "9. TRANCE",
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    176,
+                    710,
+                    222,
+                    717
+                  ],
+                  "id": "roster-2-label",
+                  "label": "9. TRANCE",
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-2",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    243,
+                    706,
+                    313,
+                    756
+                  ],
+                  "id": "roster-3",
+                  "label": "10. RECON",
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    249,
+                    710,
+                    296,
+                    717
+                  ],
+                  "id": "roster-3-label",
+                  "label": "10. RECON",
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-3",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    315,
+                    706,
+                    385,
+                    756
+                  ],
+                  "id": "roster-4",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    321,
+                    710,
+                    363,
+                    717
+                  ],
+                  "id": "roster-4-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-4",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    387,
+                    706,
+                    457,
+                    756
+                  ],
+                  "id": "roster-5",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    396,
+                    709,
+                    447,
+                    721
+                  ],
+                  "id": "roster-5-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-5",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    459,
+                    706,
+                    529,
+                    756
+                  ],
+                  "id": "roster-6",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    468,
+                    709,
+                    519,
+                    721
+                  ],
+                  "id": "roster-6-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-6",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    531,
+                    706,
+                    601,
+                    756
+                  ],
+                  "id": "roster-7",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    540,
+                    709,
+                    591,
+                    721
+                  ],
+                  "id": "roster-7-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-7",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    603,
+                    706,
+                    673,
+                    756
+                  ],
+                  "id": "roster-8",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    612,
+                    709,
+                    663,
+                    721
+                  ],
+                  "id": "roster-8-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-8",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    675,
+                    706,
+                    745,
+                    756
+                  ],
+                  "id": "roster-9",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    684,
+                    709,
+                    735,
+                    721
+                  ],
+                  "id": "roster-9-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-9",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal": 1,
+            "native_recipe_slots": [
+              71,
+              72,
+              73
+            ],
+            "native_turn": 1181,
+            "native_world_sha256": "543aedad5d3af2273fadc983d20d273787d36157e1249596bfd39dcbd5de5e76",
+            "preview": {
+              "cost_minerals": 8,
+              "name": "TRANCE SCOUT INFANTRY",
+              "power": 1,
+              "prototype_text": "PROTOTYPE COMPLETE",
+              "reactor": "FISSION PLANT",
+              "status": "EXAMINING PREVIOUS DESIGN"
+            },
+            "quantum_power_owned": {
+              "player:1": true,
+              "player:2": true,
+              "player:3": false,
+              "player:4": false,
+              "player:5": false,
+              "player:6": false,
+              "player:7": false
+            },
+            "recon_raw_flags": 197,
+            "roster": [
+              {
+                "column": 0,
+                "id": "roster-0",
+                "label": null,
+                "selected": false
+              },
+              {
+                "column": 1,
+                "id": "roster-1",
+                "label": null,
+                "selected": false
+              },
+              {
+                "column": 2,
+                "id": "roster-2",
+                "label": "9. TRANCE",
+                "selected": true
+              },
+              {
+                "column": 3,
+                "id": "roster-3",
+                "label": "10. RECON",
+                "selected": false
+              },
+              {
+                "column": 4,
+                "id": "roster-4",
+                "label": null,
+                "selected": false
+              },
+              {
+                "column": 5,
+                "id": "roster-5",
+                "label": null,
+                "selected": false
+              },
+              {
+                "column": 6,
+                "id": "roster-6",
+                "label": null,
+                "selected": false
+              },
+              {
+                "column": 7,
+                "id": "roster-7",
+                "label": null,
+                "selected": false
+              },
+              {
+                "column": 8,
+                "id": "roster-8",
+                "label": null,
+                "selected": false
+              },
+              {
+                "column": 9,
+                "id": "roster-9",
+                "label": null,
+                "selected": false
+              }
+            ],
+            "viewport_size": [
+              1024,
+              768
+            ],
+            "workshop_window": {
+              "client_bounds": [
+                216,
+                168,
+                839,
+                555
+              ],
+              "local_surface": [
+                0,
+                0,
+                623,
+                387
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            }
+          },
+          {
+            "all_faction_energy": {
+              "player:1": 0,
+              "player:2": 400938,
+              "player:3": 24,
+              "player:4": 110,
+              "player:5": 14,
+              "player:6": 17,
+              "player:7": 17
+            },
+            "city_queues": [
+              {
+                "base_slot": 35,
+                "minerals": 0,
+                "owner": 1,
+                "project": -69,
+                "tile": [
+                  0,
+                  38
+                ],
+                "waiting": []
+              },
+              {
+                "base_slot": 36,
+                "minerals": 5,
+                "owner": 1,
+                "project": 72,
+                "tile": [
+                  4,
+                  38
+                ],
+                "waiting": []
+              }
+            ],
+            "draft": {
+              "ability_flags": 262144,
+              "armor_id": 0,
+              "chassis_id": 0,
+              "custom_name": "",
+              "reactor_id": 1,
+              "slot": 72,
+              "weapon_id": 0
+            },
+            "faction_vehicle_counts": {
+              "player:1": 13,
+              "player:2": 2035,
+              "player:3": 0,
+              "player:4": 0,
+              "player:5": 0,
+              "player:6": 0,
+              "player:7": 0
+            },
+            "guarded_world_sha256": "543aedad5d3af2273fadc983d20d273787d36157e1249596bfd39dcbd5de5e76",
+            "id": "fission-picker",
+            "input": {
+              "control": "dismiss-reactor-picker",
+              "key": "Escape"
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    239,
+                    168,
+                    784,
+                    546
+                  ],
+                  "id": "picker-frame",
+                  "label": "Reactor picker",
+                  "measurement": "visible-painted-frame",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    243,
+                    172,
+                    348,
+                    263
+                  ],
+                  "column": 0,
+                  "enabled": true,
+                  "highlighted": true,
+                  "id": "reactor-1",
+                  "label": "FISSION PLANT",
+                  "measurement": "painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    283,
+                    201,
+                    308,
+                    236
+                  ],
+                  "id": "reactor-1-art",
+                  "label": "FISSION PLANT",
+                  "measurement": "painted-illustration-pixels",
+                  "parent": "reactor-1",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    258,
+                    176,
+                    335,
+                    183
+                  ],
+                  "id": "reactor-1-label-1",
+                  "label": "FISSION PLANT",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    247,
+                    251,
+                    275,
+                    258
+                  ],
+                  "id": "reactor-1-power-label",
+                  "label": "POWER",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    339,
+                    250,
+                    344,
+                    259
+                  ],
+                  "id": "reactor-1-power-value",
+                  "label": "1",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    351,
+                    172,
+                    456,
+                    263
+                  ],
+                  "column": 1,
+                  "enabled": true,
+                  "highlighted": false,
+                  "id": "reactor-2",
+                  "label": "FUSION REACTOR",
+                  "measurement": "painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    391,
+                    201,
+                    416,
+                    236
+                  ],
+                  "id": "reactor-2-art",
+                  "label": "FUSION REACTOR",
+                  "measurement": "painted-illustration-pixels",
+                  "parent": "reactor-2",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    359,
+                    176,
+                    448,
+                    183
+                  ],
+                  "id": "reactor-2-label-1",
+                  "label": "FUSION REACTOR",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor-2",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    355,
+                    251,
+                    383,
+                    258
+                  ],
+                  "id": "reactor-2-power-label",
+                  "label": "POWER",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor-2",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    446,
+                    250,
+                    453,
+                    259
+                  ],
+                  "id": "reactor-2-power-value",
+                  "label": "2",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor-2",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    459,
+                    172,
+                    564,
+                    263
+                  ],
+                  "column": 2,
+                  "enabled": true,
+                  "highlighted": false,
+                  "id": "reactor-3",
+                  "label": "QUANTUM CHAMBER",
+                  "measurement": "painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    497,
+                    195,
+                    525,
+                    242
+                  ],
+                  "id": "reactor-3-art",
+                  "label": "QUANTUM CHAMBER",
+                  "measurement": "painted-illustration-pixels",
+                  "parent": "reactor-3",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    485,
+                    176,
+                    536,
+                    185
+                  ],
+                  "id": "reactor-3-label-1",
+                  "label": "QUANTUM",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor-3",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    486,
+                    187,
+                    536,
+                    194
+                  ],
+                  "id": "reactor-3-label-2",
+                  "label": "CHAMBER",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor-3",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    463,
+                    251,
+                    491,
+                    258
+                  ],
+                  "id": "reactor-3-power-label",
+                  "label": "POWER",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor-3",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    554,
+                    250,
+                    561,
+                    259
+                  ],
+                  "id": "reactor-3-power-value",
+                  "label": "3",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor-3",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    567,
+                    172,
+                    672,
+                    263
+                  ],
+                  "column": 3,
+                  "enabled": false,
+                  "highlighted": false,
+                  "id": "reactor-4",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    607,
+                    205,
+                    633,
+                    236
+                  ],
+                  "id": "reactor-4-art",
+                  "label": "Reactor silhouette",
+                  "measurement": "painted-illustration-pixels",
+                  "parent": "reactor-4",
+                  "role": "image"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal": 2,
+            "native_recipe_slots": [
+              71,
+              72,
+              73
+            ],
+            "native_turn": 1181,
+            "native_world_sha256": "543aedad5d3af2273fadc983d20d273787d36157e1249596bfd39dcbd5de5e76",
+            "quantum_power_owned": {
+              "player:1": true,
+              "player:2": true,
+              "player:3": false,
+              "player:4": false,
+              "player:5": false,
+              "player:6": false,
+              "player:7": false
+            },
+            "reactor_options": [
+              {
+                "available": true,
+                "highlighted": true,
+                "label": "FISSION PLANT",
+                "power": 1,
+                "reactor_id": 1,
+                "selected": true
+              },
+              {
+                "available": true,
+                "highlighted": false,
+                "label": "FUSION REACTOR",
+                "power": 2,
+                "reactor_id": 2,
+                "selected": false
+              },
+              {
+                "available": true,
+                "highlighted": false,
+                "label": "QUANTUM CHAMBER",
+                "power": 3,
+                "reactor_id": 3,
+                "selected": false
+              },
+              {
+                "available": false,
+                "highlighted": false,
+                "label": null,
+                "power": null,
+                "reactor_id": 4,
+                "selected": false
+              }
+            ],
+            "recon_raw_flags": 197,
+            "viewport_size": [
+              1024,
+              768
+            ]
+          },
+          {
+            "all_faction_energy": {
+              "player:1": 0,
+              "player:2": 400938,
+              "player:3": 24,
+              "player:4": 110,
+              "player:5": 14,
+              "player:6": 17,
+              "player:7": 17
+            },
+            "city_queues": [
+              {
+                "base_slot": 35,
+                "minerals": 0,
+                "owner": 1,
+                "project": -69,
+                "tile": [
+                  0,
+                  38
+                ],
+                "waiting": []
+              },
+              {
+                "base_slot": 36,
+                "minerals": 5,
+                "owner": 1,
+                "project": 72,
+                "tile": [
+                  4,
+                  38
+                ],
+                "waiting": []
+              }
+            ],
+            "draft": {
+              "ability_flags": 262144,
+              "armor_id": 0,
+              "chassis_id": 0,
+              "custom_name": "",
+              "reactor_id": 1,
+              "slot": 72,
+              "weapon_id": 0
+            },
+            "faction_vehicle_counts": {
+              "player:1": 13,
+              "player:2": 2035,
+              "player:3": 0,
+              "player:4": 0,
+              "player:5": 0,
+              "player:6": 0,
+              "player:7": 0
+            },
+            "guarded_world_sha256": "543aedad5d3af2273fadc983d20d273787d36157e1249596bfd39dcbd5de5e76",
+            "id": "fission-picker-dismissed",
+            "input": {
+              "click_viewport_point": [
+                278,
+                731
+              ],
+              "control": "roster-3",
+              "messages": [
+                512,
+                513,
+                514
+              ],
+              "window_title": "Sid Meier's Alpha Centauri"
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    216,
+                    168,
+                    839,
+                    555
+                  ],
+                  "id": "workshop",
+                  "label": "Design Workshop",
+                  "measurement": "native-rect",
+                  "parent": null,
+                  "role": "window"
+                },
+                {
+                  "bounds": [
+                    243,
+                    172,
+                    348,
+                    263
+                  ],
+                  "id": "chassis",
+                  "label": "CHASSIS",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    243,
+                    266,
+                    348,
+                    357
+                  ],
+                  "id": "weapon-slot",
+                  "label": "WEAPON SLOT",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    243,
+                    360,
+                    348,
+                    451
+                  ],
+                  "id": "armor",
+                  "label": "ARMOR",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    675,
+                    172,
+                    780,
+                    263
+                  ],
+                  "id": "reactor",
+                  "label": "REACTOR",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    675,
+                    266,
+                    780,
+                    357
+                  ],
+                  "id": "ability-1",
+                  "label": "ABILITY 1",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    675,
+                    360,
+                    780,
+                    451
+                  ],
+                  "id": "ability-2",
+                  "label": "ABILITY 2",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    675,
+                    489,
+                    780,
+                    509
+                  ],
+                  "id": "retire",
+                  "label": "RETIRE",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    703,
+                    494,
+                    751,
+                    504
+                  ],
+                  "id": "retire-label",
+                  "label": "RETIRE",
+                  "measurement": "glyph-pixels",
+                  "parent": "retire",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    243,
+                    489,
+                    348,
+                    509
+                  ],
+                  "id": "apply",
+                  "label": "APPLY",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    272,
+                    494,
+                    316,
+                    504
+                  ],
+                  "id": "apply-label",
+                  "label": "APPLY",
+                  "measurement": "glyph-pixels",
+                  "parent": "apply",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    243,
+                    515,
+                    348,
+                    535
+                  ],
+                  "id": "done",
+                  "label": "DONE",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    276,
+                    520,
+                    314,
+                    530
+                  ],
+                  "id": "done-label",
+                  "label": "DONE",
+                  "measurement": "glyph-pixels",
+                  "parent": "done",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    351,
+                    515,
+                    456,
+                    535
+                  ],
+                  "id": "rename",
+                  "label": "RENAME",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    374,
+                    520,
+                    432,
+                    530
+                  ],
+                  "id": "rename-label",
+                  "label": "RENAME",
+                  "measurement": "glyph-pixels",
+                  "parent": "rename",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    459,
+                    515,
+                    564,
+                    535
+                  ],
+                  "id": "obsolete",
+                  "label": "OBSOLETE",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    474,
+                    520,
+                    547,
+                    530
+                  ],
+                  "id": "obsolete-label",
+                  "label": "OBSOLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": "obsolete",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    567,
+                    515,
+                    672,
+                    535
+                  ],
+                  "id": "upgrade",
+                  "label": "UPGRADE",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    586,
+                    520,
+                    652,
+                    530
+                  ],
+                  "id": "upgrade-label",
+                  "label": "UPGRADE",
+                  "measurement": "glyph-pixels",
+                  "parent": "upgrade",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    675,
+                    515,
+                    780,
+                    535
+                  ],
+                  "id": "cancel",
+                  "label": "CANCEL",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    699,
+                    520,
+                    754,
+                    530
+                  ],
+                  "id": "cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cancel",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    280,
+                    251,
+                    311,
+                    258
+                  ],
+                  "id": "chassis-current-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "chassis",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    271,
+                    345,
+                    318,
+                    354
+                  ],
+                  "id": "weapon-slot-current-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "weapon-slot",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    279,
+                    439,
+                    312,
+                    446
+                  ],
+                  "id": "armor-current-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "armor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    686,
+                    322,
+                    766,
+                    331
+                  ],
+                  "id": "ability-1-current-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "ability-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    714,
+                    418,
+                    742,
+                    425
+                  ],
+                  "id": "ability-2-current-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "ability-2",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    422,
+                    592,
+                    602,
+                    604
+                  ],
+                  "id": "title",
+                  "label": "DESIGN WORKSHOP",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    376,
+                    654,
+                    649,
+                    666
+                  ],
+                  "id": "draft-status",
+                  "label": "EXAMINING PREVIOUS DESIGN",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    403,
+                    209,
+                    617,
+                    221
+                  ],
+                  "id": "preview-name",
+                  "label": "TRANCE SCOUT INFANTRY",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    486,
+                    229,
+                    536,
+                    238
+                  ],
+                  "id": "preview-cost",
+                  "label": "COST: 8",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    441,
+                    244,
+                    576,
+                    253
+                  ],
+                  "id": "preview-prototype",
+                  "label": "PROTOTYPE COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    698,
+                    178,
+                    751,
+                    187
+                  ],
+                  "id": "reactor-heading",
+                  "label": "REACTOR",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    709,
+                    248,
+                    745,
+                    255
+                  ],
+                  "id": "reactor-power",
+                  "label": "POWER 1",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    690,
+                    237,
+                    767,
+                    244
+                  ],
+                  "id": "reactor-name-1",
+                  "label": "FISSION PLANT",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    715,
+                    197,
+                    740,
+                    232
+                  ],
+                  "id": "reactor-illustration",
+                  "label": "FISSION PLANT",
+                  "measurement": "painted-illustration-pixels",
+                  "parent": "reactor",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    27,
+                    706,
+                    97,
+                    756
+                  ],
+                  "id": "roster-0",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    33,
+                    710,
+                    87,
+                    719
+                  ],
+                  "id": "roster-0-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    99,
+                    706,
+                    169,
+                    756
+                  ],
+                  "id": "roster-1",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    105,
+                    710,
+                    164,
+                    719
+                  ],
+                  "id": "roster-1-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    171,
+                    706,
+                    241,
+                    756
+                  ],
+                  "id": "roster-2",
+                  "label": "9. TRANCE",
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    176,
+                    710,
+                    222,
+                    717
+                  ],
+                  "id": "roster-2-label",
+                  "label": "9. TRANCE",
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-2",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    243,
+                    706,
+                    313,
+                    756
+                  ],
+                  "id": "roster-3",
+                  "label": "10. RECON",
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    249,
+                    710,
+                    296,
+                    717
+                  ],
+                  "id": "roster-3-label",
+                  "label": "10. RECON",
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-3",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    315,
+                    706,
+                    385,
+                    756
+                  ],
+                  "id": "roster-4",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    321,
+                    710,
+                    363,
+                    717
+                  ],
+                  "id": "roster-4-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-4",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    387,
+                    706,
+                    457,
+                    756
+                  ],
+                  "id": "roster-5",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    396,
+                    709,
+                    447,
+                    721
+                  ],
+                  "id": "roster-5-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-5",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    459,
+                    706,
+                    529,
+                    756
+                  ],
+                  "id": "roster-6",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    468,
+                    709,
+                    519,
+                    721
+                  ],
+                  "id": "roster-6-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-6",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    531,
+                    706,
+                    601,
+                    756
+                  ],
+                  "id": "roster-7",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    540,
+                    709,
+                    591,
+                    721
+                  ],
+                  "id": "roster-7-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-7",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    603,
+                    706,
+                    673,
+                    756
+                  ],
+                  "id": "roster-8",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    612,
+                    709,
+                    663,
+                    721
+                  ],
+                  "id": "roster-8-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-8",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    675,
+                    706,
+                    745,
+                    756
+                  ],
+                  "id": "roster-9",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    684,
+                    709,
+                    735,
+                    721
+                  ],
+                  "id": "roster-9-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-9",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal": 1,
+            "native_recipe_slots": [
+              71,
+              72,
+              73
+            ],
+            "native_turn": 1181,
+            "native_world_sha256": "543aedad5d3af2273fadc983d20d273787d36157e1249596bfd39dcbd5de5e76",
+            "preview": {
+              "cost_minerals": 8,
+              "name": "TRANCE SCOUT INFANTRY",
+              "power": 1,
+              "prototype_text": "PROTOTYPE COMPLETE",
+              "reactor": "FISSION PLANT",
+              "status": "EXAMINING PREVIOUS DESIGN"
+            },
+            "quantum_power_owned": {
+              "player:1": true,
+              "player:2": true,
+              "player:3": false,
+              "player:4": false,
+              "player:5": false,
+              "player:6": false,
+              "player:7": false
+            },
+            "recon_raw_flags": 197,
+            "roster": [
+              {
+                "column": 0,
+                "id": "roster-0",
+                "label": null,
+                "selected": false
+              },
+              {
+                "column": 1,
+                "id": "roster-1",
+                "label": null,
+                "selected": false
+              },
+              {
+                "column": 2,
+                "id": "roster-2",
+                "label": "9. TRANCE",
+                "selected": true
+              },
+              {
+                "column": 3,
+                "id": "roster-3",
+                "label": "10. RECON",
+                "selected": false
+              },
+              {
+                "column": 4,
+                "id": "roster-4",
+                "label": null,
+                "selected": false
+              },
+              {
+                "column": 5,
+                "id": "roster-5",
+                "label": null,
+                "selected": false
+              },
+              {
+                "column": 6,
+                "id": "roster-6",
+                "label": null,
+                "selected": false
+              },
+              {
+                "column": 7,
+                "id": "roster-7",
+                "label": null,
+                "selected": false
+              },
+              {
+                "column": 8,
+                "id": "roster-8",
+                "label": null,
+                "selected": false
+              },
+              {
+                "column": 9,
+                "id": "roster-9",
+                "label": null,
+                "selected": false
+              }
+            ],
+            "viewport_size": [
+              1024,
+              768
+            ],
+            "workshop_window": {
+              "client_bounds": [
+                216,
+                168,
+                839,
+                555
+              ],
+              "local_surface": [
+                0,
+                0,
+                623,
+                387
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            }
+          },
+          {
+            "all_faction_energy": {
+              "player:1": 0,
+              "player:2": 400938,
+              "player:3": 24,
+              "player:4": 110,
+              "player:5": 14,
+              "player:6": 17,
+              "player:7": 17
+            },
+            "city_queues": [
+              {
+                "base_slot": 35,
+                "minerals": 0,
+                "owner": 1,
+                "project": -69,
+                "tile": [
+                  0,
+                  38
+                ],
+                "waiting": []
+              },
+              {
+                "base_slot": 36,
+                "minerals": 5,
+                "owner": 1,
+                "project": 72,
+                "tile": [
+                  4,
+                  38
+                ],
+                "waiting": []
+              }
+            ],
+            "draft": {
+              "ability_flags": 0,
+              "armor_id": 0,
+              "chassis_id": 2,
+              "custom_name": "",
+              "reactor_id": 3,
+              "slot": 73,
+              "weapon_id": 1
+            },
+            "faction_vehicle_counts": {
+              "player:1": 13,
+              "player:2": 2035,
+              "player:3": 0,
+              "player:4": 0,
+              "player:5": 0,
+              "player:6": 0,
+              "player:7": 0
+            },
+            "guarded_world_sha256": "543aedad5d3af2273fadc983d20d273787d36157e1249596bfd39dcbd5de5e76",
+            "id": "quantum-recon",
+            "input": {
+              "click_viewport_point": [
+                727,
+                217
+              ],
+              "control": "reactor",
+              "messages": [
+                512,
+                513,
+                514
+              ],
+              "window_title": "Sid Meier's Alpha Centauri"
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    216,
+                    168,
+                    839,
+                    555
+                  ],
+                  "id": "workshop",
+                  "label": "Design Workshop",
+                  "measurement": "native-rect",
+                  "parent": null,
+                  "role": "window"
+                },
+                {
+                  "bounds": [
+                    243,
+                    172,
+                    348,
+                    263
+                  ],
+                  "id": "chassis",
+                  "label": "CHASSIS",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    243,
+                    266,
+                    348,
+                    357
+                  ],
+                  "id": "weapon-slot",
+                  "label": "WEAPON SLOT",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    243,
+                    360,
+                    348,
+                    451
+                  ],
+                  "id": "armor",
+                  "label": "ARMOR",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    675,
+                    172,
+                    780,
+                    263
+                  ],
+                  "id": "reactor",
+                  "label": "REACTOR",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    675,
+                    266,
+                    780,
+                    357
+                  ],
+                  "id": "ability-1",
+                  "label": "ABILITY 1",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    675,
+                    360,
+                    780,
+                    451
+                  ],
+                  "id": "ability-2",
+                  "label": "ABILITY 2",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    675,
+                    489,
+                    780,
+                    509
+                  ],
+                  "id": "retire",
+                  "label": "RETIRE",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    703,
+                    494,
+                    751,
+                    504
+                  ],
+                  "id": "retire-label",
+                  "label": "RETIRE",
+                  "measurement": "glyph-pixels",
+                  "parent": "retire",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    243,
+                    489,
+                    348,
+                    509
+                  ],
+                  "id": "apply",
+                  "label": "APPLY",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    272,
+                    494,
+                    316,
+                    504
+                  ],
+                  "id": "apply-label",
+                  "label": "APPLY",
+                  "measurement": "glyph-pixels",
+                  "parent": "apply",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    243,
+                    515,
+                    348,
+                    535
+                  ],
+                  "id": "done",
+                  "label": "DONE",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    276,
+                    520,
+                    314,
+                    530
+                  ],
+                  "id": "done-label",
+                  "label": "DONE",
+                  "measurement": "glyph-pixels",
+                  "parent": "done",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    351,
+                    515,
+                    456,
+                    535
+                  ],
+                  "id": "rename",
+                  "label": "RENAME",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    374,
+                    520,
+                    432,
+                    530
+                  ],
+                  "id": "rename-label",
+                  "label": "RENAME",
+                  "measurement": "glyph-pixels",
+                  "parent": "rename",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    459,
+                    515,
+                    564,
+                    535
+                  ],
+                  "id": "obsolete",
+                  "label": "OBSOLETE",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    474,
+                    520,
+                    547,
+                    530
+                  ],
+                  "id": "obsolete-label",
+                  "label": "OBSOLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": "obsolete",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    567,
+                    515,
+                    672,
+                    535
+                  ],
+                  "id": "upgrade",
+                  "label": "UPGRADE",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    586,
+                    520,
+                    652,
+                    530
+                  ],
+                  "id": "upgrade-label",
+                  "label": "UPGRADE",
+                  "measurement": "glyph-pixels",
+                  "parent": "upgrade",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    675,
+                    515,
+                    780,
+                    535
+                  ],
+                  "id": "cancel",
+                  "label": "CANCEL",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    699,
+                    520,
+                    754,
+                    530
+                  ],
+                  "id": "cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cancel",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    280,
+                    251,
+                    311,
+                    258
+                  ],
+                  "id": "chassis-current-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "chassis",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    271,
+                    345,
+                    318,
+                    354
+                  ],
+                  "id": "weapon-slot-current-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "weapon-slot",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    279,
+                    439,
+                    312,
+                    446
+                  ],
+                  "id": "armor-current-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "armor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    714,
+                    324,
+                    742,
+                    331
+                  ],
+                  "id": "ability-1-current-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "ability-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    714,
+                    418,
+                    742,
+                    425
+                  ],
+                  "id": "ability-2-current-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "ability-2",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    422,
+                    592,
+                    602,
+                    604
+                  ],
+                  "id": "title",
+                  "label": "DESIGN WORKSHOP",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    376,
+                    654,
+                    649,
+                    666
+                  ],
+                  "id": "draft-status",
+                  "label": "EXAMINING PREVIOUS DESIGN",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    429,
+                    209,
+                    593,
+                    221
+                  ],
+                  "id": "preview-name",
+                  "label": "RECON HOVERTANK",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    483,
+                    229,
+                    539,
+                    238
+                  ],
+                  "id": "preview-cost",
+                  "label": "COST: 40",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    441,
+                    244,
+                    576,
+                    253
+                  ],
+                  "id": "preview-prototype",
+                  "label": "PROTOTYPE COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    698,
+                    178,
+                    751,
+                    187
+                  ],
+                  "id": "reactor-heading",
+                  "label": "REACTOR",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    709,
+                    248,
+                    745,
+                    255
+                  ],
+                  "id": "reactor-power",
+                  "label": "POWER 3",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    701,
+                    226,
+                    752,
+                    235
+                  ],
+                  "id": "reactor-name-1",
+                  "label": "QUANTUM",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    702,
+                    237,
+                    752,
+                    244
+                  ],
+                  "id": "reactor-name-2",
+                  "label": "CHAMBER",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    715,
+                    191,
+                    745,
+                    226
+                  ],
+                  "id": "reactor-illustration",
+                  "label": "QUANTUM CHAMBER",
+                  "measurement": "painted-illustration-pixels",
+                  "parent": "reactor",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    27,
+                    706,
+                    97,
+                    756
+                  ],
+                  "id": "roster-0",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    33,
+                    710,
+                    87,
+                    719
+                  ],
+                  "id": "roster-0-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    99,
+                    706,
+                    169,
+                    756
+                  ],
+                  "id": "roster-1",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    105,
+                    710,
+                    164,
+                    719
+                  ],
+                  "id": "roster-1-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    171,
+                    706,
+                    241,
+                    756
+                  ],
+                  "id": "roster-2",
+                  "label": "9. TRANCE",
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    176,
+                    710,
+                    222,
+                    717
+                  ],
+                  "id": "roster-2-label",
+                  "label": "9. TRANCE",
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-2",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    243,
+                    706,
+                    313,
+                    756
+                  ],
+                  "id": "roster-3",
+                  "label": "10. RECON",
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    249,
+                    710,
+                    296,
+                    717
+                  ],
+                  "id": "roster-3-label",
+                  "label": "10. RECON",
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-3",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    315,
+                    706,
+                    385,
+                    756
+                  ],
+                  "id": "roster-4",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    321,
+                    710,
+                    363,
+                    717
+                  ],
+                  "id": "roster-4-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-4",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    387,
+                    706,
+                    457,
+                    756
+                  ],
+                  "id": "roster-5",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    396,
+                    709,
+                    447,
+                    721
+                  ],
+                  "id": "roster-5-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-5",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    459,
+                    706,
+                    529,
+                    756
+                  ],
+                  "id": "roster-6",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    468,
+                    709,
+                    519,
+                    721
+                  ],
+                  "id": "roster-6-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-6",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    531,
+                    706,
+                    601,
+                    756
+                  ],
+                  "id": "roster-7",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    540,
+                    709,
+                    591,
+                    721
+                  ],
+                  "id": "roster-7-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-7",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    603,
+                    706,
+                    673,
+                    756
+                  ],
+                  "id": "roster-8",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    612,
+                    709,
+                    663,
+                    721
+                  ],
+                  "id": "roster-8-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-8",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    675,
+                    706,
+                    745,
+                    756
+                  ],
+                  "id": "roster-9",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    684,
+                    709,
+                    735,
+                    721
+                  ],
+                  "id": "roster-9-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-9",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal": 1,
+            "native_recipe_slots": [
+              71,
+              72,
+              73
+            ],
+            "native_turn": 1181,
+            "native_world_sha256": "353f06e2428c4d1cbd1e9d93355e864bb29bb44158855ddf1000b177ade1f1c9",
+            "preview": {
+              "cost_minerals": 40,
+              "name": "RECON HOVERTANK",
+              "power": 3,
+              "prototype_text": "PROTOTYPE COMPLETE",
+              "reactor": "QUANTUM CHAMBER",
+              "status": "EXAMINING PREVIOUS DESIGN"
+            },
+            "quantum_power_owned": {
+              "player:1": true,
+              "player:2": true,
+              "player:3": false,
+              "player:4": false,
+              "player:5": false,
+              "player:6": false,
+              "player:7": false
+            },
+            "recon_raw_flags": 69,
+            "roster": [
+              {
+                "column": 0,
+                "id": "roster-0",
+                "label": null,
+                "selected": false
+              },
+              {
+                "column": 1,
+                "id": "roster-1",
+                "label": null,
+                "selected": false
+              },
+              {
+                "column": 2,
+                "id": "roster-2",
+                "label": "9. TRANCE",
+                "selected": false
+              },
+              {
+                "column": 3,
+                "id": "roster-3",
+                "label": "10. RECON",
+                "selected": true
+              },
+              {
+                "column": 4,
+                "id": "roster-4",
+                "label": null,
+                "selected": false
+              },
+              {
+                "column": 5,
+                "id": "roster-5",
+                "label": null,
+                "selected": false
+              },
+              {
+                "column": 6,
+                "id": "roster-6",
+                "label": null,
+                "selected": false
+              },
+              {
+                "column": 7,
+                "id": "roster-7",
+                "label": null,
+                "selected": false
+              },
+              {
+                "column": 8,
+                "id": "roster-8",
+                "label": null,
+                "selected": false
+              },
+              {
+                "column": 9,
+                "id": "roster-9",
+                "label": null,
+                "selected": false
+              }
+            ],
+            "viewport_size": [
+              1024,
+              768
+            ],
+            "workshop_window": {
+              "client_bounds": [
+                216,
+                168,
+                839,
+                555
+              ],
+              "local_surface": [
+                0,
+                0,
+                623,
+                387
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            }
+          },
+          {
+            "all_faction_energy": {
+              "player:1": 0,
+              "player:2": 400938,
+              "player:3": 24,
+              "player:4": 110,
+              "player:5": 14,
+              "player:6": 17,
+              "player:7": 17
+            },
+            "city_queues": [
+              {
+                "base_slot": 35,
+                "minerals": 0,
+                "owner": 1,
+                "project": -69,
+                "tile": [
+                  0,
+                  38
+                ],
+                "waiting": []
+              },
+              {
+                "base_slot": 36,
+                "minerals": 5,
+                "owner": 1,
+                "project": 72,
+                "tile": [
+                  4,
+                  38
+                ],
+                "waiting": []
+              }
+            ],
+            "draft": {
+              "ability_flags": 0,
+              "armor_id": 0,
+              "chassis_id": 2,
+              "custom_name": "",
+              "reactor_id": 3,
+              "slot": 73,
+              "weapon_id": 1
+            },
+            "faction_vehicle_counts": {
+              "player:1": 13,
+              "player:2": 2035,
+              "player:3": 0,
+              "player:4": 0,
+              "player:5": 0,
+              "player:6": 0,
+              "player:7": 0
+            },
+            "guarded_world_sha256": "543aedad5d3af2273fadc983d20d273787d36157e1249596bfd39dcbd5de5e76",
+            "id": "quantum-picker",
+            "input": {
+              "control": "dismiss-reactor-picker",
+              "key": "Escape"
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    239,
+                    168,
+                    784,
+                    546
+                  ],
+                  "id": "picker-frame",
+                  "label": "Reactor picker",
+                  "measurement": "visible-painted-frame",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    243,
+                    172,
+                    348,
+                    263
+                  ],
+                  "column": 0,
+                  "enabled": true,
+                  "highlighted": false,
+                  "id": "reactor-1",
+                  "label": "FISSION PLANT",
+                  "measurement": "painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    283,
+                    203,
+                    307,
+                    233
+                  ],
+                  "id": "reactor-1-art",
+                  "label": "FISSION PLANT",
+                  "measurement": "painted-illustration-pixels",
+                  "parent": "reactor-1",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    258,
+                    176,
+                    335,
+                    183
+                  ],
+                  "id": "reactor-1-label-1",
+                  "label": "FISSION PLANT",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    247,
+                    251,
+                    275,
+                    258
+                  ],
+                  "id": "reactor-1-power-label",
+                  "label": "POWER",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    339,
+                    250,
+                    344,
+                    259
+                  ],
+                  "id": "reactor-1-power-value",
+                  "label": "1",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    351,
+                    172,
+                    456,
+                    263
+                  ],
+                  "column": 1,
+                  "enabled": true,
+                  "highlighted": false,
+                  "id": "reactor-2",
+                  "label": "FUSION REACTOR",
+                  "measurement": "painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    390,
+                    202,
+                    415,
+                    233
+                  ],
+                  "id": "reactor-2-art",
+                  "label": "FUSION REACTOR",
+                  "measurement": "painted-illustration-pixels",
+                  "parent": "reactor-2",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    359,
+                    176,
+                    448,
+                    183
+                  ],
+                  "id": "reactor-2-label-1",
+                  "label": "FUSION REACTOR",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor-2",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    355,
+                    251,
+                    383,
+                    258
+                  ],
+                  "id": "reactor-2-power-label",
+                  "label": "POWER",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor-2",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    446,
+                    250,
+                    453,
+                    259
+                  ],
+                  "id": "reactor-2-power-value",
+                  "label": "2",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor-2",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    459,
+                    172,
+                    564,
+                    263
+                  ],
+                  "column": 2,
+                  "enabled": true,
+                  "highlighted": true,
+                  "id": "reactor-3",
+                  "label": "QUANTUM CHAMBER",
+                  "measurement": "painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    495,
+                    195,
+                    531,
+                    245
+                  ],
+                  "id": "reactor-3-art",
+                  "label": "QUANTUM CHAMBER",
+                  "measurement": "painted-illustration-pixels",
+                  "parent": "reactor-3",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    485,
+                    176,
+                    536,
+                    185
+                  ],
+                  "id": "reactor-3-label-1",
+                  "label": "QUANTUM",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor-3",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    486,
+                    187,
+                    536,
+                    194
+                  ],
+                  "id": "reactor-3-label-2",
+                  "label": "CHAMBER",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor-3",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    463,
+                    251,
+                    491,
+                    258
+                  ],
+                  "id": "reactor-3-power-label",
+                  "label": "POWER",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor-3",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    554,
+                    250,
+                    561,
+                    259
+                  ],
+                  "id": "reactor-3-power-value",
+                  "label": "3",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor-3",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    567,
+                    172,
+                    672,
+                    263
+                  ],
+                  "column": 3,
+                  "enabled": false,
+                  "highlighted": false,
+                  "id": "reactor-4",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    600,
+                    208,
+                    639,
+                    238
+                  ],
+                  "id": "reactor-4-art",
+                  "label": "Reactor silhouette",
+                  "measurement": "painted-illustration-pixels",
+                  "parent": "reactor-4",
+                  "role": "image"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal": 2,
+            "native_recipe_slots": [
+              71,
+              72,
+              73
+            ],
+            "native_turn": 1181,
+            "native_world_sha256": "353f06e2428c4d1cbd1e9d93355e864bb29bb44158855ddf1000b177ade1f1c9",
+            "quantum_power_owned": {
+              "player:1": true,
+              "player:2": true,
+              "player:3": false,
+              "player:4": false,
+              "player:5": false,
+              "player:6": false,
+              "player:7": false
+            },
+            "reactor_options": [
+              {
+                "available": true,
+                "highlighted": false,
+                "label": "FISSION PLANT",
+                "power": 1,
+                "reactor_id": 1,
+                "selected": false
+              },
+              {
+                "available": true,
+                "highlighted": false,
+                "label": "FUSION REACTOR",
+                "power": 2,
+                "reactor_id": 2,
+                "selected": false
+              },
+              {
+                "available": true,
+                "highlighted": true,
+                "label": "QUANTUM CHAMBER",
+                "power": 3,
+                "reactor_id": 3,
+                "selected": true
+              },
+              {
+                "available": false,
+                "highlighted": false,
+                "label": null,
+                "power": null,
+                "reactor_id": 4,
+                "selected": false
+              }
+            ],
+            "recon_raw_flags": 69,
+            "viewport_size": [
+              1024,
+              768
+            ]
+          },
+          {
+            "all_faction_energy": {
+              "player:1": 0,
+              "player:2": 400938,
+              "player:3": 24,
+              "player:4": 110,
+              "player:5": 14,
+              "player:6": 17,
+              "player:7": 17
+            },
+            "city_queues": [
+              {
+                "base_slot": 35,
+                "minerals": 0,
+                "owner": 1,
+                "project": -69,
+                "tile": [
+                  0,
+                  38
+                ],
+                "waiting": []
+              },
+              {
+                "base_slot": 36,
+                "minerals": 5,
+                "owner": 1,
+                "project": 72,
+                "tile": [
+                  4,
+                  38
+                ],
+                "waiting": []
+              }
+            ],
+            "draft": {
+              "ability_flags": 0,
+              "armor_id": 0,
+              "chassis_id": 2,
+              "custom_name": "",
+              "reactor_id": 3,
+              "slot": 73,
+              "weapon_id": 1
+            },
+            "faction_vehicle_counts": {
+              "player:1": 13,
+              "player:2": 2035,
+              "player:3": 0,
+              "player:4": 0,
+              "player:5": 0,
+              "player:6": 0,
+              "player:7": 0
+            },
+            "guarded_world_sha256": "543aedad5d3af2273fadc983d20d273787d36157e1249596bfd39dcbd5de5e76",
+            "id": "quantum-picker-dismissed",
+            "input": {
+              "click_viewport_point": [
+                727,
+                525
+              ],
+              "control": "cancel",
+              "messages": [
+                512,
+                513,
+                514
+              ],
+              "window_title": "Sid Meier's Alpha Centauri"
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    216,
+                    168,
+                    839,
+                    555
+                  ],
+                  "id": "workshop",
+                  "label": "Design Workshop",
+                  "measurement": "native-rect",
+                  "parent": null,
+                  "role": "window"
+                },
+                {
+                  "bounds": [
+                    243,
+                    172,
+                    348,
+                    263
+                  ],
+                  "id": "chassis",
+                  "label": "CHASSIS",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    243,
+                    266,
+                    348,
+                    357
+                  ],
+                  "id": "weapon-slot",
+                  "label": "WEAPON SLOT",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    243,
+                    360,
+                    348,
+                    451
+                  ],
+                  "id": "armor",
+                  "label": "ARMOR",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    675,
+                    172,
+                    780,
+                    263
+                  ],
+                  "id": "reactor",
+                  "label": "REACTOR",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    675,
+                    266,
+                    780,
+                    357
+                  ],
+                  "id": "ability-1",
+                  "label": "ABILITY 1",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    675,
+                    360,
+                    780,
+                    451
+                  ],
+                  "id": "ability-2",
+                  "label": "ABILITY 2",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    675,
+                    489,
+                    780,
+                    509
+                  ],
+                  "id": "retire",
+                  "label": "RETIRE",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    703,
+                    494,
+                    751,
+                    504
+                  ],
+                  "id": "retire-label",
+                  "label": "RETIRE",
+                  "measurement": "glyph-pixels",
+                  "parent": "retire",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    243,
+                    489,
+                    348,
+                    509
+                  ],
+                  "id": "apply",
+                  "label": "APPLY",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    272,
+                    494,
+                    316,
+                    504
+                  ],
+                  "id": "apply-label",
+                  "label": "APPLY",
+                  "measurement": "glyph-pixels",
+                  "parent": "apply",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    243,
+                    515,
+                    348,
+                    535
+                  ],
+                  "id": "done",
+                  "label": "DONE",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    276,
+                    520,
+                    314,
+                    530
+                  ],
+                  "id": "done-label",
+                  "label": "DONE",
+                  "measurement": "glyph-pixels",
+                  "parent": "done",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    351,
+                    515,
+                    456,
+                    535
+                  ],
+                  "id": "rename",
+                  "label": "RENAME",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    374,
+                    520,
+                    432,
+                    530
+                  ],
+                  "id": "rename-label",
+                  "label": "RENAME",
+                  "measurement": "glyph-pixels",
+                  "parent": "rename",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    459,
+                    515,
+                    564,
+                    535
+                  ],
+                  "id": "obsolete",
+                  "label": "OBSOLETE",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    474,
+                    520,
+                    547,
+                    530
+                  ],
+                  "id": "obsolete-label",
+                  "label": "OBSOLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": "obsolete",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    567,
+                    515,
+                    672,
+                    535
+                  ],
+                  "id": "upgrade",
+                  "label": "UPGRADE",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    586,
+                    520,
+                    652,
+                    530
+                  ],
+                  "id": "upgrade-label",
+                  "label": "UPGRADE",
+                  "measurement": "glyph-pixels",
+                  "parent": "upgrade",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    675,
+                    515,
+                    780,
+                    535
+                  ],
+                  "id": "cancel",
+                  "label": "CANCEL",
+                  "measurement": "native-rect-and-paint",
+                  "parent": "workshop",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    699,
+                    520,
+                    754,
+                    530
+                  ],
+                  "id": "cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cancel",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    280,
+                    251,
+                    311,
+                    258
+                  ],
+                  "id": "chassis-current-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "chassis",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    271,
+                    345,
+                    318,
+                    354
+                  ],
+                  "id": "weapon-slot-current-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "weapon-slot",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    279,
+                    439,
+                    312,
+                    446
+                  ],
+                  "id": "armor-current-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "armor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    714,
+                    324,
+                    742,
+                    331
+                  ],
+                  "id": "ability-1-current-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "ability-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    714,
+                    418,
+                    742,
+                    425
+                  ],
+                  "id": "ability-2-current-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "ability-2",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    422,
+                    592,
+                    602,
+                    604
+                  ],
+                  "id": "title",
+                  "label": "DESIGN WORKSHOP",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    376,
+                    654,
+                    649,
+                    666
+                  ],
+                  "id": "draft-status",
+                  "label": "EXAMINING PREVIOUS DESIGN",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    429,
+                    209,
+                    593,
+                    221
+                  ],
+                  "id": "preview-name",
+                  "label": "RECON HOVERTANK",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    483,
+                    229,
+                    539,
+                    238
+                  ],
+                  "id": "preview-cost",
+                  "label": "COST: 40",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    441,
+                    244,
+                    576,
+                    253
+                  ],
+                  "id": "preview-prototype",
+                  "label": "PROTOTYPE COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    698,
+                    178,
+                    751,
+                    187
+                  ],
+                  "id": "reactor-heading",
+                  "label": "REACTOR",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    709,
+                    248,
+                    745,
+                    255
+                  ],
+                  "id": "reactor-power",
+                  "label": "POWER 3",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    701,
+                    226,
+                    752,
+                    235
+                  ],
+                  "id": "reactor-name-1",
+                  "label": "QUANTUM",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    702,
+                    237,
+                    752,
+                    244
+                  ],
+                  "id": "reactor-name-2",
+                  "label": "CHAMBER",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    715,
+                    191,
+                    745,
+                    226
+                  ],
+                  "id": "reactor-illustration",
+                  "label": "QUANTUM CHAMBER",
+                  "measurement": "painted-illustration-pixels",
+                  "parent": "reactor",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    27,
+                    706,
+                    97,
+                    756
+                  ],
+                  "id": "roster-0",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    33,
+                    710,
+                    87,
+                    719
+                  ],
+                  "id": "roster-0-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    99,
+                    706,
+                    169,
+                    756
+                  ],
+                  "id": "roster-1",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    105,
+                    710,
+                    164,
+                    719
+                  ],
+                  "id": "roster-1-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    171,
+                    706,
+                    241,
+                    756
+                  ],
+                  "id": "roster-2",
+                  "label": "9. TRANCE",
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    176,
+                    710,
+                    222,
+                    717
+                  ],
+                  "id": "roster-2-label",
+                  "label": "9. TRANCE",
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-2",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    243,
+                    706,
+                    313,
+                    756
+                  ],
+                  "id": "roster-3",
+                  "label": "10. RECON",
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    249,
+                    710,
+                    296,
+                    717
+                  ],
+                  "id": "roster-3-label",
+                  "label": "10. RECON",
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-3",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    315,
+                    706,
+                    385,
+                    756
+                  ],
+                  "id": "roster-4",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    321,
+                    710,
+                    363,
+                    717
+                  ],
+                  "id": "roster-4-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-4",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    387,
+                    706,
+                    457,
+                    756
+                  ],
+                  "id": "roster-5",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    396,
+                    709,
+                    447,
+                    721
+                  ],
+                  "id": "roster-5-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-5",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    459,
+                    706,
+                    529,
+                    756
+                  ],
+                  "id": "roster-6",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    468,
+                    709,
+                    519,
+                    721
+                  ],
+                  "id": "roster-6-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-6",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    531,
+                    706,
+                    601,
+                    756
+                  ],
+                  "id": "roster-7",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    540,
+                    709,
+                    591,
+                    721
+                  ],
+                  "id": "roster-7-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-7",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    603,
+                    706,
+                    673,
+                    756
+                  ],
+                  "id": "roster-8",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    612,
+                    709,
+                    663,
+                    721
+                  ],
+                  "id": "roster-8-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-8",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    675,
+                    706,
+                    745,
+                    756
+                  ],
+                  "id": "roster-9",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    684,
+                    709,
+                    735,
+                    721
+                  ],
+                  "id": "roster-9-label",
+                  "label": null,
+                  "measurement": "glyph-pixels",
+                  "parent": "roster-9",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal": 1,
+            "native_recipe_slots": [
+              71,
+              72,
+              73
+            ],
+            "native_turn": 1181,
+            "native_world_sha256": "353f06e2428c4d1cbd1e9d93355e864bb29bb44158855ddf1000b177ade1f1c9",
+            "preview": {
+              "cost_minerals": 40,
+              "name": "RECON HOVERTANK",
+              "power": 3,
+              "prototype_text": "PROTOTYPE COMPLETE",
+              "reactor": "QUANTUM CHAMBER",
+              "status": "EXAMINING PREVIOUS DESIGN"
+            },
+            "quantum_power_owned": {
+              "player:1": true,
+              "player:2": true,
+              "player:3": false,
+              "player:4": false,
+              "player:5": false,
+              "player:6": false,
+              "player:7": false
+            },
+            "recon_raw_flags": 69,
+            "roster": [
+              {
+                "column": 0,
+                "id": "roster-0",
+                "label": null,
+                "selected": false
+              },
+              {
+                "column": 1,
+                "id": "roster-1",
+                "label": null,
+                "selected": false
+              },
+              {
+                "column": 2,
+                "id": "roster-2",
+                "label": "9. TRANCE",
+                "selected": false
+              },
+              {
+                "column": 3,
+                "id": "roster-3",
+                "label": "10. RECON",
+                "selected": true
+              },
+              {
+                "column": 4,
+                "id": "roster-4",
+                "label": null,
+                "selected": false
+              },
+              {
+                "column": 5,
+                "id": "roster-5",
+                "label": null,
+                "selected": false
+              },
+              {
+                "column": 6,
+                "id": "roster-6",
+                "label": null,
+                "selected": false
+              },
+              {
+                "column": 7,
+                "id": "roster-7",
+                "label": null,
+                "selected": false
+              },
+              {
+                "column": 8,
+                "id": "roster-8",
+                "label": null,
+                "selected": false
+              },
+              {
+                "column": 9,
+                "id": "roster-9",
+                "label": null,
+                "selected": false
+              }
+            ],
+            "viewport_size": [
+              1024,
+              768
+            ],
+            "workshop_window": {
+              "client_bounds": [
+                216,
+                168,
+                839,
+                555
+              ],
+              "local_surface": [
+                0,
+                0,
+                623,
+                387
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            }
+          },
+          {
+            "all_faction_energy": {
+              "player:1": 0,
+              "player:2": 400938,
+              "player:3": 24,
+              "player:4": 110,
+              "player:5": 14,
+              "player:6": 17,
+              "player:7": 17
+            },
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                0,
+                38
+              ],
+              "top_left_tile_xy": [
+                29,
+                25
+              ],
+              "zoom_factor": 0
+            },
+            "city_projection": {
+              "capital": {
+                "tile_viewport_point": [
+                  528,
+                  312
+                ],
+                "tile_xy": [
+                  0,
+                  38
+                ]
+              },
+              "oak": {
+                "tile_viewport_point": [
+                  720,
+                  312
+                ],
+                "tile_xy": [
+                  4,
+                  38
+                ]
+              }
+            },
+            "city_queues": [
+              {
+                "base_slot": 35,
+                "minerals": 0,
+                "owner": 1,
+                "project": -69,
+                "tile": [
+                  0,
+                  38
+                ],
+                "waiting": []
+              },
+              {
+                "base_slot": 36,
+                "minerals": 5,
+                "owner": 1,
+                "project": 72,
+                "tile": [
+                  4,
+                  38
+                ],
+                "waiting": []
+              }
+            ],
+            "draft": null,
+            "faction_vehicle_counts": {
+              "player:1": 13,
+              "player:2": 2035,
+              "player:3": 0,
+              "player:4": 0,
+              "player:5": 0,
+              "player:6": 0,
+              "player:7": 0
+            },
+            "guarded_world_sha256": "543aedad5d3af2273fadc983d20d273787d36157e1249596bfd39dcbd5de5e76",
+            "id": "returned-map",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 3281",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    783,
+                    572,
+                    1016,
+                    595
+                  ],
+                  "id": "turn-complete",
+                  "label": "Turn Complete",
+                  "measurement": "painted-outline",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-complete-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": "turn-complete",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    483,
+                    331,
+                    573,
+                    340
+                  ],
+                  "id": "capital-label",
+                  "label": "Children of Earth",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    674,
+                    331,
+                    769,
+                    342
+                  ],
+                  "id": "oak-label",
+                  "label": "Resplendent Oak",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal": 0,
+            "native_recipe_slots": [
+              71,
+              72,
+              73
+            ],
+            "native_turn": 1181,
+            "native_world_sha256": "353f06e2428c4d1cbd1e9d93355e864bb29bb44158855ddf1000b177ade1f1c9",
+            "quantum_power_owned": {
+              "player:1": true,
+              "player:2": true,
+              "player:3": false,
+              "player:4": false,
+              "player:5": false,
+              "player:6": false,
+              "player:7": false
+            },
+            "recon_raw_flags": 69,
+            "viewport_size": [
+              1024,
+              768
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "3c033abaddbd0262bbfa985ecb77472791ea2a1e80edd2c6e87e585e1f205f40",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "reference.workshop_quantum_reactor.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "map_sha256": "8019d86073c0bc370b110dc19524c8a567a47d628ab4f734c08d5d70e60f1c29",
+    "name": "smacx-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2",
+    "original_rules_sha256": "bb01e3ac23793da0a46713f4851d65e63b599c24aef8300ffe45e7e57b332c42",
+    "source_save_sha256": "0b10e6e6329de0dab136580a5ea996ef73bf72976d4fcd4241665b1020eb8989"
+  },
+  "repeat": 2,
+  "suite_sha256": "d0b5681e90352405138f3b41deb4f2e9fccb59b1b6bbfcd188e21f17b452a487",
+  "version": 1
+}

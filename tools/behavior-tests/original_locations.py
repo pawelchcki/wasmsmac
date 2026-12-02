@@ -138,6 +138,7 @@ CLASSIC_PAIRED_UI_CONTRACTS = {'ui.classic_music_toggle.v1', 'ui.classic_queue_r
                                'ui.classic_laboratory_datalinks.v1', 'ui.classic_research_priorities.v1'}
 WORKSHOP_SAVE_LOAD_CONTRACTS = {
     TRANCE_ALLOCATION_CONTRACT,
+    'reference.workshop_quantum_reactor.v1',
     'reference.workshop_t1070_dome_queue.v1',
     'reference.workshop_t1070_dome_workforce.v1',
     'reference.workshop_t1070_dome_overlap.v1',
@@ -174,6 +175,7 @@ FIXED_VIEWPORT_CONTRACTS = {
 
 TRACE_CLICK_CONTRACTS = {
     TRANCE_ALLOCATION_CONTRACT,
+    'reference.workshop_quantum_reactor.v1',
     'reference.workshop_cityless.v1',
     'reference.workshop_plasma_probe.v1',
     'reference.workshop_t700_free_upgrade.v1',
