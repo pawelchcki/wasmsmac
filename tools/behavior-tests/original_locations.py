@@ -1408,7 +1408,7 @@ def garrison_campaign_locations(document, metadata, viewport):
 
 
 
-def classic_colony_campaign_pointers(document, metadata, viewport):
+def classic_colony_campaign_pointers(document, metadata, viewport, kinds=('point',)):
     measured = {row['checkpoint']: (('human_measured_geometry', i, 'observed_elements'), row['observed_elements'],
                                     row['frame_sha256'])
                 for i, row in enumerate(document['human_measured_geometry'])}
@@ -1419,13 +1419,15 @@ def classic_colony_campaign_pointers(document, metadata, viewport):
         for i, action in enumerate(document.get(key, ())):
             checkpoint = action['from']
             if 'input_viewport_point' not in action:
-                if 'native_destination' in action:
+                if 'point' in kinds and 'native_destination' in action:
                     yield dict(metadata, checkpoint=checkpoint, kind='point', space=MAP_TILE,
                                label=action['label'], point=action['native_destination'],
                                viewport_sha256=measured[checkpoint][2],
                                pointer=json_pointer((key, i, 'native_destination')), original_key=action['key'])
                 continue
             path, elements, viewport_sha = measured[checkpoint]
+            if 'point' not in kinds and action.get('input_kind') not in ('double_click', 'right_click'):
+                continue
             boxes = list(campaign_geometry(elements, path, checkpoint, viewport, metadata, ('rectangle',)))
             candidates = [row['pointer'] for row in boxes if row['bounds'] == action['bounds']]
             if not candidates and action['label'] == 'ROVER FORMERS OCCUPANT':
@@ -1440,21 +1442,88 @@ def classic_colony_campaign_pointers(document, metadata, viewport):
             if len(candidates) > 1:
                 controls = json_pointer((*path, 'controls')) + '/'
                 candidates = [ptr for ptr in candidates if ptr.startswith(controls)]
+            point = action['input_viewport_point']
+            pick = elements.get('map_pick', {}) if isinstance(elements, dict) else {}
+            pick_control = None
+            if pick.get('point') == point:
+                pick_control = json_pointer((*path, 'map_pick', 'guard_crop'))
+                if not candidates and action.get('input_kind') in ('double_click', 'right_click'):
+                    pick_control = json_pointer((key, i, 'bounds'))
+                    candidates.append(pick_control)
+                    if 'rectangle' in kinds:
+                        yield dict(metadata, checkpoint=checkpoint, viewport_sha256=viewport_sha,
+                                   label=action['label'], viewport_size=viewport, pointer=pick_control,
+                                   kind='rectangle', space=VIEWPORT_SPACE, bounds=action['bounds'],
+                                   role='map-activation' if action['input_kind'] == 'double_click' else 'map-context',
+                                   measurement='guarded-original-map-region')
+            if not candidates and action.get('input_kind') == 'click':
+                control_id = action['label'].lower() + '-tab'
+                for box in boxes:
+                    if box['pointer'] == json_pointer((*path, 'controls', control_id, 'bounds')):
+                        left, top, right, bottom = box['bounds']
+                        if left <= point[0] < right and top <= point[1] < bottom:
+                            candidates.append(box['pointer'])
             control, = candidates
+            if 'point' not in kinds:
+                continue
             entry = dict(metadata, checkpoint=checkpoint, viewport_sha256=viewport_sha,
                          point=action['input_viewport_point'], control_pointer=control, kind='point',
                          space=VIEWPORT_SPACE, label=action['label'], viewport_size=viewport,
                          pointer=json_pointer((key, i, 'input_viewport_point')))
-            if isinstance(elements, dict) and (pick := elements.get('map_pick')):
-                if (pick.get('role') in ('map-activation', 'map-context') and pick.get('point') == entry['point']
-                        and control == json_pointer((*path, 'map_pick', 'guard_crop'))):
-                    entry['target_tile_pointer'] = json_pointer((*path, 'map_pick', 'tile_xy'))
-                    entry['target_canvas_pointer'] = json_pointer((*path, 'map_pick', 'point'))
+            if control == pick_control:
+                entry['target_tile_pointer'] = json_pointer((*path, 'map_pick', 'tile_xy'))
+                entry['target_canvas_pointer'] = json_pointer((*path, 'map_pick', 'point'))
+            if 'input_kind' in action:
+                entry['input_kind'] = action['input_kind']
             if 'mouse_button' in action:
                 entry['mouse_button'] = action['mouse_button']
             if stored := saves.get(checkpoint):
                 entry.update(original_save_sha256=stored['sha256'], original_save_completed_turns=stored['turns'])
             yield entry
+
+
+def classic_city_readback_native_locations(document, frames, metadata):
+    def city_location(path, checkpoint, city, receipt):
+        return dict(metadata, checkpoint=checkpoint, pointer=json_pointer((*path, 'tile')),
+                    kind='point', space=MAP_TILE, label=city['name'], point=city['tile'],
+                    viewport_sha256=frames[checkpoint]['frame_sha256'], source_receipt_sha256=receipt,
+                    production_project=city['project'], production_minerals=city['minerals'],
+                    actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['runtime_id']})
+
+    def unit_location(path, checkpoint, unit, receipt):
+        return dict(metadata, checkpoint=checkpoint, pointer=json_pointer((*path, 'tile')),
+                    kind='point', space=MAP_TILE, label=unit['prototype_name'], point=unit['tile'],
+                    viewport_sha256=frames[checkpoint]['frame_sha256'], source_receipt_sha256=receipt,
+                    native_design_id=unit['prototype'], home_base_id=unit['home'], order_code=unit['order'],
+                    actor={'kind': 'unit', 'owner_slot': unit['owner'], 'native_slot': unit['runtime_id']})
+
+    if survey := document.get('pre_advance_city_readback'):
+        checkpoint = survey['observer_handoff']['to']
+        receipt = survey['native_world_sha256']
+        path = ('pre_advance_city_readback',)
+        yield city_location((*path, 'native_city'), checkpoint, survey['native_city'], receipt)
+        for i, unit in enumerate(survey['native_homed_units']):
+            yield unit_location((*path, 'native_homed_units', i), checkpoint, unit, receipt)
+    for i, starve in enumerate(document.get('gaia_starvation_phases', ())):
+        for phase in ('pending', 'settled'):
+            checkpoint = starve[f'{phase}_checkpoint']
+            receipt = frames[checkpoint]['native_world_sha256']
+            path = ('gaia_starvation_phases', i, phase)
+            row = starve[phase]
+            yield city_location((*path, 'city'), checkpoint, row['city'], receipt)
+            for j, unit in enumerate(row['gaian_rover_formers']):
+                yield unit_location((*path, 'gaian_rover_formers', j), checkpoint, unit, receipt)
+    if build := document.get('observed_command_nexus_build'):
+        for i, event in enumerate(build['measured_city_phases']):
+            yield city_location(('observed_command_nexus_build', 'measured_city_phases', i, 'city'),
+                                event['checkpoint'], event['city'], event['native_world_sha256'])
+    for i, site in enumerate(document.get('morgan_site_phases', ())):
+        path = ('morgan_site_phases', i)
+        checkpoint, receipt = site['checkpoint'], site['native_world_sha256']
+        for j, city in enumerate(site['cities_here']):
+            yield city_location((*path, 'cities_here', j), checkpoint, city, receipt)
+        for j, unit in enumerate(site['local_city_home_actors']):
+            yield unit_location((*path, 'local_city_home_actors', j), checkpoint, unit, receipt)
 
 
 def campaign_native_locations(turn, path, checkpoint, metadata):
@@ -1638,8 +1707,11 @@ def campaign_locations(directory, kinds=('rectangle',)):
                                  ('unchanged_original_selection_excluding_caret_bounds', 'Painted selection excluding caret')):
                 yield dict(evidence, pointer=json_pointer(('unconfirmed_t60_selector', field)),
                            label=label, bounds=selector[field])
-        if 'point' in kinds and classic_colony:
-            yield from classic_colony_campaign_pointers(data, metadata, viewport)
+        if classic_colony:
+            yield from classic_colony_campaign_pointers(data, metadata, viewport, kinds)
+            if 'point' in kinds:
+                frames = {row['checkpoint']: row for row in data['human_measured_geometry']}
+                yield from classic_city_readback_native_locations(data, frames, metadata)
         for index, turn in enumerate(data.get('original_turn_inputs', ())):
             path = ('original_turn_inputs', index)
             frame = dict(metadata, checkpoint=f"MY{2100 + turn['from_native']}", label='TURN COMPLETE',

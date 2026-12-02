@@ -2,7 +2,7 @@
 
 import unittest
 
-from original_locations import VIEWPORT_SPACE, campaign_locations
+from original_locations import MAP_TILE, VIEWPORT_SPACE, campaign_locations
 from test_classic_rival_colony_turn_180_reference import CadenceSlice, ROOT
 
 
@@ -53,6 +53,37 @@ class ClassicRivalColonyTurn330Tests(CadenceSlice, unittest.TestCase):
         index = [r for r in campaign_locations(ROOT,('rectangle',)) if r['case']==self.case]
         self.assertTrue(any(r['space']==VIEWPORT_SPACE and r['checkpoint']==points[2]['checkpoint'] and
                             r['bounds']==support['forces_supported']['rows'][2]['mineral_marker']['bounds'] for r in index))
+
+    def test_readback_controls_and_native_places_are_locatable(self):
+        rows = [r for r in campaign_locations(ROOT, ('point', 'rectangle')) if r['case'] == self.case]
+        rectangles = {r['pointer']: r for r in rows if r['kind'] == 'rectangle'}
+        by_step = {r['checkpoint']: r for r in rows if r['space'] == VIEWPORT_SPACE and 'control_pointer' in r}
+        checks = (
+            ('map', 'double_click', [528, 264], [502, 239, 558, 284]),
+            ('city-resource', 'click', [512, 310], [448, 299, 576, 319]),
+            ('city-support', 'click', [380, 310], [318, 299, 446, 319]),
+            ('map-returned', 'right_click', [528, 360], [508, 348, 545, 371]),
+        )
+        for suffix, input_kind, point, bounds in checks:
+            row = by_step[f'my2421-city-readback-{suffix}']
+            control = rectangles[row['control_pointer']]
+            self.assertEqual((row['input_kind'], row['point'], control['bounds']), (input_kind, point, bounds))
+            self.assertEqual(row['viewport_sha256'], control['viewport_sha256'])
+        for suffix, tile in (('map', [67, 57]), ('map-returned', [67, 59])):
+            row = by_step[f'my2421-city-readback-{suffix}']
+            self.assertTrue(any(r['pointer'] == row['target_tile_pointer'] and r['point'] == tile
+                                for r in rows if r['space'] == MAP_TILE))
+        native = [r for r in rows if r['space'] == MAP_TILE]
+        home = [r for r in native if r['pointer'].startswith('/pre_advance_city_readback/native_homed_units/')]
+        self.assertEqual([r['home_base_id'] for r in home], [0] * 7)
+        self.assertEqual([(r['point'], r['order_code']) for r in home[-2:]], [([67, 59], 4), ([68, 58], 7)])
+        starvation = [r for r in native if r['pointer'].startswith('/gaia_starvation_phases/')]
+        self.assertEqual(len(starvation), 12)
+        nexus = [r for r in native if r['pointer'].startswith('/observed_command_nexus_build/')]
+        self.assertEqual([(r['point'], r['production_project']) for r in nexus], [([78, 60], q) for q in (-40, -40, 390, 390)])
+        present = [r for r in native if r['pointer'].startswith('/morgan_site_phases/') and r['actor']['kind'] == 'base']
+        self.assertEqual([(r['checkpoint'], r['point'], r['label']) for r in present],
+                         [('my2430-advance', [49, 45], 'Morgan Interstellar')])
 
     def test_authentic_starvation_focus_and_command_nexus_build(self):
         starving = self.record['gaia_starvation_phases']
