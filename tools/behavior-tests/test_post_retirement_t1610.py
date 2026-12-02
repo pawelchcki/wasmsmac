@@ -93,7 +93,7 @@ class SolarStormPublishedTests(unittest.TestCase):
     def test_exact_published_original_and_independent_geometry(self):
         self.assertEqual((len(self.raw), sha256(self.raw).hexdigest()), PIN)
         self.assertEqual((len(self.geometry), sha256(self.geometry).hexdigest()),
-                         (115927, '0e41f5345f6d956345db8640a348590a5a6a7394126f438c07061e25514f9bbd'))
+                         (124208, '6dbce49e810a37d3bb16ae68207268bc050097730e3aa16a2ef83a94f1ba2d51'))
         trace.validate(json.loads(self.raw))
 
     def test_original_storm_report_research_and_orbital_action_locations(self):
@@ -131,3 +131,19 @@ class SolarStormPublishedTests(unittest.TestCase):
         self.assertNotEqual(sites[0]['source_receipt_sha256'], sites[1]['source_receipt_sha256'])
         cities = [r for r in self.rows if 'stored_intakes' in r and r.get('native_turn') in range(1607, 1612)]
         self.assertEqual([r['stored_intakes'][-1] for r in cities], [3, 2, 3, 2, 9, 6, 3, 2, 3, 2])
+
+    def test_turn_complete_and_secondary_original_glyph_positions(self):
+        rectangles = {(r['source'], r['pointer']): r for r in self.rows if r['kind'] == 'rectangle'}
+        turns = [r for r in self.rows if r['kind'] == 'point' and r['label'] == 'Turn Complete']
+        self.assertEqual(len(turns), 10)
+        for turn in turns:
+            link = turn['related_control']
+            rectangle = rectangles[link['source'], link['pointer']]
+            self.assertEqual(rectangle['role'], 'button-label')
+            self.assertEqual(turn['viewport_sha256'], rectangle['viewport_sha256'])
+            left, top, right, bottom = rectangle['bounds']
+            x, y = turn['point']
+            self.assertTrue(left <= x < right and top <= y < bottom)
+        self.assertEqual(sum(r.get('role') == 'control-word' for r in self.rows), 20)
+        glyphs = [r for r in self.rows if r.get('role') in ('control-label', 'heading', 'option-label')]
+        self.assertEqual([r['original_action_index'] for r in glyphs], [3477, 3515] + [3485] * 4 + [3516] * 4)

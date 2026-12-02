@@ -2569,6 +2569,44 @@ def solar_storm_project_readback_locations(audit, geometry, metadata):
                    actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['base_slot']})
 
 
+def solar_storm_glyph_locations(audit, geometry, metadata, viewport):
+    phases = {phase['actual_input_index']: phase for phase in geometry['original_episode_phases']}
+    for ordinal, key in ((3477, 'original_ok'), (3515, 'measured_original_ok_label')):
+        phase = phases[ordinal]
+        i = phase['episode_index']
+        glyph = audit['episodes'][i]['measurement'][key]
+        frame = dict(metadata, checkpoint=phase['stage'], original_action_index=ordinal,
+                     viewport_sha256=phase['actual_frame_sha256'], source_receipt_sha256=audit['episodes'][i]['source']['sha256'])
+        if 'named_frame_sha256' in phase:
+            frame['measurement_reference_viewport_sha256'] = phase['named_frame_sha256']
+        yield rectangle(frame, ('audit', 'episodes', i, 'measurement', key, 'bounds'), glyph['text'],
+                        glyph['bounds'], viewport_size=viewport, role='control-label')
+    phase = phases[3485]
+    i = phase['episode_index']
+    event = audit['episodes'][i]
+    frame = dict(metadata, checkpoint=phase['stage'], original_action_index=3485,
+                 viewport_sha256=phase['actual_frame_sha256'], source_receipt_sha256=event['source']['sha256'])
+    for j, control in enumerate(event['measurement']['measure_control_bounds']):
+        glyph = control['glyph']
+        path = ('audit', 'episodes', i, 'measurement', 'measure_control_bounds', j, 'glyph', 'bounds')
+        yield rectangle(frame, path, glyph['text'], glyph['bounds'], viewport_size=viewport, role='control-label')
+    phase = phases[3516]
+    i, chooser = next((i, event) for i, event in enumerate(audit['episodes']) if event['source_id'].endswith('surface.actual-cards'))
+    reading = chooser['measurement']
+    if reading['frame_sha256'] != phase['actual_frame_sha256']:
+        raise ValueError('Original chooser glyphs differ from the actual original choice frame')
+    frame = dict(metadata, checkpoint=phase['stage'], original_action_index=3516,
+                 viewport_sha256=reading['frame_sha256'], source_receipt_sha256=chooser['source']['sha256'])
+    path = ('audit', 'episodes', i, 'measurement')
+    caption = reading['caption']
+    yield rectangle(frame, (*path, 'caption', 'bounds'), caption['painted_label'], caption['bounds'],
+                    viewport_size=viewport, role='heading')
+    for j, card in enumerate(reading['first_card_row']):
+        for k, glyph in enumerate(card['title_rows']):
+            yield rectangle(frame, (*path, 'first_card_row', j, 'title_rows', k, 'bounds'), glyph['painted_label'],
+                            glyph['bounds'], viewport_size=viewport, role='option-label')
+
+
 def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source=RECOVERED_SAVE_SOURCE):
     geometry_source = source.with_name(f'{source.stem}-geometry.json')
     path = directory / source
@@ -2586,6 +2624,8 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
     common = dict(source=source.as_posix(), edition='alien-crossfire', executable_sha256=EXECUTABLE,
                   case=source.stem, observation_mode=document['mode'], original_epoch='recovery')
     audit = document['audit']
+    if source == RECOVERED_SOLAR_STORM_SOURCE and 'rectangle' in kinds:
+        yield from solar_storm_glyph_locations(audit, geometry, common, viewport)
     linked_nessus_actions = set()
     if 'point' in kinds and source in (RECOVERED_APPLIED_GRAVITONICS_SOURCE, RECOVERED_REPEAT_SUNSPOT_SOURCE,
                                       RECOVERED_OAK_THRESHOLD_SOURCE, RECOVERED_SENTIENT_ECONOMETRICS_SOURCE,
@@ -2872,6 +2912,31 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
                                point=queue['tile'], source_receipt_sha256=receipt,
                                production_project=queue['project'], production_minerals=queue['minerals'],
                                actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
+    turn_frames = {}
+    if turn_labels := geometry.get('original_turn_complete_labels'):
+        actions = {action['index']: action for action in document['original_inputs'] if action['action'] == 'turn-complete'}
+        for i, observed in enumerate(turn_labels):
+            index = observed['action_index']
+            action = actions[index]
+            x, y = action['point']
+            left, top, right, bottom = observed['observed_label_bounds']
+            if action['year'] != observed['year'] or not (left <= x < right and top <= y < bottom):
+                raise ValueError('Original Turn Complete label differs from the observed journal action')
+            frame = observed['observed_preturn_frame_sha256']
+            turn_frames[index] = frame
+            meta = dict(common, source=geometry_source.as_posix(), viewport_sha256=frame,
+                        checkpoint=f"recovery:MY{observed['year']}:turn-complete", original_action_index=index,
+                        source_receipt_sha256=audit['journal_source']['sha256'],
+                        verified_region_rgb_sha256=observed['region_rgb_sha256'])
+            path = ('original_turn_complete_labels', i)
+            control = rectangle(meta, (*path, 'observed_label_bounds'), observed['observed_label'],
+                                observed['observed_label_bounds'], viewport_size=viewport, role='button-label')
+            controls[index] = control
+            if 'rectangle' in kinds:
+                yield control
+                for j, word in enumerate(observed['word_bounds']):
+                    yield rectangle(meta, (*path, 'word_bounds', j, 'bounds'), word['label'], word['bounds'],
+                                    viewport_size=viewport, role='control-word')
     if forecast := geometry.get('original_hercules_forecast'):
         index = forecast['original_action_index']
         actual = next(action for action in document['original_inputs'] if action['index'] == index)
@@ -3076,6 +3141,8 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
             label = 'Turn Complete' if action['action'] == 'turn-complete' else 'Original pointer input'
             if before := action.get('actual_frame'):
                 meta['viewport_sha256'] = before['sha256']
+            elif index in turn_frames:
+                meta['viewport_sha256'] = turn_frames[index]
             if control := controls.get(index):
                 if meta['viewport_sha256'] != control['viewport_sha256']:
                     raise ValueError('Measured original notice pointer frame differs')
