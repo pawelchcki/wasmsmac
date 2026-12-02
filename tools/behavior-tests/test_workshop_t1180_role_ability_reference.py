@@ -2,8 +2,8 @@
 
 import unittest
 
-from original_locations import VIEWPORT_SPACE, element_metadata, trace_input_clicks, walk_geometry
-from test_workshop_t1180_quantum_draft_cancel_reference import SIZE, SOURCE, bundle, elements
+from original_locations import VIEWPORT_SPACE, element_metadata, locations, trace_input_clicks, walk_geometry
+from test_workshop_t1180_quantum_draft_cancel_reference import ROOT, SIZE, SOURCE, bundle, elements
 
 
 STEM = 'workshop-t1180-role-ability'
@@ -133,3 +133,18 @@ class WorkshopT1180RoleAbilityTests(unittest.TestCase):
             self.assertEqual(sum(row['faction_vehicle_counts'].values()), 2048)
             self.assertEqual((row['city_queues'], row['all_faction_energy'], row['faction_vehicle_counts']),
                              (first['city_queues'], first['all_faction_energy'], first['faction_vehicle_counts']))
+
+    def test_public_locations_link_all_original_role_and_load_clicks(self):
+        rows = [r for r in locations(ROOT.parent, ('point', 'rectangle')) if r['case'] == STEM]
+        rectangles = {r['pointer']: r for r in rows if r['kind'] == 'rectangle'}
+        clicks = [r for r in rows if r['kind'] == 'point' and 'control_id' in r]
+        self.assertEqual(len(clicks), len({r['pointer'] for r in clicks}))
+        self.assertEqual(len(clicks), 19)
+        self.assertEqual([r['point'] for r in clicks if '/load/' in r['pointer']], [[425, 216], [438, 512], [357, 469]])
+        for click in clicks:
+            self.assertEqual((click['space'], click['viewport_size'], click['repeat']), (VIEWPORT_SPACE, SIZE, 2))
+            control = rectangles[click['control_pointer']]
+            self.assertEqual(click['checkpoint'], control['checkpoint'])
+            x, y = click['point']
+            left, top, right, bottom = control['bounds']
+            self.assertTrue(left <= x < right and top <= y < bottom)
