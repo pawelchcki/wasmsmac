@@ -1051,10 +1051,11 @@ def locations(directory, kinds=('rectangle',)):
 
 def campaign_geometry(elements, path, checkpoint, viewport, metadata, kinds):
     pick = elements.get('map_pick', {}) if isinstance(elements, dict) else {}
-    if 'rectangle' in kinds and pick.get('role') == 'map-activation' and is_rectangle(pick.get('guard_crop')):
+    if ('rectangle' in kinds and pick.get('role') in ('map-activation', 'map-context')
+            and is_rectangle(pick.get('guard_crop'))):
         yield dict(metadata, checkpoint=checkpoint, label=pick['label'], kind='rectangle', space=VIEWPORT_SPACE,
                    viewport_size=viewport, pointer=json_pointer((*path, 'map_pick', 'guard_crop')),
-                   bounds=pick['guard_crop'], role='map-activation', measurement='guarded-original-map-region')
+                   bounds=pick['guard_crop'], role=pick['role'], measurement='guarded-original-map-region')
     options = {row['id']: (i, row['native_id']) for i, row in enumerate(elements)
                if isinstance(row, dict) and row.get('role') == 'option' and type(row.get('native_id')) is int
                and isinstance(row.get('id'), str) and is_rectangle(row.get('bounds'))}
@@ -1432,10 +1433,12 @@ def classic_colony_campaign_pointers(document, metadata, viewport):
                          space=VIEWPORT_SPACE, label=action['label'], viewport_size=viewport,
                          pointer=json_pointer((key, i, 'input_viewport_point')))
             if isinstance(elements, dict) and (pick := elements.get('map_pick')):
-                if (pick.get('role') == 'map-activation' and pick.get('point') == entry['point']
+                if (pick.get('role') in ('map-activation', 'map-context') and pick.get('point') == entry['point']
                         and control == json_pointer((*path, 'map_pick', 'guard_crop'))):
                     entry['target_tile_pointer'] = json_pointer((*path, 'map_pick', 'tile_xy'))
                     entry['target_canvas_pointer'] = json_pointer((*path, 'map_pick', 'point'))
+            if 'mouse_button' in action:
+                entry['mouse_button'] = action['mouse_button']
             if stored := saves.get(checkpoint):
                 entry.update(original_save_sha256=stored['sha256'], original_save_completed_turns=stored['turns'])
             yield entry
@@ -1502,7 +1505,8 @@ def campaign_locations(directory, kinds=('rectangle',)):
         if 'point' in kinds and classic_colony:
             frames = {row['checkpoint']: row['frame_sha256'] for row in data['human_measured_geometry']}
             targets = (('road_target_native_samples', 'Original road target'),
-                       ('cultivation_target_native_samples', 'Original farm target'))
+                       ('cultivation_target_native_samples', 'Original farm target'),
+                       ('farm_target_native_samples', 'Original farm target'))
             for field, label in targets:
                 for j, sample in enumerate(data.get(field, ())):
                     checkpoint, tile = sample['checkpoint'], sample['target']

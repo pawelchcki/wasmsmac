@@ -44,8 +44,16 @@ class ClassicRivalColonyTurn270Tests(CadenceSlice, unittest.TestCase):
         self.assertEqual(status['unit_hud']['work_estimate'],{'label':'TURNS TO GO: 3','bounds':[14,712,108,721]})
         self.assertEqual(status['occupant_estimate']['label'],'3 TURNS')
         self.assertEqual(status['tile_hud']['road']['label'],'ROAD')
-        index = [r for r in campaign_locations(ROOT,('rectangle',)) if r['case']==self.case]
-        self.assertTrue(any(r['space']==VIEWPORT_SPACE and r['checkpoint']==clicked['from'] and r['bounds']==row['bounds'] for r in index))
+        index = [r for r in campaign_locations(ROOT, ('point', 'rectangle')) if r['case'] == self.case]
+        self.assertTrue(any(r['space'] == VIEWPORT_SPACE and r['checkpoint'] == clicked['from']
+                            and r.get('bounds') == row['bounds'] for r in index))
+        context_click, = (r for r in index if r['checkpoint'] == stamp+'map' and r.get('mouse_button') == 3)
+        target, = (r for r in index if r['pointer'] == context_click['target_tile_pointer'])
+        guard, = (r for r in index if r['pointer'] == context_click['control_pointer'])
+        self.assertEqual((context_click['point'], target['point'], guard['bounds']), ([528, 312], [67, 59], [510, 301, 546, 325]))
+        pending = [r for r in index if r['label'] == 'Original farm target']
+        self.assertEqual(len(pending), len(tile_samples))
+        self.assertTrue(all(r['terrain_state']['farm'] is False for r in pending))
 
     def test_research_and_genuine_rival_authorizations(self):
         reward = self.checkpoints['my2364-advance']['observed_elements']
