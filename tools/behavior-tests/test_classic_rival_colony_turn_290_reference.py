@@ -49,6 +49,9 @@ class ClassicRivalColonyTurn290Tests(FarmCarryForward, unittest.TestCase):
         indexed = [r for r in campaign_locations(ROOT,('point','rectangle')) if r['case']==self.case]
         self.assertTrue(any(r['space']==VIEWPORT_SPACE and r['checkpoint']==built['checkpoint'] and
                             r['bounds']==painted['production_notice']['bounds'] for r in indexed))
+        birth, = [r for r in indexed if r.get('first_observed_at_birth')]
+        self.assertEqual((birth['point'], birth['actor']['native_slot'], birth['home_base_id']), ([67, 57], 125, 0))
+        self.assertEqual(birth['viewport_sha256'], self.checkpoints[built['checkpoint']]['frame_sha256'])
         for point in ([67,57],[67,59]):
             self.assertTrue(any(r['space']==MAP_TILE and r['checkpoint']=='MY2385' and r['point']==point and
                                 r['actor']['owner_slot']==1 for r in indexed))

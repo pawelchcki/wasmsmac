@@ -1516,6 +1516,22 @@ def campaign_locations(directory, kinds=('rectangle',)):
                                native_world_sha256=sample['native_world_sha256'],
                                pointer=json_pointer((field, j, 'target', 'tile')),
                                terrain_state={k: tile[k] for k in ('items', 'road', 'farm') if k in tile})
+            if birth := data.get('second_rover_birth'):
+                for j, sample in enumerate(birth['native_samples']):
+                    checkpoint, city = sample['checkpoint'], sample['city']
+                    path = ('second_rover_birth', 'native_samples', j)
+                    native = dict(metadata, checkpoint=checkpoint, kind='point', space=MAP_TILE,
+                                  viewport_sha256=frames[checkpoint], source_receipt_sha256=sample['native_world_sha256'])
+                    yield dict(native, pointer=json_pointer((*path, 'city', 'tile')), label=city['name'], point=city['tile'],
+                               production_project=city['project'], production_minerals=city['minerals'],
+                               actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['runtime_id']})
+                    for k, unit in enumerate(sample['gaian_rover_formers']):
+                        born_here = (checkpoint == birth['receipt_at_settlement']
+                                     and unit['runtime_id'] == birth['new_runtime_slot'])
+                        yield dict(native, pointer=json_pointer((*path, 'gaian_rover_formers', k, 'tile')),
+                                   label=unit['prototype_name'], point=unit['tile'], native_design_id=unit['prototype'],
+                                   home_base_id=unit['home'], order_code=unit['order'], first_observed_at_birth=born_here,
+                                   actor={'kind': 'unit', 'owner_slot': unit['owner'], 'native_slot': unit['runtime_id']})
         if 'point' in kinds and classic_colony and (boundaries := data.get('same_year_native_boundaries')):
             frames = {row['checkpoint']: row['frame_sha256'] for row in data['human_measured_geometry']}
             for i, world in enumerate(boundaries):
