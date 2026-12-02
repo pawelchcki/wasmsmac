@@ -900,7 +900,8 @@ def rover_campaign_locations(document, metadata, viewport, kinds):
     provenance = document.get('provenance', {})
     retirement = (document['retirement'] if 'retirement_cancellation_observation_sha256' in provenance else None)
     upgrade = ('original_save_observation_sha256' in provenance and 'activation' in document and 'upgrade' in document)
-    oak_route = 'completed_prototype_observation_sha256' in provenance or retirement is not None or upgrade
+    bulk = document.get('bulk_upgrade') if 'individual_upgrade_observation_sha256' in provenance else None
+    oak_route = 'completed_prototype_observation_sha256' in provenance or retirement is not None or upgrade or bulk
     if not oak_route and not rehome and not go_home and 'route_tile_occupants' not in document:
         return
     if rehome and 'rectangle' in kinds:
@@ -925,17 +926,21 @@ def rover_campaign_locations(document, metadata, viewport, kinds):
                        production_project=oak['project'], production_minerals=oak['minerals'],
                        actor={'kind': 'base', 'owner_slot': oak['owner_slot'], 'native_slot': oak['native_slot']})
     actor_paths = {}
+    bulk_subjects = {}
     stage_indices = {stage['stage']: i for i, stage in enumerate(document['stages'])}
     for i, stage in enumerate(document['stages']):
         checkpoint = stage['stage']
         entry = dict(metadata, checkpoint=checkpoint, viewport_sha256=stage['first']['frame_sha256'],
                      source_receipt_sha256=stage['first']['native_receipt_sha256'])
-        actor = stage['actor']
+        actor_field = 'unit_scope' if bulk else 'actor'
+        actor = stage[actor_field]
         single = isinstance(actor, dict)
         for j, unit in enumerate((actor,) if single else actor):
-            path = ('stages', i, 'actor')
+            path = ('stages', i, actor_field)
             target = json_pointer(path if single else (*path, j))
             actor_paths[checkpoint] = target
+            if bulk and unit in bulk['active_source_units']:
+                bulk_subjects.setdefault(checkpoint, []).append(target)
             yield dict(entry, pointer=target, kind='point', space=MAP_TILE,
                        label=unit['prototype_name'], point=[unit['x'], unit['y']], fields=['x', 'y'],
                        home_base_id=unit['home_base_id'], order_code=unit['order_code'],
@@ -990,6 +995,8 @@ def rover_campaign_locations(document, metadata, viewport, kinds):
             entry['control_pointer'] = json_pointer(('human_measured_geometry', j, 'observed_elements', controls[0], 'bounds'))
         if upgrade and action['element'] in ('recon-icon-pixels', 'activate-ok', 'upgrade-command'):
             entry['subject_actor_pointer'] = actor_paths[checkpoint]
+        if bulk and action['element'] == 'upgrade':
+            entry['subject_actor_pointers'] = bulk_subjects[checkpoint]
         yield dict(entry, pointer=json_pointer(('actual_inputs', i, 'point')), kind='point',
                    space=VIEWPORT_SPACE, point=action['point'])
     if go_home:
