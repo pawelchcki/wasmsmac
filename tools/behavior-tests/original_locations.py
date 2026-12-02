@@ -142,6 +142,7 @@ CLASSIC_OPPONENT_OPENING_CONTRACT = 'ui.classic_opponent_opening.v1'
 CLASSIC_RIVAL_FOUNDING_CONTRACTS = {'ui.classic_rival_founding.v1', 'ui.classic_rival_founding_cadence.v1'}
 QUANTUM_DRAFT_CANCEL_CONTRACT = 'reference.workshop_t1180_quantum_draft_cancel.v1'
 QUANTUM_TWO_PROJECTS_CONTRACT = 'reference.workshop_t1180_quantum_two_projects.v1'
+QUANTUM_WAITING_PROJECT_CONTRACT = 'reference.workshop_t1180_quantum_waiting_project.v1'
 QUANTUM_DRAFT_TITLE_GEOMETRY = Path('state_trace/workshop-t1180-quantum-draft-title-geometry.json')
 WORKSHOP_SAVE_LOAD_CONTRACTS = {
     TRANCE_ALLOCATION_CONTRACT,
@@ -151,6 +152,7 @@ WORKSHOP_SAVE_LOAD_CONTRACTS = {
     'reference.workshop_t1180_quantum_apply_yes.v1',
     'reference.workshop_t1180_quantum_apply_all.v1',
     QUANTUM_TWO_PROJECTS_CONTRACT,
+    QUANTUM_WAITING_PROJECT_CONTRACT,
     'reference.workshop_t1070_dome_queue.v1',
     'reference.workshop_t1070_dome_workforce.v1',
     'reference.workshop_t1070_dome_overlap.v1',
@@ -193,6 +195,7 @@ TRACE_CLICK_CONTRACTS = {
     'reference.workshop_t1180_quantum_apply_yes.v1',
     'reference.workshop_t1180_quantum_apply_all.v1',
     QUANTUM_TWO_PROJECTS_CONTRACT,
+    QUANTUM_WAITING_PROJECT_CONTRACT,
     'reference.workshop_cityless.v1',
     'reference.workshop_plasma_probe.v1',
     'reference.workshop_t700_free_upgrade.v1',
@@ -949,7 +952,7 @@ def locations(directory, kinds=('rectangle',)):
                             if contract == 'reference.workshop_t1070_dome_queue.v1' and control == 'capital-map-tile':
                                 entry['target_tile_pointer'] = json_pointer(('observations', index, 'output', *stage_path,
                                                                              'queue', 'tile'))
-                            if contract == QUANTUM_TWO_PROJECTS_CONTRACT and control == 'capital-map-tile':
+                            if contract in (QUANTUM_TWO_PROJECTS_CONTRACT, QUANTUM_WAITING_PROJECT_CONTRACT) and control == 'capital-map-tile':
                                 capital = (*stage_path, 'city_projection', 'capital')
                                 entry['target_tile_pointer'] = json_pointer(('observations', index, 'output', *capital, 'tile_xy'))
                                 entry['target_canvas_pointer'] = json_pointer(('observations', index, 'output', *capital, 'tile_viewport_point'))
