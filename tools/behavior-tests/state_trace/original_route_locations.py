@@ -60,10 +60,11 @@ RECOVERED_STASIS_GARRISON_SOURCE = RECOVERED_XENOEMPATHY_SOURCE.with_name('citiz
 RECOVERED_LATE_MARKET_SOURCE = RECOVERED_STASIS_GARRISON_SOURCE.with_name('citizen-gaian-my3641.json')
 RECOVERED_EPIDEMIC_SOURCE = RECOVERED_LATE_MARKET_SOURCE.with_name('citizen-gaian-my3651.json')
 RECOVERED_GAIAN_GROWTH_SOURCES = tuple(RECOVERED_EPIDEMIC_SOURCE.with_name(f'citizen-gaian-my{year}.json')
-                                      for year in (3661, 3671, 3681, 3691, 3701, 3711))
+                                      for year in (3661, 3671, 3681, 3691, 3701, 3711, 3721))
 RECOVERED_PHOLUS_SOURCE = RECOVERED_EPIDEMIC_SOURCE.with_name('citizen-gaian-my3681.json')
 RECOVERED_FOURTH_OAK_RESET_SOURCE = RECOVERED_EPIDEMIC_SOURCE.with_name('citizen-gaian-my3701.json')
 RECOVERED_SOLAR_STORM_SOURCE = RECOVERED_EPIDEMIC_SOURCE.with_name('citizen-gaian-my3711.json')
+RECOVERED_ORBITAL_REBUILD_SOURCE = RECOVERED_EPIDEMIC_SOURCE.with_name('citizen-gaian-my3721.json')
 SOLAR_FLARE_SOURCE = Path('state_trace/solar-flare-campaign-observations/citizen-gaian-my2666.json')
 ASTEROID_SOURCE = Path('state_trace/asteroid-campaign-observations/citizen-gaian-my2682.json')
 COMMAND_NEXUS_SOURCE = Path('state_trace/command-nexus-campaign-observations/citizen-gaian-command-nexus.json')
@@ -2607,6 +2608,60 @@ def solar_storm_glyph_locations(audit, geometry, metadata, viewport):
                             glyph['bounds'], viewport_size=viewport, role='option-label')
 
 
+def post_save_satellite_locations(document, geometry, source, geometry_source, metadata, kinds, viewport):
+    report = document['audit']['post_save_original_satellite']
+    path = ('audit', 'post_save_original_satellite')
+    allowed_receipts = {r['source']['sha256'] for r in report['original_measurements'].values()}
+    for i, (stage, actual) in enumerate(zip(geometry['post_save_satellite_phases'], report['post_save_inputs'], strict=True)):
+        frame = actual['actual_frame']['sha256']
+        receipt = stage['original_measurement_sha256']
+        if ((stage['actual_input_index'], stage['actual_frame_sha256']) != (actual['index'], frame)
+                or actual['index'] <= report['after_save_action'] or receipt not in allowed_receipts):
+            raise ValueError('Measured post-save Satellite Summary differs from its guarded original input')
+        meta = dict(metadata, checkpoint=stage['checkpoint'], original_action_index=actual['index'],
+                    viewport_sha256=frame, source_receipt_sha256=receipt, observation_phase='post-save')
+        named = stage.get('named_frame_sha256')
+        if named:
+            if actual['input'] is not None or named != actual['measured_frame_sha256'] or named == frame:
+                raise ValueError('Measured post-save menu region differs from its original frames')
+        elif actual['input'] is None or actual['measured_frame_sha256'] != frame:
+            raise ValueError('Original post-save report lacks its actual frame')
+        for j, element in enumerate(stage['paint']):
+            extra = {key: element[key] for key in ('role', 'measurement', 'selected', 'owner_slot', 'column', 'value')
+                     if key in element}
+            if named:
+                extra.update(measurement_reference_viewport_sha256=named,
+                             matched_region_rgb_sha256=stage['matched_region_rgb_sha256'][element['id']])
+            row = rectangle(dict(meta, source=geometry_source.as_posix()), ('post_save_satellite_phases', i, 'paint', j, 'bounds'),
+                            element['label'], element['bounds'], viewport_size=viewport, **extra)
+            if 'rectangle' in kinds:
+                yield row
+            if 'point' in kinds and element['id'] == stage['activated_control']:
+                x, y = actual['point']
+                left, top, right, bottom = row['bounds']
+                if not (left <= x < right and top <= y < bottom):
+                    raise ValueError('Post-save original input falls outside the measured control')
+                link = {field: row[field] for field in ('source', 'pointer', 'viewport_sha256')}
+                yield dict(meta, source=source.as_posix(), kind='point', space=VIEWPORT_SPACE,
+                           viewport_size=viewport, label=element['label'], point=actual['point'],
+                           pointer=pointer((*path, 'post_save_inputs', i, 'point')), related_control=link,
+                           native_year=actual['native_year'], original_source_sha256=report['supplement_index']['sha256'])
+    if 'point' in kinds:
+        for i, (checkpoint, sample) in enumerate(zip(('post-save-satellite-report', 'post-save-satellite-return-map'),
+                                                      report['project_readbacks'], strict=True)):
+            m = sample['measurement']
+            city, = m['project_city_queues']
+            if city['base_slot'] != m['project_location_slot']:
+                raise ValueError('Post-save native Pholus location differs from the original project registry')
+            yield dict(metadata, checkpoint=checkpoint, observation_phase='post-save', kind='point', space=MAP_TILE,
+                       label=m['native_name'], point=city['tile'], viewport_sha256=m['frame_sha256'], native_turn=m['native_turn'],
+                       source_receipt_sha256=sample['source']['sha256'], native_world_sha256=m['checkpoint_sha256'],
+                       pointer=pointer((*path, 'project_readbacks', i, 'measurement', 'project_city_queues', 0, 'tile')),
+                       project=m['project_id'], project_location_slot=m['project_location_slot'],
+                       production_project=city['project'], production_minerals=city['minerals'],
+                       actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['base_slot']})
+
+
 def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source=RECOVERED_SAVE_SOURCE):
     geometry_source = source.with_name(f'{source.stem}-geometry.json')
     path = directory / source
@@ -3090,6 +3145,8 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
                 matched_controls[click['index']] = (record, click, None)
             if 'rectangle' in kinds:
                 yield record
+    if source == RECOVERED_ORBITAL_REBUILD_SOURCE:
+        yield from post_save_satellite_locations(document, geometry, source, geometry_source, common, kinds, viewport)
     if 'point' in kinds:
         market_readbacks = {}
         if source in (RECOVERED_HERCULES_MARKET_SOURCE, RECOVERED_MARKET_DEADLINES_SOURCE,
