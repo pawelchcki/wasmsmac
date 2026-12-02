@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "name": "Original Classic stock Former primitive and compound work",
+  "cases": [
+    {"id":"classic-former-farm","algorithm":"state_trace.classic_former_work.v1","input":{"technologies":[],"orders":[["CULTIVATE FARM",7]]}},
+    {"id":"classic-former-mine","algorithm":"state_trace.classic_former_work.v1","input":{"technologies":[],"orders":[["CONSTRUCT MINE",11]]}},
+    {"id":"classic-former-solar","algorithm":"state_trace.classic_former_work.v1","input":{"technologies":[],"orders":[["CONSTRUCT SOLAR COLLECTOR",7]]}},
+    {"id":"classic-former-forest","algorithm":"state_trace.classic_former_work.v1","input":{"technologies":[],"orders":[["PLANT FOREST",7]]}},
+    {"id":"classic-former-road-and-mag-tube","algorithm":"state_trace.classic_former_work.v1","input":{"technologies":["Magnets"],"orders":[["BUILD ROAD",3],["BUILD MAG TUBE",7]]}},
+    {"id":"classic-former-sensor-array","algorithm":"state_trace.classic_former_work.v1","input":{"technologies":[],"orders":[["CONSTRUCT SENSOR ARRAY",7]]}},
+    {"id":"classic-former-land-fungus","algorithm":"state_trace.classic_former_work.v1","input":{"technologies":["EcoEng"],"orders":[["PLANT FUNGUS",10],["REMOVE FUNGUS",10]]}},
+    {"id":"classic-former-farm-solar-road","algorithm":"state_trace.classic_former_work.v1","input":{"technologies":[],"orders":[["FARM+SOLAR+ROAD",16]]}},
+    {"id":"classic-former-soil-enricher","algorithm":"state_trace.classic_former_work.v1","input":{"technologies":["EcoEng2"],"orders":[["CULTIVATE FARM",7],["CONSTRUCT SOIL ENRICHER",11]]}},
+    {"id":"classic-former-condenser","algorithm":"state_trace.classic_former_work.v1","input":{"technologies":["EcoEng"],"orders":[["CONSTRUCT CONDENSER",16]]}},
+    {"id":"classic-former-echelon-mirror","algorithm":"state_trace.classic_former_work.v1","input":{"technologies":["EcoEng"],"orders":[["CONSTRUCT ECHELON MIRROR",16]]}},
+    {"id":"classic-former-farm-mine-road","algorithm":"state_trace.classic_former_work.v1","input":{"technologies":[],"orders":[["FARM+MINE+ROAD",18]]}}
+  ]
+}
