@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "name": "Original Sea Former raises a deep ocean tile",
+  "cases": [
+    {
+      "id": "workshop-sea-former-funded-deep-raise",
+      "algorithm": "ui.workshop_sea_floor_raise.v1",
+      "input": {
+        "sealed_sea_former_sha256": "b24ad37ba87e299cba9815b7ffadc12a57ef4393e183016946dc0ddffb239f9b",
+        "initial_depth_edit": {"tile": [23, 67], "prior_contour": 50, "loaded_contour": 36},
+        "starting_source": {"added_tech": "EnvEcon", "prior_energy_bonus": 250, "funded_energy_bonus": 350},
+        "viewport": [1024, 768],
+        "known_source_checkpoints": 19,
+        "first_native_year": 2,
+        "last_native_year": 14
+      }
+    }
+  ]
+}
