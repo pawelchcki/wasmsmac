@@ -1,6 +1,8 @@
 """Verify distinct original Classic protected-load contact and combat stops."""
 
 from pathlib import Path
+from shutil import copyfile
+from tempfile import TemporaryDirectory
 import unittest
 
 from compare import read_json
@@ -91,3 +93,29 @@ class ClassicRivalColonyStopsTests(unittest.TestCase):
             former, = (row for row in units(world, 1) if row['tile'] == [67, 57] and row['prototype_name'] == 'Formers')
             self.assertEqual((former['home'], former['damage']), (0, 0))
         self.assertEqual([cities(world)[0]['minerals'] for world in (before, after)], [6, 10])
+
+    def test_scoped_campaign_index_keeps_each_original_point_and_region(self):
+        completed = 'classic-rival-colony-cadence-reload-turn-090'
+        relative = RECORDS.relative_to(ROOT)
+        with TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            (root / relative).mkdir(parents=True)
+            for case in (CONTACT, COMBAT, completed):
+                file = f'{case}.json'
+                copyfile(RECORDS / file, root / relative / file)
+            indexed = list(campaign_locations(root, ('point', 'rectangle')))
+        for case, native, rectangles, physical in ((CONTACT, 455, 283, 26), (COMBAT, 200, 40, 5), (completed, 1429, 853, 71)):
+            rows = [row for row in indexed if row['case'] == case]
+            regions = {row['pointer']: row for row in rows if row['kind'] == 'rectangle'}
+            clicks = [row for row in rows if row['pointer'].startswith(('/actual_inputs/', '/load_inputs/'))]
+            self.assertEqual((sum('actor' in r for r in rows), len(regions), len(clicks)), (native, rectangles, physical))
+            for click in clicks:
+                rectangle = regions[click['control_pointer']]
+                self.assertEqual(rectangle['viewport_sha256'], click['viewport_sha256'])
+                self.assertTrue(contains(rectangle['bounds'], click['point']))
+        combat = [row for row in indexed if row['case'] == COMBAT and row['pointer'].startswith('/same_year_native_boundaries/')]
+        expected = self.combat['same_year_native_boundaries']
+        for index, world in enumerate(expected):
+            shots = [row for row in combat if row['pointer'].startswith(f'/same_year_native_boundaries/{index}/')]
+            self.assertEqual({row['source_receipt_sha256'] for row in shots}, {world['native_world_sha256']})
+            self.assertEqual(len(shots), 67 - index)

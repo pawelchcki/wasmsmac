@@ -1379,7 +1379,7 @@ def garrison_campaign_locations(document, metadata, viewport):
 
 def classic_colony_campaign_pointers(document, metadata, viewport):
     measured = {row['checkpoint']: (i, row) for i, row in enumerate(document['human_measured_geometry'])}
-    saves = {row['save_input_from']: row for row in document['original_save_receipts']}
+    saves = {row['save_input_from']: row for row in document.get('original_save_receipts', ())}
     for key in ('load_inputs', 'actual_inputs'):
         for i, action in enumerate(document.get(key, ())):
             if 'input_viewport_point' not in action:
@@ -1401,6 +1401,23 @@ def classic_colony_campaign_pointers(document, metadata, viewport):
             if stored := saves.get(checkpoint):
                 entry.update(original_save_sha256=stored['sha256'], original_save_completed_turns=stored['turns'])
             yield entry
+
+
+def campaign_native_locations(turn, path, checkpoint, metadata):
+    groups = [(('all_factions', faction_index, series), kind, player[series])
+              for faction_index, player in enumerate(turn['all_factions'])
+              for series, kind in (('units', 'unit'), ('cities', 'base'))]
+    groups.append((('neutral_units',), 'unit', turn['neutral_units']))
+    for group, kind, actors in groups:
+        for actor_index, row in enumerate(actors):
+            slot = row['runtime_id']
+            actor = {'kind': kind, 'owner_slot': row['owner'], 'native_slot': slot}
+            if kind == 'unit':
+                actor['prototype_name'] = row['prototype_name']
+            label = row.get('prototype_name', f"Faction {row['owner']} {kind} {slot}")
+            pointer = json_pointer((*path, *group, actor_index, 'tile'))
+            yield dict(metadata, checkpoint=checkpoint, pointer=pointer, label=label, kind='point',
+                       space=MAP_TILE, point=row['tile'], actor=actor)
 
 
 def campaign_locations(directory, kinds=('rectangle',)):
@@ -1442,21 +1459,15 @@ def campaign_locations(directory, kinds=('rectangle',)):
             if 'point' in kinds:
                 native = dict(metadata)
                 if classic_colony:
-                    native['source_receipt_sha256'] = turn['provenance']['native_world_sha256']
-                groups = [(('all_factions', faction_index, series), kind, player[series])
-                          for faction_index, player in enumerate(turn['all_factions'])
-                          for series, kind in (('units', 'unit'), ('cities', 'base'))]
-                groups.append((('neutral_units',), 'unit', turn['neutral_units']))
-                for group, kind, actors in groups:
-                    for actor_index, row in enumerate(actors):
-                        slot = row['runtime_id']
-                        actor = {'kind': kind, 'owner_slot': row['owner'], 'native_slot': slot}
-                        if kind == 'unit':
-                            actor['prototype_name'] = row['prototype_name']
-                        label = row.get('prototype_name', f"Faction {row['owner']} {kind} {slot}")
-                        pointer = json_pointer((*path, *group, actor_index, 'tile'))
-                        yield dict(native, checkpoint=checkpoint, pointer=pointer, label=label, kind='point',
-                                   space=MAP_TILE, point=row['tile'], actor=actor)
+                    native['source_receipt_sha256'] = turn.get('provenance', turn)['native_world_sha256']
+                yield from campaign_native_locations(turn, path, checkpoint, native)
+        if 'point' in kinds and classic_colony and (boundaries := data.get('same_year_native_boundaries')):
+            frames = {row['checkpoint']: row['frame_sha256'] for row in data['human_measured_geometry']}
+            for i, world in enumerate(boundaries):
+                checkpoint = world['checkpoint']
+                native = dict(metadata, source_receipt_sha256=world['native_world_sha256'],
+                              viewport_sha256=frames[checkpoint])
+                yield from campaign_native_locations(world, ('same_year_native_boundaries', i), checkpoint, native)
         for index, measured in enumerate(data['human_measured_geometry']):
             path = ('human_measured_geometry', index, 'observed_elements')
             elements = measured['observed_elements']
