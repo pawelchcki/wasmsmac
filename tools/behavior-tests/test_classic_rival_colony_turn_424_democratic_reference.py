@@ -124,3 +124,23 @@ class ClassicRivalColonyDemocraticTests(unittest.TestCase):
                               ('my2526-advance', [182, 459, 840, 479])]:
             self.assertTrue(any(row['space'] == VIEWPORT_SPACE and row['checkpoint'] == stage and
                                 row['bounds'] == bounds for row in index), (stage, bounds))
+
+    def test_support_notice_links_actual_controls_and_native_positions(self):
+        rows = [r for r in campaign_locations(ROOT, ('point', 'rectangle')) if r['case'] == self.case]
+        rects = {r['pointer']: r for r in rows if r['kind'] == 'rectangle'}
+        for checkpoint, bounds in (('social-democratic-pending', [595, 515, 757, 535]),
+                                   ('social-democratic-pending-repeat', [265, 515, 427, 535]),
+                                   ('my2522-advance', [514, 472, 838, 492])):
+            click, = (r for r in rows if r['checkpoint'] == checkpoint and r['space'] == VIEWPORT_SPACE
+                      and r['kind'] == 'point')
+            self.assertEqual(rects[click['control_pointer']]['bounds'], bounds)
+        support = [r for r in rows if r['pointer'].startswith('/rover_formers_support_notice_native_samples/')]
+        self.assertEqual(len(support), 11)
+        capital = [r for r in support if r['actor']['kind'] == 'base']
+        self.assertEqual([r['point'] for r in capital], [[67, 57]] * 3)
+        self.assertEqual([r['raw_minerals_surplus'] for r in capital], [0xffffffff, 0xffffffff, 0])
+        damaged = [r for r in support if r['point'] == [67, 59]]
+        self.assertEqual([(r['checkpoint'], r['order_code'], r['damage']) for r in damaged],
+                         [('my2521-after-social', 4, 2), ('my2522-advance', 4, 2)])
+        self.assertTrue(all(r['native_design_id'] == 68 and r['home_base_id'] == 0
+                            for r in support if r['actor']['kind'] == 'unit'))

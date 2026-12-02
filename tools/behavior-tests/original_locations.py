@@ -1644,6 +1644,29 @@ def classic_sensor_order_locations(document, geometry, metadata):
                        actor={'kind': 'unit', 'owner_slot': unit['owner'], 'native_slot': unit['runtime_id']})
 
 
+def classic_rover_support_locations(samples, geometry, metadata):
+    for i, sample in enumerate(samples):
+        checkpoint = sample['checkpoint']
+        frame = geometry[checkpoint]
+        if sample['native_world_sha256'] != frame['native_world_sha256']:
+            raise ValueError(f'Original Rover support sample and measured world differ at {checkpoint}')
+        path = ('rover_formers_support_notice_native_samples', i)
+        city = sample['capital']
+        native = dict(metadata, checkpoint=checkpoint, kind='point', space=MAP_TILE,
+                      viewport_sha256=frame['frame_sha256'], native_world_sha256=sample['native_world_sha256'])
+        yield dict(native, label=city['name'], point=city['native_tile'],
+                   pointer=json_pointer((*path, 'capital', 'native_tile')),
+                   source_receipt_sha256=sample['native_allocations_sha256'],
+                   raw_minerals_surplus=city['minerals_surplus'],
+                   actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['slot']})
+        for j, unit in enumerate(sample['home_rover_formers']):
+            yield dict(native, label=unit['name'], point=[unit['x'], unit['y']], fields=['x', 'y'],
+                       pointer=json_pointer((*path, 'home_rover_formers', j)),
+                       source_receipt_sha256=sample['native_world_sha256'], native_design_id=unit['prototype'],
+                       home_base_id=unit['home'], order_code=unit['order'], damage=unit['damage'],
+                       actor={'kind': 'unit', 'owner_slot': unit['owner'], 'native_slot': unit['slot']})
+
+
 def campaign_native_locations(turn, path, checkpoint, metadata):
     groups = [(('all_factions', faction_index, series), kind, player[series])
               for faction_index, player in enumerate(turn['all_factions'])
@@ -1755,6 +1778,9 @@ def campaign_locations(directory, kinds=('rectangle',)):
                                    label=unit['prototype_name'], point=unit['tile'], native_design_id=unit['prototype'],
                                    home_base_id=unit['home'], order_code=unit['order'], first_observed_at_birth=born_here,
                                    actor={'kind': 'unit', 'owner_slot': unit['owner'], 'native_slot': unit['runtime_id']})
+        if 'point' in kinds and classic_colony and (support := data.get('rover_formers_support_notice_native_samples')):
+            geometry = {row['checkpoint']: row for row in data['human_measured_geometry']}
+            yield from classic_rover_support_locations(support, geometry, metadata)
         if 'point' in kinds and classic_colony and 'field_sensor_order' in data:
             geometry = {row['checkpoint']: row for row in data['human_measured_geometry']}
             yield from classic_sensor_order_locations(data, geometry, metadata)
