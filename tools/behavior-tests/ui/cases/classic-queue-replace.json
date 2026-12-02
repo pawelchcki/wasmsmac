@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "name": "Original stock Classic waiting-slot Replace, Cancel and OK",
+  "cases": [
+    {
+      "id": "classic-gaian-second-waiting-slot-replace",
+      "algorithm": "ui.classic_queue_replace.v1",
+      "input": {
+        "executable": "terran.exe",
+        "landing_prefix": "classic-gaian-planetfall-first-base-and-tour-close",
+        "viewport": [1024, 768],
+        "opening_movie_disabled": true,
+        "original_turn_advances": 0,
+        "save_inputs": 0,
+        "actions": [
+          "open Gaia's Landing", "close the tour", "open Queue", "focus Scout Patrol", "Insert",
+          "focus Colony Pod", "Insert", "OK", "open the second waiting row", "focus Formers",
+          "Replace", "Cancel", "reopen the second waiting row", "focus Formers", "Replace", "OK",
+          "close Gaia's Landing", "reopen Gaia's Landing"
+        ]
+      }
+    }
+  ]
+}
