@@ -1511,6 +1511,10 @@ def classic_colony_campaign_pointers(document, metadata, viewport, kinds=('point
                 entry['mouse_button'] = action['mouse_button']
             if stored := saves.get(checkpoint):
                 entry.update(original_save_sha256=stored['sha256'], original_save_completed_turns=stored['turns'])
+            if checkpoint in ('reload-title', 'reload-selector', 'reload-confirm-year') and (
+                    handoff := document.get('source_load_handoff')):
+                entry.update(original_source_save_sha256=handoff['source_save_sha256'],
+                             original_load_preamble_sha256=handoff['load_preamble_sha256'])
             yield entry
 
 
@@ -1566,6 +1570,12 @@ def classic_city_readback_native_locations(document, frames, metadata):
                        worked_tile_mask=city['worked_tile_mask'], specialist_count=city['specialist_count'],
                        nutrients_intake=city['nutrients_intake'], minerals_intake=city['minerals_intake'],
                        actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['slot']})
+    for i, phase in enumerate(document.get('rover_birth_pending_and_strict', ())):
+        path = ('rover_birth_pending_and_strict', i)
+        checkpoint, receipt = phase['checkpoint'], phase['native_world_sha256']
+        yield city_location((*path, 'city'), checkpoint, phase['city'], receipt)
+        for j, unit in enumerate(phase['gaian_rover_formers']):
+            yield unit_location((*path, 'gaian_rover_formers', j), checkpoint, unit, receipt)
     for site, phases in document.get('measured_rival_city_phases', {}).items():
         for i, phase in enumerate(phases):
             path = ('measured_rival_city_phases', site, i)
@@ -1638,6 +1648,8 @@ def campaign_locations(directory, kinds=('rectangle',)):
         viewport = manifest['viewport']
         metadata = {'source': source.relative_to(directory).as_posix(), 'edition': ORIGINALS[executable],
                     'executable_sha256': executable, 'case': source.stem, 'observation_mode': mode}
+        if epoch := data.get('epoch'):
+            metadata['original_epoch'] = epoch
         classic_colony = metadata['edition'] == 'classic' and source.stem.startswith(
             'classic-rival-colony-')
         for index, turn in enumerate(data['settled_turns']):

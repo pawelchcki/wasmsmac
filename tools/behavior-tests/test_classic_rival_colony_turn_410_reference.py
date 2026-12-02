@@ -2,7 +2,7 @@
 
 import unittest
 
-from original_locations import VIEWPORT_SPACE, campaign_locations
+from original_locations import MAP_TILE, VIEWPORT_SPACE, campaign_locations
 from state_trace.oak_production_milestones_contract import digest
 from test_classic_rival_colony_turn_180_reference import CadenceSlice, ROOT, cities
 
@@ -110,3 +110,15 @@ class ClassicRivalColonyTurn410Tests(ContinuingRoverBirthCadence, unittest.TestC
                          (2505,'Belly of the Whale',[64,44],6))
         last=cities(self.turns[2511])[(64,44)]
         self.assertEqual((last['population'],last['project'],last['minerals']),(1,403,5))
+
+
+    def test_public_original_rover_production_native_locations(self):
+        points = [r for r in campaign_locations(ROOT, ('point',)) if r['case'] == self.case and r['space'] == MAP_TILE
+                  and r['pointer'].startswith('/rover_birth_pending_and_strict/')]
+        bases = [r for r in points if r['actor']['kind'] == 'base']
+        self.assertEqual([(r['point'],r['production_minerals']) for r in bases],
+                         [([67,57], stock) for stock in (49,49,0,0,0,0)])
+        new = [r for r in points if r.get('native_design_id') == 68 and r['point'] == [67,57]]
+        self.assertEqual([r['actor']['native_slot'] for r in new], [171,171,171,163])
+        self.assertEqual([r['home_base_id'] for r in new], [0]*4)
+        self.assertTrue(all(r['order_code'] == 0 for r in new))

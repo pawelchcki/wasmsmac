@@ -82,3 +82,19 @@ class ClassicRivalColonyTurn420Tests(ContinuingRoverBirthCadence, unittest.TestC
         self.assertEqual(self.record['original_informational_notices'],[])
         self.assertEqual(sorted((r['tile'],r['order'],r['home']) for r in self.record['rover_formers_native_samples'][-1]['gaian_rover_formers']),
                          [([67,57],0,0),([67,59],4,0),([68,58],7,0)])
+
+
+    def test_public_original_load_and_stalled_inputs_have_distinct_sources(self):
+        stopped_case = 'classic-rival-colony-cadence-stop-turn-417'
+        points = [r for r in campaign_locations(ROOT, ('point',)) if r['case'] in (self.case, stopped_case)
+                  and r['space'] == VIEWPORT_SPACE and 'control_pointer' in r]
+        load = [r for r in points if r['case'] == self.case and r['checkpoint'].startswith('reload-')]
+        self.assertEqual([r['point'] for r in load], [[827,511],[446,521],[357,478]])
+        self.assertEqual({r['original_epoch'] for r in load}, {'fresh-original-load'})
+        handoff = self.record['source_load_handoff']
+        self.assertEqual({r['original_source_save_sha256'] for r in load}, {handoff['source_save_sha256']})
+        self.assertEqual({r['original_load_preamble_sha256'] for r in load}, {handoff['load_preamble_sha256']})
+        stalled = [r for r in points if r['case'] == stopped_case and r['checkpoint'].startswith('my2519-')]
+        self.assertEqual([(r['checkpoint'], r['point']) for r in stalled],
+                         [('my2519-advance',[511,469]),('my2519-verified-original-client-focus',[511,469])])
+        self.assertEqual(len({r['source'] for r in load + stalled}), 2)
