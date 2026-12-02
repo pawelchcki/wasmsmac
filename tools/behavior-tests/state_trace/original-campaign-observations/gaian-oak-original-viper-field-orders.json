@@ -1,0 +1,6631 @@
+{
+  "schema_version": 1,
+  "observation_mode": "one-consecutive-original-campaign",
+  "repeat": 2,
+  "provenance": {
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "engine_version": "wine-11.20",
+    "viewport": [
+      1024,
+      768
+    ],
+    "previous_cold_rename_observation_sha256": "a95e89479f1e61e67cdca5b1ebb6e179bbb3083e8461f6f9153d1ba069fff0c9",
+    "original_save_sha256": "79df4d52e81d792f9b41bb137e422d638776068c5f7f367fd62cf2960805bcda"
+  },
+  "private_replay_receipts": [
+    {
+      "source_sha256": "79df4d52e81d792f9b41bb137e422d638776068c5f7f367fd62cf2960805bcda",
+      "load_receipt_sha256": "1c635e491d3914f6a0973c4de5ad8a59f9d1d5fe90f25834f7db8c6083cb2f7a",
+      "private_isolation_sha256": "0bd97fa643f12d43abf4388432aaea93e618a337e78fc338072da2d024ebdb38",
+      "private_route_sha256": "6b392d522a18dbf8c699f52d15aaa69d1076e116760180f41f11fbc9c71c386b",
+      "private_end_turn_pause_sha256": "8ef41142ef0dda2f2ee1e1013ab02b92221762566804eed001dae9c5cc670866",
+      "same_protected_guest_inode": 2260502685,
+      "source_read_only": true,
+      "primary_hidden": true,
+      "old_parked_hidden": true
+    },
+    {
+      "source_sha256": "79df4d52e81d792f9b41bb137e422d638776068c5f7f367fd62cf2960805bcda",
+      "load_receipt_sha256": "be833dce6f1dc0c1f799d82fe5e37e187b5eae8caf4b7d618dddf3e24ca69642",
+      "private_isolation_sha256": "0bd97fa643f12d43abf4388432aaea93e618a337e78fc338072da2d024ebdb38",
+      "private_route_sha256": "a78ef846961aa7796d964a032706d09f1e63821d6d7ef1895116bc9d843a2f74",
+      "private_end_turn_pause_sha256": "8ef41142ef0dda2f2ee1e1013ab02b92221762566804eed001dae9c5cc670866",
+      "same_protected_guest_inode": 2260502685,
+      "source_read_only": true,
+      "primary_hidden": true,
+      "old_parked_hidden": true
+    }
+  ],
+  "settled_turns": [
+    {
+      "year": 3211,
+      "native_turn": 1111,
+      "batch": 11,
+      "provenance": {
+        "native_receipt_sha256": "4841cbf57abc8ef281707b2064b984435d49589af3c16656fb88d95b672f20d2",
+        "exact_independent_native_receipt_sha256": "4841cbf57abc8ef281707b2064b984435d49589af3c16656fb88d95b672f20d2",
+        "frame_sha256": "6ded34bc92b9c1cab424902b70dd597fb9e2b5e1d54479abdc0d7dc7b6568e03"
+      },
+      "all_factions": [
+        {
+          "owner_slot": 1,
+          "alive": true,
+          "credits": 0,
+          "research_target": 48,
+          "research_accumulated": 155,
+          "owned_technology_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            22,
+            29,
+            30,
+            31,
+            32,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            42,
+            43,
+            44,
+            45,
+            46,
+            49,
+            53,
+            59,
+            60,
+            62,
+            66,
+            68,
+            72,
+            73,
+            77,
+            78,
+            80,
+            81
+          ],
+          "unit_count": 14,
+          "units": [
+            {
+              "runtime_id": 29,
+              "owner": 1,
+              "prototype_name": "Recon Speeder",
+              "tile": [
+                6,
+                38
+              ],
+              "home_slot": 36
+            },
+            {
+              "runtime_id": 40,
+              "owner": 1,
+              "prototype_name": "Recon Speeder",
+              "tile": [
+                4,
+                38
+              ],
+              "home_slot": 36
+            },
+            {
+              "runtime_id": 148,
+              "owner": 1,
+              "prototype_name": "Fusion Speeder Probe Team",
+              "tile": [
+                4,
+                38
+              ],
+              "home_slot": 36
+            },
+            {
+              "runtime_id": 1786,
+              "owner": 1,
+              "prototype_name": "Oak Viper",
+              "tile": [
+                2,
+                38
+              ],
+              "home_slot": 36
+            }
+          ],
+          "cities": [
+            {
+              "runtime_id": 35,
+              "owner": 1,
+              "name": "Children of Earth",
+              "tile": [
+                0,
+                38
+              ]
+            },
+            {
+              "runtime_id": 36,
+              "owner": 1,
+              "name": "Resplendent Oak",
+              "tile": [
+                4,
+                38
+              ]
+            }
+          ]
+        },
+        {
+          "owner_slot": 2,
+          "alive": true,
+          "credits": 199700,
+          "research_target": 88,
+          "research_accumulated": 796,
+          "owned_technology_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            88
+          ],
+          "unit_count": 1902,
+          "units": [],
+          "cities": [
+            {
+              "runtime_id": 0,
+              "owner": 2,
+              "name": "The Hive",
+              "tile": [
+                1,
+                3
+              ]
+            },
+            {
+              "runtime_id": 1,
+              "owner": 2,
+              "name": "Sparta Command",
+              "tile": [
+                32,
+                20
+              ]
+            },
+            {
+              "runtime_id": 2,
+              "owner": 2,
+              "name": "New Jerusalem",
+              "tile": [
+                9,
+                13
+              ]
+            },
+            {
+              "runtime_id": 3,
+              "owner": 2,
+              "name": "U.N. Headquarters",
+              "tile": [
+                14,
+                60
+              ]
+            },
+            {
+              "runtime_id": 4,
+              "owner": 2,
+              "name": "Morgan Antimatter",
+              "tile": [
+                4,
+                76
+              ]
+            },
+            {
+              "runtime_id": 5,
+              "owner": 2,
+              "name": "House of Martyrs",
+              "tile": [
+                14,
+                24
+              ]
+            },
+            {
+              "runtime_id": 6,
+              "owner": 2,
+              "name": "U.N. Information Agency",
+              "tile": [
+                12,
+                48
+              ]
+            },
+            {
+              "runtime_id": 7,
+              "owner": 2,
+              "name": "Buran Prospect",
+              "tile": [
+                17,
+                1
+              ]
+            },
+            {
+              "runtime_id": 8,
+              "owner": 2,
+              "name": "Morgan Collections",
+              "tile": [
+                1,
+                53
+              ]
+            },
+            {
+              "runtime_id": 9,
+              "owner": 2,
+              "name": "Bunker 118",
+              "tile": [
+                36,
+                20
+              ]
+            },
+            {
+              "runtime_id": 10,
+              "owner": 2,
+              "name": "U.N. Equality Village",
+              "tile": [
+                18,
+                60
+              ]
+            },
+            {
+              "runtime_id": 11,
+              "owner": 2,
+              "name": "Chairman's Burrow",
+              "tile": [
+                23,
+                1
+              ]
+            },
+            {
+              "runtime_id": 12,
+              "owner": 2,
+              "name": "Social Artery",
+              "tile": [
+                27,
+                5
+              ]
+            },
+            {
+              "runtime_id": 13,
+              "owner": 2,
+              "name": "People's Endeavor",
+              "tile": [
+                37,
+                5
+              ]
+            },
+            {
+              "runtime_id": 14,
+              "owner": 2,
+              "name": "The Drone Mound",
+              "tile": [
+                23,
+                5
+              ]
+            },
+            {
+              "runtime_id": 15,
+              "owner": 2,
+              "name": "Social Engineering Den",
+              "tile": [
+                29,
+                9
+              ]
+            },
+            {
+              "runtime_id": 16,
+              "owner": 2,
+              "name": "Labor Network",
+              "tile": [
+                25,
+                9
+              ]
+            },
+            {
+              "runtime_id": 17,
+              "owner": 2,
+              "name": "The Leader's Horde",
+              "tile": [
+                19,
+                5
+              ]
+            },
+            {
+              "runtime_id": 18,
+              "owner": 2,
+              "name": "Socialism Tunnels",
+              "tile": [
+                5,
+                3
+              ]
+            },
+            {
+              "runtime_id": 19,
+              "owner": 2,
+              "name": "Fecundity Tower",
+              "tile": [
+                34,
+                8
+              ]
+            },
+            {
+              "runtime_id": 20,
+              "owner": 2,
+              "name": "Seat of Proper Thought",
+              "tile": [
+                20,
+                28
+              ]
+            },
+            {
+              "runtime_id": 21,
+              "owner": 2,
+              "name": "Manufacturing Warrens",
+              "tile": [
+                29,
+                13
+              ]
+            },
+            {
+              "runtime_id": 22,
+              "owner": 2,
+              "name": "Hole of Aspiration",
+              "tile": [
+                1,
+                7
+              ]
+            },
+            {
+              "runtime_id": 23,
+              "owner": 2,
+              "name": "Society Grid",
+              "tile": [
+                17,
+                13
+              ]
+            },
+            {
+              "runtime_id": 24,
+              "owner": 2,
+              "name": "Huddling of the People",
+              "tile": [
+                13,
+                1
+              ]
+            },
+            {
+              "runtime_id": 25,
+              "owner": 2,
+              "name": "Paradise Swarming",
+              "tile": [
+                4,
+                10
+              ]
+            },
+            {
+              "runtime_id": 26,
+              "owner": 2,
+              "name": "Yang Mine",
+              "tile": [
+                21,
+                9
+              ]
+            },
+            {
+              "runtime_id": 27,
+              "owner": 2,
+              "name": "Deep Passages",
+              "tile": [
+                4,
+                14
+              ]
+            },
+            {
+              "runtime_id": 28,
+              "owner": 2,
+              "name": "Factory Maze",
+              "tile": [
+                8,
+                6
+              ]
+            },
+            {
+              "runtime_id": 29,
+              "owner": 2,
+              "name": "Discipline Tubes",
+              "tile": [
+                9,
+                1
+              ]
+            },
+            {
+              "runtime_id": 30,
+              "owner": 2,
+              "name": "Great Clustering",
+              "tile": [
+                33,
+                13
+              ]
+            },
+            {
+              "runtime_id": 31,
+              "owner": 2,
+              "name": "Worker's Nest",
+              "tile": [
+                0,
+                20
+              ]
+            },
+            {
+              "runtime_id": 32,
+              "owner": 2,
+              "name": "Sheng-ji Yang Base",
+              "tile": [
+                18,
+                24
+              ]
+            },
+            {
+              "runtime_id": 33,
+              "owner": 2,
+              "name": "Plex Anthill",
+              "tile": [
+                25,
+                13
+              ]
+            },
+            {
+              "runtime_id": 34,
+              "owner": 2,
+              "name": "Working Man Hold",
+              "tile": [
+                38,
+                14
+              ]
+            }
+          ]
+        },
+        {
+          "owner_slot": 3,
+          "alive": false,
+          "credits": 24,
+          "research_target": 17,
+          "research_accumulated": 209,
+          "owned_technology_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            12,
+            13,
+            22,
+            32,
+            36,
+            37,
+            38,
+            43,
+            44,
+            45,
+            46,
+            48,
+            49,
+            53,
+            60,
+            72,
+            80
+          ],
+          "unit_count": 0,
+          "units": [],
+          "cities": []
+        },
+        {
+          "owner_slot": 4,
+          "alive": false,
+          "credits": 110,
+          "research_target": 39,
+          "research_accumulated": 12,
+          "owned_technology_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            13,
+            16,
+            30,
+            32,
+            36,
+            37,
+            38,
+            43,
+            44,
+            45,
+            46,
+            48,
+            49,
+            53,
+            59,
+            60,
+            77,
+            78,
+            79,
+            81
+          ],
+          "unit_count": 0,
+          "units": [],
+          "cities": []
+        },
+        {
+          "owner_slot": 5,
+          "alive": false,
+          "credits": 14,
+          "research_target": 10,
+          "research_accumulated": 243,
+          "owned_technology_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            16,
+            17,
+            22,
+            30,
+            32,
+            36,
+            37,
+            38,
+            39,
+            43,
+            44,
+            45,
+            46,
+            48,
+            49,
+            53,
+            60,
+            72,
+            77,
+            78,
+            80
+          ],
+          "unit_count": 0,
+          "units": [],
+          "cities": []
+        },
+        {
+          "owner_slot": 6,
+          "alive": false,
+          "credits": 17,
+          "research_target": 60,
+          "research_accumulated": 159,
+          "owned_technology_ids": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            13,
+            32,
+            35,
+            36,
+            38,
+            39,
+            43,
+            45,
+            46,
+            49,
+            78
+          ],
+          "unit_count": 0,
+          "units": [],
+          "cities": []
+        },
+        {
+          "owner_slot": 7,
+          "alive": false,
+          "credits": 17,
+          "research_target": 73,
+          "research_accumulated": 274,
+          "owned_technology_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            15,
+            16,
+            17,
+            18,
+            20,
+            22,
+            29,
+            30,
+            32,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            58,
+            59,
+            60,
+            61,
+            66,
+            67,
+            68,
+            72,
+            74,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82
+          ],
+          "unit_count": 0,
+          "units": [],
+          "cities": []
+        }
+      ],
+      "neutral_units": [],
+      "neutral_unit_count": 0,
+      "world_counts": {
+        "factions": 7,
+        "cities": 37,
+        "actors": 1916,
+        "tiles": 1600
+      },
+      "settled_hud": [
+        {
+          "id": "menu",
+          "role": "text",
+          "label": "MENU",
+          "bounds": [
+            44,
+            533,
+            84,
+            543
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "actor-tile",
+          "role": "unit",
+          "label": "Oak Viper native tile projected through the original camera",
+          "map_tile_xy": [
+            2,
+            38
+          ],
+          "actor_viewport_point": [
+            432,
+            312
+          ],
+          "measurement": "native-camera-projection"
+        },
+        {
+          "id": "unit-name",
+          "role": "text",
+          "label": "OAK VIPER",
+          "bounds": [
+            44,
+            642,
+            100,
+            653
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "movement-readout",
+          "role": "text",
+          "label": "MOVES: 1",
+          "bounds": [
+            15,
+            698,
+            61,
+            707
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        }
+      ],
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          4,
+          38
+        ],
+        "top_left_tile_xy": [
+          33,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "design": {
+        "slot": 72,
+        "name": "Oak Viper",
+        "chassis": 1,
+        "weapon": 8,
+        "armor": 6,
+        "reactor": 2,
+        "capacity": 0,
+        "cost": 18,
+        "abilities": 0,
+        "obsolete": 0,
+        "flags": 7,
+        "prototyped": true
+      },
+      "oak": {
+        "native_slot": 36,
+        "name": "Resplendent Oak",
+        "owner_slot": 1,
+        "tile_xy": [
+          4,
+          38
+        ],
+        "project": 72,
+        "waiting": [],
+        "minerals": 9,
+        "facilities": [
+          3,
+          6,
+          11,
+          19,
+          24
+        ],
+        "population": 14,
+        "surplus": 1,
+        "treasury": 0,
+        "site_actors": [
+          40,
+          148
+        ],
+        "home_actors": [
+          29,
+          40,
+          148,
+          1786
+        ],
+        "new_design_actors": [
+          1786
+        ]
+      }
+    }
+  ],
+  "human_measured_geometry": [
+    {
+      "checkpoint": "start",
+      "viewport_frame_sha256": "7c0ff3fe32bde72b86e64411d34eccc7fdfdf275768ce659eacb7ac80366e04e",
+      "repeat_frame_sha256": "7c0ff3fe32bde72b86e64411d34eccc7fdfdf275768ce659eacb7ac80366e04e",
+      "observed_elements": [
+        {
+          "id": "menu",
+          "role": "text",
+          "label": "MENU",
+          "bounds": [
+            44,
+            533,
+            84,
+            543
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "actor-tile",
+          "role": "unit",
+          "label": "Oak Viper native tile projected through the original camera",
+          "map_tile_xy": [
+            4,
+            38
+          ],
+          "actor_viewport_point": [
+            528,
+            312
+          ],
+          "measurement": "native-camera-projection"
+        }
+      ]
+    },
+    {
+      "checkpoint": "city-activate-context",
+      "viewport_frame_sha256": "99b03aa7a0543f453e05349b719334fc03a9f3210dbabeb1b64540b4c50cafb0",
+      "repeat_frame_sha256": "05ed59974cdaa0623ae6238b67359e5502ded76de8b147816998ec021d476ef4",
+      "observed_elements": [
+        {
+          "id": "context",
+          "role": "menu",
+          "label": "Map context menu",
+          "bounds": [
+            529,
+            314,
+            782,
+            634
+          ],
+          "measurement": "painted-menu",
+          "parent": null
+        },
+        {
+          "id": "context-row-0",
+          "role": "option",
+          "label": "MOVE CURSOR TO HERE",
+          "bounds": [
+            529,
+            314,
+            782,
+            334
+          ],
+          "measurement": "painted-control",
+          "parent": "context",
+          "tone": "light",
+          "label_bounds": [
+            541,
+            318,
+            769,
+            333
+          ],
+          "shortcut_bounds": [
+            696,
+            318,
+            769,
+            333
+          ]
+        },
+        {
+          "id": "context-row-1",
+          "role": "option",
+          "label": "ACTIVATE UNITS HERE",
+          "bounds": [
+            529,
+            334,
+            782,
+            354
+          ],
+          "measurement": "painted-control",
+          "parent": "context",
+          "tone": "light",
+          "label_bounds": [
+            540,
+            338,
+            771,
+            350
+          ],
+          "shortcut_bounds": [
+            761,
+            338,
+            771,
+            350
+          ]
+        },
+        {
+          "id": "context-row-2",
+          "role": "separator",
+          "label": null,
+          "bounds": [
+            529,
+            354,
+            782,
+            374
+          ],
+          "measurement": "painted-control",
+          "parent": "context",
+          "tone": null,
+          "label_bounds": null,
+          "shortcut_bounds": null
+        },
+        {
+          "id": "context-row-3",
+          "role": "option",
+          "label": "ZOOM TO BASE",
+          "bounds": [
+            529,
+            374,
+            782,
+            394
+          ],
+          "measurement": "painted-control",
+          "parent": "context",
+          "tone": "light",
+          "label_bounds": [
+            540,
+            378,
+            640,
+            390
+          ],
+          "shortcut_bounds": null
+        },
+        {
+          "id": "context-row-4",
+          "role": "option",
+          "label": "CHANGE PRODUCTION",
+          "bounds": [
+            529,
+            394,
+            782,
+            414
+          ],
+          "measurement": "painted-control",
+          "parent": "context",
+          "tone": "light",
+          "label_bounds": [
+            546,
+            398,
+            674,
+            413
+          ],
+          "shortcut_bounds": null
+        },
+        {
+          "id": "context-row-5",
+          "role": "option",
+          "label": "HURRY OAK VIPER",
+          "bounds": [
+            529,
+            414,
+            782,
+            434
+          ],
+          "measurement": "painted-control",
+          "parent": "context",
+          "tone": "light",
+          "label_bounds": [
+            546,
+            418,
+            655,
+            433
+          ],
+          "shortcut_bounds": null
+        },
+        {
+          "id": "context-row-6",
+          "role": "option",
+          "label": "SET TO EXPLORE",
+          "bounds": [
+            529,
+            434,
+            782,
+            454
+          ],
+          "measurement": "painted-control",
+          "parent": "context",
+          "tone": "light",
+          "label_bounds": [
+            546,
+            438,
+            658,
+            450
+          ],
+          "shortcut_bounds": null
+        },
+        {
+          "id": "context-row-7",
+          "role": "option",
+          "label": "SET TO DISCOVER",
+          "bounds": [
+            529,
+            454,
+            782,
+            474
+          ],
+          "measurement": "painted-control",
+          "parent": "context",
+          "tone": "light",
+          "label_bounds": [
+            546,
+            458,
+            666,
+            470
+          ],
+          "shortcut_bounds": null
+        },
+        {
+          "id": "context-row-8",
+          "role": "option",
+          "label": "SET TO BUILD",
+          "bounds": [
+            529,
+            474,
+            782,
+            494
+          ],
+          "measurement": "painted-control",
+          "parent": "context",
+          "tone": "light",
+          "label_bounds": [
+            546,
+            478,
+            632,
+            490
+          ],
+          "shortcut_bounds": null
+        },
+        {
+          "id": "context-row-9",
+          "role": "option",
+          "label": "SET TO CONQUER",
+          "bounds": [
+            529,
+            494,
+            782,
+            514
+          ],
+          "measurement": "painted-control",
+          "parent": "context",
+          "tone": "light",
+          "label_bounds": [
+            546,
+            498,
+            663,
+            511
+          ],
+          "shortcut_bounds": null
+        },
+        {
+          "id": "context-row-10",
+          "role": "separator",
+          "label": null,
+          "bounds": [
+            529,
+            514,
+            782,
+            534
+          ],
+          "measurement": "painted-control",
+          "parent": "context",
+          "tone": null,
+          "label_bounds": null,
+          "shortcut_bounds": null
+        },
+        {
+          "id": "context-row-11",
+          "role": "option",
+          "label": "FIND A UNIT TO MOVE",
+          "bounds": [
+            529,
+            534,
+            782,
+            554
+          ],
+          "measurement": "painted-control",
+          "parent": "context",
+          "tone": "light",
+          "label_bounds": [
+            541,
+            538,
+            771,
+            550
+          ],
+          "shortcut_bounds": [
+            761,
+            538,
+            771,
+            550
+          ]
+        },
+        {
+          "id": "context-row-12",
+          "role": "option",
+          "label": "END THE TURN",
+          "bounds": [
+            529,
+            554,
+            782,
+            574
+          ],
+          "measurement": "painted-control",
+          "parent": "context",
+          "tone": "light",
+          "label_bounds": [
+            541,
+            558,
+            769,
+            570
+          ],
+          "shortcut_bounds": [
+            690,
+            558,
+            769,
+            570
+          ]
+        },
+        {
+          "id": "context-row-13",
+          "role": "separator",
+          "label": null,
+          "bounds": [
+            529,
+            574,
+            782,
+            594
+          ],
+          "measurement": "painted-control",
+          "parent": "context",
+          "tone": null,
+          "label_bounds": null,
+          "shortcut_bounds": null
+        },
+        {
+          "id": "context-row-14",
+          "role": "option",
+          "label": "INFO ON THIS SQUARE",
+          "bounds": [
+            529,
+            594,
+            782,
+            614
+          ],
+          "measurement": "painted-control",
+          "parent": "context",
+          "tone": "light",
+          "label_bounds": [
+            541,
+            598,
+            769,
+            613
+          ],
+          "shortcut_bounds": [
+            696,
+            598,
+            769,
+            613
+          ]
+        },
+        {
+          "id": "context-row-15",
+          "role": "option",
+          "label": "HELP",
+          "bounds": [
+            529,
+            614,
+            782,
+            634
+          ],
+          "measurement": "painted-control",
+          "parent": "context",
+          "tone": "light",
+          "label_bounds": [
+            541,
+            618,
+            571,
+            633
+          ],
+          "shortcut_bounds": null
+        }
+      ]
+    },
+    {
+      "checkpoint": "city-activate-picker",
+      "viewport_frame_sha256": "1fe53ee8d09536ac657d14e5a6db3a7863dfa84c8e1b85ba7866d9026850da67",
+      "repeat_frame_sha256": "aeb68353d028efa96352b9caa2452b1dab93c714ced51a4f6855456f68d8305c",
+      "observed_elements": [
+        {
+          "id": "picker-title",
+          "role": "text",
+          "label": "SELECT UNIT TO ACTIVATE",
+          "bounds": [
+            417,
+            294,
+            598,
+            304
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "activation-row-0",
+          "role": "option",
+          "label": "GREEN OAK VIPER",
+          "bounds": [
+            266,
+            336,
+            381,
+            351
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null,
+          "selected": true
+        },
+        {
+          "id": "focused-icon",
+          "role": "selection-highlight",
+          "label": "GREEN OAK VIPER",
+          "bounds": [
+            211,
+            324,
+            261,
+            362
+          ],
+          "measurement": "painted-highlight",
+          "parent": null
+        },
+        {
+          "id": "activation-row-1",
+          "role": "option",
+          "label": "VERY GREEN (+) RECON SPEEDER",
+          "bounds": [
+            265,
+            376,
+            482,
+            391
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null,
+          "selected": false
+        },
+        {
+          "id": "activation-row-2",
+          "role": "option",
+          "label": "HARDENED FUSION SPEEDER PROBE TEAM",
+          "bounds": [
+            266,
+            416,
+            536,
+            431
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null,
+          "selected": false
+        },
+        {
+          "id": "ok",
+          "role": "button",
+          "label": "OK",
+          "bounds": [
+            211,
+            459,
+            508,
+            479
+          ],
+          "measurement": "painted-control",
+          "parent": null
+        },
+        {
+          "id": "cancel",
+          "role": "button",
+          "label": "Cancel",
+          "bounds": [
+            514,
+            459,
+            811,
+            479
+          ],
+          "measurement": "painted-control",
+          "parent": null
+        }
+      ]
+    },
+    {
+      "checkpoint": "city-ready",
+      "viewport_frame_sha256": "0d34028db888cc2973dd67a698fec5e49bbcfd640db47fbb37e5faa3ef0a5f4c",
+      "repeat_frame_sha256": "0d34028db888cc2973dd67a698fec5e49bbcfd640db47fbb37e5faa3ef0a5f4c",
+      "observed_elements": [
+        {
+          "id": "menu",
+          "role": "text",
+          "label": "MENU",
+          "bounds": [
+            44,
+            533,
+            84,
+            543
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "actor-tile",
+          "role": "unit",
+          "label": "Oak Viper native tile projected through the original camera",
+          "map_tile_xy": [
+            4,
+            38
+          ],
+          "actor_viewport_point": [
+            528,
+            312
+          ],
+          "measurement": "native-camera-projection"
+        },
+        {
+          "id": "unit-name",
+          "role": "text",
+          "label": "OAK VIPER",
+          "bounds": [
+            44,
+            642,
+            100,
+            653
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "movement-readout",
+          "role": "text",
+          "label": "MOVES: 2",
+          "bounds": [
+            15,
+            698,
+            61,
+            707
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        }
+      ]
+    },
+    {
+      "checkpoint": "field-ready",
+      "viewport_frame_sha256": "c6e50dbf562ae799accfa656aedb84dadb20292b1eb06e962f3cc58d80281845",
+      "repeat_frame_sha256": "f9c80b5671bdcdbc4f441f0f94516de1e1bcd1ae5a1ecc6a95cb09050c32751c",
+      "observed_elements": [
+        {
+          "id": "menu",
+          "role": "text",
+          "label": "MENU",
+          "bounds": [
+            44,
+            533,
+            84,
+            543
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "actor-tile",
+          "role": "unit",
+          "label": "Oak Viper native tile projected through the original camera",
+          "map_tile_xy": [
+            2,
+            38
+          ],
+          "actor_viewport_point": [
+            432,
+            312
+          ],
+          "measurement": "native-camera-projection"
+        },
+        {
+          "id": "unit-name",
+          "role": "text",
+          "label": "OAK VIPER",
+          "bounds": [
+            44,
+            642,
+            100,
+            653
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "movement-readout",
+          "role": "text",
+          "label": "MOVES: 1",
+          "bounds": [
+            15,
+            698,
+            61,
+            707
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        }
+      ]
+    },
+    {
+      "checkpoint": "hold-root",
+      "viewport_frame_sha256": "d3ec8980b0c8b752ddf1793b6277adb243f577a1ace5525c6dcb80db5f460734",
+      "repeat_frame_sha256": "e87bbb81f2693989097f2d4a65bb05dbefcee5ce355646feea5ed50d8c0f9d05",
+      "observed_elements": [
+        {
+          "id": "menu",
+          "role": "text",
+          "label": "MENU",
+          "bounds": [
+            44,
+            533,
+            84,
+            543
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "actor-tile",
+          "role": "unit",
+          "label": "Oak Viper native tile projected through the original camera",
+          "map_tile_xy": [
+            2,
+            38
+          ],
+          "actor_viewport_point": [
+            432,
+            312
+          ],
+          "measurement": "native-camera-projection"
+        },
+        {
+          "id": "unit-name",
+          "role": "text",
+          "label": "OAK VIPER",
+          "bounds": [
+            44,
+            642,
+            100,
+            653
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "movement-readout",
+          "role": "text",
+          "label": "MOVES: 1",
+          "bounds": [
+            15,
+            698,
+            61,
+            707
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "root-menu",
+          "role": "menu",
+          "label": "Main Menu",
+          "bounds": [
+            5,
+            346,
+            133,
+            510
+          ],
+          "measurement": "painted-menu",
+          "parent": null
+        },
+        {
+          "id": "menu-header-0",
+          "role": "option",
+          "label": "GAME",
+          "bounds": [
+            5,
+            349,
+            133,
+            366
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            352,
+            50,
+            364
+          ],
+          "selected": false
+        },
+        {
+          "id": "menu-header-1",
+          "role": "option",
+          "label": "HQ",
+          "bounds": [
+            5,
+            367,
+            133,
+            384
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            370,
+            28,
+            383
+          ],
+          "selected": false
+        },
+        {
+          "id": "menu-header-2",
+          "role": "option",
+          "label": "NETWORK",
+          "bounds": [
+            5,
+            385,
+            133,
+            402
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            388,
+            79,
+            400
+          ],
+          "selected": false
+        },
+        {
+          "id": "menu-header-3",
+          "role": "option",
+          "label": "MAP",
+          "bounds": [
+            5,
+            403,
+            133,
+            420
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            406,
+            39,
+            418
+          ],
+          "selected": false
+        },
+        {
+          "id": "menu-header-4",
+          "role": "option",
+          "label": "ACTION",
+          "bounds": [
+            5,
+            421,
+            133,
+            438
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            8,
+            424,
+            60,
+            436
+          ],
+          "selected": false
+        },
+        {
+          "id": "menu-header-5",
+          "role": "option",
+          "label": "TERRAFORM",
+          "bounds": [
+            5,
+            439,
+            133,
+            456
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            8,
+            442,
+            97,
+            454
+          ],
+          "selected": false
+        },
+        {
+          "id": "menu-header-6",
+          "role": "option",
+          "label": "SCENARIO",
+          "bounds": [
+            5,
+            457,
+            133,
+            474
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            460,
+            82,
+            472
+          ],
+          "selected": false
+        },
+        {
+          "id": "menu-header-7",
+          "role": "option",
+          "label": "EDIT MAP",
+          "bounds": [
+            5,
+            475,
+            133,
+            492
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            478,
+            76,
+            490
+          ],
+          "selected": false
+        },
+        {
+          "id": "menu-header-8",
+          "role": "option",
+          "label": "HELP",
+          "bounds": [
+            5,
+            493,
+            133,
+            510
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            496,
+            45,
+            508
+          ],
+          "selected": false
+        }
+      ]
+    },
+    {
+      "checkpoint": "hold-action",
+      "viewport_frame_sha256": "b06f8a37c338e06a13d4b14824cd183e3b43f2cc38729e930787a84172c99a87",
+      "repeat_frame_sha256": "e0f102ccf91fe9cefc1093cccee6e46691ed719ab8f6709351bf8dd841521b92",
+      "observed_elements": [
+        {
+          "id": "menu",
+          "role": "text",
+          "label": "MENU",
+          "bounds": [
+            44,
+            533,
+            84,
+            543
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "actor-tile",
+          "role": "unit",
+          "label": "Oak Viper native tile projected through the original camera",
+          "map_tile_xy": [
+            2,
+            38
+          ],
+          "actor_viewport_point": [
+            432,
+            312
+          ],
+          "measurement": "native-camera-projection"
+        },
+        {
+          "id": "unit-name",
+          "role": "text",
+          "label": "OAK VIPER",
+          "bounds": [
+            44,
+            642,
+            100,
+            653
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "movement-readout",
+          "role": "text",
+          "label": "MOVES: 1",
+          "bounds": [
+            15,
+            698,
+            61,
+            707
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "root-menu",
+          "role": "menu",
+          "label": "Main Menu",
+          "bounds": [
+            5,
+            346,
+            133,
+            510
+          ],
+          "measurement": "painted-menu",
+          "parent": null
+        },
+        {
+          "id": "menu-header-0",
+          "role": "option",
+          "label": "GAME",
+          "bounds": [
+            5,
+            349,
+            133,
+            366
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            352,
+            50,
+            364
+          ],
+          "selected": false
+        },
+        {
+          "id": "menu-header-1",
+          "role": "option",
+          "label": "HQ",
+          "bounds": [
+            5,
+            367,
+            133,
+            384
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            370,
+            28,
+            383
+          ],
+          "selected": false
+        },
+        {
+          "id": "menu-header-2",
+          "role": "option",
+          "label": "NETWORK",
+          "bounds": [
+            5,
+            385,
+            133,
+            402
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            388,
+            79,
+            400
+          ],
+          "selected": false
+        },
+        {
+          "id": "menu-header-3",
+          "role": "option",
+          "label": "MAP",
+          "bounds": [
+            5,
+            403,
+            133,
+            420
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            406,
+            39,
+            418
+          ],
+          "selected": false
+        },
+        {
+          "id": "menu-header-4",
+          "role": "option",
+          "label": "ACTION",
+          "bounds": [
+            5,
+            421,
+            133,
+            439
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            8,
+            424,
+            60,
+            436
+          ],
+          "selected": true
+        },
+        {
+          "id": "menu-header-5",
+          "role": "option",
+          "label": "TERRAFORM",
+          "bounds": [
+            5,
+            439,
+            133,
+            456
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            8,
+            442,
+            97,
+            454
+          ],
+          "selected": false
+        },
+        {
+          "id": "menu-header-6",
+          "role": "option",
+          "label": "SCENARIO",
+          "bounds": [
+            5,
+            457,
+            133,
+            474
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            460,
+            82,
+            472
+          ],
+          "selected": false
+        },
+        {
+          "id": "menu-header-7",
+          "role": "option",
+          "label": "EDIT MAP",
+          "bounds": [
+            5,
+            475,
+            133,
+            492
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            478,
+            76,
+            490
+          ],
+          "selected": false
+        },
+        {
+          "id": "menu-header-8",
+          "role": "option",
+          "label": "HELP",
+          "bounds": [
+            5,
+            493,
+            133,
+            510
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            496,
+            45,
+            508
+          ],
+          "selected": false
+        },
+        {
+          "id": "action-menu",
+          "role": "menu",
+          "label": "Action",
+          "bounds": [
+            140,
+            1,
+            418,
+            441
+          ],
+          "measurement": "painted-menu",
+          "parent": null
+        },
+        {
+          "id": "action-0",
+          "role": "option",
+          "label": "DESTROY ENHANCEMENTS",
+          "bounds": [
+            140,
+            1,
+            418,
+            21
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            151,
+            5,
+            406,
+            20
+          ],
+          "shortcut_bounds": [
+            398,
+            5,
+            406,
+            17
+          ]
+        },
+        {
+          "id": "action-1",
+          "role": "option",
+          "label": "DISBAND UNIT",
+          "bounds": [
+            140,
+            21,
+            418,
+            41
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            152,
+            25,
+            404,
+            37
+          ],
+          "shortcut_bounds": [
+            357,
+            25,
+            404,
+            37
+          ]
+        },
+        {
+          "id": "action-2",
+          "role": "separator",
+          "label": null,
+          "bounds": [
+            140,
+            41,
+            418,
+            61
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": null,
+          "label_bounds": null,
+          "shortcut_bounds": null
+        },
+        {
+          "id": "action-3",
+          "role": "option",
+          "label": "AUTOMATE UNIT",
+          "bounds": [
+            140,
+            61,
+            418,
+            81
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            151,
+            65,
+            405,
+            77
+          ],
+          "shortcut_bounds": [
+            357,
+            65,
+            405,
+            77
+          ]
+        },
+        {
+          "id": "action-4",
+          "role": "option",
+          "label": "EXPLORE AUTOMATICALLY",
+          "bounds": [
+            140,
+            81,
+            418,
+            101
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            151,
+            85,
+            407,
+            100
+          ],
+          "shortcut_bounds": [
+            402,
+            85,
+            407,
+            97
+          ]
+        },
+        {
+          "id": "action-5",
+          "role": "option",
+          "label": "PATROL",
+          "bounds": [
+            140,
+            101,
+            418,
+            121
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            151,
+            105,
+            406,
+            118
+          ],
+          "shortcut_bounds": [
+            398,
+            105,
+            406,
+            117
+          ]
+        },
+        {
+          "id": "action-6",
+          "role": "separator",
+          "label": null,
+          "bounds": [
+            140,
+            121,
+            418,
+            141
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": null,
+          "label_bounds": null,
+          "shortcut_bounds": null
+        },
+        {
+          "id": "action-7",
+          "role": "option",
+          "label": "GO TO BASE...",
+          "bounds": [
+            140,
+            141,
+            418,
+            161
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            151,
+            145,
+            406,
+            158
+          ],
+          "shortcut_bounds": [
+            397,
+            145,
+            406,
+            157
+          ]
+        },
+        {
+          "id": "action-8",
+          "role": "option",
+          "label": "GROUP GO TO...",
+          "bounds": [
+            140,
+            161,
+            418,
+            181
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            151,
+            165,
+            406,
+            180
+          ],
+          "shortcut_bounds": [
+            400,
+            165,
+            406,
+            177
+          ]
+        },
+        {
+          "id": "action-9",
+          "role": "option",
+          "label": "ASSEMBLE GROUP",
+          "bounds": [
+            140,
+            181,
+            418,
+            201
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            151,
+            185,
+            404,
+            200
+          ],
+          "shortcut_bounds": [
+            359,
+            185,
+            404,
+            197
+          ]
+        },
+        {
+          "id": "action-10",
+          "role": "option",
+          "label": "GO TO HOME BASE",
+          "bounds": [
+            140,
+            201,
+            418,
+            221
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            152,
+            205,
+            404,
+            218
+          ],
+          "shortcut_bounds": [
+            356,
+            205,
+            404,
+            217
+          ]
+        },
+        {
+          "id": "action-11",
+          "role": "separator",
+          "label": null,
+          "bounds": [
+            140,
+            221,
+            418,
+            241
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": null,
+          "label_bounds": null,
+          "shortcut_bounds": null
+        },
+        {
+          "id": "action-12",
+          "role": "option",
+          "label": "ACTIVATE (MOVE NOW)",
+          "bounds": [
+            140,
+            241,
+            418,
+            261
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            151,
+            245,
+            407,
+            260
+          ],
+          "shortcut_bounds": [
+            397,
+            245,
+            407,
+            257
+          ]
+        },
+        {
+          "id": "action-13",
+          "role": "option",
+          "label": "WAIT (MOVE LATER)",
+          "bounds": [
+            140,
+            261,
+            418,
+            281
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            151,
+            265,
+            406,
+            280
+          ],
+          "shortcut_bounds": [
+            394,
+            265,
+            406,
+            277
+          ]
+        },
+        {
+          "id": "action-14",
+          "role": "option",
+          "label": "UPGRADE UNIT",
+          "bounds": [
+            140,
+            281,
+            418,
+            301
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            152,
+            285,
+            405,
+            300
+          ],
+          "shortcut_bounds": [
+            365,
+            285,
+            405,
+            297
+          ]
+        },
+        {
+          "id": "action-15",
+          "role": "option",
+          "label": "DESIGNATE DEFENDER",
+          "bounds": [
+            140,
+            301,
+            418,
+            321
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            152,
+            305,
+            405,
+            320
+          ],
+          "shortcut_bounds": [
+            365,
+            305,
+            405,
+            317
+          ]
+        },
+        {
+          "id": "action-16",
+          "role": "separator",
+          "label": null,
+          "bounds": [
+            140,
+            321,
+            418,
+            341
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": null,
+          "label_bounds": null,
+          "shortcut_bounds": null
+        },
+        {
+          "id": "action-17",
+          "role": "option",
+          "label": "SENTRY/BOARD TRANSPORT",
+          "bounds": [
+            140,
+            341,
+            418,
+            361
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            152,
+            345,
+            407,
+            360
+          ],
+          "shortcut_bounds": [
+            400,
+            345,
+            407,
+            357
+          ]
+        },
+        {
+          "id": "action-18",
+          "role": "option",
+          "label": "PLACE UNIT \"ON ALERT",
+          "bounds": [
+            140,
+            361,
+            418,
+            381
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            152,
+            365,
+            405,
+            377
+          ],
+          "shortcut_bounds": [
+            359,
+            365,
+            405,
+            377
+          ]
+        },
+        {
+          "id": "action-19",
+          "role": "option",
+          "label": "HOLD 10 TURNS",
+          "bounds": [
+            140,
+            381,
+            418,
+            401
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            152,
+            385,
+            404,
+            397
+          ],
+          "shortcut_bounds": [
+            357,
+            385,
+            404,
+            397
+          ]
+        },
+        {
+          "id": "action-20",
+          "role": "option",
+          "label": "HOLD THIS POSITION",
+          "bounds": [
+            140,
+            401,
+            418,
+            421
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            151,
+            405,
+            406,
+            418
+          ],
+          "shortcut_bounds": [
+            398,
+            405,
+            406,
+            417
+          ]
+        },
+        {
+          "id": "action-21",
+          "role": "option",
+          "label": "SKIP TURN",
+          "bounds": [
+            140,
+            421,
+            418,
+            441
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            152,
+            425,
+            408,
+            440
+          ],
+          "shortcut_bounds": [
+            366,
+            425,
+            408,
+            440
+          ]
+        }
+      ]
+    },
+    {
+      "checkpoint": "hold-applied",
+      "viewport_frame_sha256": "23d45fd0d3b2ac60eaa124020decfc13ac7d340d99432342453e5f2a3fcc4077",
+      "repeat_frame_sha256": "99a6987426f8c350790f9b5b349671c50d05de11268ffe4b9a5e62c447386ac1",
+      "observed_elements": [
+        {
+          "id": "menu",
+          "role": "text",
+          "label": "MENU",
+          "bounds": [
+            44,
+            533,
+            84,
+            543
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "actor-tile",
+          "role": "unit",
+          "label": "Oak Viper native tile projected through the original camera",
+          "map_tile_xy": [
+            2,
+            38
+          ],
+          "actor_viewport_point": [
+            432,
+            312
+          ],
+          "measurement": "native-camera-projection"
+        },
+        {
+          "id": "root-menu",
+          "role": "menu",
+          "label": "Main Menu",
+          "bounds": [
+            5,
+            346,
+            133,
+            510
+          ],
+          "measurement": "painted-menu",
+          "parent": null
+        },
+        {
+          "id": "menu-header-0",
+          "role": "option",
+          "label": "GAME",
+          "bounds": [
+            5,
+            349,
+            133,
+            366
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            352,
+            50,
+            364
+          ],
+          "selected": false
+        },
+        {
+          "id": "menu-header-1",
+          "role": "option",
+          "label": "HQ",
+          "bounds": [
+            5,
+            367,
+            133,
+            384
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            370,
+            28,
+            383
+          ],
+          "selected": false
+        },
+        {
+          "id": "menu-header-2",
+          "role": "option",
+          "label": "NETWORK",
+          "bounds": [
+            5,
+            385,
+            133,
+            402
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            388,
+            79,
+            400
+          ],
+          "selected": false
+        },
+        {
+          "id": "menu-header-3",
+          "role": "option",
+          "label": "MAP",
+          "bounds": [
+            5,
+            403,
+            133,
+            420
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            406,
+            39,
+            418
+          ],
+          "selected": false
+        },
+        {
+          "id": "menu-header-4",
+          "role": "option",
+          "label": "ACTION",
+          "bounds": [
+            5,
+            421,
+            133,
+            438
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            8,
+            424,
+            60,
+            436
+          ],
+          "selected": false
+        },
+        {
+          "id": "menu-header-5",
+          "role": "option",
+          "label": "TERRAFORM",
+          "bounds": [
+            5,
+            439,
+            133,
+            456
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            8,
+            442,
+            97,
+            454
+          ],
+          "selected": false
+        },
+        {
+          "id": "menu-header-6",
+          "role": "option",
+          "label": "SCENARIO",
+          "bounds": [
+            5,
+            457,
+            133,
+            474
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            460,
+            82,
+            472
+          ],
+          "selected": false
+        },
+        {
+          "id": "menu-header-7",
+          "role": "option",
+          "label": "EDIT MAP",
+          "bounds": [
+            5,
+            475,
+            133,
+            492
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            478,
+            76,
+            490
+          ],
+          "selected": false
+        },
+        {
+          "id": "menu-header-8",
+          "role": "option",
+          "label": "HELP",
+          "bounds": [
+            5,
+            493,
+            133,
+            510
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            496,
+            45,
+            508
+          ],
+          "selected": false
+        }
+      ]
+    },
+    {
+      "checkpoint": "hold-map",
+      "viewport_frame_sha256": "f8f51e229cea7d3db3d5f8a5c2e285f6b212e3638a0c599ec1590f590b91a294",
+      "repeat_frame_sha256": "f8f51e229cea7d3db3d5f8a5c2e285f6b212e3638a0c599ec1590f590b91a294",
+      "observed_elements": [
+        {
+          "id": "menu",
+          "role": "text",
+          "label": "MENU",
+          "bounds": [
+            44,
+            533,
+            84,
+            543
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "actor-tile",
+          "role": "unit",
+          "label": "Oak Viper native tile projected through the original camera",
+          "map_tile_xy": [
+            2,
+            38
+          ],
+          "actor_viewport_point": [
+            432,
+            312
+          ],
+          "measurement": "native-camera-projection"
+        }
+      ]
+    },
+    {
+      "checkpoint": "held-activate-context",
+      "viewport_frame_sha256": "77a83143af83fe6396f9deb5dfa9e18db4889dca222b27c7ddd40df837674035",
+      "repeat_frame_sha256": "7a206c02f58e3b19a68cecdc1f1d30e31ded93c067de21870182bb65bf9be0e3",
+      "observed_elements": [
+        {
+          "id": "context",
+          "role": "menu",
+          "label": "Map context menu",
+          "bounds": [
+            433,
+            314,
+            686,
+            474
+          ],
+          "measurement": "painted-menu",
+          "parent": null
+        },
+        {
+          "id": "context-row-0",
+          "role": "option",
+          "label": "MOVE CURSOR TO HERE",
+          "bounds": [
+            433,
+            314,
+            686,
+            334
+          ],
+          "measurement": "painted-control",
+          "parent": "context",
+          "tone": "light",
+          "label_bounds": [
+            445,
+            318,
+            673,
+            333
+          ],
+          "shortcut_bounds": [
+            600,
+            318,
+            673,
+            333
+          ]
+        },
+        {
+          "id": "context-row-1",
+          "role": "separator",
+          "label": null,
+          "bounds": [
+            433,
+            334,
+            686,
+            354
+          ],
+          "measurement": "painted-control",
+          "parent": "context",
+          "tone": null,
+          "label_bounds": null,
+          "shortcut_bounds": null
+        },
+        {
+          "id": "context-row-2",
+          "role": "option",
+          "label": "FIND A UNIT TO MOVE",
+          "bounds": [
+            433,
+            354,
+            686,
+            374
+          ],
+          "measurement": "painted-control",
+          "parent": "context",
+          "tone": "light",
+          "label_bounds": [
+            445,
+            358,
+            675,
+            370
+          ],
+          "shortcut_bounds": [
+            665,
+            358,
+            675,
+            370
+          ]
+        },
+        {
+          "id": "context-row-3",
+          "role": "option",
+          "label": "ACTIVATE UNITS HERE",
+          "bounds": [
+            433,
+            374,
+            686,
+            394
+          ],
+          "measurement": "painted-control",
+          "parent": "context",
+          "tone": "light",
+          "label_bounds": [
+            444,
+            378,
+            675,
+            390
+          ],
+          "shortcut_bounds": [
+            665,
+            378,
+            675,
+            390
+          ]
+        },
+        {
+          "id": "context-row-4",
+          "role": "option",
+          "label": "END THE TURN",
+          "bounds": [
+            433,
+            394,
+            686,
+            414
+          ],
+          "measurement": "painted-control",
+          "parent": "context",
+          "tone": "light",
+          "label_bounds": [
+            445,
+            398,
+            673,
+            410
+          ],
+          "shortcut_bounds": [
+            594,
+            398,
+            673,
+            410
+          ]
+        },
+        {
+          "id": "context-row-5",
+          "role": "separator",
+          "label": null,
+          "bounds": [
+            433,
+            414,
+            686,
+            434
+          ],
+          "measurement": "painted-control",
+          "parent": "context",
+          "tone": null,
+          "label_bounds": null,
+          "shortcut_bounds": null
+        },
+        {
+          "id": "context-row-6",
+          "role": "option",
+          "label": "INFO ON THIS SQUARE",
+          "bounds": [
+            433,
+            434,
+            686,
+            454
+          ],
+          "measurement": "painted-control",
+          "parent": "context",
+          "tone": "light",
+          "label_bounds": [
+            445,
+            438,
+            673,
+            453
+          ],
+          "shortcut_bounds": [
+            600,
+            438,
+            673,
+            453
+          ]
+        },
+        {
+          "id": "context-row-7",
+          "role": "option",
+          "label": "HELP",
+          "bounds": [
+            433,
+            454,
+            686,
+            474
+          ],
+          "measurement": "painted-control",
+          "parent": "context",
+          "tone": "light",
+          "label_bounds": [
+            445,
+            458,
+            475,
+            473
+          ],
+          "shortcut_bounds": null
+        }
+      ]
+    },
+    {
+      "checkpoint": "held-activate-picker",
+      "viewport_frame_sha256": "011e70616a57f5ddd225a2017e09ff57dfe020f47ce2b565421d62e35a96b47d",
+      "repeat_frame_sha256": "89d81bb4b1c28e43d4665ed0976eadd15f122f8350a0c44adcdfb54929c29764",
+      "observed_elements": [
+        {
+          "id": "picker-title",
+          "role": "text",
+          "label": "SELECT UNIT TO ACTIVATE",
+          "bounds": [
+            417,
+            314,
+            598,
+            324
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "activation-row-0",
+          "role": "option",
+          "label": "GREEN OAK VIPER",
+          "bounds": [
+            266,
+            356,
+            381,
+            371
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null,
+          "selected": true
+        },
+        {
+          "id": "focused-icon",
+          "role": "selection-highlight",
+          "label": "GREEN OAK VIPER",
+          "bounds": [
+            211,
+            344,
+            261,
+            382
+          ],
+          "measurement": "painted-highlight",
+          "parent": null
+        },
+        {
+          "id": "activation-row-1",
+          "role": "option",
+          "label": "GREEN (-) RECON TANK",
+          "bounds": [
+            266,
+            396,
+            412,
+            411
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null,
+          "selected": false
+        },
+        {
+          "id": "ok",
+          "role": "button",
+          "label": "OK",
+          "bounds": [
+            211,
+            439,
+            508,
+            459
+          ],
+          "measurement": "painted-control",
+          "parent": null
+        },
+        {
+          "id": "cancel",
+          "role": "button",
+          "label": "Cancel",
+          "bounds": [
+            514,
+            439,
+            811,
+            459
+          ],
+          "measurement": "painted-control",
+          "parent": null
+        }
+      ]
+    },
+    {
+      "checkpoint": "awake-from-hold",
+      "viewport_frame_sha256": "b2d4a76d005fc636beb19e11cb3e6423d86fe5fc0effefde2c117d70709cb7c1",
+      "repeat_frame_sha256": "7d5c6ca48775031deda93e8ab2e322202d872f7126045fcb4e7a962017e13138",
+      "observed_elements": [
+        {
+          "id": "menu",
+          "role": "text",
+          "label": "MENU",
+          "bounds": [
+            44,
+            533,
+            84,
+            543
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "actor-tile",
+          "role": "unit",
+          "label": "Oak Viper native tile projected through the original camera",
+          "map_tile_xy": [
+            2,
+            38
+          ],
+          "actor_viewport_point": [
+            432,
+            312
+          ],
+          "measurement": "native-camera-projection"
+        },
+        {
+          "id": "unit-name",
+          "role": "text",
+          "label": "OAK VIPER",
+          "bounds": [
+            44,
+            642,
+            100,
+            653
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "movement-readout",
+          "role": "text",
+          "label": "MOVES: 1",
+          "bounds": [
+            15,
+            698,
+            61,
+            707
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        }
+      ]
+    },
+    {
+      "checkpoint": "sentry-root",
+      "viewport_frame_sha256": "57630121b5426fa8c81e4f16307c78901b2e0bd7eb130c67ce009120e9bea56c",
+      "repeat_frame_sha256": "8cea14ded79cac1693d8d74035ff99c209ce0b8c099b3132ec254dc58fe0601a",
+      "observed_elements": [
+        {
+          "id": "menu",
+          "role": "text",
+          "label": "MENU",
+          "bounds": [
+            44,
+            533,
+            84,
+            543
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "actor-tile",
+          "role": "unit",
+          "label": "Oak Viper native tile projected through the original camera",
+          "map_tile_xy": [
+            2,
+            38
+          ],
+          "actor_viewport_point": [
+            432,
+            312
+          ],
+          "measurement": "native-camera-projection"
+        },
+        {
+          "id": "unit-name",
+          "role": "text",
+          "label": "OAK VIPER",
+          "bounds": [
+            44,
+            642,
+            100,
+            653
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "movement-readout",
+          "role": "text",
+          "label": "MOVES: 1",
+          "bounds": [
+            15,
+            698,
+            61,
+            707
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "root-menu",
+          "role": "menu",
+          "label": "Main Menu",
+          "bounds": [
+            5,
+            346,
+            133,
+            510
+          ],
+          "measurement": "painted-menu",
+          "parent": null
+        },
+        {
+          "id": "menu-header-0",
+          "role": "option",
+          "label": "GAME",
+          "bounds": [
+            5,
+            349,
+            133,
+            366
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            352,
+            50,
+            364
+          ],
+          "selected": false
+        },
+        {
+          "id": "menu-header-1",
+          "role": "option",
+          "label": "HQ",
+          "bounds": [
+            5,
+            367,
+            133,
+            384
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            370,
+            28,
+            383
+          ],
+          "selected": false
+        },
+        {
+          "id": "menu-header-2",
+          "role": "option",
+          "label": "NETWORK",
+          "bounds": [
+            5,
+            385,
+            133,
+            402
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            388,
+            79,
+            400
+          ],
+          "selected": false
+        },
+        {
+          "id": "menu-header-3",
+          "role": "option",
+          "label": "MAP",
+          "bounds": [
+            5,
+            403,
+            133,
+            420
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            406,
+            39,
+            418
+          ],
+          "selected": false
+        },
+        {
+          "id": "menu-header-4",
+          "role": "option",
+          "label": "ACTION",
+          "bounds": [
+            5,
+            421,
+            133,
+            438
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            8,
+            424,
+            60,
+            436
+          ],
+          "selected": false
+        },
+        {
+          "id": "menu-header-5",
+          "role": "option",
+          "label": "TERRAFORM",
+          "bounds": [
+            5,
+            439,
+            133,
+            456
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            8,
+            442,
+            97,
+            454
+          ],
+          "selected": false
+        },
+        {
+          "id": "menu-header-6",
+          "role": "option",
+          "label": "SCENARIO",
+          "bounds": [
+            5,
+            457,
+            133,
+            474
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            460,
+            82,
+            472
+          ],
+          "selected": false
+        },
+        {
+          "id": "menu-header-7",
+          "role": "option",
+          "label": "EDIT MAP",
+          "bounds": [
+            5,
+            475,
+            133,
+            492
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            478,
+            76,
+            490
+          ],
+          "selected": false
+        },
+        {
+          "id": "menu-header-8",
+          "role": "option",
+          "label": "HELP",
+          "bounds": [
+            5,
+            493,
+            133,
+            510
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            496,
+            45,
+            508
+          ],
+          "selected": false
+        }
+      ]
+    },
+    {
+      "checkpoint": "sentry-action",
+      "viewport_frame_sha256": "af9bbaeca304f54157891f9f119bd65b25426ea4fba86741dadc8ae2632883ad",
+      "repeat_frame_sha256": "ab9683968a7b1b95969c80c342c406e550b0c1e441a18a3c49af4f0a232f7034",
+      "observed_elements": [
+        {
+          "id": "menu",
+          "role": "text",
+          "label": "MENU",
+          "bounds": [
+            44,
+            533,
+            84,
+            543
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "actor-tile",
+          "role": "unit",
+          "label": "Oak Viper native tile projected through the original camera",
+          "map_tile_xy": [
+            2,
+            38
+          ],
+          "actor_viewport_point": [
+            432,
+            312
+          ],
+          "measurement": "native-camera-projection"
+        },
+        {
+          "id": "unit-name",
+          "role": "text",
+          "label": "OAK VIPER",
+          "bounds": [
+            44,
+            642,
+            100,
+            653
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "movement-readout",
+          "role": "text",
+          "label": "MOVES: 1",
+          "bounds": [
+            15,
+            698,
+            61,
+            707
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "root-menu",
+          "role": "menu",
+          "label": "Main Menu",
+          "bounds": [
+            5,
+            346,
+            133,
+            510
+          ],
+          "measurement": "painted-menu",
+          "parent": null
+        },
+        {
+          "id": "menu-header-0",
+          "role": "option",
+          "label": "GAME",
+          "bounds": [
+            5,
+            349,
+            133,
+            366
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            352,
+            50,
+            364
+          ],
+          "selected": false
+        },
+        {
+          "id": "menu-header-1",
+          "role": "option",
+          "label": "HQ",
+          "bounds": [
+            5,
+            367,
+            133,
+            384
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            370,
+            28,
+            383
+          ],
+          "selected": false
+        },
+        {
+          "id": "menu-header-2",
+          "role": "option",
+          "label": "NETWORK",
+          "bounds": [
+            5,
+            385,
+            133,
+            402
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            388,
+            79,
+            400
+          ],
+          "selected": false
+        },
+        {
+          "id": "menu-header-3",
+          "role": "option",
+          "label": "MAP",
+          "bounds": [
+            5,
+            403,
+            133,
+            420
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            406,
+            39,
+            418
+          ],
+          "selected": false
+        },
+        {
+          "id": "menu-header-4",
+          "role": "option",
+          "label": "ACTION",
+          "bounds": [
+            5,
+            421,
+            133,
+            439
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            8,
+            424,
+            60,
+            436
+          ],
+          "selected": true
+        },
+        {
+          "id": "menu-header-5",
+          "role": "option",
+          "label": "TERRAFORM",
+          "bounds": [
+            5,
+            439,
+            133,
+            456
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            8,
+            442,
+            97,
+            454
+          ],
+          "selected": false
+        },
+        {
+          "id": "menu-header-6",
+          "role": "option",
+          "label": "SCENARIO",
+          "bounds": [
+            5,
+            457,
+            133,
+            474
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            460,
+            82,
+            472
+          ],
+          "selected": false
+        },
+        {
+          "id": "menu-header-7",
+          "role": "option",
+          "label": "EDIT MAP",
+          "bounds": [
+            5,
+            475,
+            133,
+            492
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            478,
+            76,
+            490
+          ],
+          "selected": false
+        },
+        {
+          "id": "menu-header-8",
+          "role": "option",
+          "label": "HELP",
+          "bounds": [
+            5,
+            493,
+            133,
+            510
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            496,
+            45,
+            508
+          ],
+          "selected": false
+        },
+        {
+          "id": "action-menu",
+          "role": "menu",
+          "label": "Action",
+          "bounds": [
+            140,
+            1,
+            418,
+            441
+          ],
+          "measurement": "painted-menu",
+          "parent": null
+        },
+        {
+          "id": "action-0",
+          "role": "option",
+          "label": "DESTROY ENHANCEMENTS",
+          "bounds": [
+            140,
+            1,
+            418,
+            21
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            151,
+            5,
+            406,
+            20
+          ],
+          "shortcut_bounds": [
+            398,
+            5,
+            406,
+            17
+          ]
+        },
+        {
+          "id": "action-1",
+          "role": "option",
+          "label": "DISBAND UNIT",
+          "bounds": [
+            140,
+            21,
+            418,
+            41
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            152,
+            25,
+            404,
+            37
+          ],
+          "shortcut_bounds": [
+            357,
+            25,
+            404,
+            37
+          ]
+        },
+        {
+          "id": "action-2",
+          "role": "separator",
+          "label": null,
+          "bounds": [
+            140,
+            41,
+            418,
+            61
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": null,
+          "label_bounds": null,
+          "shortcut_bounds": null
+        },
+        {
+          "id": "action-3",
+          "role": "option",
+          "label": "AUTOMATE UNIT",
+          "bounds": [
+            140,
+            61,
+            418,
+            81
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            151,
+            65,
+            405,
+            77
+          ],
+          "shortcut_bounds": [
+            357,
+            65,
+            405,
+            77
+          ]
+        },
+        {
+          "id": "action-4",
+          "role": "option",
+          "label": "EXPLORE AUTOMATICALLY",
+          "bounds": [
+            140,
+            81,
+            418,
+            101
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            151,
+            85,
+            407,
+            100
+          ],
+          "shortcut_bounds": [
+            402,
+            85,
+            407,
+            97
+          ]
+        },
+        {
+          "id": "action-5",
+          "role": "option",
+          "label": "PATROL",
+          "bounds": [
+            140,
+            101,
+            418,
+            121
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            151,
+            105,
+            406,
+            118
+          ],
+          "shortcut_bounds": [
+            398,
+            105,
+            406,
+            117
+          ]
+        },
+        {
+          "id": "action-6",
+          "role": "separator",
+          "label": null,
+          "bounds": [
+            140,
+            121,
+            418,
+            141
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": null,
+          "label_bounds": null,
+          "shortcut_bounds": null
+        },
+        {
+          "id": "action-7",
+          "role": "option",
+          "label": "GO TO BASE...",
+          "bounds": [
+            140,
+            141,
+            418,
+            161
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            151,
+            145,
+            406,
+            158
+          ],
+          "shortcut_bounds": [
+            397,
+            145,
+            406,
+            157
+          ]
+        },
+        {
+          "id": "action-8",
+          "role": "option",
+          "label": "GROUP GO TO...",
+          "bounds": [
+            140,
+            161,
+            418,
+            181
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            151,
+            165,
+            406,
+            180
+          ],
+          "shortcut_bounds": [
+            400,
+            165,
+            406,
+            177
+          ]
+        },
+        {
+          "id": "action-9",
+          "role": "option",
+          "label": "ASSEMBLE GROUP",
+          "bounds": [
+            140,
+            181,
+            418,
+            201
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            151,
+            185,
+            404,
+            200
+          ],
+          "shortcut_bounds": [
+            359,
+            185,
+            404,
+            197
+          ]
+        },
+        {
+          "id": "action-10",
+          "role": "option",
+          "label": "GO TO HOME BASE",
+          "bounds": [
+            140,
+            201,
+            418,
+            221
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            152,
+            205,
+            404,
+            218
+          ],
+          "shortcut_bounds": [
+            356,
+            205,
+            404,
+            217
+          ]
+        },
+        {
+          "id": "action-11",
+          "role": "separator",
+          "label": null,
+          "bounds": [
+            140,
+            221,
+            418,
+            241
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": null,
+          "label_bounds": null,
+          "shortcut_bounds": null
+        },
+        {
+          "id": "action-12",
+          "role": "option",
+          "label": "ACTIVATE (MOVE NOW)",
+          "bounds": [
+            140,
+            241,
+            418,
+            261
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            151,
+            245,
+            407,
+            260
+          ],
+          "shortcut_bounds": [
+            397,
+            245,
+            407,
+            257
+          ]
+        },
+        {
+          "id": "action-13",
+          "role": "option",
+          "label": "WAIT (MOVE LATER)",
+          "bounds": [
+            140,
+            261,
+            418,
+            281
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            151,
+            265,
+            406,
+            280
+          ],
+          "shortcut_bounds": [
+            394,
+            265,
+            406,
+            277
+          ]
+        },
+        {
+          "id": "action-14",
+          "role": "option",
+          "label": "UPGRADE UNIT",
+          "bounds": [
+            140,
+            281,
+            418,
+            301
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            152,
+            285,
+            405,
+            300
+          ],
+          "shortcut_bounds": [
+            365,
+            285,
+            405,
+            297
+          ]
+        },
+        {
+          "id": "action-15",
+          "role": "option",
+          "label": "DESIGNATE DEFENDER",
+          "bounds": [
+            140,
+            301,
+            418,
+            321
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            152,
+            305,
+            405,
+            320
+          ],
+          "shortcut_bounds": [
+            365,
+            305,
+            405,
+            317
+          ]
+        },
+        {
+          "id": "action-16",
+          "role": "separator",
+          "label": null,
+          "bounds": [
+            140,
+            321,
+            418,
+            341
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": null,
+          "label_bounds": null,
+          "shortcut_bounds": null
+        },
+        {
+          "id": "action-17",
+          "role": "option",
+          "label": "SENTRY/BOARD TRANSPORT",
+          "bounds": [
+            140,
+            341,
+            418,
+            361
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            152,
+            345,
+            407,
+            360
+          ],
+          "shortcut_bounds": [
+            400,
+            345,
+            407,
+            357
+          ]
+        },
+        {
+          "id": "action-18",
+          "role": "option",
+          "label": "PLACE UNIT \"ON ALERT",
+          "bounds": [
+            140,
+            361,
+            418,
+            381
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            152,
+            365,
+            405,
+            377
+          ],
+          "shortcut_bounds": [
+            359,
+            365,
+            405,
+            377
+          ]
+        },
+        {
+          "id": "action-19",
+          "role": "option",
+          "label": "HOLD 10 TURNS",
+          "bounds": [
+            140,
+            381,
+            418,
+            401
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            152,
+            385,
+            404,
+            397
+          ],
+          "shortcut_bounds": [
+            357,
+            385,
+            404,
+            397
+          ]
+        },
+        {
+          "id": "action-20",
+          "role": "option",
+          "label": "HOLD THIS POSITION",
+          "bounds": [
+            140,
+            401,
+            418,
+            421
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            151,
+            405,
+            406,
+            418
+          ],
+          "shortcut_bounds": [
+            398,
+            405,
+            406,
+            417
+          ]
+        },
+        {
+          "id": "action-21",
+          "role": "option",
+          "label": "SKIP TURN",
+          "bounds": [
+            140,
+            421,
+            418,
+            441
+          ],
+          "measurement": "painted-control",
+          "parent": "action-menu",
+          "tone": "light",
+          "label_bounds": [
+            152,
+            425,
+            408,
+            440
+          ],
+          "shortcut_bounds": [
+            366,
+            425,
+            408,
+            440
+          ]
+        }
+      ]
+    },
+    {
+      "checkpoint": "sentry-applied",
+      "viewport_frame_sha256": "a63909f02ce2213907f505fcdb904311425cb60dea5b50715284f75528e2cfaa",
+      "repeat_frame_sha256": "7d5d74046c4ee38e4030a437d8126729b2e7a1a89913f2b0a44e33c2b4611275",
+      "observed_elements": [
+        {
+          "id": "menu",
+          "role": "text",
+          "label": "MENU",
+          "bounds": [
+            44,
+            533,
+            84,
+            543
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "actor-tile",
+          "role": "unit",
+          "label": "Oak Viper native tile projected through the original camera",
+          "map_tile_xy": [
+            2,
+            38
+          ],
+          "actor_viewport_point": [
+            432,
+            312
+          ],
+          "measurement": "native-camera-projection"
+        },
+        {
+          "id": "root-menu",
+          "role": "menu",
+          "label": "Main Menu",
+          "bounds": [
+            5,
+            346,
+            133,
+            510
+          ],
+          "measurement": "painted-menu",
+          "parent": null
+        },
+        {
+          "id": "menu-header-0",
+          "role": "option",
+          "label": "GAME",
+          "bounds": [
+            5,
+            349,
+            133,
+            366
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            352,
+            50,
+            364
+          ],
+          "selected": false
+        },
+        {
+          "id": "menu-header-1",
+          "role": "option",
+          "label": "HQ",
+          "bounds": [
+            5,
+            367,
+            133,
+            384
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            370,
+            28,
+            383
+          ],
+          "selected": false
+        },
+        {
+          "id": "menu-header-2",
+          "role": "option",
+          "label": "NETWORK",
+          "bounds": [
+            5,
+            385,
+            133,
+            402
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            388,
+            79,
+            400
+          ],
+          "selected": false
+        },
+        {
+          "id": "menu-header-3",
+          "role": "option",
+          "label": "MAP",
+          "bounds": [
+            5,
+            403,
+            133,
+            420
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            406,
+            39,
+            418
+          ],
+          "selected": false
+        },
+        {
+          "id": "menu-header-4",
+          "role": "option",
+          "label": "ACTION",
+          "bounds": [
+            5,
+            421,
+            133,
+            438
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            8,
+            424,
+            60,
+            436
+          ],
+          "selected": false
+        },
+        {
+          "id": "menu-header-5",
+          "role": "option",
+          "label": "TERRAFORM",
+          "bounds": [
+            5,
+            439,
+            133,
+            456
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            8,
+            442,
+            97,
+            454
+          ],
+          "selected": false
+        },
+        {
+          "id": "menu-header-6",
+          "role": "option",
+          "label": "SCENARIO",
+          "bounds": [
+            5,
+            457,
+            133,
+            474
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            460,
+            82,
+            472
+          ],
+          "selected": false
+        },
+        {
+          "id": "menu-header-7",
+          "role": "option",
+          "label": "EDIT MAP",
+          "bounds": [
+            5,
+            475,
+            133,
+            492
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            478,
+            76,
+            490
+          ],
+          "selected": false
+        },
+        {
+          "id": "menu-header-8",
+          "role": "option",
+          "label": "HELP",
+          "bounds": [
+            5,
+            493,
+            133,
+            510
+          ],
+          "measurement": "painted-control",
+          "parent": "root-menu",
+          "label_bounds": [
+            9,
+            496,
+            45,
+            508
+          ],
+          "selected": false
+        }
+      ]
+    },
+    {
+      "checkpoint": "sentry-map",
+      "viewport_frame_sha256": "f501307881a87933a7cc857d990626fab0c013b8a4e1238f3183f2f84c3af34e",
+      "repeat_frame_sha256": "9809adf62915039893ed0797be6653abc309f9aaf3df8d131f0bc56f80aefb77",
+      "observed_elements": [
+        {
+          "id": "menu",
+          "role": "text",
+          "label": "MENU",
+          "bounds": [
+            44,
+            533,
+            84,
+            543
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "actor-tile",
+          "role": "unit",
+          "label": "Oak Viper native tile projected through the original camera",
+          "map_tile_xy": [
+            2,
+            38
+          ],
+          "actor_viewport_point": [
+            432,
+            312
+          ],
+          "measurement": "native-camera-projection"
+        }
+      ]
+    },
+    {
+      "checkpoint": "sentry-activate-context",
+      "viewport_frame_sha256": "554eb279d60893bb45e497ac1f4df8f8c56de1b88cb014f340792a28ce2bdcb8",
+      "repeat_frame_sha256": "079aa824002b40a1f0deb251f22408165c324217c6f6ed426931ee22d0f00e92",
+      "observed_elements": [
+        {
+          "id": "context",
+          "role": "menu",
+          "label": "Map context menu",
+          "bounds": [
+            433,
+            314,
+            686,
+            474
+          ],
+          "measurement": "painted-menu",
+          "parent": null
+        },
+        {
+          "id": "context-row-0",
+          "role": "option",
+          "label": "MOVE CURSOR TO HERE",
+          "bounds": [
+            433,
+            314,
+            686,
+            334
+          ],
+          "measurement": "painted-control",
+          "parent": "context",
+          "tone": "light",
+          "label_bounds": [
+            445,
+            318,
+            673,
+            333
+          ],
+          "shortcut_bounds": [
+            600,
+            318,
+            673,
+            333
+          ]
+        },
+        {
+          "id": "context-row-1",
+          "role": "separator",
+          "label": null,
+          "bounds": [
+            433,
+            334,
+            686,
+            354
+          ],
+          "measurement": "painted-control",
+          "parent": "context",
+          "tone": null,
+          "label_bounds": null,
+          "shortcut_bounds": null
+        },
+        {
+          "id": "context-row-2",
+          "role": "option",
+          "label": "FIND A UNIT TO MOVE",
+          "bounds": [
+            433,
+            354,
+            686,
+            374
+          ],
+          "measurement": "painted-control",
+          "parent": "context",
+          "tone": "light",
+          "label_bounds": [
+            445,
+            358,
+            675,
+            370
+          ],
+          "shortcut_bounds": [
+            665,
+            358,
+            675,
+            370
+          ]
+        },
+        {
+          "id": "context-row-3",
+          "role": "option",
+          "label": "ACTIVATE UNITS HERE",
+          "bounds": [
+            433,
+            374,
+            686,
+            394
+          ],
+          "measurement": "painted-control",
+          "parent": "context",
+          "tone": "light",
+          "label_bounds": [
+            444,
+            378,
+            675,
+            390
+          ],
+          "shortcut_bounds": [
+            665,
+            378,
+            675,
+            390
+          ]
+        },
+        {
+          "id": "context-row-4",
+          "role": "option",
+          "label": "END THE TURN",
+          "bounds": [
+            433,
+            394,
+            686,
+            414
+          ],
+          "measurement": "painted-control",
+          "parent": "context",
+          "tone": "light",
+          "label_bounds": [
+            445,
+            398,
+            673,
+            410
+          ],
+          "shortcut_bounds": [
+            594,
+            398,
+            673,
+            410
+          ]
+        },
+        {
+          "id": "context-row-5",
+          "role": "separator",
+          "label": null,
+          "bounds": [
+            433,
+            414,
+            686,
+            434
+          ],
+          "measurement": "painted-control",
+          "parent": "context",
+          "tone": null,
+          "label_bounds": null,
+          "shortcut_bounds": null
+        },
+        {
+          "id": "context-row-6",
+          "role": "option",
+          "label": "INFO ON THIS SQUARE",
+          "bounds": [
+            433,
+            434,
+            686,
+            454
+          ],
+          "measurement": "painted-control",
+          "parent": "context",
+          "tone": "light",
+          "label_bounds": [
+            445,
+            438,
+            673,
+            453
+          ],
+          "shortcut_bounds": [
+            600,
+            438,
+            673,
+            453
+          ]
+        },
+        {
+          "id": "context-row-7",
+          "role": "option",
+          "label": "HELP",
+          "bounds": [
+            433,
+            454,
+            686,
+            474
+          ],
+          "measurement": "painted-control",
+          "parent": "context",
+          "tone": "light",
+          "label_bounds": [
+            445,
+            458,
+            475,
+            473
+          ],
+          "shortcut_bounds": null
+        }
+      ]
+    },
+    {
+      "checkpoint": "sentry-activate-picker",
+      "viewport_frame_sha256": "fc245547439bafc4cbe9402a11652b24a770298614af2b05906a5676b67cb39f",
+      "repeat_frame_sha256": "3767bac5e1877020e97bb2f0390f96a8767eebbbba5e5b073c9072735d687536",
+      "observed_elements": [
+        {
+          "id": "picker-title",
+          "role": "text",
+          "label": "SELECT UNIT TO ACTIVATE",
+          "bounds": [
+            417,
+            314,
+            598,
+            324
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "activation-row-0",
+          "role": "option",
+          "label": "GREEN OAK VIPER",
+          "bounds": [
+            266,
+            356,
+            381,
+            371
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null,
+          "selected": true
+        },
+        {
+          "id": "focused-icon",
+          "role": "selection-highlight",
+          "label": "GREEN OAK VIPER",
+          "bounds": [
+            211,
+            344,
+            261,
+            382
+          ],
+          "measurement": "painted-highlight",
+          "parent": null
+        },
+        {
+          "id": "activation-row-1",
+          "role": "option",
+          "label": "GREEN (-) RECON TANK",
+          "bounds": [
+            266,
+            396,
+            412,
+            411
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null,
+          "selected": false
+        },
+        {
+          "id": "ok",
+          "role": "button",
+          "label": "OK",
+          "bounds": [
+            211,
+            439,
+            508,
+            459
+          ],
+          "measurement": "painted-control",
+          "parent": null
+        },
+        {
+          "id": "cancel",
+          "role": "button",
+          "label": "Cancel",
+          "bounds": [
+            514,
+            439,
+            811,
+            459
+          ],
+          "measurement": "painted-control",
+          "parent": null
+        }
+      ]
+    },
+    {
+      "checkpoint": "awake-from-sentry",
+      "viewport_frame_sha256": "6ded34bc92b9c1cab424902b70dd597fb9e2b5e1d54479abdc0d7dc7b6568e03",
+      "repeat_frame_sha256": "6ded34bc92b9c1cab424902b70dd597fb9e2b5e1d54479abdc0d7dc7b6568e03",
+      "observed_elements": [
+        {
+          "id": "menu",
+          "role": "text",
+          "label": "MENU",
+          "bounds": [
+            44,
+            533,
+            84,
+            543
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "actor-tile",
+          "role": "unit",
+          "label": "Oak Viper native tile projected through the original camera",
+          "map_tile_xy": [
+            2,
+            38
+          ],
+          "actor_viewport_point": [
+            432,
+            312
+          ],
+          "measurement": "native-camera-projection"
+        },
+        {
+          "id": "unit-name",
+          "role": "text",
+          "label": "OAK VIPER",
+          "bounds": [
+            44,
+            642,
+            100,
+            653
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        },
+        {
+          "id": "movement-readout",
+          "role": "text",
+          "label": "MOVES: 1",
+          "bounds": [
+            15,
+            698,
+            61,
+            707
+          ],
+          "measurement": "glyph-pixels",
+          "parent": null
+        }
+      ]
+    }
+  ],
+  "actual_inputs": [
+    {
+      "stage": "start",
+      "label": "Oak Viper native tile projected through the original camera",
+      "element": "actor-tile",
+      "kind": "right-click",
+      "frame_sha256": "7c0ff3fe32bde72b86e64411d34eccc7fdfdf275768ce659eacb7ac80366e04e",
+      "point": [
+        528,
+        312
+      ],
+      "map_tile_xy": [
+        4,
+        38
+      ],
+      "measurement": "native-camera-projection"
+    },
+    {
+      "stage": "city-activate-context",
+      "label": "ACTIVATE UNITS HERE",
+      "element": "context-row-1",
+      "kind": "click",
+      "frame_sha256": "99b03aa7a0543f453e05349b719334fc03a9f3210dbabeb1b64540b4c50cafb0",
+      "bounds": [
+        529,
+        334,
+        782,
+        354
+      ],
+      "point": [
+        655,
+        344
+      ]
+    },
+    {
+      "stage": "city-activate-picker",
+      "label": "OK",
+      "element": "ok",
+      "kind": "click",
+      "frame_sha256": "1fe53ee8d09536ac657d14e5a6db3a7863dfa84c8e1b85ba7866d9026850da67",
+      "bounds": [
+        211,
+        459,
+        508,
+        479
+      ],
+      "point": [
+        359,
+        469
+      ]
+    },
+    {
+      "stage": "city-ready",
+      "label": "OAK VIPER",
+      "element": "unit-name",
+      "kind": "key",
+      "frame_sha256": "0d34028db888cc2973dd67a698fec5e49bbcfd640db47fbb37e5faa3ef0a5f4c",
+      "bounds": [
+        44,
+        642,
+        100,
+        653
+      ],
+      "key": "KP_Left"
+    },
+    {
+      "stage": "field-ready",
+      "label": "MENU",
+      "element": "menu",
+      "kind": "click",
+      "frame_sha256": "c6e50dbf562ae799accfa656aedb84dadb20292b1eb06e962f3cc58d80281845",
+      "bounds": [
+        44,
+        533,
+        84,
+        543
+      ],
+      "point": [
+        64,
+        538
+      ]
+    },
+    {
+      "stage": "hold-root",
+      "label": "ACTION",
+      "element": "menu-header-4",
+      "kind": "click",
+      "frame_sha256": "d3ec8980b0c8b752ddf1793b6277adb243f577a1ace5525c6dcb80db5f460734",
+      "bounds": [
+        5,
+        421,
+        133,
+        438
+      ],
+      "point": [
+        69,
+        429
+      ]
+    },
+    {
+      "stage": "hold-action",
+      "label": "HOLD THIS POSITION",
+      "element": "action-20",
+      "kind": "click",
+      "frame_sha256": "b06f8a37c338e06a13d4b14824cd183e3b43f2cc38729e930787a84172c99a87",
+      "bounds": [
+        140,
+        401,
+        418,
+        421
+      ],
+      "point": [
+        279,
+        411
+      ]
+    },
+    {
+      "stage": "hold-applied",
+      "label": "MENU",
+      "element": "menu",
+      "kind": "click",
+      "frame_sha256": "23d45fd0d3b2ac60eaa124020decfc13ac7d340d99432342453e5f2a3fcc4077",
+      "bounds": [
+        44,
+        533,
+        84,
+        543
+      ],
+      "point": [
+        64,
+        538
+      ]
+    },
+    {
+      "stage": "hold-map",
+      "label": "Oak Viper native tile projected through the original camera",
+      "element": "actor-tile",
+      "kind": "right-click",
+      "frame_sha256": "f8f51e229cea7d3db3d5f8a5c2e285f6b212e3638a0c599ec1590f590b91a294",
+      "point": [
+        432,
+        312
+      ],
+      "map_tile_xy": [
+        2,
+        38
+      ],
+      "measurement": "native-camera-projection"
+    },
+    {
+      "stage": "held-activate-context",
+      "label": "ACTIVATE UNITS HERE",
+      "element": "context-row-3",
+      "kind": "click",
+      "frame_sha256": "77a83143af83fe6396f9deb5dfa9e18db4889dca222b27c7ddd40df837674035",
+      "bounds": [
+        433,
+        374,
+        686,
+        394
+      ],
+      "point": [
+        559,
+        384
+      ]
+    },
+    {
+      "stage": "held-activate-picker",
+      "label": "OK",
+      "element": "ok",
+      "kind": "click",
+      "frame_sha256": "011e70616a57f5ddd225a2017e09ff57dfe020f47ce2b565421d62e35a96b47d",
+      "bounds": [
+        211,
+        439,
+        508,
+        459
+      ],
+      "point": [
+        359,
+        449
+      ]
+    },
+    {
+      "stage": "awake-from-hold",
+      "label": "MENU",
+      "element": "menu",
+      "kind": "click",
+      "frame_sha256": "b2d4a76d005fc636beb19e11cb3e6423d86fe5fc0effefde2c117d70709cb7c1",
+      "bounds": [
+        44,
+        533,
+        84,
+        543
+      ],
+      "point": [
+        64,
+        538
+      ]
+    },
+    {
+      "stage": "sentry-root",
+      "label": "ACTION",
+      "element": "menu-header-4",
+      "kind": "click",
+      "frame_sha256": "57630121b5426fa8c81e4f16307c78901b2e0bd7eb130c67ce009120e9bea56c",
+      "bounds": [
+        5,
+        421,
+        133,
+        438
+      ],
+      "point": [
+        69,
+        429
+      ]
+    },
+    {
+      "stage": "sentry-action",
+      "label": "SENTRY/BOARD TRANSPORT",
+      "element": "action-17",
+      "kind": "click",
+      "frame_sha256": "af9bbaeca304f54157891f9f119bd65b25426ea4fba86741dadc8ae2632883ad",
+      "bounds": [
+        140,
+        341,
+        418,
+        361
+      ],
+      "point": [
+        279,
+        351
+      ]
+    },
+    {
+      "stage": "sentry-applied",
+      "label": "MENU",
+      "element": "menu",
+      "kind": "click",
+      "frame_sha256": "a63909f02ce2213907f505fcdb904311425cb60dea5b50715284f75528e2cfaa",
+      "bounds": [
+        44,
+        533,
+        84,
+        543
+      ],
+      "point": [
+        64,
+        538
+      ]
+    },
+    {
+      "stage": "sentry-map",
+      "label": "Oak Viper native tile projected through the original camera",
+      "element": "actor-tile",
+      "kind": "right-click",
+      "frame_sha256": "f501307881a87933a7cc857d990626fab0c013b8a4e1238f3183f2f84c3af34e",
+      "point": [
+        432,
+        312
+      ],
+      "map_tile_xy": [
+        2,
+        38
+      ],
+      "measurement": "native-camera-projection"
+    },
+    {
+      "stage": "sentry-activate-context",
+      "label": "ACTIVATE UNITS HERE",
+      "element": "context-row-3",
+      "kind": "click",
+      "frame_sha256": "554eb279d60893bb45e497ac1f4df8f8c56de1b88cb014f340792a28ce2bdcb8",
+      "bounds": [
+        433,
+        374,
+        686,
+        394
+      ],
+      "point": [
+        559,
+        384
+      ]
+    },
+    {
+      "stage": "sentry-activate-picker",
+      "label": "OK",
+      "element": "ok",
+      "kind": "click",
+      "frame_sha256": "fc245547439bafc4cbe9402a11652b24a770298614af2b05906a5676b67cb39f",
+      "bounds": [
+        211,
+        439,
+        508,
+        459
+      ],
+      "point": [
+        359,
+        449
+      ]
+    }
+  ],
+  "samples": [
+    {
+      "phase": "start",
+      "native_turn": 1111,
+      "modal": 0,
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          4,
+          38
+        ],
+        "top_left_tile_xy": [
+          33,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "selection": {
+        "mode": 0,
+        "selected_native_slot": -1
+      },
+      "actor": {
+        "runtime_id": 1786,
+        "owner": 1,
+        "x": 4,
+        "y": 38,
+        "prototype_id": 72,
+        "prototype_name": "Oak Viper",
+        "damage": 0,
+        "order_code": 2,
+        "movement_spent": 0,
+        "work": 0,
+        "home_base_id": 36
+      },
+      "tile": [
+        4,
+        38
+      ],
+      "signed_order_word_28": 0,
+      "faction_credits": {
+        "player:1": 0,
+        "player:2": 199700,
+        "player:3": 24,
+        "player:4": 110,
+        "player:5": 14,
+        "player:6": 17,
+        "player:7": 17
+      },
+      "oak": {
+        "native_slot": 36,
+        "name": "Resplendent Oak",
+        "tile_xy": [
+          4,
+          38
+        ],
+        "project": 72,
+        "project_name": "oak-viper",
+        "waiting": [],
+        "minerals": 9
+      },
+      "frame_sha256": "7c0ff3fe32bde72b86e64411d34eccc7fdfdf275768ce659eacb7ac80366e04e",
+      "original_ground_sha256": "3a90dc1912b086f59f610e89ca012b424b665125592a272219de08b0d7090647",
+      "repeat_ground_sha256": "3a90dc1912b086f59f610e89ca012b424b665125592a272219de08b0d7090647"
+    },
+    {
+      "phase": "city-activate-context",
+      "native_turn": 1111,
+      "modal": 1,
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          4,
+          38
+        ],
+        "top_left_tile_xy": [
+          33,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "selection": {
+        "mode": 0,
+        "selected_native_slot": -1
+      },
+      "actor": {
+        "runtime_id": 1786,
+        "owner": 1,
+        "x": 4,
+        "y": 38,
+        "prototype_id": 72,
+        "prototype_name": "Oak Viper",
+        "damage": 0,
+        "order_code": 2,
+        "movement_spent": 0,
+        "work": 0,
+        "home_base_id": 36
+      },
+      "tile": [
+        4,
+        38
+      ],
+      "signed_order_word_28": 0,
+      "faction_credits": {
+        "player:1": 0,
+        "player:2": 199700,
+        "player:3": 24,
+        "player:4": 110,
+        "player:5": 14,
+        "player:6": 17,
+        "player:7": 17
+      },
+      "oak": {
+        "native_slot": 36,
+        "name": "Resplendent Oak",
+        "tile_xy": [
+          4,
+          38
+        ],
+        "project": 72,
+        "project_name": "oak-viper",
+        "waiting": [],
+        "minerals": 9
+      },
+      "frame_sha256": "99b03aa7a0543f453e05349b719334fc03a9f3210dbabeb1b64540b4c50cafb0",
+      "original_ground_sha256": "e91be46d44f4443a19afca2e5c5b07a1089d4e2a3753462765d6c73e33d3bd2c",
+      "repeat_ground_sha256": "e91be46d44f4443a19afca2e5c5b07a1089d4e2a3753462765d6c73e33d3bd2c"
+    },
+    {
+      "phase": "city-activate-picker",
+      "native_turn": 1111,
+      "modal": 1,
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          4,
+          38
+        ],
+        "top_left_tile_xy": [
+          33,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "selection": {
+        "mode": 0,
+        "selected_native_slot": -1
+      },
+      "actor": {
+        "runtime_id": 1786,
+        "owner": 1,
+        "x": 4,
+        "y": 38,
+        "prototype_id": 72,
+        "prototype_name": "Oak Viper",
+        "damage": 0,
+        "order_code": 2,
+        "movement_spent": 0,
+        "work": 0,
+        "home_base_id": 36
+      },
+      "tile": [
+        4,
+        38
+      ],
+      "signed_order_word_28": 0,
+      "faction_credits": {
+        "player:1": 0,
+        "player:2": 199700,
+        "player:3": 24,
+        "player:4": 110,
+        "player:5": 14,
+        "player:6": 17,
+        "player:7": 17
+      },
+      "oak": {
+        "native_slot": 36,
+        "name": "Resplendent Oak",
+        "tile_xy": [
+          4,
+          38
+        ],
+        "project": 72,
+        "project_name": "oak-viper",
+        "waiting": [],
+        "minerals": 9
+      },
+      "frame_sha256": "1fe53ee8d09536ac657d14e5a6db3a7863dfa84c8e1b85ba7866d9026850da67",
+      "original_ground_sha256": "4f2961823d52902a33624e4eb068300ae758b19ea155c45eb9217e01f4ebbf16",
+      "repeat_ground_sha256": "4f2961823d52902a33624e4eb068300ae758b19ea155c45eb9217e01f4ebbf16"
+    },
+    {
+      "phase": "city-ready",
+      "native_turn": 1111,
+      "modal": 0,
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          4,
+          38
+        ],
+        "top_left_tile_xy": [
+          33,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "selection": {
+        "mode": 1,
+        "selected_native_slot": 1786
+      },
+      "actor": {
+        "runtime_id": 1786,
+        "owner": 1,
+        "x": 4,
+        "y": 38,
+        "prototype_id": 72,
+        "prototype_name": "Oak Viper",
+        "damage": 0,
+        "order_code": 0,
+        "movement_spent": 0,
+        "work": 0,
+        "home_base_id": 36
+      },
+      "tile": [
+        4,
+        38
+      ],
+      "signed_order_word_28": 0,
+      "faction_credits": {
+        "player:1": 0,
+        "player:2": 199700,
+        "player:3": 24,
+        "player:4": 110,
+        "player:5": 14,
+        "player:6": 17,
+        "player:7": 17
+      },
+      "oak": {
+        "native_slot": 36,
+        "name": "Resplendent Oak",
+        "tile_xy": [
+          4,
+          38
+        ],
+        "project": 72,
+        "project_name": "oak-viper",
+        "waiting": [],
+        "minerals": 9
+      },
+      "frame_sha256": "0d34028db888cc2973dd67a698fec5e49bbcfd640db47fbb37e5faa3ef0a5f4c",
+      "original_ground_sha256": "eb5937567f26ff2637e4ba69e6427a15068cbd4c992d05fd752b03542e9126b3",
+      "repeat_ground_sha256": "eb5937567f26ff2637e4ba69e6427a15068cbd4c992d05fd752b03542e9126b3"
+    },
+    {
+      "phase": "field-ready",
+      "native_turn": 1111,
+      "modal": 0,
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          4,
+          38
+        ],
+        "top_left_tile_xy": [
+          33,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "selection": {
+        "mode": 1,
+        "selected_native_slot": 1786
+      },
+      "actor": {
+        "runtime_id": 1786,
+        "owner": 1,
+        "x": 2,
+        "y": 38,
+        "prototype_id": 72,
+        "prototype_name": "Oak Viper",
+        "damage": 0,
+        "order_code": 0,
+        "movement_spent": 3,
+        "work": 0,
+        "home_base_id": 36
+      },
+      "tile": [
+        2,
+        38
+      ],
+      "signed_order_word_28": 0,
+      "faction_credits": {
+        "player:1": 0,
+        "player:2": 199700,
+        "player:3": 24,
+        "player:4": 110,
+        "player:5": 14,
+        "player:6": 17,
+        "player:7": 17
+      },
+      "oak": {
+        "native_slot": 36,
+        "name": "Resplendent Oak",
+        "tile_xy": [
+          4,
+          38
+        ],
+        "project": 72,
+        "project_name": "oak-viper",
+        "waiting": [],
+        "minerals": 9
+      },
+      "frame_sha256": "c6e50dbf562ae799accfa656aedb84dadb20292b1eb06e962f3cc58d80281845",
+      "original_ground_sha256": "4c1fc524d27b3ed940ed6c13273456d1bb54b62a4f7c98225d882f11298a19cb",
+      "repeat_ground_sha256": "4c1fc524d27b3ed940ed6c13273456d1bb54b62a4f7c98225d882f11298a19cb"
+    },
+    {
+      "phase": "hold-root",
+      "native_turn": 1111,
+      "modal": 0,
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          4,
+          38
+        ],
+        "top_left_tile_xy": [
+          33,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "selection": {
+        "mode": 1,
+        "selected_native_slot": 1786
+      },
+      "actor": {
+        "runtime_id": 1786,
+        "owner": 1,
+        "x": 2,
+        "y": 38,
+        "prototype_id": 72,
+        "prototype_name": "Oak Viper",
+        "damage": 0,
+        "order_code": 0,
+        "movement_spent": 3,
+        "work": 0,
+        "home_base_id": 36
+      },
+      "tile": [
+        2,
+        38
+      ],
+      "signed_order_word_28": 0,
+      "faction_credits": {
+        "player:1": 0,
+        "player:2": 199700,
+        "player:3": 24,
+        "player:4": 110,
+        "player:5": 14,
+        "player:6": 17,
+        "player:7": 17
+      },
+      "oak": {
+        "native_slot": 36,
+        "name": "Resplendent Oak",
+        "tile_xy": [
+          4,
+          38
+        ],
+        "project": 72,
+        "project_name": "oak-viper",
+        "waiting": [],
+        "minerals": 9
+      },
+      "frame_sha256": "d3ec8980b0c8b752ddf1793b6277adb243f577a1ace5525c6dcb80db5f460734",
+      "original_ground_sha256": "d747c5ee3bf61ef55e0e7d91ef5343ed8daf7047323895d78ae5633540193934",
+      "repeat_ground_sha256": "d747c5ee3bf61ef55e0e7d91ef5343ed8daf7047323895d78ae5633540193934"
+    },
+    {
+      "phase": "hold-action",
+      "native_turn": 1111,
+      "modal": 1,
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          4,
+          38
+        ],
+        "top_left_tile_xy": [
+          33,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "selection": {
+        "mode": 1,
+        "selected_native_slot": 1786
+      },
+      "actor": {
+        "runtime_id": 1786,
+        "owner": 1,
+        "x": 2,
+        "y": 38,
+        "prototype_id": 72,
+        "prototype_name": "Oak Viper",
+        "damage": 0,
+        "order_code": 0,
+        "movement_spent": 3,
+        "work": 0,
+        "home_base_id": 36
+      },
+      "tile": [
+        2,
+        38
+      ],
+      "signed_order_word_28": 0,
+      "faction_credits": {
+        "player:1": 0,
+        "player:2": 199700,
+        "player:3": 24,
+        "player:4": 110,
+        "player:5": 14,
+        "player:6": 17,
+        "player:7": 17
+      },
+      "oak": {
+        "native_slot": 36,
+        "name": "Resplendent Oak",
+        "tile_xy": [
+          4,
+          38
+        ],
+        "project": 72,
+        "project_name": "oak-viper",
+        "waiting": [],
+        "minerals": 9
+      },
+      "frame_sha256": "b06f8a37c338e06a13d4b14824cd183e3b43f2cc38729e930787a84172c99a87",
+      "original_ground_sha256": "3d971a7f2839e452cc413ddff0681e1a7811230aa6553b565422f3d4e55845d1",
+      "repeat_ground_sha256": "3d971a7f2839e452cc413ddff0681e1a7811230aa6553b565422f3d4e55845d1"
+    },
+    {
+      "phase": "hold-applied",
+      "native_turn": 1111,
+      "modal": 0,
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          4,
+          38
+        ],
+        "top_left_tile_xy": [
+          33,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "selection": {
+        "mode": 0,
+        "selected_native_slot": -1
+      },
+      "actor": {
+        "runtime_id": 1786,
+        "owner": 1,
+        "x": 2,
+        "y": 38,
+        "prototype_id": 72,
+        "prototype_name": "Oak Viper",
+        "damage": 0,
+        "order_code": 2,
+        "movement_spent": 3,
+        "work": 0,
+        "home_base_id": 36
+      },
+      "tile": [
+        2,
+        38
+      ],
+      "signed_order_word_28": 0,
+      "faction_credits": {
+        "player:1": 0,
+        "player:2": 199700,
+        "player:3": 24,
+        "player:4": 110,
+        "player:5": 14,
+        "player:6": 17,
+        "player:7": 17
+      },
+      "oak": {
+        "native_slot": 36,
+        "name": "Resplendent Oak",
+        "tile_xy": [
+          4,
+          38
+        ],
+        "project": 72,
+        "project_name": "oak-viper",
+        "waiting": [],
+        "minerals": 9
+      },
+      "frame_sha256": "23d45fd0d3b2ac60eaa124020decfc13ac7d340d99432342453e5f2a3fcc4077",
+      "original_ground_sha256": "8823a43b9e5950d56d2a160a9a1a8dd6253c423b18882842df97e26788874475",
+      "repeat_ground_sha256": "8823a43b9e5950d56d2a160a9a1a8dd6253c423b18882842df97e26788874475"
+    },
+    {
+      "phase": "hold-map",
+      "native_turn": 1111,
+      "modal": 0,
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          4,
+          38
+        ],
+        "top_left_tile_xy": [
+          33,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "selection": {
+        "mode": 0,
+        "selected_native_slot": -1
+      },
+      "actor": {
+        "runtime_id": 1786,
+        "owner": 1,
+        "x": 2,
+        "y": 38,
+        "prototype_id": 72,
+        "prototype_name": "Oak Viper",
+        "damage": 0,
+        "order_code": 2,
+        "movement_spent": 3,
+        "work": 0,
+        "home_base_id": 36
+      },
+      "tile": [
+        2,
+        38
+      ],
+      "signed_order_word_28": 0,
+      "faction_credits": {
+        "player:1": 0,
+        "player:2": 199700,
+        "player:3": 24,
+        "player:4": 110,
+        "player:5": 14,
+        "player:6": 17,
+        "player:7": 17
+      },
+      "oak": {
+        "native_slot": 36,
+        "name": "Resplendent Oak",
+        "tile_xy": [
+          4,
+          38
+        ],
+        "project": 72,
+        "project_name": "oak-viper",
+        "waiting": [],
+        "minerals": 9
+      },
+      "frame_sha256": "f8f51e229cea7d3db3d5f8a5c2e285f6b212e3638a0c599ec1590f590b91a294",
+      "original_ground_sha256": "6c4753adeb761aaca87d98e91e4bfdaf43ae246d1f4e40337f136736cf482b97",
+      "repeat_ground_sha256": "6c4753adeb761aaca87d98e91e4bfdaf43ae246d1f4e40337f136736cf482b97"
+    },
+    {
+      "phase": "held-activate-context",
+      "native_turn": 1111,
+      "modal": 1,
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          4,
+          38
+        ],
+        "top_left_tile_xy": [
+          33,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "selection": {
+        "mode": 0,
+        "selected_native_slot": -1
+      },
+      "actor": {
+        "runtime_id": 1786,
+        "owner": 1,
+        "x": 2,
+        "y": 38,
+        "prototype_id": 72,
+        "prototype_name": "Oak Viper",
+        "damage": 0,
+        "order_code": 2,
+        "movement_spent": 3,
+        "work": 0,
+        "home_base_id": 36
+      },
+      "tile": [
+        2,
+        38
+      ],
+      "signed_order_word_28": 0,
+      "faction_credits": {
+        "player:1": 0,
+        "player:2": 199700,
+        "player:3": 24,
+        "player:4": 110,
+        "player:5": 14,
+        "player:6": 17,
+        "player:7": 17
+      },
+      "oak": {
+        "native_slot": 36,
+        "name": "Resplendent Oak",
+        "tile_xy": [
+          4,
+          38
+        ],
+        "project": 72,
+        "project_name": "oak-viper",
+        "waiting": [],
+        "minerals": 9
+      },
+      "frame_sha256": "77a83143af83fe6396f9deb5dfa9e18db4889dca222b27c7ddd40df837674035",
+      "original_ground_sha256": "58ac12c0af5fef6f477eef1f28ce63dbbcf2d66f14a504a6906855d7f43a692e",
+      "repeat_ground_sha256": "58ac12c0af5fef6f477eef1f28ce63dbbcf2d66f14a504a6906855d7f43a692e"
+    },
+    {
+      "phase": "held-activate-picker",
+      "native_turn": 1111,
+      "modal": 1,
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          4,
+          38
+        ],
+        "top_left_tile_xy": [
+          33,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "selection": {
+        "mode": 0,
+        "selected_native_slot": -1
+      },
+      "actor": {
+        "runtime_id": 1786,
+        "owner": 1,
+        "x": 2,
+        "y": 38,
+        "prototype_id": 72,
+        "prototype_name": "Oak Viper",
+        "damage": 0,
+        "order_code": 2,
+        "movement_spent": 3,
+        "work": 0,
+        "home_base_id": 36
+      },
+      "tile": [
+        2,
+        38
+      ],
+      "signed_order_word_28": 0,
+      "faction_credits": {
+        "player:1": 0,
+        "player:2": 199700,
+        "player:3": 24,
+        "player:4": 110,
+        "player:5": 14,
+        "player:6": 17,
+        "player:7": 17
+      },
+      "oak": {
+        "native_slot": 36,
+        "name": "Resplendent Oak",
+        "tile_xy": [
+          4,
+          38
+        ],
+        "project": 72,
+        "project_name": "oak-viper",
+        "waiting": [],
+        "minerals": 9
+      },
+      "frame_sha256": "011e70616a57f5ddd225a2017e09ff57dfe020f47ce2b565421d62e35a96b47d",
+      "original_ground_sha256": "1c65bfd0f2035db27388afcd5f1ce8b1378e043859fa3b52b307c30db90dcd43",
+      "repeat_ground_sha256": "1c65bfd0f2035db27388afcd5f1ce8b1378e043859fa3b52b307c30db90dcd43"
+    },
+    {
+      "phase": "awake-from-hold",
+      "native_turn": 1111,
+      "modal": 0,
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          4,
+          38
+        ],
+        "top_left_tile_xy": [
+          33,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "selection": {
+        "mode": 1,
+        "selected_native_slot": 1786
+      },
+      "actor": {
+        "runtime_id": 1786,
+        "owner": 1,
+        "x": 2,
+        "y": 38,
+        "prototype_id": 72,
+        "prototype_name": "Oak Viper",
+        "damage": 0,
+        "order_code": 0,
+        "movement_spent": 3,
+        "work": 0,
+        "home_base_id": 36
+      },
+      "tile": [
+        2,
+        38
+      ],
+      "signed_order_word_28": 0,
+      "faction_credits": {
+        "player:1": 0,
+        "player:2": 199700,
+        "player:3": 24,
+        "player:4": 110,
+        "player:5": 14,
+        "player:6": 17,
+        "player:7": 17
+      },
+      "oak": {
+        "native_slot": 36,
+        "name": "Resplendent Oak",
+        "tile_xy": [
+          4,
+          38
+        ],
+        "project": 72,
+        "project_name": "oak-viper",
+        "waiting": [],
+        "minerals": 9
+      },
+      "frame_sha256": "b2d4a76d005fc636beb19e11cb3e6423d86fe5fc0effefde2c117d70709cb7c1",
+      "original_ground_sha256": "f85db2a8a6fdf002cc9a7d85e90dd7dc2600f00f552cf56ae8416b435a28f121",
+      "repeat_ground_sha256": "f85db2a8a6fdf002cc9a7d85e90dd7dc2600f00f552cf56ae8416b435a28f121"
+    },
+    {
+      "phase": "sentry-root",
+      "native_turn": 1111,
+      "modal": 0,
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          4,
+          38
+        ],
+        "top_left_tile_xy": [
+          33,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "selection": {
+        "mode": 1,
+        "selected_native_slot": 1786
+      },
+      "actor": {
+        "runtime_id": 1786,
+        "owner": 1,
+        "x": 2,
+        "y": 38,
+        "prototype_id": 72,
+        "prototype_name": "Oak Viper",
+        "damage": 0,
+        "order_code": 0,
+        "movement_spent": 3,
+        "work": 0,
+        "home_base_id": 36
+      },
+      "tile": [
+        2,
+        38
+      ],
+      "signed_order_word_28": 0,
+      "faction_credits": {
+        "player:1": 0,
+        "player:2": 199700,
+        "player:3": 24,
+        "player:4": 110,
+        "player:5": 14,
+        "player:6": 17,
+        "player:7": 17
+      },
+      "oak": {
+        "native_slot": 36,
+        "name": "Resplendent Oak",
+        "tile_xy": [
+          4,
+          38
+        ],
+        "project": 72,
+        "project_name": "oak-viper",
+        "waiting": [],
+        "minerals": 9
+      },
+      "frame_sha256": "57630121b5426fa8c81e4f16307c78901b2e0bd7eb130c67ce009120e9bea56c",
+      "original_ground_sha256": "287f674db6f9f65ce0138b275da14e9458b41f362e93ed8a7869617be916c13e",
+      "repeat_ground_sha256": "287f674db6f9f65ce0138b275da14e9458b41f362e93ed8a7869617be916c13e"
+    },
+    {
+      "phase": "sentry-action",
+      "native_turn": 1111,
+      "modal": 1,
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          4,
+          38
+        ],
+        "top_left_tile_xy": [
+          33,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "selection": {
+        "mode": 1,
+        "selected_native_slot": 1786
+      },
+      "actor": {
+        "runtime_id": 1786,
+        "owner": 1,
+        "x": 2,
+        "y": 38,
+        "prototype_id": 72,
+        "prototype_name": "Oak Viper",
+        "damage": 0,
+        "order_code": 0,
+        "movement_spent": 3,
+        "work": 0,
+        "home_base_id": 36
+      },
+      "tile": [
+        2,
+        38
+      ],
+      "signed_order_word_28": 0,
+      "faction_credits": {
+        "player:1": 0,
+        "player:2": 199700,
+        "player:3": 24,
+        "player:4": 110,
+        "player:5": 14,
+        "player:6": 17,
+        "player:7": 17
+      },
+      "oak": {
+        "native_slot": 36,
+        "name": "Resplendent Oak",
+        "tile_xy": [
+          4,
+          38
+        ],
+        "project": 72,
+        "project_name": "oak-viper",
+        "waiting": [],
+        "minerals": 9
+      },
+      "frame_sha256": "af9bbaeca304f54157891f9f119bd65b25426ea4fba86741dadc8ae2632883ad",
+      "original_ground_sha256": "416f3226a7822afea8b906a983d4fbe0e1213dd2c52c3d3aa4103f5e46867e30",
+      "repeat_ground_sha256": "416f3226a7822afea8b906a983d4fbe0e1213dd2c52c3d3aa4103f5e46867e30"
+    },
+    {
+      "phase": "sentry-applied",
+      "native_turn": 1111,
+      "modal": 0,
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          4,
+          38
+        ],
+        "top_left_tile_xy": [
+          33,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "selection": {
+        "mode": 0,
+        "selected_native_slot": -1
+      },
+      "actor": {
+        "runtime_id": 1786,
+        "owner": 1,
+        "x": 2,
+        "y": 38,
+        "prototype_id": 72,
+        "prototype_name": "Oak Viper",
+        "damage": 0,
+        "order_code": 1,
+        "movement_spent": 3,
+        "work": 0,
+        "home_base_id": 36
+      },
+      "tile": [
+        2,
+        38
+      ],
+      "signed_order_word_28": 0,
+      "faction_credits": {
+        "player:1": 0,
+        "player:2": 199700,
+        "player:3": 24,
+        "player:4": 110,
+        "player:5": 14,
+        "player:6": 17,
+        "player:7": 17
+      },
+      "oak": {
+        "native_slot": 36,
+        "name": "Resplendent Oak",
+        "tile_xy": [
+          4,
+          38
+        ],
+        "project": 72,
+        "project_name": "oak-viper",
+        "waiting": [],
+        "minerals": 9
+      },
+      "frame_sha256": "a63909f02ce2213907f505fcdb904311425cb60dea5b50715284f75528e2cfaa",
+      "original_ground_sha256": "d5bc949a4895932b07d0a9125a32c0d3b2e9357e6b2969a00808f2b5095c3bb3",
+      "repeat_ground_sha256": "d5bc949a4895932b07d0a9125a32c0d3b2e9357e6b2969a00808f2b5095c3bb3"
+    },
+    {
+      "phase": "sentry-map",
+      "native_turn": 1111,
+      "modal": 0,
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          4,
+          38
+        ],
+        "top_left_tile_xy": [
+          33,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "selection": {
+        "mode": 0,
+        "selected_native_slot": -1
+      },
+      "actor": {
+        "runtime_id": 1786,
+        "owner": 1,
+        "x": 2,
+        "y": 38,
+        "prototype_id": 72,
+        "prototype_name": "Oak Viper",
+        "damage": 0,
+        "order_code": 1,
+        "movement_spent": 3,
+        "work": 0,
+        "home_base_id": 36
+      },
+      "tile": [
+        2,
+        38
+      ],
+      "signed_order_word_28": 0,
+      "faction_credits": {
+        "player:1": 0,
+        "player:2": 199700,
+        "player:3": 24,
+        "player:4": 110,
+        "player:5": 14,
+        "player:6": 17,
+        "player:7": 17
+      },
+      "oak": {
+        "native_slot": 36,
+        "name": "Resplendent Oak",
+        "tile_xy": [
+          4,
+          38
+        ],
+        "project": 72,
+        "project_name": "oak-viper",
+        "waiting": [],
+        "minerals": 9
+      },
+      "frame_sha256": "f501307881a87933a7cc857d990626fab0c013b8a4e1238f3183f2f84c3af34e",
+      "original_ground_sha256": "f73112713507639b0945eec90d3cd9cffac50bfc01aff0cf097613ce638aa4e9",
+      "repeat_ground_sha256": "f73112713507639b0945eec90d3cd9cffac50bfc01aff0cf097613ce638aa4e9"
+    },
+    {
+      "phase": "sentry-activate-context",
+      "native_turn": 1111,
+      "modal": 1,
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          4,
+          38
+        ],
+        "top_left_tile_xy": [
+          33,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "selection": {
+        "mode": 0,
+        "selected_native_slot": -1
+      },
+      "actor": {
+        "runtime_id": 1786,
+        "owner": 1,
+        "x": 2,
+        "y": 38,
+        "prototype_id": 72,
+        "prototype_name": "Oak Viper",
+        "damage": 0,
+        "order_code": 1,
+        "movement_spent": 3,
+        "work": 0,
+        "home_base_id": 36
+      },
+      "tile": [
+        2,
+        38
+      ],
+      "signed_order_word_28": 0,
+      "faction_credits": {
+        "player:1": 0,
+        "player:2": 199700,
+        "player:3": 24,
+        "player:4": 110,
+        "player:5": 14,
+        "player:6": 17,
+        "player:7": 17
+      },
+      "oak": {
+        "native_slot": 36,
+        "name": "Resplendent Oak",
+        "tile_xy": [
+          4,
+          38
+        ],
+        "project": 72,
+        "project_name": "oak-viper",
+        "waiting": [],
+        "minerals": 9
+      },
+      "frame_sha256": "554eb279d60893bb45e497ac1f4df8f8c56de1b88cb014f340792a28ce2bdcb8",
+      "original_ground_sha256": "9db393d0e053641fda951fdd6f235f0502d5b6f1f8e396e1d741e7cc6effad44",
+      "repeat_ground_sha256": "9db393d0e053641fda951fdd6f235f0502d5b6f1f8e396e1d741e7cc6effad44"
+    },
+    {
+      "phase": "sentry-activate-picker",
+      "native_turn": 1111,
+      "modal": 1,
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          4,
+          38
+        ],
+        "top_left_tile_xy": [
+          33,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "selection": {
+        "mode": 0,
+        "selected_native_slot": -1
+      },
+      "actor": {
+        "runtime_id": 1786,
+        "owner": 1,
+        "x": 2,
+        "y": 38,
+        "prototype_id": 72,
+        "prototype_name": "Oak Viper",
+        "damage": 0,
+        "order_code": 1,
+        "movement_spent": 3,
+        "work": 0,
+        "home_base_id": 36
+      },
+      "tile": [
+        2,
+        38
+      ],
+      "signed_order_word_28": 0,
+      "faction_credits": {
+        "player:1": 0,
+        "player:2": 199700,
+        "player:3": 24,
+        "player:4": 110,
+        "player:5": 14,
+        "player:6": 17,
+        "player:7": 17
+      },
+      "oak": {
+        "native_slot": 36,
+        "name": "Resplendent Oak",
+        "tile_xy": [
+          4,
+          38
+        ],
+        "project": 72,
+        "project_name": "oak-viper",
+        "waiting": [],
+        "minerals": 9
+      },
+      "frame_sha256": "fc245547439bafc4cbe9402a11652b24a770298614af2b05906a5676b67cb39f",
+      "original_ground_sha256": "dddf3b7b0f038ae2db6d8abfee27e88ab13380c003268f27e589d69a14b84ed1",
+      "repeat_ground_sha256": "dddf3b7b0f038ae2db6d8abfee27e88ab13380c003268f27e589d69a14b84ed1"
+    },
+    {
+      "phase": "awake-from-sentry",
+      "native_turn": 1111,
+      "modal": 0,
+      "camera": {
+        "zoom_factor": 0,
+        "target_tile_xy": [
+          4,
+          38
+        ],
+        "top_left_tile_xy": [
+          33,
+          25
+        ],
+        "pixel_origin_xy": [
+          0,
+          0
+        ],
+        "pixels_per_tile_xy": [
+          96,
+          48
+        ],
+        "pixels_per_half_tile_xy": [
+          48,
+          24
+        ]
+      },
+      "selection": {
+        "mode": 1,
+        "selected_native_slot": 1786
+      },
+      "actor": {
+        "runtime_id": 1786,
+        "owner": 1,
+        "x": 2,
+        "y": 38,
+        "prototype_id": 72,
+        "prototype_name": "Oak Viper",
+        "damage": 0,
+        "order_code": 0,
+        "movement_spent": 3,
+        "work": 0,
+        "home_base_id": 36
+      },
+      "tile": [
+        2,
+        38
+      ],
+      "signed_order_word_28": 0,
+      "faction_credits": {
+        "player:1": 0,
+        "player:2": 199700,
+        "player:3": 24,
+        "player:4": 110,
+        "player:5": 14,
+        "player:6": 17,
+        "player:7": 17
+      },
+      "oak": {
+        "native_slot": 36,
+        "name": "Resplendent Oak",
+        "tile_xy": [
+          4,
+          38
+        ],
+        "project": 72,
+        "project_name": "oak-viper",
+        "waiting": [],
+        "minerals": 9
+      },
+      "frame_sha256": "6ded34bc92b9c1cab424902b70dd597fb9e2b5e1d54479abdc0d7dc7b6568e03",
+      "original_ground_sha256": "4841cbf57abc8ef281707b2064b984435d49589af3c16656fb88d95b672f20d2",
+      "repeat_ground_sha256": "4841cbf57abc8ef281707b2064b984435d49589af3c16656fb88d95b672f20d2"
+    }
+  ],
+  "field_stack_unchanged_peer": {
+    "runtime_id": 192,
+    "owner": 1,
+    "x": 2,
+    "y": 38,
+    "prototype_id": 71,
+    "prototype_name": "Recon Tank",
+    "damage": 0,
+    "order_code": 2,
+    "movement_spent": 0,
+    "work": 0
+  },
+  "world_comparison": {
+    "independent_native_matches": 19,
+    "unchanged_other_unit_records": 1915,
+    "preserved_base_records": 37,
+    "preserved_faction_slots": 7,
+    "native_fields_held_equal": [
+      "all-player research and reserves",
+      "city identity and queues",
+      "prototype registry",
+      "map tiles",
+      "other unit observations and locations"
+    ],
+    "initial_end_turn_pause_confirmed": true,
+    "ordinary_turn_advances_per_run": 0,
+    "save_actions_per_run": 0
+  }
+}
