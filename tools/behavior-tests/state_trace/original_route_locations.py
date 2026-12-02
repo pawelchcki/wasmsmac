@@ -44,6 +44,7 @@ RECOVERED_DIGITAL_SENTIENCE_SOURCE = RECOVERED_OAK_STOCK_SOURCE.with_name('citiz
 RECOVERED_CYBERNETIC_SOURCE = RECOVERED_DIGITAL_SENTIENCE_SOURCE.with_name('citizen-gaian-my3481.json')
 RECOVERED_HERCULES_RECESSION_SOURCE = RECOVERED_CYBERNETIC_SOURCE.with_name('citizen-gaian-my3491.json')
 RECOVERED_NESSUS_ASTEROID_SOURCE = RECOVERED_HERCULES_RECESSION_SOURCE.with_name('citizen-gaian-my3501.json')
+RECOVERED_GRAVSHIP_SOURCE = RECOVERED_NESSUS_ASTEROID_SOURCE.with_name('citizen-gaian-my3511.json')
 SOLAR_FLARE_SOURCE = Path('state_trace/solar-flare-campaign-observations/citizen-gaian-my2666.json')
 ASTEROID_SOURCE = Path('state_trace/asteroid-campaign-observations/citizen-gaian-my2682.json')
 COMMAND_NEXUS_SOURCE = Path('state_trace/command-nexus-campaign-observations/citizen-gaian-command-nexus.json')
@@ -2091,6 +2092,42 @@ def nessus_report_locations(document, geometry, metadata, kinds, viewport, linke
                                                                'native_slot': queue['base_slot']})
 
 
+def gravship_and_capital_locations(document, geometry, native_metadata, viewport_metadata, kinds, viewport):
+    audit = document['audit']
+    receipt = next(e for e in audit['episodes'] if e['source']['sha256'] == geometry['receipt_sha256'])
+    original = receipt['measurement']
+    bridge = audit['same_year_gravship_extension']
+    if (geometry['original_post_queue_state_sha256'] != bridge['original_post_queue_state']['sha256']
+            or geometry['capital_before_after'] != original['capital_before_after']):
+        raise ValueError('Measured Gravship production route differs from the original native queue')
+    key = 'same_year_gravship_and_capital'
+    yield from same_year_view_locations(geometry, key, bridge['actions'], viewport_metadata, kinds, viewport)
+    if 'point' not in kinds:
+        return
+    stages = {v['action_index']: v for v in geometry['original_views']}
+    for i, (ordinal, native_source) in enumerate(((1754, 'original_live_first_checkpoint'),
+                                                  (1759, 'actual_native_post_queue_map'))):
+        queue, view = geometry['capital_before_after'][i], stages[ordinal]
+        yield dict(viewport_metadata, kind='point', space=MAP_TILE, checkpoint=view['id'], label='Children of Earth',
+                   point=queue['tile'], viewport_sha256=view['measured_frame_sha256'],
+                   source_receipt_sha256=original[native_source]['sha256'],
+                   pointer=pointer((key, 'capital_before_after', i, 'tile')),
+                   production_project=queue['project'], production_minerals=queue['minerals'],
+                   actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
+    i, home = next((i, e) for i, e in enumerate(audit['episodes']) if e['source_id'].endswith('scout-production-and-home'))
+    measured = home['measurement']
+    slot, repeated_slot = measured['direct_read_home_slots']
+    actor = measured['initial_observed_actor']
+    if slot != repeated_slot or measured['city_position'] != [actor['x'], actor['y']]:
+        raise ValueError('Original Scout location or two home observations disagree')
+    yield dict(native_metadata, kind='point', space=MAP_TILE, checkpoint=home['source_id'], label=actor['prototype_name'],
+               point=measured['city_position'], fields=['x', 'y'], home_base_id=slot,
+               pointer=pointer(('audit', 'episodes', i, 'measurement', 'initial_observed_actor')),
+               source_receipt_sha256=home['source']['sha256'], viewport_sha256=measured['original_viewport_sources'][1]['sha256'],
+               actor={'kind': 'unit', 'owner_slot': actor['owner'], 'native_slot': actor['runtime_id']},
+               native_design_id=actor['prototype_id'])
+
+
 def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source=RECOVERED_SAVE_SOURCE):
     geometry_source = source.with_name(f'{source.stem}-geometry.json')
     path = directory / source
@@ -2109,6 +2146,10 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
                   case=source.stem, observation_mode=document['mode'], original_epoch='recovery')
     audit = document['audit']
     linked_nessus_actions = set()
+    if source == RECOVERED_GRAVSHIP_SOURCE:
+        provenance = dict(common, source=geometry_source.as_posix(), case=f'{source.stem}-gravship-and-capital')
+        yield from gravship_and_capital_locations(document, geometry['same_year_gravship_and_capital'],
+                                                  common, provenance, kinds, viewport)
     if source == RECOVERED_NESSUS_ASTEROID_SOURCE:
         provenance = dict(common, source=geometry_source.as_posix())
         yield from pre_graviton_locations(document, geometry['before_graviton_workshop'],

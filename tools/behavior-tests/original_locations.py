@@ -19,7 +19,7 @@ from state_trace.original_resonance_locations import resonance_workshop_location
 from state_trace.original_route_locations import (
     RECOVERED_ARMOR_CANCEL_SOURCE, RECOVERED_BIO_ENGINEERING_SOURCE,
     RECOVERED_BOOM_EXPIRY_SOURCE, RECOVERED_CYBERNETIC_SOURCE, RECOVERED_DIGITAL_SENTIENCE_SOURCE,
-    RECOVERED_FIELD_MODULATION_SOURCE, RECOVERED_HAIL_SOURCE, RECOVERED_HERCULES_RECESSION_SOURCE,
+    RECOVERED_FIELD_MODULATION_SOURCE, RECOVERED_GRAVSHIP_SOURCE, RECOVERED_HAIL_SOURCE, RECOVERED_HERCULES_RECESSION_SOURCE,
     RECOVERED_MMI_SOURCE, RECOVERED_NESSUS_ASTEROID_SOURCE, RECOVERED_NETWORK_NODE_SOURCE, RECOVERED_OAK_STOCK_SOURCE,
     RECOVERED_NETWORK_OVERLOAD_SOURCE,
     RECOVERED_OAK_ROLLOVER_SOURCE,
@@ -1708,6 +1708,7 @@ def campaign_locations(directory, kinds=('rectangle',)):
     yield from recovered_save_campaign_locations(directory, kinds, source=RECOVERED_CYBERNETIC_SOURCE)
     yield from recovered_save_campaign_locations(directory, kinds, source=RECOVERED_HERCULES_RECESSION_SOURCE)
     yield from recovered_save_campaign_locations(directory, kinds, source=RECOVERED_NESSUS_ASTEROID_SOURCE)
+    yield from recovered_save_campaign_locations(directory, kinds, source=RECOVERED_GRAVSHIP_SOURCE)
     yield from solar_flare_campaign_locations(directory, kinds)
     yield from asteroid_campaign_locations(directory, kinds)
     yield from acknowledged_campaign_locations(directory, kinds)

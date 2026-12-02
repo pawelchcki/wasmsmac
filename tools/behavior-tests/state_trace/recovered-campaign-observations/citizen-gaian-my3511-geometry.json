@@ -1,0 +1,7206 @@
+{
+  "version": 1,
+  "case": "citizen-gaian-my3511",
+  "campaign_sha256": "2130f35d9b305d77e1f031d12c42c6228effea14fed7f4090ae557ebf09be099",
+  "original_notice_phases": [
+    {
+      "notice_index": 1,
+      "phase_index": 0,
+      "stage": "recovery:MY3502:civil-disorder",
+      "phase": "offer",
+      "actual_input_index": 1764,
+      "actual_frame_sha256": "59edf5bf9b2c0ecf64786eedd414b9e2f3433a93a17e000a1ba32e3a0382bf5a",
+      "activated_control": "proceed",
+      "paint": [
+        {
+          "id": "notice",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "role": "dialog",
+          "measurement": "painted-outline",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-title",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "role": "image",
+          "measurement": "painted-frame",
+          "label": "Notice image"
+        },
+        {
+          "id": "riot-line",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS"
+        },
+        {
+          "id": "riot-continuation",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "SUSPENDED."
+        },
+        {
+          "id": "zoom",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": true,
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "zoom-label",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "proceed",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": false,
+          "label": "PROCEED"
+        },
+        {
+          "id": "proceed-label",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PROCEED"
+        },
+        {
+          "id": "no-popup",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "no-popup-label",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "ok",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "OK"
+        },
+        {
+          "id": "ok-label",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "OK"
+        }
+      ]
+    },
+    {
+      "notice_index": 1,
+      "phase_index": 1,
+      "stage": "recovery:MY3502:civil-disorder",
+      "phase": "proceed-focused",
+      "actual_input_index": 1765,
+      "actual_frame_sha256": "15b59496f4c7c8b4cfaa2ea816be05c30b9036bee5bf5ba86ea35f17ccd5d56d",
+      "activated_control": "ok",
+      "paint": [
+        {
+          "id": "notice",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "role": "dialog",
+          "measurement": "painted-outline",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-title",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "role": "image",
+          "measurement": "painted-frame",
+          "label": "Notice image"
+        },
+        {
+          "id": "riot-line",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS"
+        },
+        {
+          "id": "riot-continuation",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "SUSPENDED."
+        },
+        {
+          "id": "zoom",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": false,
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "zoom-label",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "proceed",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": true,
+          "label": "PROCEED"
+        },
+        {
+          "id": "proceed-label",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PROCEED"
+        },
+        {
+          "id": "no-popup",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "no-popup-label",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "ok",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "OK"
+        },
+        {
+          "id": "ok-label",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "OK"
+        }
+      ]
+    },
+    {
+      "notice_index": 3,
+      "phase_index": 0,
+      "stage": "recovery:MY3503:civil-disorder",
+      "phase": "offer",
+      "actual_input_index": 1771,
+      "actual_frame_sha256": "a132639ff51985c6af154c6c6c394be2cec9af6759f4e25f9dae4f4b542f9de9",
+      "activated_control": "proceed",
+      "paint": [
+        {
+          "id": "notice",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "role": "dialog",
+          "measurement": "painted-outline",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-title",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "role": "image",
+          "measurement": "painted-frame",
+          "label": "Notice image"
+        },
+        {
+          "id": "riot-line",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS"
+        },
+        {
+          "id": "riot-continuation",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "SUSPENDED."
+        },
+        {
+          "id": "zoom",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": true,
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "zoom-label",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "proceed",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": false,
+          "label": "PROCEED"
+        },
+        {
+          "id": "proceed-label",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PROCEED"
+        },
+        {
+          "id": "no-popup",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "no-popup-label",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "ok",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "OK"
+        },
+        {
+          "id": "ok-label",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "OK"
+        }
+      ]
+    },
+    {
+      "notice_index": 3,
+      "phase_index": 1,
+      "stage": "recovery:MY3503:civil-disorder",
+      "phase": "proceed-focused",
+      "actual_input_index": 1772,
+      "actual_frame_sha256": "35900d296cca63dfd3dba177c5dd35c0b2d336c1ca82f7b714bdacd724aadd69",
+      "activated_control": "ok",
+      "paint": [
+        {
+          "id": "notice",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "role": "dialog",
+          "measurement": "painted-outline",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-title",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "role": "image",
+          "measurement": "painted-frame",
+          "label": "Notice image"
+        },
+        {
+          "id": "riot-line",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS"
+        },
+        {
+          "id": "riot-continuation",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "SUSPENDED."
+        },
+        {
+          "id": "zoom",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": false,
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "zoom-label",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "proceed",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": true,
+          "label": "PROCEED"
+        },
+        {
+          "id": "proceed-label",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PROCEED"
+        },
+        {
+          "id": "no-popup",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "no-popup-label",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "ok",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "OK"
+        },
+        {
+          "id": "ok-label",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "OK"
+        }
+      ]
+    },
+    {
+      "notice_index": 5,
+      "phase_index": 0,
+      "stage": "recovery:MY3504:civil-disorder",
+      "phase": "offer",
+      "actual_input_index": 1778,
+      "actual_frame_sha256": "27911cc9d7c0db8b8c994b71d1909474e560fba23efd1aab736fa2479a83f4ee",
+      "activated_control": "proceed",
+      "paint": [
+        {
+          "id": "notice",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "role": "dialog",
+          "measurement": "painted-outline",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-title",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "role": "image",
+          "measurement": "painted-frame",
+          "label": "Notice image"
+        },
+        {
+          "id": "riot-line",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS"
+        },
+        {
+          "id": "riot-continuation",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "SUSPENDED."
+        },
+        {
+          "id": "zoom",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": true,
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "zoom-label",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "proceed",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": false,
+          "label": "PROCEED"
+        },
+        {
+          "id": "proceed-label",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PROCEED"
+        },
+        {
+          "id": "no-popup",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "no-popup-label",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "ok",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "OK"
+        },
+        {
+          "id": "ok-label",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "OK"
+        }
+      ]
+    },
+    {
+      "notice_index": 5,
+      "phase_index": 1,
+      "stage": "recovery:MY3504:civil-disorder",
+      "phase": "proceed-focused",
+      "actual_input_index": 1779,
+      "actual_frame_sha256": "da4cf3eb30646dbf71e4d771bdbd09af2c626601b57c14c273ad97f7b884c041",
+      "activated_control": "ok",
+      "paint": [
+        {
+          "id": "notice",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "role": "dialog",
+          "measurement": "painted-outline",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-title",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "role": "image",
+          "measurement": "painted-frame",
+          "label": "Notice image"
+        },
+        {
+          "id": "riot-line",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS"
+        },
+        {
+          "id": "riot-continuation",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "SUSPENDED."
+        },
+        {
+          "id": "zoom",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": false,
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "zoom-label",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "proceed",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": true,
+          "label": "PROCEED"
+        },
+        {
+          "id": "proceed-label",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PROCEED"
+        },
+        {
+          "id": "no-popup",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "no-popup-label",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "ok",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "OK"
+        },
+        {
+          "id": "ok-label",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "OK"
+        }
+      ]
+    },
+    {
+      "notice_index": 7,
+      "phase_index": 0,
+      "stage": "recovery:MY3505:civil-disorder",
+      "phase": "offer",
+      "actual_input_index": 1785,
+      "actual_frame_sha256": "8bca396e8e762e9da6f55e2e73e898e2d56aa614634421ed85c0ac6ba41fa300",
+      "activated_control": "proceed",
+      "paint": [
+        {
+          "id": "notice",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "role": "dialog",
+          "measurement": "painted-outline",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-title",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "role": "image",
+          "measurement": "painted-frame",
+          "label": "Notice image"
+        },
+        {
+          "id": "riot-line",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS"
+        },
+        {
+          "id": "riot-continuation",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "SUSPENDED."
+        },
+        {
+          "id": "zoom",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": true,
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "zoom-label",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "proceed",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": false,
+          "label": "PROCEED"
+        },
+        {
+          "id": "proceed-label",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PROCEED"
+        },
+        {
+          "id": "no-popup",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "no-popup-label",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "ok",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "OK"
+        },
+        {
+          "id": "ok-label",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "OK"
+        }
+      ]
+    },
+    {
+      "notice_index": 7,
+      "phase_index": 1,
+      "stage": "recovery:MY3505:civil-disorder",
+      "phase": "proceed-focused",
+      "actual_input_index": 1786,
+      "actual_frame_sha256": "5748803e2727ecad8d19ad21f0d7168349a1d7fe3459b6f2383a88482786c909",
+      "activated_control": "ok",
+      "paint": [
+        {
+          "id": "notice",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "role": "dialog",
+          "measurement": "painted-outline",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-title",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "role": "image",
+          "measurement": "painted-frame",
+          "label": "Notice image"
+        },
+        {
+          "id": "riot-line",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS"
+        },
+        {
+          "id": "riot-continuation",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "SUSPENDED."
+        },
+        {
+          "id": "zoom",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": false,
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "zoom-label",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "proceed",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": true,
+          "label": "PROCEED"
+        },
+        {
+          "id": "proceed-label",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PROCEED"
+        },
+        {
+          "id": "no-popup",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "no-popup-label",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "ok",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "OK"
+        },
+        {
+          "id": "ok-label",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "OK"
+        }
+      ]
+    },
+    {
+      "notice_index": 9,
+      "phase_index": 0,
+      "stage": "recovery:MY3506:civil-disorder",
+      "phase": "offer",
+      "actual_input_index": 1792,
+      "actual_frame_sha256": "8007d53f89013bfbe9f019e720750c857b382a4c0eaced8f11affd69584a52e2",
+      "activated_control": "proceed",
+      "paint": [
+        {
+          "id": "notice",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "role": "dialog",
+          "measurement": "painted-outline",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-title",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "role": "image",
+          "measurement": "painted-frame",
+          "label": "Notice image"
+        },
+        {
+          "id": "riot-line",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS"
+        },
+        {
+          "id": "riot-continuation",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "SUSPENDED."
+        },
+        {
+          "id": "zoom",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": true,
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "zoom-label",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "proceed",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": false,
+          "label": "PROCEED"
+        },
+        {
+          "id": "proceed-label",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PROCEED"
+        },
+        {
+          "id": "no-popup",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "no-popup-label",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "ok",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "OK"
+        },
+        {
+          "id": "ok-label",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "OK"
+        }
+      ]
+    },
+    {
+      "notice_index": 9,
+      "phase_index": 1,
+      "stage": "recovery:MY3506:civil-disorder",
+      "phase": "proceed-focused",
+      "actual_input_index": 1793,
+      "actual_frame_sha256": "2414ba047ea2eb61debacb3d8aa2132f858b0ab663573d51125435a164016e54",
+      "activated_control": "ok",
+      "paint": [
+        {
+          "id": "notice",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "role": "dialog",
+          "measurement": "painted-outline",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-title",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "role": "image",
+          "measurement": "painted-frame",
+          "label": "Notice image"
+        },
+        {
+          "id": "riot-line",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS"
+        },
+        {
+          "id": "riot-continuation",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "SUSPENDED."
+        },
+        {
+          "id": "zoom",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": false,
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "zoom-label",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "proceed",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": true,
+          "label": "PROCEED"
+        },
+        {
+          "id": "proceed-label",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PROCEED"
+        },
+        {
+          "id": "no-popup",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "no-popup-label",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "ok",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "OK"
+        },
+        {
+          "id": "ok-label",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "OK"
+        }
+      ]
+    },
+    {
+      "notice_index": 11,
+      "phase_index": 0,
+      "stage": "recovery:MY3507:civil-disorder",
+      "phase": "offer",
+      "actual_input_index": 1799,
+      "actual_frame_sha256": "f8a9a5270e8b2fe68f50c29cc680dcdd6b5dabe7a5b70721682f4eba36fad2da",
+      "activated_control": "proceed",
+      "paint": [
+        {
+          "id": "notice",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "role": "dialog",
+          "measurement": "painted-outline",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-title",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "role": "image",
+          "measurement": "painted-frame",
+          "label": "Notice image"
+        },
+        {
+          "id": "riot-line",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS"
+        },
+        {
+          "id": "riot-continuation",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "SUSPENDED."
+        },
+        {
+          "id": "zoom",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": true,
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "zoom-label",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "proceed",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": false,
+          "label": "PROCEED"
+        },
+        {
+          "id": "proceed-label",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PROCEED"
+        },
+        {
+          "id": "no-popup",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "no-popup-label",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "ok",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "OK"
+        },
+        {
+          "id": "ok-label",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "OK"
+        }
+      ]
+    },
+    {
+      "notice_index": 11,
+      "phase_index": 1,
+      "stage": "recovery:MY3507:civil-disorder",
+      "phase": "proceed-focused",
+      "actual_input_index": 1800,
+      "actual_frame_sha256": "6a593229de6a51fc54bd86e67db32c3ee51c65c6db91e02af5929c571160c36f",
+      "activated_control": "ok",
+      "paint": [
+        {
+          "id": "notice",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "role": "dialog",
+          "measurement": "painted-outline",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-title",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "role": "image",
+          "measurement": "painted-frame",
+          "label": "Notice image"
+        },
+        {
+          "id": "riot-line",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS"
+        },
+        {
+          "id": "riot-continuation",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "SUSPENDED."
+        },
+        {
+          "id": "zoom",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": false,
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "zoom-label",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "proceed",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": true,
+          "label": "PROCEED"
+        },
+        {
+          "id": "proceed-label",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PROCEED"
+        },
+        {
+          "id": "no-popup",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "no-popup-label",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "ok",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "OK"
+        },
+        {
+          "id": "ok-label",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "OK"
+        }
+      ]
+    },
+    {
+      "notice_index": 13,
+      "phase_index": 0,
+      "stage": "recovery:MY3508:civil-disorder",
+      "phase": "offer",
+      "actual_input_index": 1806,
+      "actual_frame_sha256": "7cf66cb4c3f7c061afed141a17bb2157f83b866373251504660326ff01355155",
+      "activated_control": "proceed",
+      "paint": [
+        {
+          "id": "notice",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "role": "dialog",
+          "measurement": "painted-outline",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-title",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "role": "image",
+          "measurement": "painted-frame",
+          "label": "Notice image"
+        },
+        {
+          "id": "riot-line",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS"
+        },
+        {
+          "id": "riot-continuation",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "SUSPENDED."
+        },
+        {
+          "id": "zoom",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": true,
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "zoom-label",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "proceed",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": false,
+          "label": "PROCEED"
+        },
+        {
+          "id": "proceed-label",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PROCEED"
+        },
+        {
+          "id": "no-popup",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "no-popup-label",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "ok",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "OK"
+        },
+        {
+          "id": "ok-label",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "OK"
+        }
+      ]
+    },
+    {
+      "notice_index": 13,
+      "phase_index": 1,
+      "stage": "recovery:MY3508:civil-disorder",
+      "phase": "proceed-focused",
+      "actual_input_index": 1807,
+      "actual_frame_sha256": "f4e6961454df5f8a8f0610cb542c56ff964c2d9b31f152b91ed68441db067fa2",
+      "activated_control": "ok",
+      "paint": [
+        {
+          "id": "notice",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "role": "dialog",
+          "measurement": "painted-outline",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-title",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "role": "image",
+          "measurement": "painted-frame",
+          "label": "Notice image"
+        },
+        {
+          "id": "riot-line",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS"
+        },
+        {
+          "id": "riot-continuation",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "SUSPENDED."
+        },
+        {
+          "id": "zoom",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": false,
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "zoom-label",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "proceed",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": true,
+          "label": "PROCEED"
+        },
+        {
+          "id": "proceed-label",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PROCEED"
+        },
+        {
+          "id": "no-popup",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "no-popup-label",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "ok",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "OK"
+        },
+        {
+          "id": "ok-label",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "OK"
+        }
+      ]
+    },
+    {
+      "notice_index": 15,
+      "phase_index": 0,
+      "stage": "recovery:MY3509:civil-disorder",
+      "phase": "offer",
+      "actual_input_index": 1813,
+      "actual_frame_sha256": "7705e96414a32720d7b5acf3f22569c5152cd2ea3c4befb8dd30bbd32e3283c1",
+      "activated_control": "proceed",
+      "paint": [
+        {
+          "id": "notice",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "role": "dialog",
+          "measurement": "painted-outline",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-title",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "role": "image",
+          "measurement": "painted-frame",
+          "label": "Notice image"
+        },
+        {
+          "id": "riot-line",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS"
+        },
+        {
+          "id": "riot-continuation",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "SUSPENDED."
+        },
+        {
+          "id": "zoom",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": true,
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "zoom-label",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "proceed",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": false,
+          "label": "PROCEED"
+        },
+        {
+          "id": "proceed-label",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PROCEED"
+        },
+        {
+          "id": "no-popup",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "no-popup-label",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "ok",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "OK"
+        },
+        {
+          "id": "ok-label",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "OK"
+        }
+      ]
+    },
+    {
+      "notice_index": 15,
+      "phase_index": 1,
+      "stage": "recovery:MY3509:civil-disorder",
+      "phase": "proceed-focused",
+      "actual_input_index": 1814,
+      "actual_frame_sha256": "ab521ecea4b4238cd3dc5f0bfe9317c61a24d22940648b9ee8ff62dcfb9e0e19",
+      "activated_control": "ok",
+      "paint": [
+        {
+          "id": "notice",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "role": "dialog",
+          "measurement": "painted-outline",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-title",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "role": "image",
+          "measurement": "painted-frame",
+          "label": "Notice image"
+        },
+        {
+          "id": "riot-line",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS"
+        },
+        {
+          "id": "riot-continuation",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "SUSPENDED."
+        },
+        {
+          "id": "zoom",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": false,
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "zoom-label",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "proceed",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": true,
+          "label": "PROCEED"
+        },
+        {
+          "id": "proceed-label",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PROCEED"
+        },
+        {
+          "id": "no-popup",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "no-popup-label",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "ok",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "OK"
+        },
+        {
+          "id": "ok-label",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "OK"
+        }
+      ]
+    },
+    {
+      "notice_index": 17,
+      "phase_index": 0,
+      "stage": "recovery:MY3510:civil-disorder",
+      "phase": "offer",
+      "actual_input_index": 1820,
+      "actual_frame_sha256": "57816fb22ef84011dfccf271a3441bf77f159e88a8645f6e70c5fd5a780745f9",
+      "activated_control": "proceed",
+      "paint": [
+        {
+          "id": "notice",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "role": "dialog",
+          "measurement": "painted-outline",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-title",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "role": "image",
+          "measurement": "painted-frame",
+          "label": "Notice image"
+        },
+        {
+          "id": "riot-line",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS"
+        },
+        {
+          "id": "riot-continuation",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "SUSPENDED."
+        },
+        {
+          "id": "zoom",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": true,
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "zoom-label",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "proceed",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": false,
+          "label": "PROCEED"
+        },
+        {
+          "id": "proceed-label",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PROCEED"
+        },
+        {
+          "id": "no-popup",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "no-popup-label",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "ok",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "OK"
+        },
+        {
+          "id": "ok-label",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "OK"
+        }
+      ]
+    },
+    {
+      "notice_index": 17,
+      "phase_index": 1,
+      "stage": "recovery:MY3510:civil-disorder",
+      "phase": "proceed-focused",
+      "actual_input_index": 1821,
+      "actual_frame_sha256": "fba9d3fad932274d6ab7722a654e92b6b59cf732604e5d7c706d398bfa5ee5cf",
+      "activated_control": "ok",
+      "paint": [
+        {
+          "id": "notice",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "role": "dialog",
+          "measurement": "painted-outline",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-title",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "role": "image",
+          "measurement": "painted-frame",
+          "label": "Notice image"
+        },
+        {
+          "id": "riot-line",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS"
+        },
+        {
+          "id": "riot-continuation",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "SUSPENDED."
+        },
+        {
+          "id": "zoom",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": false,
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "zoom-label",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "proceed",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": true,
+          "label": "PROCEED"
+        },
+        {
+          "id": "proceed-label",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PROCEED"
+        },
+        {
+          "id": "no-popup",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "no-popup-label",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "ok",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "OK"
+        },
+        {
+          "id": "ok-label",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "OK"
+        }
+      ]
+    },
+    {
+      "notice_index": 19,
+      "phase_index": 0,
+      "stage": "recovery:MY3511:civil-disorder",
+      "phase": "offer",
+      "actual_input_index": 1829,
+      "actual_frame_sha256": "503c9eefb8846b52e567ebcba2c95ec3dda59ee3d8091a7ddf108df0166dea04",
+      "activated_control": "proceed",
+      "paint": [
+        {
+          "id": "notice",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "role": "dialog",
+          "measurement": "painted-outline",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-title",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "role": "image",
+          "measurement": "painted-frame",
+          "label": "Notice image"
+        },
+        {
+          "id": "riot-line",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS"
+        },
+        {
+          "id": "riot-continuation",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "SUSPENDED."
+        },
+        {
+          "id": "zoom",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": true,
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "zoom-label",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "proceed",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": false,
+          "label": "PROCEED"
+        },
+        {
+          "id": "proceed-label",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PROCEED"
+        },
+        {
+          "id": "no-popup",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "no-popup-label",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "ok",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "OK"
+        },
+        {
+          "id": "ok-label",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "OK"
+        }
+      ]
+    },
+    {
+      "notice_index": 19,
+      "phase_index": 1,
+      "stage": "recovery:MY3511:civil-disorder",
+      "phase": "proceed-focused",
+      "actual_input_index": 1830,
+      "actual_frame_sha256": "bfbb6776b1f57f6a05f9205c80b8b989c814f6a33cda0a722944b8c9379844b9",
+      "activated_control": "ok",
+      "paint": [
+        {
+          "id": "notice",
+          "bounds": [
+            168,
+            251,
+            856,
+            548
+          ],
+          "role": "dialog",
+          "measurement": "painted-outline",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-title",
+          "bounds": [
+            451,
+            266,
+            570,
+            276
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PSYCH CHAPLAIN"
+        },
+        {
+          "id": "notice-image",
+          "bounds": [
+            178,
+            287,
+            378,
+            407
+          ],
+          "role": "image",
+          "measurement": "painted-frame",
+          "label": "Notice image"
+        },
+        {
+          "id": "riot-line",
+          "bounds": [
+            390,
+            293,
+            814,
+            305
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DRONE RIOTS AT CHILDREN OF EARTH! NON-ESSENTIAL BASE FUNCTIONS"
+        },
+        {
+          "id": "riot-continuation",
+          "bounds": [
+            390,
+            313,
+            469,
+            328
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "SUSPENDED."
+        },
+        {
+          "id": "zoom",
+          "bounds": [
+            183,
+            420,
+            838,
+            440
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": false,
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "zoom-label",
+          "bounds": [
+            186,
+            424,
+            335,
+            436
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "ZOOM TO BASE CONTROL"
+        },
+        {
+          "id": "proceed",
+          "bounds": [
+            183,
+            442,
+            838,
+            462
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": true,
+          "label": "PROCEED"
+        },
+        {
+          "id": "proceed-label",
+          "bounds": [
+            187,
+            446,
+            244,
+            458
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "PROCEED"
+        },
+        {
+          "id": "no-popup",
+          "bounds": [
+            184,
+            472,
+            508,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "no-popup-label",
+          "bounds": [
+            274,
+            476,
+            422,
+            491
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "DON\u2019T SHOW AS POPUP"
+        },
+        {
+          "id": "ok",
+          "bounds": [
+            514,
+            472,
+            838,
+            492
+          ],
+          "role": "button",
+          "measurement": "painted-control",
+          "selected": null,
+          "label": "OK"
+        },
+        {
+          "id": "ok-label",
+          "bounds": [
+            666,
+            476,
+            685,
+            488
+          ],
+          "role": "text",
+          "measurement": "glyph-pixels",
+          "label": "OK"
+        }
+      ]
+    }
+  ],
+  "same_year_gravship_and_capital": {
+    "receipt_sha256": "1f03996b4802b10ab78c08cc12f6a427a65a6a756c7b65d457a370ce70d7e3ab",
+    "original_views": [
+      {
+        "id": "draft-before",
+        "action_index": 1739,
+        "source_receipt_sha256": "991a340aba4a556c38e7c085233d0333ab73eb61000a6d02a29ab9c6ddb57545",
+        "input_point": [
+          295,
+          216
+        ],
+        "actual_frame_sha256": "2343379205e3450b373b76aaebab17882be472ddbe55aee39e490a046bc888a4",
+        "measured_frame_sha256": "39f8f7038bac063857eaf68a77739777a2faa5ee19de0df927f523b3438f1558",
+        "activated_control": "chassis",
+        "control_crop_rgb_sha256": "8867918f70cb2af4e9d5ee3221959b1d4bb4486d1c1e08b9267e28046b1074bc",
+        "paint": [
+          {
+            "id": "ability-1",
+            "label": "Ability 1",
+            "bounds": [
+              675,
+              266,
+              780,
+              357
+            ],
+            "role": "control"
+          },
+          {
+            "id": "ability-2",
+            "label": "Ability 2",
+            "bounds": [
+              675,
+              360,
+              780,
+              451
+            ],
+            "role": "control"
+          },
+          {
+            "id": "apply",
+            "label": "Apply",
+            "bounds": [
+              243,
+              489,
+              348,
+              509
+            ],
+            "role": "control"
+          },
+          {
+            "id": "armor",
+            "label": "Armor",
+            "bounds": [
+              243,
+              360,
+              348,
+              451
+            ],
+            "role": "control"
+          },
+          {
+            "id": "cancel",
+            "label": "Cancel",
+            "bounds": [
+              675,
+              515,
+              780,
+              535
+            ],
+            "role": "control"
+          },
+          {
+            "id": "chassis",
+            "label": "Chassis",
+            "bounds": [
+              243,
+              172,
+              348,
+              263
+            ],
+            "role": "control"
+          },
+          {
+            "id": "done",
+            "label": "Done",
+            "bounds": [
+              243,
+              515,
+              348,
+              535
+            ],
+            "role": "control"
+          },
+          {
+            "id": "obsolete",
+            "label": "Obsolete",
+            "bounds": [
+              459,
+              515,
+              564,
+              535
+            ],
+            "role": "control"
+          },
+          {
+            "id": "reactor",
+            "label": "Reactor",
+            "bounds": [
+              675,
+              172,
+              780,
+              263
+            ],
+            "role": "control"
+          },
+          {
+            "id": "rename",
+            "label": "Rename",
+            "bounds": [
+              351,
+              515,
+              456,
+              535
+            ],
+            "role": "control"
+          },
+          {
+            "id": "retire",
+            "label": "Retire",
+            "bounds": [
+              675,
+              489,
+              780,
+              509
+            ],
+            "role": "control"
+          },
+          {
+            "id": "upgrade",
+            "label": "Upgrade",
+            "bounds": [
+              567,
+              515,
+              672,
+              535
+            ],
+            "role": "control"
+          },
+          {
+            "id": "weapon-slot",
+            "label": "Weapon Slot",
+            "bounds": [
+              243,
+              266,
+              348,
+              357
+            ],
+            "role": "control"
+          },
+          {
+            "id": "base-cost",
+            "label": "48",
+            "bounds": [
+              481,
+              229,
+              541,
+              238
+            ],
+            "role": "quote",
+            "value": 48
+          },
+          {
+            "id": "base-cost-value",
+            "label": "48",
+            "bounds": [
+              524,
+              229,
+              541,
+              238
+            ],
+            "role": "glyph",
+            "value": 48
+          },
+          {
+            "id": "prototype-cost",
+            "label": "48",
+            "bounds": [
+              444,
+              244,
+              579,
+              253
+            ],
+            "role": "quote",
+            "value": 48
+          },
+          {
+            "id": "prototype-cost-value",
+            "label": "48",
+            "bounds": [
+              562,
+              244,
+              579,
+              253
+            ],
+            "role": "glyph",
+            "value": 48
+          }
+        ]
+      },
+      {
+        "id": "chassis-picker",
+        "action_index": 1740,
+        "source_receipt_sha256": "d045672f67ae64e44eee6e7c4f416a99dfed8281116a90c8a72d0d2d0f9a3f6f",
+        "input_point": [
+          511,
+          311
+        ],
+        "actual_frame_sha256": "c610fc900cdf07ae4fa8d9f07b73ae4bd7e7c965d51867238acacde073e81064",
+        "measured_frame_sha256": "c610fc900cdf07ae4fa8d9f07b73ae4bd7e7c965d51867238acacde073e81064",
+        "activated_control": "cell-1-2",
+        "control_crop_rgb_sha256": "949a29c17270c55d13f39fbc8bd410d2be4cc37427116b8cc9b343e941d510bb",
+        "paint": [
+          {
+            "id": "component-frame",
+            "label": "Chassis picker",
+            "bounds": [
+              239,
+              168,
+              784,
+              546
+            ],
+            "role": "panel"
+          },
+          {
+            "id": "cell-0-0",
+            "label": "INFANTRY",
+            "bounds": [
+              243,
+              172,
+              348,
+              263
+            ],
+            "role": "option"
+          },
+          {
+            "id": "cell-0-0-label",
+            "label": "INFANTRY",
+            "bounds": [
+              271,
+              176,
+              320,
+              183
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "cell-0-1",
+            "label": "SPEECER",
+            "bounds": [
+              351,
+              172,
+              456,
+              263
+            ],
+            "role": "option"
+          },
+          {
+            "id": "cell-0-1-label",
+            "label": "SPEECER",
+            "bounds": [
+              380,
+              176,
+              427,
+              183
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "cell-0-2",
+            "label": "HOVERTANK",
+            "bounds": [
+              459,
+              172,
+              564,
+              263
+            ],
+            "role": "option"
+          },
+          {
+            "id": "cell-0-2-label",
+            "label": "HOVERTANK",
+            "bounds": [
+              481,
+              176,
+              543,
+              183
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "cell-0-3",
+            "label": "FOIL",
+            "bounds": [
+              567,
+              172,
+              672,
+              263
+            ],
+            "role": "option"
+          },
+          {
+            "id": "cell-0-3-label",
+            "label": "FOIL",
+            "bounds": [
+              609,
+              176,
+              631,
+              183
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "cell-0-4",
+            "label": "CRUISER",
+            "bounds": [
+              675,
+              172,
+              780,
+              263
+            ],
+            "role": "option"
+          },
+          {
+            "id": "cell-0-4-label",
+            "label": "CRUISER",
+            "bounds": [
+              705,
+              176,
+              749,
+              183
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "cell-1-0",
+            "label": "NEECLEJET",
+            "bounds": [
+              243,
+              266,
+              348,
+              357
+            ],
+            "role": "option"
+          },
+          {
+            "id": "cell-1-0-label",
+            "label": "NEECLEJET",
+            "bounds": [
+              267,
+              270,
+              326,
+              277
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "cell-1-1",
+            "label": "COPTER",
+            "bounds": [
+              351,
+              266,
+              456,
+              357
+            ],
+            "role": "option"
+          },
+          {
+            "id": "cell-1-1-label",
+            "label": "COPTER",
+            "bounds": [
+              382,
+              270,
+              424,
+              277
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "cell-1-2",
+            "label": "SRAVSHIP",
+            "bounds": [
+              459,
+              266,
+              564,
+              357
+            ],
+            "role": "option"
+          },
+          {
+            "id": "cell-1-2-label",
+            "label": "SRAVSHIP",
+            "bounds": [
+              485,
+              270,
+              537,
+              277
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "cell-1-3",
+            "label": "MISSILE",
+            "bounds": [
+              567,
+              266,
+              672,
+              357
+            ],
+            "role": "option"
+          },
+          {
+            "id": "cell-1-3-label",
+            "label": "MISSILE",
+            "bounds": [
+              600,
+              270,
+              641,
+              277
+            ],
+            "role": "glyph"
+          }
+        ]
+      },
+      {
+        "id": "gravship-draft",
+        "action_index": 1741,
+        "source_receipt_sha256": "af47cac728a846f5b2402411e861877e91c6accfac79e0097fc9b0181f847f5e",
+        "input_point": [
+          727,
+          312
+        ],
+        "actual_frame_sha256": "160381f44f2d07df7e39e016f4f1471385e665ba7c8f32a05cc5dbbfddc16d91",
+        "measured_frame_sha256": "e226ea6bc67ce5a3a5cd60ffdad6233c32237fbbafa5841f3c2b76bf6d0ac5cc",
+        "activated_control": "ability-1",
+        "control_crop_rgb_sha256": "71e8be57ee604739bfde99c8e9d01b77ed1f789f12b55a777d5c4a367366ac0a",
+        "paint": [
+          {
+            "id": "ability-1",
+            "label": "Special Ability 1",
+            "bounds": [
+              675,
+              266,
+              780,
+              357
+            ],
+            "role": "control"
+          },
+          {
+            "id": "ability-2",
+            "label": "Special Ability 2",
+            "bounds": [
+              675,
+              360,
+              780,
+              451
+            ],
+            "role": "control"
+          },
+          {
+            "id": "apply",
+            "label": "Apply",
+            "bounds": [
+              243,
+              489,
+              348,
+              509
+            ],
+            "role": "control"
+          },
+          {
+            "id": "armor",
+            "label": "Armor",
+            "bounds": [
+              243,
+              360,
+              348,
+              451
+            ],
+            "role": "control"
+          },
+          {
+            "id": "cancel",
+            "label": "Cancel",
+            "bounds": [
+              675,
+              515,
+              780,
+              535
+            ],
+            "role": "control"
+          },
+          {
+            "id": "chassis",
+            "label": "Chassis",
+            "bounds": [
+              243,
+              172,
+              348,
+              263
+            ],
+            "role": "control"
+          },
+          {
+            "id": "done",
+            "label": "Done",
+            "bounds": [
+              243,
+              515,
+              348,
+              535
+            ],
+            "role": "control"
+          },
+          {
+            "id": "obsolete",
+            "label": "Obsolete",
+            "bounds": [
+              459,
+              515,
+              564,
+              535
+            ],
+            "role": "control"
+          },
+          {
+            "id": "reactor",
+            "label": "Reactor",
+            "bounds": [
+              675,
+              172,
+              780,
+              263
+            ],
+            "role": "control"
+          },
+          {
+            "id": "rename",
+            "label": "Rename",
+            "bounds": [
+              351,
+              515,
+              456,
+              535
+            ],
+            "role": "control"
+          },
+          {
+            "id": "retire",
+            "label": "Retire",
+            "bounds": [
+              675,
+              489,
+              780,
+              509
+            ],
+            "role": "control"
+          },
+          {
+            "id": "upgrade",
+            "label": "Upgrade",
+            "bounds": [
+              567,
+              515,
+              672,
+              535
+            ],
+            "role": "control"
+          },
+          {
+            "id": "weapon-slot",
+            "label": "Weapon Slot",
+            "bounds": [
+              243,
+              266,
+              348,
+              357
+            ],
+            "role": "control"
+          },
+          {
+            "id": "workshop",
+            "label": "Measured draft abilities and quote",
+            "bounds": [
+              429,
+              209,
+              780,
+              451
+            ],
+            "role": "group"
+          },
+          {
+            "id": "preview-name",
+            "label": "QUANTUM SKYBASE",
+            "bounds": [
+              429,
+              209,
+              591,
+              224
+            ],
+            "role": "text"
+          },
+          {
+            "id": "material-quote",
+            "label": "COST: 48",
+            "bounds": [
+              483,
+              229,
+              540,
+              238
+            ],
+            "role": "text"
+          },
+          {
+            "id": "ability-1-heading",
+            "label": "SPECIAL",
+            "bounds": [
+              700,
+              272,
+              749,
+              281
+            ],
+            "role": "text"
+          },
+          {
+            "id": "ability-1-heading-line-2",
+            "label": "ABILITY 1",
+            "bounds": [
+              699,
+              287,
+              751,
+              296
+            ],
+            "role": "text"
+          },
+          {
+            "id": "ability-1-name",
+            "label": "NONE",
+            "bounds": [
+              714,
+              324,
+              742,
+              331
+            ],
+            "role": "text"
+          },
+          {
+            "id": "ability-2-heading",
+            "label": "SPECIAL",
+            "bounds": [
+              700,
+              366,
+              749,
+              375
+            ],
+            "role": "text"
+          },
+          {
+            "id": "ability-2-heading-line-2",
+            "label": "ABILITY 2",
+            "bounds": [
+              699,
+              381,
+              752,
+              390
+            ],
+            "role": "text"
+          },
+          {
+            "id": "ability-2-name",
+            "label": "NONE",
+            "bounds": [
+              714,
+              418,
+              742,
+              425
+            ],
+            "role": "text"
+          }
+        ]
+      },
+      {
+        "id": "gravship-ability-picker",
+        "action_index": 1742,
+        "source_receipt_sha256": "95b4ab6d9aef5b9ce72177e84da8beb64912fd6dc2823ad8500ad2a57c7232cc",
+        "input_point": [
+          662,
+          491
+        ],
+        "actual_frame_sha256": "23f87520f0c6db512459b784dcf7e4386c803bfbbfe533affbaf10a20be8f8c1",
+        "measured_frame_sha256": "23f87520f0c6db512459b784dcf7e4386c803bfbbfe533affbaf10a20be8f8c1",
+        "activated_control": "cancel",
+        "control_crop_rgb_sha256": "7c25d11ec2094513a7577b5cde33fe405c452d41694eb97228b398fe0cf27744",
+        "paint": [
+          {
+            "id": "picker-outline",
+            "label": "Ability picker",
+            "bounds": [
+              199,
+              258,
+              825,
+              511
+            ],
+            "role": "panel"
+          },
+          {
+            "id": "title",
+            "label": "SELECT SPECIAL ABILITY",
+            "bounds": [
+              423,
+              271,
+              594,
+              281
+            ],
+            "role": "text"
+          },
+          {
+            "id": "ok",
+            "label": "OK",
+            "bounds": [
+              211,
+              481,
+              508,
+              501
+            ],
+            "role": "button"
+          },
+          {
+            "id": "ok-label",
+            "label": "OK",
+            "bounds": [
+              350,
+              485,
+              369,
+              497
+            ],
+            "role": "text"
+          },
+          {
+            "id": "cancel",
+            "label": "CANCEL",
+            "bounds": [
+              514,
+              481,
+              811,
+              501
+            ],
+            "role": "button"
+          },
+          {
+            "id": "cancel-label",
+            "label": "CANCEL",
+            "bounds": [
+              634,
+              485,
+              691,
+              497
+            ],
+            "role": "text"
+          },
+          {
+            "id": "option-0",
+            "label": "NO SPECIAL ABILITY",
+            "bounds": [
+              211,
+              298,
+              811,
+              314
+            ],
+            "role": "option",
+            "selected": true
+          },
+          {
+            "id": "option-0-label",
+            "label": "NO SPECIAL ABILITY",
+            "bounds": [
+              218,
+              300,
+              337,
+              314
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "option-1",
+            "label": "DEEP RADAR: SEES 2 SPACES COST: 0 (F",
+            "bounds": [
+              211,
+              317,
+              811,
+              333
+            ],
+            "role": "option",
+            "selected": false
+          },
+          {
+            "id": "option-1-label",
+            "label": "DEEP RADAR: SEES 2 SPACES COST: 0 (F",
+            "bounds": [
+              218,
+              319,
+              790,
+              333
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "option-2",
+            "label": "AIR SUPERIORITY: ATTACKS AIR UNITS COST",
+            "bounds": [
+              211,
+              336,
+              811,
+              352
+            ],
+            "role": "option",
+            "selected": false
+          },
+          {
+            "id": "option-2-label",
+            "label": "AIR SUPERIORITY: ATTACKS AIR UNITS COST",
+            "bounds": [
+              217,
+              338,
+              790,
+              352
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "option-3",
+            "label": "Unidentified ability row",
+            "bounds": [
+              211,
+              355,
+              811,
+              371
+            ],
+            "role": "option",
+            "selected": false
+          },
+          {
+            "id": "option-3-label",
+            "label": null,
+            "bounds": [
+              218,
+              357,
+              790,
+              371
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "option-4",
+            "label": "HIGH MORALE: GAINS MORALE UPGRADE COST",
+            "bounds": [
+              211,
+              374,
+              811,
+              390
+            ],
+            "role": "option",
+            "selected": false
+          },
+          {
+            "id": "option-4-label",
+            "label": "HIGH MORALE: GAINS MORALE UPGRADE COST",
+            "bounds": [
+              218,
+              376,
+              790,
+              390
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "option-5",
+            "label": "CLEAN REACTOR: REQUIRES NO SUPPORT COST",
+            "bounds": [
+              211,
+              393,
+              811,
+              409
+            ],
+            "role": "option",
+            "selected": false
+          },
+          {
+            "id": "option-5-label",
+            "label": "CLEAN REACTOR: REQUIRES NO SUPPORT COST",
+            "bounds": [
+              218,
+              395,
+              790,
+              409
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "option-6",
+            "label": "HYPNOTIC TRANCE: +50% DEFENSE VS. PSI COST: 2 (ATTACK/DEFEN:",
+            "bounds": [
+              211,
+              412,
+              811,
+              428
+            ],
+            "role": "option",
+            "selected": false
+          },
+          {
+            "id": "option-6-label",
+            "label": "HYPNOTIC TRANCE: +50% DEFENSE VS. PSI COST: 2 (ATTACK/DEFEN:",
+            "bounds": [
+              218,
+              414,
+              790,
+              428
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "option-7",
+            "label": "NERVE GAS PODS: CAN +50% OFFENSE (ATROCITY) COST",
+            "bounds": [
+              211,
+              431,
+              811,
+              447
+            ],
+            "role": "option",
+            "selected": false
+          },
+          {
+            "id": "option-7-label",
+            "label": "NERVE GAS PODS: CAN +50% OFFENSE (ATROCITY) COST",
+            "bounds": [
+              218,
+              433,
+              790,
+              447
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "option-8",
+            "label": "FUEL NANOCELLS: INCREASED AIR RANGE COST",
+            "bounds": [
+              211,
+              450,
+              811,
+              466
+            ],
+            "role": "option",
+            "selected": false
+          },
+          {
+            "id": "option-8-label",
+            "label": "FUEL NANOCELLS: INCREASED AIR RANGE COST",
+            "bounds": [
+              218,
+              452,
+              790,
+              466
+            ],
+            "role": "glyph"
+          }
+        ]
+      },
+      {
+        "id": "gravship-ability-dismissed",
+        "action_index": 1743,
+        "source_receipt_sha256": "1d811189823144bc6947b343fcbff074ef6bd1549189d2a7ae9505e195af5686",
+        "input_point": [
+          295,
+          216
+        ],
+        "actual_frame_sha256": "d46e35a3d453d3bdbc9ea0037a06da8c2f329f36a143e76b04f9a78823953eae",
+        "measured_frame_sha256": "d46e35a3d453d3bdbc9ea0037a06da8c2f329f36a143e76b04f9a78823953eae",
+        "activated_control": "chassis",
+        "control_crop_rgb_sha256": "faddce3e369280faf4e2af908cc9c587f6c4c789db52cf2f93c8f79cbfbdd0ab",
+        "paint": [
+          {
+            "id": "ability-1",
+            "label": "Special Ability 1",
+            "bounds": [
+              675,
+              266,
+              780,
+              357
+            ],
+            "role": "control"
+          },
+          {
+            "id": "ability-2",
+            "label": "Special Ability 2",
+            "bounds": [
+              675,
+              360,
+              780,
+              451
+            ],
+            "role": "control"
+          },
+          {
+            "id": "apply",
+            "label": "Apply",
+            "bounds": [
+              243,
+              489,
+              348,
+              509
+            ],
+            "role": "control"
+          },
+          {
+            "id": "armor",
+            "label": "Armor",
+            "bounds": [
+              243,
+              360,
+              348,
+              451
+            ],
+            "role": "control"
+          },
+          {
+            "id": "cancel",
+            "label": "Cancel",
+            "bounds": [
+              675,
+              515,
+              780,
+              535
+            ],
+            "role": "control"
+          },
+          {
+            "id": "chassis",
+            "label": "Chassis",
+            "bounds": [
+              243,
+              172,
+              348,
+              263
+            ],
+            "role": "control"
+          },
+          {
+            "id": "done",
+            "label": "Done",
+            "bounds": [
+              243,
+              515,
+              348,
+              535
+            ],
+            "role": "control"
+          },
+          {
+            "id": "obsolete",
+            "label": "Obsolete",
+            "bounds": [
+              459,
+              515,
+              564,
+              535
+            ],
+            "role": "control"
+          },
+          {
+            "id": "reactor",
+            "label": "Reactor",
+            "bounds": [
+              675,
+              172,
+              780,
+              263
+            ],
+            "role": "control"
+          },
+          {
+            "id": "rename",
+            "label": "Rename",
+            "bounds": [
+              351,
+              515,
+              456,
+              535
+            ],
+            "role": "control"
+          },
+          {
+            "id": "retire",
+            "label": "Retire",
+            "bounds": [
+              675,
+              489,
+              780,
+              509
+            ],
+            "role": "control"
+          },
+          {
+            "id": "upgrade",
+            "label": "Upgrade",
+            "bounds": [
+              567,
+              515,
+              672,
+              535
+            ],
+            "role": "control"
+          },
+          {
+            "id": "weapon-slot",
+            "label": "Weapon Slot",
+            "bounds": [
+              243,
+              266,
+              348,
+              357
+            ],
+            "role": "control"
+          },
+          {
+            "id": "workshop",
+            "label": "Measured draft abilities and quote",
+            "bounds": [
+              429,
+              209,
+              780,
+              451
+            ],
+            "role": "group"
+          },
+          {
+            "id": "preview-name",
+            "label": "QUANTUM SKYBASE",
+            "bounds": [
+              429,
+              209,
+              591,
+              224
+            ],
+            "role": "text"
+          },
+          {
+            "id": "material-quote",
+            "label": "COST: 48",
+            "bounds": [
+              483,
+              229,
+              540,
+              238
+            ],
+            "role": "text"
+          },
+          {
+            "id": "ability-1-heading",
+            "label": "SPECIAL",
+            "bounds": [
+              700,
+              272,
+              749,
+              281
+            ],
+            "role": "text"
+          },
+          {
+            "id": "ability-1-heading-line-2",
+            "label": "ABILITY 1",
+            "bounds": [
+              699,
+              287,
+              751,
+              296
+            ],
+            "role": "text"
+          },
+          {
+            "id": "ability-1-name",
+            "label": "NONE",
+            "bounds": [
+              714,
+              324,
+              742,
+              331
+            ],
+            "role": "text"
+          },
+          {
+            "id": "ability-2-heading",
+            "label": "SPECIAL",
+            "bounds": [
+              700,
+              366,
+              749,
+              375
+            ],
+            "role": "text"
+          },
+          {
+            "id": "ability-2-heading-line-2",
+            "label": "ABILITY 2",
+            "bounds": [
+              699,
+              381,
+              752,
+              390
+            ],
+            "role": "text"
+          },
+          {
+            "id": "ability-2-name",
+            "label": "NONE",
+            "bounds": [
+              714,
+              418,
+              742,
+              425
+            ],
+            "role": "text"
+          }
+        ]
+      },
+      {
+        "id": "chassis-for-matched-rover",
+        "action_index": 1744,
+        "source_receipt_sha256": "b5b468495a42f79bb9b4988f8fa150ee764b7a586f1031d5736ac8f0ec2e3c32",
+        "input_point": [
+          403,
+          217
+        ],
+        "actual_frame_sha256": "4f1fd44075adfa8836ebda60857e306045f67b8288a74818e3ee41f76a918c91",
+        "measured_frame_sha256": "4f1fd44075adfa8836ebda60857e306045f67b8288a74818e3ee41f76a918c91",
+        "activated_control": "cell-0-1",
+        "control_crop_rgb_sha256": "fa6e64098ee464cfc5911b52d4ff5d76347394e5d222d9529c67cc5670aa3c55",
+        "paint": [
+          {
+            "id": "component-frame",
+            "label": "Chassis picker",
+            "bounds": [
+              239,
+              168,
+              784,
+              546
+            ],
+            "role": "panel"
+          },
+          {
+            "id": "cell-0-0",
+            "label": "INFANTRY",
+            "bounds": [
+              243,
+              172,
+              348,
+              263
+            ],
+            "role": "option"
+          },
+          {
+            "id": "cell-0-0-label",
+            "label": "INFANTRY",
+            "bounds": [
+              271,
+              176,
+              320,
+              183
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "cell-0-1",
+            "label": "SPEECER",
+            "bounds": [
+              351,
+              172,
+              456,
+              263
+            ],
+            "role": "option"
+          },
+          {
+            "id": "cell-0-1-label",
+            "label": "SPEECER",
+            "bounds": [
+              380,
+              176,
+              427,
+              183
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "cell-0-2",
+            "label": "HOVERTANK",
+            "bounds": [
+              459,
+              172,
+              564,
+              263
+            ],
+            "role": "option"
+          },
+          {
+            "id": "cell-0-2-label",
+            "label": "HOVERTANK",
+            "bounds": [
+              481,
+              176,
+              543,
+              183
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "cell-0-3",
+            "label": "FOIL",
+            "bounds": [
+              567,
+              172,
+              672,
+              263
+            ],
+            "role": "option"
+          },
+          {
+            "id": "cell-0-3-label",
+            "label": "FOIL",
+            "bounds": [
+              609,
+              176,
+              631,
+              183
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "cell-0-4",
+            "label": "CRUISER",
+            "bounds": [
+              675,
+              172,
+              780,
+              263
+            ],
+            "role": "option"
+          },
+          {
+            "id": "cell-0-4-label",
+            "label": "CRUISER",
+            "bounds": [
+              705,
+              176,
+              749,
+              183
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "cell-1-0",
+            "label": "NEECLEJET",
+            "bounds": [
+              243,
+              266,
+              348,
+              357
+            ],
+            "role": "option"
+          },
+          {
+            "id": "cell-1-0-label",
+            "label": "NEECLEJET",
+            "bounds": [
+              267,
+              270,
+              326,
+              277
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "cell-1-1",
+            "label": "COPTER",
+            "bounds": [
+              351,
+              266,
+              456,
+              357
+            ],
+            "role": "option"
+          },
+          {
+            "id": "cell-1-1-label",
+            "label": "COPTER",
+            "bounds": [
+              382,
+              270,
+              424,
+              277
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "cell-1-2",
+            "label": "SRAVSHIP",
+            "bounds": [
+              459,
+              266,
+              564,
+              357
+            ],
+            "role": "option"
+          },
+          {
+            "id": "cell-1-2-label",
+            "label": "SRAVSHIP",
+            "bounds": [
+              485,
+              270,
+              537,
+              277
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "cell-1-3",
+            "label": "MISSILE",
+            "bounds": [
+              567,
+              266,
+              672,
+              357
+            ],
+            "role": "option"
+          },
+          {
+            "id": "cell-1-3-label",
+            "label": "MISSILE",
+            "bounds": [
+              600,
+              270,
+              641,
+              277
+            ],
+            "role": "glyph"
+          }
+        ]
+      },
+      {
+        "id": "same-rover-after-award",
+        "action_index": 1745,
+        "source_receipt_sha256": "37c35a805a1c9d5dc65244d018e249539aa86c9ac23b17e4cf60d7ca1e246636",
+        "input_point": [
+          727,
+          312
+        ],
+        "actual_frame_sha256": "1894c80f925fa20bb1eca2fa8e57cbce1228401be0aab6c408ce412f75e6f217",
+        "measured_frame_sha256": "1894c80f925fa20bb1eca2fa8e57cbce1228401be0aab6c408ce412f75e6f217",
+        "activated_control": "ability-1",
+        "control_crop_rgb_sha256": "71e8be57ee604739bfde99c8e9d01b77ed1f789f12b55a777d5c4a367366ac0a",
+        "paint": [
+          {
+            "id": "ability-1",
+            "label": "Ability 1",
+            "bounds": [
+              675,
+              266,
+              780,
+              357
+            ],
+            "role": "control"
+          },
+          {
+            "id": "ability-2",
+            "label": "Ability 2",
+            "bounds": [
+              675,
+              360,
+              780,
+              451
+            ],
+            "role": "control"
+          },
+          {
+            "id": "apply",
+            "label": "Apply",
+            "bounds": [
+              243,
+              489,
+              348,
+              509
+            ],
+            "role": "control"
+          },
+          {
+            "id": "armor",
+            "label": "Armor",
+            "bounds": [
+              243,
+              360,
+              348,
+              451
+            ],
+            "role": "control"
+          },
+          {
+            "id": "cancel",
+            "label": "Cancel",
+            "bounds": [
+              675,
+              515,
+              780,
+              535
+            ],
+            "role": "control"
+          },
+          {
+            "id": "chassis",
+            "label": "Chassis",
+            "bounds": [
+              243,
+              172,
+              348,
+              263
+            ],
+            "role": "control"
+          },
+          {
+            "id": "done",
+            "label": "Done",
+            "bounds": [
+              243,
+              515,
+              348,
+              535
+            ],
+            "role": "control"
+          },
+          {
+            "id": "obsolete",
+            "label": "Obsolete",
+            "bounds": [
+              459,
+              515,
+              564,
+              535
+            ],
+            "role": "control"
+          },
+          {
+            "id": "reactor",
+            "label": "Reactor",
+            "bounds": [
+              675,
+              172,
+              780,
+              263
+            ],
+            "role": "control"
+          },
+          {
+            "id": "rename",
+            "label": "Rename",
+            "bounds": [
+              351,
+              515,
+              456,
+              535
+            ],
+            "role": "control"
+          },
+          {
+            "id": "retire",
+            "label": "Retire",
+            "bounds": [
+              675,
+              489,
+              780,
+              509
+            ],
+            "role": "control"
+          },
+          {
+            "id": "upgrade",
+            "label": "Upgrade",
+            "bounds": [
+              567,
+              515,
+              672,
+              535
+            ],
+            "role": "control"
+          },
+          {
+            "id": "weapon-slot",
+            "label": "Weapon Slot",
+            "bounds": [
+              243,
+              266,
+              348,
+              357
+            ],
+            "role": "control"
+          }
+        ]
+      },
+      {
+        "id": "same-rover-after-award-abilities",
+        "action_index": 1746,
+        "source_receipt_sha256": "35f28a7bf447e142e146f9e803597d53d49cbb950aafedeb60b0fe682e1a0f2e",
+        "input_point": [
+          501,
+          430
+        ],
+        "actual_frame_sha256": "da28883ef54386253ccf613dcd21f8fc6a75dc1f5fffac3abebce25384ae9614",
+        "measured_frame_sha256": "da28883ef54386253ccf613dcd21f8fc6a75dc1f5fffac3abebce25384ae9614",
+        "activated_control": "option-8",
+        "control_crop_rgb_sha256": "9821329b9d36819a1be9327343ea3836f112e1a8eb10d832e03da5ddbfcb340f",
+        "paint": [
+          {
+            "id": "picker-outline",
+            "label": "Ability picker",
+            "bounds": [
+              189,
+              230,
+              835,
+              540
+            ],
+            "role": "panel"
+          },
+          {
+            "id": "title",
+            "label": "SELECT SPECIAL ABILITY",
+            "bounds": [
+              423,
+              243,
+              594,
+              253
+            ],
+            "role": "text"
+          },
+          {
+            "id": "ok",
+            "label": "OK",
+            "bounds": [
+              208,
+              510,
+              508,
+              530
+            ],
+            "role": "button"
+          },
+          {
+            "id": "ok-label",
+            "label": "OK",
+            "bounds": [
+              345,
+              514,
+              364,
+              526
+            ],
+            "role": "text"
+          },
+          {
+            "id": "cancel",
+            "label": "CANCEL",
+            "bounds": [
+              514,
+              510,
+              815,
+              530
+            ],
+            "role": "button"
+          },
+          {
+            "id": "cancel-label",
+            "label": "CANCEL",
+            "bounds": [
+              639,
+              514,
+              696,
+              526
+            ],
+            "role": "text"
+          },
+          {
+            "id": "option-0",
+            "label": "NO SPECIAL ABILITY",
+            "bounds": [
+              201,
+              270,
+              801,
+              286
+            ],
+            "role": "option",
+            "selected": true
+          },
+          {
+            "id": "option-0-label",
+            "label": "NO SPECIAL ABILITY",
+            "bounds": [
+              208,
+              272,
+              327,
+              286
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "option-1",
+            "label": "DEEP RADAR: SEES 2 SPACES COST: 1 (LAND)",
+            "bounds": [
+              201,
+              289,
+              801,
+              305
+            ],
+            "role": "option",
+            "selected": false
+          },
+          {
+            "id": "option-1-label",
+            "label": "DEEP RADAR: SEES 2 SPACES COST: 1 (LAND)",
+            "bounds": [
+              208,
+              291,
+              798,
+              305
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "option-2",
+            "label": "CLOAKING DEVICE: INVISIBLE; IGNORES ZOCS COST: 1",
+            "bounds": [
+              201,
+              308,
+              801,
+              324
+            ],
+            "role": "option",
+            "selected": false
+          },
+          {
+            "id": "option-2-label",
+            "label": "CLOAKING DEVICE: INVISIBLE; IGNORES ZOCS COST: 1",
+            "bounds": [
+              208,
+              310,
+              795,
+              324
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "option-3",
+            "label": "AMPHIBIOUS PODS: ATTACKS FROM SHIP COST: 1",
+            "bounds": [
+              201,
+              327,
+              801,
+              343
+            ],
+            "role": "option",
+            "selected": false
+          },
+          {
+            "id": "option-3-label",
+            "label": "AMPHIBIOUS PODS: ATTACKS FROM SHIP COST: 1",
+            "bounds": [
+              207,
+              329,
+              795,
+              343
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "option-4",
+            "label": "DROP PODS: MAKES AIR DROPS COST: 2",
+            "bounds": [
+              201,
+              346,
+              801,
+              362
+            ],
+            "role": "option",
+            "selected": false
+          },
+          {
+            "id": "option-4-label",
+            "label": "DROP PODS: MAKES AIR DROPS COST: 2",
+            "bounds": [
+              208,
+              348,
+              797,
+              362
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "option-5",
+            "label": "AIR SUPERIORITY: ATTACKS AIR UNITS COST: 1",
+            "bounds": [
+              201,
+              365,
+              801,
+              381
+            ],
+            "role": "option",
+            "selected": false
+          },
+          {
+            "id": "option-5-label",
+            "label": "AIR SUPERIORITY: ATTACKS AIR UNITS COST: 1",
+            "bounds": [
+              207,
+              367,
+              795,
+              381
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "option-6",
+            "label": "Unidentified ability row",
+            "bounds": [
+              201,
+              384,
+              801,
+              400
+            ],
+            "role": "option",
+            "selected": false
+          },
+          {
+            "id": "option-6-label",
+            "label": null,
+            "bounds": [
+              207,
+              386,
+              795,
+              400
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "option-7",
+            "label": "COMM JAMMER: +50% VS. FAST UNITS COST: 2 (ATTACK/DEFENSE}",
+            "bounds": [
+              201,
+              403,
+              801,
+              419
+            ],
+            "role": "option",
+            "selected": false
+          },
+          {
+            "id": "option-7-label",
+            "label": "COMM JAMMER: +50% VS. FAST UNITS COST: 2 (ATTACK/DEFENSE}",
+            "bounds": [
+              208,
+              405,
+              797,
+              419
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "option-8",
+            "label": "ANTIGRAV STRUTS: +1 MOVEMENT RATE (OR +REACTOR*2 FOR AIR COST: 1",
+            "bounds": [
+              201,
+              422,
+              801,
+              438
+            ],
+            "role": "option",
+            "selected": false
+          },
+          {
+            "id": "option-8-label",
+            "label": "ANTIGRAV STRUTS: +1 MOVEMENT RATE (OR +REACTOR*2 FOR AIR COST: 1",
+            "bounds": [
+              207,
+              424,
+              795,
+              438
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "option-9",
+            "label": "Unidentified ability row",
+            "bounds": [
+              201,
+              441,
+              801,
+              457
+            ],
+            "role": "option",
+            "selected": false
+          },
+          {
+            "id": "option-9-label",
+            "label": null,
+            "bounds": [
+              208,
+              443,
+              795,
+              457
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "option-10",
+            "label": "HIGH MORALE: GAINS MORALE UPGRADE COST: 1",
+            "bounds": [
+              201,
+              460,
+              801,
+              476
+            ],
+            "role": "option",
+            "selected": false
+          },
+          {
+            "id": "option-10-label",
+            "label": "HIGH MORALE: GAINS MORALE UPGRADE COST: 1",
+            "bounds": [
+              208,
+              462,
+              795,
+              476
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "option-11",
+            "label": "HEAVY ARTILLERY: BOMBARDS COST: 2 (DEFENSE+SPEED-2",
+            "bounds": [
+              201,
+              479,
+              801,
+              495
+            ],
+            "role": "option",
+            "selected": false
+          },
+          {
+            "id": "option-11-label",
+            "label": "HEAVY ARTILLERY: BOMBARDS COST: 2 (DEFENSE+SPEED-2",
+            "bounds": [
+              208,
+              481,
+              798,
+              495
+            ],
+            "role": "glyph"
+          }
+        ]
+      },
+      {
+        "id": "rover-struts-focus",
+        "action_index": 1747,
+        "source_receipt_sha256": "c7fcdf68b87d57937193ebe169d6a6b2c9a40357d3bae5b379a766cf20834892",
+        "input_point": [
+          358,
+          520
+        ],
+        "actual_frame_sha256": "d2b775bf674c728a9bf5f555f844895112d798501a3c020cd6896f16add15369",
+        "measured_frame_sha256": "d2b775bf674c728a9bf5f555f844895112d798501a3c020cd6896f16add15369",
+        "activated_control": "ok",
+        "control_crop_rgb_sha256": "45b2e17754a2014593b2d1f9d4440cbfaaad93efb4a85b1ed4469c7bd3c6a7a3",
+        "paint": [
+          {
+            "id": "picker-outline",
+            "label": "Ability picker",
+            "bounds": [
+              189,
+              230,
+              835,
+              540
+            ],
+            "role": "panel"
+          },
+          {
+            "id": "title",
+            "label": "SELECT SPECIAL ABILITY",
+            "bounds": [
+              423,
+              243,
+              594,
+              253
+            ],
+            "role": "text"
+          },
+          {
+            "id": "ok",
+            "label": "OK",
+            "bounds": [
+              208,
+              510,
+              508,
+              530
+            ],
+            "role": "button"
+          },
+          {
+            "id": "ok-label",
+            "label": "OK",
+            "bounds": [
+              345,
+              514,
+              364,
+              526
+            ],
+            "role": "text"
+          },
+          {
+            "id": "cancel",
+            "label": "CANCEL",
+            "bounds": [
+              514,
+              510,
+              815,
+              530
+            ],
+            "role": "button"
+          },
+          {
+            "id": "cancel-label",
+            "label": "CANCEL",
+            "bounds": [
+              639,
+              514,
+              696,
+              526
+            ],
+            "role": "text"
+          },
+          {
+            "id": "option-0",
+            "label": "NO SPECIAL ABILITY",
+            "bounds": [
+              201,
+              270,
+              801,
+              286
+            ],
+            "role": "option",
+            "selected": false
+          },
+          {
+            "id": "option-0-label",
+            "label": "NO SPECIAL ABILITY",
+            "bounds": [
+              208,
+              272,
+              327,
+              286
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "option-1",
+            "label": "DEEP RADAR: SEES 2 SPACES COST: 1 (LAND)",
+            "bounds": [
+              201,
+              289,
+              801,
+              305
+            ],
+            "role": "option",
+            "selected": false
+          },
+          {
+            "id": "option-1-label",
+            "label": "DEEP RADAR: SEES 2 SPACES COST: 1 (LAND)",
+            "bounds": [
+              208,
+              291,
+              798,
+              305
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "option-2",
+            "label": "CLOAKING DEVICE: INVISIBLE; IGNORES ZOCS COST: 1",
+            "bounds": [
+              201,
+              308,
+              801,
+              324
+            ],
+            "role": "option",
+            "selected": false
+          },
+          {
+            "id": "option-2-label",
+            "label": "CLOAKING DEVICE: INVISIBLE; IGNORES ZOCS COST: 1",
+            "bounds": [
+              208,
+              310,
+              795,
+              324
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "option-3",
+            "label": "AMPHIBIOUS PODS: ATTACKS FROM SHIP COST: 1",
+            "bounds": [
+              201,
+              327,
+              801,
+              343
+            ],
+            "role": "option",
+            "selected": false
+          },
+          {
+            "id": "option-3-label",
+            "label": "AMPHIBIOUS PODS: ATTACKS FROM SHIP COST: 1",
+            "bounds": [
+              207,
+              329,
+              795,
+              343
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "option-4",
+            "label": "DROP PODS: MAKES AIR DROPS COST: 2",
+            "bounds": [
+              201,
+              346,
+              801,
+              362
+            ],
+            "role": "option",
+            "selected": false
+          },
+          {
+            "id": "option-4-label",
+            "label": "DROP PODS: MAKES AIR DROPS COST: 2",
+            "bounds": [
+              208,
+              348,
+              797,
+              362
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "option-5",
+            "label": "AIR SUPERIORITY: ATTACKS AIR UNITS COST: 1",
+            "bounds": [
+              201,
+              365,
+              801,
+              381
+            ],
+            "role": "option",
+            "selected": false
+          },
+          {
+            "id": "option-5-label",
+            "label": "AIR SUPERIORITY: ATTACKS AIR UNITS COST: 1",
+            "bounds": [
+              207,
+              367,
+              795,
+              381
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "option-6",
+            "label": "Unidentified ability row",
+            "bounds": [
+              201,
+              384,
+              801,
+              400
+            ],
+            "role": "option",
+            "selected": false
+          },
+          {
+            "id": "option-6-label",
+            "label": null,
+            "bounds": [
+              207,
+              386,
+              795,
+              400
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "option-7",
+            "label": "COMM JAMMER: +50% VS. FAST UNITS COST: 2 (ATTACK/DEFENSE}",
+            "bounds": [
+              201,
+              403,
+              801,
+              419
+            ],
+            "role": "option",
+            "selected": false
+          },
+          {
+            "id": "option-7-label",
+            "label": "COMM JAMMER: +50% VS. FAST UNITS COST: 2 (ATTACK/DEFENSE}",
+            "bounds": [
+              208,
+              405,
+              797,
+              419
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "option-8",
+            "label": "ANTIGRAV STRUTS: +1 MOVEMENT RATE (OR +REACTOR*2 FOR AIR COST: 1",
+            "bounds": [
+              201,
+              422,
+              801,
+              438
+            ],
+            "role": "option",
+            "selected": true
+          },
+          {
+            "id": "option-8-label",
+            "label": "ANTIGRAV STRUTS: +1 MOVEMENT RATE (OR +REACTOR*2 FOR AIR COST: 1",
+            "bounds": [
+              207,
+              424,
+              795,
+              438
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "option-9",
+            "label": "Unidentified ability row",
+            "bounds": [
+              201,
+              441,
+              801,
+              457
+            ],
+            "role": "option",
+            "selected": false
+          },
+          {
+            "id": "option-9-label",
+            "label": null,
+            "bounds": [
+              208,
+              443,
+              795,
+              457
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "option-10",
+            "label": "HIGH MORALE: GAINS MORALE UPGRADE COST: 1",
+            "bounds": [
+              201,
+              460,
+              801,
+              476
+            ],
+            "role": "option",
+            "selected": false
+          },
+          {
+            "id": "option-10-label",
+            "label": "HIGH MORALE: GAINS MORALE UPGRADE COST: 1",
+            "bounds": [
+              208,
+              462,
+              795,
+              476
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "option-11",
+            "label": "HEAVY ARTILLERY: BOMBARDS COST: 2 (DEFENSE+SPEED-2",
+            "bounds": [
+              201,
+              479,
+              801,
+              495
+            ],
+            "role": "option",
+            "selected": false
+          },
+          {
+            "id": "option-11-label",
+            "label": "HEAVY ARTILLERY: BOMBARDS COST: 2 (DEFENSE+SPEED-2",
+            "bounds": [
+              208,
+              481,
+              798,
+              495
+            ],
+            "role": "glyph"
+          }
+        ]
+      },
+      {
+        "id": "rover-struts-preview",
+        "action_index": 1748,
+        "source_receipt_sha256": "20175d2ad5e4503610cdcba7f360610d9939fd39c31d260e5c702d6488fc6351",
+        "input_point": [
+          295,
+          216
+        ],
+        "actual_frame_sha256": "35147f82e783aac350236f076c36fa902391c4197e97f685c10d5edd31cc6de0",
+        "measured_frame_sha256": "35147f82e783aac350236f076c36fa902391c4197e97f685c10d5edd31cc6de0",
+        "activated_control": "chassis",
+        "control_crop_rgb_sha256": "63010c4b4d02d149ce9e0dbdd167da476bc17103edba144f75468ce249cdfd05",
+        "paint": [
+          {
+            "id": "ability-1",
+            "label": "Ability 1",
+            "bounds": [
+              675,
+              266,
+              780,
+              357
+            ],
+            "role": "control"
+          },
+          {
+            "id": "ability-2",
+            "label": "Ability 2",
+            "bounds": [
+              675,
+              360,
+              780,
+              451
+            ],
+            "role": "control"
+          },
+          {
+            "id": "apply",
+            "label": "Apply",
+            "bounds": [
+              243,
+              489,
+              348,
+              509
+            ],
+            "role": "control"
+          },
+          {
+            "id": "armor",
+            "label": "Armor",
+            "bounds": [
+              243,
+              360,
+              348,
+              451
+            ],
+            "role": "control"
+          },
+          {
+            "id": "cancel",
+            "label": "Cancel",
+            "bounds": [
+              675,
+              515,
+              780,
+              535
+            ],
+            "role": "control"
+          },
+          {
+            "id": "chassis",
+            "label": "Chassis",
+            "bounds": [
+              243,
+              172,
+              348,
+              263
+            ],
+            "role": "control"
+          },
+          {
+            "id": "done",
+            "label": "Done",
+            "bounds": [
+              243,
+              515,
+              348,
+              535
+            ],
+            "role": "control"
+          },
+          {
+            "id": "obsolete",
+            "label": "Obsolete",
+            "bounds": [
+              459,
+              515,
+              564,
+              535
+            ],
+            "role": "control"
+          },
+          {
+            "id": "reactor",
+            "label": "Reactor",
+            "bounds": [
+              675,
+              172,
+              780,
+              263
+            ],
+            "role": "control"
+          },
+          {
+            "id": "rename",
+            "label": "Rename",
+            "bounds": [
+              351,
+              515,
+              456,
+              535
+            ],
+            "role": "control"
+          },
+          {
+            "id": "retire",
+            "label": "Retire",
+            "bounds": [
+              675,
+              489,
+              780,
+              509
+            ],
+            "role": "control"
+          },
+          {
+            "id": "upgrade",
+            "label": "Upgrade",
+            "bounds": [
+              567,
+              515,
+              672,
+              535
+            ],
+            "role": "control"
+          },
+          {
+            "id": "weapon-slot",
+            "label": "Weapon Slot",
+            "bounds": [
+              243,
+              266,
+              348,
+              357
+            ],
+            "role": "control"
+          },
+          {
+            "id": "base-cost",
+            "label": "64",
+            "bounds": [
+              481,
+              229,
+              541,
+              238
+            ],
+            "role": "quote",
+            "value": 64
+          },
+          {
+            "id": "base-cost-value",
+            "label": "64",
+            "bounds": [
+              524,
+              229,
+              541,
+              238
+            ],
+            "role": "glyph",
+            "value": 64
+          },
+          {
+            "id": "prototype-cost",
+            "label": "64",
+            "bounds": [
+              444,
+              244,
+              579,
+              253
+            ],
+            "role": "quote",
+            "value": 64
+          },
+          {
+            "id": "prototype-cost-value",
+            "label": "64",
+            "bounds": [
+              562,
+              244,
+              579,
+              253
+            ],
+            "role": "glyph",
+            "value": 64
+          }
+        ]
+      },
+      {
+        "id": "chassis-with-rover-struts",
+        "action_index": 1749,
+        "source_receipt_sha256": "137ce82f921ccad7268da32b27f498bfffdc487fa569eab32b5dcca7174a564b",
+        "input_point": [
+          511,
+          311
+        ],
+        "actual_frame_sha256": "5ebcf12226ec1442d30762e9efadc941d63806f00220dd2e211085327f78e0ff",
+        "measured_frame_sha256": "5ebcf12226ec1442d30762e9efadc941d63806f00220dd2e211085327f78e0ff",
+        "activated_control": "cell-1-2",
+        "control_crop_rgb_sha256": "949a29c17270c55d13f39fbc8bd410d2be4cc37427116b8cc9b343e941d510bb",
+        "paint": [
+          {
+            "id": "component-frame",
+            "label": "Chassis picker",
+            "bounds": [
+              239,
+              168,
+              784,
+              546
+            ],
+            "role": "panel"
+          },
+          {
+            "id": "cell-0-0",
+            "label": "INFANTRY",
+            "bounds": [
+              243,
+              172,
+              348,
+              263
+            ],
+            "role": "option"
+          },
+          {
+            "id": "cell-0-0-label",
+            "label": "INFANTRY",
+            "bounds": [
+              271,
+              176,
+              320,
+              183
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "cell-0-1",
+            "label": "SPEECER",
+            "bounds": [
+              351,
+              172,
+              456,
+              263
+            ],
+            "role": "option"
+          },
+          {
+            "id": "cell-0-1-label",
+            "label": "SPEECER",
+            "bounds": [
+              380,
+              176,
+              427,
+              183
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "cell-0-2",
+            "label": "HOVERTANK",
+            "bounds": [
+              459,
+              172,
+              564,
+              263
+            ],
+            "role": "option"
+          },
+          {
+            "id": "cell-0-2-label",
+            "label": "HOVERTANK",
+            "bounds": [
+              481,
+              176,
+              543,
+              183
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "cell-0-3",
+            "label": "FOIL",
+            "bounds": [
+              567,
+              172,
+              672,
+              263
+            ],
+            "role": "option"
+          },
+          {
+            "id": "cell-0-3-label",
+            "label": "FOIL",
+            "bounds": [
+              609,
+              176,
+              631,
+              183
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "cell-0-4",
+            "label": "CRUISER",
+            "bounds": [
+              675,
+              172,
+              780,
+              263
+            ],
+            "role": "option"
+          },
+          {
+            "id": "cell-0-4-label",
+            "label": "CRUISER",
+            "bounds": [
+              705,
+              176,
+              749,
+              183
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "cell-1-0",
+            "label": "NEECLEJET",
+            "bounds": [
+              243,
+              266,
+              348,
+              357
+            ],
+            "role": "option"
+          },
+          {
+            "id": "cell-1-0-label",
+            "label": "NEECLEJET",
+            "bounds": [
+              267,
+              270,
+              326,
+              277
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "cell-1-1",
+            "label": "COPTER",
+            "bounds": [
+              351,
+              266,
+              456,
+              357
+            ],
+            "role": "option"
+          },
+          {
+            "id": "cell-1-1-label",
+            "label": "COPTER",
+            "bounds": [
+              382,
+              270,
+              424,
+              277
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "cell-1-2",
+            "label": "SRAVSHIP",
+            "bounds": [
+              459,
+              266,
+              564,
+              357
+            ],
+            "role": "option"
+          },
+          {
+            "id": "cell-1-2-label",
+            "label": "SRAVSHIP",
+            "bounds": [
+              485,
+              270,
+              537,
+              277
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "cell-1-3",
+            "label": "MISSILE",
+            "bounds": [
+              567,
+              266,
+              672,
+              357
+            ],
+            "role": "option"
+          },
+          {
+            "id": "cell-1-3-label",
+            "label": "MISSILE",
+            "bounds": [
+              600,
+              270,
+              641,
+              277
+            ],
+            "role": "glyph"
+          }
+        ]
+      },
+      {
+        "id": "gravship-after-rover-struts",
+        "action_index": 1750,
+        "source_receipt_sha256": "1fb8102846e4339b172a4f5f8cd78f4692c4636799fd3dd460e6c3094a91251e",
+        "input_point": [
+          295,
+          499
+        ],
+        "actual_frame_sha256": "437049ad9ca9d269cde7c4a3ab144b29eb749ffffe8e41a0eb9ef24da366119c",
+        "measured_frame_sha256": "437049ad9ca9d269cde7c4a3ab144b29eb749ffffe8e41a0eb9ef24da366119c",
+        "activated_control": "apply",
+        "control_crop_rgb_sha256": "953a4424788b64f3d07c401202bf03c7ae6f603c96a706d44b75cad5f2e555e4",
+        "paint": [
+          {
+            "id": "ability-1",
+            "label": "Special Ability 1",
+            "bounds": [
+              675,
+              266,
+              780,
+              357
+            ],
+            "role": "control"
+          },
+          {
+            "id": "ability-2",
+            "label": "Special Ability 2",
+            "bounds": [
+              675,
+              360,
+              780,
+              451
+            ],
+            "role": "control"
+          },
+          {
+            "id": "apply",
+            "label": "Apply",
+            "bounds": [
+              243,
+              489,
+              348,
+              509
+            ],
+            "role": "control"
+          },
+          {
+            "id": "armor",
+            "label": "Armor",
+            "bounds": [
+              243,
+              360,
+              348,
+              451
+            ],
+            "role": "control"
+          },
+          {
+            "id": "cancel",
+            "label": "Cancel",
+            "bounds": [
+              675,
+              515,
+              780,
+              535
+            ],
+            "role": "control"
+          },
+          {
+            "id": "chassis",
+            "label": "Chassis",
+            "bounds": [
+              243,
+              172,
+              348,
+              263
+            ],
+            "role": "control"
+          },
+          {
+            "id": "done",
+            "label": "Done",
+            "bounds": [
+              243,
+              515,
+              348,
+              535
+            ],
+            "role": "control"
+          },
+          {
+            "id": "obsolete",
+            "label": "Obsolete",
+            "bounds": [
+              459,
+              515,
+              564,
+              535
+            ],
+            "role": "control"
+          },
+          {
+            "id": "reactor",
+            "label": "Reactor",
+            "bounds": [
+              675,
+              172,
+              780,
+              263
+            ],
+            "role": "control"
+          },
+          {
+            "id": "rename",
+            "label": "Rename",
+            "bounds": [
+              351,
+              515,
+              456,
+              535
+            ],
+            "role": "control"
+          },
+          {
+            "id": "retire",
+            "label": "Retire",
+            "bounds": [
+              675,
+              489,
+              780,
+              509
+            ],
+            "role": "control"
+          },
+          {
+            "id": "upgrade",
+            "label": "Upgrade",
+            "bounds": [
+              567,
+              515,
+              672,
+              535
+            ],
+            "role": "control"
+          },
+          {
+            "id": "weapon-slot",
+            "label": "Weapon Slot",
+            "bounds": [
+              243,
+              266,
+              348,
+              357
+            ],
+            "role": "control"
+          },
+          {
+            "id": "workshop",
+            "label": "Measured draft abilities and quote",
+            "bounds": [
+              429,
+              209,
+              780,
+              451
+            ],
+            "role": "group"
+          },
+          {
+            "id": "preview-name",
+            "label": "QUANTUM SKYBASE",
+            "bounds": [
+              429,
+              209,
+              591,
+              224
+            ],
+            "role": "text"
+          },
+          {
+            "id": "material-quote",
+            "label": "COST: 48",
+            "bounds": [
+              483,
+              229,
+              540,
+              238
+            ],
+            "role": "text"
+          },
+          {
+            "id": "ability-1-heading",
+            "label": "SPECIAL",
+            "bounds": [
+              700,
+              272,
+              749,
+              281
+            ],
+            "role": "text"
+          },
+          {
+            "id": "ability-1-heading-line-2",
+            "label": "ABILITY 1",
+            "bounds": [
+              699,
+              287,
+              751,
+              296
+            ],
+            "role": "text"
+          },
+          {
+            "id": "ability-1-name",
+            "label": "NONE",
+            "bounds": [
+              714,
+              324,
+              742,
+              331
+            ],
+            "role": "text"
+          },
+          {
+            "id": "ability-2-heading",
+            "label": "SPECIAL",
+            "bounds": [
+              700,
+              366,
+              749,
+              375
+            ],
+            "role": "text"
+          },
+          {
+            "id": "ability-2-heading-line-2",
+            "label": "ABILITY 2",
+            "bounds": [
+              699,
+              381,
+              752,
+              390
+            ],
+            "role": "text"
+          },
+          {
+            "id": "ability-2-name",
+            "label": "NONE",
+            "bounds": [
+              714,
+              418,
+              742,
+              425
+            ],
+            "role": "text"
+          },
+          {
+            "id": "base-cost",
+            "label": "48",
+            "bounds": [
+              483,
+              229,
+              540,
+              238
+            ],
+            "role": "quote",
+            "value": 48
+          },
+          {
+            "id": "base-cost-value",
+            "label": "48",
+            "bounds": [
+              526,
+              229,
+              540,
+              238
+            ],
+            "role": "glyph",
+            "value": 48
+          },
+          {
+            "id": "prototype-cost",
+            "label": "48",
+            "bounds": [
+              444,
+              244,
+              579,
+              253
+            ],
+            "role": "quote",
+            "value": 48
+          },
+          {
+            "id": "prototype-cost-value",
+            "label": "48",
+            "bounds": [
+              562,
+              244,
+              579,
+              253
+            ],
+            "role": "glyph",
+            "value": 48
+          }
+        ]
+      },
+      {
+        "id": "gravship-apply-result",
+        "action_index": 1751,
+        "source_receipt_sha256": "f827e1d06d9e8fd00abdc4943f590837ba79d7a5423c3ad92125068ebdbca47c",
+        "input_point": [
+          295,
+          525
+        ],
+        "actual_frame_sha256": "8ca3544cd2fda2f3f999cf481fc2f8a0154b966958dd393df1ab778b376afcaa",
+        "measured_frame_sha256": "8ca3544cd2fda2f3f999cf481fc2f8a0154b966958dd393df1ab778b376afcaa",
+        "activated_control": "done",
+        "control_crop_rgb_sha256": "a66e6687d97afb8bdc6181538fbf760abe27ed018026050a82032f838272abf3",
+        "paint": [
+          {
+            "id": "ability-1",
+            "label": "Special Ability 1",
+            "bounds": [
+              675,
+              266,
+              780,
+              357
+            ],
+            "role": "control"
+          },
+          {
+            "id": "ability-2",
+            "label": "Special Ability 2",
+            "bounds": [
+              675,
+              360,
+              780,
+              451
+            ],
+            "role": "control"
+          },
+          {
+            "id": "armor",
+            "label": "Armor",
+            "bounds": [
+              243,
+              360,
+              348,
+              451
+            ],
+            "role": "control"
+          },
+          {
+            "id": "cancel",
+            "label": "Cancel",
+            "bounds": [
+              675,
+              515,
+              780,
+              535
+            ],
+            "role": "control"
+          },
+          {
+            "id": "chassis",
+            "label": "Chassis",
+            "bounds": [
+              243,
+              172,
+              348,
+              263
+            ],
+            "role": "control"
+          },
+          {
+            "id": "done",
+            "label": "Done",
+            "bounds": [
+              243,
+              515,
+              348,
+              535
+            ],
+            "role": "control"
+          },
+          {
+            "id": "obsolete",
+            "label": "Obsolete",
+            "bounds": [
+              459,
+              515,
+              564,
+              535
+            ],
+            "role": "control"
+          },
+          {
+            "id": "reactor",
+            "label": "Reactor",
+            "bounds": [
+              675,
+              172,
+              780,
+              263
+            ],
+            "role": "control"
+          },
+          {
+            "id": "rename",
+            "label": "Rename",
+            "bounds": [
+              351,
+              515,
+              456,
+              535
+            ],
+            "role": "control"
+          },
+          {
+            "id": "retire",
+            "label": "Retire",
+            "bounds": [
+              675,
+              489,
+              780,
+              509
+            ],
+            "role": "control"
+          },
+          {
+            "id": "upgrade",
+            "label": "Upgrade",
+            "bounds": [
+              567,
+              515,
+              672,
+              535
+            ],
+            "role": "control"
+          },
+          {
+            "id": "weapon-slot",
+            "label": "Weapon Slot",
+            "bounds": [
+              243,
+              266,
+              348,
+              357
+            ],
+            "role": "control"
+          },
+          {
+            "id": "workshop",
+            "label": "Measured draft abilities and quote",
+            "bounds": [
+              429,
+              209,
+              780,
+              451
+            ],
+            "role": "group"
+          },
+          {
+            "id": "preview-name",
+            "label": "QUANTUM SKYBASE",
+            "bounds": [
+              429,
+              209,
+              591,
+              224
+            ],
+            "role": "text"
+          },
+          {
+            "id": "material-quote",
+            "label": "COST: 48",
+            "bounds": [
+              483,
+              229,
+              540,
+              238
+            ],
+            "role": "text"
+          },
+          {
+            "id": "ability-1-heading",
+            "label": "SPECIAL",
+            "bounds": [
+              700,
+              272,
+              749,
+              281
+            ],
+            "role": "text"
+          },
+          {
+            "id": "ability-1-heading-line-2",
+            "label": "ABILITY 1",
+            "bounds": [
+              699,
+              287,
+              751,
+              296
+            ],
+            "role": "text"
+          },
+          {
+            "id": "ability-1-name",
+            "label": "NONE",
+            "bounds": [
+              714,
+              324,
+              742,
+              331
+            ],
+            "role": "text"
+          },
+          {
+            "id": "ability-2-heading",
+            "label": "SPECIAL",
+            "bounds": [
+              700,
+              366,
+              749,
+              375
+            ],
+            "role": "text"
+          },
+          {
+            "id": "ability-2-heading-line-2",
+            "label": "ABILITY 2",
+            "bounds": [
+              699,
+              381,
+              752,
+              390
+            ],
+            "role": "text"
+          },
+          {
+            "id": "ability-2-name",
+            "label": "NONE",
+            "bounds": [
+              714,
+              418,
+              742,
+              425
+            ],
+            "role": "text"
+          }
+        ]
+      },
+      {
+        "id": "capital-locator",
+        "action_index": 1753,
+        "source_receipt_sha256": "2cb71027345320873fbe6936c5c63e5539874b58512dc515c9af55db8eaf1128",
+        "input_point": [
+          571,
+          353
+        ],
+        "actual_frame_sha256": "24327a05c47341ab9bcf161f1b5130755b57d4d5e7fc4da14032598899489483",
+        "measured_frame_sha256": "49588929b1337ca4cb015218b57ae7a3d18b1c255a07a6746fdc130d9b7d6433",
+        "activated_control": "zoom",
+        "control_crop_rgb_sha256": "0f05407d5b9adeb541e75ec98370ace9e2735bc5568da43937573a4ea738fa85",
+        "paint": [
+          {
+            "id": "heading",
+            "label": "SELECT BASE TO FIND",
+            "bounds": [
+              433,
+              266,
+              586,
+              276
+            ],
+            "role": "text"
+          },
+          {
+            "id": "focused-text",
+            "label": "CHILDREN OF EARTH",
+            "bounds": [
+              155,
+              292,
+              357,
+              307
+            ],
+            "role": "text"
+          },
+          {
+            "id": "focused-row",
+            "label": "Children of Earth",
+            "bounds": [
+              151,
+              293,
+              871,
+              309
+            ],
+            "role": "selected-row"
+          },
+          {
+            "id": "zoom",
+            "label": "Zoom",
+            "bounds": [
+              514,
+              343,
+              629,
+              363
+            ],
+            "role": "button"
+          },
+          {
+            "id": "zoom-text",
+            "label": "ZOOM",
+            "bounds": [
+              553,
+              347,
+              590,
+              359
+            ],
+            "role": "text"
+          }
+        ]
+      },
+      {
+        "id": "capital-city-before-queue",
+        "action_index": 1754,
+        "source_receipt_sha256": "200774eda62992afdf22138e7c790d83f2f20d2b4a2b6389ad7caa60c992b59e",
+        "input_point": [
+          188,
+          724
+        ],
+        "actual_frame_sha256": "2fb876eb022eb535fe8032c4e745fa917538522e3ed767a6ad0928b7eef8e8df",
+        "measured_frame_sha256": "2fb876eb022eb535fe8032c4e745fa917538522e3ed767a6ad0928b7eef8e8df",
+        "activated_control": "change",
+        "control_crop_rgb_sha256": "942a7df5e2046fd0601a55082c8e76c2019a79dd585d8a0eab1e1ebc2b6c2ee4",
+        "paint": [
+          {
+            "id": "change",
+            "label": "Change",
+            "bounds": [
+              139,
+              714,
+              237,
+              734
+            ],
+            "role": "button"
+          },
+          {
+            "id": "change-text",
+            "label": "CHANGE",
+            "bounds": [
+              159,
+              719,
+              216,
+              729
+            ],
+            "role": "text"
+          },
+          {
+            "id": "capital-net-minerals",
+            "label": "= +000*",
+            "bounds": [
+              716,
+              355,
+              762,
+              364
+            ],
+            "role": "text"
+          }
+        ]
+      },
+      {
+        "id": "capital-production-picker",
+        "action_index": 1755,
+        "source_receipt_sha256": "34a40c38c9673deed9db319bcd9fb84374922873a8b128abd4813250909ac0f4",
+        "input_point": [
+          876,
+          98
+        ],
+        "actual_frame_sha256": "245878053b7d169d8c57416473774a3786424035dd66878c34a23c9872cf1140",
+        "measured_frame_sha256": "245878053b7d169d8c57416473774a3786424035dd66878c34a23c9872cf1140",
+        "activated_control": "scroll-up",
+        "control_crop_rgb_sha256": "cd8eca69c994364c8469c90936af0effa02ea1dd3d2be46b98f4835d7e4c85d3",
+        "paint": [
+          {
+            "id": "scroll-up",
+            "label": "Scroll up",
+            "bounds": [
+              868,
+              88,
+              888,
+              106
+            ],
+            "role": "button"
+          }
+        ]
+      },
+      {
+        "id": "capital-production-first-up",
+        "action_index": 1756,
+        "source_receipt_sha256": "4ffd39e4d9af4333c98e55715d2cb7a68beddc6aff7dc0a24f370943372c05f7",
+        "input_point": [
+          876,
+          98
+        ],
+        "actual_frame_sha256": "f9ba8015271428ef264ba1959640b42a1f45e5742327154f2a12bc7477dce9d5",
+        "measured_frame_sha256": "f9ba8015271428ef264ba1959640b42a1f45e5742327154f2a12bc7477dce9d5",
+        "activated_control": "scroll-up",
+        "control_crop_rgb_sha256": "80a91ee9b7352611ff72a70312bb5422a6a1077af1a095741fbf2dd93f831c8f",
+        "paint": [
+          {
+            "id": "scroll-up",
+            "label": "Scroll up",
+            "bounds": [
+              874,
+              88,
+              888,
+              100
+            ],
+            "role": "button"
+          }
+        ]
+      },
+      {
+        "id": "capital-production-top",
+        "action_index": 1757,
+        "source_receipt_sha256": "793dc42a6eeb92641311bf4db3f0f735e4b8ae4ce844b377218fe855c10e7b21",
+        "input_point": [
+          647,
+          123
+        ],
+        "actual_frame_sha256": "8da3ef1c97b2ed9513731957cf7182677b40146f5e2dc7b45bb2c6eeccb7ce21",
+        "measured_frame_sha256": "8da3ef1c97b2ed9513731957cf7182677b40146f5e2dc7b45bb2c6eeccb7ce21",
+        "activated_control": "card",
+        "control_crop_rgb_sha256": "66b1926e47195886a4074974b2bcc2298efa0822651601ca64da82418035ae56",
+        "paint": [
+          {
+            "id": "card",
+            "label": "Quantum Skybase",
+            "bounds": [
+              581,
+              69,
+              713,
+              174
+            ],
+            "role": "option",
+            "selected": false
+          },
+          {
+            "id": "card-label",
+            "label": "Quantum Skybase",
+            "bounds": [
+              594,
+              76,
+              698,
+              87
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "ok",
+            "label": "OK",
+            "bounds": [
+              512,
+              505,
+              612,
+              525
+            ],
+            "role": "button"
+          },
+          {
+            "id": "cancel",
+            "label": "Cancel",
+            "bounds": [
+              615,
+              505,
+              715,
+              525
+            ],
+            "role": "button"
+          }
+        ]
+      },
+      {
+        "id": "capital-skybase-focused",
+        "action_index": 1758,
+        "source_receipt_sha256": "092bf28bd94d979dea9fc12c8befbef193459760aefbab6582aec3536c75a9bb",
+        "input_point": [
+          562,
+          515
+        ],
+        "actual_frame_sha256": "57fd5c03a0ceb414670032b9c1301ade6588ce4ff46d10b5349d8bbcf57d1562",
+        "measured_frame_sha256": "57fd5c03a0ceb414670032b9c1301ade6588ce4ff46d10b5349d8bbcf57d1562",
+        "activated_control": "ok",
+        "control_crop_rgb_sha256": "4542cdec599157cb4be1d4c775a3ba93cc3edbbcf0cddfeedecc4850b41b9319",
+        "paint": [
+          {
+            "id": "card",
+            "label": "Quantum Skybase",
+            "bounds": [
+              581,
+              69,
+              713,
+              174
+            ],
+            "role": "option",
+            "selected": true
+          },
+          {
+            "id": "card-label",
+            "label": "Quantum Skybase",
+            "bounds": [
+              594,
+              76,
+              698,
+              87
+            ],
+            "role": "glyph"
+          },
+          {
+            "id": "ok",
+            "label": "OK",
+            "bounds": [
+              512,
+              505,
+              612,
+              525
+            ],
+            "role": "button"
+          },
+          {
+            "id": "cancel",
+            "label": "Cancel",
+            "bounds": [
+              615,
+              505,
+              715,
+              525
+            ],
+            "role": "button"
+          }
+        ]
+      },
+      {
+        "id": "capital-after-queue-ok",
+        "action_index": 1759,
+        "source_receipt_sha256": "c1deefed947cce34e007aa337d701ee29d170b4147cc57c344db160a04c3e957",
+        "input_point": [
+          649,
+          523
+        ],
+        "actual_frame_sha256": "2b633ebb7d4435fa20a9e50afb6a2a4e5ab7ac1d0b14abec17c928c69f246738",
+        "measured_frame_sha256": "2b633ebb7d4435fa20a9e50afb6a2a4e5ab7ac1d0b14abec17c928c69f246738",
+        "activated_control": "close",
+        "control_crop_rgb_sha256": "1ab7cd303413a46d45a36542b0236ed0f5148bd3bc8bd45397eba8596f9ce7e4",
+        "paint": [
+          {
+            "id": "city-name",
+            "label": "CHILDREN OF EARTH",
+            "bounds": [
+              367,
+              590,
+              656,
+              614
+            ],
+            "role": "text"
+          },
+          {
+            "id": "close",
+            "label": "OK",
+            "bounds": [
+              586,
+              514,
+              715,
+              534
+            ],
+            "role": "button"
+          },
+          {
+            "id": "close-label",
+            "label": "OK",
+            "bounds": [
+              639,
+              519,
+              658,
+              529
+            ],
+            "role": "text"
+          },
+          {
+            "id": "project-caption-0",
+            "label": "QUANTUM",
+            "bounds": [
+              39,
+              643,
+              96,
+              654
+            ],
+            "role": "text"
+          },
+          {
+            "id": "project-caption-1",
+            "label": "SKYBASE",
+            "bounds": [
+              42,
+              657,
+              96,
+              666
+            ],
+            "role": "text"
+          },
+          {
+            "id": "capital-mineral-intake-and-use",
+            "label": "002 - 002",
+            "bounds": [
+              456,
+              355,
+              508,
+              364
+            ],
+            "role": "text"
+          },
+          {
+            "id": "capital-net-minerals",
+            "label": "= +000",
+            "bounds": [
+              716,
+              355,
+              756,
+              364
+            ],
+            "role": "text"
+          }
+        ]
+      }
+    ],
+    "original_post_queue_state_sha256": "3d1b2b7a3efe1abcb92945827636b486d4ac338c574545156ecc123051bcc478",
+    "capital_before_after": [
+      {
+        "base_slot": 35,
+        "owner": 1,
+        "tile": [
+          0,
+          38
+        ],
+        "project": -69,
+        "waiting": [],
+        "minerals": 0
+      },
+      {
+        "base_slot": 35,
+        "owner": 1,
+        "tile": [
+          0,
+          38
+        ],
+        "project": 75,
+        "waiting": [],
+        "minerals": 0
+      }
+    ]
+  },
+  "original_episode_phases": [
+    {
+      "episode_index": 4,
+      "stage": "campaign-my3511-recovered-second-observed-nessus-strike.measured-control",
+      "actual_input_index": 1827,
+      "actual_frame_sha256": "d54922cf7cd1c73b1d3f293bcc1185f83b2393cec4e3a13fb3a26df163635f0c",
+      "activated_control": "ok",
+      "named_frame_sha256": "dd3233a4c4193af47f72042686dce22accb5ea81e009b7ba6f2468d2b5f2cdf4",
+      "matched_rgb_regions": {
+        "line-0": "7e41c255540bf5ebe0b1468aaaceef772665dbd09cba386cd2eafbbd94f40b15",
+        "line-1": "b106be652b4e85ff0e392b84fb25f32294bef722ba7697b5409124dd2dbffd8c",
+        "line-2": "867132d46b20c2ec45360cd5780fe829b836b9674be80b631395d3a7d4dcd48f",
+        "ok": "3829b29dd7580f147a74bd272c7a7bd34658bbeba6a29f7c602764700e1d440b"
+      },
+      "paint": [
+        {
+          "bounds": [
+            430,
+            266,
+            590,
+            276
+          ],
+          "id": "line-0",
+          "label": "CHIEF PLANETOLOGIST"
+        },
+        {
+          "bounds": [
+            389,
+            293,
+            789,
+            308
+          ],
+          "id": "line-1",
+          "label": "MAJOR ASTEROID STRIKE ON NESSUS PRIMEL ALL NESSUS MINING"
+        },
+        {
+          "bounds": [
+            389,
+            313,
+            521,
+            328
+          ],
+          "id": "line-2",
+          "label": "STATIONS DESTROYED!"
+        },
+        {
+          "bounds": [
+            182,
+            422,
+            840,
+            442
+          ],
+          "id": "ok",
+          "label": "OK"
+        }
+      ]
+    }
+  ]
+}
