@@ -1668,6 +1668,35 @@ def classic_rover_support_locations(samples, geometry, metadata):
                        actor={'kind': 'unit', 'owner_slot': unit['owner'], 'native_slot': unit['slot']})
 
 
+def classic_governor_city_locations(document, metadata):
+    geometry = {row['checkpoint']: row for row in document['human_measured_geometry']}
+    for i, stage in enumerate(document['human_measured_geometry']):
+        if 'full_base_record_receipt_sha256' not in stage or 'native_capital' not in stage:
+            continue
+        city = stage['native_capital']
+        yield dict(metadata, checkpoint=stage['checkpoint'], kind='point', space=MAP_TILE,
+                   label=city['name'], point=city['native_tile'],
+                   viewport_sha256=stage['frame_sha256'], source_receipt_sha256=stage['full_base_record_receipt_sha256'],
+                   native_world_sha256=stage['native_world_sha256'],
+                   pointer=json_pointer(('human_measured_geometry', i, 'native_capital', 'native_tile')),
+                   native_governor_word=city['governor_word'], production_project=city['project'],
+                   production_minerals=city['minerals'], waiting_production_projects=city['waiting'],
+                   actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['slot']})
+    for i, sample in enumerate(document['post_toggle_capital_samples']):
+        checkpoint = sample['checkpoint']
+        frame = geometry[checkpoint]
+        if sample['native_world_sha256'] != frame['native_world_sha256']:
+            raise ValueError(f'Original Governor production differs from the measured world at {checkpoint}')
+        city = sample['capital']
+        yield dict(metadata, checkpoint=checkpoint, kind='point', space=MAP_TILE,
+                   label=city['name'], point=city['native_tile'],
+                   viewport_sha256=frame['frame_sha256'], source_receipt_sha256=sample['native_world_sha256'],
+                   pointer=json_pointer(('post_toggle_capital_samples', i, 'capital', 'native_tile')),
+                   production_project=city['project'], production_minerals=city['minerals'],
+                   waiting_production_projects=city['waiting'], raw_minerals_surplus=sample['observed_mineral_surplus_word'],
+                   actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['slot']})
+
+
 def campaign_native_locations(turn, path, checkpoint, metadata):
     groups = [(('all_factions', faction_index, series), kind, player[series])
               for faction_index, player in enumerate(turn['all_factions'])
@@ -1782,6 +1811,8 @@ def campaign_locations(directory, kinds=('rectangle',)):
         if 'point' in kinds and classic_colony and (support := data.get('rover_formers_support_notice_native_samples')):
             geometry = {row['checkpoint']: row for row in data['human_measured_geometry']}
             yield from classic_rover_support_locations(support, geometry, metadata)
+        if 'point' in kinds and classic_colony and 'governor_edit_guard' in data:
+            yield from classic_governor_city_locations(data, metadata)
         if 'point' in kinds and classic_colony and 'field_sensor_order' in data:
             geometry = {row['checkpoint']: row for row in data['human_measured_geometry']}
             yield from classic_sensor_order_locations(data, geometry, metadata)

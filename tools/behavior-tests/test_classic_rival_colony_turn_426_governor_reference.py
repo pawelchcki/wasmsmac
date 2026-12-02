@@ -107,3 +107,22 @@ class ClassicRivalColonyGovernorReplayTests(unittest.TestCase):
                               ('my2528-advance', [182, 459, 840, 479])]:
             self.assertTrue(any(row['space'] == VIEWPORT_SPACE and row['checkpoint'] == stage and
                                 row['bounds'] == bounds for row in records), (stage, bounds))
+
+    def test_native_city_links_for_toggle_advanced_dialog_and_follow_through(self):
+        rows = [r for r in campaign_locations(ROOT, ('point', 'rectangle')) if r['case'] == self.case]
+        indexed = {r['checkpoint']: r for r in rows if 'native_governor_word' in r}
+        self.assertEqual(len(indexed), 11)
+        phases = [indexed[key] for key in ('governor-city-before', 'governor-city-after-toggle',
+                                          'governor-advanced-settings', 'governor-settings-canceled')]
+        self.assertEqual([(r['point'], r['native_governor_word'], r['production_project']) for r in phases],
+                         [([67, 57], 0x00dfbe01, 68)] + [([67, 57], 0x80dfbe01, -4)] * 3)
+        self.assertNotEqual(phases[0]['source_receipt_sha256'], phases[1]['source_receipt_sha256'])
+        after = [r for r in rows if r['pointer'].startswith('/post_toggle_capital_samples/')]
+        self.assertEqual(len(after), 9)
+        for r in after:
+            self.assertEqual((r['point'], r['production_project'], r['production_minerals'],
+                              r['waiting_production_projects']), ([67, 57], -4, 0, []))
+        click, = (r for r in rows if r['kind'] == 'point' and r['space'] == VIEWPORT_SPACE
+                  and r['checkpoint'] == 'governor-city-before')
+        control, = (r for r in rows if r['kind'] == 'rectangle' and r['pointer'] == click['control_pointer'])
+        self.assertEqual((click['point'], control['bounds']), ([511, 82], [430, 73, 594, 91]))
