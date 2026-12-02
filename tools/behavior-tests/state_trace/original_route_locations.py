@@ -38,6 +38,7 @@ RECOVERED_NETWORK_OVERLOAD_SOURCE = RECOVERED_VACCINE_SOURCE.with_name('citizen-
 RECOVERED_NETWORK_NODE_SOURCE = RECOVERED_NETWORK_OVERLOAD_SOURCE.with_name('citizen-gaian-my3421.json')
 RECOVERED_HAIL_SOURCE = RECOVERED_NETWORK_NODE_SOURCE.with_name('citizen-gaian-my3431.json')
 RECOVERED_MMI_SOURCE = RECOVERED_HAIL_SOURCE.with_name('citizen-gaian-my3441.json')
+RECOVERED_BOOM_EXPIRY_SOURCE = RECOVERED_MMI_SOURCE.with_name('citizen-gaian-my3451.json')
 SOLAR_FLARE_SOURCE = Path('state_trace/solar-flare-campaign-observations/citizen-gaian-my2666.json')
 ASTEROID_SOURCE = Path('state_trace/asteroid-campaign-observations/citizen-gaian-my2682.json')
 COMMAND_NEXUS_SOURCE = Path('state_trace/command-nexus-campaign-observations/citizen-gaian-command-nexus.json')
@@ -1993,6 +1994,45 @@ def same_year_network_node_locations(document, geometry, metadata, kinds, viewpo
                    point=capital['tile'], actor={'kind': 'base', 'owner_slot': capital['owner'], 'native_slot': capital['slot']})
 
 
+def interlude_and_fungus_locations(audit, metadata, kinds, viewport):
+    indexed = {event['source_id']: (index, event) for index, event in enumerate(audit['episodes'])}
+    book = 'campaign-my3447-recovered-book-of-planet-interlude-'
+    index, story = indexed[f'{book}story.measurement-and-input']
+    transport_index, transport = indexed[f'{book}physical-click-transport']
+    story_witness, actual = story['measurement'], transport['measurement']
+    frame, wait_frame = story_witness['body_and_wait_frames']
+    point = actual['original_game_action']
+    x, y = point
+    x0, y0, x1, y1 = story_witness['verified_story_body_bounds']
+    if (frame['sha256'] != wait_frame['sha256'] or actual['transport_exit_code'] != 0
+            or point != story_witness['next_genuine_physical_gameplay_click']
+            or not (x0 <= x < x1 and y0 <= y < y1)):
+        raise ValueError('Original interlude body and physical story transport differ')
+    context = dict(metadata, checkpoint=story['source_id'], viewport_sha256=frame['sha256'],
+                   native_year=story['year'], source_receipt_sha256=story['source']['sha256'])
+    if 'rectangle' in kinds:
+        for j, element in enumerate(story['paint']):
+            yield rectangle(context, ('audit', 'episodes', index, 'paint', j, 'bounds'),
+                            element['label'], element['bounds'], viewport_size=viewport)
+    if 'point' in kinds:
+        yield dict(context, pointer=pointer(('audit', 'episodes', transport_index, 'measurement', 'original_game_action')),
+                   kind='point', space=VIEWPORT_SPACE, label='Original story dismissal', point=point,
+                   viewport_size=viewport, transport_receipt_sha256=transport['source']['sha256'])
+        stage, fungus = indexed['campaign-my3447-recovered-oak-fungus-destroys-farm.measured-control']
+        evidence = fungus['measurement']
+        city = evidence['native_city']
+        tile_rows = evidence['native_tile_rows']
+        old, new = tile_rows[0][9], tile_rows[-1][9]
+        native = dict(metadata, checkpoint=fungus['source_id'], native_turn=evidence['native_turn'],
+                      source_receipt_sha256=fungus['source']['sha256'], kind='point', space=MAP_TILE)
+        location = ('audit', 'episodes', stage, 'measurement')
+        yield dict(native, pointer=pointer((*location, 'native_city', 'tile')), label=city['name'],
+                   point=city['tile'], actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['slot']})
+        yield dict(native, pointer=pointer((*location, 'observed_terrain_tile')), label='Observed farm-to-fungus tile',
+                   point=evidence['observed_terrain_tile'], changed_item_mask=old ^ new,
+                   removed_item_mask=old & ~new, added_item_mask=new & ~old)
+
+
 def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source=RECOVERED_SAVE_SOURCE):
     geometry_source = source.with_name(f'{source.stem}-geometry.json')
     path = directory / source
@@ -2020,6 +2060,15 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
         provenance = dict(common, source=geometry_source.as_posix(), case=f'{source.stem}-same-year-satellite')
         yield from same_year_view_locations(satellite, 'same_year_satellite', audit['same_year_satellite_actions'],
                                             provenance, kinds, viewport)
+    if workshop := geometry.get('same_year_drop_pods_copter'):
+        receipt = next(episode for episode in audit['episodes'] if episode['source']['sha256'] == workshop['receipt_sha256'])
+        if workshop['terminal_original_world_sha256'] != receipt['measurement']['terminal_original_world_sha256']:
+            raise ValueError('Measured Drop Pods and Copter route differs from the original return receipt')
+        provenance = dict(common, source=geometry_source.as_posix(), case=f'{source.stem}-same-year-workshop')
+        yield from same_year_view_locations(workshop, 'same_year_drop_pods_copter', audit['same_year_workshop_actions'],
+                                            provenance, kinds, viewport)
+    if source == RECOVERED_BOOM_EXPIRY_SOURCE:
+        yield from interlude_and_fungus_locations(audit, common, kinds, viewport)
     for i, stage in enumerate(document['route']):
         for entry in stage_locations(source, document, ('route', i), stage, kinds):
             yield dict(entry, observation_mode=document['mode'], original_epoch=stage['epoch'],
