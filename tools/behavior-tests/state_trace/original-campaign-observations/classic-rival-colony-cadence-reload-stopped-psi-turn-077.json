@@ -1,0 +1,3746 @@
+{
+  "schema_version": 1,
+  "observation_mode": "one-consecutive-original-campaign",
+  "provenance": {
+    "executable_sha256": "0a61eb3642df750c0d5e516c3e3efeb4ad5ae7e1ce3163617759449327952a01",
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "engine_version": "wine-11.20",
+    "viewport": [
+      1024,
+      768
+    ],
+    "map_dimensions": [
+      80,
+      80
+    ],
+    "restart_source": {
+      "source_save_sha256": "4840263183d21c1b435f5757eb59a7358d38da870ea2db771896e637f4fe3e8f",
+      "parent_trace_sha256": "30e9e824d5b572d20d32d7f9ab317450e4e25e19d9c9725d8d697f8a63ce43e9",
+      "source_world_sha256": "b2cea46ed8a0dff04ff993b250bb5a9d5083a9e9db1c740ee2904be8f3361d94",
+      "save_byte_count": 291204,
+      "embedded_path_offset_bytes": 457,
+      "embedded_dest_absent_before_shadow": true,
+      "embedded_parent_resolves_to_new_private_game": true,
+      "owner_private_directory": true,
+      "different_source_destination_inode": true
+    },
+    "adapter_sha256": "ea9f437ef5f1e621dc33a5a641cbd0578f6b797769ff51a0aef2a65c9d2fc50c",
+    "projector_sha256": "267885838423a394b2130fb879296ab5bdebc076e59ad55db480ff70f17ada18",
+    "scope_sha256": "948f44db7c7b38cd8437fd8ed77e4108ae2eff3204642836a327a746a739e899",
+    "termination_receipt_sha256": "cb0e730a6fce61eb3a32e32f68260c70a4e565b77a4a59c2998b9a38be204be8",
+    "sidecar_source_sha256": {
+      "guide2178.py": "233882ef5e3ac1da4e582d4c49bba7d0c7ed176c368bc3e264cd18c2db8afb54",
+      "interlude2178.py": "0c71004c418f62c1bdf15dbe70bf05abf8d0c6c481d3c3392178e2e4cc9b33d9",
+      "story2178.py": "968a72dbcea934a3f2f73b2b60abe46aabd6450b007356c4d8c7c5cede0ab444",
+      "after-story2178.py": "4908343daaef1470822283625168c07d4919d428f03b4f87b7074c117146632d"
+    }
+  },
+  "outcome": "stopped-at-same-year-turn-warning",
+  "settled_turns": [
+    {
+      "year": 2178,
+      "completed_ordinary_turns": 77,
+      "checkpoint": "my2178-advance",
+      "native_world_sha256": "636a1840d0aa707b7a099bc141813274858e1f4fd895c5e8c96e371e02c6c544",
+      "all_factions": [
+        {
+          "slot": 1,
+          "cities": [
+            {
+              "owner": 1,
+              "population": 3,
+              "name": "Gaia's Landing",
+              "tile_offset_bytes": 101772,
+              "project": 0,
+              "project_design": "Colony Pod",
+              "waiting": [],
+              "minerals": 6,
+              "runtime_id": 0,
+              "tile": [
+                67,
+                57
+              ]
+            }
+          ],
+          "units": [
+            {
+              "owner": 1,
+              "prototype": 2,
+              "home": -1,
+              "tile_offset_bytes": 101772,
+              "order": 0,
+              "spent": 0,
+              "damage": 0,
+              "runtime_id": 0,
+              "tile": [
+                67,
+                57
+              ],
+              "prototype_name": "Scout Patrol"
+            },
+            {
+              "owner": 1,
+              "prototype": 1,
+              "home": 0,
+              "tile_offset_bytes": 101772,
+              "order": 0,
+              "spent": 0,
+              "damage": 0,
+              "runtime_id": 4,
+              "tile": [
+                67,
+                57
+              ],
+              "prototype_name": "Formers"
+            },
+            {
+              "owner": 1,
+              "prototype": 0,
+              "home": 0,
+              "tile_offset_bytes": 101772,
+              "order": 0,
+              "spent": 0,
+              "damage": 0,
+              "runtime_id": 12,
+              "tile": [
+                67,
+                57
+              ],
+              "prototype_name": "Colony Pod"
+            },
+            {
+              "owner": 1,
+              "prototype": 2,
+              "home": 0,
+              "tile_offset_bytes": 101772,
+              "order": 0,
+              "spent": 0,
+              "damage": 0,
+              "runtime_id": 16,
+              "tile": [
+                67,
+                57
+              ],
+              "prototype_name": "Scout Patrol"
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "cities": [
+            {
+              "owner": 2,
+              "population": 3,
+              "name": "The Hive",
+              "tile_offset_bytes": 72116,
+              "project": -3,
+              "project_design": null,
+              "waiting": [],
+              "minerals": 1,
+              "runtime_id": 1,
+              "tile": [
+                78,
+                40
+              ]
+            },
+            {
+              "owner": 2,
+              "population": 2,
+              "name": "Fecundity Tower",
+              "tile_offset_bytes": 54340,
+              "project": 0,
+              "project_design": "Colony Pod",
+              "waiting": [],
+              "minerals": 18,
+              "runtime_id": 14,
+              "tile": [
+                70,
+                30
+              ]
+            }
+          ],
+          "units": [
+            {
+              "owner": 2,
+              "prototype": 1,
+              "home": 6,
+              "tile_offset_bytes": 73876,
+              "order": 6,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 5,
+              "tile": [
+                79,
+                41
+              ],
+              "prototype_name": "Formers"
+            },
+            {
+              "owner": 2,
+              "prototype": 128,
+              "home": 1,
+              "tile_offset_bytes": 71940,
+              "order": 0,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 10,
+              "tile": [
+                70,
+                40
+              ],
+              "prototype_name": "Synthmetal Sentinels"
+            },
+            {
+              "owner": 2,
+              "prototype": 129,
+              "home": 1,
+              "tile_offset_bytes": 72116,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 17,
+              "tile": [
+                78,
+                40
+              ],
+              "prototype_name": "Laser Infantry"
+            },
+            {
+              "owner": 2,
+              "prototype": 130,
+              "home": 1,
+              "tile_offset_bytes": 50732,
+              "order": 0,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 18,
+              "tile": [
+                66,
+                28
+              ],
+              "prototype_name": "Plasma Garrison"
+            },
+            {
+              "owner": 2,
+              "prototype": 130,
+              "home": 1,
+              "tile_offset_bytes": 71984,
+              "order": 0,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 23,
+              "tile": [
+                72,
+                40
+              ],
+              "prototype_name": "Plasma Garrison"
+            },
+            {
+              "owner": 2,
+              "prototype": 130,
+              "home": 14,
+              "tile_offset_bytes": 54340,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 40,
+              "tile": [
+                70,
+                30
+              ],
+              "prototype_name": "Plasma Garrison"
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "cities": [
+            {
+              "owner": 3,
+              "population": 3,
+              "name": "University Base",
+              "tile_offset_bytes": 55748,
+              "project": -4,
+              "project_design": null,
+              "waiting": [],
+              "minerals": 0,
+              "runtime_id": 2,
+              "tile": [
+                55,
+                31
+              ]
+            },
+            {
+              "owner": 3,
+              "population": 2,
+              "name": "Baikonur",
+              "tile_offset_bytes": 39820,
+              "project": -3,
+              "project_design": null,
+              "waiting": [],
+              "minerals": 19,
+              "runtime_id": 8,
+              "tile": [
+                50,
+                22
+              ]
+            }
+          ],
+          "units": [
+            {
+              "owner": 3,
+              "prototype": 192,
+              "home": 2,
+              "tile_offset_bytes": 68244,
+              "order": 0,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 7,
+              "tile": [
+                62,
+                38
+              ],
+              "prototype_name": "Synthmetal Garrison"
+            },
+            {
+              "owner": 3,
+              "prototype": 192,
+              "home": 2,
+              "tile_offset_bytes": 55792,
+              "order": 24,
+              "spent": 3,
+              "damage": 5,
+              "runtime_id": 14,
+              "tile": [
+                57,
+                31
+              ],
+              "prototype_name": "Synthmetal Garrison"
+            },
+            {
+              "owner": 3,
+              "prototype": 192,
+              "home": 8,
+              "tile_offset_bytes": 39820,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 20,
+              "tile": [
+                50,
+                22
+              ],
+              "prototype_name": "Synthmetal Garrison"
+            },
+            {
+              "owner": 3,
+              "prototype": 193,
+              "home": 2,
+              "tile_offset_bytes": 55748,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 27,
+              "tile": [
+                55,
+                31
+              ],
+              "prototype_name": "Laser Squad"
+            },
+            {
+              "owner": 3,
+              "prototype": 192,
+              "home": 8,
+              "tile_offset_bytes": 39820,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 35,
+              "tile": [
+                50,
+                22
+              ],
+              "prototype_name": "Synthmetal Garrison"
+            },
+            {
+              "owner": 3,
+              "prototype": 1,
+              "home": 2,
+              "tile_offset_bytes": 55704,
+              "order": 7,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 41,
+              "tile": [
+                53,
+                31
+              ],
+              "prototype_name": "Formers"
+            },
+            {
+              "owner": 3,
+              "prototype": 1,
+              "home": 2,
+              "tile_offset_bytes": 52184,
+              "order": 0,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 43,
+              "tile": [
+                53,
+                29
+              ],
+              "prototype_name": "Formers"
+            },
+            {
+              "owner": 3,
+              "prototype": 0,
+              "home": 2,
+              "tile_offset_bytes": 57552,
+              "order": 24,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 51,
+              "tile": [
+                56,
+                32
+              ],
+              "prototype_name": "Colony Pod"
+            }
+          ]
+        },
+        {
+          "slot": 4,
+          "cities": [
+            {
+              "owner": 4,
+              "population": 3,
+              "name": "Morgan Industries",
+              "tile_offset_bytes": 76560,
+              "project": -2,
+              "project_design": null,
+              "waiting": [],
+              "minerals": 41,
+              "runtime_id": 3,
+              "tile": [
+                41,
+                43
+              ]
+            },
+            {
+              "owner": 4,
+              "population": 1,
+              "name": "Morgan Collections",
+              "tile_offset_bytes": 80256,
+              "project": 1,
+              "project_design": "Formers",
+              "waiting": [],
+              "minerals": 0,
+              "runtime_id": 9,
+              "tile": [
+                49,
+                45
+              ]
+            },
+            {
+              "owner": 4,
+              "population": 1,
+              "name": "Morgan Studios",
+              "tile_offset_bytes": 67892,
+              "project": -3,
+              "project_design": null,
+              "waiting": [],
+              "minerals": 11,
+              "runtime_id": 12,
+              "tile": [
+                46,
+                38
+              ]
+            }
+          ],
+          "units": [
+            {
+              "owner": 4,
+              "prototype": 2,
+              "home": -1,
+              "tile_offset_bytes": 76560,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 1,
+              "tile": [
+                41,
+                43
+              ],
+              "prototype_name": "Scout Patrol"
+            },
+            {
+              "owner": 4,
+              "prototype": 11,
+              "home": -1,
+              "tile_offset_bytes": 75328,
+              "order": 24,
+              "spent": 6,
+              "damage": 4,
+              "runtime_id": 8,
+              "tile": [
+                64,
+                42
+              ],
+              "prototype_name": "Unity Rover"
+            },
+            {
+              "owner": 4,
+              "prototype": 258,
+              "home": 3,
+              "tile_offset_bytes": 76560,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 11,
+              "tile": [
+                41,
+                43
+              ],
+              "prototype_name": "Plasma Garrison"
+            },
+            {
+              "owner": 4,
+              "prototype": 1,
+              "home": 9,
+              "tile_offset_bytes": 78452,
+              "order": 7,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 30,
+              "tile": [
+                46,
+                44
+              ],
+              "prototype_name": "Formers"
+            },
+            {
+              "owner": 4,
+              "prototype": 258,
+              "home": 12,
+              "tile_offset_bytes": 67892,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 31,
+              "tile": [
+                46,
+                38
+              ],
+              "prototype_name": "Plasma Garrison"
+            },
+            {
+              "owner": 4,
+              "prototype": 0,
+              "home": 3,
+              "tile_offset_bytes": 73392,
+              "order": 0,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 34,
+              "tile": [
+                57,
+                41
+              ],
+              "prototype_name": "Colony Pod"
+            },
+            {
+              "owner": 4,
+              "prototype": 258,
+              "home": 9,
+              "tile_offset_bytes": 80256,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 47,
+              "tile": [
+                49,
+                45
+              ],
+              "prototype_name": "Plasma Garrison"
+            }
+          ]
+        },
+        {
+          "slot": 5,
+          "cities": [
+            {
+              "owner": 5,
+              "population": 3,
+              "name": "Sparta Command",
+              "tile_offset_bytes": 109472,
+              "project": -6,
+              "project_design": null,
+              "waiting": [],
+              "minerals": 6,
+              "runtime_id": 4,
+              "tile": [
+                16,
+                62
+              ]
+            }
+          ],
+          "units": [
+            {
+              "owner": 5,
+              "prototype": 320,
+              "home": -1,
+              "tile_offset_bytes": 105380,
+              "order": 0,
+              "spent": 6,
+              "damage": 0,
+              "runtime_id": 2,
+              "tile": [
+                71,
+                59
+              ],
+              "prototype_name": "Scout Rover"
+            },
+            {
+              "owner": 5,
+              "prototype": 320,
+              "home": 4,
+              "tile_offset_bytes": 109472,
+              "order": 2,
+              "spent": 6,
+              "damage": 0,
+              "runtime_id": 13,
+              "tile": [
+                16,
+                62
+              ],
+              "prototype_name": "Scout Rover"
+            },
+            {
+              "owner": 5,
+              "prototype": 0,
+              "home": 4,
+              "tile_offset_bytes": 109340,
+              "order": 0,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 19,
+              "tile": [
+                10,
+                62
+              ],
+              "prototype_name": "Colony Pod"
+            },
+            {
+              "owner": 5,
+              "prototype": 322,
+              "home": 4,
+              "tile_offset_bytes": 109340,
+              "order": 0,
+              "spent": 3,
+              "damage": 2,
+              "runtime_id": 28,
+              "tile": [
+                10,
+                62
+              ],
+              "prototype_name": "Laser Squad"
+            },
+            {
+              "owner": 5,
+              "prototype": 324,
+              "home": 4,
+              "tile_offset_bytes": 109472,
+              "order": 2,
+              "spent": 3,
+              "damage": 1,
+              "runtime_id": 44,
+              "tile": [
+                16,
+                62
+              ],
+              "prototype_name": "Plasma Sentinels"
+            }
+          ]
+        },
+        {
+          "slot": 6,
+          "cities": [
+            {
+              "owner": 6,
+              "population": 3,
+              "name": "New Jerusalem",
+              "tile_offset_bytes": 89628,
+              "project": 390,
+              "project_design": "Laser Infantry",
+              "waiting": [],
+              "minerals": 36,
+              "runtime_id": 5,
+              "tile": [
+                74,
+                50
+              ]
+            },
+            {
+              "owner": 6,
+              "population": 2,
+              "name": "From On High",
+              "tile_offset_bytes": 89936,
+              "project": 385,
+              "project_design": "Recon Rover",
+              "waiting": [],
+              "minerals": 2,
+              "runtime_id": 7,
+              "tile": [
+                9,
+                51
+              ]
+            },
+            {
+              "owner": 6,
+              "population": 2,
+              "name": "Righteous Sentence",
+              "tile_offset_bytes": 95040,
+              "project": 1,
+              "project_design": "Formers",
+              "waiting": [],
+              "minerals": 7,
+              "runtime_id": 11,
+              "tile": [
+                0,
+                54
+              ]
+            },
+            {
+              "owner": 6,
+              "population": 2,
+              "name": "The Hand of God",
+              "tile_offset_bytes": 107316,
+              "project": -27,
+              "project_design": null,
+              "waiting": [],
+              "minerals": 8,
+              "runtime_id": 13,
+              "tile": [
+                78,
+                60
+              ]
+            }
+          ],
+          "units": [
+            {
+              "owner": 6,
+              "prototype": 2,
+              "home": -1,
+              "tile_offset_bytes": 89936,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 3,
+              "tile": [
+                9,
+                51
+              ],
+              "prototype_name": "Scout Patrol"
+            },
+            {
+              "owner": 6,
+              "prototype": 384,
+              "home": 5,
+              "tile_offset_bytes": 89628,
+              "order": 2,
+              "spent": 6,
+              "damage": 0,
+              "runtime_id": 9,
+              "tile": [
+                74,
+                50
+              ],
+              "prototype_name": "Scout Rover"
+            },
+            {
+              "owner": 6,
+              "prototype": 384,
+              "home": 7,
+              "tile_offset_bytes": 54648,
+              "order": 24,
+              "spent": 6,
+              "damage": 0,
+              "runtime_id": 21,
+              "tile": [
+                5,
+                31
+              ],
+              "prototype_name": "Scout Rover"
+            },
+            {
+              "owner": 6,
+              "prototype": 1,
+              "home": 4,
+              "tile_offset_bytes": 93236,
+              "order": 4,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 24,
+              "tile": [
+                78,
+                52
+              ],
+              "prototype_name": "Formers"
+            },
+            {
+              "owner": 6,
+              "prototype": 2,
+              "home": 11,
+              "tile_offset_bytes": 100496,
+              "order": 24,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 25,
+              "tile": [
+                9,
+                57
+              ],
+              "prototype_name": "Scout Patrol"
+            },
+            {
+              "owner": 6,
+              "prototype": 385,
+              "home": 5,
+              "tile_offset_bytes": 89936,
+              "order": 2,
+              "spent": 6,
+              "damage": 0,
+              "runtime_id": 26,
+              "tile": [
+                9,
+                51
+              ],
+              "prototype_name": "Recon Rover"
+            },
+            {
+              "owner": 6,
+              "prototype": 385,
+              "home": 7,
+              "tile_offset_bytes": 89936,
+              "order": 2,
+              "spent": 6,
+              "damage": 0,
+              "runtime_id": 32,
+              "tile": [
+                9,
+                51
+              ],
+              "prototype_name": "Recon Rover"
+            },
+            {
+              "owner": 6,
+              "prototype": 2,
+              "home": 11,
+              "tile_offset_bytes": 95040,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 33,
+              "tile": [
+                0,
+                54
+              ],
+              "prototype_name": "Scout Patrol"
+            },
+            {
+              "owner": 6,
+              "prototype": 2,
+              "home": 13,
+              "tile_offset_bytes": 107316,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 36,
+              "tile": [
+                78,
+                60
+              ],
+              "prototype_name": "Scout Patrol"
+            },
+            {
+              "owner": 6,
+              "prototype": 2,
+              "home": 11,
+              "tile_offset_bytes": 98692,
+              "order": 24,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 38,
+              "tile": [
+                6,
+                56
+              ],
+              "prototype_name": "Scout Patrol"
+            },
+            {
+              "owner": 6,
+              "prototype": 2,
+              "home": 13,
+              "tile_offset_bytes": 114356,
+              "order": 0,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 45,
+              "tile": [
+                78,
+                64
+              ],
+              "prototype_name": "Scout Patrol"
+            },
+            {
+              "owner": 6,
+              "prototype": 0,
+              "home": 7,
+              "tile_offset_bytes": 96976,
+              "order": 24,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 48,
+              "tile": [
+                9,
+                55
+              ],
+              "prototype_name": "Colony Pod"
+            },
+            {
+              "owner": 6,
+              "prototype": 386,
+              "home": 11,
+              "tile_offset_bytes": 95040,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 49,
+              "tile": [
+                0,
+                54
+              ],
+              "prototype_name": "Synthmetal Sentinels"
+            }
+          ]
+        },
+        {
+          "slot": 7,
+          "cities": [
+            {
+              "owner": 7,
+              "population": 2,
+              "name": "U.N. Headquarters",
+              "tile_offset_bytes": 81268,
+              "project": 452,
+              "project_design": "Recon Rover",
+              "waiting": [],
+              "minerals": 10,
+              "runtime_id": 6,
+              "tile": [
+                14,
+                46
+              ]
+            },
+            {
+              "owner": 7,
+              "population": 2,
+              "name": "U.N. Planetary Trust",
+              "tile_offset_bytes": 70664,
+              "project": 450,
+              "project_design": "Laser Squad",
+              "waiting": [],
+              "minerals": 33,
+              "runtime_id": 10,
+              "tile": [
+                12,
+                40
+              ]
+            }
+          ],
+          "units": [
+            {
+              "owner": 7,
+              "prototype": 448,
+              "home": 6,
+              "tile_offset_bytes": 81268,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 6,
+              "tile": [
+                14,
+                46
+              ],
+              "prototype_name": "Synthmetal Garrison"
+            },
+            {
+              "owner": 7,
+              "prototype": 448,
+              "home": 6,
+              "tile_offset_bytes": 81268,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 15,
+              "tile": [
+                14,
+                46
+              ],
+              "prototype_name": "Synthmetal Garrison"
+            },
+            {
+              "owner": 7,
+              "prototype": 448,
+              "home": 10,
+              "tile_offset_bytes": 70664,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 22,
+              "tile": [
+                12,
+                40
+              ],
+              "prototype_name": "Synthmetal Garrison"
+            },
+            {
+              "owner": 7,
+              "prototype": 448,
+              "home": 10,
+              "tile_offset_bytes": 70664,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 29,
+              "tile": [
+                12,
+                40
+              ],
+              "prototype_name": "Synthmetal Garrison"
+            },
+            {
+              "owner": 7,
+              "prototype": 452,
+              "home": 10,
+              "tile_offset_bytes": 61732,
+              "order": 0,
+              "spent": 12,
+              "damage": 0,
+              "runtime_id": 42,
+              "tile": [
+                7,
+                35
+              ],
+              "prototype_name": "Recon Rover"
+            },
+            {
+              "owner": 7,
+              "prototype": 0,
+              "home": 6,
+              "tile_offset_bytes": 67188,
+              "order": 0,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 46,
+              "tile": [
+                14,
+                38
+              ],
+              "prototype_name": "Colony Pod"
+            }
+          ]
+        }
+      ],
+      "neutral_units": [
+        {
+          "owner": 0,
+          "prototype": 8,
+          "home": -1,
+          "tile_offset_bytes": 49720,
+          "order": 0,
+          "spent": 0,
+          "damage": 0,
+          "runtime_id": 37,
+          "tile": [
+            20,
+            28
+          ],
+          "prototype_name": "Mind Worms"
+        },
+        {
+          "owner": 0,
+          "prototype": 8,
+          "home": -1,
+          "tile_offset_bytes": 103532,
+          "order": 88,
+          "spent": 3,
+          "damage": 0,
+          "runtime_id": 39,
+          "tile": [
+            66,
+            58
+          ],
+          "prototype_name": "Mind Worms"
+        },
+        {
+          "owner": 0,
+          "prototype": 8,
+          "home": -1,
+          "tile_offset_bytes": 103796,
+          "order": 0,
+          "spent": 3,
+          "damage": 0,
+          "runtime_id": 50,
+          "tile": [
+            78,
+            58
+          ],
+          "prototype_name": "Mind Worms"
+        }
+      ],
+      "tile_sample_sha256": "f7ad1add926fddbf5a17d8778d3b425e72fc817ce53585aaf73d0148e4eadd32",
+      "settled_hud": [
+        {
+          "label": "MISSION YEAR 2178",
+          "bounds": [
+            789,
+            729,
+            889,
+            738
+          ]
+        },
+        {
+          "label": {
+            "label": "TURN COMPLETE",
+            "bounds": [
+              839,
+              579,
+              957,
+              589
+            ]
+          },
+          "bounds": [
+            783,
+            572,
+            1016,
+            595
+          ]
+        }
+      ]
+    }
+  ],
+  "human_measured_geometry": [
+    {
+      "checkpoint": "my2178-advance",
+      "year": 2178,
+      "frame_sha256": "f89b155442349a3dc7a925b1aa74d5a9f8234a5e8d6ca46877bf7c515936fcb3",
+      "observed_elements": {
+        "size": [
+          1024,
+          768
+        ],
+        "space": "viewport-pixels-top-left",
+        "view": "map",
+        "year": 2178,
+        "campaign_year": {
+          "label": "MISSION YEAR 2178",
+          "bounds": [
+            789,
+            729,
+            889,
+            738
+          ]
+        },
+        "turn_complete": {
+          "label": {
+            "label": "TURN COMPLETE",
+            "bounds": [
+              839,
+              579,
+              957,
+              589
+            ]
+          },
+          "bounds": [
+            783,
+            572,
+            1016,
+            595
+          ]
+        },
+        "unit_hud": {}
+      }
+    },
+    {
+      "checkpoint": "original-psi-guide",
+      "year": 2178,
+      "frame_sha256": "f5b1b6d32e03fcb3178e9b4564b6d52ceee576e525e748d6372b8289a89ab90b",
+      "observed_elements": {
+        "size": [
+          1024,
+          768
+        ],
+        "space": "viewport-pixels-top-left",
+        "view": "psi-combat-guide",
+        "year": 2178,
+        "campaign_year": {
+          "label": "MISSION YEAR 2178",
+          "bounds": [
+            789,
+            729,
+            889,
+            738
+          ]
+        },
+        "message_glyph_bounds": [
+          [
+            25,
+            656,
+            658,
+            671
+          ],
+          [
+            25,
+            676,
+            678,
+            691
+          ],
+          [
+            25,
+            696,
+            623,
+            711
+          ]
+        ],
+        "continue": {
+          "bounds": [
+            24,
+            725,
+            684,
+            745
+          ],
+          "glyph": {
+            "label": "CONTINUE",
+            "bounds": [
+              325,
+              729,
+              383,
+              741
+            ]
+          }
+        }
+      }
+    },
+    {
+      "checkpoint": "original-psi-combat-hud",
+      "year": 2178,
+      "frame_sha256": "4a067c5299c1e41481486360bba6aadb066cb286c26daa19d67735c9bdc962bc",
+      "observed_elements": {
+        "size": [
+          1024,
+          768
+        ],
+        "space": "viewport-pixels-top-left",
+        "view": "original-psi-combat-hud",
+        "year": 2178,
+        "actor_glyphs": [
+          {
+            "label": "MIND WORMS",
+            "bounds": [
+              288,
+              659,
+              371,
+              671
+            ]
+          },
+          {
+            "label": "FORMERS",
+            "bounds": [
+              550,
+              659,
+              605,
+              671
+            ]
+          },
+          {
+            "label": "ALIENS",
+            "bounds": [
+              46,
+              698,
+              81,
+              709
+            ]
+          }
+        ],
+        "human_actor_faction_paint": [
+          142,
+          698,
+          223,
+          729
+        ]
+      }
+    },
+    {
+      "checkpoint": "original-book-of-planet-cover",
+      "year": 2178,
+      "frame_sha256": "fb0770ea129dde63e9abd91d45e10ffc850e8af380369c72d07d578b0458eb12",
+      "observed_elements": {
+        "size": [
+          1024,
+          768
+        ],
+        "space": "viewport-pixels-top-left",
+        "view": "book-of-planet-interlude-title",
+        "year": 2178,
+        "labels": [
+          {
+            "label": "INTERLUDE",
+            "bounds": [
+              471,
+              293,
+              549,
+              305
+            ]
+          },
+          {
+            "label": "THE BOOK OF PLANET",
+            "bounds": [
+              446,
+              373,
+              578,
+              385
+            ]
+          },
+          {
+            "label": "M.Y. 2178",
+            "bounds": [
+              477,
+              413,
+              544,
+              425
+            ]
+          }
+        ],
+        "ok": {
+          "bounds": [
+            211,
+            482,
+            811,
+            502
+          ],
+          "glyph": {
+            "label": "OK",
+            "bounds": [
+              501,
+              486,
+              520,
+              498
+            ]
+          }
+        }
+      }
+    },
+    {
+      "checkpoint": "original-book-of-planet-story",
+      "year": 2178,
+      "frame_sha256": "e69a190a39f2839c82bace1cff306c87fbe4ffd7babc9b232a4d6d31fc2f1d17",
+      "observed_elements": {
+        "size": [
+          1024,
+          768
+        ],
+        "space": "viewport-pixels-top-left",
+        "view": "book-of-planet-interlude-body",
+        "year": 2178,
+        "intro_glyph_bounds": [
+          35,
+          254,
+          151,
+          269
+        ],
+        "story_text_paint": [
+          25,
+          254,
+          640,
+          506
+        ]
+      }
+    },
+    {
+      "checkpoint": "original-returned-my2178-map",
+      "year": 2178,
+      "frame_sha256": "173624e3675d05d423ce9291dd93b1a0a6626b61509263330b2bfd7e12dac390",
+      "observed_elements": {
+        "size": [
+          1024,
+          768
+        ],
+        "space": "viewport-pixels-top-left",
+        "view": "map",
+        "year": 2178,
+        "campaign_year": {
+          "label": "MISSION YEAR 2178",
+          "bounds": [
+            789,
+            729,
+            889,
+            738
+          ]
+        },
+        "turn_complete": {
+          "label": {
+            "label": "TURN COMPLETE",
+            "bounds": [
+              839,
+              579,
+              957,
+              589
+            ]
+          },
+          "bounds": [
+            783,
+            572,
+            1016,
+            595
+          ]
+        },
+        "unit_hud": {
+          "selected_unit": {
+            "label": "SCOUTPATROL",
+            "bounds": [
+              37,
+              642,
+              106,
+              651
+            ]
+          },
+          "movement": {
+            "label": "MOVES:1",
+            "bounds": [
+              15,
+              693,
+              61,
+              707
+            ]
+          },
+          "orders": {
+            "label": "NOORDERS",
+            "bounds": [
+              15,
+              712,
+              70,
+              721
+            ]
+          }
+        }
+      }
+    },
+    {
+      "checkpoint": "my2178-turn-complete",
+      "year": 2178,
+      "frame_sha256": "bbd22ffe40c43c4226c50b0fe3c42183f4cafbd467103d9f978445aa9d77d0e8",
+      "observed_elements": {
+        "size": [
+          1024,
+          768
+        ],
+        "space": "viewport-pixels-top-left",
+        "view": "turn-warning",
+        "title": {
+          "label": "OPERATIONS DIRECTOR",
+          "bounds": [
+            428,
+            266,
+            592,
+            276
+          ]
+        },
+        "choices": [
+          {
+            "label": "CANCEL.",
+            "selected": true,
+            "bounds": [
+              272,
+              340,
+              749,
+              360
+            ],
+            "glyph": {
+              "label": "CANCEL.",
+              "bounds": [
+                276,
+                344,
+                325,
+                356
+              ]
+            }
+          },
+          {
+            "label": "YES, END THE TURN.",
+            "selected": false,
+            "bounds": [
+              272,
+              362,
+              749,
+              382
+            ],
+            "glyph": {
+              "label": "YES, END THE TURN.",
+              "bounds": [
+                275,
+                366,
+                397,
+                379
+              ]
+            }
+          }
+        ],
+        "warning_bounds": [
+          [
+            273,
+            293,
+            749,
+            308
+          ],
+          [
+            273,
+            313,
+            393,
+            325
+          ]
+        ],
+        "title_frame": [
+          266,
+          259,
+          757,
+          283
+        ],
+        "content_frame": [
+          266,
+          287,
+          757,
+          386
+        ],
+        "ok": {
+          "bounds": [
+            272,
+            392,
+            749,
+            412
+          ],
+          "glyph": {
+            "label": "OK",
+            "bounds": [
+              501,
+              396,
+              520,
+              408
+            ]
+          }
+        },
+        "year": 2178
+      }
+    }
+  ],
+  "actual_inputs": [
+    {
+      "from": "my2178-advance",
+      "to": "original-psi-guide",
+      "label": "TURN COMPLETE",
+      "bounds": [
+        783,
+        572,
+        1016,
+        595
+      ],
+      "input_viewport_point": [
+        899,
+        583
+      ]
+    },
+    {
+      "from": "original-psi-guide",
+      "to": "original-psi-combat-hud",
+      "label": "CONTINUE",
+      "bounds": [
+        24,
+        725,
+        684,
+        745
+      ],
+      "input_viewport_point": [
+        354,
+        735
+      ]
+    },
+    {
+      "from": "original-book-of-planet-cover",
+      "to": "original-book-of-planet-story",
+      "label": "OK",
+      "bounds": [
+        211,
+        482,
+        811,
+        502
+      ],
+      "input_viewport_point": [
+        511,
+        492
+      ]
+    },
+    {
+      "from": "original-book-of-planet-story",
+      "to": "original-returned-my2178-map",
+      "label": "DISMISS ORIGINAL INTERLUDE",
+      "bounds": [
+        25,
+        254,
+        640,
+        506
+      ],
+      "input_viewport_point": [
+        314,
+        326
+      ]
+    },
+    {
+      "from": "original-returned-my2178-map",
+      "to": "my2178-turn-complete",
+      "label": "TURN COMPLETE",
+      "bounds": [
+        783,
+        572,
+        1016,
+        595
+      ],
+      "input_viewport_point": [
+        899,
+        583
+      ]
+    }
+  ],
+  "same_year_native_boundaries": [
+    {
+      "checkpoint": "my2178-advance",
+      "native_world_sha256": "636a1840d0aa707b7a099bc141813274858e1f4fd895c5e8c96e371e02c6c544",
+      "all_factions": [
+        {
+          "slot": 1,
+          "cities": [
+            {
+              "owner": 1,
+              "population": 3,
+              "name": "Gaia's Landing",
+              "tile_offset_bytes": 101772,
+              "project": 0,
+              "project_design": "Colony Pod",
+              "waiting": [],
+              "minerals": 6,
+              "runtime_id": 0,
+              "tile": [
+                67,
+                57
+              ]
+            }
+          ],
+          "units": [
+            {
+              "owner": 1,
+              "prototype": 2,
+              "home": -1,
+              "tile_offset_bytes": 101772,
+              "order": 0,
+              "spent": 0,
+              "damage": 0,
+              "runtime_id": 0,
+              "tile": [
+                67,
+                57
+              ],
+              "prototype_name": "Scout Patrol"
+            },
+            {
+              "owner": 1,
+              "prototype": 1,
+              "home": 0,
+              "tile_offset_bytes": 101772,
+              "order": 0,
+              "spent": 0,
+              "damage": 0,
+              "runtime_id": 4,
+              "tile": [
+                67,
+                57
+              ],
+              "prototype_name": "Formers"
+            },
+            {
+              "owner": 1,
+              "prototype": 0,
+              "home": 0,
+              "tile_offset_bytes": 101772,
+              "order": 0,
+              "spent": 0,
+              "damage": 0,
+              "runtime_id": 12,
+              "tile": [
+                67,
+                57
+              ],
+              "prototype_name": "Colony Pod"
+            },
+            {
+              "owner": 1,
+              "prototype": 2,
+              "home": 0,
+              "tile_offset_bytes": 101772,
+              "order": 0,
+              "spent": 0,
+              "damage": 0,
+              "runtime_id": 16,
+              "tile": [
+                67,
+                57
+              ],
+              "prototype_name": "Scout Patrol"
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "cities": [
+            {
+              "owner": 2,
+              "population": 3,
+              "name": "The Hive",
+              "tile_offset_bytes": 72116,
+              "project": -3,
+              "project_design": null,
+              "waiting": [],
+              "minerals": 1,
+              "runtime_id": 1,
+              "tile": [
+                78,
+                40
+              ]
+            },
+            {
+              "owner": 2,
+              "population": 2,
+              "name": "Fecundity Tower",
+              "tile_offset_bytes": 54340,
+              "project": 0,
+              "project_design": "Colony Pod",
+              "waiting": [],
+              "minerals": 18,
+              "runtime_id": 14,
+              "tile": [
+                70,
+                30
+              ]
+            }
+          ],
+          "units": [
+            {
+              "owner": 2,
+              "prototype": 1,
+              "home": 6,
+              "tile_offset_bytes": 73876,
+              "order": 6,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 5,
+              "tile": [
+                79,
+                41
+              ],
+              "prototype_name": "Formers"
+            },
+            {
+              "owner": 2,
+              "prototype": 128,
+              "home": 1,
+              "tile_offset_bytes": 71940,
+              "order": 0,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 10,
+              "tile": [
+                70,
+                40
+              ],
+              "prototype_name": "Synthmetal Sentinels"
+            },
+            {
+              "owner": 2,
+              "prototype": 129,
+              "home": 1,
+              "tile_offset_bytes": 72116,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 17,
+              "tile": [
+                78,
+                40
+              ],
+              "prototype_name": "Laser Infantry"
+            },
+            {
+              "owner": 2,
+              "prototype": 130,
+              "home": 1,
+              "tile_offset_bytes": 50732,
+              "order": 0,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 18,
+              "tile": [
+                66,
+                28
+              ],
+              "prototype_name": "Plasma Garrison"
+            },
+            {
+              "owner": 2,
+              "prototype": 130,
+              "home": 1,
+              "tile_offset_bytes": 71984,
+              "order": 0,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 23,
+              "tile": [
+                72,
+                40
+              ],
+              "prototype_name": "Plasma Garrison"
+            },
+            {
+              "owner": 2,
+              "prototype": 130,
+              "home": 14,
+              "tile_offset_bytes": 54340,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 40,
+              "tile": [
+                70,
+                30
+              ],
+              "prototype_name": "Plasma Garrison"
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "cities": [
+            {
+              "owner": 3,
+              "population": 3,
+              "name": "University Base",
+              "tile_offset_bytes": 55748,
+              "project": -4,
+              "project_design": null,
+              "waiting": [],
+              "minerals": 0,
+              "runtime_id": 2,
+              "tile": [
+                55,
+                31
+              ]
+            },
+            {
+              "owner": 3,
+              "population": 2,
+              "name": "Baikonur",
+              "tile_offset_bytes": 39820,
+              "project": -3,
+              "project_design": null,
+              "waiting": [],
+              "minerals": 19,
+              "runtime_id": 8,
+              "tile": [
+                50,
+                22
+              ]
+            }
+          ],
+          "units": [
+            {
+              "owner": 3,
+              "prototype": 192,
+              "home": 2,
+              "tile_offset_bytes": 68244,
+              "order": 0,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 7,
+              "tile": [
+                62,
+                38
+              ],
+              "prototype_name": "Synthmetal Garrison"
+            },
+            {
+              "owner": 3,
+              "prototype": 192,
+              "home": 2,
+              "tile_offset_bytes": 55792,
+              "order": 24,
+              "spent": 3,
+              "damage": 5,
+              "runtime_id": 14,
+              "tile": [
+                57,
+                31
+              ],
+              "prototype_name": "Synthmetal Garrison"
+            },
+            {
+              "owner": 3,
+              "prototype": 192,
+              "home": 8,
+              "tile_offset_bytes": 39820,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 20,
+              "tile": [
+                50,
+                22
+              ],
+              "prototype_name": "Synthmetal Garrison"
+            },
+            {
+              "owner": 3,
+              "prototype": 193,
+              "home": 2,
+              "tile_offset_bytes": 55748,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 27,
+              "tile": [
+                55,
+                31
+              ],
+              "prototype_name": "Laser Squad"
+            },
+            {
+              "owner": 3,
+              "prototype": 192,
+              "home": 8,
+              "tile_offset_bytes": 39820,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 35,
+              "tile": [
+                50,
+                22
+              ],
+              "prototype_name": "Synthmetal Garrison"
+            },
+            {
+              "owner": 3,
+              "prototype": 1,
+              "home": 2,
+              "tile_offset_bytes": 55704,
+              "order": 7,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 41,
+              "tile": [
+                53,
+                31
+              ],
+              "prototype_name": "Formers"
+            },
+            {
+              "owner": 3,
+              "prototype": 1,
+              "home": 2,
+              "tile_offset_bytes": 52184,
+              "order": 0,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 43,
+              "tile": [
+                53,
+                29
+              ],
+              "prototype_name": "Formers"
+            },
+            {
+              "owner": 3,
+              "prototype": 0,
+              "home": 2,
+              "tile_offset_bytes": 57552,
+              "order": 24,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 51,
+              "tile": [
+                56,
+                32
+              ],
+              "prototype_name": "Colony Pod"
+            }
+          ]
+        },
+        {
+          "slot": 4,
+          "cities": [
+            {
+              "owner": 4,
+              "population": 3,
+              "name": "Morgan Industries",
+              "tile_offset_bytes": 76560,
+              "project": -2,
+              "project_design": null,
+              "waiting": [],
+              "minerals": 41,
+              "runtime_id": 3,
+              "tile": [
+                41,
+                43
+              ]
+            },
+            {
+              "owner": 4,
+              "population": 1,
+              "name": "Morgan Collections",
+              "tile_offset_bytes": 80256,
+              "project": 1,
+              "project_design": "Formers",
+              "waiting": [],
+              "minerals": 0,
+              "runtime_id": 9,
+              "tile": [
+                49,
+                45
+              ]
+            },
+            {
+              "owner": 4,
+              "population": 1,
+              "name": "Morgan Studios",
+              "tile_offset_bytes": 67892,
+              "project": -3,
+              "project_design": null,
+              "waiting": [],
+              "minerals": 11,
+              "runtime_id": 12,
+              "tile": [
+                46,
+                38
+              ]
+            }
+          ],
+          "units": [
+            {
+              "owner": 4,
+              "prototype": 2,
+              "home": -1,
+              "tile_offset_bytes": 76560,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 1,
+              "tile": [
+                41,
+                43
+              ],
+              "prototype_name": "Scout Patrol"
+            },
+            {
+              "owner": 4,
+              "prototype": 11,
+              "home": -1,
+              "tile_offset_bytes": 75328,
+              "order": 24,
+              "spent": 6,
+              "damage": 4,
+              "runtime_id": 8,
+              "tile": [
+                64,
+                42
+              ],
+              "prototype_name": "Unity Rover"
+            },
+            {
+              "owner": 4,
+              "prototype": 258,
+              "home": 3,
+              "tile_offset_bytes": 76560,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 11,
+              "tile": [
+                41,
+                43
+              ],
+              "prototype_name": "Plasma Garrison"
+            },
+            {
+              "owner": 4,
+              "prototype": 1,
+              "home": 9,
+              "tile_offset_bytes": 78452,
+              "order": 7,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 30,
+              "tile": [
+                46,
+                44
+              ],
+              "prototype_name": "Formers"
+            },
+            {
+              "owner": 4,
+              "prototype": 258,
+              "home": 12,
+              "tile_offset_bytes": 67892,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 31,
+              "tile": [
+                46,
+                38
+              ],
+              "prototype_name": "Plasma Garrison"
+            },
+            {
+              "owner": 4,
+              "prototype": 0,
+              "home": 3,
+              "tile_offset_bytes": 73392,
+              "order": 0,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 34,
+              "tile": [
+                57,
+                41
+              ],
+              "prototype_name": "Colony Pod"
+            },
+            {
+              "owner": 4,
+              "prototype": 258,
+              "home": 9,
+              "tile_offset_bytes": 80256,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 47,
+              "tile": [
+                49,
+                45
+              ],
+              "prototype_name": "Plasma Garrison"
+            }
+          ]
+        },
+        {
+          "slot": 5,
+          "cities": [
+            {
+              "owner": 5,
+              "population": 3,
+              "name": "Sparta Command",
+              "tile_offset_bytes": 109472,
+              "project": -6,
+              "project_design": null,
+              "waiting": [],
+              "minerals": 6,
+              "runtime_id": 4,
+              "tile": [
+                16,
+                62
+              ]
+            }
+          ],
+          "units": [
+            {
+              "owner": 5,
+              "prototype": 320,
+              "home": -1,
+              "tile_offset_bytes": 105380,
+              "order": 0,
+              "spent": 6,
+              "damage": 0,
+              "runtime_id": 2,
+              "tile": [
+                71,
+                59
+              ],
+              "prototype_name": "Scout Rover"
+            },
+            {
+              "owner": 5,
+              "prototype": 320,
+              "home": 4,
+              "tile_offset_bytes": 109472,
+              "order": 2,
+              "spent": 6,
+              "damage": 0,
+              "runtime_id": 13,
+              "tile": [
+                16,
+                62
+              ],
+              "prototype_name": "Scout Rover"
+            },
+            {
+              "owner": 5,
+              "prototype": 0,
+              "home": 4,
+              "tile_offset_bytes": 109340,
+              "order": 0,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 19,
+              "tile": [
+                10,
+                62
+              ],
+              "prototype_name": "Colony Pod"
+            },
+            {
+              "owner": 5,
+              "prototype": 322,
+              "home": 4,
+              "tile_offset_bytes": 109340,
+              "order": 0,
+              "spent": 3,
+              "damage": 2,
+              "runtime_id": 28,
+              "tile": [
+                10,
+                62
+              ],
+              "prototype_name": "Laser Squad"
+            },
+            {
+              "owner": 5,
+              "prototype": 324,
+              "home": 4,
+              "tile_offset_bytes": 109472,
+              "order": 2,
+              "spent": 3,
+              "damage": 1,
+              "runtime_id": 44,
+              "tile": [
+                16,
+                62
+              ],
+              "prototype_name": "Plasma Sentinels"
+            }
+          ]
+        },
+        {
+          "slot": 6,
+          "cities": [
+            {
+              "owner": 6,
+              "population": 3,
+              "name": "New Jerusalem",
+              "tile_offset_bytes": 89628,
+              "project": 390,
+              "project_design": "Laser Infantry",
+              "waiting": [],
+              "minerals": 36,
+              "runtime_id": 5,
+              "tile": [
+                74,
+                50
+              ]
+            },
+            {
+              "owner": 6,
+              "population": 2,
+              "name": "From On High",
+              "tile_offset_bytes": 89936,
+              "project": 385,
+              "project_design": "Recon Rover",
+              "waiting": [],
+              "minerals": 2,
+              "runtime_id": 7,
+              "tile": [
+                9,
+                51
+              ]
+            },
+            {
+              "owner": 6,
+              "population": 2,
+              "name": "Righteous Sentence",
+              "tile_offset_bytes": 95040,
+              "project": 1,
+              "project_design": "Formers",
+              "waiting": [],
+              "minerals": 7,
+              "runtime_id": 11,
+              "tile": [
+                0,
+                54
+              ]
+            },
+            {
+              "owner": 6,
+              "population": 2,
+              "name": "The Hand of God",
+              "tile_offset_bytes": 107316,
+              "project": -27,
+              "project_design": null,
+              "waiting": [],
+              "minerals": 8,
+              "runtime_id": 13,
+              "tile": [
+                78,
+                60
+              ]
+            }
+          ],
+          "units": [
+            {
+              "owner": 6,
+              "prototype": 2,
+              "home": -1,
+              "tile_offset_bytes": 89936,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 3,
+              "tile": [
+                9,
+                51
+              ],
+              "prototype_name": "Scout Patrol"
+            },
+            {
+              "owner": 6,
+              "prototype": 384,
+              "home": 5,
+              "tile_offset_bytes": 89628,
+              "order": 2,
+              "spent": 6,
+              "damage": 0,
+              "runtime_id": 9,
+              "tile": [
+                74,
+                50
+              ],
+              "prototype_name": "Scout Rover"
+            },
+            {
+              "owner": 6,
+              "prototype": 384,
+              "home": 7,
+              "tile_offset_bytes": 54648,
+              "order": 24,
+              "spent": 6,
+              "damage": 0,
+              "runtime_id": 21,
+              "tile": [
+                5,
+                31
+              ],
+              "prototype_name": "Scout Rover"
+            },
+            {
+              "owner": 6,
+              "prototype": 1,
+              "home": 4,
+              "tile_offset_bytes": 93236,
+              "order": 4,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 24,
+              "tile": [
+                78,
+                52
+              ],
+              "prototype_name": "Formers"
+            },
+            {
+              "owner": 6,
+              "prototype": 2,
+              "home": 11,
+              "tile_offset_bytes": 100496,
+              "order": 24,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 25,
+              "tile": [
+                9,
+                57
+              ],
+              "prototype_name": "Scout Patrol"
+            },
+            {
+              "owner": 6,
+              "prototype": 385,
+              "home": 5,
+              "tile_offset_bytes": 89936,
+              "order": 2,
+              "spent": 6,
+              "damage": 0,
+              "runtime_id": 26,
+              "tile": [
+                9,
+                51
+              ],
+              "prototype_name": "Recon Rover"
+            },
+            {
+              "owner": 6,
+              "prototype": 385,
+              "home": 7,
+              "tile_offset_bytes": 89936,
+              "order": 2,
+              "spent": 6,
+              "damage": 0,
+              "runtime_id": 32,
+              "tile": [
+                9,
+                51
+              ],
+              "prototype_name": "Recon Rover"
+            },
+            {
+              "owner": 6,
+              "prototype": 2,
+              "home": 11,
+              "tile_offset_bytes": 95040,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 33,
+              "tile": [
+                0,
+                54
+              ],
+              "prototype_name": "Scout Patrol"
+            },
+            {
+              "owner": 6,
+              "prototype": 2,
+              "home": 13,
+              "tile_offset_bytes": 107316,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 36,
+              "tile": [
+                78,
+                60
+              ],
+              "prototype_name": "Scout Patrol"
+            },
+            {
+              "owner": 6,
+              "prototype": 2,
+              "home": 11,
+              "tile_offset_bytes": 98692,
+              "order": 24,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 38,
+              "tile": [
+                6,
+                56
+              ],
+              "prototype_name": "Scout Patrol"
+            },
+            {
+              "owner": 6,
+              "prototype": 2,
+              "home": 13,
+              "tile_offset_bytes": 114356,
+              "order": 0,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 45,
+              "tile": [
+                78,
+                64
+              ],
+              "prototype_name": "Scout Patrol"
+            },
+            {
+              "owner": 6,
+              "prototype": 0,
+              "home": 7,
+              "tile_offset_bytes": 96976,
+              "order": 24,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 48,
+              "tile": [
+                9,
+                55
+              ],
+              "prototype_name": "Colony Pod"
+            },
+            {
+              "owner": 6,
+              "prototype": 386,
+              "home": 11,
+              "tile_offset_bytes": 95040,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 49,
+              "tile": [
+                0,
+                54
+              ],
+              "prototype_name": "Synthmetal Sentinels"
+            }
+          ]
+        },
+        {
+          "slot": 7,
+          "cities": [
+            {
+              "owner": 7,
+              "population": 2,
+              "name": "U.N. Headquarters",
+              "tile_offset_bytes": 81268,
+              "project": 452,
+              "project_design": "Recon Rover",
+              "waiting": [],
+              "minerals": 10,
+              "runtime_id": 6,
+              "tile": [
+                14,
+                46
+              ]
+            },
+            {
+              "owner": 7,
+              "population": 2,
+              "name": "U.N. Planetary Trust",
+              "tile_offset_bytes": 70664,
+              "project": 450,
+              "project_design": "Laser Squad",
+              "waiting": [],
+              "minerals": 33,
+              "runtime_id": 10,
+              "tile": [
+                12,
+                40
+              ]
+            }
+          ],
+          "units": [
+            {
+              "owner": 7,
+              "prototype": 448,
+              "home": 6,
+              "tile_offset_bytes": 81268,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 6,
+              "tile": [
+                14,
+                46
+              ],
+              "prototype_name": "Synthmetal Garrison"
+            },
+            {
+              "owner": 7,
+              "prototype": 448,
+              "home": 6,
+              "tile_offset_bytes": 81268,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 15,
+              "tile": [
+                14,
+                46
+              ],
+              "prototype_name": "Synthmetal Garrison"
+            },
+            {
+              "owner": 7,
+              "prototype": 448,
+              "home": 10,
+              "tile_offset_bytes": 70664,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 22,
+              "tile": [
+                12,
+                40
+              ],
+              "prototype_name": "Synthmetal Garrison"
+            },
+            {
+              "owner": 7,
+              "prototype": 448,
+              "home": 10,
+              "tile_offset_bytes": 70664,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 29,
+              "tile": [
+                12,
+                40
+              ],
+              "prototype_name": "Synthmetal Garrison"
+            },
+            {
+              "owner": 7,
+              "prototype": 452,
+              "home": 10,
+              "tile_offset_bytes": 61732,
+              "order": 0,
+              "spent": 12,
+              "damage": 0,
+              "runtime_id": 42,
+              "tile": [
+                7,
+                35
+              ],
+              "prototype_name": "Recon Rover"
+            },
+            {
+              "owner": 7,
+              "prototype": 0,
+              "home": 6,
+              "tile_offset_bytes": 67188,
+              "order": 0,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 46,
+              "tile": [
+                14,
+                38
+              ],
+              "prototype_name": "Colony Pod"
+            }
+          ]
+        }
+      ],
+      "neutral_units": [
+        {
+          "owner": 0,
+          "prototype": 8,
+          "home": -1,
+          "tile_offset_bytes": 49720,
+          "order": 0,
+          "spent": 0,
+          "damage": 0,
+          "runtime_id": 37,
+          "tile": [
+            20,
+            28
+          ],
+          "prototype_name": "Mind Worms"
+        },
+        {
+          "owner": 0,
+          "prototype": 8,
+          "home": -1,
+          "tile_offset_bytes": 103532,
+          "order": 88,
+          "spent": 3,
+          "damage": 0,
+          "runtime_id": 39,
+          "tile": [
+            66,
+            58
+          ],
+          "prototype_name": "Mind Worms"
+        },
+        {
+          "owner": 0,
+          "prototype": 8,
+          "home": -1,
+          "tile_offset_bytes": 103796,
+          "order": 0,
+          "spent": 3,
+          "damage": 0,
+          "runtime_id": 50,
+          "tile": [
+            78,
+            58
+          ],
+          "prototype_name": "Mind Worms"
+        }
+      ],
+      "tile_sample_sha256": "f7ad1add926fddbf5a17d8778d3b425e72fc817ce53585aaf73d0148e4eadd32"
+    },
+    {
+      "checkpoint": "my2178-turn-complete",
+      "native_world_sha256": "20eb2422ca2d3ce80657a84ce8041ade6c478fa9054cacf5fb8b67734501ac36",
+      "all_factions": [
+        {
+          "slot": 1,
+          "cities": [
+            {
+              "owner": 1,
+              "population": 3,
+              "name": "Gaia's Landing",
+              "tile_offset_bytes": 101772,
+              "project": 0,
+              "project_design": "Colony Pod",
+              "waiting": [],
+              "minerals": 10,
+              "runtime_id": 0,
+              "tile": [
+                67,
+                57
+              ]
+            }
+          ],
+          "units": [
+            {
+              "owner": 1,
+              "prototype": 2,
+              "home": -1,
+              "tile_offset_bytes": 101772,
+              "order": 0,
+              "spent": 0,
+              "damage": 0,
+              "runtime_id": 0,
+              "tile": [
+                67,
+                57
+              ],
+              "prototype_name": "Scout Patrol"
+            },
+            {
+              "owner": 1,
+              "prototype": 1,
+              "home": 0,
+              "tile_offset_bytes": 101772,
+              "order": 0,
+              "spent": 0,
+              "damage": 0,
+              "runtime_id": 4,
+              "tile": [
+                67,
+                57
+              ],
+              "prototype_name": "Formers"
+            },
+            {
+              "owner": 1,
+              "prototype": 0,
+              "home": 0,
+              "tile_offset_bytes": 101772,
+              "order": 0,
+              "spent": 0,
+              "damage": 0,
+              "runtime_id": 12,
+              "tile": [
+                67,
+                57
+              ],
+              "prototype_name": "Colony Pod"
+            },
+            {
+              "owner": 1,
+              "prototype": 2,
+              "home": 0,
+              "tile_offset_bytes": 101772,
+              "order": 0,
+              "spent": 0,
+              "damage": 0,
+              "runtime_id": 16,
+              "tile": [
+                67,
+                57
+              ],
+              "prototype_name": "Scout Patrol"
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "cities": [
+            {
+              "owner": 2,
+              "population": 3,
+              "name": "The Hive",
+              "tile_offset_bytes": 72116,
+              "project": -3,
+              "project_design": null,
+              "waiting": [],
+              "minerals": 1,
+              "runtime_id": 1,
+              "tile": [
+                78,
+                40
+              ]
+            },
+            {
+              "owner": 2,
+              "population": 2,
+              "name": "Fecundity Tower",
+              "tile_offset_bytes": 54340,
+              "project": 0,
+              "project_design": "Colony Pod",
+              "waiting": [],
+              "minerals": 18,
+              "runtime_id": 14,
+              "tile": [
+                70,
+                30
+              ]
+            }
+          ],
+          "units": [
+            {
+              "owner": 2,
+              "prototype": 1,
+              "home": 6,
+              "tile_offset_bytes": 73876,
+              "order": 6,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 5,
+              "tile": [
+                79,
+                41
+              ],
+              "prototype_name": "Formers"
+            },
+            {
+              "owner": 2,
+              "prototype": 128,
+              "home": 1,
+              "tile_offset_bytes": 71940,
+              "order": 0,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 10,
+              "tile": [
+                70,
+                40
+              ],
+              "prototype_name": "Synthmetal Sentinels"
+            },
+            {
+              "owner": 2,
+              "prototype": 129,
+              "home": 1,
+              "tile_offset_bytes": 72116,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 17,
+              "tile": [
+                78,
+                40
+              ],
+              "prototype_name": "Laser Infantry"
+            },
+            {
+              "owner": 2,
+              "prototype": 130,
+              "home": 1,
+              "tile_offset_bytes": 50732,
+              "order": 0,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 18,
+              "tile": [
+                66,
+                28
+              ],
+              "prototype_name": "Plasma Garrison"
+            },
+            {
+              "owner": 2,
+              "prototype": 130,
+              "home": 1,
+              "tile_offset_bytes": 71984,
+              "order": 0,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 23,
+              "tile": [
+                72,
+                40
+              ],
+              "prototype_name": "Plasma Garrison"
+            },
+            {
+              "owner": 2,
+              "prototype": 130,
+              "home": 14,
+              "tile_offset_bytes": 54340,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 39,
+              "tile": [
+                70,
+                30
+              ],
+              "prototype_name": "Plasma Garrison"
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "cities": [
+            {
+              "owner": 3,
+              "population": 3,
+              "name": "University Base",
+              "tile_offset_bytes": 55748,
+              "project": -4,
+              "project_design": null,
+              "waiting": [],
+              "minerals": 0,
+              "runtime_id": 2,
+              "tile": [
+                55,
+                31
+              ]
+            },
+            {
+              "owner": 3,
+              "population": 2,
+              "name": "Baikonur",
+              "tile_offset_bytes": 39820,
+              "project": -3,
+              "project_design": null,
+              "waiting": [],
+              "minerals": 19,
+              "runtime_id": 8,
+              "tile": [
+                50,
+                22
+              ]
+            }
+          ],
+          "units": [
+            {
+              "owner": 3,
+              "prototype": 192,
+              "home": 2,
+              "tile_offset_bytes": 68244,
+              "order": 0,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 7,
+              "tile": [
+                62,
+                38
+              ],
+              "prototype_name": "Synthmetal Garrison"
+            },
+            {
+              "owner": 3,
+              "prototype": 192,
+              "home": 2,
+              "tile_offset_bytes": 55792,
+              "order": 24,
+              "spent": 3,
+              "damage": 5,
+              "runtime_id": 14,
+              "tile": [
+                57,
+                31
+              ],
+              "prototype_name": "Synthmetal Garrison"
+            },
+            {
+              "owner": 3,
+              "prototype": 192,
+              "home": 8,
+              "tile_offset_bytes": 39820,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 20,
+              "tile": [
+                50,
+                22
+              ],
+              "prototype_name": "Synthmetal Garrison"
+            },
+            {
+              "owner": 3,
+              "prototype": 193,
+              "home": 2,
+              "tile_offset_bytes": 55748,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 27,
+              "tile": [
+                55,
+                31
+              ],
+              "prototype_name": "Laser Squad"
+            },
+            {
+              "owner": 3,
+              "prototype": 192,
+              "home": 8,
+              "tile_offset_bytes": 39820,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 35,
+              "tile": [
+                50,
+                22
+              ],
+              "prototype_name": "Synthmetal Garrison"
+            },
+            {
+              "owner": 3,
+              "prototype": 1,
+              "home": 2,
+              "tile_offset_bytes": 55704,
+              "order": 7,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 40,
+              "tile": [
+                53,
+                31
+              ],
+              "prototype_name": "Formers"
+            },
+            {
+              "owner": 3,
+              "prototype": 1,
+              "home": 2,
+              "tile_offset_bytes": 52184,
+              "order": 0,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 42,
+              "tile": [
+                53,
+                29
+              ],
+              "prototype_name": "Formers"
+            },
+            {
+              "owner": 3,
+              "prototype": 0,
+              "home": 2,
+              "tile_offset_bytes": 57552,
+              "order": 24,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 50,
+              "tile": [
+                56,
+                32
+              ],
+              "prototype_name": "Colony Pod"
+            }
+          ]
+        },
+        {
+          "slot": 4,
+          "cities": [
+            {
+              "owner": 4,
+              "population": 3,
+              "name": "Morgan Industries",
+              "tile_offset_bytes": 76560,
+              "project": -2,
+              "project_design": null,
+              "waiting": [],
+              "minerals": 41,
+              "runtime_id": 3,
+              "tile": [
+                41,
+                43
+              ]
+            },
+            {
+              "owner": 4,
+              "population": 1,
+              "name": "Morgan Collections",
+              "tile_offset_bytes": 80256,
+              "project": 1,
+              "project_design": "Formers",
+              "waiting": [],
+              "minerals": 0,
+              "runtime_id": 9,
+              "tile": [
+                49,
+                45
+              ]
+            },
+            {
+              "owner": 4,
+              "population": 1,
+              "name": "Morgan Studios",
+              "tile_offset_bytes": 67892,
+              "project": -3,
+              "project_design": null,
+              "waiting": [],
+              "minerals": 11,
+              "runtime_id": 12,
+              "tile": [
+                46,
+                38
+              ]
+            }
+          ],
+          "units": [
+            {
+              "owner": 4,
+              "prototype": 2,
+              "home": -1,
+              "tile_offset_bytes": 76560,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 1,
+              "tile": [
+                41,
+                43
+              ],
+              "prototype_name": "Scout Patrol"
+            },
+            {
+              "owner": 4,
+              "prototype": 11,
+              "home": -1,
+              "tile_offset_bytes": 75328,
+              "order": 24,
+              "spent": 6,
+              "damage": 4,
+              "runtime_id": 8,
+              "tile": [
+                64,
+                42
+              ],
+              "prototype_name": "Unity Rover"
+            },
+            {
+              "owner": 4,
+              "prototype": 258,
+              "home": 3,
+              "tile_offset_bytes": 76560,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 11,
+              "tile": [
+                41,
+                43
+              ],
+              "prototype_name": "Plasma Garrison"
+            },
+            {
+              "owner": 4,
+              "prototype": 1,
+              "home": 9,
+              "tile_offset_bytes": 78452,
+              "order": 7,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 30,
+              "tile": [
+                46,
+                44
+              ],
+              "prototype_name": "Formers"
+            },
+            {
+              "owner": 4,
+              "prototype": 258,
+              "home": 12,
+              "tile_offset_bytes": 67892,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 31,
+              "tile": [
+                46,
+                38
+              ],
+              "prototype_name": "Plasma Garrison"
+            },
+            {
+              "owner": 4,
+              "prototype": 0,
+              "home": 3,
+              "tile_offset_bytes": 73392,
+              "order": 0,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 34,
+              "tile": [
+                57,
+                41
+              ],
+              "prototype_name": "Colony Pod"
+            },
+            {
+              "owner": 4,
+              "prototype": 258,
+              "home": 9,
+              "tile_offset_bytes": 80256,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 46,
+              "tile": [
+                49,
+                45
+              ],
+              "prototype_name": "Plasma Garrison"
+            }
+          ]
+        },
+        {
+          "slot": 5,
+          "cities": [
+            {
+              "owner": 5,
+              "population": 3,
+              "name": "Sparta Command",
+              "tile_offset_bytes": 109472,
+              "project": -6,
+              "project_design": null,
+              "waiting": [],
+              "minerals": 6,
+              "runtime_id": 4,
+              "tile": [
+                16,
+                62
+              ]
+            }
+          ],
+          "units": [
+            {
+              "owner": 5,
+              "prototype": 320,
+              "home": -1,
+              "tile_offset_bytes": 105380,
+              "order": 0,
+              "spent": 6,
+              "damage": 0,
+              "runtime_id": 2,
+              "tile": [
+                71,
+                59
+              ],
+              "prototype_name": "Scout Rover"
+            },
+            {
+              "owner": 5,
+              "prototype": 320,
+              "home": 4,
+              "tile_offset_bytes": 109472,
+              "order": 2,
+              "spent": 6,
+              "damage": 0,
+              "runtime_id": 13,
+              "tile": [
+                16,
+                62
+              ],
+              "prototype_name": "Scout Rover"
+            },
+            {
+              "owner": 5,
+              "prototype": 0,
+              "home": 4,
+              "tile_offset_bytes": 109340,
+              "order": 0,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 19,
+              "tile": [
+                10,
+                62
+              ],
+              "prototype_name": "Colony Pod"
+            },
+            {
+              "owner": 5,
+              "prototype": 322,
+              "home": 4,
+              "tile_offset_bytes": 109340,
+              "order": 0,
+              "spent": 3,
+              "damage": 2,
+              "runtime_id": 28,
+              "tile": [
+                10,
+                62
+              ],
+              "prototype_name": "Laser Squad"
+            },
+            {
+              "owner": 5,
+              "prototype": 324,
+              "home": 4,
+              "tile_offset_bytes": 109472,
+              "order": 2,
+              "spent": 3,
+              "damage": 1,
+              "runtime_id": 43,
+              "tile": [
+                16,
+                62
+              ],
+              "prototype_name": "Plasma Sentinels"
+            }
+          ]
+        },
+        {
+          "slot": 6,
+          "cities": [
+            {
+              "owner": 6,
+              "population": 3,
+              "name": "New Jerusalem",
+              "tile_offset_bytes": 89628,
+              "project": 390,
+              "project_design": "Laser Infantry",
+              "waiting": [],
+              "minerals": 36,
+              "runtime_id": 5,
+              "tile": [
+                74,
+                50
+              ]
+            },
+            {
+              "owner": 6,
+              "population": 2,
+              "name": "From On High",
+              "tile_offset_bytes": 89936,
+              "project": 385,
+              "project_design": "Recon Rover",
+              "waiting": [],
+              "minerals": 2,
+              "runtime_id": 7,
+              "tile": [
+                9,
+                51
+              ]
+            },
+            {
+              "owner": 6,
+              "population": 2,
+              "name": "Righteous Sentence",
+              "tile_offset_bytes": 95040,
+              "project": 1,
+              "project_design": "Formers",
+              "waiting": [],
+              "minerals": 7,
+              "runtime_id": 11,
+              "tile": [
+                0,
+                54
+              ]
+            },
+            {
+              "owner": 6,
+              "population": 2,
+              "name": "The Hand of God",
+              "tile_offset_bytes": 107316,
+              "project": -27,
+              "project_design": null,
+              "waiting": [],
+              "minerals": 8,
+              "runtime_id": 13,
+              "tile": [
+                78,
+                60
+              ]
+            }
+          ],
+          "units": [
+            {
+              "owner": 6,
+              "prototype": 2,
+              "home": -1,
+              "tile_offset_bytes": 89936,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 3,
+              "tile": [
+                9,
+                51
+              ],
+              "prototype_name": "Scout Patrol"
+            },
+            {
+              "owner": 6,
+              "prototype": 384,
+              "home": 5,
+              "tile_offset_bytes": 89628,
+              "order": 2,
+              "spent": 6,
+              "damage": 0,
+              "runtime_id": 9,
+              "tile": [
+                74,
+                50
+              ],
+              "prototype_name": "Scout Rover"
+            },
+            {
+              "owner": 6,
+              "prototype": 384,
+              "home": 7,
+              "tile_offset_bytes": 54648,
+              "order": 24,
+              "spent": 6,
+              "damage": 0,
+              "runtime_id": 21,
+              "tile": [
+                5,
+                31
+              ],
+              "prototype_name": "Scout Rover"
+            },
+            {
+              "owner": 6,
+              "prototype": 1,
+              "home": 4,
+              "tile_offset_bytes": 93236,
+              "order": 4,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 24,
+              "tile": [
+                78,
+                52
+              ],
+              "prototype_name": "Formers"
+            },
+            {
+              "owner": 6,
+              "prototype": 2,
+              "home": 11,
+              "tile_offset_bytes": 100496,
+              "order": 24,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 25,
+              "tile": [
+                9,
+                57
+              ],
+              "prototype_name": "Scout Patrol"
+            },
+            {
+              "owner": 6,
+              "prototype": 385,
+              "home": 5,
+              "tile_offset_bytes": 89936,
+              "order": 2,
+              "spent": 6,
+              "damage": 0,
+              "runtime_id": 26,
+              "tile": [
+                9,
+                51
+              ],
+              "prototype_name": "Recon Rover"
+            },
+            {
+              "owner": 6,
+              "prototype": 385,
+              "home": 7,
+              "tile_offset_bytes": 89936,
+              "order": 2,
+              "spent": 6,
+              "damage": 0,
+              "runtime_id": 32,
+              "tile": [
+                9,
+                51
+              ],
+              "prototype_name": "Recon Rover"
+            },
+            {
+              "owner": 6,
+              "prototype": 2,
+              "home": 11,
+              "tile_offset_bytes": 95040,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 33,
+              "tile": [
+                0,
+                54
+              ],
+              "prototype_name": "Scout Patrol"
+            },
+            {
+              "owner": 6,
+              "prototype": 2,
+              "home": 13,
+              "tile_offset_bytes": 107316,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 36,
+              "tile": [
+                78,
+                60
+              ],
+              "prototype_name": "Scout Patrol"
+            },
+            {
+              "owner": 6,
+              "prototype": 2,
+              "home": 11,
+              "tile_offset_bytes": 98692,
+              "order": 24,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 38,
+              "tile": [
+                6,
+                56
+              ],
+              "prototype_name": "Scout Patrol"
+            },
+            {
+              "owner": 6,
+              "prototype": 2,
+              "home": 13,
+              "tile_offset_bytes": 114356,
+              "order": 0,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 44,
+              "tile": [
+                78,
+                64
+              ],
+              "prototype_name": "Scout Patrol"
+            },
+            {
+              "owner": 6,
+              "prototype": 0,
+              "home": 7,
+              "tile_offset_bytes": 96976,
+              "order": 24,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 47,
+              "tile": [
+                9,
+                55
+              ],
+              "prototype_name": "Colony Pod"
+            },
+            {
+              "owner": 6,
+              "prototype": 386,
+              "home": 11,
+              "tile_offset_bytes": 95040,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 48,
+              "tile": [
+                0,
+                54
+              ],
+              "prototype_name": "Synthmetal Sentinels"
+            }
+          ]
+        },
+        {
+          "slot": 7,
+          "cities": [
+            {
+              "owner": 7,
+              "population": 2,
+              "name": "U.N. Headquarters",
+              "tile_offset_bytes": 81268,
+              "project": 452,
+              "project_design": "Recon Rover",
+              "waiting": [],
+              "minerals": 10,
+              "runtime_id": 6,
+              "tile": [
+                14,
+                46
+              ]
+            },
+            {
+              "owner": 7,
+              "population": 2,
+              "name": "U.N. Planetary Trust",
+              "tile_offset_bytes": 70664,
+              "project": 450,
+              "project_design": "Laser Squad",
+              "waiting": [],
+              "minerals": 33,
+              "runtime_id": 10,
+              "tile": [
+                12,
+                40
+              ]
+            }
+          ],
+          "units": [
+            {
+              "owner": 7,
+              "prototype": 448,
+              "home": 6,
+              "tile_offset_bytes": 81268,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 6,
+              "tile": [
+                14,
+                46
+              ],
+              "prototype_name": "Synthmetal Garrison"
+            },
+            {
+              "owner": 7,
+              "prototype": 448,
+              "home": 6,
+              "tile_offset_bytes": 81268,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 15,
+              "tile": [
+                14,
+                46
+              ],
+              "prototype_name": "Synthmetal Garrison"
+            },
+            {
+              "owner": 7,
+              "prototype": 448,
+              "home": 10,
+              "tile_offset_bytes": 70664,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 22,
+              "tile": [
+                12,
+                40
+              ],
+              "prototype_name": "Synthmetal Garrison"
+            },
+            {
+              "owner": 7,
+              "prototype": 448,
+              "home": 10,
+              "tile_offset_bytes": 70664,
+              "order": 2,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 29,
+              "tile": [
+                12,
+                40
+              ],
+              "prototype_name": "Synthmetal Garrison"
+            },
+            {
+              "owner": 7,
+              "prototype": 452,
+              "home": 10,
+              "tile_offset_bytes": 61732,
+              "order": 0,
+              "spent": 12,
+              "damage": 0,
+              "runtime_id": 41,
+              "tile": [
+                7,
+                35
+              ],
+              "prototype_name": "Recon Rover"
+            },
+            {
+              "owner": 7,
+              "prototype": 0,
+              "home": 6,
+              "tile_offset_bytes": 67188,
+              "order": 0,
+              "spent": 3,
+              "damage": 0,
+              "runtime_id": 45,
+              "tile": [
+                14,
+                38
+              ],
+              "prototype_name": "Colony Pod"
+            }
+          ]
+        }
+      ],
+      "neutral_units": [
+        {
+          "owner": 0,
+          "prototype": 8,
+          "home": -1,
+          "tile_offset_bytes": 46200,
+          "order": 0,
+          "spent": 3,
+          "damage": 0,
+          "runtime_id": 37,
+          "tile": [
+            20,
+            26
+          ],
+          "prototype_name": "Mind Worms"
+        },
+        {
+          "owner": 0,
+          "prototype": 8,
+          "home": -1,
+          "tile_offset_bytes": 103796,
+          "order": 0,
+          "spent": 3,
+          "damage": 0,
+          "runtime_id": 49,
+          "tile": [
+            78,
+            58
+          ],
+          "prototype_name": "Mind Worms"
+        }
+      ],
+      "tile_sample_sha256": "e6240f86f07c6e1977e8321cd3d50950f591a1c1a2d8f85050d025b3cd86bf8b"
+    }
+  ],
+  "settled_ordinary_turns": 77,
+  "native_source_overlap": {
+    "source_sha256": "b2cea46ed8a0dff04ff993b250bb5a9d5083a9e9db1c740ee2904be8f3361d94",
+    "loaded_sha256": "b2cea46ed8a0dff04ff993b250bb5a9d5083a9e9db1c740ee2904be8f3361d94",
+    "parent_source_preserved": true,
+    "equal_all_native_fields": true,
+    "native_changed_groups": []
+  },
+  "turn_approval_sent_after_combat": false
+}
