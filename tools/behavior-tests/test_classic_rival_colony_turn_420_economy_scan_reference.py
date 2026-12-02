@@ -95,3 +95,29 @@ class ClassicRivalColonyEconomyScanTests(unittest.TestCase):
                               ('rotated-who', [308, 590, 376, 601]), ('returned-map-focused', [493, 514, 682, 534])]:
             self.assertTrue(any(row['space'] == VIEWPORT_SPACE and row['checkpoint'] == f'economy-scan-{stage}' and
                                 row['bounds'] == bounds for row in locations), (stage, bounds))
+
+    def test_all_inputs_and_native_city_locations_use_measured_receipts(self):
+        rows = [row for row in campaign_locations(ROOT, ('point', 'rectangle')) if row['case'] == self.case]
+        locations = {(row['checkpoint'], row['pointer']): row for row in rows}
+        clicks = [row for row in rows if 'control_pointer' in row]
+        self.assertEqual(len(clicks), 12)
+        for click in clicks:
+            action = self.actions[click['checkpoint']]
+            self.assertEqual(click['point'], action['input_viewport_point'])
+            left, top, right, bottom = locations[click['checkpoint'], click['control_pointer']]['bounds']
+            x, y = click['point']
+            self.assertTrue(left <= x < right and top <= y < bottom)
+        capitals = [row for row in rows if row['pointer'].endswith('/native_capital_at_this_checkpoint/tile_xy')]
+        self.assertEqual(len(capitals), 2)
+        self.assertTrue(all(row['point'] == [67, 57] and row['actor'] == {
+            'kind': 'base', 'owner_slot': 1, 'native_slot': 0} for row in capitals))
+        rivals = [row for row in rows if '/observed_rival_rosters/' in row['pointer']]
+        self.assertEqual(len(rivals), 33)
+        world, = self.record['settled_turns']
+        expected = {(city['owner'], city['runtime_id'], city['name'], tuple(city['tile']))
+                    for owner in world['all_factions'] if owner['slot'] in (4, 6) for city in owner['cities']}
+        self.assertEqual({(row['actor']['owner_slot'], row['actor']['native_slot'], row['label'], tuple(row['point']))
+                          for row in rivals}, expected)
+        for row in (*capitals, *rivals):
+            self.assertEqual(row['source_receipt_sha256'], self.points[row['checkpoint']]['native_world_sha256'])
+            self.assertEqual(row['viewport_sha256'], self.points[row['checkpoint']]['frame_sha256'])

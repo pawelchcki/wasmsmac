@@ -1122,6 +1122,16 @@ def campaign_geometry(elements, path, checkpoint, viewport, metadata, kinds):
                 entry['label'] = city['city_name']
             elif kind == 'rectangle' and field in (('rows', 0, 'bounds'), ('rows', 1, 'bounds')):
                 entry['observed_faction_slot'] = city['native_owner_slot']
+        if kind == 'point' and isinstance(elements, dict):
+            if field == ('native_capital_at_this_checkpoint', 'tile_xy'):
+                city = elements['native_capital_at_this_checkpoint']
+                entry['actor'] = {'kind': 'base', 'owner_slot': city['native_owner_slot'], 'native_slot': city['native_base_slot']}
+                entry['label'] = city['name']
+            elif len(field) == 5 and field[::2] == ('observed_rival_rosters', 'native_city_sites', 'tile_xy'):
+                roster = elements['observed_rival_rosters'][field[1]]
+                city = roster['native_city_sites'][field[3]]
+                entry['actor'] = {'kind': 'base', 'owner_slot': roster['native_owner_slot'], 'native_slot': city['slot']}
+                entry['label'] = city['name']
         if isinstance(elements, dict) and elements.get('view') in ('classic-gaian-base-operations', 'base-operations-city-control'):
             if kind == 'point' and field[-2:] in (('native_city', 'tile_xy'), ('focused_native_city', 'tile_xy')):
                 city = at_path(elements, field[:-1])
@@ -1966,7 +1976,8 @@ def campaign_locations(directory, kinds=('rectangle',)):
                 elif (entry.get('actor', {}).get('kind') == 'base'
                       and data.get('base_operations_report_scope')):
                     entry.setdefault('source_receipt_sha256', measured['native_world_sha256'])
-                if (entry.get('actor', {}).get('kind') == 'base' and data.get('diplomatic_scan_scope')):
+                if (entry.get('actor', {}).get('kind') == 'base'
+                        and ('diplomatic_scan_scope' in data or 'economy_scan_scope' in data)):
                     entry.setdefault('source_receipt_sha256', measured_receipt)
                 if (faction := entry.get('observed_faction_slot')) is not None:
                     settled, = data['settled_turns']
