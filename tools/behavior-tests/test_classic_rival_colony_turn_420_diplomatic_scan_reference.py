@@ -96,3 +96,24 @@ class ClassicRivalColonyDiplomaticScanTests(unittest.TestCase):
                               ('first-gaian-detail', [504, 604, 642, 613]), ('main-focused', [493, 514, 682, 534])]:
             self.assertTrue(any(row['space'] == VIEWPORT_SPACE and row['checkpoint'] == f'diplomatic-{stage}' and
                                 row['bounds'] == bounds for row in locations), (stage, bounds))
+
+    def test_original_inputs_and_independent_rotating_pane_locations(self):
+        rows = [r for r in campaign_locations(ROOT, ('point', 'rectangle')) if r['case'] == self.case]
+        locations = {(r['checkpoint'], r['pointer']): r for r in rows}
+        clicks = [r for r in rows if 'control_pointer' in r]
+        self.assertEqual(len(clicks), 12)
+        self.assertEqual(sum(r.get('input_kind') == 'move' for r in clicks), 3)
+        for click in clicks:
+            left, top, right, bottom = locations[click['checkpoint'], click['control_pointer']]['bounds']
+            x, y = click['point']
+            self.assertTrue(left <= x < right and top <= y < bottom)
+        reports = [r for r in rows if 'related_native_faction' in r]
+        names = [r for r in reports if 'detail' in r['checkpoint'] and '/concurrent_right_pane/' not in r['pointer']]
+        self.assertEqual(len(names), 6)
+        self.assertEqual({r['observed_faction_slot'] for r in names}, {1})
+        concurrent = [r for r in reports if '/concurrent_right_pane/' in r['pointer']]
+        self.assertEqual({r['observed_faction_slot'] for r in concurrent}, {1, 3, 4, 6})
+        self.assertEqual({r['checkpoint'] for r in concurrent}, {'diplomatic-reselected-gaian-detail'})
+        sites = [r for r in rows if r['pointer'].endswith('/native_faction_and_city/tile_xy')]
+        self.assertEqual([r['point'] for r in sites], [[67, 57]] * 3)
+        self.assertTrue(all(r['actor'] == {'kind': 'base', 'owner_slot': 1, 'native_slot': 0} for r in sites))

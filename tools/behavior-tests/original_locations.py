@@ -1105,10 +1105,20 @@ def campaign_geometry(elements, path, checkpoint, viewport, metadata, kinds):
             reading = at_path(elements, field[:2])
             entry.update({key: reading[key] for key in ('painted_value', 'painted_years', 'painted_year',
                                                        'painted_percent', 'discipline') if key in reading})
-        if kind == 'rectangle' and len(field) >= 3 and field[0] in ('slots', 'measured_series', 'rows'):
-            if elements.get('view') in ('faction-dominance-chart', 'faction-dominance-graph', 'faction-who-is-who'):
-                if 'native_faction_slot' in (reported := at_path(elements, field[:2])):
+        panel_path = ('concurrent_right_pane',) if field[:1] == ('concurrent_right_pane',) else ()
+        panel_field = field[len(panel_path):]
+        if kind == 'rectangle' and len(panel_field) >= 3 and panel_field[0] in ('slots', 'measured_series', 'rows'):
+            panel = at_path(elements, panel_path) if panel_path else elements
+            if panel.get('view') in ('faction-dominance-chart', 'faction-dominance-graph', 'faction-who-is-who'):
+                if 'native_faction_slot' in (reported := at_path(panel, panel_field[:2])):
                     entry['observed_faction_slot'] = reported['native_faction_slot']
+        if isinstance(elements, dict) and elements.get('view') == 'classic-diplomatic-scan-gaian-detail':
+            city = elements['native_faction_and_city']
+            if kind == 'point' and field == ('native_faction_and_city', 'tile_xy'):
+                entry['actor'] = {'kind': 'base', 'owner_slot': city['native_owner_slot'], 'native_slot': city['native_base_slot']}
+                entry['label'] = city['city_name']
+            elif kind == 'rectangle' and field in (('rows', 0, 'bounds'), ('rows', 1, 'bounds')):
+                entry['observed_faction_slot'] = city['native_owner_slot']
         if isinstance(elements, dict) and elements.get('view') in ('classic-gaian-base-operations', 'base-operations-city-control'):
             if kind == 'point' and field[-2:] in (('native_city', 'tile_xy'), ('focused_native_city', 'tile_xy')):
                 city = at_path(elements, field[:-1])
@@ -1945,16 +1955,20 @@ def campaign_locations(directory, kinds=('rectangle',)):
                 frame['viewport_sha256'] = measured['viewport_frame_sha256']
             elif classic_colony:
                 frame['viewport_sha256'] = measured['frame_sha256']
+            measured_receipt = (measured.get('native_world_sha256')
+                                or measured.get('native_world_sha256_before_and_after_sample_window'))
             for entry in campaign_geometry(elements, path, checkpoint, viewport, frame, kinds):
                 if link := entry.get('related_native_city'):
                     link['source_receipt_sha256'] = measured['native_world_sha256']
                 elif (entry.get('actor', {}).get('kind') == 'base'
                       and data.get('base_operations_report_scope')):
                     entry.setdefault('source_receipt_sha256', measured['native_world_sha256'])
+                if (entry.get('actor', {}).get('kind') == 'base' and data.get('diplomatic_scan_scope')):
+                    entry.setdefault('source_receipt_sha256', measured_receipt)
                 if (faction := entry.get('observed_faction_slot')) is not None:
                     settled, = data['settled_turns']
                     receipt = settled['provenance']['native_world_sha256']
-                    if receipt != measured['native_world_sha256']:
+                    if receipt != measured_receipt:
                         raise ValueError('Original faction report differs from its settled roster')
                     position, = (i for i, owner in enumerate(settled['all_factions']) if owner['slot'] == faction)
                     entry['related_native_faction'] = {
