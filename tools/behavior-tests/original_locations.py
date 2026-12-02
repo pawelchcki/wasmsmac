@@ -1475,6 +1475,11 @@ def classic_colony_campaign_pointers(document, metadata, viewport, kinds=('point
                         left, top, right, bottom = box['bounds']
                         if left <= point[0] < right and top <= point[1] < bottom:
                             candidates.append(box['pointer'])
+            if not candidates and action['label'].endswith(' CITIZEN JOB'):
+                for j, portrait in enumerate(elements['citizen_portraits']):
+                    left, top, right, bottom = portrait['bounds']
+                    if left <= point[0] < right and top <= point[1] < bottom:
+                        candidates.append(json_pointer((*path, 'citizen_portraits', j, 'bounds')))
             control, = candidates
             if 'point' not in kinds:
                 continue
@@ -1529,6 +1534,30 @@ def classic_city_readback_native_locations(document, frames, metadata):
         for i, event in enumerate(build['measured_city_phases']):
             yield city_location(('observed_command_nexus_build', 'measured_city_phases', i, 'city'),
                                 event['checkpoint'], event['city'], event['native_world_sha256'])
+    assignment = document.get('pre_advance_citizen_assignment', {})
+    allocation_groups = ((('pre_advance_citizen_assignment', 'capital_allocation_phases'), 'city',
+                          assignment.get('capital_allocation_phases', ())),
+                         (('ordinary_capital_allocation_samples',), 'capital',
+                          document.get('ordinary_capital_allocation_samples', ())))
+    for path, key, samples in allocation_groups:
+        for i, sample in enumerate(samples):
+            checkpoint = sample['checkpoint']
+            city = sample[key]
+            frame = frames[checkpoint]
+            yield dict(metadata, checkpoint=checkpoint, pointer=json_pointer((*path, i, key)),
+                       kind='point', space=MAP_TILE, label=city['name'], point=[city['x'], city['y']], fields=['x', 'y'],
+                       viewport_sha256=frame['frame_sha256'], source_receipt_sha256=frame['native_world_sha256'],
+                       native_allocation_sha256=sample['all_city_allocation_sha256'],
+                       worked_tile_mask=city['worked_tile_mask'], specialist_count=city['specialist_count'],
+                       nutrients_intake=city['nutrients_intake'], minerals_intake=city['minerals_intake'],
+                       actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['slot']})
+    for site, phases in document.get('measured_rival_city_phases', {}).items():
+        for i, phase in enumerate(phases):
+            path = ('measured_rival_city_phases', site, i)
+            checkpoint, receipt = phase['checkpoint'], phase['native_world_sha256']
+            yield city_location((*path, 'city'), checkpoint, phase['city'], receipt)
+            for j, unit in enumerate(phase['measured_home_actors']):
+                yield unit_location((*path, 'measured_home_actors', j), checkpoint, unit, receipt)
     for i, site in enumerate(document.get('morgan_site_phases', ())):
         path = ('morgan_site_phases', i)
         checkpoint, receipt = site['checkpoint'], site['native_world_sha256']

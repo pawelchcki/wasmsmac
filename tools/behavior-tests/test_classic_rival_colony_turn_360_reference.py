@@ -2,7 +2,7 @@
 
 import unittest
 
-from original_locations import VIEWPORT_SPACE, campaign_locations
+from original_locations import MAP_TILE, VIEWPORT_SPACE, campaign_locations
 from test_classic_rival_colony_turn_180_reference import ROOT, cities
 from test_classic_rival_colony_turn_350_reference import CitizenCadenceSlice
 
@@ -47,3 +47,16 @@ class ClassicRivalColonyTurn360Tests(CitizenCadenceSlice, unittest.TestCase):
         last = self.turns[2461]
         self.assertEqual(len(cities(last)),37)
         self.assertEqual(sum(len(x['units']) for x in last['all_factions'])+len(last['neutral_units']),142)
+
+
+    def test_public_rival_city_and_homed_actor_locations(self):
+        rows = [r for r in campaign_locations(ROOT, ('point',)) if r['case'] == self.case
+                and r['pointer'].startswith('/measured_rival_city_phases/')]
+        self.assertTrue(all(r['space'] == MAP_TILE for r in rows))
+        morgan = [r for r in rows if r['label'] == 'Morgan Distribution']
+        self.assertEqual([(r['point'], r['production_project'], r['production_minerals']) for r in morgan],
+                         [([57, 41], -29, 97), *[([57, 41], -44, n) for n in (3, 3, 12, 29)]])
+        self.assertNotEqual(morgan[1]['source_receipt_sha256'], morgan[2]['source_receipt_sha256'])
+        defender = [r for r in rows if r['checkpoint'] == 'my2453-advance'
+                    and r.get('home_base_id') == 36 and r.get('native_design_id') == 260]
+        self.assertEqual([(r['point'], r['actor']['owner_slot'], r['order_code']) for r in defender], [([49, 45], 4, 2)])

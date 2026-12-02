@@ -2,7 +2,7 @@
 
 import unittest
 
-from original_locations import VIEWPORT_SPACE, campaign_locations
+from original_locations import MAP_TILE, VIEWPORT_SPACE, campaign_locations
 from state_trace.oak_production_milestones_contract import digest
 from test_classic_rival_colony_turn_180_reference import CadenceSlice, ROOT
 
@@ -83,3 +83,22 @@ class ClassicRivalColonyTurn350Tests(CitizenCadenceSlice, unittest.TestCase):
         view = self.checkpoints[notice['checkpoint']]['observed_elements']
         self.assertTrue(any('HAS RECEDED FROM PERIHELION' in line['label'] for line in view['message']))
         self.assertEqual(self.actions[notice['checkpoint']]['bounds'],[182,422,840,442])
+
+
+    def test_public_citizen_inputs_and_allocation_states(self):
+        rows = [r for r in campaign_locations(ROOT, ('point', 'rectangle')) if r['case'] == self.case]
+        rectangles = {r['pointer']: r for r in rows if r['kind'] == 'rectangle'}
+        clicks = [r for r in rows if r['space'] == VIEWPORT_SPACE and r['label'] == 'OPEN FIFTH CITIZEN JOB']
+        self.assertEqual(len(clicks), 3)
+        for click in clicks:
+            control = rectangles[click['control_pointer']]
+            self.assertEqual((click['point'], control['bounds']), ([479, 652], [461, 628, 499, 676]))
+            self.assertEqual(click['viewport_sha256'], control['viewport_sha256'])
+        allocations = [r for r in rows if r['space'] == MAP_TILE and '/capital_allocation_phases/' in r['pointer']]
+        self.assertEqual(len(allocations), 14)
+        self.assertEqual({tuple(r['point']) for r in allocations}, {(67, 57)})
+        before, after = allocations[0], allocations[-1]
+        self.assertEqual(before['native_allocation_sha256'], after['native_allocation_sha256'])
+        applied = next(r for r in allocations if r['checkpoint'].endswith('-technician-applied'))
+        self.assertNotEqual(applied['native_allocation_sha256'], before['native_allocation_sha256'])
+        self.assertEqual((applied['specialist_count'], applied['nutrients_intake'], applied['minerals_intake']), (1, 10, 4))
