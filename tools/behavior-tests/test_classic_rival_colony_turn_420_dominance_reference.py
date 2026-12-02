@@ -103,6 +103,9 @@ class ClassicRivalColonyDominanceReplayTests(unittest.TestCase):
         self.assertEqual((len(self.record['human_measured_geometry']), len(self.record['actual_inputs'])), (21, 18))
         records = [row for row in campaign_locations(ROOT, ('rectangle',)) if row['case'] == self.case]
         for stage, bounds in [('dominance-chart-focused', [493, 594, 682, 614]),
+                              ('dominance-chart', [272, 603, 491, 673]),
+                              ('dominance-chart-repeated', [272, 603, 491, 673]),
+                              ('dominance-graph', [272, 602, 492, 675]),
                               ('dominance-chart', [367, 622, 396, 670]),
                               ('dominance-graph', [283, 626, 483, 669]),
                               ('dominance-who', [308, 590, 376, 601])]:

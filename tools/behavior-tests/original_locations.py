@@ -56,6 +56,7 @@ MAP_TILE = 'original-map-tile'
 CAMERA_PIXEL = 'original-map-camera-pixel-origin'
 GEOMETRY_FIELDS = {
     'frame', 'paint', 'plate', 'icon', 'glyph_span', 'bar_track', 'bar_fill',
+    'chart_area', 'graph_area',
     'field_outline', 'focus_outline', 'track', 'thumb', 'selection',
     'card', 'checkbox', 'decrease', 'down', 'faction_emblem', 'field', 'fill',
     'flag', 'glyph', 'highlight', 'left_connector', 'local_surface', 'lock',
