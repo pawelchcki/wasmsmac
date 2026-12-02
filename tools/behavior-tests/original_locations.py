@@ -17,7 +17,8 @@ from state_trace.new_jerusalem_campaign_locations import new_jerusalem_campaign_
 from state_trace.original_resonance_locations import resonance_workshop_locations
 from state_trace.original_route_locations import (
     RECOVERED_ARMOR_CANCEL_SOURCE, RECOVERED_BIO_ENGINEERING_SOURCE,
-    RECOVERED_FIELD_MODULATION_SOURCE, RECOVERED_NETWORK_OVERLOAD_SOURCE, RECOVERED_OAK_ROLLOVER_SOURCE,
+    RECOVERED_FIELD_MODULATION_SOURCE, RECOVERED_NETWORK_NODE_SOURCE, RECOVERED_NETWORK_OVERLOAD_SOURCE,
+    RECOVERED_OAK_ROLLOVER_SOURCE,
     RECOVERED_RESEARCH_SOURCE, RECOVERED_RESERVE_SOURCE, RECOVERED_SUNSPOT_SOURCE, RECOVERED_VACCINE_SOURCE,
     acknowledged_campaign_locations, asteroid_campaign_locations, dual_workshop_campaign_locations,
     gaian_relocation_campaign_locations,
@@ -1571,6 +1572,7 @@ def campaign_locations(directory, kinds=('rectangle',)):
     yield from recovered_save_campaign_locations(directory, kinds, source=RECOVERED_BIO_ENGINEERING_SOURCE)
     yield from recovered_save_campaign_locations(directory, kinds, source=RECOVERED_VACCINE_SOURCE)
     yield from recovered_save_campaign_locations(directory, kinds, source=RECOVERED_NETWORK_OVERLOAD_SOURCE)
+    yield from recovered_save_campaign_locations(directory, kinds, source=RECOVERED_NETWORK_NODE_SOURCE)
     yield from solar_flare_campaign_locations(directory, kinds)
     yield from asteroid_campaign_locations(directory, kinds)
     yield from acknowledged_campaign_locations(directory, kinds)

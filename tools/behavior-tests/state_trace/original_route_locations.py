@@ -35,6 +35,7 @@ RECOVERED_SUNSPOT_SOURCE = RECOVERED_ARMOR_CANCEL_SOURCE.with_name('citizen-gaia
 RECOVERED_BIO_ENGINEERING_SOURCE = RECOVERED_SUNSPOT_SOURCE.with_name('citizen-gaian-my3391.json')
 RECOVERED_VACCINE_SOURCE = RECOVERED_BIO_ENGINEERING_SOURCE.with_name('citizen-gaian-my3401.json')
 RECOVERED_NETWORK_OVERLOAD_SOURCE = RECOVERED_VACCINE_SOURCE.with_name('citizen-gaian-my3411.json')
+RECOVERED_NETWORK_NODE_SOURCE = RECOVERED_NETWORK_OVERLOAD_SOURCE.with_name('citizen-gaian-my3421.json')
 SOLAR_FLARE_SOURCE = Path('state_trace/solar-flare-campaign-observations/citizen-gaian-my2666.json')
 ASTEROID_SOURCE = Path('state_trace/asteroid-campaign-observations/citizen-gaian-my2682.json')
 COMMAND_NEXUS_SOURCE = Path('state_trace/command-nexus-campaign-observations/citizen-gaian-command-nexus.json')
@@ -1944,6 +1945,44 @@ def oak_production_location(metadata, path, checkpoint, city, frame, receipt, na
                 actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['base_slot']})
 
 
+def same_year_network_node_locations(document, geometry, metadata, kinds, viewport):
+    audit = document['audit']
+    source = next(episode for episode in audit['episodes'] if episode['source']['sha256'] == geometry['receipt_sha256'])
+    measured = source['measurement']
+    if (geometry['terminal'], geometry['native_capital']) != (measured['terminal_original_world_sha256'], measured['capital']):
+        raise ValueError('Network Node returned-map location differs from the original same-year receipt')
+    original_actions = {row['index']: row for row in audit['same_year_network_node_actions']}
+    for i, stage in enumerate(geometry['original_views']):
+        ordinal, point = stage['action_index'], stage['input_point']
+        if point != original_actions[ordinal]['point']:
+            raise ValueError('Measured Network Node location differs from the original same-year action')
+        meta = dict(metadata, checkpoint=stage['id'], original_action_index=ordinal,
+                    source_receipt_sha256=stage['source_receipt_sha256'])
+        for j, element in enumerate(stage['paint']):
+            path = ('same_year_node', 'original_views', i, 'paint', j, 'bounds')
+            named = stage['measured_frame_sha256']
+            if 'rectangle' in kinds:
+                yield rectangle(dict(meta, viewport_sha256=named), path, element['label'], element['bounds'],
+                                viewport_size=viewport, role=element['role'])
+            if 'point' in kinds and element['id'] == stage['activated_control']:
+                x, y = point
+                x0, y0, x1, y1 = element['bounds']
+                if not (x0 <= x < x1 and y0 <= y < y1):
+                    raise ValueError('Original Network Node input falls outside its observed control')
+                actual = stage['actual_frame_sha256']
+                yield dict(meta, pointer=pointer(('same_year_node', 'original_views', i, 'input_point')),
+                           kind='point', space=VIEWPORT_SPACE, label=element['label'], point=point,
+                           viewport_size=viewport, viewport_sha256=actual, control_pointer=pointer(path),
+                           control_viewport_sha256=named, control_measurement_frame_sha256=actual,
+                           control_region_rgb_sha256=stage['control_crop_rgb_sha256'])
+    if 'point' in kinds:
+        capital = geometry['native_capital']
+        yield dict(metadata, checkpoint='returned-map', source_receipt_sha256=geometry['terminal'],
+                   viewport_sha256=geometry['terminal_frame'], kind='point', space=MAP_TILE,
+                   pointer=pointer(('same_year_node', 'native_capital', 'tile')), label=capital['name'],
+                   point=capital['tile'], actor={'kind': 'base', 'owner_slot': capital['owner'], 'native_slot': capital['slot']})
+
+
 def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source=RECOVERED_SAVE_SOURCE):
     geometry_source = source.with_name(f'{source.stem}-geometry.json')
     path = directory / source
@@ -1961,6 +2000,9 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
     common = dict(source=source.as_posix(), edition='alien-crossfire', executable_sha256=EXECUTABLE,
                   case=source.stem, observation_mode=document['mode'], original_epoch='recovery')
     audit = document['audit']
+    if node := geometry.get('same_year_node'):
+        provenance = dict(common, source=geometry_source.as_posix(), case=f'{source.stem}-same-year-node')
+        yield from same_year_network_node_locations(document, node, provenance, kinds, viewport)
     for i, stage in enumerate(document['route']):
         for entry in stage_locations(source, document, ('route', i), stage, kinds):
             yield dict(entry, observation_mode=document['mode'], original_epoch=stage['epoch'],
