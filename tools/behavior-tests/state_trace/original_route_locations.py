@@ -60,11 +60,12 @@ RECOVERED_STASIS_GARRISON_SOURCE = RECOVERED_XENOEMPATHY_SOURCE.with_name('citiz
 RECOVERED_LATE_MARKET_SOURCE = RECOVERED_STASIS_GARRISON_SOURCE.with_name('citizen-gaian-my3641.json')
 RECOVERED_EPIDEMIC_SOURCE = RECOVERED_LATE_MARKET_SOURCE.with_name('citizen-gaian-my3651.json')
 RECOVERED_GAIAN_GROWTH_SOURCES = tuple(RECOVERED_EPIDEMIC_SOURCE.with_name(f'citizen-gaian-my{year}.json')
-                                      for year in (3661, 3671, 3681, 3691, 3701, 3711, 3721))
+                                      for year in (3661, 3671, 3681, 3691, 3701, 3711, 3721, 3731))
 RECOVERED_PHOLUS_SOURCE = RECOVERED_EPIDEMIC_SOURCE.with_name('citizen-gaian-my3681.json')
 RECOVERED_FOURTH_OAK_RESET_SOURCE = RECOVERED_EPIDEMIC_SOURCE.with_name('citizen-gaian-my3701.json')
 RECOVERED_SOLAR_STORM_SOURCE = RECOVERED_EPIDEMIC_SOURCE.with_name('citizen-gaian-my3711.json')
 RECOVERED_ORBITAL_REBUILD_SOURCE = RECOVERED_EPIDEMIC_SOURCE.with_name('citizen-gaian-my3721.json')
+RECOVERED_REPEAT_SOLAR_STORM_SOURCE = RECOVERED_EPIDEMIC_SOURCE.with_name('citizen-gaian-my3731.json')
 SOLAR_FLARE_SOURCE = Path('state_trace/solar-flare-campaign-observations/citizen-gaian-my2666.json')
 ASTEROID_SOURCE = Path('state_trace/asteroid-campaign-observations/citizen-gaian-my2682.json')
 COMMAND_NEXUS_SOURCE = Path('state_trace/command-nexus-campaign-observations/citizen-gaian-command-nexus.json')
@@ -2662,6 +2663,22 @@ def post_save_satellite_locations(document, geometry, source, geometry_source, m
                        actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['base_slot']})
 
 
+def shared_previous_satellite_inputs(directory, document, metadata, viewport):
+    shared = document['audit']['shared_prior_post_save_satellite']
+    previous_source = RECOVERED_ORBITAL_REBUILD_SOURCE
+    previous_geometry = previous_source.with_name(f'{previous_source.stem}-geometry.json')
+    raw = (directory / previous_source).read_bytes()
+    if sha256(raw).hexdigest() != shared['archive_sha256']:
+        raise ValueError('Shared earlier Satellite Summary differs from its original archive')
+    previous = json.loads(raw)
+    geometry = json.loads((directory / previous_geometry).read_bytes())
+    if (geometry['case'], geometry['campaign_sha256']) != (previous_source.stem, shared['archive_sha256']):
+        raise ValueError('Shared earlier Satellite Summary differs from its measured controls')
+    return {entry['original_action_index']: entry for entry in post_save_satellite_locations(
+        previous, geometry, previous_source, previous_geometry, metadata, ('point',), viewport)
+            if entry['space'] == VIEWPORT_SPACE}
+
+
 def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source=RECOVERED_SAVE_SOURCE):
     geometry_source = source.with_name(f'{source.stem}-geometry.json')
     path = directory / source
@@ -2711,7 +2728,7 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
         if source == RECOVERED_FOURTH_OAK_RESET_SOURCE:
             yield from oak_stock_reset_locations(audit, common, 'fourth')
             yield from oak_pending_actor_locations(audit, geometry, dict(common, source=geometry_source.as_posix()))
-        if source == RECOVERED_SOLAR_STORM_SOURCE:
+        if source in (RECOVERED_SOLAR_STORM_SOURCE, RECOVERED_REPEAT_SOLAR_STORM_SOURCE):
             yield from solar_storm_project_readback_locations(audit, geometry, dict(common, source=geometry_source.as_posix()))
     if source == RECOVERED_OAK_GRAVSHIP_SOURCE:
         provenance = dict(common, source=geometry_source.as_posix(), case=f'{source.stem}-oak-gravship')
@@ -2936,7 +2953,7 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
                 selectable = element_id in ('ok', 'ok-control') or (element_id.startswith('card-') and element_id[5:].isdecimal())
                 if selectable and x0 <= point[0] < x1 and y0 <= point[1] < y1:
                     controls[info['index']] = record
-                if 'rectangle' in kinds and not (source == RECOVERED_SOLAR_STORM_SOURCE
+                if 'rectangle' in kinds and not (source in (RECOVERED_SOLAR_STORM_SOURCE, RECOVERED_REPEAT_SOLAR_STORM_SOURCE)
                                                   and info['index'] in expanded_solar_storm_paint):
                     yield record
             if 'point' in kinds:
@@ -3148,6 +3165,8 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
     if source == RECOVERED_ORBITAL_REBUILD_SOURCE:
         yield from post_save_satellite_locations(document, geometry, source, geometry_source, common, kinds, viewport)
     if 'point' in kinds:
+        shared_inputs = (shared_previous_satellite_inputs(directory, document, common, viewport)
+                         if source == RECOVERED_REPEAT_SOLAR_STORM_SOURCE else {})
         market_readbacks = {}
         if source in (RECOVERED_HERCULES_MARKET_SOURCE, RECOVERED_MARKET_DEADLINES_SOURCE,
                       RECOVERED_CENTAURI_EMPATHY_SOURCE, RECOVERED_CAPITAL_HAZE_SOURCE,
@@ -3209,6 +3228,12 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
                     meta['control_region_rgb_sha256'] = matched_region
                     meta['control_viewport_sha256'] = control['measurement_reference_viewport_sha256']
                     meta['control_measurement_frame_sha256'] = control['viewport_sha256']
+            if shared := shared_inputs.get(index):
+                if (action['point'], meta['viewport_sha256']) != (shared['point'], shared['viewport_sha256']):
+                    raise ValueError('Original shared Satellite Summary action differs from its first capture')
+                meta['related_control'] = shared['related_control']
+                meta['shared_original_input'] = {field: shared[field] for field in ('source', 'pointer', 'viewport_sha256')}
+                label = shared['label']
             if index in matched_controls:
                 control, click, transport = matched_controls[index]
                 if click['actual_frame']['sha256'] != meta['viewport_sha256']:
