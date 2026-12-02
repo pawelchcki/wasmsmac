@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "name": "Original Classic stock Former land height and Aquifer execution",
+  "cases": [
+    {
+      "id": "classic-extended-land-former-raise",
+      "algorithm": "state_trace.classic_extended_land_former.v1",
+      "input": {
+        "effect": "raise",
+        "command": "TERRAFORM UP",
+        "payment_verb": "RAISE",
+        "starting_technologies": [
+          "EnvEcon"
+        ],
+        "starting_energy_bonus": 250,
+        "rocky_plateau": true,
+        "movement": "KP_Right",
+        "last_native_turn": 16
+      }
+    },
+    {
+      "id": "classic-extended-land-former-lower",
+      "algorithm": "state_trace.classic_extended_land_former.v1",
+      "input": {
+        "effect": "lower",
+        "command": "TERRAFORM DOWN",
+        "payment_verb": "LOWER",
+        "starting_technologies": [
+          "EnvEcon"
+        ],
+        "starting_energy_bonus": 250,
+        "rocky_plateau": true,
+        "movement": "KP_Right",
+        "last_native_turn": 16
+      }
+    },
+    {
+      "id": "classic-extended-land-former-level",
+      "algorithm": "state_trace.classic_extended_land_former.v1",
+      "input": {
+        "effect": "level",
+        "command": "TERRAFORM LEVEL",
+        "payment_verb": null,
+        "starting_technologies": [
+          "EnvEcon"
+        ],
+        "starting_energy_bonus": 250,
+        "rocky_plateau": true,
+        "movement": "KP_Right",
+        "last_native_turn": 16
+      }
+    },
+    {
+      "id": "classic-extended-land-former-aquifer",
+      "algorithm": "state_trace.classic_extended_land_former.v1",
+      "input": {
+        "effect": "aquifer",
+        "command": "DRILL TO AQUIFER",
+        "payment_verb": null,
+        "starting_technologies": [
+          "EcoEng"
+        ],
+        "starting_energy_bonus": null,
+        "rocky_plateau": false,
+        "movement": "KP_Next",
+        "last_native_turn": 24
+      }
+    }
+  ]
+}

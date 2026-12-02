@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "name": "Original Classic stock Former installs Bunker, Airbase and Thermal Borehole",
+  "cases": [
+    {
+      "id": "classic-extended-land-former-bunker",
+      "algorithm": "state_trace.classic_extended_land_former.v1",
+      "input": {
+        "effect": "bunker",
+        "command": "CONSTRUCT BUNKER",
+        "payment_verb": null,
+        "starting_technologies": [
+          "MilAlg"
+        ],
+        "starting_energy_bonus": null,
+        "rocky_plateau": false,
+        "movement": "KP_Next",
+        "last_native_turn": 9,
+        "item_flag": 2048,
+        "replace_farm": false
+      }
+    },
+    {
+      "id": "classic-extended-land-former-airbase",
+      "algorithm": "state_trace.classic_extended_land_former.v1",
+      "input": {
+        "effect": "airbase",
+        "command": "CONSTRUCT AIRBASE",
+        "payment_verb": null,
+        "starting_technologies": [
+          "DocAir"
+        ],
+        "starting_energy_bonus": null,
+        "rocky_plateau": false,
+        "movement": "KP_Next",
+        "last_native_turn": 15,
+        "item_flag": 262144,
+        "replace_farm": false
+      }
+    },
+    {
+      "id": "classic-extended-land-former-borehole",
+      "algorithm": "state_trace.classic_extended_land_former.v1",
+      "input": {
+        "effect": "borehole",
+        "command": "CONSTRUCT THERMAL BOREHOLE",
+        "payment_verb": null,
+        "starting_technologies": [
+          "EcoEng"
+        ],
+        "starting_energy_bonus": null,
+        "rocky_plateau": false,
+        "movement": "KP_Next",
+        "last_native_turn": 32,
+        "item_flag": 16777216,
+        "replace_farm": true
+      }
+    }
+  ]
+}
