@@ -97,3 +97,19 @@ class ClassicRivalColonyHurryReplayTests(unittest.TestCase):
                               ('hurry-payment-draft-repeat', [211, 410, 508, 430])]:
             self.assertTrue(any(row['space'] == VIEWPORT_SPACE and row['checkpoint'] == stage and
                                 row['bounds'] == bounds for row in index), (stage, bounds))
+
+    def test_public_original_hurry_controls_and_native_stock_positions(self):
+        rows = [r for r in campaign_locations(ROOT, ('point', 'rectangle')) if r['case'] == self.case]
+        clicks = [r for r in rows if r['kind'] == 'point' and r['space'] == VIEWPORT_SPACE]
+        self.assertEqual(len(clicks), 20)
+        indexes = {r['pointer']: r for r in rows if r['kind'] == 'rectangle'}
+        by_checkpoint = {r['checkpoint']: r for r in clicks}
+        for name in ('hurry-payment-draft', 'hurry-payment-draft-repeat'):
+            click = by_checkpoint[name]
+            self.assertEqual(self.actions[name]['bounds'], indexes[click['control_pointer']]['bounds'])
+        stages = {r['checkpoint']: r for r in rows if 'waiting_production_projects' in r}
+        self.assertEqual(len(stages), 17)
+        for checkpoint, stock in (('hurry-canceled-city', 0), ('hurry-paid-city', 2), ('my2522-advance', 2)):
+            record = stages[checkpoint]
+            self.assertEqual((record['point'], record['production_project'], record['production_minerals'],
+                              record['waiting_production_projects']), ([67, 57], 68, stock, []))

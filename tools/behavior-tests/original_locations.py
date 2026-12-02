@@ -1507,6 +1507,16 @@ def classic_colony_campaign_pointers(document, metadata, viewport, kinds=('point
                 left, top, right, bottom = toggle['bounds']
                 if toggle['label'] == 'MENU' and left <= point[0] < right and top <= point[1] < bottom:
                     candidates.append(json_pointer((*path, 'menu_toggle', 'bounds')))
+            if not candidates and action['label'].startswith(('WAITING SLOT ', 'OPEN WAITING SLOT ')) and (
+                    waiting := elements.get('waiting_queue')):
+                for j, slot in enumerate(waiting['rows']):
+                    labels = (f"WAITING SLOT {slot['slot']}", f"OPEN WAITING SLOT {slot['slot']} CONTEXT")
+                    if action['label'] not in labels:
+                        continue
+                    left, top, right, bottom = slot['caption']['bounds']
+                    x0, y0, x1, y1 = action['bounds']
+                    if x0 <= left <= point[0] < right <= x1 and y0 <= top <= point[1] < bottom <= y1:
+                        candidates.append(json_pointer((*path, 'waiting_queue', 'rows', j, 'caption', 'bounds')))
             if not candidates and action['label'].endswith(' CITIZEN JOB'):
                 for j, portrait in enumerate(elements['citizen_portraits']):
                     left, top, right, bottom = portrait['bounds']
@@ -1676,32 +1686,34 @@ def classic_rover_support_locations(samples, geometry, metadata):
                        actor={'kind': 'unit', 'owner_slot': unit['owner'], 'native_slot': unit['slot']})
 
 
-def classic_governor_city_locations(document, metadata):
+def classic_capital_project_locations(document, metadata, sample_key):
     geometry = {row['checkpoint']: row for row in document['human_measured_geometry']}
     for i, stage in enumerate(document['human_measured_geometry']):
         if 'full_base_record_receipt_sha256' not in stage or 'native_capital' not in stage:
             continue
         city = stage['native_capital']
+        governor = {'native_governor_word': city['governor_word']} if 'governor_word' in city else {}
         yield dict(metadata, checkpoint=stage['checkpoint'], kind='point', space=MAP_TILE,
                    label=city['name'], point=city['native_tile'],
                    viewport_sha256=stage['frame_sha256'], source_receipt_sha256=stage['full_base_record_receipt_sha256'],
                    native_world_sha256=stage['native_world_sha256'],
                    pointer=json_pointer(('human_measured_geometry', i, 'native_capital', 'native_tile')),
-                   native_governor_word=city['governor_word'], production_project=city['project'],
+                   production_project=city['project'], **governor,
                    production_minerals=city['minerals'], waiting_production_projects=city['waiting'],
                    actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['slot']})
-    for i, sample in enumerate(document['post_toggle_capital_samples']):
+    for i, sample in enumerate(document[sample_key]):
         checkpoint = sample['checkpoint']
         frame = geometry[checkpoint]
         if sample['native_world_sha256'] != frame['native_world_sha256']:
-            raise ValueError(f'Original Governor production differs from the measured world at {checkpoint}')
+            raise ValueError(f'Original capital production differs from the measured world at {checkpoint}')
         city = sample['capital']
+        surplus = {'raw_minerals_surplus': sample['observed_mineral_surplus_word']} if 'observed_mineral_surplus_word' in sample else {}
         yield dict(metadata, checkpoint=checkpoint, kind='point', space=MAP_TILE,
                    label=city['name'], point=city['native_tile'],
                    viewport_sha256=frame['frame_sha256'], source_receipt_sha256=sample['native_world_sha256'],
-                   pointer=json_pointer(('post_toggle_capital_samples', i, 'capital', 'native_tile')),
+                   pointer=json_pointer((sample_key, i, 'capital', 'native_tile')),
                    production_project=city['project'], production_minerals=city['minerals'],
-                   waiting_production_projects=city['waiting'], raw_minerals_surplus=sample['observed_mineral_surplus_word'],
+                   waiting_production_projects=city['waiting'], **surplus,
                    actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['slot']})
 
 
@@ -1819,8 +1831,10 @@ def campaign_locations(directory, kinds=('rectangle',)):
         if 'point' in kinds and classic_colony and (support := data.get('rover_formers_support_notice_native_samples')):
             geometry = {row['checkpoint']: row for row in data['human_measured_geometry']}
             yield from classic_rover_support_locations(support, geometry, metadata)
-        if 'point' in kinds and classic_colony and 'governor_edit_guard' in data:
-            yield from classic_governor_city_locations(data, metadata)
+        if 'point' in kinds and classic_colony:
+            for sample_key in ('post_toggle_capital_samples', 'queue_through_turn_samples', 'hurry_through_turn_samples'):
+                if sample_key in data:
+                    yield from classic_capital_project_locations(data, metadata, sample_key)
         if 'point' in kinds and classic_colony and 'field_sensor_order' in data:
             geometry = {row['checkpoint']: row for row in data['human_measured_geometry']}
             yield from classic_sensor_order_locations(data, geometry, metadata)

@@ -107,3 +107,19 @@ class ClassicRivalColonyQueueReplayTests(unittest.TestCase):
                               ('my2522-incoming-default-yes', [183, 436, 838, 456])]:
             self.assertTrue(any(row['space'] == VIEWPORT_SPACE and row['checkpoint'] == stage and
                                 row['bounds'] == bounds for row in records), (stage, bounds))
+
+    def test_public_original_queue_inputs_and_native_base_positions(self):
+        rows = [r for r in campaign_locations(ROOT, ('point', 'rectangle')) if r['case'] == self.case]
+        rectangles = {r['pointer']: r for r in rows if r['kind'] == 'rectangle'}
+        clicks = [r for r in rows if r['kind'] == 'point' and r['space'] == VIEWPORT_SPACE]
+        self.assertEqual(len(clicks), 29)
+        slot = [r for r in clicks if r['label'] in ('OPEN WAITING SLOT 1 CONTEXT', 'WAITING SLOT 1')]
+        self.assertEqual([r['point'] for r in slot], [[182, 605]] * 2)
+        self.assertEqual([rectangles[r['control_pointer']]['bounds'] for r in slot], [[149, 602, 232, 609]] * 2)
+        stages = {r['checkpoint']: r for r in rows if 'waiting_production_projects' in r}
+        self.assertEqual(len(stages), 24)
+        for checkpoint, queue in (('queue-head-inserted', [-8, -4, 0]), ('queue-head-canceled', [-4, 0]),
+                                  ('queue-head-committed', [-8, -4, 0]), ('my2522-advance', [-8, -4, 0])):
+            record = stages[checkpoint]
+            self.assertEqual((record['point'], record['production_project'], record['production_minerals'],
+                              record['waiting_production_projects']), ([67, 57], 68, 0, queue))
