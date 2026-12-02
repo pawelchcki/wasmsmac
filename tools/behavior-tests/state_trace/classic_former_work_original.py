@@ -25,7 +25,6 @@ from ui.vision import VisionError
 
 CASES = Path(__file__).with_name('cases') / 'classic-former-work.json'
 HOVERED_MENU = {(136, 69, 28), (161, 86, 15), (255, 255, 255)}
-ROOT_MENU_BORDER = (14, 34, 67)
 TERRAIN_FIELDS = {'contour', 'climate', 'rockiness', 'items', 'landmarks'}
 WORK_BITS = {
     'CULTIVATE FARM': 0x8000, 'CONSTRUCT MINE': 0x10, 'CONSTRUCT SOLAR COLLECTOR': 0x40,
@@ -84,29 +83,17 @@ def map_layout(image, ocr, year):
     ):
         if ink not in image.crop(area).getdata() and not caption:
             continue
-        readback = {}
-        try:
-            label = text(image, area, ink, ocr)
-        except VisionError:
-            if caption:
-                raise
-            label = None
-            readback['readback'] = 'ambiguous-ocr'
+        label = text(image, area, ink, ocr)
         if caption and label.replace(' ', '') != caption.replace(' ', ''):
             raise VisionError('Original Classic painted year differs from the native turn')
-        rows.append(element(identity, 'text', label, bounds(image, area, {ink}), 'glyph-pixels', **readback))
+        rows.append(element(identity, 'text', label, bounds(image, area, {ink}), 'glyph-pixels'))
     ys = [y for y in range(619, 701) if any(image.getpixel((x, y)) == hud.GREEN_TEXT for x in range(145, 239))]
     for index, (_, run) in enumerate(groupby(enumerate(ys), key=lambda pair: pair[1] - pair[0])):
         band = [y for _, y in run]
         area = (145, band[0], 239, band[-1] + 1)
         box = bounds(image, area, {hud.GREEN_TEXT})
-        try:
-            label = text(image, area, hud.GREEN_TEXT, ocr, compact=box[0] >= 180)
-        except VisionError:
-            rows.append(element(f'tile-text-{index}', 'text', None, box, 'glyph-pixels', 'tile-pane',
-                                readback='ambiguous-ocr'))
-        else:
-            rows.append(element(f'tile-text-{index}', 'text', label, box, 'glyph-pixels', 'tile-pane'))
+        label = text(image, area, hud.GREEN_TEXT, ocr, compact=box[0] >= 180)
+        rows.append(element(f'tile-text-{index}', 'text', label, box, 'glyph-pixels', 'tile-pane'))
     return layout(image, rows)
 
 
@@ -219,8 +206,6 @@ class Trace:
             locations = modal_layout(image, self.vision.vision)
         else:
             locations = map_layout(image, self.vision.vision, 2100 + state['world']['turn'])
-            if all(image.getpixel((4, y)) == ROOT_MENU_BORDER for y in range(349, 511)):
-                locations['elements'].extend(menu_layout(image, self.reader, False)['elements'])
         worker = state['world']['units'][self.slot]
         if (worker['owner'], worker['prototype_id'], worker['damage'], [worker['x'], worker['y']]) != (1, 1, 0, self.site):
             raise ProtocolError('Original Classic stock Former left the declared action site or changed identity')
@@ -265,9 +250,7 @@ class Trace:
         turn = current['world']['turn']
         if current['selection'] != [1, self.slot] or current['worker']['spent']:
             raise ProtocolError('Original Classic Former is not selected with movement at command time')
-        root = current
-        if not any(row['id'] == 'main-menu' for row in current['locations']['elements']):
-            root = self.checkpoint(f'menu-{index}', turn, click(self.driver, item(current, 'menu')), 'root')
+        root = self.checkpoint(f'menu-{index}', turn, click(self.driver, item(current, 'menu')), 'root')
         child = self.checkpoint(f'terraform-{index}', turn, click(self.driver, item(root, 'header-5')), 'terraform')
         options = [row for row in child['locations']['elements'] if row.get('parent') == 'terraform' and
                    (row['label'] or '').startswith(command)]
