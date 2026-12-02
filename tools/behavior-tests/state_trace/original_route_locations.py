@@ -56,6 +56,7 @@ RECOVERED_CENTAURI_EMPATHY_SOURCE = RECOVERED_MARKET_DEADLINES_SOURCE.with_name(
 RECOVERED_CAPITAL_HAZE_SOURCE = RECOVERED_CENTAURI_EMPATHY_SOURCE.with_name('citizen-gaian-my3601.json')
 RECOVERED_CROPS_SOURCE = RECOVERED_CAPITAL_HAZE_SOURCE.with_name('citizen-gaian-my3611.json')
 RECOVERED_XENOEMPATHY_SOURCE = RECOVERED_CROPS_SOURCE.with_name('citizen-gaian-my3621.json')
+RECOVERED_STASIS_GARRISON_SOURCE = RECOVERED_XENOEMPATHY_SOURCE.with_name('citizen-gaian-my3631.json')
 SOLAR_FLARE_SOURCE = Path('state_trace/solar-flare-campaign-observations/citizen-gaian-my2666.json')
 ASTEROID_SOURCE = Path('state_trace/asteroid-campaign-observations/citizen-gaian-my2682.json')
 COMMAND_NEXUS_SOURCE = Path('state_trace/command-nexus-campaign-observations/citizen-gaian-command-nexus.json')
@@ -2400,6 +2401,51 @@ def xenoempathy_site_locations(document, metadata):
                    actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
 
 
+def hercules_and_stasis_locations(document, geometry, metadata, kinds, viewport):
+    audit = document['audit']
+    prior = geometry['original_prior_hercules_region']
+    episode = audit['episodes'][prior['episode_index']]
+    m = episode['measurement']
+    if (prior['bounds'], prior['prior_frame_sha256'], prior['current_frame_sha256'],
+            prior['source_receipt_sha256'], prior['prior_original_year'], prior['current_original_year']) != (
+            m['exact_previous_original_region'], m['previous_frame_sha256'], m['current_frame_sha256'],
+            episode['source']['sha256'], m['previous_notice_year'], m['actual_pending_year']):
+        raise ValueError('Measured earlier Hercules region differs from the original approach receipt')
+    if 'rectangle' in kinds:
+        previous = dict(metadata, source=RECOVERED_STASIS_GARRISON_SOURCE.with_name(
+            f'{RECOVERED_STASIS_GARRISON_SOURCE.stem}-geometry.json').as_posix(),
+            checkpoint=f"MY{prior['prior_original_year']}:hercules-perihelion", viewport_sha256=prior['prior_frame_sha256'],
+            source_receipt_sha256=prior['source_receipt_sha256'])
+        yield rectangle(previous, ('original_prior_hercules_region', 'bounds'), 'Earlier Hercules approach panel',
+                        prior['bounds'], viewport_size=viewport, role='dialog',
+                        matched_region_rgb_sha256=prior['crop_rgb_sha256'],
+                        measurement_reference_viewport_sha256=prior['current_frame_sha256'])
+    if 'point' not in kinds:
+        return
+    yield from crop_expiry_locations(document, metadata)
+    i, closure = next((i, event) for i, event in enumerate(audit['episodes'])
+                      if event['source_id'].endswith('morgan-collections-dome-to-stasis-garrison-queue'))
+    stages = {stage['year']: stage for stage in document['route']}
+    for j, phase in enumerate(closure['measurement']['original_settlements']):
+        if (stage := stages.get(phase['year'])) is None:
+            continue
+        if phase['world']['sha256'] != stage['source']['checkpoint_sha256']:
+            raise ValueError('Original garrison locations differ from their strict settlement')
+        path = ('audit', 'episodes', i, 'measurement', 'original_settlements', j)
+        context = dict(metadata, checkpoint=stage['id'], kind='point', space=MAP_TILE,
+                       viewport_sha256=stage['source']['frame_sha256'], source_receipt_sha256=phase['world']['sha256'])
+        queue = phase['native_city_slot_8_queue']
+        yield dict(context, label='Morgan Collections', point=queue['tile'],
+                   pointer=pointer((*path, 'native_city_slot_8_queue', 'tile')),
+                   production_project=queue['project'], production_minerals=queue['minerals'],
+                   local_design_actor_count=phase['design_131_at_city'], native_design_id=131,
+                   actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
+        for k, (x, y, count) in enumerate(phase['all_design_131_world_tile_counts']):
+            yield dict(context, label='ECM Stasis Garrison', point=[x, y], fields=[0, 1],
+                       pointer=pointer((*path, 'all_design_131_world_tile_counts', k)),
+                       native_design_id=131, owner_slot=queue['owner'], cohort_tile_actor_count=count)
+
+
 def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source=RECOVERED_SAVE_SOURCE):
     geometry_source = source.with_name(f'{source.stem}-geometry.json')
     path = directory / source
@@ -2436,6 +2482,8 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
         if 'point' in kinds:
             yield from xenoempathy_site_locations(document, common)
             yield from crop_expiry_locations(document, common)
+    if source == RECOVERED_STASIS_GARRISON_SOURCE:
+        yield from hercules_and_stasis_locations(document, geometry, common, kinds, viewport)
     if source == RECOVERED_OAK_GRAVSHIP_SOURCE:
         provenance = dict(common, source=geometry_source.as_posix(), case=f'{source.stem}-oak-gravship')
         yield from oak_gravship_locations(document, geometry['same_year_oak_gravship'],
