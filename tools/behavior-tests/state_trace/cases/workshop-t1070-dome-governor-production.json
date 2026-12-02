@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "name": "Original TRACE1070 capital Governor production setting Cancel and commit",
+  "cases": [
+    {
+      "id": "workshop-t1070-dome-governor-production",
+      "algorithm": "reference.workshop_t1070_dome_governor_production.v1",
+      "input": {
+        "default_case": "workshop-t1070-dome-hurry-shortfall",
+        "default_archive_sha256": "2e8b48323a58731be48c5f115ed0f80187f5fc3363aec66c3912a01802addb7a",
+        "source_save_sha256": "07ff465c4084edf60dedcbf4a61ed81af21b5ce9e4af9c47693746d335f51615",
+        "source_native_turn": 1071,
+        "capital_tile": [0, 38],
+        "native_project": -25,
+        "governor_option": "manage-production",
+        "ordinary_turn_advances": 0
+      }
+    }
+  ]
+}
