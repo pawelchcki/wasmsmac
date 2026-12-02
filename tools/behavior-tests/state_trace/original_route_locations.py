@@ -26,6 +26,7 @@ RECOVERED_CAMPAIGN_GEOMETRY = RECOVERED_CAMPAIGN_SOURCE.with_name('citizen-gaian
 RECOVERED_SAVE_SOURCE = RECOVERED_CAMPAIGN_SOURCE.with_name('citizen-gaian-my3321.json')
 RECOVERED_SAVE_GEOMETRY = RECOVERED_SAVE_SOURCE.with_name('citizen-gaian-my3321-geometry.json')
 RECOVERED_RESERVE_SOURCE = RECOVERED_SAVE_SOURCE.with_name('citizen-gaian-my3331.json')
+RECOVERED_RESEARCH_SOURCE = RECOVERED_RESERVE_SOURCE.with_name('citizen-gaian-my3341.json')
 SOLAR_FLARE_SOURCE = Path('state_trace/solar-flare-campaign-observations/citizen-gaian-my2666.json')
 ASTEROID_SOURCE = Path('state_trace/asteroid-campaign-observations/citizen-gaian-my2682.json')
 COMMAND_NEXUS_SOURCE = Path('state_trace/command-nexus-campaign-observations/citizen-gaian-command-nexus.json')
@@ -1979,6 +1980,44 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
                 controls[native['index']] = record
             if 'rectangle' in kinds:
                 yield record
+    if episodes := audit.get('episodes'):
+        actions = {action['index']: action for action in document['original_inputs']}
+        settled_stages = {stage['id']: stage for stage in document['route']}
+        for i, episode in enumerate(episodes):
+            info = episode.get('input')
+            if info is None:
+                continue
+            actual = actions[info['index']]
+            point = actual['point']
+            meta = dict(common, checkpoint=episode['source_id'], original_action_index=info['index'],
+                        viewport_sha256=info['before_frame']['sha256'], source_receipt_sha256=episode['source']['sha256'])
+            for j, element in enumerate(episode['paint']):
+                record = rectangle(meta, ('audit', 'episodes', i, 'paint', j, 'bounds'),
+                                   element['label'], element['bounds'], viewport_size=viewport)
+                x0, y0, x1, y1 = element['bounds']
+                if element['id'] in ('ok', 'card-0', 'card-1') and x0 <= point[0] < x1 and y0 <= point[1] < y1:
+                    controls[info['index']] = record
+                if 'rectangle' in kinds:
+                    yield record
+            if 'point' in kinds:
+                measured = episode['measurement']
+                source_hash = episode['source']['sha256']
+                witnesses = [(('audit', 'episodes', i, 'measurement', field), measured[field], source_hash,
+                              episode['source_id'], info['before_frame']['sha256'])
+                             for field in ('previous_queue', 'authorized_queue') if field in measured]
+                witnesses.extend((('audit', 'episodes', i, 'measurement', 'original_queues_before_after', j), queue,
+                                  source_hash, episode['source_id'], info['before_frame']['sha256'])
+                                 for j, queue in enumerate(measured.get('original_queues_before_after', ())))
+                if settled := episode.get('first_settled'):
+                    stage = settled_stages[settled['stage']]
+                    witnesses.append((('audit', 'episodes', i, 'first_settled', 'queue'), settled['queue'],
+                                      settled['source']['sha256'], stage['id'], stage['source']['frame_sha256']))
+                for path, queue, receipt, checkpoint, frame in witnesses:
+                    yield dict(common, pointer=pointer((*path, 'tile')), kind='point', space=MAP_TILE,
+                               checkpoint=checkpoint, viewport_sha256=frame, label='The Hive Neural Amplifier queue',
+                               point=queue['tile'], source_receipt_sha256=receipt,
+                               production_project=queue['project'], production_minerals=queue['minerals'],
+                               actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
     matched_controls = {}
     save = audit['save_game']
     if 'confirmation' in save:

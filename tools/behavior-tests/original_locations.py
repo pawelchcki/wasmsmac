@@ -15,7 +15,7 @@ from state_trace.habitation_dome_availability import original_locations as habit
 from state_trace.lal_organic_council_locations import lal_organic_council_locations
 from state_trace.new_jerusalem_campaign_locations import new_jerusalem_campaign_locations
 from state_trace.original_route_locations import (
-    RECOVERED_RESERVE_SOURCE,
+    RECOVERED_RESEARCH_SOURCE, RECOVERED_RESERVE_SOURCE,
     acknowledged_campaign_locations, asteroid_campaign_locations, gaian_relocation_campaign_locations,
     lal_barter_campaign_locations, pact_break_campaign_locations, post_retirement_campaign_locations,
     prometheus_campaign_locations, recovered_campaign_locations, recovered_save_campaign_locations,
@@ -1513,6 +1513,7 @@ def campaign_locations(directory, kinds=('rectangle',)):
     yield from recovered_campaign_locations(directory, kinds)
     yield from recovered_save_campaign_locations(directory, kinds)
     yield from recovered_save_campaign_locations(directory, kinds, source=RECOVERED_RESERVE_SOURCE)
+    yield from recovered_save_campaign_locations(directory, kinds, source=RECOVERED_RESEARCH_SOURCE)
     yield from solar_flare_campaign_locations(directory, kinds)
     yield from asteroid_campaign_locations(directory, kinds)
     yield from acknowledged_campaign_locations(directory, kinds)
