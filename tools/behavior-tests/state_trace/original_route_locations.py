@@ -23,6 +23,8 @@ RETIREMENT_SOURCE = Path('state_trace/retirement-campaign-observations/citizen-g
 FOLLOW_ON_DIRECTORY = Path('state_trace/post-retirement-campaign-observations')
 RECOVERED_CAMPAIGN_SOURCE = Path('state_trace/recovered-campaign-observations/citizen-gaian-my3311.json')
 RECOVERED_CAMPAIGN_GEOMETRY = RECOVERED_CAMPAIGN_SOURCE.with_name('citizen-gaian-my3311-geometry.json')
+RECOVERED_SAVE_SOURCE = RECOVERED_CAMPAIGN_SOURCE.with_name('citizen-gaian-my3321.json')
+RECOVERED_SAVE_GEOMETRY = RECOVERED_SAVE_SOURCE.with_name('citizen-gaian-my3321-geometry.json')
 SOLAR_FLARE_SOURCE = Path('state_trace/solar-flare-campaign-observations/citizen-gaian-my2666.json')
 ASTEROID_SOURCE = Path('state_trace/asteroid-campaign-observations/citizen-gaian-my2682.json')
 COMMAND_NEXUS_SOURCE = Path('state_trace/command-nexus-campaign-observations/citizen-gaian-command-nexus.json')
@@ -1921,6 +1923,106 @@ def recovered_campaign_locations(directory, kinds=('rectangle',)):
                    pointer=pointer(('audit', 'recovery_notices', notice_index, 'original_tile')), label=nessus['original_city_name'],
                    point=nessus['original_tile'], source_receipt_sha256=nessus['source']['sha256'],
                    actor={'kind': 'base', 'owner_slot': nessus['prior_queue']['owner'], 'native_slot': nessus['native_slot']})
+
+
+
+def recovered_save_campaign_locations(directory, kinds=('rectangle',)):
+    source = RECOVERED_SAVE_SOURCE
+    path = directory / source
+    if not path.is_file():
+        return
+    raw = path.read_bytes()
+    document = json.loads(raw)
+    viewport = document['coordinates']['viewport_size']
+    if (document['version'], document['mode'], document['provenance']['executable_sha256'], viewport) != (
+            1, 'original campaign with authenticated restart', EXECUTABLE, [1024, 768]):
+        raise ValueError(f'Unsupported original campaign location schema at {source.name}')
+    geometry = json.loads((directory / RECOVERED_SAVE_GEOMETRY).read_bytes())
+    if (geometry['version'], geometry['case'], geometry['campaign_sha256']) != (1, source.stem, sha256(raw).hexdigest()):
+        raise ValueError('Measured original Civil Disorder geometry belongs to a different campaign')
+    common = dict(source=source.as_posix(), edition='alien-crossfire', executable_sha256=EXECUTABLE,
+                  case=source.stem, observation_mode=document['mode'], original_epoch='recovery')
+    audit = document['audit']
+    for i, stage in enumerate(document['route']):
+        for entry in stage_locations(source, document, ('route', i), stage, kinds):
+            yield dict(entry, observation_mode=document['mode'], original_epoch=stage['epoch'],
+                       source_receipt_sha256=stage['source']['checkpoint_sha256'])
+    controls = {}
+    for i, measurement in enumerate(audit['ui_measurements']):
+        if measurement['kind'] != 'market':
+            continue
+        actual = measurement['input']
+        meta = dict(common, checkpoint=measurement['id'], original_action_index=actual['index'],
+                    viewport_sha256=actual['before_frame']['sha256'], source_receipt_sha256=measurement['source']['sha256'])
+        for j, element in enumerate(measurement['paint']):
+            record = rectangle(meta, ('audit', 'ui_measurements', i, 'paint', j, 'bounds'),
+                               element['label'], element['bounds'], viewport_size=viewport)
+            if element['id'] == 'ok':
+                controls[actual['index']] = record
+            if 'rectangle' in kinds:
+                yield record
+    for i, phase in enumerate(geometry['original_notice_phases']):
+        measurement = audit['ui_measurements'][phase['notice_index']]
+        native = measurement['phases'][phase['phase_index']]['input']
+        if (native['index'], native['before_frame']['sha256']) != (phase['actual_input_index'], phase['actual_frame_sha256']):
+            raise ValueError('Measured original Civil Disorder pre-click frame differs')
+        meta = dict(common, source=RECOVERED_SAVE_GEOMETRY.as_posix(), viewport_sha256=phase['actual_frame_sha256'],
+                    checkpoint=f"{phase['stage']}:{phase['phase']}", original_action_index=native['index'],
+                    source_receipt_sha256=measurement['source']['sha256'])
+        for j, element in enumerate(phase['paint']):
+            state = {'selected': element['selected']} if 'selected' in element else {}
+            record = rectangle(meta, ('original_notice_phases', i, 'paint', j, 'bounds'), element['label'], element['bounds'],
+                               viewport_size=viewport, role=element['role'], measurement=element['measurement'],
+                               element_state=state)
+            if element['id'] == phase['activated_control']:
+                controls[native['index']] = record
+            if 'rectangle' in kinds:
+                yield record
+    saves = {}
+    save_transports = audit['save_game']['transport_receipts_at_save_dialog'][-2:]
+    save_phases = (('qualified_path_probe', 'cancel', 'source', 'qualified-path-probe'),
+                   ('save_game', 'confirmation', 'receipt', 'save-name-verified'))
+    for (name, action, receipt, checkpoint), transport in zip(save_phases, save_transports, strict=True):
+        reading = audit[name]
+        click = reading[action]
+        if transport['point'] != click['point']:
+            raise ValueError('Measured original Save transport differs')
+        meta = dict(common, checkpoint=checkpoint, original_action_index=click['index'],
+                    viewport_sha256=click['reference_frame']['sha256'], source_receipt_sha256=reading[receipt]['sha256'])
+        for j, element in enumerate(reading['paint']):
+            record = rectangle(meta, ('audit', name, 'paint', j, 'bounds'), element['label'], element['bounds'],
+                               viewport_size=viewport)
+            if element['id'] == click['element']:
+                saves[click['index']] = (record, click, transport['source']['sha256'])
+            if 'rectangle' in kinds:
+                yield record
+    if 'point' in kinds:
+        for i, action in enumerate(document['original_inputs']):
+            if 'point' not in action:
+                continue
+            index = action['index']
+            meta = dict(common, checkpoint=f'recovery:input-{index}', original_action_index=index,
+                        native_year=action.get('native_year', action.get('year')),
+                        source_receipt_sha256=audit['journal_source']['sha256'])
+            label = 'Turn Complete' if action['action'] == 'turn-complete' else 'Original pointer input'
+            if before := action.get('actual_frame'):
+                meta['viewport_sha256'] = before['sha256']
+            if control := controls.get(index):
+                if meta['viewport_sha256'] != control['viewport_sha256']:
+                    raise ValueError('Measured original notice pointer frame differs')
+                label = control['label']
+                meta['related_control'] = {field: control[field] for field in ('source', 'pointer', 'viewport_sha256')}
+            if index in saves:
+                control, click, transport = saves[index]
+                if click['actual_frame']['sha256'] != meta['viewport_sha256']:
+                    raise ValueError('Measured original Save pointer frame differs')
+                label = control['label']
+                meta.update(control_pointer=control['pointer'], control_viewport_sha256=control['viewport_sha256'],
+                            control_measurement_frame_sha256=meta['viewport_sha256'],
+                            control_region_rgb_sha256=click['matched_rgb_regions'][click['element']],
+                            transport_receipt_sha256=transport)
+            yield dict(meta, pointer=pointer(('original_inputs', i, 'point')), kind='point',
+                       space=VIEWPORT_SPACE, label=label, point=action['point'], viewport_size=viewport)
 
 
 def solar_flare_campaign_locations(directory, kinds=('rectangle',)):
