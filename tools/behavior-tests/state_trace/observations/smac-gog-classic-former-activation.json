@@ -1,0 +1,2420 @@
+{
+  "captured_at": "2026-12-02T20:59:09.168086+00:00",
+  "observations": [
+    {
+      "case_sha256": "7dadd357997403afb59381e89e9589487f5f2388aebd17efa025b6edc4b0bf11",
+      "id": "classic-former-automatic-fungus-removal-activation",
+      "output": {
+        "fixture": {
+          "gaian_source": {
+            "fixture_sha256": "c9e0f4b03db89a9b6a46fb2fb0600eb651c15738f1f3edb6ad10398818501dd1",
+            "stock_sha256": "6c25fe3492f83a9ac3a8da7c7e2ddc0a62134c46e244f8872e1e9067b2564cf2"
+          },
+          "map_sha256": "eb8d45993d2a783486f63ed45c72d0d4b8c7d0348dadbdd6464507ab05cc23b5",
+          "rng": {
+            "crt": 1,
+            "game": 1
+          },
+          "terrain_rule_sha256": "38399e1d0b967455a9146b1c468b9ec9decda43dd168afd8c3c23e0f46e357d4"
+        },
+        "locations": {
+          "size": [
+            1024,
+            768
+          ],
+          "space": "viewport-pixels-top-left"
+        },
+        "matched_prefix_checkpoints": 15,
+        "matched_prefix_trace_sha256": "e9aa7f7ff4473f24face1748da95670a9b57a16300934173ff1dc8a5687464c5",
+        "outcome": "removal-progress-then-cancelled",
+        "route_destination_tile": null,
+        "trace": [
+          {
+            "action": {
+              "key": "a"
+            },
+            "alive_mask": 255,
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                36,
+                52
+              ],
+              "top_left_tile_xy": [
+                25,
+                39
+              ],
+              "zoom_factor": 0
+            },
+            "energy": {
+              "1": 15,
+              "2": 11,
+              "3": 14,
+              "4": 97,
+              "5": 11,
+              "6": 14,
+              "7": 14
+            },
+            "improvement_changes": [],
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    428,
+                    266,
+                    592,
+                    276
+                  ],
+                  "id": "notice-title",
+                  "label": "OPERATIONS DIRECTOR",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    183,
+                    293,
+                    313,
+                    308
+                  ],
+                  "id": "notice-unit",
+                  "label": "UNIT TYPE: FORMERS",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    183,
+                    313,
+                    487,
+                    328
+                  ],
+                  "id": "notice-order",
+                  "label": "ORDERS: (AUTOMATIC FUNGUS} REMOVE FUNGUS",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    182,
+                    333,
+                    277,
+                    348
+                  ],
+                  "id": "notice-work",
+                  "label": "TURNS TO GO: 4",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    501,
+                    438,
+                    520,
+                    450
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    182,
+                    360,
+                    839,
+                    380
+                  ],
+                  "id": "never-mind",
+                  "label": "NEVER MIND.",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    187,
+                    364,
+                    267,
+                    376
+                  ],
+                  "id": "never-mind-label",
+                  "label": "NEVER MIND.",
+                  "measurement": "glyph-pixels",
+                  "parent": "never-mind",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    182,
+                    382,
+                    839,
+                    402
+                  ],
+                  "id": "cancel-orders",
+                  "label": "CANCEL ORDERS.",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    187,
+                    386,
+                    285,
+                    398
+                  ],
+                  "id": "cancel-orders-label",
+                  "label": "CANCEL ORDERS.",
+                  "measurement": "glyph-pixels",
+                  "parent": "cancel-orders",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    182,
+                    404,
+                    839,
+                    424
+                  ],
+                  "id": "always-cancel",
+                  "label": "ALWAYS CANCEL ORDERS WHEN I CLICK ON A UNIT.",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    187,
+                    408,
+                    486,
+                    423
+                  ],
+                  "id": "always-cancel-label",
+                  "label": "ALWAYS CANCEL ORDERS WHEN I CLICK ON A UNIT.",
+                  "measurement": "glyph-pixels",
+                  "parent": "always-cancel",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    182,
+                    434,
+                    839,
+                    454
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "mission_year": 2105,
+            "modal": 1,
+            "phase": "activation-warning",
+            "scoped_tiles": [
+              {
+                "climate": 97,
+                "contour": 64,
+                "items": 1052675,
+                "landmarks": 4194304,
+                "occupant_slot": 1,
+                "region": 1,
+                "rockiness": 0,
+                "territory_owner_slot": 1,
+                "visibility_mask": 2,
+                "x": 36,
+                "y": 52
+              },
+              {
+                "climate": 97,
+                "contour": 64,
+                "items": 1052672,
+                "landmarks": 4194304,
+                "occupant_slot": 1,
+                "region": 1,
+                "rockiness": 0,
+                "territory_owner_slot": 1,
+                "visibility_mask": 2,
+                "x": 37,
+                "y": 53
+              },
+              {
+                "climate": 97,
+                "contour": 64,
+                "items": 1052706,
+                "landmarks": 4194304,
+                "occupant_slot": 1,
+                "region": 1,
+                "rockiness": 0,
+                "territory_owner_slot": 1,
+                "visibility_mask": 2,
+                "x": 39,
+                "y": 53
+              }
+            ],
+            "selection": [
+              0,
+              -1
+            ],
+            "tile_census_sha256": "a5382fdeeb98c4a6f0cb60d5bab67249f134362ff1998203557c346d9a57890b",
+            "worker": {
+              "damage": 0,
+              "home_slot": 0,
+              "order": 14,
+              "owner": 1,
+              "prototype_id": 1,
+              "prototype_name": "Formers",
+              "slot": 1,
+              "spent": 3,
+              "state_word": 512,
+              "waypoint": [
+                39,
+                53
+              ],
+              "work": 6,
+              "x": 39,
+              "y": 53
+            },
+            "world": {
+              "bases": [
+                {
+                  "minerals": 13,
+                  "name": "Gaia's Landing",
+                  "owner": 1,
+                  "population": 1,
+                  "project": 1,
+                  "slot": 0,
+                  "x": 36,
+                  "y": 52
+                },
+                {
+                  "minerals": 9,
+                  "name": "The Hive",
+                  "owner": 2,
+                  "population": 1,
+                  "project": 0,
+                  "slot": 1,
+                  "x": 12,
+                  "y": 32
+                },
+                {
+                  "minerals": 9,
+                  "name": "University Base",
+                  "owner": 3,
+                  "population": 1,
+                  "project": 0,
+                  "slot": 2,
+                  "x": 22,
+                  "y": 6
+                },
+                {
+                  "minerals": 14,
+                  "name": "Morgan Industries",
+                  "owner": 4,
+                  "population": 1,
+                  "project": 256,
+                  "slot": 3,
+                  "x": 20,
+                  "y": 48
+                },
+                {
+                  "minerals": 8,
+                  "name": "Sparta Command",
+                  "owner": 5,
+                  "population": 1,
+                  "project": 320,
+                  "slot": 4,
+                  "x": 1,
+                  "y": 63
+                },
+                {
+                  "minerals": 9,
+                  "name": "New Jerusalem",
+                  "owner": 6,
+                  "population": 1,
+                  "project": 0,
+                  "slot": 5,
+                  "x": 14,
+                  "y": 72
+                },
+                {
+                  "minerals": 9,
+                  "name": "U.N. Headquarters",
+                  "owner": 7,
+                  "population": 1,
+                  "project": 0,
+                  "slot": 6,
+                  "x": 34,
+                  "y": 34
+                }
+              ],
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "players": [
+                {
+                  "base_slots": [
+                    0
+                  ],
+                  "slot": 1,
+                  "unit_slots": [
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "base_slots": [
+                    1
+                  ],
+                  "slot": 2,
+                  "unit_slots": [
+                    2
+                  ]
+                },
+                {
+                  "base_slots": [
+                    2
+                  ],
+                  "slot": 3,
+                  "unit_slots": [
+                    3
+                  ]
+                },
+                {
+                  "base_slots": [
+                    3
+                  ],
+                  "slot": 4,
+                  "unit_slots": [
+                    4
+                  ]
+                },
+                {
+                  "base_slots": [
+                    4
+                  ],
+                  "slot": 5,
+                  "unit_slots": [
+                    5
+                  ]
+                },
+                {
+                  "base_slots": [
+                    5
+                  ],
+                  "slot": 6,
+                  "unit_slots": [
+                    6
+                  ]
+                },
+                {
+                  "base_slots": [
+                    6
+                  ],
+                  "slot": 7,
+                  "unit_slots": [
+                    7
+                  ]
+                }
+              ],
+              "turn": 5,
+              "units": [
+                {
+                  "damage": 0,
+                  "home_slot": -1,
+                  "order": 2,
+                  "owner": 1,
+                  "prototype_id": 2,
+                  "prototype_name": "Scout Patrol",
+                  "slot": 0,
+                  "spent": 0,
+                  "state_word": 0,
+                  "waypoint": [
+                    -1,
+                    0
+                  ],
+                  "work": 0,
+                  "x": 36,
+                  "y": 52
+                },
+                {
+                  "damage": 0,
+                  "home_slot": 0,
+                  "order": 14,
+                  "owner": 1,
+                  "prototype_id": 1,
+                  "prototype_name": "Formers",
+                  "slot": 1,
+                  "spent": 3,
+                  "state_word": 512,
+                  "waypoint": [
+                    39,
+                    53
+                  ],
+                  "work": 6,
+                  "x": 39,
+                  "y": 53
+                },
+                {
+                  "damage": 0,
+                  "home_slot": -1,
+                  "order": 0,
+                  "owner": 2,
+                  "prototype_id": 2,
+                  "prototype_name": "Scout Patrol",
+                  "slot": 2,
+                  "spent": 3,
+                  "state_word": 1073807364,
+                  "waypoint": [
+                    17,
+                    31
+                  ],
+                  "work": 0,
+                  "x": 17,
+                  "y": 31
+                },
+                {
+                  "damage": 0,
+                  "home_slot": -1,
+                  "order": 0,
+                  "owner": 3,
+                  "prototype_id": 2,
+                  "prototype_name": "Scout Patrol",
+                  "slot": 3,
+                  "spent": 3,
+                  "state_word": 1073807364,
+                  "waypoint": [
+                    27,
+                    5
+                  ],
+                  "work": 0,
+                  "x": 27,
+                  "y": 5
+                },
+                {
+                  "damage": 0,
+                  "home_slot": -1,
+                  "order": 0,
+                  "owner": 4,
+                  "prototype_id": 2,
+                  "prototype_name": "Scout Patrol",
+                  "slot": 4,
+                  "spent": 3,
+                  "state_word": 1073807364,
+                  "waypoint": [
+                    25,
+                    47
+                  ],
+                  "work": 0,
+                  "x": 25,
+                  "y": 47
+                },
+                {
+                  "damage": 0,
+                  "home_slot": -1,
+                  "order": 0,
+                  "owner": 5,
+                  "prototype_id": 320,
+                  "prototype_name": "Scout Rover",
+                  "slot": 5,
+                  "spent": 6,
+                  "state_word": 1073807364,
+                  "waypoint": [
+                    10,
+                    62
+                  ],
+                  "work": 0,
+                  "x": 10,
+                  "y": 62
+                },
+                {
+                  "damage": 0,
+                  "home_slot": -1,
+                  "order": 0,
+                  "owner": 6,
+                  "prototype_id": 2,
+                  "prototype_name": "Scout Patrol",
+                  "slot": 6,
+                  "spent": 3,
+                  "state_word": 1073807364,
+                  "waypoint": [
+                    19,
+                    71
+                  ],
+                  "work": 0,
+                  "x": 19,
+                  "y": 71
+                },
+                {
+                  "damage": 0,
+                  "home_slot": -1,
+                  "order": 0,
+                  "owner": 7,
+                  "prototype_id": 2,
+                  "prototype_name": "Scout Patrol",
+                  "slot": 7,
+                  "spent": 3,
+                  "state_word": 1073807364,
+                  "waypoint": [
+                    39,
+                    33
+                  ],
+                  "work": 0,
+                  "x": 39,
+                  "y": 33
+                }
+              ]
+            }
+          },
+          {
+            "action": {
+              "control": "cancel-orders",
+              "input_target_bounds": [
+                182,
+                382,
+                839,
+                402
+              ],
+              "input_viewport_point": [
+                310,
+                392
+              ]
+            },
+            "alive_mask": 255,
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                36,
+                52
+              ],
+              "top_left_tile_xy": [
+                25,
+                39
+              ],
+              "zoom_factor": 0
+            },
+            "energy": {
+              "1": 15,
+              "2": 11,
+              "3": 14,
+              "4": 97,
+              "5": 11,
+              "6": 14,
+              "7": 14
+            },
+            "improvement_changes": [],
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    428,
+                    266,
+                    592,
+                    276
+                  ],
+                  "id": "notice-title",
+                  "label": "OPERATIONS DIRECTOR",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    183,
+                    293,
+                    313,
+                    308
+                  ],
+                  "id": "notice-unit",
+                  "label": "UNIT TYPE: FORMERS",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    183,
+                    313,
+                    487,
+                    328
+                  ],
+                  "id": "notice-order",
+                  "label": "ORDERS: (AUTOMATIC FUNGUS} REMOVE FUNGUS",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    182,
+                    333,
+                    277,
+                    348
+                  ],
+                  "id": "notice-work",
+                  "label": "TURNS TO GO: 4",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    501,
+                    438,
+                    520,
+                    450
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    182,
+                    360,
+                    839,
+                    380
+                  ],
+                  "id": "never-mind",
+                  "label": "NEVER MIND.",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    187,
+                    364,
+                    267,
+                    376
+                  ],
+                  "id": "never-mind-label",
+                  "label": "NEVER MIND.",
+                  "measurement": "glyph-pixels",
+                  "parent": "never-mind",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    182,
+                    382,
+                    839,
+                    402
+                  ],
+                  "id": "cancel-orders",
+                  "label": "CANCEL ORDERS.",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    187,
+                    386,
+                    285,
+                    398
+                  ],
+                  "id": "cancel-orders-label",
+                  "label": "CANCEL ORDERS.",
+                  "measurement": "glyph-pixels",
+                  "parent": "cancel-orders",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    182,
+                    404,
+                    839,
+                    424
+                  ],
+                  "id": "always-cancel",
+                  "label": "ALWAYS CANCEL ORDERS WHEN I CLICK ON A UNIT.",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    187,
+                    408,
+                    486,
+                    423
+                  ],
+                  "id": "always-cancel-label",
+                  "label": "ALWAYS CANCEL ORDERS WHEN I CLICK ON A UNIT.",
+                  "measurement": "glyph-pixels",
+                  "parent": "always-cancel",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    182,
+                    434,
+                    839,
+                    454
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "mission_year": 2105,
+            "modal": 1,
+            "phase": "cancel-focused",
+            "scoped_tiles": [
+              {
+                "climate": 97,
+                "contour": 64,
+                "items": 1052675,
+                "landmarks": 4194304,
+                "occupant_slot": 1,
+                "region": 1,
+                "rockiness": 0,
+                "territory_owner_slot": 1,
+                "visibility_mask": 2,
+                "x": 36,
+                "y": 52
+              },
+              {
+                "climate": 97,
+                "contour": 64,
+                "items": 1052672,
+                "landmarks": 4194304,
+                "occupant_slot": 1,
+                "region": 1,
+                "rockiness": 0,
+                "territory_owner_slot": 1,
+                "visibility_mask": 2,
+                "x": 37,
+                "y": 53
+              },
+              {
+                "climate": 97,
+                "contour": 64,
+                "items": 1052706,
+                "landmarks": 4194304,
+                "occupant_slot": 1,
+                "region": 1,
+                "rockiness": 0,
+                "territory_owner_slot": 1,
+                "visibility_mask": 2,
+                "x": 39,
+                "y": 53
+              }
+            ],
+            "selection": [
+              0,
+              -1
+            ],
+            "tile_census_sha256": "a5382fdeeb98c4a6f0cb60d5bab67249f134362ff1998203557c346d9a57890b",
+            "worker": {
+              "damage": 0,
+              "home_slot": 0,
+              "order": 14,
+              "owner": 1,
+              "prototype_id": 1,
+              "prototype_name": "Formers",
+              "slot": 1,
+              "spent": 3,
+              "state_word": 512,
+              "waypoint": [
+                39,
+                53
+              ],
+              "work": 6,
+              "x": 39,
+              "y": 53
+            },
+            "world": {
+              "bases": [
+                {
+                  "minerals": 13,
+                  "name": "Gaia's Landing",
+                  "owner": 1,
+                  "population": 1,
+                  "project": 1,
+                  "slot": 0,
+                  "x": 36,
+                  "y": 52
+                },
+                {
+                  "minerals": 9,
+                  "name": "The Hive",
+                  "owner": 2,
+                  "population": 1,
+                  "project": 0,
+                  "slot": 1,
+                  "x": 12,
+                  "y": 32
+                },
+                {
+                  "minerals": 9,
+                  "name": "University Base",
+                  "owner": 3,
+                  "population": 1,
+                  "project": 0,
+                  "slot": 2,
+                  "x": 22,
+                  "y": 6
+                },
+                {
+                  "minerals": 14,
+                  "name": "Morgan Industries",
+                  "owner": 4,
+                  "population": 1,
+                  "project": 256,
+                  "slot": 3,
+                  "x": 20,
+                  "y": 48
+                },
+                {
+                  "minerals": 8,
+                  "name": "Sparta Command",
+                  "owner": 5,
+                  "population": 1,
+                  "project": 320,
+                  "slot": 4,
+                  "x": 1,
+                  "y": 63
+                },
+                {
+                  "minerals": 9,
+                  "name": "New Jerusalem",
+                  "owner": 6,
+                  "population": 1,
+                  "project": 0,
+                  "slot": 5,
+                  "x": 14,
+                  "y": 72
+                },
+                {
+                  "minerals": 9,
+                  "name": "U.N. Headquarters",
+                  "owner": 7,
+                  "population": 1,
+                  "project": 0,
+                  "slot": 6,
+                  "x": 34,
+                  "y": 34
+                }
+              ],
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "players": [
+                {
+                  "base_slots": [
+                    0
+                  ],
+                  "slot": 1,
+                  "unit_slots": [
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "base_slots": [
+                    1
+                  ],
+                  "slot": 2,
+                  "unit_slots": [
+                    2
+                  ]
+                },
+                {
+                  "base_slots": [
+                    2
+                  ],
+                  "slot": 3,
+                  "unit_slots": [
+                    3
+                  ]
+                },
+                {
+                  "base_slots": [
+                    3
+                  ],
+                  "slot": 4,
+                  "unit_slots": [
+                    4
+                  ]
+                },
+                {
+                  "base_slots": [
+                    4
+                  ],
+                  "slot": 5,
+                  "unit_slots": [
+                    5
+                  ]
+                },
+                {
+                  "base_slots": [
+                    5
+                  ],
+                  "slot": 6,
+                  "unit_slots": [
+                    6
+                  ]
+                },
+                {
+                  "base_slots": [
+                    6
+                  ],
+                  "slot": 7,
+                  "unit_slots": [
+                    7
+                  ]
+                }
+              ],
+              "turn": 5,
+              "units": [
+                {
+                  "damage": 0,
+                  "home_slot": -1,
+                  "order": 2,
+                  "owner": 1,
+                  "prototype_id": 2,
+                  "prototype_name": "Scout Patrol",
+                  "slot": 0,
+                  "spent": 0,
+                  "state_word": 0,
+                  "waypoint": [
+                    -1,
+                    0
+                  ],
+                  "work": 0,
+                  "x": 36,
+                  "y": 52
+                },
+                {
+                  "damage": 0,
+                  "home_slot": 0,
+                  "order": 14,
+                  "owner": 1,
+                  "prototype_id": 1,
+                  "prototype_name": "Formers",
+                  "slot": 1,
+                  "spent": 3,
+                  "state_word": 512,
+                  "waypoint": [
+                    39,
+                    53
+                  ],
+                  "work": 6,
+                  "x": 39,
+                  "y": 53
+                },
+                {
+                  "damage": 0,
+                  "home_slot": -1,
+                  "order": 0,
+                  "owner": 2,
+                  "prototype_id": 2,
+                  "prototype_name": "Scout Patrol",
+                  "slot": 2,
+                  "spent": 3,
+                  "state_word": 1073807364,
+                  "waypoint": [
+                    17,
+                    31
+                  ],
+                  "work": 0,
+                  "x": 17,
+                  "y": 31
+                },
+                {
+                  "damage": 0,
+                  "home_slot": -1,
+                  "order": 0,
+                  "owner": 3,
+                  "prototype_id": 2,
+                  "prototype_name": "Scout Patrol",
+                  "slot": 3,
+                  "spent": 3,
+                  "state_word": 1073807364,
+                  "waypoint": [
+                    27,
+                    5
+                  ],
+                  "work": 0,
+                  "x": 27,
+                  "y": 5
+                },
+                {
+                  "damage": 0,
+                  "home_slot": -1,
+                  "order": 0,
+                  "owner": 4,
+                  "prototype_id": 2,
+                  "prototype_name": "Scout Patrol",
+                  "slot": 4,
+                  "spent": 3,
+                  "state_word": 1073807364,
+                  "waypoint": [
+                    25,
+                    47
+                  ],
+                  "work": 0,
+                  "x": 25,
+                  "y": 47
+                },
+                {
+                  "damage": 0,
+                  "home_slot": -1,
+                  "order": 0,
+                  "owner": 5,
+                  "prototype_id": 320,
+                  "prototype_name": "Scout Rover",
+                  "slot": 5,
+                  "spent": 6,
+                  "state_word": 1073807364,
+                  "waypoint": [
+                    10,
+                    62
+                  ],
+                  "work": 0,
+                  "x": 10,
+                  "y": 62
+                },
+                {
+                  "damage": 0,
+                  "home_slot": -1,
+                  "order": 0,
+                  "owner": 6,
+                  "prototype_id": 2,
+                  "prototype_name": "Scout Patrol",
+                  "slot": 6,
+                  "spent": 3,
+                  "state_word": 1073807364,
+                  "waypoint": [
+                    19,
+                    71
+                  ],
+                  "work": 0,
+                  "x": 19,
+                  "y": 71
+                },
+                {
+                  "damage": 0,
+                  "home_slot": -1,
+                  "order": 0,
+                  "owner": 7,
+                  "prototype_id": 2,
+                  "prototype_name": "Scout Patrol",
+                  "slot": 7,
+                  "spent": 3,
+                  "state_word": 1073807364,
+                  "waypoint": [
+                    39,
+                    33
+                  ],
+                  "work": 0,
+                  "x": 39,
+                  "y": 33
+                }
+              ]
+            }
+          },
+          {
+            "action": {
+              "control": "ok",
+              "input_target_bounds": [
+                182,
+                434,
+                839,
+                454
+              ],
+              "input_viewport_point": [
+                510,
+                444
+              ]
+            },
+            "alive_mask": 255,
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                36,
+                52
+              ],
+              "top_left_tile_xy": [
+                25,
+                39
+              ],
+              "zoom_factor": 0
+            },
+            "energy": {
+              "1": 15,
+              "2": 11,
+              "3": 14,
+              "4": 97,
+              "5": 11,
+              "6": 14,
+              "7": 14
+            },
+            "improvement_changes": [],
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    140,
+                    571,
+                    241,
+                    700
+                  ],
+                  "id": "tile-pane",
+                  "label": "Tile pane",
+                  "measurement": "painted-frame",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    8,
+                    571,
+                    136,
+                    759
+                  ],
+                  "id": "unit-pane",
+                  "label": "Unit pane",
+                  "measurement": "painted-frame",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    783,
+                    572,
+                    1016,
+                    595
+                  ],
+                  "id": "turn-complete",
+                  "label": "TURN COMPLETE",
+                  "measurement": "painted-outline",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": "turn-complete",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2105",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    11,
+                    531,
+                    117,
+                    545
+                  ],
+                  "highlighted": false,
+                  "id": "menu",
+                  "label": "MENU",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    48,
+                    642,
+                    94,
+                    651
+                  ],
+                  "id": "unit-name",
+                  "label": "FORMERS",
+                  "measurement": "glyph-pixels",
+                  "parent": "unit-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    15,
+                    698,
+                    70,
+                    707
+                  ],
+                  "id": "unit-status",
+                  "label": "NO ORDERS",
+                  "measurement": "glyph-pixels",
+                  "parent": "unit-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    147,
+                    639,
+                    200,
+                    648
+                  ],
+                  "id": "tile-line-0",
+                  "label": "FLAT & ARID",
+                  "measurement": "glyph-pixels",
+                  "parent": "tile-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    147,
+                    653,
+                    211,
+                    664
+                  ],
+                  "id": "tile-line-1",
+                  "label": "XENOFUNGUS",
+                  "measurement": "glyph-pixels",
+                  "parent": "tile-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    189,
+                    681,
+                    232,
+                    692
+                  ],
+                  "id": "tile-location",
+                  "label": "(39,53)",
+                  "measurement": "glyph-pixels",
+                  "parent": "tile-pane",
+                  "role": "text",
+                  "tile_xy": [
+                    39,
+                    53
+                  ]
+                },
+                {
+                  "bounds": [
+                    789,
+                    743,
+                    828,
+                    754
+                  ],
+                  "id": "reserve-label",
+                  "label": "ENERGY:",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    789,
+                    743,
+                    845,
+                    754
+                  ],
+                  "id": "energy-reserves",
+                  "label": "15",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "mission_year": 2105,
+            "modal": 0,
+            "painted_energy_reserves": 15,
+            "phase": "cancelled",
+            "scoped_tiles": [
+              {
+                "climate": 97,
+                "contour": 64,
+                "items": 1052675,
+                "landmarks": 4194304,
+                "occupant_slot": 1,
+                "region": 1,
+                "rockiness": 0,
+                "territory_owner_slot": 1,
+                "visibility_mask": 2,
+                "x": 36,
+                "y": 52
+              },
+              {
+                "climate": 97,
+                "contour": 64,
+                "items": 1052672,
+                "landmarks": 4194304,
+                "occupant_slot": 1,
+                "region": 1,
+                "rockiness": 0,
+                "territory_owner_slot": 1,
+                "visibility_mask": 2,
+                "x": 37,
+                "y": 53
+              },
+              {
+                "climate": 97,
+                "contour": 64,
+                "items": 1052706,
+                "landmarks": 4194304,
+                "occupant_slot": 1,
+                "region": 1,
+                "rockiness": 0,
+                "territory_owner_slot": 1,
+                "visibility_mask": 2,
+                "x": 39,
+                "y": 53
+              }
+            ],
+            "selection": [
+              1,
+              1
+            ],
+            "tile_census_sha256": "a5382fdeeb98c4a6f0cb60d5bab67249f134362ff1998203557c346d9a57890b",
+            "worker": {
+              "damage": 0,
+              "home_slot": 0,
+              "order": 0,
+              "owner": 1,
+              "prototype_id": 1,
+              "prototype_name": "Formers",
+              "slot": 1,
+              "spent": 0,
+              "state_word": 67108864,
+              "waypoint": [
+                39,
+                53
+              ],
+              "work": 4,
+              "x": 39,
+              "y": 53
+            },
+            "world": {
+              "bases": [
+                {
+                  "minerals": 13,
+                  "name": "Gaia's Landing",
+                  "owner": 1,
+                  "population": 1,
+                  "project": 1,
+                  "slot": 0,
+                  "x": 36,
+                  "y": 52
+                },
+                {
+                  "minerals": 9,
+                  "name": "The Hive",
+                  "owner": 2,
+                  "population": 1,
+                  "project": 0,
+                  "slot": 1,
+                  "x": 12,
+                  "y": 32
+                },
+                {
+                  "minerals": 9,
+                  "name": "University Base",
+                  "owner": 3,
+                  "population": 1,
+                  "project": 0,
+                  "slot": 2,
+                  "x": 22,
+                  "y": 6
+                },
+                {
+                  "minerals": 14,
+                  "name": "Morgan Industries",
+                  "owner": 4,
+                  "population": 1,
+                  "project": 256,
+                  "slot": 3,
+                  "x": 20,
+                  "y": 48
+                },
+                {
+                  "minerals": 8,
+                  "name": "Sparta Command",
+                  "owner": 5,
+                  "population": 1,
+                  "project": 320,
+                  "slot": 4,
+                  "x": 1,
+                  "y": 63
+                },
+                {
+                  "minerals": 9,
+                  "name": "New Jerusalem",
+                  "owner": 6,
+                  "population": 1,
+                  "project": 0,
+                  "slot": 5,
+                  "x": 14,
+                  "y": 72
+                },
+                {
+                  "minerals": 9,
+                  "name": "U.N. Headquarters",
+                  "owner": 7,
+                  "population": 1,
+                  "project": 0,
+                  "slot": 6,
+                  "x": 34,
+                  "y": 34
+                }
+              ],
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "players": [
+                {
+                  "base_slots": [
+                    0
+                  ],
+                  "slot": 1,
+                  "unit_slots": [
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "base_slots": [
+                    1
+                  ],
+                  "slot": 2,
+                  "unit_slots": [
+                    2
+                  ]
+                },
+                {
+                  "base_slots": [
+                    2
+                  ],
+                  "slot": 3,
+                  "unit_slots": [
+                    3
+                  ]
+                },
+                {
+                  "base_slots": [
+                    3
+                  ],
+                  "slot": 4,
+                  "unit_slots": [
+                    4
+                  ]
+                },
+                {
+                  "base_slots": [
+                    4
+                  ],
+                  "slot": 5,
+                  "unit_slots": [
+                    5
+                  ]
+                },
+                {
+                  "base_slots": [
+                    5
+                  ],
+                  "slot": 6,
+                  "unit_slots": [
+                    6
+                  ]
+                },
+                {
+                  "base_slots": [
+                    6
+                  ],
+                  "slot": 7,
+                  "unit_slots": [
+                    7
+                  ]
+                }
+              ],
+              "turn": 5,
+              "units": [
+                {
+                  "damage": 0,
+                  "home_slot": -1,
+                  "order": 2,
+                  "owner": 1,
+                  "prototype_id": 2,
+                  "prototype_name": "Scout Patrol",
+                  "slot": 0,
+                  "spent": 0,
+                  "state_word": 0,
+                  "waypoint": [
+                    -1,
+                    0
+                  ],
+                  "work": 0,
+                  "x": 36,
+                  "y": 52
+                },
+                {
+                  "damage": 0,
+                  "home_slot": 0,
+                  "order": 0,
+                  "owner": 1,
+                  "prototype_id": 1,
+                  "prototype_name": "Formers",
+                  "slot": 1,
+                  "spent": 0,
+                  "state_word": 67108864,
+                  "waypoint": [
+                    39,
+                    53
+                  ],
+                  "work": 4,
+                  "x": 39,
+                  "y": 53
+                },
+                {
+                  "damage": 0,
+                  "home_slot": -1,
+                  "order": 0,
+                  "owner": 2,
+                  "prototype_id": 2,
+                  "prototype_name": "Scout Patrol",
+                  "slot": 2,
+                  "spent": 3,
+                  "state_word": 1073807364,
+                  "waypoint": [
+                    17,
+                    31
+                  ],
+                  "work": 0,
+                  "x": 17,
+                  "y": 31
+                },
+                {
+                  "damage": 0,
+                  "home_slot": -1,
+                  "order": 0,
+                  "owner": 3,
+                  "prototype_id": 2,
+                  "prototype_name": "Scout Patrol",
+                  "slot": 3,
+                  "spent": 3,
+                  "state_word": 1073807364,
+                  "waypoint": [
+                    27,
+                    5
+                  ],
+                  "work": 0,
+                  "x": 27,
+                  "y": 5
+                },
+                {
+                  "damage": 0,
+                  "home_slot": -1,
+                  "order": 0,
+                  "owner": 4,
+                  "prototype_id": 2,
+                  "prototype_name": "Scout Patrol",
+                  "slot": 4,
+                  "spent": 3,
+                  "state_word": 1073807364,
+                  "waypoint": [
+                    25,
+                    47
+                  ],
+                  "work": 0,
+                  "x": 25,
+                  "y": 47
+                },
+                {
+                  "damage": 0,
+                  "home_slot": -1,
+                  "order": 0,
+                  "owner": 5,
+                  "prototype_id": 320,
+                  "prototype_name": "Scout Rover",
+                  "slot": 5,
+                  "spent": 6,
+                  "state_word": 1073807364,
+                  "waypoint": [
+                    10,
+                    62
+                  ],
+                  "work": 0,
+                  "x": 10,
+                  "y": 62
+                },
+                {
+                  "damage": 0,
+                  "home_slot": -1,
+                  "order": 0,
+                  "owner": 6,
+                  "prototype_id": 2,
+                  "prototype_name": "Scout Patrol",
+                  "slot": 6,
+                  "spent": 3,
+                  "state_word": 1073807364,
+                  "waypoint": [
+                    19,
+                    71
+                  ],
+                  "work": 0,
+                  "x": 19,
+                  "y": 71
+                },
+                {
+                  "damage": 0,
+                  "home_slot": -1,
+                  "order": 0,
+                  "owner": 7,
+                  "prototype_id": 2,
+                  "prototype_name": "Scout Patrol",
+                  "slot": 7,
+                  "spent": 3,
+                  "state_word": 1073807364,
+                  "waypoint": [
+                    39,
+                    33
+                  ],
+                  "work": 0,
+                  "x": 39,
+                  "y": 33
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "case_sha256": "6daf4c6ba022442fa3d6813c26a04367e665b376348e847c190e0739926ad45b",
+      "id": "classic-former-automatic-sensors-activation",
+      "output": {
+        "fixture": {
+          "gaian_source": {
+            "fixture_sha256": "c9e0f4b03db89a9b6a46fb2fb0600eb651c15738f1f3edb6ad10398818501dd1",
+            "stock_sha256": "6c25fe3492f83a9ac3a8da7c7e2ddc0a62134c46e244f8872e1e9067b2564cf2"
+          },
+          "map_sha256": "b561f828c7bb1108cb02732d2e9ffcfcc9e920f93e48356dcca7ec85e37c7628",
+          "rng": {
+            "crt": 1,
+            "game": 1
+          },
+          "terrain_rule_sha256": "38399e1d0b967455a9146b1c468b9ec9decda43dd168afd8c3c23e0f46e357d4"
+        },
+        "locations": {
+          "size": [
+            1024,
+            768
+          ],
+          "space": "viewport-pixels-top-left"
+        },
+        "matched_prefix_checkpoints": 15,
+        "matched_prefix_trace_sha256": "93ef1b5aaae260905aa5ad079f6ff8ec57f516bcc7371de95f2997bddffb288b",
+        "outcome": "activated-after-improvement",
+        "route_destination_tile": null,
+        "trace": [
+          {
+            "action": {
+              "key": "a"
+            },
+            "alive_mask": 255,
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                36,
+                52
+              ],
+              "top_left_tile_xy": [
+                25,
+                39
+              ],
+              "zoom_factor": 0
+            },
+            "energy": {
+              "1": 15,
+              "2": 11,
+              "3": 14,
+              "4": 97,
+              "5": 11,
+              "6": 14,
+              "7": 14
+            },
+            "improvement_changes": [
+              {
+                "after": 2148536322,
+                "before": 4096,
+                "tile_xy": [
+                  37,
+                  53
+                ]
+              }
+            ],
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    140,
+                    571,
+                    241,
+                    700
+                  ],
+                  "id": "tile-pane",
+                  "label": "Tile pane",
+                  "measurement": "painted-frame",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    8,
+                    571,
+                    136,
+                    759
+                  ],
+                  "id": "unit-pane",
+                  "label": "Unit pane",
+                  "measurement": "painted-frame",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    783,
+                    572,
+                    1016,
+                    595
+                  ],
+                  "id": "turn-complete",
+                  "label": "TURN COMPLETE",
+                  "measurement": "painted-outline",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    839,
+                    579,
+                    957,
+                    589
+                  ],
+                  "id": "turn-label",
+                  "label": "TURN COMPLETE",
+                  "measurement": "glyph-pixels",
+                  "parent": "turn-complete",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2105",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    11,
+                    531,
+                    117,
+                    545
+                  ],
+                  "highlighted": false,
+                  "id": "menu",
+                  "label": "MENU",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    48,
+                    642,
+                    94,
+                    651
+                  ],
+                  "id": "unit-name",
+                  "label": "FORMERS",
+                  "measurement": "glyph-pixels",
+                  "parent": "unit-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    15,
+                    698,
+                    70,
+                    707
+                  ],
+                  "id": "unit-status",
+                  "label": "NO ORDERS",
+                  "measurement": "glyph-pixels",
+                  "parent": "unit-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    147,
+                    639,
+                    200,
+                    648
+                  ],
+                  "id": "tile-line-0",
+                  "label": "FLAT & ARID",
+                  "measurement": "glyph-pixels",
+                  "parent": "tile-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    147,
+                    653,
+                    216,
+                    664
+                  ],
+                  "id": "tile-line-1",
+                  "label": "SENSOR ARRAY",
+                  "measurement": "glyph-pixels",
+                  "parent": "tile-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    189,
+                    681,
+                    232,
+                    692
+                  ],
+                  "id": "tile-location",
+                  "label": "(37,53)",
+                  "measurement": "glyph-pixels",
+                  "parent": "tile-pane",
+                  "role": "text",
+                  "tile_xy": [
+                    37,
+                    53
+                  ]
+                },
+                {
+                  "bounds": [
+                    789,
+                    743,
+                    828,
+                    754
+                  ],
+                  "id": "reserve-label",
+                  "label": "ENERGY:",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    789,
+                    743,
+                    845,
+                    754
+                  ],
+                  "id": "energy-reserves",
+                  "label": "15",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "mission_year": 2105,
+            "modal": 0,
+            "painted_energy_reserves": 15,
+            "phase": "activate-key",
+            "scoped_tiles": [
+              {
+                "climate": 97,
+                "contour": 64,
+                "items": 1052675,
+                "landmarks": 4194304,
+                "occupant_slot": 1,
+                "region": 1,
+                "rockiness": 0,
+                "territory_owner_slot": 1,
+                "visibility_mask": 2,
+                "x": 36,
+                "y": 52
+              },
+              {
+                "climate": 97,
+                "contour": 64,
+                "items": 2148536322,
+                "landmarks": 4194304,
+                "occupant_slot": 1,
+                "region": 1,
+                "rockiness": 0,
+                "territory_owner_slot": 1,
+                "visibility_mask": 2,
+                "x": 37,
+                "y": 53
+              },
+              {
+                "climate": 97,
+                "contour": 64,
+                "items": 4096,
+                "landmarks": 4194304,
+                "occupant_slot": 0,
+                "region": 1,
+                "rockiness": 0,
+                "territory_owner_slot": 1,
+                "visibility_mask": 2,
+                "x": 39,
+                "y": 53
+              }
+            ],
+            "selection": [
+              1,
+              1
+            ],
+            "tile_census_sha256": "38b4b5c8cea1fd17d013c51f2bd89a268e7a61c69a45ebd9213436e2352d539a",
+            "worker": {
+              "damage": 0,
+              "home_slot": 0,
+              "order": 0,
+              "owner": 1,
+              "prototype_id": 1,
+              "prototype_name": "Formers",
+              "slot": 1,
+              "spent": 3,
+              "state_word": 0,
+              "waypoint": [
+                -1,
+                -1
+              ],
+              "work": 0,
+              "x": 37,
+              "y": 53
+            },
+            "world": {
+              "bases": [
+                {
+                  "minerals": 13,
+                  "name": "Gaia's Landing",
+                  "owner": 1,
+                  "population": 1,
+                  "project": 1,
+                  "slot": 0,
+                  "x": 36,
+                  "y": 52
+                },
+                {
+                  "minerals": 9,
+                  "name": "The Hive",
+                  "owner": 2,
+                  "population": 1,
+                  "project": 0,
+                  "slot": 1,
+                  "x": 12,
+                  "y": 32
+                },
+                {
+                  "minerals": 9,
+                  "name": "University Base",
+                  "owner": 3,
+                  "population": 1,
+                  "project": 0,
+                  "slot": 2,
+                  "x": 22,
+                  "y": 6
+                },
+                {
+                  "minerals": 14,
+                  "name": "Morgan Industries",
+                  "owner": 4,
+                  "population": 1,
+                  "project": 256,
+                  "slot": 3,
+                  "x": 20,
+                  "y": 48
+                },
+                {
+                  "minerals": 8,
+                  "name": "Sparta Command",
+                  "owner": 5,
+                  "population": 1,
+                  "project": 320,
+                  "slot": 4,
+                  "x": 1,
+                  "y": 63
+                },
+                {
+                  "minerals": 9,
+                  "name": "New Jerusalem",
+                  "owner": 6,
+                  "population": 1,
+                  "project": 0,
+                  "slot": 5,
+                  "x": 14,
+                  "y": 72
+                },
+                {
+                  "minerals": 9,
+                  "name": "U.N. Headquarters",
+                  "owner": 7,
+                  "population": 1,
+                  "project": 0,
+                  "slot": 6,
+                  "x": 34,
+                  "y": 34
+                }
+              ],
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "players": [
+                {
+                  "base_slots": [
+                    0
+                  ],
+                  "slot": 1,
+                  "unit_slots": [
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "base_slots": [
+                    1
+                  ],
+                  "slot": 2,
+                  "unit_slots": [
+                    2
+                  ]
+                },
+                {
+                  "base_slots": [
+                    2
+                  ],
+                  "slot": 3,
+                  "unit_slots": [
+                    3
+                  ]
+                },
+                {
+                  "base_slots": [
+                    3
+                  ],
+                  "slot": 4,
+                  "unit_slots": [
+                    4
+                  ]
+                },
+                {
+                  "base_slots": [
+                    4
+                  ],
+                  "slot": 5,
+                  "unit_slots": [
+                    5
+                  ]
+                },
+                {
+                  "base_slots": [
+                    5
+                  ],
+                  "slot": 6,
+                  "unit_slots": [
+                    6
+                  ]
+                },
+                {
+                  "base_slots": [
+                    6
+                  ],
+                  "slot": 7,
+                  "unit_slots": [
+                    7
+                  ]
+                }
+              ],
+              "turn": 5,
+              "units": [
+                {
+                  "damage": 0,
+                  "home_slot": -1,
+                  "order": 2,
+                  "owner": 1,
+                  "prototype_id": 2,
+                  "prototype_name": "Scout Patrol",
+                  "slot": 0,
+                  "spent": 0,
+                  "state_word": 0,
+                  "waypoint": [
+                    -1,
+                    0
+                  ],
+                  "work": 0,
+                  "x": 36,
+                  "y": 52
+                },
+                {
+                  "damage": 0,
+                  "home_slot": 0,
+                  "order": 0,
+                  "owner": 1,
+                  "prototype_id": 1,
+                  "prototype_name": "Formers",
+                  "slot": 1,
+                  "spent": 3,
+                  "state_word": 0,
+                  "waypoint": [
+                    -1,
+                    -1
+                  ],
+                  "work": 0,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "damage": 0,
+                  "home_slot": -1,
+                  "order": 0,
+                  "owner": 2,
+                  "prototype_id": 2,
+                  "prototype_name": "Scout Patrol",
+                  "slot": 2,
+                  "spent": 3,
+                  "state_word": 1073807364,
+                  "waypoint": [
+                    17,
+                    31
+                  ],
+                  "work": 0,
+                  "x": 17,
+                  "y": 31
+                },
+                {
+                  "damage": 0,
+                  "home_slot": -1,
+                  "order": 0,
+                  "owner": 3,
+                  "prototype_id": 2,
+                  "prototype_name": "Scout Patrol",
+                  "slot": 3,
+                  "spent": 3,
+                  "state_word": 1073807364,
+                  "waypoint": [
+                    27,
+                    5
+                  ],
+                  "work": 0,
+                  "x": 27,
+                  "y": 5
+                },
+                {
+                  "damage": 0,
+                  "home_slot": -1,
+                  "order": 0,
+                  "owner": 4,
+                  "prototype_id": 2,
+                  "prototype_name": "Scout Patrol",
+                  "slot": 4,
+                  "spent": 3,
+                  "state_word": 1073807364,
+                  "waypoint": [
+                    25,
+                    47
+                  ],
+                  "work": 0,
+                  "x": 25,
+                  "y": 47
+                },
+                {
+                  "damage": 0,
+                  "home_slot": -1,
+                  "order": 0,
+                  "owner": 5,
+                  "prototype_id": 320,
+                  "prototype_name": "Scout Rover",
+                  "slot": 5,
+                  "spent": 6,
+                  "state_word": 1073807364,
+                  "waypoint": [
+                    10,
+                    62
+                  ],
+                  "work": 0,
+                  "x": 10,
+                  "y": 62
+                },
+                {
+                  "damage": 0,
+                  "home_slot": -1,
+                  "order": 0,
+                  "owner": 6,
+                  "prototype_id": 2,
+                  "prototype_name": "Scout Patrol",
+                  "slot": 6,
+                  "spent": 3,
+                  "state_word": 1073807364,
+                  "waypoint": [
+                    19,
+                    71
+                  ],
+                  "work": 0,
+                  "x": 19,
+                  "y": 71
+                },
+                {
+                  "damage": 0,
+                  "home_slot": -1,
+                  "order": 0,
+                  "owner": 7,
+                  "prototype_id": 2,
+                  "prototype_name": "Scout Patrol",
+                  "slot": 7,
+                  "spent": 3,
+                  "state_word": 1073807364,
+                  "waypoint": [
+                    39,
+                    33
+                  ],
+                  "work": 0,
+                  "x": 39,
+                  "y": 33
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "5ac917566f765d2147996a13e80e42ee3c33f285e3335357b86513566b6a3e6d",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "state_trace.classic_former_activation.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "0a61eb3642df750c0d5e516c3e3efeb4ad5ae7e1ce3163617759449327952a01",
+    "kind": "original-executable",
+    "name": "smac-classic-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2",
+    "recording_partitions": [
+      {
+        "captured_at": "2026-12-02T20:58:45.083910+00:00",
+        "cases": 1,
+        "record_sha256": "dd9788cec0047d9e29649a34a755bbea863f91af004354bb3f232b777f8d5b98",
+        "repeat": 2,
+        "suite_sha256": "599867bffdb596dfd1b35efc815d95c705e5f54b1b9fdc16ef0d40972c8ce0a2"
+      },
+      {
+        "captured_at": "2026-12-02T20:58:09.313158+00:00",
+        "cases": 1,
+        "record_sha256": "50701d768ceed0ea6d55cf2b92eb2517694d3283224aafddf4dc3b2d86891799",
+        "repeat": 2,
+        "suite_sha256": "be06221b05ca95c623de106c80fc74a63b5f7ecf86508a9328b72be9bbaf6297"
+      }
+    ]
+  },
+  "repeat": 2,
+  "suite_sha256": "a5c7d5498f61ccbc618ca75170868086a2d20ada06a782491a35737e69814d18",
+  "version": 1
+}

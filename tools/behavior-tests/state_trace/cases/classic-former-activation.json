@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "Original Classic Former automation activation and cancellation",
+  "cases": [
+    {
+      "id": "classic-former-automatic-fungus-removal-activation",
+      "algorithm": "state_trace.classic_former_activation.v1",
+      "input": {
+        "prefix_case": "classic-former-automatic-fungus-removal",
+        "prefix_case_sha256": "19d0ddab734aa4ebc3b9b7a98f5843b82e57054eaee24391b256f3f5ea95d6bf",
+        "prefix_checkpoints": 15,
+        "prefix_trace_sha256": "e9aa7f7ff4473f24face1748da95670a9b57a16300934173ff1dc8a5687464c5"
+      }
+    },
+    {
+      "id": "classic-former-automatic-sensors-activation",
+      "algorithm": "state_trace.classic_former_activation.v1",
+      "input": {
+        "prefix_case": "classic-former-automatic-sensors",
+        "prefix_case_sha256": "55efb33e141099c4c908e9a77cf422ad1a4207d593fec6a712afd34815801b75",
+        "prefix_checkpoints": 15,
+        "prefix_trace_sha256": "93ef1b5aaae260905aa5ad079f6ff8ec57f516bcc7371de95f2997bddffb288b"
+      }
+    }
+  ]
+}
