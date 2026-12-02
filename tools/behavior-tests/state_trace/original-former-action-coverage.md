@@ -5,7 +5,8 @@ world and terrain effects, and the original dialogs those orders open. The
 TRACE950 Super Former fixture presents 28 enabled action rows and six
 separators with measured bounds at 1024×768. Its menu depends on the unit,
 terrain and technologies. [Original menu and full world fixture](workshop-t950-condenser-contract.md) ·
-[Menu verifier](../test_original_former_action_coverage.py)
+[Menu verifier](../test_original_former_action_coverage.py) ·
+[Classic and Alien Crossfire comparison](classic-former-edition-comparison.md)
 
 ## Land work
 

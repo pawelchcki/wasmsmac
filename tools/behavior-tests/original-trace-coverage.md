@@ -130,7 +130,8 @@ Mirror forks preserve their actual clicks, all-faction world state and
 the target's first item-word change after 2, 4 and 5 ordinary advances.
 The coverage inventory links earlier land and sea work and identifies
 original execution still needed for other orders.
-[Former action inventory](state_trace/original-former-action-coverage.md) ·
+[Alien Crossfire action inventory](state_trace/original-former-action-coverage.md) ·
+[Classic and Alien Crossfire comparison](state_trace/classic-former-edition-comparison.md) ·
 [Original improvement work](state_trace/workshop-t950-advanced-improvements.md)
 
 In two original Farm + Solar + Road runs, one menu click starts work at
