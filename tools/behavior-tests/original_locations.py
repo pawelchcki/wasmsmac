@@ -135,7 +135,7 @@ RECTANGLE_SOURCE_SPACES = {
 # These original capture adapters use a fixed 1024×768 display.
 TRANCE_ALLOCATION_CONTRACT = 'reference.workshop_t1160_trance_allocation.v1'
 CLASSIC_PAIRED_UI_CONTRACTS = {'ui.classic_music_toggle.v1', 'ui.classic_queue_replace.v1',
-                               'ui.classic_laboratory_datalinks.v1'}
+                               'ui.classic_laboratory_datalinks.v1', 'ui.classic_research_priorities.v1'}
 WORKSHOP_SAVE_LOAD_CONTRACTS = {
     TRANCE_ALLOCATION_CONTRACT,
     'reference.workshop_t1070_dome_queue.v1',

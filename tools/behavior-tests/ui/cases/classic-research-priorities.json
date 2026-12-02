@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "name": "Original stock Classic Research Priorities toggle, confirm and reopen",
+  "cases": [
+    {
+      "id": "classic-gaian-research-priorities-discover",
+      "algorithm": "ui.classic_research_priorities.v1",
+      "input": {
+        "executable": "terran.exe",
+        "landing_prefix": "classic-gaian-planetfall-first-base-and-tour-close",
+        "viewport": [
+          1024,
+          768
+        ],
+        "opening_movie_disabled": true,
+        "ordinary_turn_advances": 0,
+        "save_inputs": 0,
+        "source": "Stock first-year Gaian game with Standard Rules",
+        "actions": [
+          "open Menu",
+          "open HQ",
+          "open Set Research Priorities",
+          "check Discover",
+          "OK",
+          "open HQ",
+          "reopen Set Research Priorities",
+          "uncheck Discover",
+          "OK",
+          "open HQ",
+          "reopen Set Research Priorities",
+          "OK",
+          "close Menu"
+        ]
+      }
+    }
+  ]
+}
