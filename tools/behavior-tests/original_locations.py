@@ -699,6 +699,43 @@ def economic_deadline_geometry(output, kinds, geometry):
                event['stage'], VIEWPORT_SPACE, action['click_viewport_point'])
 
 
+def classic_audio_sites(source, case, reference, repeat):
+    for i, original in enumerate(reference['independent_capture_receipts']):
+        entry = {'source': source, 'edition': ORIGINALS[reference['executable_sha256']],
+                 'executable_sha256': reference['executable_sha256'], 'repeat': repeat, 'case': case,
+                 'checkpoint': f'initial-map-run-{i + 1}', 'kind': 'point', 'space': MAP_TILE,
+                 'source_receipt_sha256': original['initial_world_sha256'],
+                 'viewport_sha256': original['frame_sha256_by_stage']['initial-map']}
+        for j, site in enumerate(original['all_faction_native_sites']):
+            owner = site['owner_slot']
+            for kind in ('base', 'unit'):
+                slot, field = site[f'{kind}_slot'], f'{kind}_tile_xy'
+                yield dict(entry, pointer=json_pointer(('reference', 'independent_capture_receipts', i,
+                                                        'all_faction_native_sites', j, field)),
+                           label=f'Faction {owner} {kind} {slot}', point=site[field],
+                           actor={'kind': kind, 'owner_slot': owner, 'native_slot': slot})
+
+
+def classic_music_frame_metadata(output, reference, path, index):
+    binding = {}
+    if path[0] == 'trace':
+        checkpoint = output['trace'][path[1]]['id']
+    elif path[0] == 'actual_inputs':
+        action = output['actual_inputs'][path[1]]
+        checkpoint = action['from']
+        if path[-1] == 'input_viewport_point':
+            stage, = [j for j, row in enumerate(output['trace']) if row['id'] == checkpoint]
+            label = action['label']
+            widget = ('volume', 'MUSIC') if label in ('MUSIC ON', 'MUSIC OFF') else ('controls', label)
+            binding['control_pointer'] = json_pointer(('observations', index, 'output', 'trace', stage,
+                                                       'geometry', *widget, 'painted_bounds'))
+    else:
+        return binding
+    original, repeated = reference['independent_capture_receipts']
+    return dict(binding, checkpoint=checkpoint, viewport_sha256=original['frame_sha256_by_stage'][checkpoint],
+                repeat_viewport_sha256=repeated['frame_sha256_by_stage'][checkpoint])
+
+
 def locations(directory, kinds=('rectangle',)):
     for domain in ('ui', 'state_trace'):
         for source in sorted((directory / domain / 'observations').glob('smac*.json')):
@@ -716,6 +753,8 @@ def locations(directory, kinds=('rectangle',)):
                               and contract == 'game.state_trace.v1' else None)
             for index, observation in enumerate(data['observations']):
                 output = observation.get('output')
+                if 'point' in kinds and contract == 'ui.classic_music_toggle.v1':
+                    yield from classic_audio_sites(source_name, observation['id'], reference, data['repeat'])
                 presentation_viewport = RECORDED_PRESENTATION_VIEWPORTS.get((reference.get('profile'), observation['id']))
                 geometry = walk_geometry(output, kinds, packed_profile=packed_profile)
                 if recovered_commlink and 'point' in kinds:
@@ -780,6 +819,8 @@ def locations(directory, kinds=('rectangle',)):
                              'label': label, 'space': space, 'kind': kind,
                              ('bounds' if kind == 'rectangle' else 'point'): value}
                     entry.update(element_metadata(output, path, space))
+                    if contract == 'ui.classic_music_toggle.v1':
+                        entry.update(classic_music_frame_metadata(output, reference, path, index))
                     if contract == 'ui.classic_opening_presentation.v1' and 'actions' in output:
                         witness = reference['credits_timing_witnesses'][0]
                         if path[:2] in (('trace', 0), ('actions', 0)):

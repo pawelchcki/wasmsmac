@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "name": "Original Classic MUSIC preview, Cancel, confirmation and restoration",
+  "cases": [
+    {
+      "id": "classic-music-toggle-lifecycle",
+      "algorithm": "ui.classic_music_toggle.v1",
+      "input": {
+        "landing_prefix": "classic-gaian-planetfall-first-base-and-tour-close",
+        "viewport": [1024, 768],
+        "opening_movie_disabled": true,
+        "original_turn_advances": 0,
+        "save_inputs": 0,
+        "actions": [
+          "open Preferences", "open Audio/Visual", "toggle MUSIC off", "Cancel",
+          "open Preferences", "open Audio/Visual", "toggle MUSIC off", "OK",
+          "open Preferences", "open Audio/Visual", "toggle MUSIC on", "OK",
+          "open Preferences", "open Audio/Visual", "OK"
+        ],
+        "audio_window_seconds_requested": 2.2
+      }
+    }
+  ]
+}
