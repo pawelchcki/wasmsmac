@@ -1,0 +1,5014 @@
+{
+  "version": 1,
+  "suite_sha256": "91675f80e04bf5aeb9e41ee616d19806441679fae4aeac72c38596fd605526bc",
+  "captured_at": "2026-12-02T11:00:24+00:00",
+  "repeat": 2,
+  "reference": {
+    "name": "smac-classic-original-ui",
+    "kind": "original-executable",
+    "executable_sha256": "0a61eb3642df750c0d5e516c3e3efeb4ad5ae7e1ce3163617759449327952a01",
+    "adapter_version": 1,
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "ocr_version": "5.5.2",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "contract": "ui.classic_orbital_attack_sfx_gain.v1",
+    "adapter_sha256": "f2e17760c6846b7318caa3c49c2bf03b41c186674cb1ea344f7be82eb9f5dedb",
+    "projection_sha256": "61e252763373aeae442a518ba804350944d2ca4b3aff54cd49e723b368ee5f4a",
+    "borrowed_orbital_recorder_sha256": "e90ae3c28c41a6c4d6f363d54e933e5d5a20ae5346b8fccf547342a9c782bf09",
+    "frozen_mechanics_sha256": "c24b5713c73ceb5f6af6e71ef394ed59c237f76d1e0fe380e9fb406539dc70b5",
+    "frozen_media_sha256": "35909a8d13ab53e10442f3cc1c45d33f389cff9136165e4103904b3118733143",
+    "normalized_pair_scope": "fresh original for each SFX gain setting in each independent round; both original mechanics and sound classes matched",
+    "initial_left_stop_pilot_ended_before_attack": true,
+    "complete_fresh_runs_per_treatment": 2,
+    "independent_round_witnesses": [
+      [
+        {
+          "treatment": "default-sfx",
+          "guarded_ground_and_camera_sha256": "5a772127b1ac9db7af497da321e94964313a8ec0767ae82db7c88109529e793c",
+          "settings_receipt_sha256": "650656c540b1c88257b41d39524671c604e226410e8401f92da7fe3cc1b26fe6",
+          "quiet_target_audio": {
+            "source_sha256": "d88242e0ed8708f014a1ef6db166cde909c720b6492011e09ecacbdc83ec4c37",
+            "stereo_frames": 95256,
+            "class": "digital silence",
+            "channel_values": [
+              {
+                "channel": "left",
+                "peak_absolute_sample": 0,
+                "qualified_samples": 0,
+                "first_qualified_sample_from_pcm_start": null,
+                "last_qualified_sample_from_pcm_start": null
+              },
+              {
+                "channel": "right",
+                "peak_absolute_sample": 0,
+                "qualified_samples": 0,
+                "first_qualified_sample_from_pcm_start": null,
+                "last_qualified_sample_from_pcm_start": null
+              }
+            ]
+          },
+          "attack_window_audio": {
+            "source_sha256": "d3767dca47fa856ae373e2c3a095cbb7fdf034fe35c9a36e85723466c3783161",
+            "stereo_frames": 218736,
+            "class": "signal",
+            "channel_values": [
+              {
+                "channel": "left",
+                "peak_absolute_sample": 13127,
+                "qualified_samples": 4475,
+                "first_qualified_sample_from_pcm_start": 69391,
+                "last_qualified_sample_from_pcm_start": 74407
+              },
+              {
+                "channel": "right",
+                "peak_absolute_sample": 13127,
+                "qualified_samples": 4475,
+                "first_qualified_sample_from_pcm_start": 69391,
+                "last_qualified_sample_from_pcm_start": 74407
+              }
+            ]
+          },
+          "quiet_stream_edges_identify_one_private_original_each": true,
+          "attack_stream_edges_identify_one_private_original_each": true,
+          "visible_action": {
+            "captured_frame_count": 156,
+            "nominal_requested_capture_fps": 30,
+            "container_reported_frame_rate": "30/1",
+            "pts_tie_count": 0,
+            "first_globe_sample_different_from_pre_click_still": {
+              "ordinal": 35,
+              "ms_from_dispatch_start": -426,
+              "frame_sha256": "3087e01ca337bb7dce166c4e44f7db456968e48b9d69b5e222bd218bd14b79f3",
+              "bounds": [
+                343,
+                139,
+                486,
+                253
+              ],
+              "globe_rgb_sha256": "357274d4ed5c978f04e964b330a61f082dc0c15da6eef40cdad31be4a649e260"
+            },
+            "first_qualified_burst_sample": {
+              "ordinal": 50,
+              "ms_from_dispatch_start": 74,
+              "frame_sha256": "ba09cdaee9d8a1b671d339e91dc60393198e85c9e80b09eff28df8be9b275a6a"
+            },
+            "first_result_title_sample": {
+              "ordinal": 74,
+              "ms_from_dispatch_start": 874,
+              "frame_sha256": "df77f67d4e7a534e2a2d0799c720eb4450fca146fdd063afe305c6e86fa36df5"
+            },
+            "earlier_exact_burst_pose_slots": [],
+            "observed_distinct_burst_samples": [
+              {
+                "field_pixels_sha256": "94dbcdcb417feb9399f9617eff0a90e7841e040db1f6cd3a719d35cf6af0337f",
+                "qualified_pixels": 73,
+                "bounds": [
+                  421,
+                  230,
+                  434,
+                  244
+                ]
+              },
+              {
+                "field_pixels_sha256": "2780ce903754482c944ca94f7e2a4b917d238913f0d850933a823dc4784e4a46",
+                "qualified_pixels": 219,
+                "bounds": [
+                  418,
+                  217,
+                  437,
+                  248
+                ]
+              },
+              {
+                "field_pixels_sha256": "f35d8bdbf89757ae279e3e5bf942bdb4f0d36be184169755e0653b70de15a3f2",
+                "qualified_pixels": 384,
+                "bounds": [
+                  416,
+                  227,
+                  441,
+                  252
+                ]
+              },
+              {
+                "field_pixels_sha256": "8b1bb9bb147604566752cc778834545f05614e3b72ba96bab152481b5029b697",
+                "qualified_pixels": 450,
+                "bounds": [
+                  417,
+                  223,
+                  444,
+                  252
+                ]
+              },
+              {
+                "field_pixels_sha256": "cc4a13dfe4ad79afdc6aa4afdf4440cc6b35af8e1e1cfc1fda254f55f5b2393e",
+                "qualified_pixels": 578,
+                "bounds": [
+                  417,
+                  223,
+                  448,
+                  255
+                ]
+              },
+              {
+                "field_pixels_sha256": "e1f1e72a586fb7144859a8b1f70c05c9d5940394827ba24cbc663d830c2a99dd",
+                "qualified_pixels": 526,
+                "bounds": [
+                  417,
+                  223,
+                  449,
+                  257
+                ]
+              },
+              {
+                "field_pixels_sha256": "48f780a696ea224d7ab96496cb8e01feaee4de5b7795de202078d57f129cc0cd",
+                "qualified_pixels": 481,
+                "bounds": [
+                  412,
+                  220,
+                  445,
+                  257
+                ]
+              },
+              {
+                "field_pixels_sha256": "9070e87853874737d99c749fd275ad37c3f692e7a3d89ef54a112ef36f2ea0a1",
+                "qualified_pixels": 459,
+                "bounds": [
+                  407,
+                  224,
+                  448,
+                  257
+                ]
+              },
+              {
+                "field_pixels_sha256": "0f7b4845a2027087636abef719fd2ea8a9faff00dbbcc7cce526e2f296b437d9",
+                "qualified_pixels": 497,
+                "bounds": [
+                  412,
+                  218,
+                  449,
+                  257
+                ]
+              },
+              {
+                "field_pixels_sha256": "f1ecc84aa0bd927e033b86129be1bf697b620222467664a43a8483a9982cf88d",
+                "qualified_pixels": 473,
+                "bounds": [
+                  413,
+                  223,
+                  444,
+                  258
+                ]
+              },
+              {
+                "field_pixels_sha256": "0739b10230304e225c7314c21fdcd803a38926a57ca1bef631084a9d3f62686d",
+                "qualified_pixels": 456,
+                "bounds": [
+                  412,
+                  224,
+                  443,
+                  259
+                ]
+              },
+              {
+                "field_pixels_sha256": "7bcc207b382ec96e539321fbaaa5d3a3fc7326c38f9022d83d89e128217ad65a",
+                "qualified_pixels": 362,
+                "bounds": [
+                  410,
+                  226,
+                  450,
+                  258
+                ]
+              },
+              {
+                "field_pixels_sha256": "4bc52a75fb51bface8ce3b0bc0ec5379e4ac10ee05e82a4694ba9962d01ffa23",
+                "qualified_pixels": 231,
+                "bounds": [
+                  416,
+                  228,
+                  446,
+                  252
+                ]
+              },
+              {
+                "field_pixels_sha256": "43e20ab34679d51ff4a3bee6c9a70b6723e35a4670e2d964324c57a63a6409c2",
+                "qualified_pixels": 169,
+                "bounds": [
+                  416,
+                  229,
+                  439,
+                  252
+                ]
+              },
+              {
+                "field_pixels_sha256": "fe8be70d7daf3e564a4432d64e120a3682af0ff8090f2db109b28fb366c31413",
+                "qualified_pixels": 128,
+                "bounds": [
+                  417,
+                  232,
+                  439,
+                  252
+                ]
+              },
+              {
+                "field_pixels_sha256": "332e11a774dbf8c6218c14f0a30f61409911674f8a115b1fe4ce77ce02def33b",
+                "qualified_pixels": 72,
+                "bounds": [
+                  418,
+                  234,
+                  439,
+                  250
+                ]
+              }
+            ],
+            "qualified_burst_bounds_are_one_pixel_below_earlier_capture": true,
+            "video_sha256": "fec2cbaa555492182548a779836370fa26953e138f2765896ef2a590060a0ffa",
+            "result_title_rgb_sha256": "59eb1506c3d2b57c3a3255eda356780cdb0fe5fded9b208206304b6527389cc4"
+          },
+          "actual_original_route_sha256": "d9b68a15d8f6fa9975d3b7b935195476657b8f9677b07352a651a8d341df669c",
+          "quiet_receipt_sha256": "fc3f00f17a9a3cb61dd59faa73d66b196ac4ac9ea59c01dce6ccf5cca72f8348",
+          "action_receipt_sha256": "eae0c536a7563b4fa86c4935882dc657166508b45caf239b62a36ccb6adb0c3d",
+          "private_source_save_sha256": "91a369cf2b05d275da611d38a091ad997be7f97d93491c0daf23b238b0c0f671",
+          "settings_action_source_frames_sha256": [
+            "6161bf0ca40adb28079326bb56a487ab1099e7f79b2d4e0a25a72ce492808158",
+            "3066237517f8be830ceea4d752c8b37f18205ab0cbe07e8c2765103847556c1b",
+            "e8c001d43679745eeb2bd392f4bb4bfc81b1bec1914a291bb8db3670f7c4f84c",
+            "a5ad48882bad0fbc878f1a27f3891b24e7adcc6416eeb5eb815238942ca87ec9",
+            "14b63a34b87f6804194604c70adddefa2a37b2e1eb8e3dd710fe4db028492f27",
+            "722ce650cc342c33649125109e5abb35c1ccc95482099f1bfab28699fbd278d1",
+            "40abc7e1c32fce89216da863666bf959946cd3281eecc66cbc487ee3307a639a",
+            "52507c3108fd214d37d654750c924e4d71cfa6e9dc461fa77e6b441c5c0fbef6"
+          ]
+        },
+        {
+          "treatment": "minimum-sfx",
+          "guarded_ground_and_camera_sha256": "5a772127b1ac9db7af497da321e94964313a8ec0767ae82db7c88109529e793c",
+          "settings_receipt_sha256": "0cc280880d35ae8ea7d3c40369ef98df085c8dfeacd432e6af2e0ceff5591f36",
+          "quiet_target_audio": {
+            "source_sha256": "d88242e0ed8708f014a1ef6db166cde909c720b6492011e09ecacbdc83ec4c37",
+            "stereo_frames": 95256,
+            "class": "digital silence",
+            "channel_values": [
+              {
+                "channel": "left",
+                "peak_absolute_sample": 0,
+                "qualified_samples": 0,
+                "first_qualified_sample_from_pcm_start": null,
+                "last_qualified_sample_from_pcm_start": null
+              },
+              {
+                "channel": "right",
+                "peak_absolute_sample": 0,
+                "qualified_samples": 0,
+                "first_qualified_sample_from_pcm_start": null,
+                "last_qualified_sample_from_pcm_start": null
+              }
+            ]
+          },
+          "attack_window_audio": {
+            "source_sha256": "02ca5408f08c965bb4d4905f840978ab299670853d63426b035cfb9532e55ff6",
+            "stereo_frames": 225792,
+            "class": "digital silence",
+            "channel_values": [
+              {
+                "channel": "left",
+                "peak_absolute_sample": 0,
+                "qualified_samples": 0,
+                "first_qualified_sample_from_pcm_start": null,
+                "last_qualified_sample_from_pcm_start": null
+              },
+              {
+                "channel": "right",
+                "peak_absolute_sample": 0,
+                "qualified_samples": 0,
+                "first_qualified_sample_from_pcm_start": null,
+                "last_qualified_sample_from_pcm_start": null
+              }
+            ]
+          },
+          "quiet_stream_edges_identify_one_private_original_each": true,
+          "attack_stream_edges_identify_one_private_original_each": true,
+          "visible_action": {
+            "captured_frame_count": 160,
+            "nominal_requested_capture_fps": 30,
+            "container_reported_frame_rate": "30/1",
+            "pts_tie_count": 0,
+            "first_globe_sample_different_from_pre_click_still": {
+              "ordinal": 0,
+              "ms_from_dispatch_start": -1683,
+              "frame_sha256": "b03a425ffc0c4663f3f3ef2a78bda8fd1651de92f7add0e4eb226756c70e095a",
+              "bounds": [
+                343,
+                139,
+                486,
+                253
+              ],
+              "globe_rgb_sha256": "842416865c7b240cf18119a585e70259ca70cd21dfd00f0b64005e7b393504e8"
+            },
+            "first_qualified_burst_sample": {
+              "ordinal": 52,
+              "ms_from_dispatch_start": 51,
+              "frame_sha256": "ba09cdaee9d8a1b671d339e91dc60393198e85c9e80b09eff28df8be9b275a6a"
+            },
+            "first_result_title_sample": {
+              "ordinal": 77,
+              "ms_from_dispatch_start": 884,
+              "frame_sha256": "df77f67d4e7a534e2a2d0799c720eb4450fca146fdd063afe305c6e86fa36df5"
+            },
+            "earlier_exact_burst_pose_slots": [],
+            "observed_distinct_burst_samples": [
+              {
+                "field_pixels_sha256": "94dbcdcb417feb9399f9617eff0a90e7841e040db1f6cd3a719d35cf6af0337f",
+                "qualified_pixels": 73,
+                "bounds": [
+                  421,
+                  230,
+                  434,
+                  244
+                ]
+              },
+              {
+                "field_pixels_sha256": "2780ce903754482c944ca94f7e2a4b917d238913f0d850933a823dc4784e4a46",
+                "qualified_pixels": 219,
+                "bounds": [
+                  418,
+                  217,
+                  437,
+                  248
+                ]
+              },
+              {
+                "field_pixels_sha256": "f35d8bdbf89757ae279e3e5bf942bdb4f0d36be184169755e0653b70de15a3f2",
+                "qualified_pixels": 384,
+                "bounds": [
+                  416,
+                  227,
+                  441,
+                  252
+                ]
+              },
+              {
+                "field_pixels_sha256": "8b1bb9bb147604566752cc778834545f05614e3b72ba96bab152481b5029b697",
+                "qualified_pixels": 450,
+                "bounds": [
+                  417,
+                  223,
+                  444,
+                  252
+                ]
+              },
+              {
+                "field_pixels_sha256": "cc4a13dfe4ad79afdc6aa4afdf4440cc6b35af8e1e1cfc1fda254f55f5b2393e",
+                "qualified_pixels": 578,
+                "bounds": [
+                  417,
+                  223,
+                  448,
+                  255
+                ]
+              },
+              {
+                "field_pixels_sha256": "e1f1e72a586fb7144859a8b1f70c05c9d5940394827ba24cbc663d830c2a99dd",
+                "qualified_pixels": 526,
+                "bounds": [
+                  417,
+                  223,
+                  449,
+                  257
+                ]
+              },
+              {
+                "field_pixels_sha256": "48f780a696ea224d7ab96496cb8e01feaee4de5b7795de202078d57f129cc0cd",
+                "qualified_pixels": 481,
+                "bounds": [
+                  412,
+                  220,
+                  445,
+                  257
+                ]
+              },
+              {
+                "field_pixels_sha256": "9070e87853874737d99c749fd275ad37c3f692e7a3d89ef54a112ef36f2ea0a1",
+                "qualified_pixels": 459,
+                "bounds": [
+                  407,
+                  224,
+                  448,
+                  257
+                ]
+              },
+              {
+                "field_pixels_sha256": "0f7b4845a2027087636abef719fd2ea8a9faff00dbbcc7cce526e2f296b437d9",
+                "qualified_pixels": 497,
+                "bounds": [
+                  412,
+                  218,
+                  449,
+                  257
+                ]
+              },
+              {
+                "field_pixels_sha256": "f1ecc84aa0bd927e033b86129be1bf697b620222467664a43a8483a9982cf88d",
+                "qualified_pixels": 473,
+                "bounds": [
+                  413,
+                  223,
+                  444,
+                  258
+                ]
+              },
+              {
+                "field_pixels_sha256": "0739b10230304e225c7314c21fdcd803a38926a57ca1bef631084a9d3f62686d",
+                "qualified_pixels": 456,
+                "bounds": [
+                  412,
+                  224,
+                  443,
+                  259
+                ]
+              },
+              {
+                "field_pixels_sha256": "7bcc207b382ec96e539321fbaaa5d3a3fc7326c38f9022d83d89e128217ad65a",
+                "qualified_pixels": 362,
+                "bounds": [
+                  410,
+                  226,
+                  450,
+                  258
+                ]
+              },
+              {
+                "field_pixels_sha256": "4bc52a75fb51bface8ce3b0bc0ec5379e4ac10ee05e82a4694ba9962d01ffa23",
+                "qualified_pixels": 231,
+                "bounds": [
+                  416,
+                  228,
+                  446,
+                  252
+                ]
+              },
+              {
+                "field_pixels_sha256": "43e20ab34679d51ff4a3bee6c9a70b6723e35a4670e2d964324c57a63a6409c2",
+                "qualified_pixels": 169,
+                "bounds": [
+                  416,
+                  229,
+                  439,
+                  252
+                ]
+              },
+              {
+                "field_pixels_sha256": "fe8be70d7daf3e564a4432d64e120a3682af0ff8090f2db109b28fb366c31413",
+                "qualified_pixels": 128,
+                "bounds": [
+                  417,
+                  232,
+                  439,
+                  252
+                ]
+              },
+              {
+                "field_pixels_sha256": "332e11a774dbf8c6218c14f0a30f61409911674f8a115b1fe4ce77ce02def33b",
+                "qualified_pixels": 72,
+                "bounds": [
+                  418,
+                  234,
+                  439,
+                  250
+                ]
+              }
+            ],
+            "qualified_burst_bounds_are_one_pixel_below_earlier_capture": true,
+            "video_sha256": "0c37d990f020b6f15ff1e656501cf899c419a99006cad19d82bbb6213a4cfe31",
+            "result_title_rgb_sha256": "59eb1506c3d2b57c3a3255eda356780cdb0fe5fded9b208206304b6527389cc4"
+          },
+          "actual_original_route_sha256": "ee0c391f1fa28acd63a12ef719149585f730a100161e4c57d882087bf714a753",
+          "quiet_receipt_sha256": "e934cdde0ac84f05c4a04a677f3c1f9e7c58f61bea9d3c27b939073fa2d125db",
+          "action_receipt_sha256": "1275400bc1fe308a004dd894dcd87d9b6dfe66766c5fc05e1b0a305aaf9f0269",
+          "private_source_save_sha256": "011f92be997ab223235c87f91a4cfc11db1b3de94c1caa192c2313080c03c9e0",
+          "settings_action_source_frames_sha256": [
+            "0ab6810148397b7775a007dd5f7f697c77f4aa27867a6d28a041e65efe90a530",
+            "0fdf6740ba71c87d3a25d8e04fd45df55fe70a7ef350d5414d3c0133b18c289d",
+            "e8c001d43679745eeb2bd392f4bb4bfc81b1bec1914a291bb8db3670f7c4f84c",
+            "cc5a12c675a9267ea3cb43f6132d3f34d2441da4b74f14d60f6f75c7551c2495",
+            "eee2e80489976d3074afac94d6bc6f549d3a30b9228602fc2071f6b9ecc87959",
+            "d599a8e30c5e0748d858d1c049d37a895f0f5c55a28a15d8680bf7bb6e34c619",
+            "b298478407ced2009abb9337a93c0c48a683328d4453a5bf50f648e3d3cc8c18",
+            "3f3bf7ec6b731a8b8cc84e384df9ae09d959f20a6d4a56d2040d66e3e1ca24f6",
+            "c0b54a5009fc8feffc817588642c3633e7d54f6b8c595d93c71c40e15da609bb",
+            "d18b49bb350a052ad459f6a55dd990bc5f83161b141132d736b917c97aebc8f5"
+          ]
+        }
+      ],
+      [
+        {
+          "treatment": "default-sfx",
+          "guarded_ground_and_camera_sha256": "5a772127b1ac9db7af497da321e94964313a8ec0767ae82db7c88109529e793c",
+          "settings_receipt_sha256": "334dfa36c72b7e8d320746602e312ea90f4eae64c68b63697de0f092c1ed5df0",
+          "quiet_target_audio": {
+            "source_sha256": "d88242e0ed8708f014a1ef6db166cde909c720b6492011e09ecacbdc83ec4c37",
+            "stereo_frames": 95256,
+            "class": "digital silence",
+            "channel_values": [
+              {
+                "channel": "left",
+                "peak_absolute_sample": 0,
+                "qualified_samples": 0,
+                "first_qualified_sample_from_pcm_start": null,
+                "last_qualified_sample_from_pcm_start": null
+              },
+              {
+                "channel": "right",
+                "peak_absolute_sample": 0,
+                "qualified_samples": 0,
+                "first_qualified_sample_from_pcm_start": null,
+                "last_qualified_sample_from_pcm_start": null
+              }
+            ]
+          },
+          "attack_window_audio": {
+            "source_sha256": "64e4628b6710b2fe2da4824d7852bdf83c1707744f895581fb64c4113f533cdb",
+            "stereo_frames": 222264,
+            "class": "signal",
+            "channel_values": [
+              {
+                "channel": "left",
+                "peak_absolute_sample": 12507,
+                "qualified_samples": 4473,
+                "first_qualified_sample_from_pcm_start": 63807,
+                "last_qualified_sample_from_pcm_start": 68821
+              },
+              {
+                "channel": "right",
+                "peak_absolute_sample": 12507,
+                "qualified_samples": 4473,
+                "first_qualified_sample_from_pcm_start": 63807,
+                "last_qualified_sample_from_pcm_start": 68821
+              }
+            ]
+          },
+          "quiet_stream_edges_identify_one_private_original_each": true,
+          "attack_stream_edges_identify_one_private_original_each": true,
+          "visible_action": {
+            "captured_frame_count": 151,
+            "nominal_requested_capture_fps": 30,
+            "container_reported_frame_rate": "359/12",
+            "pts_tie_count": 0,
+            "first_globe_sample_different_from_pre_click_still": {
+              "ordinal": 38,
+              "ms_from_dispatch_start": -183,
+              "frame_sha256": "3087e01ca337bb7dce166c4e44f7db456968e48b9d69b5e222bd218bd14b79f3",
+              "bounds": [
+                343,
+                139,
+                486,
+                253
+              ],
+              "globe_rgb_sha256": "357274d4ed5c978f04e964b330a61f082dc0c15da6eef40cdad31be4a649e260"
+            },
+            "first_qualified_burst_sample": {
+              "ordinal": 46,
+              "ms_from_dispatch_start": 84,
+              "frame_sha256": "ba09cdaee9d8a1b671d339e91dc60393198e85c9e80b09eff28df8be9b275a6a"
+            },
+            "first_result_title_sample": {
+              "ordinal": 70,
+              "ms_from_dispatch_start": 886,
+              "frame_sha256": "df77f67d4e7a534e2a2d0799c720eb4450fca146fdd063afe305c6e86fa36df5"
+            },
+            "earlier_exact_burst_pose_slots": [],
+            "observed_distinct_burst_samples": [
+              {
+                "field_pixels_sha256": "94dbcdcb417feb9399f9617eff0a90e7841e040db1f6cd3a719d35cf6af0337f",
+                "qualified_pixels": 73,
+                "bounds": [
+                  421,
+                  230,
+                  434,
+                  244
+                ]
+              },
+              {
+                "field_pixels_sha256": "2780ce903754482c944ca94f7e2a4b917d238913f0d850933a823dc4784e4a46",
+                "qualified_pixels": 219,
+                "bounds": [
+                  418,
+                  217,
+                  437,
+                  248
+                ]
+              },
+              {
+                "field_pixels_sha256": "f35d8bdbf89757ae279e3e5bf942bdb4f0d36be184169755e0653b70de15a3f2",
+                "qualified_pixels": 384,
+                "bounds": [
+                  416,
+                  227,
+                  441,
+                  252
+                ]
+              },
+              {
+                "field_pixels_sha256": "8b1bb9bb147604566752cc778834545f05614e3b72ba96bab152481b5029b697",
+                "qualified_pixels": 450,
+                "bounds": [
+                  417,
+                  223,
+                  444,
+                  252
+                ]
+              },
+              {
+                "field_pixels_sha256": "cc4a13dfe4ad79afdc6aa4afdf4440cc6b35af8e1e1cfc1fda254f55f5b2393e",
+                "qualified_pixels": 578,
+                "bounds": [
+                  417,
+                  223,
+                  448,
+                  255
+                ]
+              },
+              {
+                "field_pixels_sha256": "e1f1e72a586fb7144859a8b1f70c05c9d5940394827ba24cbc663d830c2a99dd",
+                "qualified_pixels": 526,
+                "bounds": [
+                  417,
+                  223,
+                  449,
+                  257
+                ]
+              },
+              {
+                "field_pixels_sha256": "48f780a696ea224d7ab96496cb8e01feaee4de5b7795de202078d57f129cc0cd",
+                "qualified_pixels": 481,
+                "bounds": [
+                  412,
+                  220,
+                  445,
+                  257
+                ]
+              },
+              {
+                "field_pixels_sha256": "9070e87853874737d99c749fd275ad37c3f692e7a3d89ef54a112ef36f2ea0a1",
+                "qualified_pixels": 459,
+                "bounds": [
+                  407,
+                  224,
+                  448,
+                  257
+                ]
+              },
+              {
+                "field_pixels_sha256": "0f7b4845a2027087636abef719fd2ea8a9faff00dbbcc7cce526e2f296b437d9",
+                "qualified_pixels": 497,
+                "bounds": [
+                  412,
+                  218,
+                  449,
+                  257
+                ]
+              },
+              {
+                "field_pixels_sha256": "f1ecc84aa0bd927e033b86129be1bf697b620222467664a43a8483a9982cf88d",
+                "qualified_pixels": 473,
+                "bounds": [
+                  413,
+                  223,
+                  444,
+                  258
+                ]
+              },
+              {
+                "field_pixels_sha256": "0739b10230304e225c7314c21fdcd803a38926a57ca1bef631084a9d3f62686d",
+                "qualified_pixels": 456,
+                "bounds": [
+                  412,
+                  224,
+                  443,
+                  259
+                ]
+              },
+              {
+                "field_pixels_sha256": "7bcc207b382ec96e539321fbaaa5d3a3fc7326c38f9022d83d89e128217ad65a",
+                "qualified_pixels": 362,
+                "bounds": [
+                  410,
+                  226,
+                  450,
+                  258
+                ]
+              },
+              {
+                "field_pixels_sha256": "4bc52a75fb51bface8ce3b0bc0ec5379e4ac10ee05e82a4694ba9962d01ffa23",
+                "qualified_pixels": 231,
+                "bounds": [
+                  416,
+                  228,
+                  446,
+                  252
+                ]
+              },
+              {
+                "field_pixels_sha256": "43e20ab34679d51ff4a3bee6c9a70b6723e35a4670e2d964324c57a63a6409c2",
+                "qualified_pixels": 169,
+                "bounds": [
+                  416,
+                  229,
+                  439,
+                  252
+                ]
+              },
+              {
+                "field_pixels_sha256": "fe8be70d7daf3e564a4432d64e120a3682af0ff8090f2db109b28fb366c31413",
+                "qualified_pixels": 128,
+                "bounds": [
+                  417,
+                  232,
+                  439,
+                  252
+                ]
+              },
+              {
+                "field_pixels_sha256": "332e11a774dbf8c6218c14f0a30f61409911674f8a115b1fe4ce77ce02def33b",
+                "qualified_pixels": 72,
+                "bounds": [
+                  418,
+                  234,
+                  439,
+                  250
+                ]
+              }
+            ],
+            "qualified_burst_bounds_are_one_pixel_below_earlier_capture": true,
+            "video_sha256": "b746ec82e92b021a5ddcf0bce1b3ba58150b72d6427749dfb58ffc0321657b20",
+            "result_title_rgb_sha256": "59eb1506c3d2b57c3a3255eda356780cdb0fe5fded9b208206304b6527389cc4"
+          },
+          "actual_original_route_sha256": "d9b68a15d8f6fa9975d3b7b935195476657b8f9677b07352a651a8d341df669c",
+          "quiet_receipt_sha256": "aafaa795c53cbd15d1c21045140071e980fdad234ad7b607325f02e85f9edd0a",
+          "action_receipt_sha256": "a29b270012e8332e39fd4e9fa9a5ef02b284194c5cf92ec8614f3c44a6645d84",
+          "private_source_save_sha256": "8db0e6f042eefa4182f0f224392c67f4720dcc54312edd7147a5b43ec4efe83d",
+          "settings_action_source_frames_sha256": [
+            "cc1c026b4736fbbe58916eff79b1db44c0ae0dc96fbafd72c024481bd01e1005",
+            "60ffa41b9a5125e4b718fa0aa30347aee7fa3fbb623011156b2f6308716f5f16",
+            "e8c001d43679745eeb2bd392f4bb4bfc81b1bec1914a291bb8db3670f7c4f84c",
+            "7f09b8f5a1612ee52769f0207039bd1baf8e06f511802c5316c37f3034aecbf8",
+            "14b63a34b87f6804194604c70adddefa2a37b2e1eb8e3dd710fe4db028492f27",
+            "4b458fad7fee2ce64e733d5adcc10957067da682a85501e54ac602a783dfd38e",
+            "fece33d84bd112de20fdbda6336fec812ddcaa909c55cf13b6584eecca25fdf7",
+            "6252231da846820292598940d634e8c8d72f68f99968822d8e73e98cf0a0116a"
+          ]
+        },
+        {
+          "treatment": "minimum-sfx",
+          "guarded_ground_and_camera_sha256": "5a772127b1ac9db7af497da321e94964313a8ec0767ae82db7c88109529e793c",
+          "settings_receipt_sha256": "1973f542f9a3c6bc77948d1b3b37034e9309cfe44c4b59806cb1ca8b206331fa",
+          "quiet_target_audio": {
+            "source_sha256": "d88242e0ed8708f014a1ef6db166cde909c720b6492011e09ecacbdc83ec4c37",
+            "stereo_frames": 95256,
+            "class": "digital silence",
+            "channel_values": [
+              {
+                "channel": "left",
+                "peak_absolute_sample": 0,
+                "qualified_samples": 0,
+                "first_qualified_sample_from_pcm_start": null,
+                "last_qualified_sample_from_pcm_start": null
+              },
+              {
+                "channel": "right",
+                "peak_absolute_sample": 0,
+                "qualified_samples": 0,
+                "first_qualified_sample_from_pcm_start": null,
+                "last_qualified_sample_from_pcm_start": null
+              }
+            ]
+          },
+          "attack_window_audio": {
+            "source_sha256": "bb728cfc4458a6f15ca201185bbe4e6a239545be876b0222250216e7db88591b",
+            "stereo_frames": 218736,
+            "class": "digital silence",
+            "channel_values": [
+              {
+                "channel": "left",
+                "peak_absolute_sample": 0,
+                "qualified_samples": 0,
+                "first_qualified_sample_from_pcm_start": null,
+                "last_qualified_sample_from_pcm_start": null
+              },
+              {
+                "channel": "right",
+                "peak_absolute_sample": 0,
+                "qualified_samples": 0,
+                "first_qualified_sample_from_pcm_start": null,
+                "last_qualified_sample_from_pcm_start": null
+              }
+            ]
+          },
+          "quiet_stream_edges_identify_one_private_original_each": true,
+          "attack_stream_edges_identify_one_private_original_each": true,
+          "visible_action": {
+            "captured_frame_count": 156,
+            "nominal_requested_capture_fps": 30,
+            "container_reported_frame_rate": "30/1",
+            "pts_tie_count": 0,
+            "first_globe_sample_different_from_pre_click_still": {
+              "ordinal": 39,
+              "ms_from_dispatch_start": -227,
+              "frame_sha256": "3087e01ca337bb7dce166c4e44f7db456968e48b9d69b5e222bd218bd14b79f3",
+              "bounds": [
+                343,
+                139,
+                486,
+                253
+              ],
+              "globe_rgb_sha256": "357274d4ed5c978f04e964b330a61f082dc0c15da6eef40cdad31be4a649e260"
+            },
+            "first_qualified_burst_sample": {
+              "ordinal": 48,
+              "ms_from_dispatch_start": 73,
+              "frame_sha256": "ba09cdaee9d8a1b671d339e91dc60393198e85c9e80b09eff28df8be9b275a6a"
+            },
+            "first_result_title_sample": {
+              "ordinal": 72,
+              "ms_from_dispatch_start": 873,
+              "frame_sha256": "df77f67d4e7a534e2a2d0799c720eb4450fca146fdd063afe305c6e86fa36df5"
+            },
+            "earlier_exact_burst_pose_slots": [],
+            "observed_distinct_burst_samples": [
+              {
+                "field_pixels_sha256": "94dbcdcb417feb9399f9617eff0a90e7841e040db1f6cd3a719d35cf6af0337f",
+                "qualified_pixels": 73,
+                "bounds": [
+                  421,
+                  230,
+                  434,
+                  244
+                ]
+              },
+              {
+                "field_pixels_sha256": "2780ce903754482c944ca94f7e2a4b917d238913f0d850933a823dc4784e4a46",
+                "qualified_pixels": 219,
+                "bounds": [
+                  418,
+                  217,
+                  437,
+                  248
+                ]
+              },
+              {
+                "field_pixels_sha256": "f35d8bdbf89757ae279e3e5bf942bdb4f0d36be184169755e0653b70de15a3f2",
+                "qualified_pixels": 384,
+                "bounds": [
+                  416,
+                  227,
+                  441,
+                  252
+                ]
+              },
+              {
+                "field_pixels_sha256": "8b1bb9bb147604566752cc778834545f05614e3b72ba96bab152481b5029b697",
+                "qualified_pixels": 450,
+                "bounds": [
+                  417,
+                  223,
+                  444,
+                  252
+                ]
+              },
+              {
+                "field_pixels_sha256": "cc4a13dfe4ad79afdc6aa4afdf4440cc6b35af8e1e1cfc1fda254f55f5b2393e",
+                "qualified_pixels": 578,
+                "bounds": [
+                  417,
+                  223,
+                  448,
+                  255
+                ]
+              },
+              {
+                "field_pixels_sha256": "e1f1e72a586fb7144859a8b1f70c05c9d5940394827ba24cbc663d830c2a99dd",
+                "qualified_pixels": 526,
+                "bounds": [
+                  417,
+                  223,
+                  449,
+                  257
+                ]
+              },
+              {
+                "field_pixels_sha256": "48f780a696ea224d7ab96496cb8e01feaee4de5b7795de202078d57f129cc0cd",
+                "qualified_pixels": 481,
+                "bounds": [
+                  412,
+                  220,
+                  445,
+                  257
+                ]
+              },
+              {
+                "field_pixels_sha256": "9070e87853874737d99c749fd275ad37c3f692e7a3d89ef54a112ef36f2ea0a1",
+                "qualified_pixels": 459,
+                "bounds": [
+                  407,
+                  224,
+                  448,
+                  257
+                ]
+              },
+              {
+                "field_pixels_sha256": "0f7b4845a2027087636abef719fd2ea8a9faff00dbbcc7cce526e2f296b437d9",
+                "qualified_pixels": 497,
+                "bounds": [
+                  412,
+                  218,
+                  449,
+                  257
+                ]
+              },
+              {
+                "field_pixels_sha256": "f1ecc84aa0bd927e033b86129be1bf697b620222467664a43a8483a9982cf88d",
+                "qualified_pixels": 473,
+                "bounds": [
+                  413,
+                  223,
+                  444,
+                  258
+                ]
+              },
+              {
+                "field_pixels_sha256": "0739b10230304e225c7314c21fdcd803a38926a57ca1bef631084a9d3f62686d",
+                "qualified_pixels": 456,
+                "bounds": [
+                  412,
+                  224,
+                  443,
+                  259
+                ]
+              },
+              {
+                "field_pixels_sha256": "7bcc207b382ec96e539321fbaaa5d3a3fc7326c38f9022d83d89e128217ad65a",
+                "qualified_pixels": 362,
+                "bounds": [
+                  410,
+                  226,
+                  450,
+                  258
+                ]
+              },
+              {
+                "field_pixels_sha256": "4bc52a75fb51bface8ce3b0bc0ec5379e4ac10ee05e82a4694ba9962d01ffa23",
+                "qualified_pixels": 231,
+                "bounds": [
+                  416,
+                  228,
+                  446,
+                  252
+                ]
+              },
+              {
+                "field_pixels_sha256": "43e20ab34679d51ff4a3bee6c9a70b6723e35a4670e2d964324c57a63a6409c2",
+                "qualified_pixels": 169,
+                "bounds": [
+                  416,
+                  229,
+                  439,
+                  252
+                ]
+              },
+              {
+                "field_pixels_sha256": "fe8be70d7daf3e564a4432d64e120a3682af0ff8090f2db109b28fb366c31413",
+                "qualified_pixels": 128,
+                "bounds": [
+                  417,
+                  232,
+                  439,
+                  252
+                ]
+              },
+              {
+                "field_pixels_sha256": "332e11a774dbf8c6218c14f0a30f61409911674f8a115b1fe4ce77ce02def33b",
+                "qualified_pixels": 72,
+                "bounds": [
+                  418,
+                  234,
+                  439,
+                  250
+                ]
+              }
+            ],
+            "qualified_burst_bounds_are_one_pixel_below_earlier_capture": true,
+            "video_sha256": "ed569aca662b3b50263734eb690014ac94f6f65056ce1ceb54375e6c1601efd6",
+            "result_title_rgb_sha256": "59eb1506c3d2b57c3a3255eda356780cdb0fe5fded9b208206304b6527389cc4"
+          },
+          "actual_original_route_sha256": "ee0c391f1fa28acd63a12ef719149585f730a100161e4c57d882087bf714a753",
+          "quiet_receipt_sha256": "16c2e7f6919eb774841f99a0df91e64676d734853ccd60bc268441e993e400f3",
+          "action_receipt_sha256": "452e5cb9e0a52a90ce2bacf50b51c7f43afb4cb525a7f39fda4bd6e32656b71c",
+          "private_source_save_sha256": "6396d5cbad0ec51594f685890402ea13b134aadc3f1b96dd15eae623fc5956aa",
+          "settings_action_source_frames_sha256": [
+            "107e72de3909278da50d7436f3bab335d95986656fe7d5a3212f7301225bcaef",
+            "f14ca5b207f33d964e74d0b40f4b7288a89454ec590ca59fef1c1464c3aa263d",
+            "e8c001d43679745eeb2bd392f4bb4bfc81b1bec1914a291bb8db3670f7c4f84c",
+            "7f09b8f5a1612ee52769f0207039bd1baf8e06f511802c5316c37f3034aecbf8",
+            "eee2e80489976d3074afac94d6bc6f549d3a30b9228602fc2071f6b9ecc87959",
+            "30ae979996734de70be556fecbed9e7fc97ed094693744a9b9e8953482e67035",
+            "29e5e71f84477a85b6aa8b345a602956a0a7c1415334dd8159d22a83cc705703",
+            "9dee365056cdd513904242605abd9861aab1c830058bb2eb84f994b9814d57c5",
+            "7bc152830ea8d72cce5573015f79c392c38a286d4f7ddab51e7f1564c022482f",
+            "25011b2112af96602d9916f279a706441c93a997d70eef0bdcb96f1cbae24a52"
+          ]
+        }
+      ]
+    ]
+  },
+  "observations": [
+    {
+      "id": "classic-spartan-orbital-attack-sfx-gain-at-800-by-600",
+      "case_sha256": "288e5ac2caff1cf1c7c3758423d2877eb26bebb426f3200cba37ee84a5fac5d0",
+      "output": {
+        "size": [
+          800,
+          600
+        ],
+        "space": "viewport-pixels-top-left",
+        "source_case": "classic-spartans-destroy-gaian-sky-hydroponics-lab-at-800-by-600",
+        "original_mechanical_checkpoints_matched": 13,
+        "audio_switches_held_equal": {
+          "MAIN": "ON",
+          "MUSIC": "OFF",
+          "VOICE": "OFF",
+          "SFX": "ON"
+        },
+        "matched_ground_and_camera_sha256": "5a772127b1ac9db7af497da321e94964313a8ec0767ae82db7c88109529e793c",
+        "shared_actual_control_geometry": [
+          {
+            "bounds": [
+              112,
+              91,
+              688,
+              301
+            ],
+            "id": "globe",
+            "label": "Orbital Attack View globe viewport"
+          },
+          {
+            "bounds": [
+              13,
+              431,
+              236,
+              451
+            ],
+            "id": "gaian-target",
+            "label": "GAIANS",
+            "selected": true
+          },
+          {
+            "bounds": [
+              564,
+              432,
+              787,
+              452
+            ],
+            "id": "lab-target",
+            "label": "SKY HYDROPONICS LAB",
+            "selected": true
+          },
+          {
+            "bounds": [
+              153,
+              309,
+              647,
+              329
+            ],
+            "id": "attack",
+            "label": "Attack!"
+          },
+          {
+            "bounds": [
+              140,
+              202,
+              657,
+              399
+            ],
+            "id": "notice",
+            "label": "Orbital attack Operations Director notice"
+          },
+          {
+            "bounds": [
+              152,
+              369,
+              646,
+              389
+            ],
+            "id": "ok",
+            "label": "OK"
+          },
+          {
+            "bounds": [
+              13,
+              431,
+              236,
+              451
+            ],
+            "id": "gaian-target",
+            "label": "GAIANS",
+            "selected": true
+          },
+          {
+            "bounds": [
+              564,
+              432,
+              787,
+              452
+            ],
+            "id": "lab-target",
+            "label": "SKY HYDROPONICS LAB",
+            "selected": true
+          }
+        ],
+        "common_exact_burst_poses": [
+          {
+            "field_pixels_sha256": "94dbcdcb417feb9399f9617eff0a90e7841e040db1f6cd3a719d35cf6af0337f",
+            "qualified_pixels": 73,
+            "bounds": [
+              421,
+              230,
+              434,
+              244
+            ],
+            "label": "Shared original bright burst paint"
+          },
+          {
+            "field_pixels_sha256": "2780ce903754482c944ca94f7e2a4b917d238913f0d850933a823dc4784e4a46",
+            "qualified_pixels": 219,
+            "bounds": [
+              418,
+              217,
+              437,
+              248
+            ],
+            "label": "Shared original bright burst paint"
+          },
+          {
+            "field_pixels_sha256": "f35d8bdbf89757ae279e3e5bf942bdb4f0d36be184169755e0653b70de15a3f2",
+            "qualified_pixels": 384,
+            "bounds": [
+              416,
+              227,
+              441,
+              252
+            ],
+            "label": "Shared original bright burst paint"
+          },
+          {
+            "field_pixels_sha256": "8b1bb9bb147604566752cc778834545f05614e3b72ba96bab152481b5029b697",
+            "qualified_pixels": 450,
+            "bounds": [
+              417,
+              223,
+              444,
+              252
+            ],
+            "label": "Shared original bright burst paint"
+          },
+          {
+            "field_pixels_sha256": "cc4a13dfe4ad79afdc6aa4afdf4440cc6b35af8e1e1cfc1fda254f55f5b2393e",
+            "qualified_pixels": 578,
+            "bounds": [
+              417,
+              223,
+              448,
+              255
+            ],
+            "label": "Shared original bright burst paint"
+          },
+          {
+            "field_pixels_sha256": "e1f1e72a586fb7144859a8b1f70c05c9d5940394827ba24cbc663d830c2a99dd",
+            "qualified_pixels": 526,
+            "bounds": [
+              417,
+              223,
+              449,
+              257
+            ],
+            "label": "Shared original bright burst paint"
+          },
+          {
+            "field_pixels_sha256": "48f780a696ea224d7ab96496cb8e01feaee4de5b7795de202078d57f129cc0cd",
+            "qualified_pixels": 481,
+            "bounds": [
+              412,
+              220,
+              445,
+              257
+            ],
+            "label": "Shared original bright burst paint"
+          },
+          {
+            "field_pixels_sha256": "9070e87853874737d99c749fd275ad37c3f692e7a3d89ef54a112ef36f2ea0a1",
+            "qualified_pixels": 459,
+            "bounds": [
+              407,
+              224,
+              448,
+              257
+            ],
+            "label": "Shared original bright burst paint"
+          },
+          {
+            "field_pixels_sha256": "0f7b4845a2027087636abef719fd2ea8a9faff00dbbcc7cce526e2f296b437d9",
+            "qualified_pixels": 497,
+            "bounds": [
+              412,
+              218,
+              449,
+              257
+            ],
+            "label": "Shared original bright burst paint"
+          },
+          {
+            "field_pixels_sha256": "f1ecc84aa0bd927e033b86129be1bf697b620222467664a43a8483a9982cf88d",
+            "qualified_pixels": 473,
+            "bounds": [
+              413,
+              223,
+              444,
+              258
+            ],
+            "label": "Shared original bright burst paint"
+          },
+          {
+            "field_pixels_sha256": "0739b10230304e225c7314c21fdcd803a38926a57ca1bef631084a9d3f62686d",
+            "qualified_pixels": 456,
+            "bounds": [
+              412,
+              224,
+              443,
+              259
+            ],
+            "label": "Shared original bright burst paint"
+          },
+          {
+            "field_pixels_sha256": "7bcc207b382ec96e539321fbaaa5d3a3fc7326c38f9022d83d89e128217ad65a",
+            "qualified_pixels": 362,
+            "bounds": [
+              410,
+              226,
+              450,
+              258
+            ],
+            "label": "Shared original bright burst paint"
+          },
+          {
+            "field_pixels_sha256": "4bc52a75fb51bface8ce3b0bc0ec5379e4ac10ee05e82a4694ba9962d01ffa23",
+            "qualified_pixels": 231,
+            "bounds": [
+              416,
+              228,
+              446,
+              252
+            ],
+            "label": "Shared original bright burst paint"
+          },
+          {
+            "field_pixels_sha256": "43e20ab34679d51ff4a3bee6c9a70b6723e35a4670e2d964324c57a63a6409c2",
+            "qualified_pixels": 169,
+            "bounds": [
+              416,
+              229,
+              439,
+              252
+            ],
+            "label": "Shared original bright burst paint"
+          },
+          {
+            "field_pixels_sha256": "fe8be70d7daf3e564a4432d64e120a3682af0ff8090f2db109b28fb366c31413",
+            "qualified_pixels": 128,
+            "bounds": [
+              417,
+              232,
+              439,
+              252
+            ],
+            "label": "Shared original bright burst paint"
+          },
+          {
+            "field_pixels_sha256": "332e11a774dbf8c6218c14f0a30f61409911674f8a115b1fe4ce77ce02def33b",
+            "qualified_pixels": 72,
+            "bounds": [
+              418,
+              234,
+              439,
+              250
+            ],
+            "label": "Shared original bright burst paint"
+          }
+        ],
+        "shared_actual_attack_inputs": [
+          {
+            "label": "Attack!",
+            "bounds": [
+              153,
+              309,
+              647,
+              329
+            ],
+            "input_viewport_point": [
+              400,
+              319
+            ]
+          },
+          {
+            "label": "Operations Director OK",
+            "bounds": [
+              152,
+              369,
+              646,
+              389
+            ],
+            "input_viewport_point": [
+              399,
+              379
+            ]
+          }
+        ],
+        "treatments": [
+          {
+            "treatment": "default-sfx",
+            "settings": [
+              {
+                "checkpoint": "audio-stock",
+                "space": "viewport-pixels-top-left",
+                "size": [
+                  800,
+                  600
+                ],
+                "frame_bounds": [
+                  73,
+                  0,
+                  773,
+                  386
+                ],
+                "volume_buttons": {
+                  "MAIN": {
+                    "painted_bounds": [
+                      309,
+                      240,
+                      429,
+                      260
+                    ],
+                    "highlighted": true,
+                    "label": "MAIN ON",
+                    "glyph_bounds": [
+                      341,
+                      245,
+                      397,
+                      255
+                    ],
+                    "selected": true,
+                    "left_arrow": [
+                      436,
+                      240,
+                      450,
+                      256
+                    ],
+                    "thumb": [
+                      721,
+                      240,
+                      739,
+                      257
+                    ],
+                    "right_arrow": [
+                      742,
+                      240,
+                      756,
+                      256
+                    ],
+                    "track": [
+                      453,
+                      240,
+                      741,
+                      260
+                    ],
+                    "full_track_thumb_bounds": [
+                      721,
+                      240,
+                      739,
+                      257
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      240,
+                      450,
+                      256
+                    ]
+                  },
+                  "VOICE": {
+                    "painted_bounds": [
+                      309,
+                      262,
+                      429,
+                      282
+                    ],
+                    "highlighted": true,
+                    "label": "VOICE ON",
+                    "glyph_bounds": [
+                      338,
+                      267,
+                      400,
+                      277
+                    ],
+                    "selected": true,
+                    "left_arrow": [
+                      436,
+                      262,
+                      450,
+                      278
+                    ],
+                    "thumb": [
+                      632,
+                      262,
+                      650,
+                      279
+                    ],
+                    "right_arrow": [
+                      742,
+                      262,
+                      756,
+                      278
+                    ],
+                    "track": [
+                      453,
+                      262,
+                      741,
+                      282
+                    ],
+                    "full_track_thumb_bounds": [
+                      632,
+                      262,
+                      650,
+                      279
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      262,
+                      450,
+                      278
+                    ]
+                  },
+                  "SFX": {
+                    "painted_bounds": [
+                      309,
+                      284,
+                      429,
+                      304
+                    ],
+                    "highlighted": true,
+                    "label": "SFX ON",
+                    "glyph_bounds": [
+                      343,
+                      289,
+                      393,
+                      299
+                    ],
+                    "selected": true,
+                    "left_arrow": [
+                      436,
+                      284,
+                      450,
+                      300
+                    ],
+                    "thumb": [
+                      653,
+                      284,
+                      671,
+                      301
+                    ],
+                    "right_arrow": [
+                      742,
+                      284,
+                      756,
+                      300
+                    ],
+                    "track": [
+                      453,
+                      284,
+                      741,
+                      304
+                    ],
+                    "full_track_thumb_bounds": [
+                      653,
+                      284,
+                      671,
+                      301
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      284,
+                      450,
+                      300
+                    ]
+                  },
+                  "MUSIC": {
+                    "painted_bounds": [
+                      309,
+                      306,
+                      429,
+                      326
+                    ],
+                    "highlighted": true,
+                    "label": "MUSIC ON",
+                    "glyph_bounds": [
+                      337,
+                      311,
+                      401,
+                      321
+                    ],
+                    "selected": true,
+                    "left_arrow": [
+                      436,
+                      306,
+                      450,
+                      322
+                    ],
+                    "thumb": [
+                      586,
+                      306,
+                      604,
+                      323
+                    ],
+                    "right_arrow": [
+                      742,
+                      306,
+                      756,
+                      322
+                    ],
+                    "track": [
+                      453,
+                      306,
+                      741,
+                      326
+                    ],
+                    "full_track_thumb_bounds": [
+                      586,
+                      306,
+                      604,
+                      323
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      306,
+                      450,
+                      322
+                    ]
+                  }
+                },
+                "buttons": {
+                  "AUDIO/VISUAL PREFERENCES": {
+                    "painted_bounds": [
+                      83,
+                      98,
+                      297,
+                      118
+                    ],
+                    "highlighted": true,
+                    "label": "AUDIO/VISUAL PREFERENCES",
+                    "glyph_bounds": [
+                      104,
+                      103,
+                      280,
+                      113
+                    ]
+                  },
+                  "OK": {
+                    "painted_bounds": [
+                      83,
+                      287,
+                      297,
+                      307
+                    ],
+                    "highlighted": false,
+                    "label": "OK",
+                    "glyph_bounds": [
+                      180,
+                      292,
+                      199,
+                      302
+                    ]
+                  },
+                  "CANCEL": {
+                    "painted_bounds": [
+                      83,
+                      310,
+                      297,
+                      330
+                    ],
+                    "highlighted": false,
+                    "label": "CANCEL",
+                    "glyph_bounds": [
+                      167,
+                      315,
+                      213,
+                      325
+                    ]
+                  }
+                }
+              },
+              {
+                "checkpoint": "music-off",
+                "space": "viewport-pixels-top-left",
+                "size": [
+                  800,
+                  600
+                ],
+                "frame_bounds": [
+                  73,
+                  0,
+                  773,
+                  386
+                ],
+                "volume_buttons": {
+                  "MAIN": {
+                    "painted_bounds": [
+                      309,
+                      240,
+                      429,
+                      260
+                    ],
+                    "highlighted": true,
+                    "label": "MAIN ON",
+                    "glyph_bounds": [
+                      341,
+                      245,
+                      397,
+                      255
+                    ],
+                    "selected": true,
+                    "left_arrow": [
+                      436,
+                      240,
+                      450,
+                      256
+                    ],
+                    "thumb": [
+                      721,
+                      240,
+                      739,
+                      257
+                    ],
+                    "right_arrow": [
+                      742,
+                      240,
+                      756,
+                      256
+                    ],
+                    "track": [
+                      453,
+                      240,
+                      741,
+                      260
+                    ],
+                    "full_track_thumb_bounds": [
+                      721,
+                      240,
+                      739,
+                      257
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      240,
+                      450,
+                      256
+                    ]
+                  },
+                  "VOICE": {
+                    "painted_bounds": [
+                      309,
+                      262,
+                      429,
+                      282
+                    ],
+                    "highlighted": true,
+                    "label": "VOICE ON",
+                    "glyph_bounds": [
+                      338,
+                      267,
+                      400,
+                      277
+                    ],
+                    "selected": true,
+                    "left_arrow": [
+                      436,
+                      262,
+                      450,
+                      278
+                    ],
+                    "thumb": [
+                      632,
+                      262,
+                      650,
+                      279
+                    ],
+                    "right_arrow": [
+                      742,
+                      262,
+                      756,
+                      278
+                    ],
+                    "track": [
+                      453,
+                      262,
+                      741,
+                      282
+                    ],
+                    "full_track_thumb_bounds": [
+                      632,
+                      262,
+                      650,
+                      279
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      262,
+                      450,
+                      278
+                    ]
+                  },
+                  "SFX": {
+                    "painted_bounds": [
+                      309,
+                      284,
+                      429,
+                      304
+                    ],
+                    "highlighted": true,
+                    "label": "SFX ON",
+                    "glyph_bounds": [
+                      343,
+                      289,
+                      393,
+                      299
+                    ],
+                    "selected": true,
+                    "left_arrow": [
+                      436,
+                      284,
+                      450,
+                      300
+                    ],
+                    "thumb": [
+                      653,
+                      284,
+                      671,
+                      301
+                    ],
+                    "right_arrow": [
+                      742,
+                      284,
+                      756,
+                      300
+                    ],
+                    "track": [
+                      453,
+                      284,
+                      741,
+                      304
+                    ],
+                    "full_track_thumb_bounds": [
+                      653,
+                      284,
+                      671,
+                      301
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      284,
+                      450,
+                      300
+                    ]
+                  },
+                  "MUSIC": {
+                    "painted_bounds": [
+                      309,
+                      306,
+                      429,
+                      326
+                    ],
+                    "highlighted": false,
+                    "label": "MUSIC OFF",
+                    "glyph_bounds": [
+                      337,
+                      311,
+                      403,
+                      321
+                    ],
+                    "selected": false,
+                    "left_arrow": [
+                      436,
+                      306,
+                      450,
+                      322
+                    ],
+                    "thumb": [
+                      586,
+                      306,
+                      604,
+                      323
+                    ],
+                    "right_arrow": [
+                      742,
+                      306,
+                      756,
+                      322
+                    ],
+                    "track": [
+                      453,
+                      306,
+                      741,
+                      326
+                    ],
+                    "full_track_thumb_bounds": [
+                      586,
+                      306,
+                      604,
+                      323
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      306,
+                      450,
+                      322
+                    ]
+                  }
+                },
+                "buttons": {
+                  "AUDIO/VISUAL PREFERENCES": {
+                    "painted_bounds": [
+                      83,
+                      98,
+                      297,
+                      118
+                    ],
+                    "highlighted": true,
+                    "label": "AUDIO/VISUAL PREFERENCES",
+                    "glyph_bounds": [
+                      104,
+                      103,
+                      280,
+                      113
+                    ]
+                  },
+                  "OK": {
+                    "painted_bounds": [
+                      83,
+                      287,
+                      297,
+                      307
+                    ],
+                    "highlighted": false,
+                    "label": "OK",
+                    "glyph_bounds": [
+                      180,
+                      292,
+                      199,
+                      302
+                    ]
+                  },
+                  "CANCEL": {
+                    "painted_bounds": [
+                      83,
+                      310,
+                      297,
+                      330
+                    ],
+                    "highlighted": false,
+                    "label": "CANCEL",
+                    "glyph_bounds": [
+                      167,
+                      315,
+                      213,
+                      325
+                    ]
+                  }
+                }
+              },
+              {
+                "checkpoint": "voice-off",
+                "space": "viewport-pixels-top-left",
+                "size": [
+                  800,
+                  600
+                ],
+                "frame_bounds": [
+                  73,
+                  0,
+                  773,
+                  386
+                ],
+                "volume_buttons": {
+                  "MAIN": {
+                    "painted_bounds": [
+                      309,
+                      240,
+                      429,
+                      260
+                    ],
+                    "highlighted": true,
+                    "label": "MAIN ON",
+                    "glyph_bounds": [
+                      341,
+                      245,
+                      397,
+                      255
+                    ],
+                    "selected": true,
+                    "left_arrow": [
+                      436,
+                      240,
+                      450,
+                      256
+                    ],
+                    "thumb": [
+                      721,
+                      240,
+                      739,
+                      257
+                    ],
+                    "right_arrow": [
+                      742,
+                      240,
+                      756,
+                      256
+                    ],
+                    "track": [
+                      453,
+                      240,
+                      741,
+                      260
+                    ],
+                    "full_track_thumb_bounds": [
+                      721,
+                      240,
+                      739,
+                      257
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      240,
+                      450,
+                      256
+                    ]
+                  },
+                  "VOICE": {
+                    "painted_bounds": [
+                      309,
+                      262,
+                      429,
+                      282
+                    ],
+                    "highlighted": false,
+                    "label": "VOICE OFF",
+                    "glyph_bounds": [
+                      337,
+                      267,
+                      401,
+                      277
+                    ],
+                    "selected": false,
+                    "left_arrow": [
+                      436,
+                      262,
+                      450,
+                      278
+                    ],
+                    "thumb": [
+                      632,
+                      262,
+                      650,
+                      279
+                    ],
+                    "right_arrow": [
+                      742,
+                      262,
+                      756,
+                      278
+                    ],
+                    "track": [
+                      453,
+                      262,
+                      741,
+                      282
+                    ],
+                    "full_track_thumb_bounds": [
+                      632,
+                      262,
+                      650,
+                      279
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      262,
+                      450,
+                      278
+                    ]
+                  },
+                  "SFX": {
+                    "painted_bounds": [
+                      309,
+                      284,
+                      429,
+                      304
+                    ],
+                    "highlighted": true,
+                    "label": "SFX ON",
+                    "glyph_bounds": [
+                      343,
+                      289,
+                      393,
+                      299
+                    ],
+                    "selected": true,
+                    "left_arrow": [
+                      436,
+                      284,
+                      450,
+                      300
+                    ],
+                    "thumb": [
+                      653,
+                      284,
+                      671,
+                      301
+                    ],
+                    "right_arrow": [
+                      742,
+                      284,
+                      756,
+                      300
+                    ],
+                    "track": [
+                      453,
+                      284,
+                      741,
+                      304
+                    ],
+                    "full_track_thumb_bounds": [
+                      653,
+                      284,
+                      671,
+                      301
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      284,
+                      450,
+                      300
+                    ]
+                  },
+                  "MUSIC": {
+                    "painted_bounds": [
+                      309,
+                      306,
+                      429,
+                      326
+                    ],
+                    "highlighted": false,
+                    "label": "MUSIC OFF",
+                    "glyph_bounds": [
+                      337,
+                      311,
+                      403,
+                      321
+                    ],
+                    "selected": false,
+                    "left_arrow": [
+                      436,
+                      306,
+                      450,
+                      322
+                    ],
+                    "thumb": [
+                      586,
+                      306,
+                      604,
+                      323
+                    ],
+                    "right_arrow": [
+                      742,
+                      306,
+                      756,
+                      322
+                    ],
+                    "track": [
+                      453,
+                      306,
+                      741,
+                      326
+                    ],
+                    "full_track_thumb_bounds": [
+                      586,
+                      306,
+                      604,
+                      323
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      306,
+                      450,
+                      322
+                    ]
+                  }
+                },
+                "buttons": {
+                  "AUDIO/VISUAL PREFERENCES": {
+                    "painted_bounds": [
+                      83,
+                      98,
+                      297,
+                      118
+                    ],
+                    "highlighted": true,
+                    "label": "AUDIO/VISUAL PREFERENCES",
+                    "glyph_bounds": [
+                      104,
+                      103,
+                      280,
+                      113
+                    ]
+                  },
+                  "OK": {
+                    "painted_bounds": [
+                      83,
+                      287,
+                      297,
+                      307
+                    ],
+                    "highlighted": false,
+                    "label": "OK",
+                    "glyph_bounds": [
+                      180,
+                      292,
+                      199,
+                      302
+                    ]
+                  },
+                  "CANCEL": {
+                    "painted_bounds": [
+                      83,
+                      310,
+                      297,
+                      330
+                    ],
+                    "highlighted": false,
+                    "label": "CANCEL",
+                    "glyph_bounds": [
+                      167,
+                      315,
+                      213,
+                      325
+                    ]
+                  }
+                }
+              },
+              {
+                "checkpoint": "audio-committed",
+                "space": "viewport-pixels-top-left",
+                "size": [
+                  800,
+                  600
+                ],
+                "frame_bounds": [
+                  73,
+                  0,
+                  773,
+                  386
+                ],
+                "volume_buttons": {
+                  "MAIN": {
+                    "painted_bounds": [
+                      309,
+                      240,
+                      429,
+                      260
+                    ],
+                    "highlighted": true,
+                    "label": "MAIN ON",
+                    "glyph_bounds": [
+                      341,
+                      245,
+                      397,
+                      255
+                    ],
+                    "selected": true,
+                    "left_arrow": [
+                      436,
+                      240,
+                      450,
+                      256
+                    ],
+                    "thumb": [
+                      721,
+                      240,
+                      739,
+                      257
+                    ],
+                    "right_arrow": [
+                      742,
+                      240,
+                      756,
+                      256
+                    ],
+                    "track": [
+                      453,
+                      240,
+                      741,
+                      260
+                    ],
+                    "full_track_thumb_bounds": [
+                      721,
+                      240,
+                      739,
+                      257
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      240,
+                      450,
+                      256
+                    ]
+                  },
+                  "VOICE": {
+                    "painted_bounds": [
+                      309,
+                      262,
+                      429,
+                      282
+                    ],
+                    "highlighted": false,
+                    "label": "VOICE OFF",
+                    "glyph_bounds": [
+                      337,
+                      267,
+                      401,
+                      277
+                    ],
+                    "selected": false,
+                    "left_arrow": [
+                      436,
+                      262,
+                      450,
+                      278
+                    ],
+                    "thumb": [
+                      632,
+                      262,
+                      650,
+                      279
+                    ],
+                    "right_arrow": [
+                      742,
+                      262,
+                      756,
+                      278
+                    ],
+                    "track": [
+                      453,
+                      262,
+                      741,
+                      282
+                    ],
+                    "full_track_thumb_bounds": [
+                      632,
+                      262,
+                      650,
+                      279
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      262,
+                      450,
+                      278
+                    ]
+                  },
+                  "SFX": {
+                    "painted_bounds": [
+                      309,
+                      284,
+                      429,
+                      304
+                    ],
+                    "highlighted": true,
+                    "label": "SFX ON",
+                    "glyph_bounds": [
+                      343,
+                      289,
+                      393,
+                      299
+                    ],
+                    "selected": true,
+                    "left_arrow": [
+                      436,
+                      284,
+                      450,
+                      300
+                    ],
+                    "thumb": [
+                      653,
+                      284,
+                      671,
+                      301
+                    ],
+                    "right_arrow": [
+                      742,
+                      284,
+                      756,
+                      300
+                    ],
+                    "track": [
+                      453,
+                      284,
+                      741,
+                      304
+                    ],
+                    "full_track_thumb_bounds": [
+                      653,
+                      284,
+                      671,
+                      301
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      284,
+                      450,
+                      300
+                    ]
+                  },
+                  "MUSIC": {
+                    "painted_bounds": [
+                      309,
+                      306,
+                      429,
+                      326
+                    ],
+                    "highlighted": false,
+                    "label": "MUSIC OFF",
+                    "glyph_bounds": [
+                      337,
+                      311,
+                      403,
+                      321
+                    ],
+                    "selected": false,
+                    "left_arrow": [
+                      436,
+                      306,
+                      450,
+                      322
+                    ],
+                    "thumb": [
+                      586,
+                      306,
+                      604,
+                      323
+                    ],
+                    "right_arrow": [
+                      742,
+                      306,
+                      756,
+                      322
+                    ],
+                    "track": [
+                      453,
+                      306,
+                      741,
+                      326
+                    ],
+                    "full_track_thumb_bounds": [
+                      586,
+                      306,
+                      604,
+                      323
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      306,
+                      450,
+                      322
+                    ]
+                  }
+                },
+                "buttons": {
+                  "AUDIO/VISUAL PREFERENCES": {
+                    "painted_bounds": [
+                      83,
+                      98,
+                      297,
+                      118
+                    ],
+                    "highlighted": true,
+                    "label": "AUDIO/VISUAL PREFERENCES",
+                    "glyph_bounds": [
+                      104,
+                      103,
+                      280,
+                      113
+                    ]
+                  },
+                  "OK": {
+                    "painted_bounds": [
+                      83,
+                      287,
+                      297,
+                      307
+                    ],
+                    "highlighted": false,
+                    "label": "OK",
+                    "glyph_bounds": [
+                      180,
+                      292,
+                      199,
+                      302
+                    ]
+                  },
+                  "CANCEL": {
+                    "painted_bounds": [
+                      83,
+                      310,
+                      297,
+                      330
+                    ],
+                    "highlighted": false,
+                    "label": "CANCEL",
+                    "glyph_bounds": [
+                      167,
+                      315,
+                      213,
+                      325
+                    ]
+                  }
+                }
+              },
+              {
+                "checkpoint": "audio-after-attack",
+                "space": "viewport-pixels-top-left",
+                "size": [
+                  800,
+                  600
+                ],
+                "frame_bounds": [
+                  73,
+                  0,
+                  773,
+                  386
+                ],
+                "volume_buttons": {
+                  "MAIN": {
+                    "painted_bounds": [
+                      309,
+                      240,
+                      429,
+                      260
+                    ],
+                    "highlighted": true,
+                    "label": "MAIN ON",
+                    "glyph_bounds": [
+                      341,
+                      245,
+                      397,
+                      255
+                    ],
+                    "selected": true,
+                    "left_arrow": [
+                      436,
+                      240,
+                      450,
+                      256
+                    ],
+                    "thumb": [
+                      721,
+                      240,
+                      739,
+                      257
+                    ],
+                    "right_arrow": [
+                      742,
+                      240,
+                      756,
+                      256
+                    ],
+                    "track": [
+                      453,
+                      240,
+                      741,
+                      260
+                    ],
+                    "full_track_thumb_bounds": [
+                      721,
+                      240,
+                      739,
+                      257
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      240,
+                      450,
+                      256
+                    ]
+                  },
+                  "VOICE": {
+                    "painted_bounds": [
+                      309,
+                      262,
+                      429,
+                      282
+                    ],
+                    "highlighted": false,
+                    "label": "VOICE OFF",
+                    "glyph_bounds": [
+                      337,
+                      267,
+                      401,
+                      277
+                    ],
+                    "selected": false,
+                    "left_arrow": [
+                      436,
+                      262,
+                      450,
+                      278
+                    ],
+                    "thumb": [
+                      632,
+                      262,
+                      650,
+                      279
+                    ],
+                    "right_arrow": [
+                      742,
+                      262,
+                      756,
+                      278
+                    ],
+                    "track": [
+                      453,
+                      262,
+                      741,
+                      282
+                    ],
+                    "full_track_thumb_bounds": [
+                      632,
+                      262,
+                      650,
+                      279
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      262,
+                      450,
+                      278
+                    ]
+                  },
+                  "SFX": {
+                    "painted_bounds": [
+                      309,
+                      284,
+                      429,
+                      304
+                    ],
+                    "highlighted": true,
+                    "label": "SFX ON",
+                    "glyph_bounds": [
+                      343,
+                      289,
+                      393,
+                      299
+                    ],
+                    "selected": true,
+                    "left_arrow": [
+                      436,
+                      284,
+                      450,
+                      300
+                    ],
+                    "thumb": [
+                      653,
+                      284,
+                      671,
+                      301
+                    ],
+                    "right_arrow": [
+                      742,
+                      284,
+                      756,
+                      300
+                    ],
+                    "track": [
+                      453,
+                      284,
+                      741,
+                      304
+                    ],
+                    "full_track_thumb_bounds": [
+                      653,
+                      284,
+                      671,
+                      301
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      284,
+                      450,
+                      300
+                    ]
+                  },
+                  "MUSIC": {
+                    "painted_bounds": [
+                      309,
+                      306,
+                      429,
+                      326
+                    ],
+                    "highlighted": false,
+                    "label": "MUSIC OFF",
+                    "glyph_bounds": [
+                      337,
+                      311,
+                      403,
+                      321
+                    ],
+                    "selected": false,
+                    "left_arrow": [
+                      436,
+                      306,
+                      450,
+                      322
+                    ],
+                    "thumb": [
+                      586,
+                      306,
+                      604,
+                      323
+                    ],
+                    "right_arrow": [
+                      742,
+                      306,
+                      756,
+                      322
+                    ],
+                    "track": [
+                      453,
+                      306,
+                      741,
+                      326
+                    ],
+                    "full_track_thumb_bounds": [
+                      586,
+                      306,
+                      604,
+                      323
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      306,
+                      450,
+                      322
+                    ]
+                  }
+                },
+                "buttons": {
+                  "AUDIO/VISUAL PREFERENCES": {
+                    "painted_bounds": [
+                      83,
+                      98,
+                      297,
+                      118
+                    ],
+                    "highlighted": true,
+                    "label": "AUDIO/VISUAL PREFERENCES",
+                    "glyph_bounds": [
+                      104,
+                      103,
+                      280,
+                      113
+                    ]
+                  },
+                  "OK": {
+                    "painted_bounds": [
+                      83,
+                      287,
+                      297,
+                      307
+                    ],
+                    "highlighted": false,
+                    "label": "OK",
+                    "glyph_bounds": [
+                      180,
+                      292,
+                      199,
+                      302
+                    ]
+                  },
+                  "CANCEL": {
+                    "painted_bounds": [
+                      83,
+                      310,
+                      297,
+                      330
+                    ],
+                    "highlighted": false,
+                    "label": "CANCEL",
+                    "glyph_bounds": [
+                      167,
+                      315,
+                      213,
+                      325
+                    ]
+                  }
+                }
+              }
+            ],
+            "actual_settings_inputs": [
+              {
+                "id": "audio-stock-tab",
+                "from": "audio-stock-basic",
+                "label": "Audio/Visual Preferences",
+                "bounds": [
+                  83,
+                  98,
+                  297,
+                  118
+                ],
+                "input_viewport_point": [
+                  190,
+                  108
+                ]
+              },
+              {
+                "id": "music-toggle",
+                "from": "audio-stock",
+                "label": "MUSIC ON",
+                "bounds": [
+                  309,
+                  306,
+                  429,
+                  326
+                ],
+                "input_viewport_point": [
+                  369,
+                  316
+                ]
+              },
+              {
+                "id": "voice-toggle",
+                "from": "music-off",
+                "label": "VOICE ON",
+                "bounds": [
+                  309,
+                  262,
+                  429,
+                  282
+                ],
+                "input_viewport_point": [
+                  369,
+                  272
+                ]
+              },
+              {
+                "id": "apply-original-audio",
+                "from": "voice-off",
+                "label": "OK",
+                "bounds": [
+                  83,
+                  287,
+                  297,
+                  307
+                ],
+                "input_viewport_point": [
+                  190,
+                  297
+                ]
+              },
+              {
+                "id": "audio-committed-tab",
+                "from": "audio-committed-basic",
+                "label": "Audio/Visual Preferences",
+                "bounds": [
+                  83,
+                  98,
+                  297,
+                  118
+                ],
+                "input_viewport_point": [
+                  190,
+                  108
+                ]
+              },
+              {
+                "id": "close-audio-readback",
+                "from": "audio-committed",
+                "label": "CANCEL",
+                "bounds": [
+                  83,
+                  310,
+                  297,
+                  330
+                ],
+                "input_viewport_point": [
+                  190,
+                  320
+                ]
+              },
+              {
+                "id": "audio-after-attack-tab",
+                "from": "audio-after-attack-basic",
+                "label": "Audio/Visual Preferences",
+                "bounds": [
+                  83,
+                  98,
+                  297,
+                  118
+                ],
+                "input_viewport_point": [
+                  190,
+                  108
+                ]
+              },
+              {
+                "id": "close-after-attack-audio",
+                "from": "audio-after-attack",
+                "label": "CANCEL",
+                "bounds": [
+                  83,
+                  310,
+                  297,
+                  330
+                ],
+                "input_viewport_point": [
+                  190,
+                  320
+                ]
+              }
+            ],
+            "quiet_target_class": "digital silence",
+            "attack_window_class": "signal"
+          },
+          {
+            "treatment": "minimum-sfx",
+            "settings": [
+              {
+                "checkpoint": "audio-stock",
+                "space": "viewport-pixels-top-left",
+                "size": [
+                  800,
+                  600
+                ],
+                "frame_bounds": [
+                  73,
+                  0,
+                  773,
+                  386
+                ],
+                "volume_buttons": {
+                  "MAIN": {
+                    "painted_bounds": [
+                      309,
+                      240,
+                      429,
+                      260
+                    ],
+                    "highlighted": true,
+                    "label": "MAIN ON",
+                    "glyph_bounds": [
+                      341,
+                      245,
+                      397,
+                      255
+                    ],
+                    "selected": true,
+                    "left_arrow": [
+                      436,
+                      240,
+                      450,
+                      256
+                    ],
+                    "thumb": [
+                      721,
+                      240,
+                      739,
+                      257
+                    ],
+                    "right_arrow": [
+                      742,
+                      240,
+                      756,
+                      256
+                    ],
+                    "track": [
+                      453,
+                      240,
+                      741,
+                      260
+                    ],
+                    "full_track_thumb_bounds": [
+                      721,
+                      240,
+                      739,
+                      257
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      240,
+                      450,
+                      256
+                    ]
+                  },
+                  "VOICE": {
+                    "painted_bounds": [
+                      309,
+                      262,
+                      429,
+                      282
+                    ],
+                    "highlighted": true,
+                    "label": "VOICE ON",
+                    "glyph_bounds": [
+                      338,
+                      267,
+                      400,
+                      277
+                    ],
+                    "selected": true,
+                    "left_arrow": [
+                      436,
+                      262,
+                      450,
+                      278
+                    ],
+                    "thumb": [
+                      632,
+                      262,
+                      650,
+                      279
+                    ],
+                    "right_arrow": [
+                      742,
+                      262,
+                      756,
+                      278
+                    ],
+                    "track": [
+                      453,
+                      262,
+                      741,
+                      282
+                    ],
+                    "full_track_thumb_bounds": [
+                      632,
+                      262,
+                      650,
+                      279
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      262,
+                      450,
+                      278
+                    ]
+                  },
+                  "SFX": {
+                    "painted_bounds": [
+                      309,
+                      284,
+                      429,
+                      304
+                    ],
+                    "highlighted": true,
+                    "label": "SFX ON",
+                    "glyph_bounds": [
+                      343,
+                      289,
+                      393,
+                      299
+                    ],
+                    "selected": true,
+                    "left_arrow": [
+                      436,
+                      284,
+                      450,
+                      300
+                    ],
+                    "thumb": [
+                      653,
+                      284,
+                      671,
+                      301
+                    ],
+                    "right_arrow": [
+                      742,
+                      284,
+                      756,
+                      300
+                    ],
+                    "track": [
+                      453,
+                      284,
+                      741,
+                      304
+                    ],
+                    "full_track_thumb_bounds": [
+                      653,
+                      284,
+                      671,
+                      301
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      284,
+                      450,
+                      300
+                    ]
+                  },
+                  "MUSIC": {
+                    "painted_bounds": [
+                      309,
+                      306,
+                      429,
+                      326
+                    ],
+                    "highlighted": true,
+                    "label": "MUSIC ON",
+                    "glyph_bounds": [
+                      337,
+                      311,
+                      401,
+                      321
+                    ],
+                    "selected": true,
+                    "left_arrow": [
+                      436,
+                      306,
+                      450,
+                      322
+                    ],
+                    "thumb": [
+                      586,
+                      306,
+                      604,
+                      323
+                    ],
+                    "right_arrow": [
+                      742,
+                      306,
+                      756,
+                      322
+                    ],
+                    "track": [
+                      453,
+                      306,
+                      741,
+                      326
+                    ],
+                    "full_track_thumb_bounds": [
+                      586,
+                      306,
+                      604,
+                      323
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      306,
+                      450,
+                      322
+                    ]
+                  }
+                },
+                "buttons": {
+                  "AUDIO/VISUAL PREFERENCES": {
+                    "painted_bounds": [
+                      83,
+                      98,
+                      297,
+                      118
+                    ],
+                    "highlighted": true,
+                    "label": "AUDIO/VISUAL PREFERENCES",
+                    "glyph_bounds": [
+                      104,
+                      103,
+                      280,
+                      113
+                    ]
+                  },
+                  "OK": {
+                    "painted_bounds": [
+                      83,
+                      287,
+                      297,
+                      307
+                    ],
+                    "highlighted": false,
+                    "label": "OK",
+                    "glyph_bounds": [
+                      180,
+                      292,
+                      199,
+                      302
+                    ]
+                  },
+                  "CANCEL": {
+                    "painted_bounds": [
+                      83,
+                      310,
+                      297,
+                      330
+                    ],
+                    "highlighted": false,
+                    "label": "CANCEL",
+                    "glyph_bounds": [
+                      167,
+                      315,
+                      213,
+                      325
+                    ]
+                  }
+                }
+              },
+              {
+                "checkpoint": "music-off",
+                "space": "viewport-pixels-top-left",
+                "size": [
+                  800,
+                  600
+                ],
+                "frame_bounds": [
+                  73,
+                  0,
+                  773,
+                  386
+                ],
+                "volume_buttons": {
+                  "MAIN": {
+                    "painted_bounds": [
+                      309,
+                      240,
+                      429,
+                      260
+                    ],
+                    "highlighted": true,
+                    "label": "MAIN ON",
+                    "glyph_bounds": [
+                      341,
+                      245,
+                      397,
+                      255
+                    ],
+                    "selected": true,
+                    "left_arrow": [
+                      436,
+                      240,
+                      450,
+                      256
+                    ],
+                    "thumb": [
+                      721,
+                      240,
+                      739,
+                      257
+                    ],
+                    "right_arrow": [
+                      742,
+                      240,
+                      756,
+                      256
+                    ],
+                    "track": [
+                      453,
+                      240,
+                      741,
+                      260
+                    ],
+                    "full_track_thumb_bounds": [
+                      721,
+                      240,
+                      739,
+                      257
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      240,
+                      450,
+                      256
+                    ]
+                  },
+                  "VOICE": {
+                    "painted_bounds": [
+                      309,
+                      262,
+                      429,
+                      282
+                    ],
+                    "highlighted": true,
+                    "label": "VOICE ON",
+                    "glyph_bounds": [
+                      338,
+                      267,
+                      400,
+                      277
+                    ],
+                    "selected": true,
+                    "left_arrow": [
+                      436,
+                      262,
+                      450,
+                      278
+                    ],
+                    "thumb": [
+                      632,
+                      262,
+                      650,
+                      279
+                    ],
+                    "right_arrow": [
+                      742,
+                      262,
+                      756,
+                      278
+                    ],
+                    "track": [
+                      453,
+                      262,
+                      741,
+                      282
+                    ],
+                    "full_track_thumb_bounds": [
+                      632,
+                      262,
+                      650,
+                      279
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      262,
+                      450,
+                      278
+                    ]
+                  },
+                  "SFX": {
+                    "painted_bounds": [
+                      309,
+                      284,
+                      429,
+                      304
+                    ],
+                    "highlighted": true,
+                    "label": "SFX ON",
+                    "glyph_bounds": [
+                      343,
+                      289,
+                      393,
+                      299
+                    ],
+                    "selected": true,
+                    "left_arrow": [
+                      436,
+                      284,
+                      450,
+                      300
+                    ],
+                    "thumb": [
+                      653,
+                      284,
+                      671,
+                      301
+                    ],
+                    "right_arrow": [
+                      742,
+                      284,
+                      756,
+                      300
+                    ],
+                    "track": [
+                      453,
+                      284,
+                      741,
+                      304
+                    ],
+                    "full_track_thumb_bounds": [
+                      653,
+                      284,
+                      671,
+                      301
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      284,
+                      450,
+                      300
+                    ]
+                  },
+                  "MUSIC": {
+                    "painted_bounds": [
+                      309,
+                      306,
+                      429,
+                      326
+                    ],
+                    "highlighted": false,
+                    "label": "MUSIC OFF",
+                    "glyph_bounds": [
+                      337,
+                      311,
+                      403,
+                      321
+                    ],
+                    "selected": false,
+                    "left_arrow": [
+                      436,
+                      306,
+                      450,
+                      322
+                    ],
+                    "thumb": [
+                      586,
+                      306,
+                      604,
+                      323
+                    ],
+                    "right_arrow": [
+                      742,
+                      306,
+                      756,
+                      322
+                    ],
+                    "track": [
+                      453,
+                      306,
+                      741,
+                      326
+                    ],
+                    "full_track_thumb_bounds": [
+                      586,
+                      306,
+                      604,
+                      323
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      306,
+                      450,
+                      322
+                    ]
+                  }
+                },
+                "buttons": {
+                  "AUDIO/VISUAL PREFERENCES": {
+                    "painted_bounds": [
+                      83,
+                      98,
+                      297,
+                      118
+                    ],
+                    "highlighted": true,
+                    "label": "AUDIO/VISUAL PREFERENCES",
+                    "glyph_bounds": [
+                      104,
+                      103,
+                      280,
+                      113
+                    ]
+                  },
+                  "OK": {
+                    "painted_bounds": [
+                      83,
+                      287,
+                      297,
+                      307
+                    ],
+                    "highlighted": false,
+                    "label": "OK",
+                    "glyph_bounds": [
+                      180,
+                      292,
+                      199,
+                      302
+                    ]
+                  },
+                  "CANCEL": {
+                    "painted_bounds": [
+                      83,
+                      310,
+                      297,
+                      330
+                    ],
+                    "highlighted": false,
+                    "label": "CANCEL",
+                    "glyph_bounds": [
+                      167,
+                      315,
+                      213,
+                      325
+                    ]
+                  }
+                }
+              },
+              {
+                "checkpoint": "voice-off",
+                "space": "viewport-pixels-top-left",
+                "size": [
+                  800,
+                  600
+                ],
+                "frame_bounds": [
+                  73,
+                  0,
+                  773,
+                  386
+                ],
+                "volume_buttons": {
+                  "MAIN": {
+                    "painted_bounds": [
+                      309,
+                      240,
+                      429,
+                      260
+                    ],
+                    "highlighted": true,
+                    "label": "MAIN ON",
+                    "glyph_bounds": [
+                      341,
+                      245,
+                      397,
+                      255
+                    ],
+                    "selected": true,
+                    "left_arrow": [
+                      436,
+                      240,
+                      450,
+                      256
+                    ],
+                    "thumb": [
+                      721,
+                      240,
+                      739,
+                      257
+                    ],
+                    "right_arrow": [
+                      742,
+                      240,
+                      756,
+                      256
+                    ],
+                    "track": [
+                      453,
+                      240,
+                      741,
+                      260
+                    ],
+                    "full_track_thumb_bounds": [
+                      721,
+                      240,
+                      739,
+                      257
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      240,
+                      450,
+                      256
+                    ]
+                  },
+                  "VOICE": {
+                    "painted_bounds": [
+                      309,
+                      262,
+                      429,
+                      282
+                    ],
+                    "highlighted": false,
+                    "label": "VOICE OFF",
+                    "glyph_bounds": [
+                      337,
+                      267,
+                      401,
+                      277
+                    ],
+                    "selected": false,
+                    "left_arrow": [
+                      436,
+                      262,
+                      450,
+                      278
+                    ],
+                    "thumb": [
+                      632,
+                      262,
+                      650,
+                      279
+                    ],
+                    "right_arrow": [
+                      742,
+                      262,
+                      756,
+                      278
+                    ],
+                    "track": [
+                      453,
+                      262,
+                      741,
+                      282
+                    ],
+                    "full_track_thumb_bounds": [
+                      632,
+                      262,
+                      650,
+                      279
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      262,
+                      450,
+                      278
+                    ]
+                  },
+                  "SFX": {
+                    "painted_bounds": [
+                      309,
+                      284,
+                      429,
+                      304
+                    ],
+                    "highlighted": true,
+                    "label": "SFX ON",
+                    "glyph_bounds": [
+                      343,
+                      289,
+                      393,
+                      299
+                    ],
+                    "selected": true,
+                    "left_arrow": [
+                      436,
+                      284,
+                      450,
+                      300
+                    ],
+                    "thumb": [
+                      653,
+                      284,
+                      671,
+                      301
+                    ],
+                    "right_arrow": [
+                      742,
+                      284,
+                      756,
+                      300
+                    ],
+                    "track": [
+                      453,
+                      284,
+                      741,
+                      304
+                    ],
+                    "full_track_thumb_bounds": [
+                      653,
+                      284,
+                      671,
+                      301
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      284,
+                      450,
+                      300
+                    ]
+                  },
+                  "MUSIC": {
+                    "painted_bounds": [
+                      309,
+                      306,
+                      429,
+                      326
+                    ],
+                    "highlighted": false,
+                    "label": "MUSIC OFF",
+                    "glyph_bounds": [
+                      337,
+                      311,
+                      403,
+                      321
+                    ],
+                    "selected": false,
+                    "left_arrow": [
+                      436,
+                      306,
+                      450,
+                      322
+                    ],
+                    "thumb": [
+                      586,
+                      306,
+                      604,
+                      323
+                    ],
+                    "right_arrow": [
+                      742,
+                      306,
+                      756,
+                      322
+                    ],
+                    "track": [
+                      453,
+                      306,
+                      741,
+                      326
+                    ],
+                    "full_track_thumb_bounds": [
+                      586,
+                      306,
+                      604,
+                      323
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      306,
+                      450,
+                      322
+                    ]
+                  }
+                },
+                "buttons": {
+                  "AUDIO/VISUAL PREFERENCES": {
+                    "painted_bounds": [
+                      83,
+                      98,
+                      297,
+                      118
+                    ],
+                    "highlighted": true,
+                    "label": "AUDIO/VISUAL PREFERENCES",
+                    "glyph_bounds": [
+                      104,
+                      103,
+                      280,
+                      113
+                    ]
+                  },
+                  "OK": {
+                    "painted_bounds": [
+                      83,
+                      287,
+                      297,
+                      307
+                    ],
+                    "highlighted": false,
+                    "label": "OK",
+                    "glyph_bounds": [
+                      180,
+                      292,
+                      199,
+                      302
+                    ]
+                  },
+                  "CANCEL": {
+                    "painted_bounds": [
+                      83,
+                      310,
+                      297,
+                      330
+                    ],
+                    "highlighted": false,
+                    "label": "CANCEL",
+                    "glyph_bounds": [
+                      167,
+                      315,
+                      213,
+                      325
+                    ]
+                  }
+                }
+              },
+              {
+                "checkpoint": "sfx-left",
+                "space": "viewport-pixels-top-left",
+                "size": [
+                  800,
+                  600
+                ],
+                "frame_bounds": [
+                  73,
+                  0,
+                  773,
+                  386
+                ],
+                "volume_buttons": {
+                  "MAIN": {
+                    "painted_bounds": [
+                      309,
+                      240,
+                      429,
+                      260
+                    ],
+                    "highlighted": true,
+                    "label": "MAIN ON",
+                    "glyph_bounds": [
+                      341,
+                      245,
+                      397,
+                      255
+                    ],
+                    "selected": true,
+                    "left_arrow": [
+                      436,
+                      240,
+                      450,
+                      256
+                    ],
+                    "thumb": [
+                      721,
+                      240,
+                      739,
+                      257
+                    ],
+                    "right_arrow": [
+                      742,
+                      240,
+                      756,
+                      256
+                    ],
+                    "track": [
+                      453,
+                      240,
+                      741,
+                      260
+                    ],
+                    "full_track_thumb_bounds": [
+                      721,
+                      240,
+                      739,
+                      257
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      240,
+                      450,
+                      256
+                    ]
+                  },
+                  "VOICE": {
+                    "painted_bounds": [
+                      309,
+                      262,
+                      429,
+                      282
+                    ],
+                    "highlighted": false,
+                    "label": "VOICE OFF",
+                    "glyph_bounds": [
+                      337,
+                      267,
+                      401,
+                      277
+                    ],
+                    "selected": false,
+                    "left_arrow": [
+                      436,
+                      262,
+                      450,
+                      278
+                    ],
+                    "thumb": [
+                      632,
+                      262,
+                      650,
+                      279
+                    ],
+                    "right_arrow": [
+                      742,
+                      262,
+                      756,
+                      278
+                    ],
+                    "track": [
+                      453,
+                      262,
+                      741,
+                      282
+                    ],
+                    "full_track_thumb_bounds": [
+                      632,
+                      262,
+                      650,
+                      279
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      262,
+                      450,
+                      278
+                    ]
+                  },
+                  "SFX": {
+                    "painted_bounds": [
+                      309,
+                      284,
+                      429,
+                      304
+                    ],
+                    "highlighted": true,
+                    "label": "SFX ON",
+                    "glyph_bounds": [
+                      343,
+                      289,
+                      393,
+                      299
+                    ],
+                    "selected": true,
+                    "left_arrow": [
+                      436,
+                      284,
+                      457,
+                      300
+                    ],
+                    "thumb": [
+                      457,
+                      284,
+                      472,
+                      301
+                    ],
+                    "right_arrow": [
+                      742,
+                      284,
+                      756,
+                      300
+                    ],
+                    "track": [
+                      453,
+                      284,
+                      741,
+                      304
+                    ],
+                    "full_track_thumb_bounds": [
+                      454,
+                      284,
+                      472,
+                      301
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      284,
+                      450,
+                      300
+                    ]
+                  },
+                  "MUSIC": {
+                    "painted_bounds": [
+                      309,
+                      306,
+                      429,
+                      326
+                    ],
+                    "highlighted": false,
+                    "label": "MUSIC OFF",
+                    "glyph_bounds": [
+                      337,
+                      311,
+                      403,
+                      321
+                    ],
+                    "selected": false,
+                    "left_arrow": [
+                      436,
+                      306,
+                      450,
+                      322
+                    ],
+                    "thumb": [
+                      586,
+                      306,
+                      604,
+                      323
+                    ],
+                    "right_arrow": [
+                      742,
+                      306,
+                      756,
+                      322
+                    ],
+                    "track": [
+                      453,
+                      306,
+                      741,
+                      326
+                    ],
+                    "full_track_thumb_bounds": [
+                      586,
+                      306,
+                      604,
+                      323
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      306,
+                      450,
+                      322
+                    ]
+                  }
+                },
+                "buttons": {
+                  "AUDIO/VISUAL PREFERENCES": {
+                    "painted_bounds": [
+                      83,
+                      98,
+                      297,
+                      118
+                    ],
+                    "highlighted": true,
+                    "label": "AUDIO/VISUAL PREFERENCES",
+                    "glyph_bounds": [
+                      104,
+                      103,
+                      280,
+                      113
+                    ]
+                  },
+                  "OK": {
+                    "painted_bounds": [
+                      83,
+                      287,
+                      297,
+                      307
+                    ],
+                    "highlighted": false,
+                    "label": "OK",
+                    "glyph_bounds": [
+                      180,
+                      292,
+                      199,
+                      302
+                    ]
+                  },
+                  "CANCEL": {
+                    "painted_bounds": [
+                      83,
+                      310,
+                      297,
+                      330
+                    ],
+                    "highlighted": false,
+                    "label": "CANCEL",
+                    "glyph_bounds": [
+                      167,
+                      315,
+                      213,
+                      325
+                    ]
+                  }
+                }
+              },
+              {
+                "checkpoint": "sfx-at-left-stop",
+                "space": "viewport-pixels-top-left",
+                "size": [
+                  800,
+                  600
+                ],
+                "frame_bounds": [
+                  73,
+                  0,
+                  773,
+                  386
+                ],
+                "volume_buttons": {
+                  "MAIN": {
+                    "painted_bounds": [
+                      309,
+                      240,
+                      429,
+                      260
+                    ],
+                    "highlighted": true,
+                    "label": "MAIN ON",
+                    "glyph_bounds": [
+                      341,
+                      245,
+                      397,
+                      255
+                    ],
+                    "selected": true,
+                    "left_arrow": [
+                      436,
+                      240,
+                      450,
+                      256
+                    ],
+                    "thumb": [
+                      721,
+                      240,
+                      739,
+                      257
+                    ],
+                    "right_arrow": [
+                      742,
+                      240,
+                      756,
+                      256
+                    ],
+                    "track": [
+                      453,
+                      240,
+                      741,
+                      260
+                    ],
+                    "full_track_thumb_bounds": [
+                      721,
+                      240,
+                      739,
+                      257
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      240,
+                      450,
+                      256
+                    ]
+                  },
+                  "VOICE": {
+                    "painted_bounds": [
+                      309,
+                      262,
+                      429,
+                      282
+                    ],
+                    "highlighted": false,
+                    "label": "VOICE OFF",
+                    "glyph_bounds": [
+                      337,
+                      267,
+                      401,
+                      277
+                    ],
+                    "selected": false,
+                    "left_arrow": [
+                      436,
+                      262,
+                      450,
+                      278
+                    ],
+                    "thumb": [
+                      632,
+                      262,
+                      650,
+                      279
+                    ],
+                    "right_arrow": [
+                      742,
+                      262,
+                      756,
+                      278
+                    ],
+                    "track": [
+                      453,
+                      262,
+                      741,
+                      282
+                    ],
+                    "full_track_thumb_bounds": [
+                      632,
+                      262,
+                      650,
+                      279
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      262,
+                      450,
+                      278
+                    ]
+                  },
+                  "SFX": {
+                    "painted_bounds": [
+                      309,
+                      284,
+                      429,
+                      304
+                    ],
+                    "highlighted": true,
+                    "label": "SFX ON",
+                    "glyph_bounds": [
+                      343,
+                      289,
+                      393,
+                      299
+                    ],
+                    "selected": true,
+                    "left_arrow": [
+                      436,
+                      284,
+                      457,
+                      300
+                    ],
+                    "thumb": [
+                      457,
+                      284,
+                      472,
+                      301
+                    ],
+                    "right_arrow": [
+                      742,
+                      284,
+                      756,
+                      300
+                    ],
+                    "track": [
+                      453,
+                      284,
+                      741,
+                      304
+                    ],
+                    "full_track_thumb_bounds": [
+                      454,
+                      284,
+                      472,
+                      301
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      284,
+                      450,
+                      300
+                    ]
+                  },
+                  "MUSIC": {
+                    "painted_bounds": [
+                      309,
+                      306,
+                      429,
+                      326
+                    ],
+                    "highlighted": false,
+                    "label": "MUSIC OFF",
+                    "glyph_bounds": [
+                      337,
+                      311,
+                      403,
+                      321
+                    ],
+                    "selected": false,
+                    "left_arrow": [
+                      436,
+                      306,
+                      450,
+                      322
+                    ],
+                    "thumb": [
+                      586,
+                      306,
+                      604,
+                      323
+                    ],
+                    "right_arrow": [
+                      742,
+                      306,
+                      756,
+                      322
+                    ],
+                    "track": [
+                      453,
+                      306,
+                      741,
+                      326
+                    ],
+                    "full_track_thumb_bounds": [
+                      586,
+                      306,
+                      604,
+                      323
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      306,
+                      450,
+                      322
+                    ]
+                  }
+                },
+                "buttons": {
+                  "AUDIO/VISUAL PREFERENCES": {
+                    "painted_bounds": [
+                      83,
+                      98,
+                      297,
+                      118
+                    ],
+                    "highlighted": true,
+                    "label": "AUDIO/VISUAL PREFERENCES",
+                    "glyph_bounds": [
+                      104,
+                      103,
+                      280,
+                      113
+                    ]
+                  },
+                  "OK": {
+                    "painted_bounds": [
+                      83,
+                      287,
+                      297,
+                      307
+                    ],
+                    "highlighted": false,
+                    "label": "OK",
+                    "glyph_bounds": [
+                      180,
+                      292,
+                      199,
+                      302
+                    ]
+                  },
+                  "CANCEL": {
+                    "painted_bounds": [
+                      83,
+                      310,
+                      297,
+                      330
+                    ],
+                    "highlighted": false,
+                    "label": "CANCEL",
+                    "glyph_bounds": [
+                      167,
+                      315,
+                      213,
+                      325
+                    ]
+                  }
+                }
+              },
+              {
+                "checkpoint": "audio-committed",
+                "space": "viewport-pixels-top-left",
+                "size": [
+                  800,
+                  600
+                ],
+                "frame_bounds": [
+                  73,
+                  0,
+                  773,
+                  386
+                ],
+                "volume_buttons": {
+                  "MAIN": {
+                    "painted_bounds": [
+                      309,
+                      240,
+                      429,
+                      260
+                    ],
+                    "highlighted": true,
+                    "label": "MAIN ON",
+                    "glyph_bounds": [
+                      341,
+                      245,
+                      397,
+                      255
+                    ],
+                    "selected": true,
+                    "left_arrow": [
+                      436,
+                      240,
+                      450,
+                      256
+                    ],
+                    "thumb": [
+                      721,
+                      240,
+                      739,
+                      257
+                    ],
+                    "right_arrow": [
+                      742,
+                      240,
+                      756,
+                      256
+                    ],
+                    "track": [
+                      453,
+                      240,
+                      741,
+                      260
+                    ],
+                    "full_track_thumb_bounds": [
+                      721,
+                      240,
+                      739,
+                      257
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      240,
+                      450,
+                      256
+                    ]
+                  },
+                  "VOICE": {
+                    "painted_bounds": [
+                      309,
+                      262,
+                      429,
+                      282
+                    ],
+                    "highlighted": false,
+                    "label": "VOICE OFF",
+                    "glyph_bounds": [
+                      337,
+                      267,
+                      401,
+                      277
+                    ],
+                    "selected": false,
+                    "left_arrow": [
+                      436,
+                      262,
+                      450,
+                      278
+                    ],
+                    "thumb": [
+                      632,
+                      262,
+                      650,
+                      279
+                    ],
+                    "right_arrow": [
+                      742,
+                      262,
+                      756,
+                      278
+                    ],
+                    "track": [
+                      453,
+                      262,
+                      741,
+                      282
+                    ],
+                    "full_track_thumb_bounds": [
+                      632,
+                      262,
+                      650,
+                      279
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      262,
+                      450,
+                      278
+                    ]
+                  },
+                  "SFX": {
+                    "painted_bounds": [
+                      309,
+                      284,
+                      429,
+                      304
+                    ],
+                    "highlighted": true,
+                    "label": "SFX ON",
+                    "glyph_bounds": [
+                      343,
+                      289,
+                      393,
+                      299
+                    ],
+                    "selected": true,
+                    "left_arrow": [
+                      436,
+                      284,
+                      457,
+                      300
+                    ],
+                    "thumb": [
+                      457,
+                      284,
+                      472,
+                      301
+                    ],
+                    "right_arrow": [
+                      742,
+                      284,
+                      756,
+                      300
+                    ],
+                    "track": [
+                      453,
+                      284,
+                      741,
+                      304
+                    ],
+                    "full_track_thumb_bounds": [
+                      454,
+                      284,
+                      472,
+                      301
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      284,
+                      450,
+                      300
+                    ]
+                  },
+                  "MUSIC": {
+                    "painted_bounds": [
+                      309,
+                      306,
+                      429,
+                      326
+                    ],
+                    "highlighted": false,
+                    "label": "MUSIC OFF",
+                    "glyph_bounds": [
+                      337,
+                      311,
+                      403,
+                      321
+                    ],
+                    "selected": false,
+                    "left_arrow": [
+                      436,
+                      306,
+                      450,
+                      322
+                    ],
+                    "thumb": [
+                      586,
+                      306,
+                      604,
+                      323
+                    ],
+                    "right_arrow": [
+                      742,
+                      306,
+                      756,
+                      322
+                    ],
+                    "track": [
+                      453,
+                      306,
+                      741,
+                      326
+                    ],
+                    "full_track_thumb_bounds": [
+                      586,
+                      306,
+                      604,
+                      323
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      306,
+                      450,
+                      322
+                    ]
+                  }
+                },
+                "buttons": {
+                  "AUDIO/VISUAL PREFERENCES": {
+                    "painted_bounds": [
+                      83,
+                      98,
+                      297,
+                      118
+                    ],
+                    "highlighted": true,
+                    "label": "AUDIO/VISUAL PREFERENCES",
+                    "glyph_bounds": [
+                      104,
+                      103,
+                      280,
+                      113
+                    ]
+                  },
+                  "OK": {
+                    "painted_bounds": [
+                      83,
+                      287,
+                      297,
+                      307
+                    ],
+                    "highlighted": false,
+                    "label": "OK",
+                    "glyph_bounds": [
+                      180,
+                      292,
+                      199,
+                      302
+                    ]
+                  },
+                  "CANCEL": {
+                    "painted_bounds": [
+                      83,
+                      310,
+                      297,
+                      330
+                    ],
+                    "highlighted": false,
+                    "label": "CANCEL",
+                    "glyph_bounds": [
+                      167,
+                      315,
+                      213,
+                      325
+                    ]
+                  }
+                }
+              },
+              {
+                "checkpoint": "audio-after-attack",
+                "space": "viewport-pixels-top-left",
+                "size": [
+                  800,
+                  600
+                ],
+                "frame_bounds": [
+                  73,
+                  0,
+                  773,
+                  386
+                ],
+                "volume_buttons": {
+                  "MAIN": {
+                    "painted_bounds": [
+                      309,
+                      240,
+                      429,
+                      260
+                    ],
+                    "highlighted": true,
+                    "label": "MAIN ON",
+                    "glyph_bounds": [
+                      341,
+                      245,
+                      397,
+                      255
+                    ],
+                    "selected": true,
+                    "left_arrow": [
+                      436,
+                      240,
+                      450,
+                      256
+                    ],
+                    "thumb": [
+                      721,
+                      240,
+                      739,
+                      257
+                    ],
+                    "right_arrow": [
+                      742,
+                      240,
+                      756,
+                      256
+                    ],
+                    "track": [
+                      453,
+                      240,
+                      741,
+                      260
+                    ],
+                    "full_track_thumb_bounds": [
+                      721,
+                      240,
+                      739,
+                      257
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      240,
+                      450,
+                      256
+                    ]
+                  },
+                  "VOICE": {
+                    "painted_bounds": [
+                      309,
+                      262,
+                      429,
+                      282
+                    ],
+                    "highlighted": false,
+                    "label": "VOICE OFF",
+                    "glyph_bounds": [
+                      337,
+                      267,
+                      401,
+                      277
+                    ],
+                    "selected": false,
+                    "left_arrow": [
+                      436,
+                      262,
+                      450,
+                      278
+                    ],
+                    "thumb": [
+                      632,
+                      262,
+                      650,
+                      279
+                    ],
+                    "right_arrow": [
+                      742,
+                      262,
+                      756,
+                      278
+                    ],
+                    "track": [
+                      453,
+                      262,
+                      741,
+                      282
+                    ],
+                    "full_track_thumb_bounds": [
+                      632,
+                      262,
+                      650,
+                      279
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      262,
+                      450,
+                      278
+                    ]
+                  },
+                  "SFX": {
+                    "painted_bounds": [
+                      309,
+                      284,
+                      429,
+                      304
+                    ],
+                    "highlighted": true,
+                    "label": "SFX ON",
+                    "glyph_bounds": [
+                      343,
+                      289,
+                      393,
+                      299
+                    ],
+                    "selected": true,
+                    "left_arrow": [
+                      436,
+                      284,
+                      457,
+                      300
+                    ],
+                    "thumb": [
+                      457,
+                      284,
+                      472,
+                      301
+                    ],
+                    "right_arrow": [
+                      742,
+                      284,
+                      756,
+                      300
+                    ],
+                    "track": [
+                      453,
+                      284,
+                      741,
+                      304
+                    ],
+                    "full_track_thumb_bounds": [
+                      454,
+                      284,
+                      472,
+                      301
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      284,
+                      450,
+                      300
+                    ]
+                  },
+                  "MUSIC": {
+                    "painted_bounds": [
+                      309,
+                      306,
+                      429,
+                      326
+                    ],
+                    "highlighted": false,
+                    "label": "MUSIC OFF",
+                    "glyph_bounds": [
+                      337,
+                      311,
+                      403,
+                      321
+                    ],
+                    "selected": false,
+                    "left_arrow": [
+                      436,
+                      306,
+                      450,
+                      322
+                    ],
+                    "thumb": [
+                      586,
+                      306,
+                      604,
+                      323
+                    ],
+                    "right_arrow": [
+                      742,
+                      306,
+                      756,
+                      322
+                    ],
+                    "track": [
+                      453,
+                      306,
+                      741,
+                      326
+                    ],
+                    "full_track_thumb_bounds": [
+                      586,
+                      306,
+                      604,
+                      323
+                    ],
+                    "left_arrow_paint_before_track_bounds": [
+                      436,
+                      306,
+                      450,
+                      322
+                    ]
+                  }
+                },
+                "buttons": {
+                  "AUDIO/VISUAL PREFERENCES": {
+                    "painted_bounds": [
+                      83,
+                      98,
+                      297,
+                      118
+                    ],
+                    "highlighted": true,
+                    "label": "AUDIO/VISUAL PREFERENCES",
+                    "glyph_bounds": [
+                      104,
+                      103,
+                      280,
+                      113
+                    ]
+                  },
+                  "OK": {
+                    "painted_bounds": [
+                      83,
+                      287,
+                      297,
+                      307
+                    ],
+                    "highlighted": false,
+                    "label": "OK",
+                    "glyph_bounds": [
+                      180,
+                      292,
+                      199,
+                      302
+                    ]
+                  },
+                  "CANCEL": {
+                    "painted_bounds": [
+                      83,
+                      310,
+                      297,
+                      330
+                    ],
+                    "highlighted": false,
+                    "label": "CANCEL",
+                    "glyph_bounds": [
+                      167,
+                      315,
+                      213,
+                      325
+                    ]
+                  }
+                }
+              }
+            ],
+            "actual_settings_inputs": [
+              {
+                "id": "audio-stock-tab",
+                "from": "audio-stock-basic",
+                "label": "Audio/Visual Preferences",
+                "bounds": [
+                  83,
+                  98,
+                  297,
+                  118
+                ],
+                "input_viewport_point": [
+                  190,
+                  108
+                ]
+              },
+              {
+                "id": "music-toggle",
+                "from": "audio-stock",
+                "label": "MUSIC ON",
+                "bounds": [
+                  309,
+                  306,
+                  429,
+                  326
+                ],
+                "input_viewport_point": [
+                  369,
+                  316
+                ]
+              },
+              {
+                "id": "voice-toggle",
+                "from": "music-off",
+                "label": "VOICE ON",
+                "bounds": [
+                  309,
+                  262,
+                  429,
+                  282
+                ],
+                "input_viewport_point": [
+                  369,
+                  272
+                ]
+              },
+              {
+                "id": "sfx-drag-left",
+                "from": "voice-off",
+                "label": "SFX thumb",
+                "bounds": [
+                  653,
+                  284,
+                  671,
+                  301
+                ],
+                "input_viewport_point": [
+                  662,
+                  292
+                ],
+                "drag_destination_viewport_point": [
+                  454,
+                  292
+                ]
+              },
+              {
+                "id": "verify-sfx-left-arrow",
+                "from": "sfx-left",
+                "label": "SFX left arrow",
+                "bounds": [
+                  436,
+                  284,
+                  457,
+                  300
+                ],
+                "input_viewport_point": [
+                  446,
+                  292
+                ]
+              },
+              {
+                "id": "apply-original-audio",
+                "from": "sfx-at-left-stop",
+                "label": "OK",
+                "bounds": [
+                  83,
+                  287,
+                  297,
+                  307
+                ],
+                "input_viewport_point": [
+                  190,
+                  297
+                ]
+              },
+              {
+                "id": "audio-committed-tab",
+                "from": "audio-committed-basic",
+                "label": "Audio/Visual Preferences",
+                "bounds": [
+                  83,
+                  98,
+                  297,
+                  118
+                ],
+                "input_viewport_point": [
+                  190,
+                  108
+                ]
+              },
+              {
+                "id": "close-audio-readback",
+                "from": "audio-committed",
+                "label": "CANCEL",
+                "bounds": [
+                  83,
+                  310,
+                  297,
+                  330
+                ],
+                "input_viewport_point": [
+                  190,
+                  320
+                ]
+              },
+              {
+                "id": "audio-after-attack-tab",
+                "from": "audio-after-attack-basic",
+                "label": "Audio/Visual Preferences",
+                "bounds": [
+                  83,
+                  98,
+                  297,
+                  118
+                ],
+                "input_viewport_point": [
+                  190,
+                  108
+                ]
+              },
+              {
+                "id": "close-after-attack-audio",
+                "from": "audio-after-attack",
+                "label": "CANCEL",
+                "bounds": [
+                  83,
+                  310,
+                  297,
+                  330
+                ],
+                "input_viewport_point": [
+                  190,
+                  320
+                ]
+              }
+            ],
+            "quiet_target_class": "digital silence",
+            "attack_window_class": "digital silence"
+          }
+        ],
+        "audio_sample_rate_hz": 44100,
+        "pcm_format": "s16le",
+        "stereo_channels": 2,
+        "per_channel_signal_threshold_abs": 32,
+        "audio_and_video_clock_scope": "Each PCM position uses its own first complete sample. Video timing uses X11 wall-clock sample time relative to the actual dispatch start.",
+        "individual_sound_cues_identified": false
+      }
+    }
+  ]
+}

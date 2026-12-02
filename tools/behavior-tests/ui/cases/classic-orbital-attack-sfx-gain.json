@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "cases": [{
+    "id": "classic-spartan-orbital-attack-sfx-gain-at-800-by-600",
+    "algorithm": "ui.classic_orbital_attack_sfx_gain.v1",
+    "input": {
+      "viewport": [800, 600],
+      "source_case": "classic-spartans-destroy-gaian-sky-hydroponics-lab-at-800-by-600",
+      "settings": {"main": "on", "voice": "off", "music": "off", "sfx": "on"},
+      "paired_condition": "Keep the original SFX thumb at its stock position or move it to the original left stop through actual controls. Commit and reread it, then use the same frozen original attack and measure quiet and action PCM windows."
+    }
+  }]
+}
