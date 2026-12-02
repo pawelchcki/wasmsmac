@@ -1,0 +1,596 @@
+{
+  "version": 1,
+  "suite_sha256": "ff94450dc2758b0d5d8947759f7bd6a2dd5a4468e93caaca82f10765eb489059",
+  "captured_at": "2026-12-02T01:47:00+00:00",
+  "repeat": 2,
+  "reference": {
+    "name": "smac-classic-original-ui",
+    "kind": "original-executable",
+    "executable_sha256": "0a61eb3642df750c0d5e516c3e3efeb4ad5ae7e1ce3163617759449327952a01",
+    "adapter_version": 1,
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "ui.classic_opening_presentation.v1",
+    "adapter_sha256": "0f1ba47a82e0d802d3dbe23b1cd1844c202580beb5b66a5f7dec398702fcddee",
+    "source_assets": {
+      "movies/opening.wve": "030efbc9edc6121a673d506d82e81b3393c316fdb334cf2eefe82f22ccd3d756",
+      "fx/opening menu.wav": "a62c0ae189cd7f0f3f8dff05a16d7de40da044011d29944daf2e862bdd6f80f4",
+      "CREDITS.TXT": "abc24d164f9365b129db050d014ae4753a81de578d7c78e15dfee86d6fcbb459"
+    },
+    "independent_asset_decode": {
+      "window_seconds": 1,
+      "container": "ea",
+      "video_codec": "tqi",
+      "video_dimensions": [
+        400,
+        192
+      ],
+      "video_fps": 15,
+      "audio_codec": "adpcm_ea",
+      "sample_rate": 22050,
+      "channels": 2
+    },
+    "runtime_fault_witnesses": [
+      {
+        "directdraw": 0,
+        "runtime_fault_observed_ms": 1593,
+        "captured_audio_frames": 81144,
+        "media_lookup_observer_sha256": "39600925e79981e4960d3d0f96f14423e15cc357f5fb2159044d79ef13655033",
+        "wine_log_sha256": "571e0be0f39a6568eed66ad5e5282da260f63e3b7fa05c3a7e0ba6505c90e325",
+        "diagnostic_frame_sha256": "b3158f48cb8329a9fc5710c149c6b06a55c38371196afb83b2d30d98a04afe47",
+        "x11_tree_sha256": "959d29f1c4ef24fc4a1eee79e882ec5307c282a9337e916d137e4766dc3807db",
+        "pcm_sha256": "055ab6f8b1f404234a09a5f0dc42471b80fa0f968a41ad8cbe8736a25d92b6a0"
+      },
+      {
+        "directdraw": 0,
+        "runtime_fault_observed_ms": 1868,
+        "captured_audio_frames": 91728,
+        "media_lookup_observer_sha256": "3eb513ded4bb12e349051ed2c03d56b897cb32efd1dda587d78a38b4abbfe098",
+        "wine_log_sha256": "ed55c452db122d2681a02217f20ffc84a4c4b6addaf03d589bb1fadd31636b6f",
+        "diagnostic_frame_sha256": "b3158f48cb8329a9fc5710c149c6b06a55c38371196afb83b2d30d98a04afe47",
+        "x11_tree_sha256": "ea576626eaa07d9e0cd42465b9f2d7e825226a7f894fb0edd789367668d05110",
+        "pcm_sha256": "f7714a57bf706bb848f95fbb77ee510695a99427beb3cc9958b1e531010f10c2"
+      }
+    ],
+    "additional_directdraw_enabled_fault": {
+      "directdraw": 1,
+      "runtime_fault_observed_ms": 1791,
+      "captured_audio_frames": 88200,
+      "media_lookup_observer_sha256": "7ff33960494764be0b12c45584bc77bae093510ef7e48f549174cd73a65eda94",
+      "wine_log_sha256": "cb23f5c30b860e2d439e4037eff049c8fb9cfd5d4a756e04aa47ec9651e2b262",
+      "diagnostic_frame_sha256": "a6164931b061a65c60375b6334b0ad38f98809ea29640bacd4e1434f2414e7a5",
+      "x11_tree_sha256": "4f4fd823d9ddde3a4ffd87debba058cf70ee9de85290ed72bb8f6fc80603a24e",
+      "pcm_sha256": "19f0212a2c85ff556ebeb0e7ec8d5ac64299145a606f207ac650c4aab24bf73c"
+    },
+    "credits_timing_witnesses": [
+      {
+        "reported_timing_ms": {
+          "title_observed_after_launch": 1767,
+          "menu_observed_after_escape": 899
+        },
+        "heading_samples": [
+          {
+            "heading_bounds": [
+              75,
+              571,
+              381,
+              581
+            ],
+            "observed_ms_after_click": 1891,
+            "frame_sha256": "c0a2847d2b08b0d1fe3ec754b7f672fe780bd61039ef6a639e633515fcd5d59a"
+          },
+          {
+            "heading_bounds": [
+              75,
+              482,
+              381,
+              492
+            ],
+            "observed_ms_after_click": 4540,
+            "frame_sha256": "14ba0a76b8f8914b029401dafff755afc1ba6d15c15f28c8a0754adef481ae88"
+          }
+        ],
+        "receipt_sha256": "d7206f844ad4eeb159adf2c453d3e800ed4242ad498c28ecf3a96ab0ebaa1ee3",
+        "wine_log_sha256": "1e30de43f7291792af3cda987509f9054cca80e7dd12a460c3b712c1240c86be",
+        "title_frame_sha256": "9ee7bf28ddbb198f73be7dbfa76d0f7e2dbcbc48509caa7b62fd5d3cfc7622e4",
+        "credits_before_escape_frame_sha256": "f1c6f840f4578bde4ab831ba0ac46909c748ea18dd485fc31417db28c2fced5e",
+        "returned_frame_sha256": "b25323c90426670890387fb91146b7438dcb4b15f8a27dce79e1bdbc884d5d81",
+        "software_audio_windows": {
+          "title": {
+            "audio_receipt_sha256": "d0df8cebd4a160dfaef2cd2194a8d54f56d03e0d04b017800cd1915f1bab6d61",
+            "audio_pcm_sha256": "7b5ecc58d0bf9cf02cb85604bc850cc9584d405c05f2a118b658a819fe5c8df0",
+            "complete_frames": 67032
+          },
+          "credits": {
+            "audio_receipt_sha256": "567be5577b7fe64897ea603f695d001d5ed191057998ec9f0a396d96222b67c3",
+            "audio_pcm_sha256": "173fef8d1c5f1cae75a8209cf15088c477f133c2dd437fca9806f8ab8dc32e83",
+            "complete_frames": 67032
+          },
+          "returned": {
+            "audio_receipt_sha256": "e6fe29b7803ad1ceba012182b2adbe7e198e90eed0de4b77a93d8a97cb44e863",
+            "audio_pcm_sha256": "966240849ab4031b0d8b30fb0360ae92183f63123c2f0982fbe977078f7f8a04",
+            "complete_frames": 67032
+          }
+        }
+      },
+      {
+        "reported_timing_ms": {
+          "title_observed_after_launch": 1740,
+          "menu_observed_after_escape": 899
+        },
+        "heading_samples": [
+          {
+            "heading_bounds": [
+              75,
+              571,
+              381,
+              581
+            ],
+            "observed_ms_after_click": 1881,
+            "frame_sha256": "c0a2847d2b08b0d1fe3ec754b7f672fe780bd61039ef6a639e633515fcd5d59a"
+          },
+          {
+            "heading_bounds": [
+              75,
+              483,
+              381,
+              493
+            ],
+            "observed_ms_after_click": 4532,
+            "frame_sha256": "5fdc694d6eb31d95e36022745fcd72385a01cb17597ad82e3f4ef334a93c3321"
+          }
+        ],
+        "receipt_sha256": "17d6dd6646e2b323787b04b14de9888ae9f3a3fa4967788f41571390143b82e6",
+        "wine_log_sha256": "3c383795a42a27813a78184a2a324a954431c4dc5fa26d86fa1fbde7f712335c",
+        "title_frame_sha256": "9ee7bf28ddbb198f73be7dbfa76d0f7e2dbcbc48509caa7b62fd5d3cfc7622e4",
+        "credits_before_escape_frame_sha256": "f1c6f840f4578bde4ab831ba0ac46909c748ea18dd485fc31417db28c2fced5e",
+        "returned_frame_sha256": "b25323c90426670890387fb91146b7438dcb4b15f8a27dce79e1bdbc884d5d81",
+        "software_audio_windows": {
+          "title": {
+            "audio_receipt_sha256": "4681efab357b3def64f805a4b5f45366c986f2445a270c33057bf32bf9f6eb94",
+            "audio_pcm_sha256": "b37ebbb16cc2448b541f2cc03489edff4f0c6ccf804cf3e9cabe215996d79f24",
+            "complete_frames": 67032
+          },
+          "credits": {
+            "audio_receipt_sha256": "61c993ac66ae69148b7fe2436bb573ab2b15341b9afa4659123f7a17a66d1997",
+            "audio_pcm_sha256": "c7736c9122e897cb925f3f7538ecfc84979af89b11e75d2f32e2bf9a5e0e75d6",
+            "complete_frames": 67032
+          },
+          "returned": {
+            "audio_receipt_sha256": "356a28939415f08c134550f1389ce06efdab07696465f2f720dcf54cd5692569",
+            "audio_pcm_sha256": "c6838e773d8a4364295ad5be937401167c7cb1ea4eb423d4a47c7088f5b7cc47",
+            "complete_frames": 67032
+          }
+        }
+      }
+    ],
+    "exploratory_credits_stalls": [
+      {
+        "outcome": "credits entered and sampled heading stayed clipped",
+        "first_frame_sha256": "42e87db32435cacf012ad7b8ea60e743032ead9661b9e66fd84b68090c463e24",
+        "last_frame_sha256": "42e87db32435cacf012ad7b8ea60e743032ead9661b9e66fd84b68090c463e24",
+        "captured_until_sample": 83
+      },
+      {
+        "outcome": "credits entered and sampled heading stayed clipped",
+        "first_frame_sha256": "e59ea89044d1ac5cad60cdd311cc277568085fe909305ecf2b263d63690b8524",
+        "last_frame_sha256": "e59ea89044d1ac5cad60cdd311cc277568085fe909305ecf2b263d63690b8524",
+        "captured_until_sample": 84
+      }
+    ]
+  },
+  "observations": [
+    {
+      "id": "classic-opening-enabled-runtime-boundary",
+      "case_sha256": "60c9d3dd1de37c6977ac26baf45a8086917cf8d3a74b374b9ab490e770fe2d3c",
+      "output": {
+        "space": "viewport-pixels-top-left",
+        "size": [
+          1024,
+          768
+        ],
+        "trace": [
+          {
+            "id": "movie-lookup",
+            "path": "movies/opening.wve",
+            "api": "FindFirstFileExW"
+          },
+          {
+            "id": "movie-found",
+            "path": "movies/opening.wve",
+            "api": "FindNextFileW"
+          },
+          {
+            "id": "wine-fault",
+            "origin": "wine",
+            "kind": "unhandled-page-fault",
+            "access": "read"
+          },
+          {
+            "id": "wine-program-error",
+            "label": "Program Error",
+            "role": "runtime-diagnostic",
+            "vendor": "Wine",
+            "bounds": [
+              150,
+              163,
+              560,
+              447
+            ],
+            "measurement": "x11-window-rectangle"
+          }
+        ],
+        "launch_to_error_audio": {
+          "rate": 44100,
+          "channels": 2,
+          "format": "s16le",
+          "classic_streams": 1,
+          "virtual_pcm": "silence"
+        },
+        "video_frame_verified": false,
+        "original_skip_input_observed": false,
+        "input_events": 0
+      }
+    },
+    {
+      "id": "classic-opening-disabled-view-credits",
+      "case_sha256": "567c2d85f5a6221f0c914dc59714e1a4022922c3c689912da79b718e4b9241f2",
+      "output": {
+        "space": "viewport-pixels-top-left",
+        "size": [
+          1024,
+          768
+        ],
+        "trace": [
+          {
+            "id": "title",
+            "locations": {
+              "space": "viewport-pixels-top-left",
+              "size": [
+                1024,
+                768
+              ],
+              "buttons": [
+                {
+                  "label": "START GAME",
+                  "selected": true,
+                  "glyph_bounds": [
+                    777,
+                    282,
+                    894,
+                    294
+                  ],
+                  "plate_bounds": [
+                    684,
+                    269,
+                    971,
+                    303
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "plate_measurement": "palette-fill-pixels"
+                },
+                {
+                  "label": "QUICK START",
+                  "selected": false,
+                  "glyph_bounds": [
+                    775,
+                    357,
+                    897,
+                    372
+                  ],
+                  "plate_bounds": [
+                    684,
+                    344,
+                    971,
+                    378
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "plate_measurement": "palette-fill-pixels"
+                },
+                {
+                  "label": "SCENARIO",
+                  "selected": false,
+                  "glyph_bounds": [
+                    789,
+                    432,
+                    882,
+                    444
+                  ],
+                  "plate_bounds": [
+                    684,
+                    419,
+                    971,
+                    453
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "plate_measurement": "palette-fill-pixels"
+                },
+                {
+                  "label": "LOAD GAME",
+                  "selected": false,
+                  "glyph_bounds": [
+                    781,
+                    507,
+                    889,
+                    519
+                  ],
+                  "plate_bounds": [
+                    684,
+                    494,
+                    971,
+                    528
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "plate_measurement": "palette-fill-pixels"
+                },
+                {
+                  "label": "MULTIPLAYER",
+                  "selected": false,
+                  "glyph_bounds": [
+                    772,
+                    582,
+                    899,
+                    594
+                  ],
+                  "plate_bounds": [
+                    684,
+                    569,
+                    971,
+                    603
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "plate_measurement": "palette-fill-pixels"
+                },
+                {
+                  "label": "VIEW CREDITS",
+                  "selected": false,
+                  "glyph_bounds": [
+                    770,
+                    657,
+                    900,
+                    669
+                  ],
+                  "plate_bounds": [
+                    684,
+                    644,
+                    971,
+                    678
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "plate_measurement": "palette-fill-pixels"
+                },
+                {
+                  "label": "EXIT GAME",
+                  "selected": false,
+                  "glyph_bounds": [
+                    787,
+                    732,
+                    884,
+                    744
+                  ],
+                  "plate_bounds": [
+                    684,
+                    719,
+                    971,
+                    753
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "plate_measurement": "palette-fill-pixels"
+                }
+              ]
+            },
+            "virtual_audio": {
+              "virtual_pcm": "signal",
+              "channels": 2,
+              "rate": 44100,
+              "format": "s16le",
+              "classic_streams": 1
+            }
+          },
+          {
+            "id": "credits",
+            "viewport_size": [
+              1024,
+              768
+            ],
+            "title_menu_visible": false,
+            "credits_file_read_request": "CREDITS.TXT",
+            "heading": {
+              "horizontal_ink_span": [
+                75,
+                381
+              ],
+              "line_height_px": 10,
+              "direction": "up",
+              "lower_sample_y_range": [
+                515,
+                601
+              ],
+              "upper_sample_y_range": [
+                449,
+                497
+              ]
+            },
+            "virtual_audio": {
+              "virtual_pcm": "signal",
+              "channels": 2,
+              "rate": 44100,
+              "format": "s16le",
+              "classic_streams": 1
+            }
+          },
+          {
+            "id": "returned-to-title",
+            "locations": {
+              "space": "viewport-pixels-top-left",
+              "size": [
+                1024,
+                768
+              ],
+              "buttons": [
+                {
+                  "label": "START GAME",
+                  "selected": false,
+                  "glyph_bounds": [
+                    777,
+                    282,
+                    894,
+                    294
+                  ],
+                  "plate_bounds": [
+                    684,
+                    269,
+                    971,
+                    303
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "plate_measurement": "palette-fill-pixels"
+                },
+                {
+                  "label": "QUICK START",
+                  "selected": false,
+                  "glyph_bounds": [
+                    775,
+                    357,
+                    897,
+                    372
+                  ],
+                  "plate_bounds": [
+                    684,
+                    344,
+                    971,
+                    378
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "plate_measurement": "palette-fill-pixels"
+                },
+                {
+                  "label": "SCENARIO",
+                  "selected": false,
+                  "glyph_bounds": [
+                    789,
+                    432,
+                    882,
+                    444
+                  ],
+                  "plate_bounds": [
+                    684,
+                    419,
+                    971,
+                    453
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "plate_measurement": "palette-fill-pixels"
+                },
+                {
+                  "label": "LOAD GAME",
+                  "selected": false,
+                  "glyph_bounds": [
+                    781,
+                    507,
+                    889,
+                    519
+                  ],
+                  "plate_bounds": [
+                    684,
+                    494,
+                    971,
+                    528
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "plate_measurement": "palette-fill-pixels"
+                },
+                {
+                  "label": "MULTIPLAYER",
+                  "selected": false,
+                  "glyph_bounds": [
+                    772,
+                    582,
+                    899,
+                    594
+                  ],
+                  "plate_bounds": [
+                    684,
+                    569,
+                    971,
+                    603
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "plate_measurement": "palette-fill-pixels"
+                },
+                {
+                  "label": "VIEW CREDITS",
+                  "selected": true,
+                  "glyph_bounds": [
+                    770,
+                    657,
+                    900,
+                    669
+                  ],
+                  "plate_bounds": [
+                    684,
+                    644,
+                    971,
+                    678
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "plate_measurement": "palette-fill-pixels"
+                },
+                {
+                  "label": "EXIT GAME",
+                  "selected": false,
+                  "glyph_bounds": [
+                    787,
+                    732,
+                    884,
+                    744
+                  ],
+                  "plate_bounds": [
+                    684,
+                    719,
+                    971,
+                    753
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "plate_measurement": "palette-fill-pixels"
+                }
+              ]
+            },
+            "virtual_audio": {
+              "virtual_pcm": "signal",
+              "channels": 2,
+              "rate": 44100,
+              "format": "s16le",
+              "classic_streams": 1
+            }
+          }
+        ],
+        "opening_movie_lookup_count": 0,
+        "opening_menu_audio_file_read_request": "fx/opening menu.wav",
+        "actions": [
+          {
+            "from": "title",
+            "label": "VIEW CREDITS",
+            "input_viewport_point": [
+              827,
+              661
+            ],
+            "control_bounds": [
+              684,
+              644,
+              971,
+              678
+            ]
+          },
+          {
+            "from": "credits",
+            "key": "Escape"
+          }
+        ],
+        "world_created": false,
+        "save_inputs": 0
+      }
+    }
+  ]
+}

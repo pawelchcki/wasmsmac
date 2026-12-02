@@ -780,6 +780,19 @@ def locations(directory, kinds=('rectangle',)):
                              'label': label, 'space': space, 'kind': kind,
                              ('bounds' if kind == 'rectangle' else 'point'): value}
                     entry.update(element_metadata(output, path, space))
+                    if contract == 'ui.classic_opening_presentation.v1' and 'actions' in output:
+                        witness = reference['credits_timing_witnesses'][0]
+                        if path[:2] in (('trace', 0), ('actions', 0)):
+                            entry['viewport_sha256'] = witness['title_frame_sha256']
+                        elif path[:2] == ('trace', 2):
+                            entry['viewport_sha256'] = witness['returned_frame_sha256']
+                        if path == ('actions', 0, 'input_viewport_point'):
+                            click = output['actions'][0]
+                            buttons = output['trace'][0]['locations']['buttons']
+                            button, = [j for j, candidate in enumerate(buttons)
+                                       if candidate['label'] == click['label'] and candidate['plate_bounds'] == click['control_bounds']]
+                            entry.update(checkpoint='title', control_pointer=json_pointer(
+                                ('observations', index, 'output', 'trace', 0, 'locations', 'buttons', button, 'plate_bounds')))
                     if space == VIEWPORT_SPACE:
                         if presentation_frame:
                             entry.setdefault('viewport_size', list(presentation_viewport))

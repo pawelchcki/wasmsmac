@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "name": "Original Classic opening movie boundary and stock title Credits",
+  "cases": [
+    {
+      "id": "classic-opening-enabled-runtime-boundary",
+      "algorithm": "ui.classic_opening_presentation.v1",
+      "input": {
+        "opening_movie_disabled": false,
+        "directdraw": 0,
+        "viewport": [1024, 768],
+        "display_depth_bits": 24,
+        "actions": [],
+        "checkpoints": ["movie-lookup", "movie-found", "wine-fault", "wine-program-error"]
+      }
+    },
+    {
+      "id": "classic-opening-disabled-view-credits",
+      "algorithm": "ui.classic_opening_presentation.v1",
+      "input": {
+        "opening_movie_disabled": true,
+        "directdraw": 0,
+        "viewport": [1024, 768],
+        "display_depth_bits": 24,
+        "actions": ["click View Credits", "Escape"],
+        "checkpoints": ["title", "credits", "returned-to-title"]
+      }
+    }
+  ]
+}
