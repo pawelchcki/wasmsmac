@@ -1047,7 +1047,14 @@ def orbital_notice_input(source, stages, index, notice):
 
 
 def storm_intake_locations(source, document, stage_lookup):
-    for i, sample in enumerate(document.get('audit', {}).get('storm', {}).get('settled', ())):
+    audit = document['audit']['storm']
+    for i, city in enumerate(audit['paused_gaian_intakes']):
+        yield dict(stage_metadata(source, *stage_lookup[audit['stage']]),
+                   pointer=pointer(('audit', 'storm', 'paused_gaian_intakes', i, 'tile')),
+                   kind='point', space=MAP_TILE, label='Paused Gaian city intake', point=city['tile'],
+                   intake=city['intake'], source_receipt_sha256=audit['paused_native_city_read']['sha256'],
+                   actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['slot']})
+    for i, sample in enumerate(audit['settled']):
         stage_path, stage = stage_lookup[f"MY{sample['year']}"]
         world = document['worlds'][stage['world']]['native']['bases']
         seen = {(city['x'], city['y']): city for city in world if city['owner'] == 1}
@@ -1058,6 +1065,93 @@ def storm_intake_locations(source, document, stage_lookup):
                        kind='point', space=MAP_TILE, label=name, point=tile, intake=intake,
                        source_receipt_sha256=sample['source']['sha256'],
                        actor={'kind': 'base', 'owner_slot': 1, 'native_slot': seen[tuple(tile)]['runtime_id']})
+
+
+def oak_collapse_locations(source, document, stage_lookup):
+    audit = document['audit']['collapse']
+    stem = ('audit', 'collapse')
+    actor = {'kind': 'base', 'owner_slot': 1, 'native_slot': audit['native_city_slot']}
+    for i, sample in enumerate(audit['observations']):
+        identity = sample.get('stage')
+        metadata = stage_metadata(source, *stage_lookup[identity]) if identity else dict(
+            source=source.as_posix(), edition='alien-crossfire', executable_sha256=EXECUTABLE,
+            case=source.stem, observation_mode='one-consecutive-original-campaign',
+            checkpoint=sample['source']['name'].removesuffix('.private.json'),
+            viewport_sha256=sample['frame_sha256'])
+        yield dict(metadata, pointer=pointer((*stem, 'observations', i, 'city')),
+                   kind='point', fields=['x', 'y'], space=MAP_TILE, label='Resplendent Oak',
+                   point=[sample['city']['x'], sample['city']['y']], native_turn=sample['native_turn'],
+                   phase=sample['phase'], intake=sample['stored_intake'],
+                   observed_byte_at_offset_292=sample['observed_byte_at_offset_292'],
+                   source_receipt_sha256=sample['source']['sha256'], actor=actor)
+    first = audit['observations'][0]
+    for i, row in enumerate(audit['equal_radius_rows']):
+        native = row['row']
+        yield dict(source=source.as_posix(), edition='alien-crossfire', executable_sha256=EXECUTABLE,
+                   case=source.stem, observation_mode='one-consecutive-original-campaign',
+                   checkpoint=first['source']['name'].removesuffix('.private.json'),
+                   viewport_sha256=first['frame_sha256'], pointer=pointer((*stem, 'equal_radius_rows', i, 'row')),
+                   kind='point', space=MAP_TILE, label='Resplendent Oak radius', point=native[1:3], fields=[1, 2],
+                   workforce_bit=row['bit'], source_receipt_sha256=first['source']['sha256'])
+
+
+def creche_protest_location(source, document, stage_lookup):
+    audit = document['audit']['creche']
+    queue = audit['same_site_queue']
+    return dict(stage_metadata(source, *stage_lookup[audit['stage']]),
+                pointer=pointer(('audit', 'creche', 'same_site_queue', 'tile')),
+                kind='point', space=MAP_TILE, label="Children's Creche at Resplendent Oak", point=queue['tile'],
+                facility_id=audit['facility_id'], installed_at_site=audit['installed_at_oak'],
+                production_project=queue['project'], production_minerals=queue['minerals'],
+                source_receipt_sha256=audit['pending_city_source']['sha256'],
+                facility_definition_sha256=audit['native_definition_source']['sha256'],
+                actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
+
+
+def morgan_queue_locations(source, document, stage_lookup):
+    for i, notice in enumerate(document['audit']['orbital']):
+        for stage_field, queue_field in (('prior_stage', 'prior_queue'), ('stage', 'pending_queue'),
+                                         ('settled_stage', 'settled_queue')):
+            path, stage = stage_lookup[notice[stage_field]]
+            queue = notice[queue_field]
+            yield dict(stage_metadata(source, path, stage), pointer=pointer(('audit', 'orbital', i, queue_field, 'tile')),
+                       kind='point', space=MAP_TILE, label='Morgan Collections', point=queue['tile'],
+                       source_receipt_sha256=stage['source']['checkpoint_sha256'],
+                       production_project=queue['project'], production_minerals=queue['minerals'],
+                       actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
+
+
+def measured_save_confirmation(directory, source, document):
+    case = source.stem
+    if case not in ('citizen-gaian-my3231', 'citizen-gaian-my3241'):
+        return
+    audit = document['audit']
+    save = audit['save_game']
+    index = save['confirmed_ordinal']
+    original, = [item['before_frame'] for item in audit['click_frames'] if item['index'] == index]
+    if case == 'citizen-gaian-my3231':
+        relative = Path('state_trace/post-retirement-location-evidence/citizen-gaian-my3231-save-confirmation.json')
+        path = directory / relative
+        if not path.is_file():
+            return
+        layout = json.loads(path.read_text())
+        if layout['source_action_index'] != index or layout['viewport_size'] != document['coordinates']['viewport_size']:
+            raise ValueError('Supplemental original Save confirmation scope differs')
+        paint_path = ('paint',)
+    else:
+        layout = save['confirmation_layout']
+        relative = source
+        paint_path = ('audit', 'save_game', 'confirmation_layout', 'paint')
+    if layout['before_frame'] != original:
+        raise ValueError('Measured original Save confirmation frame differs')
+    metadata = dict(source=relative.as_posix(), edition='alien-crossfire', executable_sha256=EXECUTABLE,
+                    case=case, observation_mode='one-consecutive-original-campaign',
+                    checkpoint=original['name'].removesuffix('.png'), viewport_sha256=original['sha256'],
+                    frame_purposes=['pre-action'], original_action_index=index, save_confirmation=True)
+    for i, element in enumerate(layout['paint']):
+        yield rectangle(metadata, (*paint_path, i, 'bounds'), element['label'], element['bounds'],
+                        viewport_size=document['coordinates']['viewport_size'], role=element['role'],
+                        measurement=element['measurement'])
 
 
 def additional_notice_layouts(directory, source, document):
@@ -1207,6 +1301,13 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                     }
                 if 'rectangle' in kinds:
                     yield entry
+        for entry in measured_save_confirmation(directory, source, document):
+            if entry['label'] == 'OK' and entry['role'] == 'button':
+                notice_controls[entry['original_action_index']] = {
+                    field: entry[field] for field in ('source', 'pointer', 'viewport_sha256')
+                }
+            if 'rectangle' in kinds:
+                yield entry
         yield from historical_hercules_locations(source, document, kinds)
         yield from recovery_riot_locations(source, document, kinds)
         selected_project = document.get('audit', {}).get('selected_original_entry', {}).get('option')
@@ -1413,6 +1514,10 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
             if 'point' in kinds:
                 yield from storm_intake_locations(source, document, stage_lookup)
         if 'point' in kinds:
+            if source.stem == 'citizen-gaian-my3241':
+                yield from oak_collapse_locations(source, document, stage_lookup)
+                yield from morgan_queue_locations(source, document, stage_lookup)
+                yield creche_protest_location(source, document, stage_lookup)
             yield from environmental_change_locations(source, document, stage_lookup)
             yield from haze_city_locations(source, document, stage_lookup)
             yield from hive_census_locations(source, document, stage_lookup)
@@ -1440,9 +1545,9 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
             audit = document.get('audit', {})
             seam = audit.get('seam_input', {})
             extension = audit.get('same_year_extension')
-            original_late_audit = audit if late_campaign else {}
+            original_late_audit = audit if source.stem in ('citizen-gaian-my3231', 'citizen-gaian-my3241') else {}
             orbital_inputs = {item['input']['index']: (i, item)
-                              for i, item in enumerate(original_late_audit.get('orbital', ()))}
+                              for i, item in enumerate(audit.get('orbital', ()) if late_campaign else ())}
             click_frames = {item['index']: item['before_frame']['sha256']
                             for item in original_late_audit.get('click_frames', ())}
             driver_receipts = {item['journal_index']: item['sha256']
@@ -1494,7 +1599,8 @@ def post_retirement_campaign_locations(directory, kinds=('rectangle',)):
                                     related_input={k: related[k] for k in ('source', 'case', 'pointer')})
                     label = related['label']
                 if supplemental_control := notice_controls.get(action['index']):
-                    if supplemental_control['viewport_sha256'] != metadata['viewport_sha256']:
+                    known_frame = click_frames.get(action['index'], metadata.get('viewport_sha256'))
+                    if supplemental_control['viewport_sha256'] != known_frame:
                         raise ValueError('Supplemental original control frame differs from the original action')
                     metadata['related_control'] = supplemental_control
                 if receipt := driver_receipts.get(action['index']):

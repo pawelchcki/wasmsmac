@@ -6362,6 +6362,15 @@ resolve to original city and queue records. The remaining notices retain
 their own native census and exact original acknowledgment geometry.
 [Original MY3221–3231 campaign](state_trace/post-retirement-t1130.md)
 
+The original MY3231–3241 campaign verifies 115 scheduled primary saves.
+It records the industrial-collapse counter at Resplendent Oak returning
+to zero before the first settled mineral intake returns to two. The
+same trace captures Oak’s separate Children’s Creche protest, its
+native facility bit, and two Morgan Collections orbital project
+notices and queue transitions. The original Save confirmation controls
+resolve to their measured pre-action frames.
+[Original MY3231–3241 campaign](state_trace/post-retirement-t1140.md)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
