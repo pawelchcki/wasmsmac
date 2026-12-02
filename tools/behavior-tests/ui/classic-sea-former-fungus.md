@@ -8,8 +8,8 @@ inputs, seed 1 for the original Classic game and GUI RNGs, and Citizen
 difficulty. The copied Gaian source adds Doctrine: Flexibility,
 Industrial Base, Ecological Engineering, Environmental Economics and a
 350-credit starting bonus. All twenty installed `TERRAIN` declaration rows
-match those in the installed Alien Crossfire rules. The recorded Classic
-source does not change those rules.
+match those in the installed Alien Crossfire rules. The recorder verifies
+the installed declarations before running the fixture.
 
 In this fixture the original capital starts at `(23,29)`. The real
 Classic Scenario Editor lowers the empty east tile `(25,29)` from contour

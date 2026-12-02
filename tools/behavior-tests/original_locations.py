@@ -245,6 +245,7 @@ LAND_FORMER_HEIGHT_CONTRACTS = {
 TRACE_CLICK_CONTRACTS = {
     'ui.workshop_sea_fungus.v1',
     'ui.workshop_sea_floor_raise.v1',
+    'ui.classic_sea_former_fungus.v1',
     MILITARY_TERRAFORMING_CONTRACT,
     ECHELON_MIRROR_CONTRACT,
     TRANCE_ALLOCATION_CONTRACT,
