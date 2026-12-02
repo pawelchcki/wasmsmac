@@ -53,6 +53,7 @@ RECOVERED_SENTIENT_ECONOMETRICS_SOURCE = RECOVERED_OAK_THRESHOLD_SOURCE.with_nam
 RECOVERED_HERCULES_MARKET_SOURCE = RECOVERED_SENTIENT_ECONOMETRICS_SOURCE.with_name('citizen-gaian-my3571.json')
 RECOVERED_MARKET_DEADLINES_SOURCE = RECOVERED_HERCULES_MARKET_SOURCE.with_name('citizen-gaian-my3581.json')
 RECOVERED_CENTAURI_EMPATHY_SOURCE = RECOVERED_MARKET_DEADLINES_SOURCE.with_name('citizen-gaian-my3591.json')
+RECOVERED_CAPITAL_HAZE_SOURCE = RECOVERED_CENTAURI_EMPATHY_SOURCE.with_name('citizen-gaian-my3601.json')
 SOLAR_FLARE_SOURCE = Path('state_trace/solar-flare-campaign-observations/citizen-gaian-my2666.json')
 ASTEROID_SOURCE = Path('state_trace/asteroid-campaign-observations/citizen-gaian-my2682.json')
 COMMAND_NEXUS_SOURCE = Path('state_trace/command-nexus-campaign-observations/citizen-gaian-command-nexus.json')
@@ -2192,7 +2193,7 @@ def settled_gravship_city_locations(document, metadata):
 
 def sampled_gravship_threshold_locations(document, metadata):
     index, event = next((i, event) for i, event in enumerate(document['audit']['episodes'])
-                        if event['source_id'].endswith('prototyped-no-observed-actor'))
+                        if event['source_id'].endswith(('prototyped-no-observed-actor', 'second-stock-reset-no-observed-actor')))
     for i, sample in enumerate(event['measurement']['actual_original_sources']):
         base_path = ('audit', 'episodes', index, 'measurement', 'actual_original_sources', i, 'original_gaian_queues')
         for j, queue in enumerate(sample['original_gaian_queues']):
@@ -2259,6 +2260,40 @@ def empathy_story_and_project_locations(document, geometry, metadata, kinds, vie
                        actor={'kind': 'base', 'owner_slot': site['owner'], 'native_slot': site['runtime_id']})
 
 
+def capital_haze_city_locations(document, metadata):
+    episodes = document['audit']['episodes']
+    notice_index, notice = next((i, event) for i, event in enumerate(episodes)
+                                if event['source_id'].endswith('capital-severe-haze-notice-and-native-city'))
+    closure_index, closure = next((i, event) for i, event in enumerate(episodes)
+                                  if event['source_id'].endswith('capital-haze-notice-and-settled-native'))
+    pending = notice['measurement']
+    path = ('audit', 'episodes', notice_index, 'measurement', 'pending_original_two_city_native_rows')
+    for i, city in enumerate(pending['pending_original_two_city_native_rows']):
+        yield dict(metadata, checkpoint=notice['source_id'], kind='point', space=MAP_TILE,
+                   label=city['name'], point=city['tile'], native_turn=pending['native_turn'],
+                   viewport_sha256=pending['original_sources'][2]['sha256'],
+                   source_receipt_sha256=pending['original_sources'][4]['sha256'],
+                   pointer=pointer((*path, i, 'tile')), original_action_index=notice['input']['index'],
+                   original_city_row_sha256=city['row_sha256'], native_haze_byte=city['raw_292'],
+                   stored_intakes=city['stored_intakes'],
+                   actor={'kind': 'base', 'owner_slot': 1, 'native_slot': city['slot']})
+    stages = {stage['year']: stage for stage in document['route']}
+    for i, sample in enumerate(closure['measurement']['original_settlements']):
+        stage = stages[sample['year']]
+        if sample['sampled_world']['sha256'] != stage['source']['checkpoint_sha256']:
+            raise ValueError('Measured Haze city readback differs from its original strict settlement')
+        path = ('audit', 'episodes', closure_index, 'measurement', 'original_settlements', i, 'cities')
+        for j, city in enumerate(sample['cities']):
+            yield dict(metadata, checkpoint=stage['id'], kind='point', space=MAP_TILE,
+                       label=city['name'], point=city['tile'], native_turn=sample['native_turn'],
+                       viewport_sha256=stage['source']['frame_sha256'],
+                       source_receipt_sha256=sample['haze_readings']['sha256'],
+                       pointer=pointer((*path, j, 'tile')), native_haze_byte=city['native_292'],
+                       original_city_row_sha256=city['original_native_row_sha256'],
+                       stored_intakes=city['stored_intakes'],
+                       actor={'kind': 'base', 'owner_slot': 1, 'native_slot': city['slot']})
+
+
 def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source=RECOVERED_SAVE_SOURCE):
     geometry_source = source.with_name(f'{source.stem}-geometry.json')
     path = directory / source
@@ -2280,12 +2315,14 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
     if 'point' in kinds and source in (RECOVERED_APPLIED_GRAVITONICS_SOURCE, RECOVERED_REPEAT_SUNSPOT_SOURCE,
                                       RECOVERED_OAK_THRESHOLD_SOURCE, RECOVERED_SENTIENT_ECONOMETRICS_SOURCE,
                                       RECOVERED_HERCULES_MARKET_SOURCE, RECOVERED_MARKET_DEADLINES_SOURCE,
-                                      RECOVERED_CENTAURI_EMPATHY_SOURCE):
+                                      RECOVERED_CENTAURI_EMPATHY_SOURCE, RECOVERED_CAPITAL_HAZE_SOURCE):
         yield from settled_gravship_city_locations(document, common)
     if source == RECOVERED_CENTAURI_EMPATHY_SOURCE:
         yield from empathy_story_and_project_locations(document, geometry, common, kinds, viewport)
-    if 'point' in kinds and source == RECOVERED_OAK_THRESHOLD_SOURCE:
+    if 'point' in kinds and source in (RECOVERED_OAK_THRESHOLD_SOURCE, RECOVERED_CAPITAL_HAZE_SOURCE):
         yield from sampled_gravship_threshold_locations(document, common)
+    if 'point' in kinds and source == RECOVERED_CAPITAL_HAZE_SOURCE:
+        yield from capital_haze_city_locations(document, common)
     if source == RECOVERED_OAK_GRAVSHIP_SOURCE:
         provenance = dict(common, source=geometry_source.as_posix(), case=f'{source.stem}-oak-gravship')
         yield from oak_gravship_locations(document, geometry['same_year_oak_gravship'],
@@ -2644,7 +2681,7 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
     if 'point' in kinds:
         market_readbacks = {}
         if source in (RECOVERED_HERCULES_MARKET_SOURCE, RECOVERED_MARKET_DEADLINES_SOURCE,
-                      RECOVERED_CENTAURI_EMPATHY_SOURCE):
+                      RECOVERED_CENTAURI_EMPATHY_SOURCE, RECOVERED_CAPITAL_HAZE_SOURCE):
             episode_index, chain = next((i, episode) for i, episode in enumerate(audit['episodes'])
                                         if episode['source_id'].endswith('market-notice-chain'))
             for i, sample in enumerate(chain['measurement']['original_samples']):
