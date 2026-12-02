@@ -11,6 +11,7 @@ import sys
 
 from compare import read_json
 from state_trace.garden_riot_locations import garden_riot_locations
+from state_trace.original_clean_reactor_locations import clean_reactor_workshop_locations
 from state_trace.habitation_dome_availability import original_locations as habitation_dome_locations
 from state_trace.lal_organic_council_locations import lal_organic_council_locations
 from state_trace.new_jerusalem_campaign_locations import new_jerusalem_campaign_locations
@@ -1604,6 +1605,7 @@ def campaign_locations(directory, kinds=('rectangle',)):
     yield from recovered_save_campaign_locations(directory, kinds, source=RECOVERED_RESEARCH_SOURCE)
     yield from dual_workshop_campaign_locations(directory, kinds)
     yield from resonance_workshop_locations(directory, kinds)
+    yield from clean_reactor_workshop_locations(directory, kinds)
     yield from recovered_save_campaign_locations(directory, kinds, source=RECOVERED_OAK_ROLLOVER_SOURCE)
     yield from recovered_save_campaign_locations(directory, kinds, source=RECOVERED_FIELD_MODULATION_SOURCE)
     yield from recovered_save_campaign_locations(directory, kinds, source=RECOVERED_ARMOR_CANCEL_SOURCE)

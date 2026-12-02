@@ -1959,8 +1959,11 @@ def same_year_view_locations(geometry, source_key, actions, metadata, kinds, vie
             path = (source_key, 'original_views', i, 'paint', j, 'bounds')
             named = stage['measured_frame_sha256']
             if 'rectangle' in kinds:
+                fields = {'role': element['role']}
+                if 'selected' in element:
+                    fields['element_state'] = {'selected': element['selected']}
                 yield rectangle(dict(meta, viewport_sha256=named), path, element['label'], element['bounds'],
-                                viewport_size=viewport, role=element['role'])
+                                viewport_size=viewport, **fields)
             if 'point' in kinds and element['id'] == stage['activated_control']:
                 x, y = point
                 x0, y0, x1, y1 = element['bounds']

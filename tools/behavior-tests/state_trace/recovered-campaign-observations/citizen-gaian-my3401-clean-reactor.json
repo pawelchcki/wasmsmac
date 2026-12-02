@@ -1,0 +1,1199 @@
+{
+  "draft_after": {
+    "ability_flags": 65536,
+    "armor_id": 1,
+    "chassis_id": 1,
+    "custom_name": "",
+    "reactor_id": 3,
+    "slot": 75,
+    "weapon_id": 9
+  },
+  "draft_before": {
+    "ability_flags": 0,
+    "armor_id": 1,
+    "chassis_id": 1,
+    "custom_name": "",
+    "reactor_id": 3,
+    "slot": 75,
+    "weapon_id": 9
+  },
+  "original_actions": [
+    {
+      "action": "key",
+      "index": 780,
+      "key": "u",
+      "native_year": 3401,
+      "screen": "action-0780"
+    },
+    {
+      "action": "click",
+      "index": 781,
+      "native_year": 3401,
+      "point": [
+        727,
+        312
+      ],
+      "screen": "action-0781"
+    },
+    {
+      "action": "click",
+      "index": 782,
+      "native_year": 3401,
+      "point": [
+        501,
+        468
+      ],
+      "screen": "action-0782"
+    },
+    {
+      "action": "click",
+      "index": 783,
+      "native_year": 3401,
+      "point": [
+        358,
+        520
+      ],
+      "screen": "action-0783"
+    },
+    {
+      "action": "click",
+      "index": 784,
+      "native_year": 3401,
+      "point": [
+        727,
+        525
+      ],
+      "screen": "action-0784"
+    }
+  ],
+  "original_executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+  "paint_quotes": [
+    {
+      "original_paint": {
+        "bytes": 304180,
+        "name": "campaign-my3401-recovered-clean-reactor-workshop-open.png",
+        "sha256": "757dc09b07b36bc8b4275dde2a3e7c72ff0790fd4b3c2ce197f3b935ae7618fb"
+      },
+      "original_quotes": {
+        "base_cost": {
+          "numeral_bounds": [
+            524,
+            229,
+            538,
+            238
+          ],
+          "painted_bounds": [
+            481,
+            229,
+            541,
+            238
+          ],
+          "value": 48
+        },
+        "prototype_cost": {
+          "numeral_bounds": [
+            562,
+            244,
+            576,
+            253
+          ],
+          "painted_bounds": [
+            444,
+            244,
+            579,
+            253
+          ],
+          "value": 48
+        }
+      },
+      "stage": "workshop-open"
+    },
+    {
+      "original_paint": {
+        "bytes": 304841,
+        "name": "campaign-my3401-recovered-clean-reactor-workshop-draft.png",
+        "sha256": "d6ba517f30e7c0c672e7327214114bd6ff5d92317495c9e7cd48557dde10bee3"
+      },
+      "original_quotes": {
+        "base_cost": {
+          "numeral_bounds": [
+            525,
+            229,
+            538,
+            238
+          ],
+          "painted_bounds": [
+            481,
+            229,
+            541,
+            238
+          ],
+          "value": 72
+        },
+        "prototype_cost": {
+          "numeral_bounds": [
+            563,
+            244,
+            576,
+            253
+          ],
+          "painted_bounds": [
+            444,
+            244,
+            579,
+            253
+          ],
+          "value": 72
+        }
+      },
+      "stage": "workshop-draft"
+    }
+  ],
+  "prior_exact_save": {
+    "bytes": 21298,
+    "name": "save-1300.private.json",
+    "sha256": "5e1d1e54827995dcc3c316d6569d05c27efc60dd4b9522d3d96d015c24f8b14f"
+  },
+  "receipt_sha256": "aa755c6f042588370d3aa70ae4337f1bf04d2e9ef56e38aeac44d5c2e2717764",
+  "same_year_clean_reactor": {
+    "original_views": [
+      {
+        "action_index": 781,
+        "activated_control": "ability-1",
+        "actual_frame_sha256": "914667e01759888f03a8379f18b351f18be521629d3b95ff48cc9a447850ab07",
+        "control_crop_rgb_sha256": "71e8be57ee604739bfde99c8e9d01b77ed1f789f12b55a777d5c4a367366ac0a",
+        "id": "workshop-open",
+        "input_point": [
+          727,
+          312
+        ],
+        "measured_frame_sha256": "757dc09b07b36bc8b4275dde2a3e7c72ff0790fd4b3c2ce197f3b935ae7618fb",
+        "paint": [
+          {
+            "bounds": [
+              675,
+              266,
+              780,
+              357
+            ],
+            "id": "ability-1",
+            "label": "Ability 1",
+            "role": "control"
+          },
+          {
+            "bounds": [
+              675,
+              360,
+              780,
+              451
+            ],
+            "id": "ability-2",
+            "label": "Ability 2",
+            "role": "control"
+          },
+          {
+            "bounds": [
+              243,
+              489,
+              348,
+              509
+            ],
+            "id": "apply",
+            "label": "Apply",
+            "role": "control"
+          },
+          {
+            "bounds": [
+              243,
+              360,
+              348,
+              451
+            ],
+            "id": "armor",
+            "label": "Armor",
+            "role": "control"
+          },
+          {
+            "bounds": [
+              675,
+              515,
+              780,
+              535
+            ],
+            "id": "cancel",
+            "label": "Cancel",
+            "role": "control"
+          },
+          {
+            "bounds": [
+              243,
+              172,
+              348,
+              263
+            ],
+            "id": "chassis",
+            "label": "Chassis",
+            "role": "control"
+          },
+          {
+            "bounds": [
+              243,
+              515,
+              348,
+              535
+            ],
+            "id": "done",
+            "label": "Done",
+            "role": "control"
+          },
+          {
+            "bounds": [
+              459,
+              515,
+              564,
+              535
+            ],
+            "id": "obsolete",
+            "label": "Obsolete",
+            "role": "control"
+          },
+          {
+            "bounds": [
+              675,
+              172,
+              780,
+              263
+            ],
+            "id": "reactor",
+            "label": "Reactor",
+            "role": "control"
+          },
+          {
+            "bounds": [
+              351,
+              515,
+              456,
+              535
+            ],
+            "id": "rename",
+            "label": "Rename",
+            "role": "control"
+          },
+          {
+            "bounds": [
+              675,
+              489,
+              780,
+              509
+            ],
+            "id": "retire",
+            "label": "Retire",
+            "role": "control"
+          },
+          {
+            "bounds": [
+              567,
+              515,
+              672,
+              535
+            ],
+            "id": "upgrade",
+            "label": "Upgrade",
+            "role": "control"
+          },
+          {
+            "bounds": [
+              243,
+              266,
+              348,
+              357
+            ],
+            "id": "weapon-slot",
+            "label": "Weapon Slot",
+            "role": "control"
+          }
+        ],
+        "source_receipt_sha256": "a926cbbf5d529edf89e5705b8df9f01da3ad89291543368661f8d4bf63980391"
+      },
+      {
+        "action_index": 782,
+        "activated_control": "option-10",
+        "actual_frame_sha256": "c9b03e5b27ea2bf19e7597dc337f73cf4cecebf12d3bc584e207ee87404e15eb",
+        "control_crop_rgb_sha256": "36a401d8965c06ce35ae8f1a7f9759301bc4832a1f4116b7b2ebc556f1229993",
+        "id": "ability-picker",
+        "input_point": [
+          501,
+          468
+        ],
+        "measured_frame_sha256": "c9b03e5b27ea2bf19e7597dc337f73cf4cecebf12d3bc584e207ee87404e15eb",
+        "paint": [
+          {
+            "bounds": [
+              189,
+              230,
+              835,
+              540
+            ],
+            "id": "picker-outline",
+            "label": "Ability picker",
+            "role": "panel"
+          },
+          {
+            "bounds": [
+              423,
+              243,
+              594,
+              253
+            ],
+            "id": "title",
+            "label": "SELECT SPECIAL ABILITY",
+            "role": "text"
+          },
+          {
+            "bounds": [
+              208,
+              510,
+              508,
+              530
+            ],
+            "id": "ok",
+            "label": "OK",
+            "role": "button"
+          },
+          {
+            "bounds": [
+              345,
+              514,
+              364,
+              526
+            ],
+            "id": "ok-label",
+            "label": "OK",
+            "role": "text"
+          },
+          {
+            "bounds": [
+              514,
+              510,
+              815,
+              530
+            ],
+            "id": "cancel",
+            "label": "CANCEL",
+            "role": "button"
+          },
+          {
+            "bounds": [
+              639,
+              514,
+              696,
+              526
+            ],
+            "id": "cancel-label",
+            "label": "CANCEL",
+            "role": "text"
+          },
+          {
+            "bounds": [
+              201,
+              270,
+              801,
+              286
+            ],
+            "id": "option-0",
+            "label": "NO SPECIAL ABILITY",
+            "role": "option",
+            "selected": true
+          },
+          {
+            "bounds": [
+              208,
+              272,
+              327,
+              286
+            ],
+            "id": "option-0-label",
+            "label": "NO SPECIAL ABILITY",
+            "role": "glyph"
+          },
+          {
+            "bounds": [
+              201,
+              289,
+              801,
+              305
+            ],
+            "id": "option-1",
+            "label": "DEEP RADAR: SEES 2 SPACES COST: 1 (LAND)",
+            "role": "option",
+            "selected": false
+          },
+          {
+            "bounds": [
+              208,
+              291,
+              798,
+              305
+            ],
+            "id": "option-1-label",
+            "label": "DEEP RADAR: SEES 2 SPACES COST: 1 (LAND)",
+            "role": "glyph"
+          },
+          {
+            "bounds": [
+              201,
+              308,
+              801,
+              324
+            ],
+            "id": "option-2",
+            "label": "CLOAKING DEVICE: INVISIBLE; IGNORES ZOCS COST: 1",
+            "role": "option",
+            "selected": false
+          },
+          {
+            "bounds": [
+              208,
+              310,
+              795,
+              324
+            ],
+            "id": "option-2-label",
+            "label": "CLOAKING DEVICE: INVISIBLE; IGNORES ZOCS COST: 1",
+            "role": "glyph"
+          },
+          {
+            "bounds": [
+              201,
+              327,
+              801,
+              343
+            ],
+            "id": "option-3",
+            "label": "AMPHIBIOUS PODS: ATTACKS FROM SHIP COST: 1",
+            "role": "option",
+            "selected": false
+          },
+          {
+            "bounds": [
+              207,
+              329,
+              795,
+              343
+            ],
+            "id": "option-3-label",
+            "label": "AMPHIBIOUS PODS: ATTACKS FROM SHIP COST: 1",
+            "role": "glyph"
+          },
+          {
+            "bounds": [
+              201,
+              346,
+              801,
+              362
+            ],
+            "id": "option-4",
+            "label": "AIR SUPERIORITY: ATTACKS AIR UNITS COST: 1",
+            "role": "option",
+            "selected": false
+          },
+          {
+            "bounds": [
+              207,
+              348,
+              795,
+              362
+            ],
+            "id": "option-4-label",
+            "label": "AIR SUPERIORITY: ATTACKS AIR UNITS COST: 1",
+            "role": "glyph"
+          },
+          {
+            "bounds": [
+              201,
+              365,
+              801,
+              381
+            ],
+            "id": "option-5",
+            "label": null,
+            "role": "option",
+            "selected": false
+          },
+          {
+            "bounds": [
+              207,
+              367,
+              795,
+              381
+            ],
+            "id": "option-5-label",
+            "label": null,
+            "role": "glyph"
+          },
+          {
+            "bounds": [
+              201,
+              384,
+              801,
+              400
+            ],
+            "id": "option-6",
+            "label": "COMM JAMMER: +50% VS. FAST UNITS COST: 2 (ATTACK/DEFENSE}",
+            "role": "option",
+            "selected": false
+          },
+          {
+            "bounds": [
+              208,
+              386,
+              797,
+              400
+            ],
+            "id": "option-6-label",
+            "label": "COMM JAMMER: +50% VS. FAST UNITS COST: 2 (ATTACK/DEFENSE}",
+            "role": "glyph"
+          },
+          {
+            "bounds": [
+              201,
+              403,
+              801,
+              419
+            ],
+            "id": "option-7",
+            "label": null,
+            "role": "option",
+            "selected": false
+          },
+          {
+            "bounds": [
+              208,
+              405,
+              795,
+              419
+            ],
+            "id": "option-7-label",
+            "label": null,
+            "role": "glyph"
+          },
+          {
+            "bounds": [
+              201,
+              422,
+              801,
+              438
+            ],
+            "id": "option-8",
+            "label": "HIGH MORALE: GAINS MORALE UPGRADE COST: 1",
+            "role": "option",
+            "selected": false
+          },
+          {
+            "bounds": [
+              208,
+              424,
+              795,
+              438
+            ],
+            "id": "option-8-label",
+            "label": "HIGH MORALE: GAINS MORALE UPGRADE COST: 1",
+            "role": "glyph"
+          },
+          {
+            "bounds": [
+              201,
+              441,
+              801,
+              457
+            ],
+            "id": "option-9",
+            "label": "HEAVY ARTILLERY: BOMBARDS COST: 2 (DEFENSE+SPEED-2",
+            "role": "option",
+            "selected": false
+          },
+          {
+            "bounds": [
+              208,
+              443,
+              798,
+              457
+            ],
+            "id": "option-9-label",
+            "label": "HEAVY ARTILLERY: BOMBARDS COST: 2 (DEFENSE+SPEED-2",
+            "role": "glyph"
+          },
+          {
+            "bounds": [
+              201,
+              460,
+              801,
+              476
+            ],
+            "id": "option-10",
+            "label": "CLEAN REACTOR: REQUIRES NO SUPPORT COST: 2",
+            "role": "option",
+            "selected": false
+          },
+          {
+            "bounds": [
+              208,
+              462,
+              797,
+              476
+            ],
+            "id": "option-10-label",
+            "label": "CLEAN REACTOR: REQUIRES NO SUPPORT COST: 2",
+            "role": "glyph"
+          },
+          {
+            "bounds": [
+              201,
+              479,
+              801,
+              495
+            ],
+            "id": "option-11",
+            "label": "HYPNOTIC TRANCE: +50% DEFENSE VS. PSI COST: 2 (ATTACK/DEFENSE}",
+            "role": "option",
+            "selected": false
+          },
+          {
+            "bounds": [
+              208,
+              481,
+              797,
+              495
+            ],
+            "id": "option-11-label",
+            "label": "HYPNOTIC TRANCE: +50% DEFENSE VS. PSI COST: 2 (ATTACK/DEFENSE}",
+            "role": "glyph"
+          }
+        ],
+        "source_receipt_sha256": "c6a7206ebf66d793fdda3af64241f9faf944fbeaad8a877550efe70d340dd7bc"
+      },
+      {
+        "action_index": 783,
+        "activated_control": "ok",
+        "actual_frame_sha256": "bb488552be83fb070f113e292c880c3703706c38380e595b74e9afe2e9687420",
+        "control_crop_rgb_sha256": "45b2e17754a2014593b2d1f9d4440cbfaaad93efb4a85b1ed4469c7bd3c6a7a3",
+        "id": "ability-focused",
+        "input_point": [
+          358,
+          520
+        ],
+        "measured_frame_sha256": "bb488552be83fb070f113e292c880c3703706c38380e595b74e9afe2e9687420",
+        "paint": [
+          {
+            "bounds": [
+              189,
+              230,
+              835,
+              540
+            ],
+            "id": "picker-outline",
+            "label": "Ability picker",
+            "role": "panel"
+          },
+          {
+            "bounds": [
+              423,
+              243,
+              594,
+              253
+            ],
+            "id": "title",
+            "label": "SELECT SPECIAL ABILITY",
+            "role": "text"
+          },
+          {
+            "bounds": [
+              208,
+              510,
+              508,
+              530
+            ],
+            "id": "ok",
+            "label": "OK",
+            "role": "button"
+          },
+          {
+            "bounds": [
+              345,
+              514,
+              364,
+              526
+            ],
+            "id": "ok-label",
+            "label": "OK",
+            "role": "text"
+          },
+          {
+            "bounds": [
+              514,
+              510,
+              815,
+              530
+            ],
+            "id": "cancel",
+            "label": "CANCEL",
+            "role": "button"
+          },
+          {
+            "bounds": [
+              639,
+              514,
+              696,
+              526
+            ],
+            "id": "cancel-label",
+            "label": "CANCEL",
+            "role": "text"
+          },
+          {
+            "bounds": [
+              201,
+              270,
+              801,
+              286
+            ],
+            "id": "option-0",
+            "label": "NO SPECIAL ABILITY",
+            "role": "option",
+            "selected": false
+          },
+          {
+            "bounds": [
+              208,
+              272,
+              327,
+              286
+            ],
+            "id": "option-0-label",
+            "label": "NO SPECIAL ABILITY",
+            "role": "glyph"
+          },
+          {
+            "bounds": [
+              201,
+              289,
+              801,
+              305
+            ],
+            "id": "option-1",
+            "label": "DEEP RADAR: SEES 2 SPACES COST: 1 (LAND)",
+            "role": "option",
+            "selected": false
+          },
+          {
+            "bounds": [
+              208,
+              291,
+              798,
+              305
+            ],
+            "id": "option-1-label",
+            "label": "DEEP RADAR: SEES 2 SPACES COST: 1 (LAND)",
+            "role": "glyph"
+          },
+          {
+            "bounds": [
+              201,
+              308,
+              801,
+              324
+            ],
+            "id": "option-2",
+            "label": "CLOAKING DEVICE: INVISIBLE; IGNORES ZOCS COST: 1",
+            "role": "option",
+            "selected": false
+          },
+          {
+            "bounds": [
+              208,
+              310,
+              795,
+              324
+            ],
+            "id": "option-2-label",
+            "label": "CLOAKING DEVICE: INVISIBLE; IGNORES ZOCS COST: 1",
+            "role": "glyph"
+          },
+          {
+            "bounds": [
+              201,
+              327,
+              801,
+              343
+            ],
+            "id": "option-3",
+            "label": "AMPHIBIOUS PODS: ATTACKS FROM SHIP COST: 1",
+            "role": "option",
+            "selected": false
+          },
+          {
+            "bounds": [
+              207,
+              329,
+              795,
+              343
+            ],
+            "id": "option-3-label",
+            "label": "AMPHIBIOUS PODS: ATTACKS FROM SHIP COST: 1",
+            "role": "glyph"
+          },
+          {
+            "bounds": [
+              201,
+              346,
+              801,
+              362
+            ],
+            "id": "option-4",
+            "label": "AIR SUPERIORITY: ATTACKS AIR UNITS COST: 1",
+            "role": "option",
+            "selected": false
+          },
+          {
+            "bounds": [
+              207,
+              348,
+              795,
+              362
+            ],
+            "id": "option-4-label",
+            "label": "AIR SUPERIORITY: ATTACKS AIR UNITS COST: 1",
+            "role": "glyph"
+          },
+          {
+            "bounds": [
+              201,
+              365,
+              801,
+              381
+            ],
+            "id": "option-5",
+            "label": null,
+            "role": "option",
+            "selected": false
+          },
+          {
+            "bounds": [
+              207,
+              367,
+              795,
+              381
+            ],
+            "id": "option-5-label",
+            "label": null,
+            "role": "glyph"
+          },
+          {
+            "bounds": [
+              201,
+              384,
+              801,
+              400
+            ],
+            "id": "option-6",
+            "label": "COMM JAMMER: +50% VS. FAST UNITS COST: 2 (ATTACK/DEFENSE}",
+            "role": "option",
+            "selected": false
+          },
+          {
+            "bounds": [
+              208,
+              386,
+              797,
+              400
+            ],
+            "id": "option-6-label",
+            "label": "COMM JAMMER: +50% VS. FAST UNITS COST: 2 (ATTACK/DEFENSE}",
+            "role": "glyph"
+          },
+          {
+            "bounds": [
+              201,
+              403,
+              801,
+              419
+            ],
+            "id": "option-7",
+            "label": null,
+            "role": "option",
+            "selected": false
+          },
+          {
+            "bounds": [
+              208,
+              405,
+              795,
+              419
+            ],
+            "id": "option-7-label",
+            "label": null,
+            "role": "glyph"
+          },
+          {
+            "bounds": [
+              201,
+              422,
+              801,
+              438
+            ],
+            "id": "option-8",
+            "label": "HIGH MORALE: GAINS MORALE UPGRADE COST: 1",
+            "role": "option",
+            "selected": false
+          },
+          {
+            "bounds": [
+              208,
+              424,
+              795,
+              438
+            ],
+            "id": "option-8-label",
+            "label": "HIGH MORALE: GAINS MORALE UPGRADE COST: 1",
+            "role": "glyph"
+          },
+          {
+            "bounds": [
+              201,
+              441,
+              801,
+              457
+            ],
+            "id": "option-9",
+            "label": "HEAVY ARTILLERY: BOMBARDS COST: 2 (DEFENSE+SPEED-2",
+            "role": "option",
+            "selected": false
+          },
+          {
+            "bounds": [
+              208,
+              443,
+              798,
+              457
+            ],
+            "id": "option-9-label",
+            "label": "HEAVY ARTILLERY: BOMBARDS COST: 2 (DEFENSE+SPEED-2",
+            "role": "glyph"
+          },
+          {
+            "bounds": [
+              201,
+              460,
+              801,
+              476
+            ],
+            "id": "option-10",
+            "label": "CLEAN REACTOR: REQUIRES NO SUPPORT COST: 2",
+            "role": "option",
+            "selected": true
+          },
+          {
+            "bounds": [
+              208,
+              462,
+              797,
+              476
+            ],
+            "id": "option-10-label",
+            "label": "CLEAN REACTOR: REQUIRES NO SUPPORT COST: 2",
+            "role": "glyph"
+          },
+          {
+            "bounds": [
+              201,
+              479,
+              801,
+              495
+            ],
+            "id": "option-11",
+            "label": "HYPNOTIC TRANCE: +50% DEFENSE VS. PSI COST: 2 (ATTACK/DEFENSE}",
+            "role": "option",
+            "selected": false
+          },
+          {
+            "bounds": [
+              208,
+              481,
+              797,
+              495
+            ],
+            "id": "option-11-label",
+            "label": "HYPNOTIC TRANCE: +50% DEFENSE VS. PSI COST: 2 (ATTACK/DEFENSE}",
+            "role": "glyph"
+          }
+        ],
+        "source_receipt_sha256": "ba01688b43457c5dc937ca0988fd5fffaad9cbbafade23df6e15c61db10268dc"
+      },
+      {
+        "action_index": 784,
+        "activated_control": "cancel",
+        "actual_frame_sha256": "d6ba517f30e7c0c672e7327214114bd6ff5d92317495c9e7cd48557dde10bee3",
+        "control_crop_rgb_sha256": "f93f34147a70d512ec1ccd6c442066e732c54bde9fb78f23dd40b6834ab56def",
+        "id": "workshop-draft",
+        "input_point": [
+          727,
+          525
+        ],
+        "measured_frame_sha256": "d6ba517f30e7c0c672e7327214114bd6ff5d92317495c9e7cd48557dde10bee3",
+        "paint": [
+          {
+            "bounds": [
+              675,
+              266,
+              780,
+              357
+            ],
+            "id": "ability-1",
+            "label": "Ability 1",
+            "role": "control"
+          },
+          {
+            "bounds": [
+              675,
+              360,
+              780,
+              451
+            ],
+            "id": "ability-2",
+            "label": "Ability 2",
+            "role": "control"
+          },
+          {
+            "bounds": [
+              243,
+              489,
+              348,
+              509
+            ],
+            "id": "apply",
+            "label": "Apply",
+            "role": "control"
+          },
+          {
+            "bounds": [
+              243,
+              360,
+              348,
+              451
+            ],
+            "id": "armor",
+            "label": "Armor",
+            "role": "control"
+          },
+          {
+            "bounds": [
+              675,
+              515,
+              780,
+              535
+            ],
+            "id": "cancel",
+            "label": "Cancel",
+            "role": "control"
+          },
+          {
+            "bounds": [
+              243,
+              172,
+              348,
+              263
+            ],
+            "id": "chassis",
+            "label": "Chassis",
+            "role": "control"
+          },
+          {
+            "bounds": [
+              243,
+              515,
+              348,
+              535
+            ],
+            "id": "done",
+            "label": "Done",
+            "role": "control"
+          },
+          {
+            "bounds": [
+              459,
+              515,
+              564,
+              535
+            ],
+            "id": "obsolete",
+            "label": "Obsolete",
+            "role": "control"
+          },
+          {
+            "bounds": [
+              675,
+              172,
+              780,
+              263
+            ],
+            "id": "reactor",
+            "label": "Reactor",
+            "role": "control"
+          },
+          {
+            "bounds": [
+              351,
+              515,
+              456,
+              535
+            ],
+            "id": "rename",
+            "label": "Rename",
+            "role": "control"
+          },
+          {
+            "bounds": [
+              675,
+              489,
+              780,
+              509
+            ],
+            "id": "retire",
+            "label": "Retire",
+            "role": "control"
+          },
+          {
+            "bounds": [
+              567,
+              515,
+              672,
+              535
+            ],
+            "id": "upgrade",
+            "label": "Upgrade",
+            "role": "control"
+          },
+          {
+            "bounds": [
+              243,
+              266,
+              348,
+              357
+            ],
+            "id": "weapon-slot",
+            "label": "Weapon Slot",
+            "role": "control"
+          }
+        ],
+        "source_receipt_sha256": "7586043f1726eaeb610253a666577f0f4fefcaab1b3519723c029b4d0d7bba26"
+      }
+    ],
+    "terminal_original_world_sha256": "699d3b07d6ec87e4ea7e11ee2b2a145e6f574709e17653f47c902a621f6c8822"
+  },
+  "schema_version": 1,
+  "source_archive_sha256": "c7647587b30771065277ac9de24dca3ad039dca20ff98e3f15ac22a7d858408c",
+  "viewport": [
+    1024,
+    768
+  ]
+}
