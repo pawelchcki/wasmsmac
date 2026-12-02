@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "name": "Original stock Classic opponent opening turns with independent native worlds",
+  "cases": [
+    {
+      "id": "classic-stock-gaian-opponent-opening-my2104",
+      "algorithm": "ui.classic_opponent_opening.v1",
+      "input": {
+        "executable": "terran.exe",
+        "landing_prefix": "classic-gaian-planetfall-first-base-and-tour-close",
+        "viewport": [1024, 768],
+        "opening_movie_disabled": true,
+        "source": "Stock first-year Gaian game with Standard Rules",
+        "ordinary_turn_advances": 3,
+        "save_inputs": 0,
+        "each_turn": ["click measured Turn Complete", "focus Yes, end the turn", "click measured OK"]
+      }
+    }
+  ]
+}

@@ -136,6 +136,7 @@ RECTANGLE_SOURCE_SPACES = {
 TRANCE_ALLOCATION_CONTRACT = 'reference.workshop_t1160_trance_allocation.v1'
 CLASSIC_PAIRED_UI_CONTRACTS = {'ui.classic_music_toggle.v1', 'ui.classic_queue_replace.v1',
                                'ui.classic_laboratory_datalinks.v1', 'ui.classic_research_priorities.v1'}
+CLASSIC_OPPONENT_OPENING_CONTRACT = 'ui.classic_opponent_opening.v1'
 WORKSHOP_SAVE_LOAD_CONTRACTS = {
     TRANCE_ALLOCATION_CONTRACT,
     'reference.workshop_quantum_reactor.v1',
@@ -837,8 +838,16 @@ def locations(directory, kinds=('rectangle',)):
                              'label': label, 'space': space, 'kind': kind,
                              ('bounds' if kind == 'rectangle' else 'point'): value}
                     entry.update(element_metadata(output, path, space))
-                    if contract in CLASSIC_PAIRED_UI_CONTRACTS:
+                    if contract in CLASSIC_PAIRED_UI_CONTRACTS or contract == CLASSIC_OPPONENT_OPENING_CONTRACT:
                         entry.update(classic_paired_ui_metadata(output, reference, path, index))
+                    if contract == CLASSIC_OPPONENT_OPENING_CONTRACT and path[0] == 'original_world_runs':
+                        run_index, checkpoint_index = path[1], path[3]
+                        native_stage = output['original_world_runs'][run_index]['checkpoints'][checkpoint_index]
+                        receipt = reference['independent_capture_receipts'][run_index]
+                        original_checkpoint = native_stage['id']
+                        entry.update(original_run=run_index + 1,
+                                     source_receipt_sha256=receipt['native_world_sha256_by_stage'][original_checkpoint],
+                                     viewport_sha256=receipt['frame_sha256_by_stage'][original_checkpoint])
                     if contract == 'ui.classic_opening_presentation.v1' and 'actions' in output:
                         witness = reference['credits_timing_witnesses'][0]
                         if path[:2] in (('trace', 0), ('actions', 0)):
