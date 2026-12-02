@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "name": "Original armored Sea Former plants and removes sea fungus",
+  "cases": [
+    {
+      "id": "workshop-sea-former-plant-remove-fungus",
+      "algorithm": "ui.workshop_sea_fungus.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "seed": 1,
+          "viewport": [1024, 768],
+          "map": "coastal-31-tile-shelf-40-by-80",
+          "added_starting_technologies": ["DocFlex", "Indust"],
+          "added_starting_energy_bonus": 250
+        },
+        "additional_starting_technology": {"name": "Ecological Engineering", "source_token": "EcoEng", "native_id": 60},
+        "existing_sea_former_archive_sha256": "b24ad37ba87e299cba9815b7ffadc12a57ef4393e183016946dc0ddffb239f9b",
+        "work_site": [21, 67],
+        "existing_home": [19, 67],
+        "prepared_checkpoints": 19,
+        "work_turn_limit": 7
+      }
+    }
+  ]
+}
