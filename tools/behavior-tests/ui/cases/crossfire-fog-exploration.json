@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "name": "Original compact Alien Crossfire Scout exploration, retreat, and fog paint",
+  "cases": [
+    {
+      "id": "crossfire-fog-scout-exploration-800",
+      "algorithm": "ui.crossfire_fog_exploration.v1",
+      "input": {
+        "viewport": [800, 600],
+        "video_mode": 800,
+        "seed": 1,
+        "sample_tiles": [[23, 67], [23, 65], [24, 66], [25, 67], [24, 68], [23, 69]],
+        "steps": [
+          {"id": "initial", "turn": 1, "scout": [19, 67], "fog": false},
+          {"id": "open-off", "key": "ctrl+m", "turn": 1, "scout": [19, 67], "fog": false, "checked": false},
+          {"id": "draft-on", "control": "show-fog", "turn": 1, "scout": [19, 67], "fog": false, "checked": true},
+          {"id": "applied-on", "control": "ok", "turn": 1, "scout": [19, 67], "fog": true},
+          {"id": "first-east", "key": "KP_Right", "turn": 2, "scout": [21, 67], "fog": true},
+          {"id": "second-east", "key": "KP_Right", "turn": 3, "scout": [23, 67], "fog": true},
+          {"id": "first-west", "key": "KP_Left", "turn": 4, "scout": [21, 67], "fog": true},
+          {"id": "returned", "key": "KP_Left", "turn": 5, "scout": [19, 67], "fog": true},
+          {"id": "open-on", "key": "ctrl+m", "turn": 5, "scout": [19, 67], "fog": true, "checked": true},
+          {"id": "draft-off", "control": "show-fog", "turn": 5, "scout": [19, 67], "fog": true, "checked": false},
+          {"id": "restored-off", "control": "ok", "turn": 5, "scout": [19, 67], "fog": false}
+        ]
+      }
+    }
+  ]
+}
