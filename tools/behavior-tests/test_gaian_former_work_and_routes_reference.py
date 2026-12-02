@@ -299,19 +299,21 @@ class OriginalFormerRelatedLocationTests(unittest.TestCase):
                 required.update(('expend', 'quote-ok', 'breakthrough-ok', 'research-ok', 'monument-control'))
             self.assertTrue(required.issubset(checked), (action, required - checked))
 
-    def test_sea_fungus_clicks_link_to_original_controls_in_their_source_frames(self):
-        source = ROOT / 'ui' / 'observations' / 'smacx-gog-2.0-design-workshop-sea-fungus.json'
-        indexed = self.index_archive(source)
-        observation, = read_json(source)['observations']
-        case = observation['id']
-        checked = 0
-        for i, stage in enumerate(observation['output']['trace']):
-            receipt = stage.get('input') or {}
-            if 'click_viewport_point' not in receipt:
-                continue
-            control = receipt['control']
-            element, = [element for element in stage['locations']['elements'] if element['id'] == control]
-            self.assert_indexed_click(indexed, case, f'/observations/0/output/trace/{i}/input/click_viewport_point',
-                                      receipt['click_viewport_point'], control, stage['id'], element['bounds'])
-            checked += 1
-        self.assertGreaterEqual(checked, 4)
+    def test_sea_former_clicks_link_to_original_controls_in_their_source_frames(self):
+        for action in ('sea-fungus', 'sea-floor-raise'):
+            with self.subTest(action=action):
+                source = ROOT / 'ui' / 'observations' / f'smacx-gog-2.0-design-workshop-{action}.json'
+                indexed = self.index_archive(source)
+                observation, = read_json(source)['observations']
+                case = observation['id']
+                checked = 0
+                for i, stage in enumerate(observation['output']['trace']):
+                    receipt = stage.get('input') or {}
+                    if 'click_viewport_point' not in receipt:
+                        continue
+                    control = receipt['control']
+                    element, = [element for element in stage['locations']['elements'] if element['id'] == control]
+                    self.assert_indexed_click(indexed, case, f'/observations/0/output/trace/{i}/input/click_viewport_point',
+                                              receipt['click_viewport_point'], control, stage['id'], element['bounds'])
+                    checked += 1
+                self.assertGreaterEqual(checked, 4)

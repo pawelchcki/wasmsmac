@@ -40,7 +40,7 @@ terrain and technologies. [Original menu and full world fixture](workshop-t950-c
 | Construct Tidal Harness | Original authored Sea Former completion and replacement. [Tidal](../ui/design-workshop-tidal-harness.md) |
 | Plant Sea Fungus | Six-turn order and completion on the sampled Ocean Shelf. [Sea fungus](../ui/design-workshop-sea-fungus.md) |
 | Remove Sea Fungus | The same Sea Former removes the fungus it planted on the same tile in a second six-turn job. [Sea fungus](../ui/design-workshop-sea-fungus.md) |
-| Terraform Up | The original refuses at the sampled Ocean Shelf height. Deep-water eligibility is a separate scope. [Sea height](../ui/design-workshop-sea-floor.md) |
+| Terraform Up | The original refuses at the sampled Ocean Shelf height. A funded deep-water branch pays 128 credits and raises the ocean contour from 36 to 56 over twelve work turns. [Shelf refusal](../ui/design-workshop-sea-floor.md) · [Funded deep Raise](../ui/design-workshop-sea-floor-raise.md) |
 | Terraform Down | Original quote, default Cancel, confirmed debit and completed lowering that changes two observed coastal sites. [Sea height](../ui/design-workshop-sea-floor.md) |
 
 ## Former commands
@@ -59,7 +59,9 @@ terrain and technologies. [Original menu and full world fixture](workshop-t950-c
 | Fully Automate Former | Builds two sampled roads, moves and exits automation through the verified original control. [Original automation](gaian-former-automation-contract.md) |
 
 The original work remaining includes damaged and mixed workers, cross-domain
-queues, shared work and completion across a save/load boundary. The automation
-routes are bounded and leave successful multi-city Automatic Roads and
-Automatic Tubes open. The candidate terrain runner exercises its own 26 terrain
-variants and ten worker commands. [Candidate terrain runner](terraform-actions.md)
+queues, shared work, completion across a save/load boundary, and continuous
+work or movement animation timing. A separate two-city pilot also refuses
+Automatic Roads from the bare midpoint. Successful Automatic Roads and Tubes
+connections across multiple bases remain open. The candidate terrain runner
+exercises its own 26 terrain variants and ten worker commands.
+[Candidate terrain runner](terraform-actions.md)

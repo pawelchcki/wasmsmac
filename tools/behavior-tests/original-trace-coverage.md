@@ -154,6 +154,11 @@ site from Rocky to Rolling at constant elevation. A separate authored Sea
 Former plants and removes sea fungus on the same shelf tile. [Land height and
 leveling](state_trace/land-former-height.md) · [Sea fungus](ui/design-workshop-sea-fungus.md)
 
+The original Sea Former also finishes paid Terraform Up in deep water at
+`[23,67]`. The measured quote is 128 credits. The site holds contour 36
+through the work and reaches contour 56 in MY2113.
+[Funded deep-water Raise](ui/design-workshop-sea-floor-raise.md)
+
 The six original automation routes capture network refusals with one city,
 a completed sensor, movement and cancellation during fungus removal, and
 distinct Home Base and Fully Automate road sequences. [Original Former
