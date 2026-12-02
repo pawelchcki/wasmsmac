@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "name": "Original Colony Pod Build Base at an owned land port",
+  "cases": [
+    {
+      "id": "colony-port-build-sea-domain-refusal",
+      "algorithm": "ui.colony_port_build.v1",
+      "input": {"seed": 1, "placed_design": "authored-armored-sea-colony", "action": "b"}
+    },
+    {
+      "id": "colony-port-build-stock-land-join",
+      "algorithm": "ui.colony_port_build.v1",
+      "input": {"seed": 1, "placed_design": "stock-land-colony", "action": "b"}
+    }
+  ]
+}
