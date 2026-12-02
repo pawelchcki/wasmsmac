@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "name": "Original stock Gaian Formers automation modes on the same early land map",
+  "cases": [
+    {
+      "id": "gaian-former-automatic-roads",
+      "algorithm": "state_trace.gaian_former_automation.v1",
+      "input": {"command": "AUTOMATIC ROADS", "viewport": [1024, 768], "seed": 1, "home": [19, 67], "start": [20, 68], "fungus": [22, 68], "technology": "Magnets", "ordinary_years": 3}
+    },
+    {
+      "id": "gaian-former-automatic-tubes",
+      "algorithm": "state_trace.gaian_former_automation.v1",
+      "input": {"command": "AUTOMATIC TUBES", "viewport": [1024, 768], "seed": 1, "home": [19, 67], "start": [20, 68], "fungus": [22, 68], "technology": "Magnets", "ordinary_years": 3}
+    },
+    {
+      "id": "gaian-former-automatic-sensors",
+      "algorithm": "state_trace.gaian_former_automation.v1",
+      "input": {"command": "AUTOMATIC SENSORS", "viewport": [1024, 768], "seed": 1, "home": [19, 67], "start": [20, 68], "fungus": [22, 68], "technology": "Magnets", "ordinary_years": 3}
+    },
+    {
+      "id": "gaian-former-automatic-fungus-removal",
+      "algorithm": "state_trace.gaian_former_automation.v1",
+      "input": {"command": "AUTOMATIC FUNGUS REMOVAL", "viewport": [1024, 768], "seed": 1, "home": [19, 67], "start": [20, 68], "fungus": [22, 68], "technology": "Magnets", "ordinary_years": 3}
+    },
+    {
+      "id": "gaian-former-autoimprove-home-base",
+      "algorithm": "state_trace.gaian_former_automation.v1",
+      "input": {"command": "AUTOIMPROVE HOME BASE", "viewport": [1024, 768], "seed": 1, "home": [19, 67], "start": [20, 68], "fungus": [22, 68], "technology": "Magnets", "ordinary_years": 3}
+    },
+    {
+      "id": "gaian-former-fully-automate",
+      "algorithm": "state_trace.gaian_former_automation.v1",
+      "input": {"command": "FULLY AUTOMATE FORMER", "viewport": [1024, 768], "seed": 1, "home": [19, 67], "start": [20, 68], "fungus": [22, 68], "technology": "Magnets", "ordinary_years": 3}
+    }
+  ]
+}
