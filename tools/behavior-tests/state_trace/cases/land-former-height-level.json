@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "Original land Former Terraform LEVEL",
+  "cases": [
+    {
+      "id": "land-former-height-level",
+      "algorithm": "state_trace.land_former_height_level.v1",
+      "input": {
+        "fixture": {
+          "seed": 1,
+          "land_contour": 84,
+          "rocky_site": [
+            21,
+            67
+          ],
+          "starting_energy_bonus": 250,
+          "starting_technology": "EnvEcon",
+          "starting_unit": 1
+        },
+        "effect": "level",
+        "menu_label": "TERRAFORM LEVEL",
+        "quote_verb": null
+      }
+    }
+  ]
+}

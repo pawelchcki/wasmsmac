@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "Original land Former Terraform UP",
+  "cases": [
+    {
+      "id": "land-former-height-raise",
+      "algorithm": "state_trace.land_former_height_raise.v1",
+      "input": {
+        "fixture": {
+          "seed": 1,
+          "land_contour": 84,
+          "rocky_site": [
+            21,
+            67
+          ],
+          "starting_energy_bonus": 250,
+          "starting_technology": "EnvEcon",
+          "starting_unit": 1
+        },
+        "effect": "raise",
+        "menu_label": "TERRAFORM UP",
+        "quote_verb": "RAISE"
+      }
+    }
+  ]
+}
