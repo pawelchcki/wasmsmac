@@ -1109,6 +1109,28 @@ def campaign_geometry(elements, path, checkpoint, viewport, metadata, kinds):
             if elements.get('view') in ('faction-dominance-chart', 'faction-dominance-graph', 'faction-who-is-who'):
                 if 'native_faction_slot' in (reported := at_path(elements, field[:2])):
                     entry['observed_faction_slot'] = reported['native_faction_slot']
+        if isinstance(elements, dict) and elements.get('view') in ('classic-gaian-base-operations', 'base-operations-city-control'):
+            if kind == 'point' and field[-2:] in (('native_city', 'tile_xy'), ('focused_native_city', 'tile_xy')):
+                city = at_path(elements, field[:-1])
+                entry['actor'] = {'kind': 'base', 'owner_slot': city['native_owner_slot'], 'native_slot': city['native_base_slot']}
+                entry['label'] = city['name']
+            elif kind == 'rectangle':
+                if field[0] == 'row':
+                    city_path = ('row', 'native_city')
+                elif field[:2] == ('lower_panel', 'best_bases'):
+                    city_path = (*field[:3], 'native_city')
+                elif field == ('base_locator', 'selection_outline'):
+                    city_path = ('base_locator', 'focused_native_city')
+                elif field[0] in ('capital', 'project') and 'native_city' in elements:
+                    city_path = ('native_city',)
+                else:
+                    city_path = None
+                if city_path:
+                    city = at_path(elements, city_path)
+                    entry['related_native_city'] = {
+                        'source': entry['source'], 'pointer': json_pointer((*path, *city_path, 'tile_xy')),
+                        'owner_slot': city['native_owner_slot'], 'native_slot': city['native_base_slot'],
+                    }
         if kind == 'rectangle' and field[:1] == ('visible_contacts',):
             contact = at_path(elements, field[:2])
             if 'native_faction_slot' in contact:
@@ -1544,6 +1566,8 @@ def classic_colony_campaign_pointers(document, metadata, viewport, kinds=('point
             elif (hit := elements.get('capital_hit')) and (hit['point'], hit['camera_linked_bounds']) == (point, action['bounds']):
                 entry['target_tile_pointer'] = json_pointer((*path, 'capital_hit', 'native_tile'))
                 entry['target_canvas_pointer'] = json_pointer((*path, 'capital_hit', 'point'))
+            elif elements.get('view') == 'classic-gaian-base-operations' and control == json_pointer((*path, 'row', 'bounds')):
+                entry['target_tile_pointer'] = json_pointer((*path, 'row', 'native_city', 'tile_xy'))
             if 'input_kind' in action:
                 entry['input_kind'] = action['input_kind']
             if 'mouse_button' in action:
@@ -1574,6 +1598,21 @@ def classic_city_readback_native_locations(document, frames, metadata):
                     viewport_sha256=frames[checkpoint]['frame_sha256'], source_receipt_sha256=receipt,
                     native_design_id=unit['prototype'], home_base_id=unit['home'], order_code=unit['order'],
                     actor={'kind': 'unit', 'owner_slot': unit['owner'], 'native_slot': unit['runtime_id']})
+
+    if report := document.get('base_operations_report_scope'):
+        checkpoint = 'baseops-garrison'
+        frame = frames[checkpoint]
+        if report['native_world_sha256'] != frame['native_world_sha256']:
+            raise ValueError('Original Base Operations census differs from the report frame')
+        for field, role in (('native_same_owner_actors_stationed_on_reported_city_tile', 'stationed'),
+                            ('native_home_slot_units_outside_city_tile', 'home-away')):
+            for i, unit in enumerate(report[field]):
+                yield dict(metadata, checkpoint=checkpoint, kind='point', space=MAP_TILE,
+                           pointer=json_pointer(('base_operations_report_scope', field, i, 'tile_xy')),
+                           label=unit['name'], point=unit['tile_xy'], viewport_sha256=frame['frame_sha256'],
+                           source_receipt_sha256=report['native_world_sha256'], role=role,
+                           native_design_id=unit['design'], native_order=unit['native_order'], home_base_id=unit['home_slot'],
+                           actor={'kind': 'unit', 'owner_slot': unit['native_owner_slot'], 'native_slot': unit['slot']})
 
     if survey := document.get('pre_advance_city_readback'):
         checkpoint = survey['observer_handoff']['to']
@@ -1906,6 +1945,10 @@ def campaign_locations(directory, kinds=('rectangle',)):
             elif classic_colony:
                 frame['viewport_sha256'] = measured['frame_sha256']
             for entry in campaign_geometry(elements, path, checkpoint, viewport, frame, kinds):
+                if link := entry.get('related_native_city'):
+                    link['source_receipt_sha256'] = measured['native_world_sha256']
+                elif entry.get('actor', {}).get('kind') == 'base':
+                    entry.setdefault('source_receipt_sha256', measured.get('native_world_sha256'))
                 if (faction := entry.get('observed_faction_slot')) is not None:
                     settled, = data['settled_turns']
                     receipt = settled['provenance']['native_world_sha256']

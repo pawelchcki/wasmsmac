@@ -122,3 +122,26 @@ class ClassicRivalColonyBaseOperationsTests(unittest.TestCase):
                               ('city-readback', [530, 514, 768, 534]), ('city-ok-return', [947, 664, 1016, 703])]:
             self.assertTrue(any(row['space'] == VIEWPORT_SPACE and row['checkpoint'] == f'baseops-{stage}' and
                                 row['bounds'] == bounds for row in points), (stage, bounds))
+
+    def test_original_actions_and_reported_city_sites_resolve(self):
+        rows = [r for r in campaign_locations(ROOT, ('point', 'rectangle')) if r['case'] == self.case]
+        locations = {(r['checkpoint'], r['pointer']): r for r in rows}
+        clicks = [r for r in rows if 'control_pointer' in r]
+        self.assertEqual(len(clicks), 16)
+        for click in clicks:
+            left, top, right, bottom = locations[click['checkpoint'], click['control_pointer']]['bounds']
+            x, y = click['point']
+            self.assertTrue(left <= x < right and top <= y < bottom)
+        activation, = [r for r in clicks if r.get('input_kind') == 'double_click']
+        city = locations[activation['checkpoint'], activation['target_tile_pointer']]
+        self.assertEqual((activation['point'], city['point']), ([298, 70], [67, 57]))
+        best_bases = [r for r in rows if r['checkpoint'] == 'baseops-best-bases' and '/best_bases/' in
+                      r.get('related_native_city', {}).get('pointer', '')]
+        self.assertEqual(len({r['related_native_city']['pointer'] for r in best_bases}), 8)
+        for row in best_bases:
+            linked = locations[row['checkpoint'], row['related_native_city']['pointer']]
+            self.assertEqual(linked['point'], [67, 57])
+            self.assertEqual(linked['actor'], {'kind': 'base', 'owner_slot': 1, 'native_slot': 0})
+        garrison = [r for r in rows if r.get('role') in ('stationed', 'home-away')]
+        self.assertEqual([r['point'] for r in garrison if r['role'] == 'stationed'], [[67, 57]] * 7)
+        self.assertEqual([r['point'] for r in garrison if r['role'] == 'home-away'], [[67, 59], [68, 58]])
