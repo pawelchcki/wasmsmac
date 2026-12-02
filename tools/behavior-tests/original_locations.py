@@ -1074,6 +1074,48 @@ def rover_campaign_locations(document, metadata, viewport, kinds):
                               'prototype_name': unit['prototype_name']})
 
 
+def rover_cold_load_locations(document, metadata, viewport):
+    geometry = {row['checkpoint']: (i, row) for i, row in enumerate(document['human_measured_geometry'])}
+    oak_name = document['settled_turns'][0]['oak']['name']
+    oak_tiles = {}
+    for i, sample in enumerate(document['cold_samples']):
+        checkpoint = sample['stage']
+        _, frame = geometry[checkpoint]
+        entry = dict(metadata, checkpoint=checkpoint, viewport_sha256=frame['viewport_frame_sha256'],
+                     source_receipt_sha256=sample['original_receipt_sha256'], kind='point', space=MAP_TILE)
+        oak = sample['oak']
+        oak_tiles[checkpoint] = json_pointer(('cold_samples', i, 'oak', 'tile_xy'))
+        yield dict(entry, pointer=oak_tiles[checkpoint], label=oak_name, point=oak['tile_xy'],
+                   production_project=oak['project'], production_minerals=oak['minerals'],
+                   actor={'kind': 'base', 'owner_slot': oak['owner_slot'], 'native_slot': oak['native_slot']})
+        for j, unit in enumerate(sample['actor']):
+            yield dict(entry, pointer=json_pointer(('cold_samples', i, 'actor', j)),
+                       label=unit['prototype_name'], point=[unit['x'], unit['y']], fields=['x', 'y'],
+                       home_base_id=unit['home_base_id'],
+                       actor={'kind': 'unit', 'owner_slot': unit['owner'], 'native_slot': unit['runtime_id'],
+                              'prototype_name': unit['prototype_name']})
+
+    actions = document['actual_inputs']
+    confirmations = (('save_confirmation', 'save-typed'), ('load_confirmation', 'cold-load-selected'),
+                     ('summary_confirmation', 'cold-load-summary'))
+    clicks = [((key,), checkpoint, 'ok', actions[key]) for key, checkpoint in confirmations]
+    clicks.extend((('readback', i), row['stage'], row['element'], row)
+                  for i, row in enumerate(actions['readback']) if 'point' in row)
+    for path, checkpoint, element_id, action in clicks:
+        i, frame = geometry[checkpoint]
+        entry = dict(metadata, checkpoint=checkpoint, viewport_sha256=frame['viewport_frame_sha256'],
+                     viewport_size=viewport, kind='point', space=VIEWPORT_SPACE,
+                     pointer=json_pointer(('actual_inputs', *path, 'point')), point=action['point'])
+        if element_id == 'oak-map-anchor':
+            entry.update(label=oak_name, target_tile_pointer=oak_tiles[checkpoint])
+        else:
+            j, element = next((j, element) for j, element in enumerate(frame['observed_elements'])
+                              if element['id'] == element_id)
+            entry.update(label=element['label'],
+                         control_pointer=json_pointer(('human_measured_geometry', i, 'observed_elements', j, 'bounds')))
+        yield entry
+
+
 def campaign_locations(directory, kinds=('rectangle',)):
     """List locations from recorded single campaigns with their own provenance."""
     state_trace = directory / 'state_trace'
@@ -1151,6 +1193,8 @@ def campaign_locations(directory, kinds=('rectangle',)):
         if 'point' in kinds:
             yield from oak_campaign_event_locations(data, metadata)
         yield from rover_campaign_locations(data, metadata, viewport, kinds)
+        if 'point' in kinds and 'previous_late_rename_observation_sha256' in manifest:
+            yield from rover_cold_load_locations(data, metadata, viewport)
     if 'rectangle' in kinds:
         reload_directory = directory / 'state_trace' / 'original-campaign-reload-observations'
         for source in sorted(reload_directory.glob('*.json')):
