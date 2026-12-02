@@ -25,6 +25,7 @@ RECOVERED_CAMPAIGN_SOURCE = Path('state_trace/recovered-campaign-observations/ci
 RECOVERED_CAMPAIGN_GEOMETRY = RECOVERED_CAMPAIGN_SOURCE.with_name('citizen-gaian-my3311-geometry.json')
 RECOVERED_SAVE_SOURCE = RECOVERED_CAMPAIGN_SOURCE.with_name('citizen-gaian-my3321.json')
 RECOVERED_SAVE_GEOMETRY = RECOVERED_SAVE_SOURCE.with_name('citizen-gaian-my3321-geometry.json')
+RECOVERED_RESERVE_SOURCE = RECOVERED_SAVE_SOURCE.with_name('citizen-gaian-my3331.json')
 SOLAR_FLARE_SOURCE = Path('state_trace/solar-flare-campaign-observations/citizen-gaian-my2666.json')
 ASTEROID_SOURCE = Path('state_trace/asteroid-campaign-observations/citizen-gaian-my2682.json')
 COMMAND_NEXUS_SOURCE = Path('state_trace/command-nexus-campaign-observations/citizen-gaian-command-nexus.json')
@@ -1926,8 +1927,8 @@ def recovered_campaign_locations(directory, kinds=('rectangle',)):
 
 
 
-def recovered_save_campaign_locations(directory, kinds=('rectangle',)):
-    source = RECOVERED_SAVE_SOURCE
+def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source=RECOVERED_SAVE_SOURCE):
+    geometry_source = source.with_name(f'{source.stem}-geometry.json')
     path = directory / source
     if not path.is_file():
         return
@@ -1937,7 +1938,7 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',)):
     if (document['version'], document['mode'], document['provenance']['executable_sha256'], viewport) != (
             1, 'original campaign with authenticated restart', EXECUTABLE, [1024, 768]):
         raise ValueError(f'Unsupported original campaign location schema at {source.name}')
-    geometry = json.loads((directory / RECOVERED_SAVE_GEOMETRY).read_bytes())
+    geometry = json.loads((directory / geometry_source).read_bytes())
     if (geometry['version'], geometry['case'], geometry['campaign_sha256']) != (1, source.stem, sha256(raw).hexdigest()):
         raise ValueError('Measured original Civil Disorder geometry belongs to a different campaign')
     common = dict(source=source.as_posix(), edition='alien-crossfire', executable_sha256=EXECUTABLE,
@@ -1949,7 +1950,7 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',)):
                        source_receipt_sha256=stage['source']['checkpoint_sha256'])
     controls = {}
     for i, measurement in enumerate(audit['ui_measurements']):
-        if measurement['kind'] != 'market':
+        if 'phases' in measurement:
             continue
         actual = measurement['input']
         meta = dict(common, checkpoint=measurement['id'], original_action_index=actual['index'],
@@ -1966,7 +1967,7 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',)):
         native = measurement['phases'][phase['phase_index']]['input']
         if (native['index'], native['before_frame']['sha256']) != (phase['actual_input_index'], phase['actual_frame_sha256']):
             raise ValueError('Measured original Civil Disorder pre-click frame differs')
-        meta = dict(common, source=RECOVERED_SAVE_GEOMETRY.as_posix(), viewport_sha256=phase['actual_frame_sha256'],
+        meta = dict(common, source=geometry_source.as_posix(), viewport_sha256=phase['actual_frame_sha256'],
                     checkpoint=f"{phase['stage']}:{phase['phase']}", original_action_index=native['index'],
                     source_receipt_sha256=measurement['source']['sha256'])
         for j, element in enumerate(phase['paint']):
@@ -1978,22 +1979,45 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',)):
                 controls[native['index']] = record
             if 'rectangle' in kinds:
                 yield record
-    saves = {}
-    save_transports = audit['save_game']['transport_receipts_at_save_dialog'][-2:]
-    save_phases = (('qualified_path_probe', 'cancel', 'source', 'qualified-path-probe'),
-                   ('save_game', 'confirmation', 'receipt', 'save-name-verified'))
-    for (name, action, receipt, checkpoint), transport in zip(save_phases, save_transports, strict=True):
-        reading = audit[name]
-        click = reading[action]
+    matched_controls = {}
+    save = audit['save_game']
+    if 'confirmation' in save:
+        cancel = audit['qualified_path_probe']
+        phases = [('qualified-path-probe', ('audit', 'qualified_path_probe', 'paint'), cancel['paint'],
+                   cancel['source']['sha256'], cancel['cancel']),
+                  ('save-name-verified', ('audit', 'save_game', 'paint'), save['paint'],
+                   save['receipt']['sha256'], save['confirmation'])]
+        transports = save['transport_receipts_at_save_dialog'][-2:]
+    else:
+        click = {'index': save['actual_original_confirm_action_index'], 'point': save['original_actual_point'],
+                 'reference_frame': save['observed_named_frame'], 'actual_frame': save['actual_before_frame'],
+                 'element': 'ok', 'matched_rgb_regions': save['region_rgb_sha256']}
+        phases = [('save-name-verified', ('audit', 'save_game', 'paint'), save['paint'], save['receipt']['sha256'], click)]
+        transports = [{'point': click['point'], 'source': save['original_transport']}]
+    for (checkpoint, path, paint, receipt, click), transport in zip(phases, transports, strict=True):
         if transport['point'] != click['point']:
             raise ValueError('Measured original Save transport differs')
         meta = dict(common, checkpoint=checkpoint, original_action_index=click['index'],
-                    viewport_sha256=click['reference_frame']['sha256'], source_receipt_sha256=reading[receipt]['sha256'])
-        for j, element in enumerate(reading['paint']):
-            record = rectangle(meta, ('audit', name, 'paint', j, 'bounds'), element['label'], element['bounds'],
-                               viewport_size=viewport)
+                    viewport_sha256=click['reference_frame']['sha256'], source_receipt_sha256=receipt)
+        for j, element in enumerate(paint):
+            record = rectangle(meta, (*path, j, 'bounds'), element['label'], element['bounds'], viewport_size=viewport)
             if element['id'] == click['element']:
-                saves[click['index']] = (record, click, transport['source']['sha256'])
+                matched_controls[click['index']] = (record, click, transport['source']['sha256'])
+            if 'rectangle' in kinds:
+                yield record
+    if proof := geometry.get('hercules_receded'):
+        current = audit['hercules']['current']
+        if proof['named_frame_sha256'] != current['measurement']['current_frame_sha256']:
+            raise ValueError('Measured original Hercules notice differs')
+        click = {'index': proof['actual_input_index'], 'actual_frame': {'sha256': proof['actual_frame_sha256']},
+                 'element': proof['activated_control'], 'matched_rgb_regions': proof['matched_rgb_regions']}
+        meta = dict(common, checkpoint='hercules-receded', original_action_index=click['index'],
+                    viewport_sha256=proof['named_frame_sha256'], source_receipt_sha256=current['source']['sha256'])
+        for j, element in enumerate(current['paint']):
+            record = rectangle(meta, ('audit', 'hercules', 'current', 'paint', j, 'bounds'),
+                               element['label'], element['bounds'], viewport_size=viewport)
+            if element['id'] == click['element']:
+                matched_controls[click['index']] = (record, click, None)
             if 'rectangle' in kinds:
                 yield record
     if 'point' in kinds:
@@ -2012,17 +2036,26 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',)):
                     raise ValueError('Measured original notice pointer frame differs')
                 label = control['label']
                 meta['related_control'] = {field: control[field] for field in ('source', 'pointer', 'viewport_sha256')}
-            if index in saves:
-                control, click, transport = saves[index]
+            if index in matched_controls:
+                control, click, transport = matched_controls[index]
                 if click['actual_frame']['sha256'] != meta['viewport_sha256']:
                     raise ValueError('Measured original Save pointer frame differs')
                 label = control['label']
                 meta.update(control_pointer=control['pointer'], control_viewport_sha256=control['viewport_sha256'],
                             control_measurement_frame_sha256=meta['viewport_sha256'],
-                            control_region_rgb_sha256=click['matched_rgb_regions'][click['element']],
-                            transport_receipt_sha256=transport)
+                            control_region_rgb_sha256=click['matched_rgb_regions'][click['element']])
+                if transport:
+                    meta['transport_receipt_sha256'] = transport
             yield dict(meta, pointer=pointer(('original_inputs', i, 'point')), kind='point',
                        space=VIEWPORT_SPACE, label=label, point=action['point'], viewport_size=viewport)
+        for i, settlement in enumerate(audit.get('settled_market', ())):
+            reading = settlement['measurement']
+            for j, city in enumerate(reading['original_installed_headquarters']):
+                yield dict(common, checkpoint=settlement['stage'], viewport_sha256=reading['frame_sha256'],
+                           pointer=pointer(('audit', 'settled_market', i, 'measurement', 'original_installed_headquarters', j, 'tile')),
+                           kind='point', space=MAP_TILE, label=f"{city['name']} Headquarters", point=city['tile'],
+                           source_receipt_sha256=settlement['source']['sha256'],
+                           actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['native_base']['runtime_id']})
 
 
 def solar_flare_campaign_locations(directory, kinds=('rectangle',)):
