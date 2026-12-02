@@ -60,9 +60,10 @@ RECOVERED_STASIS_GARRISON_SOURCE = RECOVERED_XENOEMPATHY_SOURCE.with_name('citiz
 RECOVERED_LATE_MARKET_SOURCE = RECOVERED_STASIS_GARRISON_SOURCE.with_name('citizen-gaian-my3641.json')
 RECOVERED_EPIDEMIC_SOURCE = RECOVERED_LATE_MARKET_SOURCE.with_name('citizen-gaian-my3651.json')
 RECOVERED_GAIAN_GROWTH_SOURCES = tuple(RECOVERED_EPIDEMIC_SOURCE.with_name(f'citizen-gaian-my{year}.json')
-                                      for year in (3661, 3671, 3681, 3691, 3701))
-RECOVERED_PHOLUS_SOURCE = RECOVERED_GAIAN_GROWTH_SOURCES[2]
-RECOVERED_FOURTH_OAK_RESET_SOURCE = RECOVERED_GAIAN_GROWTH_SOURCES[-1]
+                                      for year in (3661, 3671, 3681, 3691, 3701, 3711))
+RECOVERED_PHOLUS_SOURCE = RECOVERED_EPIDEMIC_SOURCE.with_name('citizen-gaian-my3681.json')
+RECOVERED_FOURTH_OAK_RESET_SOURCE = RECOVERED_EPIDEMIC_SOURCE.with_name('citizen-gaian-my3701.json')
+RECOVERED_SOLAR_STORM_SOURCE = RECOVERED_EPIDEMIC_SOURCE.with_name('citizen-gaian-my3711.json')
 SOLAR_FLARE_SOURCE = Path('state_trace/solar-flare-campaign-observations/citizen-gaian-my2666.json')
 ASTEROID_SOURCE = Path('state_trace/asteroid-campaign-observations/citizen-gaian-my2682.json')
 COMMAND_NEXUS_SOURCE = Path('state_trace/command-nexus-campaign-observations/citizen-gaian-command-nexus.json')
@@ -2549,6 +2550,25 @@ def gaian_growth_locations(document, metadata):
                        actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['runtime_id']})
 
 
+def solar_storm_project_readback_locations(audit, geometry, metadata):
+    proof = geometry['original_satellite_project_readbacks']
+    event = next(e for e in audit['episodes'] if e['source']['sha256'] == proof['report_receipt_sha256'])
+    readbacks = event['measurement']['verified_project_slot_same_in_report_and_after']
+    for i, (sample, expected) in enumerate(zip(proof['samples'], readbacks, strict=True)):
+        m = sample['measurement']
+        city, = m['project_city_queues']
+        if sample['native_readback_sha256'] != expected['sha256'] or city['base_slot'] != m['project_location_slot']:
+            raise ValueError('Original storm report project reading differs from its referenced native site')
+        path = ('original_satellite_project_readbacks', 'samples', i, 'measurement', 'project_city_queues', 0, 'tile')
+        yield dict(metadata, checkpoint=sample['checkpoint'], kind='point', space=MAP_TILE,
+                   label=m['native_name'], point=city['tile'], native_turn=m['native_turn'],
+                   viewport_sha256=m['frame_sha256'], source_receipt_sha256=sample['native_readback_sha256'],
+                   native_world_sha256=m['checkpoint_sha256'], pointer=pointer(path), project=m['project_id'],
+                   project_location_slot=m['project_location_slot'], production_project=city['project'],
+                   production_minerals=city['minerals'],
+                   actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['base_slot']})
+
+
 def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source=RECOVERED_SAVE_SOURCE):
     geometry_source = source.with_name(f'{source.stem}-geometry.json')
     path = directory / source
@@ -2596,6 +2616,8 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
         if source == RECOVERED_FOURTH_OAK_RESET_SOURCE:
             yield from oak_stock_reset_locations(audit, common, 'fourth')
             yield from oak_pending_actor_locations(audit, geometry, dict(common, source=geometry_source.as_posix()))
+        if source == RECOVERED_SOLAR_STORM_SOURCE:
+            yield from solar_storm_project_readback_locations(audit, geometry, dict(common, source=geometry_source.as_posix()))
     if source == RECOVERED_OAK_GRAVSHIP_SOURCE:
         provenance = dict(common, source=geometry_source.as_posix(), case=f'{source.stem}-oak-gravship')
         yield from oak_gravship_locations(document, geometry['same_year_oak_gravship'],
@@ -2708,6 +2730,7 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
                 controls[native['index']] = record
             if 'rectangle' in kinds:
                 yield record
+    expanded_solar_storm_paint = {phase['actual_input_index'] for phase in geometry.get('original_episode_phases', ())}
     if episodes := audit.get('episodes'):
         actions = {action['index']: action for action in document['original_inputs']}
         settled_stages = {stage['id']: stage for stage in document['route']}
@@ -2818,7 +2841,8 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
                 selectable = element_id in ('ok', 'ok-control') or (element_id.startswith('card-') and element_id[5:].isdecimal())
                 if selectable and x0 <= point[0] < x1 and y0 <= point[1] < y1:
                     controls[info['index']] = record
-                if 'rectangle' in kinds:
+                if 'rectangle' in kinds and not (source == RECOVERED_SOLAR_STORM_SOURCE
+                                                  and info['index'] in expanded_solar_storm_paint):
                     yield record
             if 'point' in kinds:
                 measured = episode['measurement']
@@ -2848,6 +2872,30 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
                                point=queue['tile'], source_receipt_sha256=receipt,
                                production_project=queue['project'], production_minerals=queue['minerals'],
                                actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
+    if forecast := geometry.get('original_hercules_forecast'):
+        index = forecast['original_action_index']
+        actual = next(action for action in document['original_inputs'] if action['index'] == index)
+        frame = forecast['actual_frame_sha256']
+        if (actual['native_year'], actual['actual_frame']['sha256']) != (forecast['native_year'], frame):
+            raise ValueError('Measured Hercules forecast differs from its original journal input')
+        meta = dict(common, source=geometry_source.as_posix(), viewport_sha256=frame,
+                    checkpoint=forecast['stage'], original_action_index=index, native_turn=forecast['pending_native_turn'],
+                    source_receipt_sha256=forecast['source_receipt_sha256'],
+                    native_world_sha256=forecast['source_native_world_sha256'],
+                    measurement_reference_viewport_sha256=forecast['observed_frame_sha256'])
+        for j, element in enumerate(forecast['paint']):
+            ident = element['id']
+            record = rectangle(meta, ('original_hercules_forecast', 'paint', j, 'bounds'),
+                               element['label'], element['bounds'], viewport_size=viewport, role=element['role'],
+                               matched_region_rgb_sha256=forecast['matching_regions_rgb_sha256'][ident])
+            if ident == 'ok':
+                x, y = actual['point']
+                left, top, right, bottom = element['bounds']
+                if not (left <= x < right and top <= y < bottom):
+                    raise ValueError('Hercules forecast original input falls outside the measured control')
+                controls[index] = record
+            if 'rectangle' in kinds:
+                yield record
     if phases := geometry.get('original_episode_phases'):
         actions = {action['index']: action for action in document['original_inputs']}
         measured_by_action = {stage['actual_input_index']: stage for stage in phases}
@@ -2876,6 +2924,8 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
                                    measured.get('original_frame_sha256')}
                 if isinstance(original_frame := measured.get('original_frame'), dict):
                     matching_frames.add(original_frame['sha256'])
+                if isinstance(source_frame := measured.get('source_frame'), dict):
+                    matching_frames.add(source_frame['sha256'])
                 for key in ('sources', 'source_frames', 'original_sources', 'original_samples'):
                     matching_frames.update(row['sha256'] for row in measured.get(key, ())
                                            if row.get('name', '').endswith('.png'))
