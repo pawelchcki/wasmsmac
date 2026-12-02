@@ -1490,6 +1490,20 @@ def campaign_locations(directory, kinds=('rectangle',)):
                 native = dict(metadata, source_receipt_sha256=receipt, viewport_sha256=frames[checkpoint])
                 path = ('same_year_interlude_native', 'observed_worlds', receipt)
                 yield from campaign_native_locations(world, path, checkpoint, native)
+        if 'point' in kinds and classic_colony and (workshop := data.get('milestone_workshop')):
+            frames = {row['checkpoint']: row for row in data['human_measured_geometry']}
+            project_sites = [(checkpoint, ('pending_site_samples', checkpoint, i), city)
+                             for checkpoint, cities in data['pending_site_samples'].items() for i, city in enumerate(cities)]
+            project_sites.extend((checkpoint, ('milestone_workshop', field), workshop[field])
+                                 for field, checkpoint in (('gaia_before', 'my2261-workshop-map'),
+                                                           ('gaia_after', 'my2261-workshop-map-queued')))
+            for checkpoint, path, city in project_sites:
+                observed = frames[checkpoint]
+                yield dict(metadata, checkpoint=checkpoint, pointer=json_pointer((*path, 'tile')),
+                           kind='point', space=MAP_TILE, label=city['name'], point=city['tile'],
+                           viewport_sha256=observed['frame_sha256'], source_receipt_sha256=observed['native_world_sha256'],
+                           production_project=city['project'], production_minerals=city['minerals'],
+                           actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['runtime_id']})
         if classic_colony and (worlds := data.get('workshop_world_states')):
             if 'rectangle' in kinds:
                 for i, load in enumerate(data['load_checkpoints']):

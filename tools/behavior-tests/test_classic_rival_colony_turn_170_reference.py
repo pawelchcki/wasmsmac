@@ -1,6 +1,8 @@
 """Verify original Classic project race, same-process authoring, and cadence saves."""
 
 from pathlib import Path
+from shutil import copyfile
+from tempfile import TemporaryDirectory
 import unittest
 
 from compare import read_json
@@ -212,3 +214,25 @@ class ClassicRivalColonyTurn170Tests(unittest.TestCase):
         self.assertEqual(first['native_world_sha256'], second['native_world_sha256'])
         self.assertEqual(self.actions[opening]['bounds'],[183,436,838,456])
         self.assertEqual(self.actions[no_focused]['bounds'],[183,488,838,508])
+
+    def test_scoped_live_original_locations_include_workshop_and_pending_rival_cities(self):
+        relative = RECORDS.relative_to(ROOT) / f'{CASE}.json'
+        with TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            destination = root / relative
+            destination.parent.mkdir(parents=True)
+            copyfile(ROOT / relative, destination)
+            indexed = list(campaign_locations(root, ('point', 'rectangle')))
+        native = [r for r in indexed if r['space'] == MAP_TILE]
+        regions = {r['pointer']: r for r in indexed if r['kind'] == 'rectangle'}
+        clicks = [r for r in indexed if r['pointer'].startswith('/actual_inputs/')]
+        self.assertEqual((len(native), len(regions), len(clicks)), (2287, 1745, 88))
+        for click in clicks:
+            target = regions[click['control_pointer']]
+            self.assertEqual(target['viewport_sha256'], click['viewport_sha256'])
+            self.assertTrue(contains(target['bounds'], click['point']))
+        pending = [r for r in native if r['pointer'].startswith('/pending_site_samples/')]
+        self.assertEqual(len(pending), 16)
+        gaia = [r for r in native if r['pointer'].startswith('/milestone_workshop/')]
+        self.assertEqual([(r['point'], r['production_project']) for r in gaia], [([67, 57], -38), ([67, 57], 68)])
+        self.assertNotEqual(gaia[0]['source_receipt_sha256'], gaia[1]['source_receipt_sha256'])
