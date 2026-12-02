@@ -1,8 +1,11 @@
 """Check real original Rover mineral rollover, census and cadence saves."""
 
+from collections import Counter
+from pathlib import Path
 import unittest
 
 from original_locations import VIEWPORT_SPACE, element_metadata, trace_input_clicks, walk_geometry
+from state_trace.original_route_locations import MAP_TILE, workshop_role_progress_locations
 from test_workshop_t1180_quantum_draft_cancel_reference import SIZE, SOURCE, bundle, elements
 
 
@@ -85,3 +88,18 @@ class WorkshopT1180RoleProgressTests(unittest.TestCase):
         for _, path, _, _, space, _ in [*clicks, *walk_geometry(self.output, ('rectangle', 'point'))]:
             if space == VIEWPORT_SPACE:
                 self.assertEqual(element_metadata(self.output, path, space)['viewport_size'], SIZE, path)
+
+    def test_paired_native_locations_cover_every_settled_original_roster(self):
+        rows = list(workshop_role_progress_locations(Path(__file__).parent, ('point',)))
+        self.assertEqual(len(rows), 21 * (2048 + 37 + 1600))
+        for turn, expected in self.turns.items():
+            cohort = [r for r in rows if r['native_turn'] == turn]
+            counts = Counter(r.get('actor', {}).get('kind', 'tile') for r in cohort)
+            self.assertEqual(counts, {'unit': 2048, 'base': 37, 'tile': 1600})
+            self.assertEqual({r['space'] for r in cohort}, {MAP_TILE})
+            self.assertEqual(len({(r['source'], r['pointer']) for r in cohort}), len(cohort))
+            self.assertTrue(all('paired_original_source_receipt_sha256' in r for r in cohort))
+            oak, = (r for r in cohort if r.get('actor') == {'kind': 'base', 'owner_slot': 1, 'native_slot': 36})
+            self.assertEqual((oak['point'], oak['production_project'], oak['production_minerals']),
+                             ([4, 38], 74, expected['oak']['minerals']))
+            self.assertFalse(any(r.get('native_design_id') == 74 and r['actor']['owner_slot'] == 1 for r in cohort))

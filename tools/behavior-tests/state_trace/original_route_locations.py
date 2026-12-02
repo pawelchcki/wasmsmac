@@ -3238,6 +3238,55 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
 
 
 
+def workshop_role_progress_locations(directory, kinds=('rectangle',)):
+    if 'point' not in kinds:
+        return
+    observation = Path('state_trace/observations/smacx-gog-2.0-workshop-t1180-role-progress.json')
+    source = observation.with_name(f'{observation.stem}-native-locations.json')
+    path = directory / source
+    if not path.is_file():
+        return
+    project = json.loads(path.read_bytes())
+    raw = (directory / observation).read_bytes()
+    archive = json.loads(raw)
+    if (project['version'], project['case'], project['original_archive_sha256'], project['source_save_sha256']) != (
+            1, 'workshop-t1180-role-progress', sha256(raw).hexdigest(), archive['reference']['source_save_sha256']):
+        raise ValueError('Native Workshop locations differ from their exact original replay')
+    settlers = archive['observations'][0]['output']['settled']
+    meta = dict(source=source.as_posix(), case=project['case'], edition='alien-crossfire', executable_sha256=EXECUTABLE,
+                observation_mode='two fresh original Workshop replays', kind='point', space=MAP_TILE)
+    for i, (stage, original) in enumerate(zip(project['settlements'], settlers, strict=True)):
+        if ((stage['checkpoint'], stage['native_turn'], stage['native_world_sha256']) != (
+                original['id'], original['native_turn'], original['native_world_sha256'])
+                or {f"player:{owner['owner']}": owner['unit_count'] for owner in stage['owners']} != original['faction_vehicle_counts']):
+            raise ValueError('Native Workshop locations differ from their original settled census')
+        actual, repeated = stage['actual_native_source_sha256']
+        frame, repeated_frame = stage['actual_frame_sha256']
+        checkpoint = dict(meta, checkpoint=stage['checkpoint'], native_turn=stage['native_turn'],
+                          source_receipt_sha256=actual, paired_original_source_receipt_sha256=repeated,
+                          viewport_sha256=frame, paired_original_viewport_sha256=repeated_frame)
+        for group, kind, schema in (('units', 'unit', 'unit_columns'), ('cities', 'base', 'city_columns'),
+                                    ('tiles', 'tile', 'tile_columns')):
+            columns = project[schema]
+            for j, values in enumerate(stage[group]):
+                row = dict(zip(columns, values, strict=True))
+                location = [row['x'], row['y']]
+                entry = dict(checkpoint, point=location, pointer=pointer(('settlements', i, group, j)), fields=['x', 'y'])
+                if kind == 'unit':
+                    entry.update(label=project['prototype_names'][str(row['prototype_id'])], native_design_id=row['prototype_id'],
+                                 home_base_id=row['home_base_id'], order_code=row['order_code'], damage=row['damage'],
+                                 movement_spent=row['movement_spent'], work=row['work'])
+                elif kind == 'base':
+                    entry.update(label=f"Faction {row['owner']} base {row['runtime_id']}",
+                                 production_project=row['project_id'], production_minerals=row['raw_minerals'],
+                                 observed_city_population=row['population'])
+                else:
+                    entry.update(label=f"Tile ({row['x']},{row['y']})", tile_visibility_mask=row['visibility_mask'])
+                if kind != 'tile':
+                    entry['actor'] = {'kind': kind, 'owner_slot': row['owner'], 'native_slot': row['runtime_id']}
+                yield entry
+
+
 def dual_workshop_campaign_locations(directory, kinds=('rectangle',)):
     source = DUAL_WORKSHOP_SOURCE
     path = directory / source

@@ -38,7 +38,7 @@ from state_trace.original_route_locations import (
     retirement_campaign_locations,
     rival_expansion_campaign_locations, solar_flare_campaign_locations, sunspot_campaign_locations,
     university_elimination_campaign_locations, weather_paradigm_campaign_locations,
-    workshop_air_campaign_locations, workshop_probe_campaign_locations,
+    workshop_air_campaign_locations, workshop_probe_campaign_locations, workshop_role_progress_locations,
 )
 from ui.spatial import VIEWPORT_SPACE
 
@@ -2073,6 +2073,7 @@ def campaign_locations(directory, kinds=('rectangle',)):
     yield from prometheus_campaign_locations(directory, kinds)
     yield from retirement_campaign_locations(directory, kinds)
     yield from post_retirement_campaign_locations(directory, kinds)
+    yield from workshop_role_progress_locations(directory, kinds)
     yield from recovered_campaign_locations(directory, kinds)
     yield from recovered_save_campaign_locations(directory, kinds)
     yield from recovered_save_campaign_locations(directory, kinds, source=RECOVERED_RESERVE_SOURCE)
