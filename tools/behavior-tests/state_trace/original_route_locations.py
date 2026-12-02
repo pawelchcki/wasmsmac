@@ -60,12 +60,13 @@ RECOVERED_STASIS_GARRISON_SOURCE = RECOVERED_XENOEMPATHY_SOURCE.with_name('citiz
 RECOVERED_LATE_MARKET_SOURCE = RECOVERED_STASIS_GARRISON_SOURCE.with_name('citizen-gaian-my3641.json')
 RECOVERED_EPIDEMIC_SOURCE = RECOVERED_LATE_MARKET_SOURCE.with_name('citizen-gaian-my3651.json')
 RECOVERED_GAIAN_GROWTH_SOURCES = tuple(RECOVERED_EPIDEMIC_SOURCE.with_name(f'citizen-gaian-my{year}.json')
-                                      for year in (3661, 3671, 3681, 3691, 3701, 3711, 3721, 3731))
+                                      for year in (3661, 3671, 3681, 3691, 3701, 3711, 3721, 3731, 3741))
 RECOVERED_PHOLUS_SOURCE = RECOVERED_EPIDEMIC_SOURCE.with_name('citizen-gaian-my3681.json')
 RECOVERED_FOURTH_OAK_RESET_SOURCE = RECOVERED_EPIDEMIC_SOURCE.with_name('citizen-gaian-my3701.json')
 RECOVERED_SOLAR_STORM_SOURCE = RECOVERED_EPIDEMIC_SOURCE.with_name('citizen-gaian-my3711.json')
 RECOVERED_ORBITAL_REBUILD_SOURCE = RECOVERED_EPIDEMIC_SOURCE.with_name('citizen-gaian-my3721.json')
 RECOVERED_REPEAT_SOLAR_STORM_SOURCE = RECOVERED_EPIDEMIC_SOURCE.with_name('citizen-gaian-my3731.json')
+RECOVERED_MORGAN_ANTIMATTER_SOURCE = RECOVERED_EPIDEMIC_SOURCE.with_name('citizen-gaian-my3741.json')
 SOLAR_FLARE_SOURCE = Path('state_trace/solar-flare-campaign-observations/citizen-gaian-my2666.json')
 ASTEROID_SOURCE = Path('state_trace/asteroid-campaign-observations/citizen-gaian-my2682.json')
 COMMAND_NEXUS_SOURCE = Path('state_trace/command-nexus-campaign-observations/citizen-gaian-command-nexus.json')
@@ -2679,6 +2680,56 @@ def shared_previous_satellite_inputs(directory, document, metadata, viewport):
             if entry['space'] == VIEWPORT_SPACE}
 
 
+def morgan_antimatter_locations(document, metadata):
+    audit = document['audit']
+    supplement = audit['original_asteroid_supplement']
+    before, market, strike, settled = supplement['index']['phases']
+    site = supplement['observed_site']
+    strike_index, episode = next((i, e) for i, e in enumerate(audit['episodes'])
+                                 if e['source_id'].endswith('strike.measured-control'))
+    measure = episode['measurement']
+    prior = market['affected_site_city']
+    if ([prior['x'], prior['y']], prior['owner'], prior['runtime_id']) != (site['tile'], site['owner'], site['prior_slot']):
+        raise ValueError('Named original Morgan Antimatter site differs from its adjacent native city')
+    if strike['affected_site_city'] is not None or settled['affected_site_city'] is not None:
+        raise ValueError('Original struck site differs from the two recorded absent-city phases')
+    native = dict(metadata, kind='point', space=MAP_TILE)
+    yield dict(native, checkpoint=market['source']['name'].removesuffix('.private.json'), native_turn=market['native_turn'],
+               pointer=pointer(('audit', 'original_asteroid_supplement', 'observed_site', 'tile')),
+               label=site['name'], point=site['tile'], source_receipt_sha256=market['source']['sha256'],
+               original_name_receipt_sha256=measure['earlier_native_city_label']['sha256'],
+               absent_at_checkpoint=episode['source_id'],
+               actor={'kind': 'base', 'owner_slot': site['owner'], 'native_slot': site['prior_slot']})
+    for i, phase in enumerate((before, market, strike, settled)):
+        for j, city in enumerate(phase['gaian_grid_city_matches']):
+            path = ('audit', 'original_asteroid_supplement', 'index', 'phases', i, 'gaian_grid_city_matches', j)
+            yield dict(native, checkpoint=phase['source']['name'].removesuffix('.private.json'), native_turn=phase['native_turn'],
+                       pointer=pointer(path), fields=['x', 'y'], label='Gaian city at the asteroid boundary',
+                       point=[city['x'], city['y']], source_receipt_sha256=phase['source']['sha256'],
+                       production_project=city['project_id'], production_minerals=city['raw_minerals'],
+                       actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['runtime_id']})
+    frame = measure['source_frame']['sha256']
+    strike_source = dict(native, checkpoint=episode['source_id'], native_turn=strike['native_turn'], viewport_sha256=frame,
+                         native_world_sha256=strike['source']['sha256'], previous_native_world_sha256=market['source']['sha256'],
+                         source_receipt_sha256=episode['source']['sha256'])
+    for i, row in enumerate(measure['observed_changed_map_cells']):
+        path = ('audit', 'episodes', strike_index, 'measurement', 'observed_changed_map_cells', i, 'tile')
+        yield dict(strike_source, pointer=pointer(path), label='Observed asteroid-adjacent tile change', point=row['tile'],
+                   observed_native_changes=row['exact_changed_original_columns'])
+    item_index, item_episode = next((i, e) for i, e in enumerate(audit['episodes'])
+                                    if e['source_id'].endswith('selection-and-map-observation'))
+    item_measure = item_episode['measurement']
+    _, previous, pending, *_ = item_measure['full_original_stage_sources']
+    item_source = dict(native, checkpoint=pending['name'].removesuffix('.private.json'), native_turn=1640,
+                       native_world_sha256=pending['sha256'], previous_native_world_sha256=previous['sha256'],
+                       source_receipt_sha256=item_episode['source']['sha256'])
+    for i, row in enumerate(item_measure['earlier_market_to_riot_exact_original_item_changes']):
+        path = ('audit', 'episodes', item_index, 'measurement', 'earlier_market_to_riot_exact_original_item_changes', i, 'tile')
+        yield dict(item_source, pointer=pointer(path), label='Observed pre-award Market-to-Riot item-word change',
+                   point=row['tile'], observed_native_changes={'items': [row['items_before'], row['items_pending']]},
+                   changed_item_mask=row['xor_raw'])
+
+
 def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source=RECOVERED_SAVE_SOURCE):
     geometry_source = source.with_name(f'{source.stem}-geometry.json')
     path = directory / source
@@ -2723,6 +2774,8 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
         yield from epidemic_and_starvation_locations(document, common)
     if 'point' in kinds and source in RECOVERED_GAIAN_GROWTH_SOURCES:
         yield from gaian_growth_locations(document, common)
+        if source == RECOVERED_MORGAN_ANTIMATTER_SOURCE:
+            yield from morgan_antimatter_locations(document, common)
         if source == RECOVERED_PHOLUS_SOURCE:
             yield from original_project_site_locations(document, common, 'pholus-mutagen', 86, 'The Pholus Mutagen')
         if source == RECOVERED_FOURTH_OAK_RESET_SOURCE:
@@ -2842,7 +2895,7 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
                 controls[native['index']] = record
             if 'rectangle' in kinds:
                 yield record
-    expanded_solar_storm_paint = {phase['actual_input_index'] for phase in geometry.get('original_episode_phases', ())}
+    expanded_episode_paint = {phase['actual_input_index'] for phase in geometry.get('original_episode_phases', ())}
     if episodes := audit.get('episodes'):
         actions = {action['index']: action for action in document['original_inputs']}
         settled_stages = {stage['id']: stage for stage in document['route']}
@@ -2953,8 +3006,9 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
                 selectable = element_id in ('ok', 'ok-control') or (element_id.startswith('card-') and element_id[5:].isdecimal())
                 if selectable and x0 <= point[0] < x1 and y0 <= point[1] < y1:
                     controls[info['index']] = record
-                if 'rectangle' in kinds and not (source in (RECOVERED_SOLAR_STORM_SOURCE, RECOVERED_REPEAT_SOLAR_STORM_SOURCE)
-                                                  and info['index'] in expanded_solar_storm_paint):
+                if 'rectangle' in kinds and not (source in (RECOVERED_SOLAR_STORM_SOURCE, RECOVERED_REPEAT_SOLAR_STORM_SOURCE,
+                                                            RECOVERED_MORGAN_ANTIMATTER_SOURCE)
+                                                  and info['index'] in expanded_episode_paint):
                     yield record
             if 'point' in kinds:
                 measured = episode['measurement']
