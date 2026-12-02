@@ -1,6 +1,8 @@
 """Verify native Classic colony positions and turn-100/110 original save cadence."""
 
 from pathlib import Path
+from shutil import copyfile
+from tempfile import TemporaryDirectory
 import unittest
 
 from compare import read_json
@@ -214,3 +216,22 @@ class ClassicRivalColonyTurn110Tests(unittest.TestCase):
         self.assertEqual(self.actions['first-workshop']['bounds'], [327, 725, 624, 745])
         self.assertEqual(self.actions['workshop-visible']['bounds'], [243, 515, 348, 535])
         self.assertEqual(self.checkpoints['map-after-workshop']['native_world_sha256'], save['before_native_sha256'])
+
+    def test_scoped_original_location_index_keeps_post_save_workshop_controls(self):
+        relative = Path('state_trace/original-campaign-observations') / f'{CASE}.json'
+        with TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            target = root / relative
+            target.parent.mkdir(parents=True)
+            copyfile(ROOT / relative, target)
+            indexed = list(campaign_locations(root, ('point', 'rectangle')))
+        regions = {row['pointer']: row for row in indexed if row['kind'] == 'rectangle'}
+        clicks = [row for row in indexed if row['pointer'].startswith(('/actual_inputs/', '/load_inputs/'))]
+        self.assertEqual((sum('actor' in r for r in indexed), len(regions), len(clicks)), (1564, 1040, 71))
+        workshop = [row for row in clicks if 'workshop' in row['checkpoint']]
+        self.assertEqual([(r['checkpoint'], r['label']) for r in workshop],
+                         [('first-workshop', 'CONTINUE'), ('workshop-visible', 'DONE')])
+        for click in clicks:
+            rectangle = regions[click['control_pointer']]
+            self.assertEqual(rectangle['viewport_sha256'], click['viewport_sha256'])
+            self.assertTrue(contains(rectangle['bounds'], click['point']))
