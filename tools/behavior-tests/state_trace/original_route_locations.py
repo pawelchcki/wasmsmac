@@ -31,6 +31,7 @@ DUAL_WORKSHOP_SOURCE = RECOVERED_RESEARCH_SOURCE.with_name('citizen-gaian-my3341
 RECOVERED_OAK_ROLLOVER_SOURCE = RECOVERED_RESEARCH_SOURCE.with_name('citizen-gaian-my3351.json')
 RECOVERED_FIELD_MODULATION_SOURCE = RECOVERED_OAK_ROLLOVER_SOURCE.with_name('citizen-gaian-my3361.json')
 RECOVERED_ARMOR_CANCEL_SOURCE = RECOVERED_FIELD_MODULATION_SOURCE.with_name('citizen-gaian-my3371.json')
+RECOVERED_SUNSPOT_SOURCE = RECOVERED_ARMOR_CANCEL_SOURCE.with_name('citizen-gaian-my3381.json')
 SOLAR_FLARE_SOURCE = Path('state_trace/solar-flare-campaign-observations/citizen-gaian-my2666.json')
 ASTEROID_SOURCE = Path('state_trace/asteroid-campaign-observations/citizen-gaian-my2682.json')
 COMMAND_NEXUS_SOURCE = Path('state_trace/command-nexus-campaign-observations/citizen-gaian-command-nexus.json')
@@ -2041,6 +2042,34 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
                                point=queue['tile'], source_receipt_sha256=receipt,
                                production_project=queue['project'], production_minerals=queue['minerals'],
                                actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
+    if phases := geometry.get('original_episode_phases'):
+        actions = {action['index']: action for action in document['original_inputs']}
+        for i, stage in enumerate(phases):
+            episode = audit['episodes'][stage['episode_index']]
+            index, frame = stage['actual_input_index'], stage['actual_frame_sha256']
+            if stage['stage'] != episode['source_id'] or frame != actions[index]['actual_frame']['sha256']:
+                raise ValueError('Measured episode differs from the original action receipt')
+            meta = dict(common, source=geometry_source.as_posix(), viewport_sha256=frame,
+                        checkpoint=stage['stage'], original_action_index=index,
+                        source_receipt_sha256=episode['source']['sha256'])
+            if named := stage.get('named_frame_sha256'):
+                measured = episode['measurement']
+                if (named != measured['original_pending_frame_sha256'] or named == frame
+                        or measured['next_actual_ok_point'] != actions[index]['point']):
+                    raise ValueError('Matched episode color regions differ from their original receipt')
+                meta['measurement_reference_viewport_sha256'] = named
+            elif (index, frame) != (episode['input']['index'], episode['input']['before_frame']['sha256']):
+                raise ValueError('Measured episode lacks the same original input frame')
+            for j, element in enumerate(stage['paint']):
+                fields = {k: element[k] for k in ('role', 'measurement', 'selected') if k in element}
+                record = rectangle(meta, ('original_episode_phases', i, 'paint', j, 'bounds'),
+                                   element['label'], element['bounds'], viewport_size=viewport, **fields)
+                if named:
+                    record['matched_region_rgb_sha256'] = stage['matched_rgb_regions'][element['id']]
+                if element['id'] == stage['activated_control']:
+                    controls[index] = record
+                if 'rectangle' in kinds:
+                    yield record
     if chooser := geometry.get('original_research_chooser'):
         receipt = next(episode for episode in audit['episodes'] if episode['source_id'] == chooser['receipt_stage'])
         native, measured = receipt['input'], receipt['measurement']
@@ -2122,6 +2151,10 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
                     raise ValueError('Measured original notice pointer frame differs')
                 label = control['label']
                 meta['related_control'] = {field: control[field] for field in ('source', 'pointer', 'viewport_sha256')}
+                if matched_region := control.get('matched_region_rgb_sha256'):
+                    meta['control_region_rgb_sha256'] = matched_region
+                    meta['control_viewport_sha256'] = control['measurement_reference_viewport_sha256']
+                    meta['control_measurement_frame_sha256'] = control['viewport_sha256']
             if index in matched_controls:
                 control, click, transport = matched_controls[index]
                 if click['actual_frame']['sha256'] != meta['viewport_sha256']:
