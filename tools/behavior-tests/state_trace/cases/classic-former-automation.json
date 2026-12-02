@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "name": "Original Classic stock Former automation and route commands",
+  "cases": [
+    {
+      "id": "classic-former-automatic-roads",
+      "algorithm": "state_trace.classic_former_automation.v1",
+      "input": {
+        "command": "AUTOMATIC ROADS",
+        "technologies": [],
+        "fungus": null,
+        "ordinary_years": 0,
+        "viewport": [
+          1024,
+          768
+        ],
+        "seed": 1
+      }
+    },
+    {
+      "id": "classic-former-automatic-tubes",
+      "algorithm": "state_trace.classic_former_automation.v1",
+      "input": {
+        "command": "AUTOMATIC TUBES",
+        "technologies": [
+          "Magnets"
+        ],
+        "fungus": null,
+        "ordinary_years": 0,
+        "viewport": [
+          1024,
+          768
+        ],
+        "seed": 1
+      }
+    },
+    {
+      "id": "classic-former-automatic-sensors",
+      "algorithm": "state_trace.classic_former_automation.v1",
+      "input": {
+        "command": "AUTOMATIC SENSORS",
+        "technologies": [],
+        "fungus": null,
+        "ordinary_years": 3,
+        "viewport": [
+          1024,
+          768
+        ],
+        "seed": 1
+      }
+    },
+    {
+      "id": "classic-former-automatic-fungus-removal",
+      "algorithm": "state_trace.classic_former_automation.v1",
+      "input": {
+        "command": "AUTOMATIC FUNGUS REMOVAL",
+        "technologies": [],
+        "fungus": [
+          39,
+          53
+        ],
+        "ordinary_years": 3,
+        "viewport": [
+          1024,
+          768
+        ],
+        "seed": 1
+      }
+    },
+    {
+      "id": "classic-former-autoimprove-home-base",
+      "algorithm": "state_trace.classic_former_automation.v1",
+      "input": {
+        "command": "AUTOIMPROVE HOME BASE",
+        "technologies": [],
+        "fungus": null,
+        "ordinary_years": 3,
+        "viewport": [
+          1024,
+          768
+        ],
+        "seed": 1
+      }
+    },
+    {
+      "id": "classic-former-fully-automate",
+      "algorithm": "state_trace.classic_former_automation.v1",
+      "input": {
+        "command": "FULLY AUTOMATE FORMER",
+        "technologies": [],
+        "fungus": null,
+        "ordinary_years": 3,
+        "viewport": [
+          1024,
+          768
+        ],
+        "seed": 1
+      }
+    },
+    {
+      "id": "classic-former-construct-road-to",
+      "algorithm": "state_trace.classic_former_automation.v1",
+      "input": {
+        "command": "CONSTRUCT ROAD TO",
+        "technologies": [],
+        "fungus": null,
+        "ordinary_years": 3,
+        "viewport": [
+          1024,
+          768
+        ],
+        "seed": 1
+      }
+    },
+    {
+      "id": "classic-former-construct-tube-to",
+      "algorithm": "state_trace.classic_former_automation.v1",
+      "input": {
+        "command": "CONSTRUCT TUBE TO",
+        "technologies": [
+          "Magnets"
+        ],
+        "fungus": null,
+        "ordinary_years": 4,
+        "viewport": [
+          1024,
+          768
+        ],
+        "seed": 1
+      }
+    }
+  ]
+}
