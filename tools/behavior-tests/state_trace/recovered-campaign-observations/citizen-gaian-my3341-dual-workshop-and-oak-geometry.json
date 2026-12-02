@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "case": "citizen-gaian-my3341-dual-workshop-and-oak",
+  "campaign_sha256": "fc885a45bad633337602fef0996494833b1c809c6c9b73c696de3203f8fa2c7c",
+  "original_control_witnesses": [
+    {
+      "index": 279,
+      "named_checkpoint": "workshop-open",
+      "actual_before_frame_sha256": "f42a0c2e2c70e127deab6f90184ffedd780a7cf4145df532788980555cfe6407",
+      "named_frame_sha256": "0f3a3600cdacafb08083c366915949ace6a9a80142ff71caaaccb3d693ba9151",
+      "source_receipt_sha256": "32afca15267aab49deae4a5b87b4a1f8766e9f8181278404436d529bce8664fc",
+      "active": "chassis",
+      "matched_rgb_regions": {
+        "chassis": "32ee3df227bd62577937bff6a0e2953d1c3bb0416fd88d5579fa8bf2e570f35a"
+      },
+      "paint": [
+        {
+          "id": "chassis",
+          "label": "Chassis",
+          "bounds": [
+            243,
+            172,
+            348,
+            263
+          ],
+          "role": "button"
+        }
+      ]
+    },
+    {
+      "index": 296,
+      "named_checkpoint": "oak-locator",
+      "actual_before_frame_sha256": "1f5ef57dda91d1e893216956640e6d56818181d5ba276514248cce2655453559",
+      "named_frame_sha256": "51625622a5d1e5cb2be1ce7cd01564a09eee12e5d6e1421d8da2c025e9f1c256",
+      "source_receipt_sha256": "e6c9be072eb945d3ee1b6e93f313d56411e44764eb7f8094aaceae148fb4df5c",
+      "active": "oak-row",
+      "matched_rgb_regions": {
+        "title": "6a645104d22fa5288f9add66c47ae33d121c4b84089ed288fdd3b23b6d133f1f",
+        "oak-row": "fee664e663dcace5e244f770fd9ac43070d414640d6bdffe86377a8fe24bde65",
+        "oak-glyphs": "12470070530f9be30f38ec4fa291467452f2f79f03852f3966291307444eac67"
+      },
+      "paint": [
+        {
+          "id": "title",
+          "label": "SELECT BASE TO FIND",
+          "bounds": [
+            433,
+            266,
+            586,
+            276
+          ],
+          "role": "text"
+        },
+        {
+          "id": "oak-row",
+          "label": "RESPLENDENT OAK",
+          "bounds": [
+            174,
+            312,
+            850,
+            328
+          ],
+          "role": "row"
+        },
+        {
+          "id": "oak-glyphs",
+          "label": "RESPLENDENT OAK",
+          "bounds": [
+            161,
+            314,
+            275,
+            327
+          ],
+          "role": "text"
+        }
+      ]
+    },
+    {
+      "index": 297,
+      "named_checkpoint": "oak-locator-focused",
+      "actual_before_frame_sha256": "59b84cd8417de893f4180acac340e84d27cf0af69aa46cb44e07d503be4dcfa0",
+      "named_frame_sha256": "2af2d2293914e57e6b6a6bfb9464b412fee44f137f1fb153da8693e122eb2e98",
+      "source_receipt_sha256": "dc98c3c2fa420b338f3631477ee40c9d1447b0e002c0ad88117d321c32fec91a",
+      "active": "zoom",
+      "matched_rgb_regions": {
+        "sort-name": "a7e7268b00ce064a6a5d4fea24006ce2d4e470dbea74ff116e185067a41f8a8a",
+        "sort-size": "ed7171c2737bd0121cebb657ae9df57428cf24e39b07663f832be44925127048",
+        "sort-dist": "c27b10211dea66277568018aa4df9be3cd2e967233d249756f83e3db5b11ca86",
+        "zoom": "0f05407d5b9adeb541e75ec98370ace9e2735bc5568da43937573a4ea738fa85",
+        "ok": "a234e6a5bc1aca33816cab9cfaf8e36a3e59e186aba16439d563785a07a6a424",
+        "cancel": "5052cf2587d2fdda178dc1b9e30f6b90adbd1df55a9a3f769703d397bf9f1b46"
+      },
+      "paint": [
+        {
+          "id": "sort-name",
+          "label": "SORT: NAME",
+          "bounds": [
+            151,
+            343,
+            266,
+            363
+          ],
+          "role": "button"
+        },
+        {
+          "id": "sort-size",
+          "label": "SORT: SIZE",
+          "bounds": [
+            272,
+            343,
+            387,
+            363
+          ],
+          "role": "button"
+        },
+        {
+          "id": "sort-dist",
+          "label": "SORT: DIST",
+          "bounds": [
+            393,
+            343,
+            508,
+            363
+          ],
+          "role": "button"
+        },
+        {
+          "id": "zoom",
+          "label": "ZOOM",
+          "bounds": [
+            514,
+            343,
+            629,
+            363
+          ],
+          "role": "button"
+        },
+        {
+          "id": "ok",
+          "label": "OK",
+          "bounds": [
+            635,
+            343,
+            750,
+            363
+          ],
+          "role": "button"
+        },
+        {
+          "id": "cancel",
+          "label": "CANCEL",
+          "bounds": [
+            756,
+            343,
+            871,
+            363
+          ],
+          "role": "button"
+        }
+      ]
+    },
+    {
+      "index": 298,
+      "named_checkpoint": "oak-locator-zoom-result",
+      "actual_before_frame_sha256": "48689874011e483ff2d88a1f40c1d87da9961bc62459645a6dd993a581d845e1",
+      "named_frame_sha256": "48689874011e483ff2d88a1f40c1d87da9961bc62459645a6dd993a581d845e1",
+      "source_receipt_sha256": "b53b1875a736eacb86cc7253b590cb489b3dd0d3cb8830e883aad22c0f325014",
+      "active": "change",
+      "matched_rgb_regions": {
+        "change": "942a7df5e2046fd0601a55082c8e76c2019a79dd585d8a0eab1e1ebc2b6c2ee4"
+      },
+      "paint": [
+        {
+          "id": "change",
+          "label": "Change",
+          "bounds": [
+            139,
+            714,
+            237,
+            734
+          ],
+          "role": "button"
+        }
+      ]
+    },
+    {
+      "index": 301,
+      "named_checkpoint": "oak-production-queued",
+      "actual_before_frame_sha256": "6682f8ebadd98a760f665f26a46820eae5615caef4788b23fdfd1021d9942396",
+      "named_frame_sha256": "6682f8ebadd98a760f665f26a46820eae5615caef4788b23fdfd1021d9942396",
+      "source_receipt_sha256": "ab7d898429f5188b91b6fcb57d31a4818ac30b32fc01fa5eee86153f9d373937",
+      "active": "ok",
+      "matched_rgb_regions": {
+        "ok": "fe62e46525c06052a50f7c7fd1623fb0cc666f183b514068af75596b30dce687"
+      },
+      "paint": [
+        {
+          "id": "ok",
+          "label": "OK",
+          "bounds": [
+            530,
+            514,
+            768,
+            534
+          ],
+          "role": "button"
+        }
+      ]
+    }
+  ]
+}

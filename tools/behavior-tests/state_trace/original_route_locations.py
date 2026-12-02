@@ -27,6 +27,7 @@ RECOVERED_SAVE_SOURCE = RECOVERED_CAMPAIGN_SOURCE.with_name('citizen-gaian-my332
 RECOVERED_SAVE_GEOMETRY = RECOVERED_SAVE_SOURCE.with_name('citizen-gaian-my3321-geometry.json')
 RECOVERED_RESERVE_SOURCE = RECOVERED_SAVE_SOURCE.with_name('citizen-gaian-my3331.json')
 RECOVERED_RESEARCH_SOURCE = RECOVERED_RESERVE_SOURCE.with_name('citizen-gaian-my3341.json')
+DUAL_WORKSHOP_SOURCE = RECOVERED_RESEARCH_SOURCE.with_name('citizen-gaian-my3341-dual-workshop-and-oak.json')
 SOLAR_FLARE_SOURCE = Path('state_trace/solar-flare-campaign-observations/citizen-gaian-my2666.json')
 ASTEROID_SOURCE = Path('state_trace/asteroid-campaign-observations/citizen-gaian-my2682.json')
 COMMAND_NEXUS_SOURCE = Path('state_trace/command-nexus-campaign-observations/citizen-gaian-command-nexus.json')
@@ -2095,6 +2096,85 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
                            kind='point', space=MAP_TILE, label=f"{city['name']} Headquarters", point=city['tile'],
                            source_receipt_sha256=settlement['source']['sha256'],
                            actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['native_base']['runtime_id']})
+
+
+
+def dual_workshop_campaign_locations(directory, kinds=('rectangle',)):
+    source = DUAL_WORKSHOP_SOURCE
+    path = directory / source
+    if not path.is_file():
+        return
+    raw = path.read_bytes()
+    document = json.loads(raw)
+    viewport = document['coordinates']['viewport_size']
+    if (document['version'], document['mode'], document['provenance']['executable_sha256'], viewport) != (
+            1, 'one original same-year Workshop and city queue operation', EXECUTABLE, [1024, 768]):
+        raise ValueError(f'Unsupported original campaign location schema at {source.name}')
+    geometry_source = source.with_name(f'{source.stem}-geometry.json')
+    geometry = json.loads((directory / geometry_source).read_bytes())
+    if (geometry['version'], geometry['case'], geometry['campaign_sha256']) != (1, source.stem, sha256(raw).hexdigest()):
+        raise ValueError('Measured Workshop geometry belongs to a different campaign')
+    common = dict(source=source.as_posix(), edition='alien-crossfire', executable_sha256=EXECUTABLE,
+                  case=source.stem, observation_mode=document['mode'], original_epoch='recovery')
+    for i, stage in enumerate(document['route']):
+        for entry in stage_locations(source, document, ('route', i), stage, kinds):
+            yield dict(entry, observation_mode=document['mode'], original_epoch=stage['epoch'],
+                       source_receipt_sha256=stage['source']['checkpoint_sha256'])
+    controls = {}
+    for i, stage in enumerate(document['audit']['measured_stages']):
+        meta = dict(common, checkpoint=stage['id'], viewport_sha256=stage['source']['frame_sha256'],
+                    source_receipt_sha256=stage['source']['measurement_sha256'])
+        for j, element in enumerate(stage['paint']):
+            record = rectangle(meta, ('audit', 'measured_stages', i, 'paint', j, 'bounds'),
+                               element['label'], element['bounds'], viewport_size=viewport,
+                               role=element.get('role'), measurement=element.get('measurement'))
+            controls[stage['id'], element['id']] = record
+            if 'rectangle' in kinds:
+                yield record
+    links = {item['index']: (controls[item['stage'], item['element']], item['before_frame']['sha256'])
+             for item in document['input_control_links']}
+    references = {}
+    for i, reading in enumerate(geometry['original_control_witnesses']):
+        meta = dict(common, source=geometry_source.as_posix(), checkpoint=reading['named_checkpoint'],
+                    viewport_sha256=reading['named_frame_sha256'], source_receipt_sha256=reading['source_receipt_sha256'])
+        for j, element in enumerate(reading['paint']):
+            record = rectangle(meta, ('original_control_witnesses', i, 'paint', j, 'bounds'),
+                               element['label'], element['bounds'], viewport_size=viewport, role=element['role'],
+                               measurement='glyph-pixels' if element['role'] == 'text' else 'painted-control')
+            if element['id'] == reading['active']:
+                references[reading['index']] = (record, reading)
+            if 'rectangle' in kinds:
+                yield record
+    if 'point' not in kinds:
+        return
+    for field, stage in zip(('queue_before', 'queue_after'), document['route'], strict=True):
+        queue = document['audit']['observations'][field]
+        yield dict(common, checkpoint=stage['id'], viewport_sha256=stage['source']['frame_sha256'],
+                   source_receipt_sha256=stage['source']['checkpoint_sha256'],
+                   pointer=pointer(('audit', 'observations', field, 'tile')), label='Resplendent Oak current project',
+                   kind='point', space=MAP_TILE, point=queue['tile'], production_project=queue['project'],
+                   production_minerals=queue['minerals'],
+                   actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
+    for i, action in enumerate(document['original_inputs']):
+        if 'point' not in action:
+            continue
+        index = action['index']
+        before = action['before_frame']['sha256']
+        if index in links:
+            control, measured = links[index]
+            extra = {}
+        else:
+            control, reading = references[index]
+            measured = reading['actual_before_frame_sha256']
+            extra = {'control_measurement_frame_sha256': measured,
+                     'control_region_rgb_sha256': reading['matched_rgb_regions'][reading['active']]}
+        if measured != before:
+            raise ValueError('Measured Workshop pointer belongs to a different source frame')
+        yield dict(common, checkpoint=control['checkpoint'], original_action_index=index, viewport_sha256=before,
+                   transport_receipt_sha256=action['transport']['source']['sha256'], native_year=action['native_year'],
+                   pointer=pointer(('original_inputs', i, 'point')), label=control['label'], kind='point',
+                   point=action['point'], space=VIEWPORT_SPACE, viewport_size=viewport, **extra,
+                   related_control={field: control[field] for field in ('source', 'pointer', 'viewport_sha256')})
 
 
 def solar_flare_campaign_locations(directory, kinds=('rectangle',)):
