@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "Original TRACE1070 capital Governor enable with production management off",
+  "cases": [
+    {
+      "id": "workshop-t1070-dome-governor-enable",
+      "algorithm": "reference.workshop_t1070_dome_governor_enable.v1",
+      "input": {
+        "settings_case": "workshop-t1070-dome-governor-production",
+        "settings_archive_sha256": "177c962826b0d719ec44e4919ddb2276d1205c6530ba70c91b5170211482c51c",
+        "source_save_sha256": "07ff465c4084edf60dedcbf4a61ed81af21b5ce9e4af9c47693746d335f51615",
+        "source_native_turn": 1071,
+        "capital_tile": [0, 38],
+        "native_project": -25,
+        "manage_production": false,
+        "manage_citizens": true,
+        "ordinary_turn_advances": 0
+      }
+    }
+  ]
+}
