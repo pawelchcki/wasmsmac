@@ -107,19 +107,29 @@ proof](ui/unit-workshop-browser-proof-v1.md)
 
 ## Original captures added since the baseline
 
+The recovered Alien Crossfire campaign through turn 1640 adds the
+Secrets of the Human Brain award, the Biomachinery choice and the
+Morgan Antimatter asteroid notice. Its paired archive checks preserve
+524 earlier tile item-word changes, 599 tile records across six fields
+at the strike and the observed loss of Morgan Antimatter at `[4,76]`.
+The location index links 54 original inputs and the sampled native
+world before and after the strike, including the final 36 cities and
+1,997 actors. The save receipt binds to the original confirmation.
+[Original turn 1640 observations](state_trace/post-retirement-t1640.md)
+
 The paired Alien Crossfire Workshop route follows the applied Recon Rover
 through 20 ordinary turns, two original Save Game confirmations and 21
 settled all-faction worlds. The location index links 89 measured mouse
 inputs and 77,385 paired native placements, including 43,008 actor
-positions, 777 city positions and 33,600 tiles. A new copy of this design
-was not observed during the sampled interval.
+positions, 777 city positions and 33,600 tiles. Unit birth remains open
+for this route.
 [Original Workshop role and progress](state_trace/workshop-t1180-role-progress-contract.md)
 
 The Classic Economy Scan records two selections, an automatic Who’s Who
 rotation and a return to the Main Scan in one original mission year. Its
 12 input locations resolve to measured controls. The actor index binds
-both native capital readbacks and the 33 native rival cities shown by the
-roster receipt. The painted economy totals and the capital’s local
+both native capital readbacks and 33 cities belonging to the two rivals
+named in the original Who’s Who pane. The painted economy totals and the capital’s local
 Economy, Psych and Labs values retain their separate scopes.
 [Original Economy Scan](state_trace/classic-rival-colony-cadence-economy-scan-turn-420.md)
 
