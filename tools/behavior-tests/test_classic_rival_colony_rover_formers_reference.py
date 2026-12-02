@@ -1,6 +1,8 @@
 """Verify repeated original Classic Rover Formers authoring and active production."""
 
 from pathlib import Path
+from shutil import copyfile
+from tempfile import TemporaryDirectory
 import unittest
 
 from compare import read_json
@@ -108,3 +110,28 @@ class ClassicRivalColonyRoverFormersTests(unittest.TestCase):
                                 row['bounds'] == bounds for row in indexed), stage)
         self.assertTrue(any(row['space'] == MAP_TILE and row['point'] == [67,57] and row['actor']['kind'] == 'base'
                             and row['actor']['native_slot'] == 0 for row in indexed))
+
+    def test_scoped_original_location_index_keeps_load_and_authored_queue(self):
+        relative = RECORDS.relative_to(ROOT) / f'{CASE}.json'
+        with TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            destination = root / relative
+            destination.parent.mkdir(parents=True)
+            copyfile(ROOT / relative, destination)
+            indexed = list(campaign_locations(root, ('point', 'rectangle')))
+        self.assertEqual(sum(r.get('actor') is not None for r in indexed), 282)
+        regions = {r['pointer']: r for r in indexed if r['kind'] == 'rectangle'}
+        self.assertEqual(len(regions), 704)
+        clicks = [r for r in indexed if r['pointer'].startswith(('/actual_inputs/', '/load_inputs/'))]
+        self.assertEqual(len(clicks), 13)
+        self.assertEqual(sum(r['pointer'].startswith('/load_inputs/') for r in clicks), 3)
+        for click in clicks:
+            rectangle = regions[click['control_pointer']]
+            self.assertEqual(rectangle['viewport_sha256'], click['viewport_sha256'])
+            self.assertTrue(contains(rectangle['bounds'], click['point']))
+        focus = [r for r in regions.values() if r['pointer'].startswith('/fresh_original_receipts/')]
+        self.assertEqual([r['bounds'] for r in focus], [[375, 488, 457, 503], [375, 488, 456, 502]])
+        self.assertNotEqual(focus[0]['viewport_sha256'], focus[1]['viewport_sha256'])
+        maps = [r for r in indexed if r['pointer'].startswith('/workshop_world_states/')]
+        self.assertEqual({r['checkpoint'] for r in maps}, {'map', 'map-queued'})
+        self.assertEqual(len(maps), 188)

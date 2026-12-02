@@ -1389,23 +1389,26 @@ def garrison_campaign_locations(document, metadata, viewport):
 
 
 def classic_colony_campaign_pointers(document, metadata, viewport):
-    measured = {row['checkpoint']: (i, row) for i, row in enumerate(document['human_measured_geometry'])}
+    measured = {row['checkpoint']: (('human_measured_geometry', i, 'observed_elements'), row['observed_elements'],
+                                    row['frame_sha256'])
+                for i, row in enumerate(document['human_measured_geometry'])}
+    measured.update({row['id']: (('load_checkpoints', i, 'geometry'), row['geometry'], row['frame_sha256'])
+                     for i, row in enumerate(document.get('load_checkpoints', ()))})
     saves = {row['save_input_from']: row for row in document.get('original_save_receipts', ())}
     for key in ('load_inputs', 'actual_inputs'):
         for i, action in enumerate(document.get(key, ())):
             if 'input_viewport_point' not in action:
                 continue
             checkpoint = action['from']
-            stage_index, stage = measured[checkpoint]
-            path = ('human_measured_geometry', stage_index, 'observed_elements')
-            candidates = [row['pointer'] for row in campaign_geometry(stage['observed_elements'], path, checkpoint,
+            path, elements, viewport_sha = measured[checkpoint]
+            candidates = [row['pointer'] for row in campaign_geometry(elements, path, checkpoint,
                                                                      viewport, metadata, ('rectangle',))
                           if row['bounds'] == action['bounds']]
             if len(candidates) > 1:
                 controls = json_pointer((*path, 'controls')) + '/'
                 candidates = [ptr for ptr in candidates if ptr.startswith(controls)]
             control, = candidates
-            entry = dict(metadata, checkpoint=checkpoint, viewport_sha256=stage['frame_sha256'],
+            entry = dict(metadata, checkpoint=checkpoint, viewport_sha256=viewport_sha,
                          point=action['input_viewport_point'], control_pointer=control, kind='point',
                          space=VIEWPORT_SPACE, label=action['label'], viewport_size=viewport,
                          pointer=json_pointer((key, i, 'input_viewport_point')))
@@ -1460,7 +1463,7 @@ def campaign_locations(directory, kinds=('rectangle',)):
         metadata = {'source': source.relative_to(directory).as_posix(), 'edition': ORIGINALS[executable],
                     'executable_sha256': executable, 'case': source.stem, 'observation_mode': mode}
         classic_colony = metadata['edition'] == 'classic' and source.stem.startswith(
-            'classic-rival-colony-cadence-')
+            'classic-rival-colony-')
         for index, turn in enumerate(data['settled_turns']):
             checkpoint = f"MY{turn['year']}"
             path = ('settled_turns', index)
@@ -1486,6 +1489,24 @@ def campaign_locations(directory, kinds=('rectangle',)):
                 native = dict(metadata, source_receipt_sha256=receipt, viewport_sha256=frames[checkpoint])
                 path = ('same_year_interlude_native', 'observed_worlds', receipt)
                 yield from campaign_native_locations(world, path, checkpoint, native)
+        if classic_colony and (worlds := data.get('workshop_world_states')):
+            if 'rectangle' in kinds:
+                for i, load in enumerate(data['load_checkpoints']):
+                    frame = dict(metadata, viewport_sha256=load['frame_sha256'])
+                    yield from campaign_geometry(load['geometry'], ('load_checkpoints', i, 'geometry'),
+                                                 load['id'], viewport, frame, kinds)
+                for i, receipt in enumerate(data['fresh_original_receipts']):
+                    yield dict(metadata, checkpoint='reload-selector', original_run=i + 1, kind='rectangle',
+                               space=VIEWPORT_SPACE, viewport_size=viewport, viewport_sha256=receipt['load_frame_sha256s'][1],
+                               pointer=json_pointer(('fresh_original_receipts', i, 'load_selected_filename_bounds')),
+                               label='Selected original filename glyphs', bounds=receipt['load_selected_filename_bounds'])
+            if 'point' in kinds:
+                measured = {row['checkpoint']: row for row in data['human_measured_geometry']}
+                for phase, checkpoint in (('loaded', 'map'), ('queued', 'map-queued')):
+                    witness = measured[checkpoint]
+                    native = dict(metadata, source_receipt_sha256=witness['native_world_sha256'],
+                                  viewport_sha256=witness['frame_sha256'])
+                    yield from campaign_native_locations(worlds[phase], ('workshop_world_states', phase), checkpoint, native)
         for index, measured in enumerate(data['human_measured_geometry']):
             path = ('human_measured_geometry', index, 'observed_elements')
             elements = measured['observed_elements']
