@@ -37,6 +37,7 @@ RECOVERED_VACCINE_SOURCE = RECOVERED_BIO_ENGINEERING_SOURCE.with_name('citizen-g
 RECOVERED_NETWORK_OVERLOAD_SOURCE = RECOVERED_VACCINE_SOURCE.with_name('citizen-gaian-my3411.json')
 RECOVERED_NETWORK_NODE_SOURCE = RECOVERED_NETWORK_OVERLOAD_SOURCE.with_name('citizen-gaian-my3421.json')
 RECOVERED_HAIL_SOURCE = RECOVERED_NETWORK_NODE_SOURCE.with_name('citizen-gaian-my3431.json')
+RECOVERED_MMI_SOURCE = RECOVERED_HAIL_SOURCE.with_name('citizen-gaian-my3441.json')
 SOLAR_FLARE_SOURCE = Path('state_trace/solar-flare-campaign-observations/citizen-gaian-my2666.json')
 ASTEROID_SOURCE = Path('state_trace/asteroid-campaign-observations/citizen-gaian-my2682.json')
 COMMAND_NEXUS_SOURCE = Path('state_trace/command-nexus-campaign-observations/citizen-gaian-command-nexus.json')
@@ -1946,21 +1947,16 @@ def oak_production_location(metadata, path, checkpoint, city, frame, receipt, na
                 actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['base_slot']})
 
 
-def same_year_network_node_locations(document, geometry, metadata, kinds, viewport):
-    audit = document['audit']
-    source = next(episode for episode in audit['episodes'] if episode['source']['sha256'] == geometry['receipt_sha256'])
-    measured = source['measurement']
-    if (geometry['terminal'], geometry['native_capital']) != (measured['terminal_original_world_sha256'], measured['capital']):
-        raise ValueError('Network Node returned-map location differs from the original same-year receipt')
-    original_actions = {row['index']: row for row in audit['same_year_network_node_actions']}
+def same_year_view_locations(geometry, source_key, actions, metadata, kinds, viewport):
+    original_actions = {row['index']: row for row in actions}
     for i, stage in enumerate(geometry['original_views']):
         ordinal, point = stage['action_index'], stage['input_point']
         if point != original_actions[ordinal]['point']:
-            raise ValueError('Measured Network Node location differs from the original same-year action')
+            raise ValueError('Measured location differs from the original same-year action')
         meta = dict(metadata, checkpoint=stage['id'], original_action_index=ordinal,
                     source_receipt_sha256=stage['source_receipt_sha256'])
         for j, element in enumerate(stage['paint']):
-            path = ('same_year_node', 'original_views', i, 'paint', j, 'bounds')
+            path = (source_key, 'original_views', i, 'paint', j, 'bounds')
             named = stage['measured_frame_sha256']
             if 'rectangle' in kinds:
                 yield rectangle(dict(meta, viewport_sha256=named), path, element['label'], element['bounds'],
@@ -1969,13 +1965,23 @@ def same_year_network_node_locations(document, geometry, metadata, kinds, viewpo
                 x, y = point
                 x0, y0, x1, y1 = element['bounds']
                 if not (x0 <= x < x1 and y0 <= y < y1):
-                    raise ValueError('Original Network Node input falls outside its observed control')
+                    raise ValueError('Original same-year input falls outside its observed control')
                 actual = stage['actual_frame_sha256']
-                yield dict(meta, pointer=pointer(('same_year_node', 'original_views', i, 'input_point')),
+                yield dict(meta, pointer=pointer((source_key, 'original_views', i, 'input_point')),
                            kind='point', space=VIEWPORT_SPACE, label=element['label'], point=point,
                            viewport_size=viewport, viewport_sha256=actual, control_pointer=pointer(path),
                            control_viewport_sha256=named, control_measurement_frame_sha256=actual,
                            control_region_rgb_sha256=stage['control_crop_rgb_sha256'])
+
+
+def same_year_network_node_locations(document, geometry, metadata, kinds, viewport):
+    audit = document['audit']
+    source = next(episode for episode in audit['episodes'] if episode['source']['sha256'] == geometry['receipt_sha256'])
+    measured = source['measurement']
+    if (geometry['terminal'], geometry['native_capital']) != (measured['terminal_original_world_sha256'], measured['capital']):
+        raise ValueError('Network Node returned-map location differs from the original same-year receipt')
+    yield from same_year_view_locations(geometry, 'same_year_node', audit['same_year_network_node_actions'],
+                                        metadata, kinds, viewport)
     if 'point' in kinds:
         capital = geometry['native_capital']
         yield dict(metadata, checkpoint='returned-map', source_receipt_sha256=geometry['terminal'],
@@ -2004,6 +2010,13 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
     if node := geometry.get('same_year_node'):
         provenance = dict(common, source=geometry_source.as_posix(), case=f'{source.stem}-same-year-node')
         yield from same_year_network_node_locations(document, node, provenance, kinds, viewport)
+    if satellite := geometry.get('same_year_satellite'):
+        report = next(episode for episode in audit['episodes'] if episode['source']['sha256'] == satellite['receipt_sha256'])
+        if satellite['terminal'] != report['measurement']['terminal_original_world_sha256']:
+            raise ValueError('Measured Satellite Summary differs from the original return receipt')
+        provenance = dict(common, source=geometry_source.as_posix(), case=f'{source.stem}-same-year-satellite')
+        yield from same_year_view_locations(satellite, 'same_year_satellite', audit['same_year_satellite_actions'],
+                                            provenance, kinds, viewport)
     for i, stage in enumerate(document['route']):
         for entry in stage_locations(source, document, ('route', i), stage, kinds):
             yield dict(entry, observation_mode=document['mode'], original_epoch=stage['epoch'],
@@ -2085,6 +2098,25 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
                                kind='point', space=MAP_TILE, label=city['name'], point=city['tile'],
                                facility=city['network_node_facility_id'], facility_installed=city['network_node_installed'],
                                actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['native_slot']})
+                if 'native_project_queue_samples' in measured:
+                    builder = measured['original_builder']
+                    for j, queue in enumerate(measured['native_project_queue_samples']):
+                        yield dict(common, checkpoint=episode['source_id'], kind='point', space=MAP_TILE,
+                                   label=builder['city'], point=queue['tile'], source_receipt_sha256=episode['source']['sha256'],
+                                   pointer=pointer((*measured_path, 'native_project_queue_samples', j, 'tile')),
+                                   project=measured['project'], production_project=queue['project'],
+                                   production_minerals=queue['minerals'], actor={'kind': 'base', 'owner_slot': queue['owner'],
+                                                                               'native_slot': queue['base_slot']})
+                for field in ('registries', 'settled_after_both'):
+                    for j, stage in enumerate(measured.get(field, ())):
+                        for k, queue in enumerate(stage['project_city_queues']):
+                            yield dict(common, checkpoint=episode['source_id'], kind='point', space=MAP_TILE,
+                                       label=stage['native_name'], point=queue['tile'], viewport_sha256=stage['frame_sha256'],
+                                       source_receipt_sha256=stage['checkpoint_sha256'],
+                                       pointer=pointer((*measured_path, field, j, 'project_city_queues', k, 'tile')),
+                                       project=stage['project_id'], project_location_slot=stage['project_location_slot'],
+                                       production_project=queue['project'], production_minerals=queue['minerals'],
+                                       actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
                 if 'calibrated_build_text' in measured and (queue := measured.get('pending_queue')):
                     meta = dict(common, checkpoint=episode['source_id'], viewport_sha256=measured['original_frame_sha256'],
                                 source_receipt_sha256=measured['pending_snapshot_sha256'])
@@ -2114,7 +2146,9 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
                 record = rectangle(meta, ('audit', 'episodes', i, 'paint', j, 'bounds'),
                                    element['label'], element['bounds'], viewport_size=viewport)
                 x0, y0, x1, y1 = element['bounds']
-                if element['id'] in ('ok', 'ok-control', 'card-0', 'card-1') and x0 <= point[0] < x1 and y0 <= point[1] < y1:
+                element_id = element['id']
+                selectable = element_id in ('ok', 'ok-control') or (element_id.startswith('card-') and element_id[5:].isdecimal())
+                if selectable and x0 <= point[0] < x1 and y0 <= point[1] < y1:
                     controls[info['index']] = record
                 if 'rectangle' in kinds:
                     yield record
@@ -2167,7 +2201,7 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
                                    measured.get('measured_paint', {}).get('sha256'),
                                    measured.get('source_original_frame', {}).get('sha256'),
                                    measured.get('notice_frame', {}).get('sha256')}
-                for key in ('sources', 'source_frames'):
+                for key in ('sources', 'source_frames', 'original_sources'):
                     matching_frames.update(row['sha256'] for row in measured.get(key, ()) if row['name'].endswith('.png'))
                 matching_points = tuple(measured.get(key) for key in ('next_actual_ok_point', 'original_ack',
                                                                        'next_measured_original_input', 'next_original_point'))
