@@ -33,6 +33,7 @@ RECOVERED_FIELD_MODULATION_SOURCE = RECOVERED_OAK_ROLLOVER_SOURCE.with_name('cit
 RECOVERED_ARMOR_CANCEL_SOURCE = RECOVERED_FIELD_MODULATION_SOURCE.with_name('citizen-gaian-my3371.json')
 RECOVERED_SUNSPOT_SOURCE = RECOVERED_ARMOR_CANCEL_SOURCE.with_name('citizen-gaian-my3381.json')
 RECOVERED_BIO_ENGINEERING_SOURCE = RECOVERED_SUNSPOT_SOURCE.with_name('citizen-gaian-my3391.json')
+RECOVERED_VACCINE_SOURCE = RECOVERED_BIO_ENGINEERING_SOURCE.with_name('citizen-gaian-my3401.json')
 SOLAR_FLARE_SOURCE = Path('state_trace/solar-flare-campaign-observations/citizen-gaian-my2666.json')
 ASTEROID_SOURCE = Path('state_trace/asteroid-campaign-observations/citizen-gaian-my2682.json')
 COMMAND_NEXUS_SOURCE = Path('state_trace/command-nexus-campaign-observations/citizen-gaian-command-nexus.json')
@@ -2001,6 +2002,18 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
         actions = {action['index']: action for action in document['original_inputs']}
         settled_stages = {stage['id']: stage for stage in document['route']}
         for i, episode in enumerate(episodes):
+            measured = episode['measurement']
+            if 'point' in kinds and measured.get('project_id') == 84:
+                for j, queue in enumerate(measured.get('project_city_queues', ())):
+                    if queue['base_slot'] != measured['project_location_slot']:
+                        continue
+                    path = ('audit', 'episodes', i, 'measurement', 'project_city_queues', j, 'tile')
+                    yield dict(common, pointer=pointer(path), kind='point', space=MAP_TILE, point=queue['tile'],
+                               checkpoint=episode['source_id'], viewport_sha256=measured['frame_sha256'],
+                               label='The Hive Longevity Vaccine queue', source_receipt_sha256=episode['source']['sha256'],
+                               native_turn=measured['native_turn'], production_project=queue['project'],
+                               production_minerals=queue['minerals'], installed_project=measured['project_id'],
+                               actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
             info = episode.get('input')
             if info is None:
                 continue
@@ -2047,21 +2060,29 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
     if phases := geometry.get('original_episode_phases'):
         actions = {action['index']: action for action in document['original_inputs']}
         for i, stage in enumerate(phases):
-            episode = audit['episodes'][stage['episode_index']]
+            if 'episode_index' in stage:
+                event = audit['episodes'][stage['episode_index']]
+                event_id = event['source_id']
+            else:
+                event = audit['ui_measurements'][stage['notice_index']]
+                event_id = event['id']
             index, frame = stage['actual_input_index'], stage['actual_frame_sha256']
-            if stage['stage'] != episode['source_id'] or frame != actions[index]['actual_frame']['sha256']:
+            if stage['stage'] != event_id or frame != actions[index]['actual_frame']['sha256']:
                 raise ValueError('Measured episode differs from the original action receipt')
             meta = dict(common, source=geometry_source.as_posix(), viewport_sha256=frame,
                         checkpoint=stage['stage'], original_action_index=index,
-                        source_receipt_sha256=episode['source']['sha256'])
+                        source_receipt_sha256=event['source']['sha256'])
             if named := stage.get('named_frame_sha256'):
-                measured = episode['measurement']
-                measured_frame = measured.get('original_pending_frame_sha256', measured.get('current_frame_sha256'))
-                measured_point = measured.get('next_actual_ok_point', measured.get('original_ack'))
-                if named != measured_frame or named == frame or measured_point != actions[index]['point']:
+                measured = event['measurement']
+                matching_frames = {measured.get('original_pending_frame_sha256'), measured.get('current_frame_sha256'),
+                                   measured.get('measured_paint', {}).get('sha256')}
+                matching_frames.update(row['sha256'] for row in measured.get('sources', ()) if row['name'].endswith('.png'))
+                matching_points = tuple(measured.get(key) for key in ('next_actual_ok_point', 'original_ack',
+                                                                       'next_measured_original_input', 'next_original_point'))
+                if named not in matching_frames or named == frame or actions[index]['point'] not in matching_points:
                     raise ValueError('Matched episode color regions differ from their original receipt')
                 meta['measurement_reference_viewport_sha256'] = named
-            elif (index, frame) != (episode['input']['index'], episode['input']['before_frame']['sha256']):
+            elif (index, frame) != (event['input']['index'], event['input']['before_frame']['sha256']):
                 raise ValueError('Measured episode lacks the same original input frame')
             for j, element in enumerate(stage['paint']):
                 fields = {k: element[k] for k in ('role', 'measurement', 'selected') if k in element}
