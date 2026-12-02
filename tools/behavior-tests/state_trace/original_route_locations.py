@@ -55,6 +55,7 @@ RECOVERED_MARKET_DEADLINES_SOURCE = RECOVERED_HERCULES_MARKET_SOURCE.with_name('
 RECOVERED_CENTAURI_EMPATHY_SOURCE = RECOVERED_MARKET_DEADLINES_SOURCE.with_name('citizen-gaian-my3591.json')
 RECOVERED_CAPITAL_HAZE_SOURCE = RECOVERED_CENTAURI_EMPATHY_SOURCE.with_name('citizen-gaian-my3601.json')
 RECOVERED_CROPS_SOURCE = RECOVERED_CAPITAL_HAZE_SOURCE.with_name('citizen-gaian-my3611.json')
+RECOVERED_XENOEMPATHY_SOURCE = RECOVERED_CROPS_SOURCE.with_name('citizen-gaian-my3621.json')
 SOLAR_FLARE_SOURCE = Path('state_trace/solar-flare-campaign-observations/citizen-gaian-my2666.json')
 ASTEROID_SOURCE = Path('state_trace/asteroid-campaign-observations/citizen-gaian-my2682.json')
 COMMAND_NEXUS_SOURCE = Path('state_trace/command-nexus-campaign-observations/citizen-gaian-command-nexus.json')
@@ -2209,7 +2210,7 @@ def sampled_gravship_threshold_locations(document, metadata):
                        actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
 
 
-def empathy_story_and_project_locations(document, geometry, metadata, kinds, viewport):
+def book_story_locations(document, geometry, metadata, kinds, viewport):
     episodes = document['audit']['episodes']
     index, story = next((i, event) for i, event in enumerate(episodes) if 'physical_input' in event)
     witness = geometry['original_book_story_transport']
@@ -2234,6 +2235,12 @@ def empathy_story_and_project_locations(document, geometry, metadata, kinds, vie
                window_geometry_receipt_sha256=witness['original_transport_window_geometry_sha256'],
                preceding_original_action=physical['original_primary_preceding_action'],
                following_original_action=physical['original_primary_following_action'])
+
+def empathy_story_and_project_locations(document, geometry, metadata, kinds, viewport):
+    yield from book_story_locations(document, geometry, metadata, kinds, viewport)
+    if 'point' not in kinds:
+        return
+    episodes = document['audit']['episodes']
     stages = {s['year']:s for s in document['route']}
     for i, event in enumerate(episodes):
         if 'hive-empath-guild-' not in event['source_id']:
@@ -2338,6 +2345,61 @@ def crops_and_satellite_native_locations(document, metadata):
                        actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
 
 
+def crop_expiry_locations(document, metadata):
+    stages = {stage['year']: stage for stage in document['route']}
+    i, closure = next((i, event) for i, event in enumerate(document['audit']['episodes'])
+                      if event['source_id'].endswith('capital-crops-settled-calendar'))
+    path = ('audit', 'episodes', i, 'measurement', 'original_settlements')
+    for j, phase in enumerate(closure['measurement']['original_settlements']):
+        if (stage := stages.get(phase['year'])) is None:
+            continue
+        if phase['world']['sha256'] != stage['source']['checkpoint_sha256']:
+            raise ValueError('Original crop observation differs from its strict settlement')
+        for k, city in enumerate(phase['cities']):
+            yield dict(metadata, checkpoint=stage['id'], kind='point', space=MAP_TILE,
+                       label=city['name'], point=city['tile'], native_turn=phase['native_turn'],
+                       viewport_sha256=stage['source']['frame_sha256'], source_receipt_sha256=phase['sample']['sha256'],
+                       pointer=pointer((*path, j, 'cities', k, 'tile')),
+                       native_city_effect_byte=city['raw_city_byte_292'], original_city_row_sha256=city['raw_native_row_sha256'],
+                       stored_intakes=city['stored_intakes'],
+                       actor={'kind': 'base', 'owner_slot': 1, 'native_slot': city['slot']})
+
+
+def xenoempathy_site_locations(document, metadata):
+    events = document['audit']['episodes']
+    i, closure = next((i, event) for i, event in enumerate(events)
+                      if event['source_id'].endswith('xenoempathy-dome-authorization-completion-and-installed'))
+    path = ('audit', 'episodes', i, 'measurement')
+    stages = {stage['year']: stage for stage in document['route']}
+    observed = closure['measurement']
+    for j, phase in enumerate(observed['original_settled_worlds']):
+        stage = stages[phase['year']]
+        if phase['world']['sha256'] != stage['source']['checkpoint_sha256']:
+            raise ValueError('Original Morgan Collections queue differs from its strict settlement')
+        queue = phase['direct_original_queue']
+        yield dict(metadata, checkpoint=stage['id'], kind='point', space=MAP_TILE,
+                   label='Morgan Collections', point=queue['tile'],
+                   viewport_sha256=stage['source']['frame_sha256'], source_receipt_sha256=phase['world']['sha256'],
+                   pointer=pointer((*path, 'original_settled_worlds', j, 'direct_original_queue', 'tile')),
+                   production_project=queue['project'], production_minerals=queue['minerals'],
+                   actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
+    auth = next(e for e in events if e['source_id'].endswith('dome-authorization.measured-control'))
+    built = next(e for e in events if e['source_id'].endswith('dome-completion.measured-control'))
+    installed_route = stages[closure['year']]
+    scopes = ((auth['source_id'], auth['input']['before_frame']['sha256']),
+              (built['source_id'], built['input']['before_frame']['sha256']),
+              (installed_route['id'], installed_route['source']['frame_sha256']))
+    for j, (sample, (checkpoint, frame)) in enumerate(zip(observed['native_registry_samples'], scopes, strict=True)):
+        queue, = sample['native_queue']
+        yield dict(metadata, checkpoint=checkpoint, kind='point', space=MAP_TILE,
+                   label='The Xenoempathy Dome', point=queue['tile'], native_turn=sample['native_turn'],
+                   viewport_sha256=frame, source_receipt_sha256=sample['source']['sha256'],
+                   pointer=pointer((*path, 'native_registry_samples', j, 'native_queue', 0, 'tile')),
+                   project=78, project_location_slot=sample['installed'],
+                   production_project=queue['project'], production_minerals=queue['minerals'],
+                   actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
+
+
 def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source=RECOVERED_SAVE_SOURCE):
     geometry_source = source.with_name(f'{source.stem}-geometry.json')
     path = directory / source
@@ -2369,6 +2431,11 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
         yield from capital_haze_city_locations(document, common)
     if 'point' in kinds and source == RECOVERED_CROPS_SOURCE:
         yield from crops_and_satellite_native_locations(document, common)
+    if source == RECOVERED_XENOEMPATHY_SOURCE:
+        yield from book_story_locations(document, geometry, common, kinds, viewport)
+        if 'point' in kinds:
+            yield from xenoempathy_site_locations(document, common)
+            yield from crop_expiry_locations(document, common)
     if source == RECOVERED_OAK_GRAVSHIP_SOURCE:
         provenance = dict(common, source=geometry_source.as_posix(), case=f'{source.stem}-oak-gravship')
         yield from oak_gravship_locations(document, geometry['same_year_oak_gravship'],
