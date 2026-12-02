@@ -1160,6 +1160,42 @@ def rover_field_order_locations(document, metadata, viewport):
         yield entry
 
 
+def garrison_campaign_locations(document, metadata, viewport):
+    geometry = {row['checkpoint']: (i, row) for i, row in enumerate(document['human_measured_geometry'])}
+    for i, world in enumerate(document['native_location_worlds']):
+        checkpoint = world['stage']
+        _, frame = geometry[checkpoint]
+        observed = dict(metadata, checkpoint=checkpoint, kind='point', space=MAP_TILE,
+                        viewport_sha256=frame['viewport_frame_sha256'], source_receipt_sha256=world['native_receipts'][0])
+        for group, kind in (('units', 'unit'), ('bases', 'base')):
+            for j, row in enumerate(world[group]):
+                slot, owner = row['native_slot'], row['owner']
+                yield dict(observed, pointer=json_pointer(('native_location_worlds', i, group, j, 'tile')),
+                           point=row['tile'], label=row.get('prototype_name', f'Faction {owner} {kind} {slot}'),
+                           tile_visibility_mask=row['tile_visibility_mask'],
+                           actor={'kind': kind, 'owner_slot': owner, 'native_slot': slot})
+
+    receipt = document['private_receipts'][0]['turn-hardware.private.jsonl']
+    for i, event in enumerate(document['original_hardware_events']):
+        if event['kind'] not in ('allocator-return', 'production-return') or 'actor' not in event:
+            continue
+        actor = event['actor']
+        yield dict(metadata, checkpoint=f"{event['kind']}-{i}", kind='point', space=MAP_TILE,
+                   source_receipt_sha256=receipt, pointer=json_pointer(('original_hardware_events', i, 'actor', 'tile')),
+                   point=actor['tile'], label=document['target']['completed_recipe']['name'], home_base_id=actor['home'],
+                   native_design_id=actor['design'], native_turn=event['turn'],
+                   actor={'kind': 'unit', 'owner_slot': actor['owner'], 'native_slot': actor['slot']})
+
+    for i, action in enumerate(document['actual_inputs']):
+        checkpoint = action['stage']
+        j, frame = geometry[checkpoint]
+        k = next(k for k, element in enumerate(frame['observed_elements']) if element['id'] == action['element'])
+        yield dict(metadata, checkpoint=checkpoint, viewport_size=viewport, viewport_sha256=action['frame_sha256'],
+                   kind='point', space=VIEWPORT_SPACE, label=action['label'], point=action['point'],
+                   pointer=json_pointer(('actual_inputs', i, 'point')),
+                   control_pointer=json_pointer(('human_measured_geometry', j, 'observed_elements', k, 'bounds')))
+
+
 def campaign_locations(directory, kinds=('rectangle',)):
     """List locations from recorded single campaigns with their own provenance."""
     state_trace = directory / 'state_trace'
@@ -1241,6 +1277,8 @@ def campaign_locations(directory, kinds=('rectangle',)):
             yield from rover_cold_load_locations(data, metadata, viewport)
         if 'point' in kinds and 'previous_cold_rename_observation_sha256' in manifest:
             yield from rover_field_order_locations(data, metadata, viewport)
+        if 'point' in kinds and 'original_hardware_observer_sha256' in manifest and 'native_location_worlds' in data:
+            yield from garrison_campaign_locations(data, metadata, viewport)
     if 'rectangle' in kinds:
         reload_directory = directory / 'state_trace' / 'original-campaign-reload-observations'
         for source in sorted(reload_directory.glob('*.json')):
