@@ -42,6 +42,7 @@ RECOVERED_BOOM_EXPIRY_SOURCE = RECOVERED_MMI_SOURCE.with_name('citizen-gaian-my3
 RECOVERED_OAK_STOCK_SOURCE = RECOVERED_BOOM_EXPIRY_SOURCE.with_name('citizen-gaian-my3461.json')
 RECOVERED_DIGITAL_SENTIENCE_SOURCE = RECOVERED_OAK_STOCK_SOURCE.with_name('citizen-gaian-my3471.json')
 RECOVERED_CYBERNETIC_SOURCE = RECOVERED_DIGITAL_SENTIENCE_SOURCE.with_name('citizen-gaian-my3481.json')
+RECOVERED_HERCULES_RECESSION_SOURCE = RECOVERED_CYBERNETIC_SOURCE.with_name('citizen-gaian-my3491.json')
 SOLAR_FLARE_SOURCE = Path('state_trace/solar-flare-campaign-observations/citizen-gaian-my2666.json')
 ASTEROID_SOURCE = Path('state_trace/asteroid-campaign-observations/citizen-gaian-my2682.json')
 COMMAND_NEXUS_SOURCE = Path('state_trace/command-nexus-campaign-observations/citizen-gaian-command-nexus.json')
