@@ -89,4 +89,17 @@ class ClassicRivalColonyTurn250Tests(CadenceSlice, unittest.TestCase):
         self.assertEqual((action['bounds'],action['input_viewport_point']),([140,1,491,21],[315,11]))
         rects = [r for r in campaign_locations(ROOT,('rectangle',)) if r['case']==self.case]
         self.assertTrue(any(r['space']==VIEWPORT_SPACE and r['checkpoint']==action['from'] and r['bounds']==action['bounds'] for r in rects))
+        points = [r for r in campaign_locations(ROOT, ('point',))
+                  if r['case'] in (self.case, f'classic-rival-colony-cadence-continue-turn-{self.end_turn - 10}')]
+        activation, = (r for r in points if r['case'] == self.case and r['checkpoint'] == prefix+'map'
+                       and r['space'] == VIEWPORT_SPACE)
+        target, = (r for r in points if r['pointer'] == activation['target_tile_pointer'])
+        region, = (r for r in rects if r['pointer'] == activation['control_pointer'])
+        self.assertEqual((activation['point'], target['point'], region['bounds']), ([528, 360], [67, 59], [510, 348, 545, 371]))
+        self.assertTrue(activation['target_canvas_pointer'].endswith('/map_pick/point'))
+        road = {r['pointer']: r for r in points if r['label'] == 'Original road target'}
+        pending, settled = (road[f'/road_target_native_samples/{i}/target/tile'] for i in (3, 4))
+        self.assertEqual((pending['point'], settled['point']), ([67, 59], [67, 59]))
+        self.assertEqual([r['terrain_state']['road'] for r in (pending, settled)], [False, True])
+        self.assertNotEqual(pending['source_receipt_sha256'], settled['source_receipt_sha256'])
         self.assertTrue(digest(self.record['provenance']['post_save_field_receipt_sha256']))
