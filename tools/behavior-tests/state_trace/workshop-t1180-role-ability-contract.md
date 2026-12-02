@@ -1,0 +1,15 @@
+# Original TRACE1180 Former equipment and Special Ability eligibility
+
+Each replay loads the exact protected stock original Alien Crossfire save on MY3281 in a fresh original process and Wine prefix. It verifies the native world against the pinned named Reactor archive and tests an existing registered design through ordinary original Workshop controls.
+
+| Original action | Observed state |
+| --- | --- |
+| Open the original roster card `6. FUNGICIDA` | The selected d69 recipe is Speeder, Terraforming Unit, No Armor, Quantum Chamber and Fungicide Tanks. The original shows 48 minerals. Selection changes its registered raw flags from 133 to 5 while the other recipe fields and world stay fixed. |
+| Open Special Ability 1 and Cancel | The original picker opens with No Special Ability highlighted, while the actual d69 draft still has ability mask 8192. Fungicide Tanks is visible at index 6 with Cost 1. Cancel preserves the draft. |
+| Select Laser on the original Weapon screen | The original moves to unregistered working d74. Equipment changes from 18 to 1, and ability mask 8192 becomes zero. Speeder, No Armor and Quantum remain. The visible ability becomes None and the quote drops to 40. |
+| Inspect the Laser Special Ability 1 list and use the measured down arrow twice | The original presents 12, 12 and 11 visible rows at the three scroll positions, advancing one row each time. The first scroll exposes Non-Lethal Methods after Nerve Gas Pods. The second shows painted empty space where the final visible row had been. The 13 contiguous observed entries omit Fungicide Tanks. The working draft stays unchanged across the scrolls. |
+| Cancel the ability picker and choose Terraforming Unit | The visible equipment card changes d74 back to equipment 18. Ability mask zero and quote 40 persist. The original preview reads `QUANTUM FORMERS`. |
+| Reopen Special Ability 1, select Fungicide Tanks, then click its OK | The row is available again at original Cost 1. The click highlights it while the native mask remains zero. OK changes the native draft to 8192 and the preview to `FUNGICIDAL QUANTUM FORMERS` at 48 minerals. |
+| Cancel the working design and reopen the registered card | The original reselects d69 with its existing recipe and quote. Slot 74 never enters the original registry. |
+
+The recorded world scope guards all seven factions, all 2,048 actors, map and city locations, city queues and energy balances. Selecting the original roster card produces the sole measured registered flag change. The archive covers the same original chassis, armor and reactor with two equipment choices. It includes both original equipment-picker views, visible ability rows and glyphs, focus, scroll arrows and thumb, empty row, and relevant draft and confirmation controls at 1024×768. No Apply, Save or ordinary turn occurs. Raw sources, frames and full native receipts stay private. Re-record through a protected read-only original namespace using `compare.py record --repeat 2` with the case and adapter in this package.
