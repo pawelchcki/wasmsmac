@@ -46,6 +46,8 @@ RECOVERED_HERCULES_RECESSION_SOURCE = RECOVERED_CYBERNETIC_SOURCE.with_name('cit
 RECOVERED_NESSUS_ASTEROID_SOURCE = RECOVERED_HERCULES_RECESSION_SOURCE.with_name('citizen-gaian-my3501.json')
 RECOVERED_GRAVSHIP_SOURCE = RECOVERED_NESSUS_ASTEROID_SOURCE.with_name('citizen-gaian-my3511.json')
 RECOVERED_OAK_GRAVSHIP_SOURCE = RECOVERED_GRAVSHIP_SOURCE.with_name('citizen-gaian-my3521.json')
+RECOVERED_APPLIED_GRAVITONICS_SOURCE = RECOVERED_OAK_GRAVSHIP_SOURCE.with_name('citizen-gaian-my3531.json')
+RECOVERED_REPEAT_SUNSPOT_SOURCE = RECOVERED_APPLIED_GRAVITONICS_SOURCE.with_name('citizen-gaian-my3541.json')
 SOLAR_FLARE_SOURCE = Path('state_trace/solar-flare-campaign-observations/citizen-gaian-my2666.json')
 ASTEROID_SOURCE = Path('state_trace/asteroid-campaign-observations/citizen-gaian-my2682.json')
 COMMAND_NEXUS_SOURCE = Path('state_trace/command-nexus-campaign-observations/citizen-gaian-command-nexus.json')
@@ -2166,6 +2168,23 @@ def oak_gravship_locations(document, geometry, native_metadata, viewport_metadat
                        actor={'kind': 'unit', 'owner_slot': actor['owner'], 'native_slot': actor['runtime_id']})
 
 
+def settled_gravship_city_locations(document, metadata):
+    index, event = next((i, event) for i, event in enumerate(document['audit']['episodes'])
+                        if event['source_id'].endswith('gravship-two-city-settled-production'))
+    for i, (stage, sample) in enumerate(zip(document['route'], event['measurement']['samples'], strict=True)):
+        source = stage['source']
+        if sample['source']['sha256'] != source['checkpoint_sha256']:
+            raise ValueError('Production sample differs from its original strict settlement')
+        for field in ('children_of_earth_original_tile_sample', 'resplendent_oak_original_tile_sample'):
+            queue = sample[field]['queue']
+            yield dict(metadata, checkpoint=stage['id'], kind='point', space=MAP_TILE,
+                       label=field.removesuffix('_original_tile_sample').replace('_', ' ').title(), point=queue['tile'],
+                       pointer=pointer(('audit', 'episodes', index, 'measurement', 'samples', i, field, 'queue', 'tile')),
+                       source_receipt_sha256=source['checkpoint_sha256'], viewport_sha256=source['frame_sha256'],
+                       production_project=queue['project'], production_minerals=queue['minerals'],
+                       actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
+
+
 def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source=RECOVERED_SAVE_SOURCE):
     geometry_source = source.with_name(f'{source.stem}-geometry.json')
     path = directory / source
@@ -2184,6 +2203,8 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
                   case=source.stem, observation_mode=document['mode'], original_epoch='recovery')
     audit = document['audit']
     linked_nessus_actions = set()
+    if 'point' in kinds and source in (RECOVERED_APPLIED_GRAVITONICS_SOURCE, RECOVERED_REPEAT_SUNSPOT_SOURCE):
+        yield from settled_gravship_city_locations(document, common)
     if source == RECOVERED_OAK_GRAVSHIP_SOURCE:
         provenance = dict(common, source=geometry_source.as_posix(), case=f'{source.stem}-oak-gravship')
         yield from oak_gravship_locations(document, geometry['same_year_oak_gravship'],
@@ -2457,14 +2478,15 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
                     matching_frames.update(row['sha256'] for row in measured.get(key, ()) if row['name'].endswith('.png'))
                 matching_points = tuple(measured.get(key) for key in ('next_actual_ok_point', 'original_ack',
                                                                        'next_measured_original_input', 'next_original_point',
-                                                                       'next_measured_point', 'next_actual_original_input'))
+                                                                       'next_measured_point', 'next_measured_input',
+                                                                       'next_actual_original_input'))
                 if named not in matching_frames or named == frame or actions[index]['point'] not in matching_points:
                     raise ValueError('Matched episode color regions differ from their original receipt')
                 meta['measurement_reference_viewport_sha256'] = named
             elif (index, frame) != (event['input']['index'], event['input']['before_frame']['sha256']):
                 raise ValueError('Measured episode lacks the same original input frame')
             for j, element in enumerate(stage['paint']):
-                fields = {k: element[k] for k in ('role', 'measurement', 'selected') if k in element}
+                fields = {k: element[k] for k in ('role', 'measurement', 'selected', 'native_id') if k in element}
                 record = rectangle(meta, ('original_episode_phases', i, 'paint', j, 'bounds'),
                                    element['label'], element['bounds'], viewport_size=viewport, **fields)
                 if named:
