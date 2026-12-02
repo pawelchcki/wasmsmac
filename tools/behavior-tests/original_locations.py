@@ -142,6 +142,7 @@ DOME_REPLAY_CONTRACTS = {
     'reference.workshop_t1070_dome_hurry_partial_cancel.v1',
     'reference.workshop_t1070_dome_governor_production.v1',
     'reference.workshop_t1070_dome_governor_enable.v1',
+    'reference.workshop_t1070_dome_governor_off.v1',
 }
 
 DOME_RADIUS_CONTRACTS = {
@@ -203,6 +204,7 @@ TRACE_CLICK_CONTRACTS = {
     'reference.workshop_t1070_dome_hurry_partial_cancel.v1',
     'reference.workshop_t1070_dome_governor_production.v1',
     'reference.workshop_t1070_dome_governor_enable.v1',
+    'reference.workshop_t1070_dome_governor_off.v1',
     'game.children_of_earth_aerospace_replay.v1',
     'game.ai_late_recycling_tanks.v1',
     'game.ai_late_hab_complex.v1',
@@ -808,8 +810,9 @@ def locations(directory, kinds=('rectangle',)):
                                     and control in ('capital', 'advanced-settings', 'manage-production', 'ok', 'cancel')):
                                 entry['target_tile_pointer'] = json_pointer(('observations', index, 'output',
                                                                              *stage_path, 'queue', 'tile'))
-                            if (contract == 'reference.workshop_t1070_dome_governor_enable.v1'
-                                    and path[0] == 'trace' and control in ('capital-map-tile', 'governor')):
+                            if (contract in ('reference.workshop_t1070_dome_governor_enable.v1',
+                                             'reference.workshop_t1070_dome_governor_off.v1')
+                                    and path[0] == 'trace' and control in ('capital-map-tile', 'governor', 'close-city')):
                                 entry['target_tile_pointer'] = json_pointer(('observations', index, 'output',
                                                                              *stage_path, 'queue', 'tile'))
                             if contract == DOME_TRANSFER_CONTRACT:
