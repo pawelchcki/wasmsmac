@@ -14,6 +14,7 @@ from state_trace.garden_riot_locations import garden_riot_locations
 from state_trace.habitation_dome_availability import original_locations as habitation_dome_locations
 from state_trace.lal_organic_council_locations import lal_organic_council_locations
 from state_trace.new_jerusalem_campaign_locations import new_jerusalem_campaign_locations
+from state_trace.original_resonance_locations import resonance_workshop_locations
 from state_trace.original_route_locations import (
     RECOVERED_ARMOR_CANCEL_SOURCE, RECOVERED_BIO_ENGINEERING_SOURCE,
     RECOVERED_FIELD_MODULATION_SOURCE, RECOVERED_OAK_ROLLOVER_SOURCE,
@@ -1558,6 +1559,7 @@ def campaign_locations(directory, kinds=('rectangle',)):
     yield from recovered_save_campaign_locations(directory, kinds, source=RECOVERED_RESERVE_SOURCE)
     yield from recovered_save_campaign_locations(directory, kinds, source=RECOVERED_RESEARCH_SOURCE)
     yield from dual_workshop_campaign_locations(directory, kinds)
+    yield from resonance_workshop_locations(directory, kinds)
     yield from recovered_save_campaign_locations(directory, kinds, source=RECOVERED_OAK_ROLLOVER_SOURCE)
     yield from recovered_save_campaign_locations(directory, kinds, source=RECOVERED_FIELD_MODULATION_SOURCE)
     yield from recovered_save_campaign_locations(directory, kinds, source=RECOVERED_ARMOR_CANCEL_SOURCE)
