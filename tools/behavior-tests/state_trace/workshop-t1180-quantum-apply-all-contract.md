@@ -1,0 +1,9 @@
+# Original TRACE1180 Quantum Trance Yes to All with one current project
+
+Two fresh original Alien Crossfire processes load protected TRACE1180 at native 1181, MY3281. They repeat the exact accepted default-Yes route through the initial Production Chief offer. The original Apply has already registered Quantum Trance Scout Squad in slot 74 and marked the older Fission Trance Scout Infantry, slot 72, obsolete 2 with raw flags 5.
+
+The original unchecked campaign copy has one matching owned active production project. Resplendent Oak at [4,38] holds project 72, five minerals and an empty waiting queue. Children of Earth remains on Stockpile Energy. The measured Production Chief wording offers the upgrade of future production at no cost. Yes is the initial focus. This route selects the actual Yes to All row at [225,430] and records the distinct original selection paint. The complete guarded native state holds until the separate measured OK at [511,460].
+
+OK changes only Oak’s active project to 74 in the observed city and queue tables. Mineral stock, waiting lists, treasuries, all 2,048 actors, map and registered designs hold across the confirmation. The settled Workshop sample matches the already recorded default Yes at this single-current-project boundary, with the original 48-mineral Quantum Squad preview. This route records one current project and ends in the same year with the Workshop open. Separate evidence is needed for additional projects or later turns.
+
+To regenerate, run `compare.py record --repeat 2 --jobs 1` with the original adapter and `--inputs`, `--assets`, `--wine` and `--artifacts` under the protected read-only TRACE1180 mapping with the live primary concealed. Typed public results reference the accepted default-Yes archive. Complete native worlds, original screenshots and actual input receipts remain owner-only.
