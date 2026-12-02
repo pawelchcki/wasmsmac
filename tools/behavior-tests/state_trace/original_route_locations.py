@@ -36,6 +36,7 @@ RECOVERED_BIO_ENGINEERING_SOURCE = RECOVERED_SUNSPOT_SOURCE.with_name('citizen-g
 RECOVERED_VACCINE_SOURCE = RECOVERED_BIO_ENGINEERING_SOURCE.with_name('citizen-gaian-my3401.json')
 RECOVERED_NETWORK_OVERLOAD_SOURCE = RECOVERED_VACCINE_SOURCE.with_name('citizen-gaian-my3411.json')
 RECOVERED_NETWORK_NODE_SOURCE = RECOVERED_NETWORK_OVERLOAD_SOURCE.with_name('citizen-gaian-my3421.json')
+RECOVERED_HAIL_SOURCE = RECOVERED_NETWORK_NODE_SOURCE.with_name('citizen-gaian-my3431.json')
 SOLAR_FLARE_SOURCE = Path('state_trace/solar-flare-campaign-observations/citizen-gaian-my2666.json')
 ASTEROID_SOURCE = Path('state_trace/asteroid-campaign-observations/citizen-gaian-my2682.json')
 COMMAND_NEXUS_SOURCE = Path('state_trace/command-nexus-campaign-observations/citizen-gaian-command-nexus.json')
@@ -2058,6 +2059,25 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
                             yield rectangle(meta, path, field.replace('_', ' ').title(), readback[bounds],
                                             viewport_size=viewport, role=role, value=readback['value'])
             if 'point' in kinds:
+                if solar := measured.get('lost_solar'):
+                    meta = dict(common, checkpoint=episode['source_id'], viewport_sha256=measured['notice_frame']['sha256'],
+                                source_receipt_sha256=episode['source']['sha256'])
+                    city = measured['original_location']['base']
+                    yield dict(meta, pointer=pointer((*measured_path, 'original_location', 'base')),
+                               kind='point', space=MAP_TILE, label=measured['original_location']['label'],
+                               point=[city['x'], city['y']], actor={'kind': 'base', 'owner_slot': city['owner'],
+                                                                  'native_slot': city['runtime_id']})
+                    for j, collector in enumerate(solar):
+                        yield dict(meta, pointer=pointer((*measured_path, 'lost_solar', j, 'tile')),
+                                   kind='point', space=MAP_TILE, label='Lost Solar Collector', point=collector['tile'],
+                                   changed_item_mask=collector['hailing_item_xor'])
+                if 'related_geographic_region_changes' in measured and 'source_frames' in measured:
+                    meta = dict(common, checkpoint=episode['source_id'], viewport_sha256=measured['source_frames'][0]['sha256'],
+                                source_receipt_sha256=episode['source']['sha256'])
+                    for j, change in enumerate(measured['related_geographic_region_changes']):
+                        yield dict(meta, pointer=pointer((*measured_path, 'related_geographic_region_changes', j, 'tile')),
+                                   kind='point', space=MAP_TILE, label='Measured nutrient resource change', point=change['tile'],
+                                   changed_item_mask=change['pending_delta']['items_xor'])
                 for j, city in enumerate(measured.get('facility_native_pending', ())):
                     meta = dict(common, checkpoint=episode['source_id'], source_receipt_sha256=episode['source']['sha256'],
                                 viewport_sha256=measured['source_original_frame']['sha256'])
@@ -2145,8 +2165,10 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
                 measured = event['measurement']
                 matching_frames = {measured.get('original_pending_frame_sha256'), measured.get('current_frame_sha256'),
                                    measured.get('measured_paint', {}).get('sha256'),
-                                   measured.get('source_original_frame', {}).get('sha256')}
-                matching_frames.update(row['sha256'] for row in measured.get('sources', ()) if row['name'].endswith('.png'))
+                                   measured.get('source_original_frame', {}).get('sha256'),
+                                   measured.get('notice_frame', {}).get('sha256')}
+                for key in ('sources', 'source_frames'):
+                    matching_frames.update(row['sha256'] for row in measured.get(key, ()) if row['name'].endswith('.png'))
                 matching_points = tuple(measured.get(key) for key in ('next_actual_ok_point', 'original_ack',
                                                                        'next_measured_original_input', 'next_original_point'))
                 if named not in matching_frames or named == frame or actions[index]['point'] not in matching_points:
