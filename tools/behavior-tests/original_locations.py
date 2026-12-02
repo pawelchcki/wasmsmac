@@ -1082,6 +1082,11 @@ def campaign_geometry(elements, path, checkpoint, viewport, metadata, kinds):
                      label=label, space=space, kind=kind)
         entry['bounds' if kind == 'rectangle' else 'point'] = value
         entry.update(element_metadata(elements, field, space))
+        if (kind == 'rectangle' and isinstance(elements, dict) and elements.get('view') == 'laboratory-summary'
+                and field[0] in ('counters', 'forecast', 'tech_progress')):
+            reading = at_path(elements, field[:2])
+            entry.update({key: reading[key] for key in ('painted_value', 'painted_years', 'painted_year',
+                                                       'painted_percent', 'discipline') if key in reading})
         if kind == 'rectangle' and field[:1] == ('visible_contacts',):
             contact = at_path(elements, field[:2])
             if 'native_faction_slot' in contact:
@@ -1752,7 +1757,20 @@ def campaign_locations(directory, kinds=('rectangle',)):
                 frame['viewport_sha256'] = measured['viewport_frame_sha256']
             elif classic_colony:
                 frame['viewport_sha256'] = measured['frame_sha256']
-            yield from campaign_geometry(elements, path, checkpoint, viewport, frame, kinds)
+            for entry in campaign_geometry(elements, path, checkpoint, viewport, frame, kinds):
+                if (slot := entry.get('observed_contact_faction_slot')) is not None and (
+                        readback := data.get('pre_advance_commlink')):
+                    if any(check['frame_sha256'] == frame.get('viewport_sha256')
+                           and check['native_world_sha256'] == measured.get('native_world_sha256')
+                           for check in readback['source_checks']):
+                        faction_index, = (i for i, faction in enumerate(readback['native_faction_counts'])
+                                          if faction['slot'] == slot)
+                        entry['related_native_faction'] = {
+                            'source': frame['source'],
+                            'pointer': json_pointer(('pre_advance_commlink', 'native_faction_counts', faction_index)),
+                            'source_receipt_sha256': measured['native_world_sha256'],
+                        }
+                yield entry
             if ('point' in kinds and classic_colony and isinstance(elements, dict)
                     and elements.get('view') == 'laboratory-summary' and elements['selected_tab'] == 'bases'):
                 for j, row in enumerate(elements['rows']):

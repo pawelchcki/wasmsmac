@@ -107,11 +107,12 @@ class MarketChainPublishedTests(unittest.TestCase):
         count = 0
         for original, _, rows in self.archives.values():
             doc = json.loads(original)
-            chain = next(e for e in doc['audit']['episodes'] if e['source_id'].endswith('market-notice-chain'))
-            actions = [notice['original_control'] for s in chain['measurement']['original_samples']
-                       for notice in s['original_notices']]
+            episode_index, chain = next((i, e) for i, e in enumerate(doc['audit']['episodes'])
+                                        if e['source_id'].endswith('market-notice-chain'))
+            samples = chain['measurement']['original_samples']
+            actions = [notice['original_control'] for sample in samples for notice in sample['original_notices']]
             self.assertEqual(len(actions), 10)
-            for action in actions:
+            for i, (action, sample) in enumerate(zip(actions, samples, strict=True)):
                 clicks = [r for r in rows if r['kind'] == 'point' and r.get('original_action_index') == action['index']]
                 click, = clicks
                 expected = click['related_control']
@@ -120,7 +121,17 @@ class MarketChainPublishedTests(unittest.TestCase):
                 self.assertEqual((click['point'], control['bounds']), ([511,432], [182,422,840,442]))
                 self.assertEqual(click['viewport_sha256'], control['viewport_sha256'])
                 self.assertEqual('control_region_rgb_sha256' in click, action['index'] == 2418)
+                base = f'/audit/episodes/{episode_index}/measurement/original_samples/{i}'
+                self.assertEqual(click['related_native_market'], {
+                    'prior': {'source': click['source'], 'pointer': f'{base}/prior_ordinary',
+                              'source_receipt_sha256': sample['prior_ordinary']['source']['sha256']},
+                    'pending': {'source': click['source'], 'pointer': f'{base}/original_notices/0',
+                                'source_receipt_sha256': sample['original_notices'][0]['native_world']['sha256']},
+                    'following': {'source': click['source'], 'pointer': f'{base}/followed_ordinary',
+                                  'source_receipt_sha256': sample['followed_ordinary']['source']['sha256']},
+                })
                 count += 1
+            self.assertEqual(sum('related_native_market' in r for r in rows), 10)
         self.assertEqual(count, 20)
 
     def test_original_hercules_control_and_measured_native_production_worlds(self):

@@ -108,6 +108,13 @@ class ClassicRivalColonyTurn390Tests(ContinuingReportCadence, unittest.TestCase)
                         and 'observed_contact_faction_slot' in r]
             self.assertEqual({r['observed_contact_faction_slot'] for r in contacts}, {6})
             self.assertTrue(any(r['label'] == 'TRUCE' for r in contacts))
+            self.assertEqual(len(contacts), 3)
+            for contact in contacts:
+                self.assertEqual(contact['related_native_faction'], {
+                    'source': contact['source'], 'pointer': '/pre_advance_commlink/native_faction_counts/5',
+                    'source_receipt_sha256': self.checkpoints[checkpoint]['native_world_sha256'],
+                })
+        self.assertEqual(sum('related_native_faction' in r for r in rows), 6)
         changes = [r for r in rows if r['space'] == MAP_TILE and
                    r['pointer'].startswith('/observed_city_ownership_changes/')]
         bases = [r for r in changes if r['actor']['kind'] == 'base']

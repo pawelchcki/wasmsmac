@@ -2586,6 +2586,24 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
             if 'rectangle' in kinds:
                 yield record
     if 'point' in kinds:
+        market_readbacks = {}
+        if source in (RECOVERED_HERCULES_MARKET_SOURCE, RECOVERED_MARKET_DEADLINES_SOURCE):
+            episode_index, chain = next((i, episode) for i, episode in enumerate(audit['episodes'])
+                                        if episode['source_id'].endswith('market-notice-chain'))
+            for i, sample in enumerate(chain['measurement']['original_samples']):
+                pending, = sample['original_notices']
+                paths = ('audit', 'episodes', episode_index, 'measurement', 'original_samples', i)
+                index = pending['original_control']['index']
+                if index in market_readbacks:
+                    raise ValueError('Duplicate original Market acknowledgment')
+                market_readbacks[index] = (pending['original_control'], {
+                    'prior': dict(source=source.as_posix(), pointer=pointer((*paths, 'prior_ordinary')),
+                                  source_receipt_sha256=sample['prior_ordinary']['source']['sha256']),
+                    'pending': dict(source=source.as_posix(), pointer=pointer((*paths, 'original_notices', 0)),
+                                    source_receipt_sha256=pending['native_world']['sha256']),
+                    'following': dict(source=source.as_posix(), pointer=pointer((*paths, 'followed_ordinary')),
+                                      source_receipt_sha256=sample['followed_ordinary']['source']['sha256']),
+                })
         for i, action in enumerate(document['original_inputs']):
             index = action['index']
             if 'point' not in action or index in linked_nessus_actions:
@@ -2615,6 +2633,12 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
                             control_region_rgb_sha256=click['matched_rgb_regions'][click['element']])
                 if transport:
                     meta['transport_receipt_sha256'] = transport
+            if index in market_readbacks:
+                original_control, readbacks = market_readbacks[index]
+                if ('related_control' not in meta
+                        or any(original_control[key] != action[key] for key in ('index', 'action', 'point', 'native_year'))):
+                    raise ValueError('Original Market acknowledgment differs from its native readbacks')
+                meta['related_native_market'] = readbacks
             yield dict(meta, pointer=pointer(('original_inputs', i, 'point')), kind='point',
                        space=VIEWPORT_SPACE, label=label, point=action['point'], viewport_size=viewport)
         for i, settlement in enumerate(audit.get('settled_market', ())):

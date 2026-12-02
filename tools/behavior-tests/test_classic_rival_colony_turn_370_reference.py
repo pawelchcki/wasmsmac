@@ -137,6 +137,15 @@ class ClassicRivalColonyTurn370Tests(ContinuingReportCadence, unittest.TestCase)
                          [[60,539],[25,376],[280,510],[175,585],[69,585],[635,520]])
         self.assertTrue(all(r['viewport_sha256'] == rectangles[r['control_pointer']]['viewport_sha256']
                             for r in lab_inputs))
+        technology = {r['pointer'].split('/observed_elements/', 1)[1]: r for r in rectangles.values()
+                      if r['checkpoint'] == 'pre370-laboratory-technology'}
+        self.assertEqual([technology[f'counters/{key}/bounds']['painted_value']
+                          for key in ('cost', 'accumulated', 'per_turn')], [96, 6, 2])
+        self.assertEqual(technology['forecast/interval/bounds']['painted_years'], 48)
+        forecast = technology['forecast/next/bounds']
+        self.assertEqual((forecast['painted_years'], forecast['painted_year']), (45, 2506))
+        self.assertEqual([technology[f'tech_progress/{i}/label/bounds']['painted_percent'] for i in range(4)],
+                         [28, 21, 9, 6])
         labs, = (r for r in rows if r['kind'] == 'point' and r.get('painted_labs_per_year') == 2)
         self.assertEqual((labs['space'], labs['point'], labs['actor']['native_slot']), (MAP_TILE, [67,57], 0))
         self.assertEqual(rectangles[labs['related_paint_pointer']]['bounds'], [15,609,96,619])
