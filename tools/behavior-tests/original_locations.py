@@ -230,6 +230,9 @@ FORMER_CONTROL_TRACE_CONTRACTS = {
     'state_trace.gaian_former_aquifer_and_mine.v1',
     'state_trace.gaian_former_construction_to.v1',
     'state_trace.gaian_former_automation.v1',
+    'state_trace.classic_former_work.v1',
+    'state_trace.classic_former_automation.v1',
+    'state_trace.classic_former_tube_completion.v1',
 }
 LAND_FORMER_HEIGHT_CONTRACTS = {
     'state_trace.land_former_height_raise.v1',
@@ -893,6 +896,7 @@ def locations(directory, kinds=('rectangle',)):
             fog_exploration = contract == 'ui.crossfire_fog_exploration.v1'
             former_control_trace = contract in FORMER_CONTROL_TRACE_CONTRACTS
             land_former_height = contract in LAND_FORMER_HEIGHT_CONTRACTS
+            classic_extended_former = contract == 'state_trace.classic_extended_land_former.v1'
             preceding_control_actions = fog_exploration or former_control_trace
             fixed_viewport = contract in FIXED_VIEWPORT_CONTRACTS
             recovered_commlink = contract == 'game.original_sunspot_recovered_reload.v1'
@@ -903,7 +907,7 @@ def locations(directory, kinds=('rectangle',)):
                 case_viewport = None
                 if former_control_trace:
                     case_viewport = output['locations']['size']
-                elif land_former_height:
+                elif land_former_height or classic_extended_former:
                     case_viewport = output['viewport_size']
                 elif contract in (MILITARY_TERRAFORMING_CONTRACT, ECHELON_MIRROR_CONTRACT):
                     case_viewport = output['trace'][-1]['viewport_size']
@@ -938,6 +942,13 @@ def locations(directory, kinds=('rectangle',)):
                          action.get('source_element', 'Menu'), trace[i - 1]['id'] if i else stage['id'],
                          VIEWPORT_SPACE, action['click_viewport_point'])
                         for i, stage in enumerate(trace) if 'click_viewport_point' in (action := stage.get('input') or {})
+                    ))
+                if 'point' in kinds and classic_extended_former:
+                    trace = output['trace']
+                    geometry = chain(geometry, (
+                        ('point', ('trace', i, 'input', 'click_viewport_point'), action['control'],
+                         trace[i - 1]['id'], VIEWPORT_SPACE, action['click_viewport_point'])
+                        for i, stage in enumerate(trace) if i and 'click_viewport_point' in (action := stage.get('input') or {})
                     ))
                 if 'point' in kinds and contract in TRACE_CLICK_CONTRACTS:
                     geometry = chain(geometry, trace_input_clicks(
@@ -1047,6 +1058,15 @@ def locations(directory, kinds=('rectangle',)):
                             if path[1] and (target := measured_control_path(trace[path[1] - 1], control, value)):
                                 entry['control_pointer'] = json_pointer(
                                     ('observations', index, 'output', 'trace', path[1] - 1, *target))
+                    if classic_extended_former and path[:1] == ('trace',) and path[2:] == ('input', 'click_viewport_point'):
+                        trace = output['trace']
+                        before, action = trace[path[1] - 1], trace[path[1]]['input']
+                        control = action['control']
+                        target = measured_control_path(before, control, value)
+                        if not target or at_path(before, target) != action['target_bounds']:
+                            raise ValueError('Original Classic Former input differs from its measured preceding control')
+                        entry.update(control_id=control, control_pointer=json_pointer(
+                            ('observations', index, 'output', 'trace', path[1] - 1, *target)))
                     if contract in CLASSIC_PAIRED_UI_CONTRACTS or contract == CLASSIC_OPPONENT_OPENING_CONTRACT:
                         entry.update(classic_paired_ui_metadata(output, reference, path, index))
                     if contract == CLASSIC_OPPONENT_OPENING_CONTRACT and path[0] == 'original_world_runs':

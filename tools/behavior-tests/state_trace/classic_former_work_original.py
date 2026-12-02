@@ -20,11 +20,12 @@ from ui import ingame_menu_locations_original as menus
 from ui import workshop_queued_upgrade_original as research
 from ui import workshop_research_auto_design_original as monuments
 from ui.save_load_locations_original import bounds, element, text
-from ui.spatial import VIEWPORT_SPACE
+from ui.spatial import CONTROL_FILL, VIEWPORT_SPACE
 from ui.vision import VisionError
 
 CASES = Path(__file__).with_name('cases') / 'classic-former-work.json'
 HOVERED_MENU = {(136, 69, 28), (161, 86, 15), (255, 255, 255)}
+ROOT_MENU_BORDER = (14, 34, 67)
 TERRAIN_FIELDS = {'contour', 'climate', 'rockiness', 'items', 'landmarks'}
 WORK_BITS = {
     'CULTIVATE FARM': 0x8000, 'CONSTRUCT MINE': 0x10, 'CONSTRUCT SOLAR COLLECTOR': 0x40,
@@ -83,17 +84,29 @@ def map_layout(image, ocr, year):
     ):
         if ink not in image.crop(area).getdata() and not caption:
             continue
-        label = text(image, area, ink, ocr)
+        readback = {}
+        try:
+            label = text(image, area, ink, ocr)
+        except VisionError:
+            if caption:
+                raise
+            label = None
+            readback['readback'] = 'ambiguous-ocr'
         if caption and label.replace(' ', '') != caption.replace(' ', ''):
             raise VisionError('Original Classic painted year differs from the native turn')
-        rows.append(element(identity, 'text', label, bounds(image, area, {ink}), 'glyph-pixels'))
+        rows.append(element(identity, 'text', label, bounds(image, area, {ink}), 'glyph-pixels', **readback))
     ys = [y for y in range(619, 701) if any(image.getpixel((x, y)) == hud.GREEN_TEXT for x in range(145, 239))]
     for index, (_, run) in enumerate(groupby(enumerate(ys), key=lambda pair: pair[1] - pair[0])):
         band = [y for _, y in run]
         area = (145, band[0], 239, band[-1] + 1)
         box = bounds(image, area, {hud.GREEN_TEXT})
-        label = text(image, area, hud.GREEN_TEXT, ocr, compact=box[0] >= 180)
-        rows.append(element(f'tile-text-{index}', 'text', label, box, 'glyph-pixels', 'tile-pane'))
+        try:
+            label = text(image, area, hud.GREEN_TEXT, ocr, compact=box[0] >= 180)
+        except VisionError:
+            rows.append(element(f'tile-text-{index}', 'text', None, box, 'glyph-pixels', 'tile-pane',
+                                readback='ambiguous-ocr'))
+        else:
+            rows.append(element(f'tile-text-{index}', 'text', label, box, 'glyph-pixels', 'tile-pane'))
     return layout(image, rows)
 
 
@@ -136,7 +149,32 @@ def menu_layout(image, reader, child):
     return layout(image, rows)
 
 
-def modal_layout(image, ocr):
+def modal_layout(image, ocr, year, story=False):
+    if story:
+        box = bounds(image, (12, 180, 645, 586), {(60, 148, 124)})
+        if box[2] - box[0] < 400 or box[3] - box[1] < 100:
+            raise VisionError('Original Classic Book of Planet story has not revealed its text area')
+        return layout(image, [element('interlude-story', 'document', 'Book of Planet story', box, 'glyph-pixels')])
+    title_box, ink = (449, 285, 576, 315), (92, 124, 188)
+    if ink in image.crop(title_box).getdata():
+        try:
+            is_interlude = text(image, title_box, ink, ocr) == 'INTERLUDE'
+        except VisionError:
+            is_interlude = False
+        if is_interlude:
+            book_box = (418, 364, 602, 391)
+            if text(image, book_box, ink, ocr) != 'THE BOOK OF PLANET':
+                raise VisionError('Original Classic Interlude attribution has not painted')
+            date_box = (451, 401, 575, 429)
+            if not text(image, date_box, ink, ocr).endswith(str(year)):
+                raise VisionError('Original Classic Interlude date differs from the native mission year')
+            return layout(image, [
+                element('interlude-title', 'text', 'INTERLUDE', bounds(image, title_box, {ink}), 'glyph-pixels'),
+                element('interlude-book', 'text', 'THE BOOK OF PLANET', bounds(image, book_box, {ink}), 'glyph-pixels'),
+                element('interlude-year', 'text', str(year), bounds(image, date_box, {ink}), 'glyph-pixels'),
+                element('interlude-ok', 'button', 'OK', bounds(image, (197, 476, 824, 513), CONTROL_FILL),
+                        'painted-control'),
+            ])
     painters = (
         lambda: research.research_locations(image, ocr),
         lambda: monuments.monument_layout(image, ocr, 'BACK'),
@@ -169,7 +207,7 @@ class Trace:
         self.rows = []
         self.previous_tiles = None
 
-    def checkpoint(self, phase, turn, action=None, layer='map'):
+    def checkpoint(self, phase, turn, action=None, layer='map', prior_work=None):
         path = self.folder / f'{phase}.png'
         deadline = time.monotonic() + 40
         previous, failure = None, None
@@ -183,7 +221,7 @@ class Trace:
                     image = frame.convert('RGB')
                     if image.size != fixture.VIEWPORT:
                         raise ProtocolError('Original Classic Former must use the physical 1024×768 display')
-                    point = self.paint(image, state, phase, layer, action)
+                    point = self.paint(image, state, phase, layer, action, prior_work)
                 if point == previous:
                     self.previous_tiles = state['tiles']
                     self.rows.append(point)
@@ -197,16 +235,21 @@ class Trace:
             time.sleep(.15)
         raise VisionError(f'Original Classic Former {phase} did not settle: {failure}')
 
-    def paint(self, image, state, phase, layer, action):
+    def paint(self, image, state, phase, layer, action, prior_work):
+        worker = state['world']['units'][self.slot]
+        story = (action or {}).get('control') == 'interlude-ok'
         if layer in ('root', 'terraform'):
             locations = menu_layout(image, self.reader, layer == 'terraform')
-        elif state['modal']:
+        elif state['modal'] or story:
             if layer != 'ordinary-turn':
                 raise VisionError('Original Classic map remained modal')
-            locations = modal_layout(image, self.vision.vision)
+            locations = modal_layout(image, self.vision.vision, 2100 + state['world']['turn'], story=story)
         else:
+            if prior_work and (worker['order'], worker['work'], worker['spent']) == (*prior_work, 0):
+                raise VisionError('Original Classic exposed a map frame before current-year work was processed')
             locations = map_layout(image, self.vision.vision, 2100 + state['world']['turn'])
-        worker = state['world']['units'][self.slot]
+            if all(image.getpixel((4, y)) == ROOT_MENU_BORDER for y in range(349, 511)):
+                locations['elements'].extend(menu_layout(image, self.reader, False)['elements'])
         if (worker['owner'], worker['prototype_id'], worker['damage'], [worker['x'], worker['y']]) != (1, 1, 0, self.site):
             raise ProtocolError('Original Classic stock Former left the declared action site or changed identity')
         census = state['tiles']
@@ -237,12 +280,15 @@ class Trace:
             previous = self.checkpoint(f'held-{turn - 1}-{actor["slot"]}', turn - 1,
                                        {'key': 'h', 'actor_slot': actor['slot']})
         action = click(self.driver, item(previous, 'turn-complete'))
-        for index in range(6):
-            point = self.checkpoint(f'year-{2100+turn}-{index}', turn, action, 'ordinary-turn')
-            if not point['modal']:
+        worker = previous['worker']
+        prior_work = (worker['order'], worker['work']) if worker['order'] else None
+        for index in range(8):
+            point = self.checkpoint(f'year-{2100+turn}-{index}', turn, action, 'ordinary-turn', prior_work)
+            elements = point['locations']['elements']
+            if any(row['id'] == 'turn-complete' for row in elements):
                 return point
-            control, = [entry for entry in point['locations']['elements']
-                        if entry['id'] in ('breakthrough-ok', 'research-ok', 'monument-control')]
+            control, = [entry for entry in elements if entry['id'] in (
+                'breakthrough-ok', 'research-ok', 'monument-control', 'interlude-ok', 'interlude-story')]
             action = click(self.driver, control)
         raise ProtocolError('Original Classic did not reach a settled map after the observed notices')
 
@@ -250,7 +296,9 @@ class Trace:
         turn = current['world']['turn']
         if current['selection'] != [1, self.slot] or current['worker']['spent']:
             raise ProtocolError('Original Classic Former is not selected with movement at command time')
-        root = self.checkpoint(f'menu-{index}', turn, click(self.driver, item(current, 'menu')), 'root')
+        root = current
+        if not any(row['id'] == 'main-menu' for row in current['locations']['elements']):
+            root = self.checkpoint(f'menu-{index}', turn, click(self.driver, item(current, 'menu')), 'root')
         child = self.checkpoint(f'terraform-{index}', turn, click(self.driver, item(root, 'header-5')), 'terraform')
         options = [row for row in child['locations']['elements'] if row.get('parent') == 'terraform' and
                    (row['label'] or '').startswith(command)]
