@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "name": "Original TRACE1160 Trance Scout Infantry production allocation",
+  "cases": [
+    {
+      "id": "workshop-t1160-trance-ordinary",
+      "algorithm": "reference.workshop_t1160_trance_allocation.v1",
+      "input": {
+        "route": "ordinary",
+        "native_turn": 1161,
+        "ordinary_turn_advances": 2,
+        "native_city_slot": 36,
+        "city_tile": [
+          4,
+          38
+        ],
+        "project": 72,
+        "save": {
+          "name": "TRACE1160.SAV",
+          "sha256": "f12a6f0600299129c4dec24f28e4d581507384b17e48c8108d98180bbcb63ff3",
+          "byte_count": 333600,
+          "native_turn": 1161
+        },
+        "session_sha256": "9640403d1475ff82f1a76a35454953b23857ed83894a7e723ea33addc8c48090",
+        "save_receipt_sha256": "87a49559bddd626fc6ada9b9f5a81dc5c180e3dba29e155d1b4c50ce25bd4f41"
+      }
+    },
+    {
+      "id": "workshop-t1160-trance-one-disband",
+      "algorithm": "reference.workshop_t1160_trance_allocation.v1",
+      "input": {
+        "route": "one-disband",
+        "native_turn": 1161,
+        "ordinary_turn_advances": 2,
+        "native_city_slot": 36,
+        "city_tile": [
+          4,
+          38
+        ],
+        "project": 72,
+        "save": {
+          "name": "TRACE1160.SAV",
+          "sha256": "f12a6f0600299129c4dec24f28e4d581507384b17e48c8108d98180bbcb63ff3",
+          "byte_count": 333600,
+          "native_turn": 1161
+        },
+        "session_sha256": "9640403d1475ff82f1a76a35454953b23857ed83894a7e723ea33addc8c48090",
+        "save_receipt_sha256": "87a49559bddd626fc6ada9b9f5a81dc5c180e3dba29e155d1b4c50ce25bd4f41"
+      }
+    }
+  ]
+}

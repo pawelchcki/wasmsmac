@@ -133,7 +133,9 @@ RECTANGLE_SOURCE_SPACES = {
 
 
 # These original capture adapters use a fixed 1024×768 display.
-DOME_REPLAY_CONTRACTS = {
+TRANCE_ALLOCATION_CONTRACT = 'reference.workshop_t1160_trance_allocation.v1'
+WORKSHOP_SAVE_LOAD_CONTRACTS = {
+    TRANCE_ALLOCATION_CONTRACT,
     'reference.workshop_t1070_dome_queue.v1',
     'reference.workshop_t1070_dome_workforce.v1',
     'reference.workshop_t1070_dome_overlap.v1',
@@ -169,6 +171,7 @@ FIXED_VIEWPORT_CONTRACTS = {
 
 
 TRACE_CLICK_CONTRACTS = {
+    TRANCE_ALLOCATION_CONTRACT,
     'reference.workshop_cityless.v1',
     'reference.workshop_plasma_probe.v1',
     'reference.workshop_t700_free_upgrade.v1',
@@ -770,7 +773,7 @@ def locations(directory, kinds=('rectangle',)):
                 if 'point' in kinds and contract in TRACE_CLICK_CONTRACTS:
                     geometry = chain(geometry, trace_input_clicks(
                         output, unnamed_labels=UNNAMED_TRACE_CLICK_LABELS.get(contract)))
-                if 'point' in kinds and contract in DOME_REPLAY_CONTRACTS:
+                if 'point' in kinds and contract in WORKSHOP_SAVE_LOAD_CONTRACTS:
                     for phase, receipt in (('selector', 'input'), ('summary', 'input')):
                         stage = output['load'][phase]
                         action = stage[receipt]
@@ -789,6 +792,18 @@ def locations(directory, kinds=('rectangle',)):
                 if contract in ('ui.classic_compact_map_toolbar_pilot.v3',
                                 'ui.classic_compact_map_toolbar_hover_pilot.v1'):
                     geometry = compact_toolbar_geometry(output, kinds, geometry)
+                if 'point' in kinds and contract == TRANCE_ALLOCATION_CONTRACT:
+                    geometry = chain(geometry, (
+                        ('point', ('hardware_observations', i), event['kind'], f"{event['kind']}-{i}",
+                         MAP_TILE, [event['x'], event['y']])
+                        for i, event in enumerate(output['hardware_observations'])
+                    ), (
+                        ('point', ('trace', i, field), actor['prototype_name'], stage['id'], MAP_TILE,
+                         [actor['x'], actor['y']])
+                        for i, stage in enumerate(output['trace'])
+                        for field in ('disband_actor', 'highest_slot_actor')
+                        if (actor := stage.get(field))
+                    ))
                 if contract in ('ui.classic_compact_detail_map_round_trip_pilot.v1',
                                 'ui.classic_compact_detail_map_second_click_pilot.v2'):
                     geometry = compact_detail_map_geometry(output, kinds, geometry)
@@ -810,7 +825,7 @@ def locations(directory, kinds=('rectangle',)):
                         checkpoint = sunspot_contact_checkpoint(output, path)
                         if space != LOCAL:
                             space = VIEWPORT_SPACE
-                    if contract in DOME_REPLAY_CONTRACTS and path[:1] == ('load',):
+                    if contract in WORKSHOP_SAVE_LOAD_CONTRACTS and path[:1] == ('load',):
                         checkpoint = f'load-{path[1]}'
                     entry = {'source': source_name, 'pointer': json_pointer(('observations', index, 'output', *path)),
                              'edition': ORIGINALS[executable], 'executable_sha256': executable,
@@ -879,6 +894,28 @@ def locations(directory, kinds=('rectangle',)):
                                 if target:
                                     entry['target_tile_pointer'] = json_pointer(('observations', index, 'output',
                                                                                  *stage_path, *target))
+                    if contract == TRANCE_ALLOCATION_CONTRACT and path[0] == 'hardware_observations':
+                        event = output['hardware_observations'][path[1]]
+                        entry.update(checkpoint=f"{event['kind']}-{path[1]}", native_turn=event['turn'],
+                                     native_unit_count=event['unit_count'])
+                        if path[-2:] == ('actor', 'tile'):
+                            actor = event['actor']
+                            entry.update(home_base_id=actor['home'], native_design_id=actor['design'],
+                                         actor={'kind': 'unit', 'owner_slot': actor['owner'], 'native_slot': actor['slot']})
+                        else:
+                            entry.update(fields=['x', 'y'], production_project=event['project_id'],
+                                         production_minerals=event['minerals'],
+                                         actor={'kind': 'base', 'owner_slot': event['owner'], 'native_slot': event['city_slot']})
+                            if 'result' in event:
+                                entry['native_result'] = event['result']
+                    if (contract == TRANCE_ALLOCATION_CONTRACT and path[0] == 'trace' and len(path) == 3
+                            and path[-1] in ('disband_actor', 'highest_slot_actor')):
+                        stage = output['trace'][path[1]]
+                        actor = stage[path[2]]
+                        entry.update(fields=['x', 'y'], source_receipt_sha256=stage['native_world_sha256'],
+                                     native_turn=stage['native_turn'], native_design_id=actor['prototype_id'],
+                                     home_base_id=actor['home_base_id'], identity_scope='sampled-native-slot',
+                                     actor={'kind': 'unit', 'owner_slot': actor['owner'], 'native_slot': actor['runtime_id']})
                     if kind == 'point' and space == MAP_TILE and len(path) >= 2:
                         if actor := actor_details(output, path):
                             entry['actor'] = actor
