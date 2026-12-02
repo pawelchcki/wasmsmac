@@ -2,10 +2,13 @@
 
 from hashlib import sha256
 from pathlib import Path
+from shutil import copyfile
+from tempfile import TemporaryDirectory
 import unittest
 
 from compare import read_json, validate_observations
-from original_locations import VIEWPORT_SPACE, element_metadata, trace_input_clicks, walk_geometry
+from original_locations import (QUANTUM_DRAFT_TITLE_GEOMETRY, VIEWPORT_SPACE, element_metadata, locations,
+                                trace_input_clicks, walk_geometry)
 
 ROOT = Path(__file__).parent / 'state_trace'
 STEM = 'workshop-t1180-quantum-draft-cancel'
@@ -116,6 +119,36 @@ class WorkshopT1180QuantumDraftCancelTests(unittest.TestCase):
         for _, path, _, _, space, _ in [*trace_input_clicks(self.output), *indexed]:
             if space == VIEWPORT_SPACE:
                 self.assertEqual(element_metadata(self.output, path, space)['viewport_size'], SIZE, path)
+
+
+    def test_original_title_variants_and_all_containing_controls_are_indexed(self):
+        sidecar = ROOT.parent / QUANTUM_DRAFT_TITLE_GEOMETRY
+        archive = ROOT / 'observations' / f'smacx-gog-2.0-{STEM}.json'
+        self.assertEqual(sha256(sidecar.read_bytes()).hexdigest(),
+                         '955c517642041053b9535ecccc88cd74b7b5730077b20683f98b81e8025d4cb0')
+        with TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            for source, relative in ((sidecar, QUANTUM_DRAFT_TITLE_GEOMETRY),
+                                     (archive, Path('state_trace/observations') / archive.name)):
+                destination = root / relative
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                copyfile(source, destination)
+            found = list(locations(root, ('rectangle', 'point')))
+        glyphs = [row for row in found if row['source'] == QUANTUM_DRAFT_TITLE_GEOMETRY.as_posix()]
+        self.assertEqual(len(glyphs), 7)
+        self.assertEqual([row['label'] for row in glyphs if row['original_capture'] == 'alternate-completion'],
+                         ['TRANCE SCOUT INFANTRY', 'TRANCE SCOUT SQUAD'])
+        self.assertEqual({row['repeat'] for row in glyphs}, {1})
+        self.assertEqual({tuple(row['bounds']) for row in glyphs}, {(403, 209, 617, 221), (415, 209, 605, 224)})
+        rects = {row['pointer']: row['bounds'] for row in found if row['kind'] == 'rectangle' and
+                 row['source'] != QUANTUM_DRAFT_TITLE_GEOMETRY.as_posix()}
+        pointer_inputs = [row for row in found if row['kind'] == 'point' and
+                          row['pointer'].endswith('/click_viewport_point') and row['space'] == VIEWPORT_SPACE]
+        self.assertEqual(len(pointer_inputs), 10)
+        for original in pointer_inputs:
+            x, y = original['point']
+            x0, y0, x1, y1 = rects[original['control_pointer']]
+            self.assertTrue(x0 <= x < x1 and y0 <= y < y1, original)
 
 
 if __name__ == '__main__':

@@ -138,9 +138,12 @@ CLASSIC_PAIRED_UI_CONTRACTS = {'ui.classic_music_toggle.v1', 'ui.classic_queue_r
                                'ui.classic_laboratory_datalinks.v1', 'ui.classic_research_priorities.v1'}
 CLASSIC_OPPONENT_OPENING_CONTRACT = 'ui.classic_opponent_opening.v1'
 CLASSIC_RIVAL_FOUNDING_CONTRACT = 'ui.classic_rival_founding.v1'
+QUANTUM_DRAFT_CANCEL_CONTRACT = 'reference.workshop_t1180_quantum_draft_cancel.v1'
+QUANTUM_DRAFT_TITLE_GEOMETRY = Path('state_trace/workshop-t1180-quantum-draft-title-geometry.json')
 WORKSHOP_SAVE_LOAD_CONTRACTS = {
     TRANCE_ALLOCATION_CONTRACT,
     'reference.workshop_quantum_reactor.v1',
+    QUANTUM_DRAFT_CANCEL_CONTRACT,
     'reference.workshop_t1070_dome_queue.v1',
     'reference.workshop_t1070_dome_workforce.v1',
     'reference.workshop_t1070_dome_overlap.v1',
@@ -178,6 +181,7 @@ FIXED_VIEWPORT_CONTRACTS = {
 TRACE_CLICK_CONTRACTS = {
     TRANCE_ALLOCATION_CONTRACT,
     'reference.workshop_quantum_reactor.v1',
+    QUANTUM_DRAFT_CANCEL_CONTRACT,
     'reference.workshop_cityless.v1',
     'reference.workshop_plasma_probe.v1',
     'reference.workshop_t700_free_upgrade.v1',
@@ -769,6 +773,26 @@ def classic_rival_founding_metadata(output, reference, path, observation_index):
     return result
 
 
+
+def quantum_draft_title_locations(directory, case, reference):
+    path = directory / QUANTUM_DRAFT_TITLE_GEOMETRY
+    if not path.is_file():
+        return
+    recorded = read_json(path)
+    if (recorded['version'], recorded['case'], recorded['source_save_sha256']) != (1, case, reference['source_save_sha256']):
+        raise ValueError('Original Quantum draft title geometry belongs to a different source')
+    executable = reference['executable_sha256']
+    for i, original in enumerate(recorded['original_captures']):
+        for j, title in enumerate(original['titles']):
+            yield dict(source=QUANTUM_DRAFT_TITLE_GEOMETRY.as_posix(), edition=ORIGINALS[executable],
+                       executable_sha256=executable, case=case, checkpoint=title['checkpoint'],
+                       repeat=1, original_capture=original['capture'], label=title['title'], role='text',
+                       measurement='glyph-pixels', kind='rectangle', space=VIEWPORT_SPACE,
+                       bounds=title['bounds'], viewport_size=recorded['viewport_size'],
+                       pointer=json_pointer(('original_captures', i, 'titles', j, 'bounds')),
+                       viewport_sha256=title['frame_sha256'], source_receipt_sha256=title['source_receipt_sha256'])
+
+
 def locations(directory, kinds=('rectangle',)):
     for domain in ('ui', 'state_trace'):
         for source in sorted((directory / domain / 'observations').glob('smac*.json')):
@@ -786,6 +810,8 @@ def locations(directory, kinds=('rectangle',)):
                               and contract == 'game.state_trace.v1' else None)
             for index, observation in enumerate(data['observations']):
                 output = observation.get('output')
+                if 'rectangle' in kinds and contract == QUANTUM_DRAFT_CANCEL_CONTRACT:
+                    yield from quantum_draft_title_locations(directory, observation['id'], reference)
                 if 'point' in kinds and contract in CLASSIC_PAIRED_UI_CONTRACTS:
                     yield from classic_reference_sites(source_name, observation['id'], reference, data['repeat'])
                 presentation_viewport = RECORDED_PRESENTATION_VIEWPORTS.get((reference.get('profile'), observation['id']))
