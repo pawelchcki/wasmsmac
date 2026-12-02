@@ -29,6 +29,7 @@ RECOVERED_RESERVE_SOURCE = RECOVERED_SAVE_SOURCE.with_name('citizen-gaian-my3331
 RECOVERED_RESEARCH_SOURCE = RECOVERED_RESERVE_SOURCE.with_name('citizen-gaian-my3341.json')
 DUAL_WORKSHOP_SOURCE = RECOVERED_RESEARCH_SOURCE.with_name('citizen-gaian-my3341-dual-workshop-and-oak.json')
 RECOVERED_OAK_ROLLOVER_SOURCE = RECOVERED_RESEARCH_SOURCE.with_name('citizen-gaian-my3351.json')
+RECOVERED_FIELD_MODULATION_SOURCE = RECOVERED_OAK_ROLLOVER_SOURCE.with_name('citizen-gaian-my3361.json')
 SOLAR_FLARE_SOURCE = Path('state_trace/solar-flare-campaign-observations/citizen-gaian-my2666.json')
 ASTEROID_SOURCE = Path('state_trace/asteroid-campaign-observations/citizen-gaian-my2682.json')
 COMMAND_NEXUS_SOURCE = Path('state_trace/command-nexus-campaign-observations/citizen-gaian-command-nexus.json')
@@ -1930,6 +1931,14 @@ def recovered_campaign_locations(directory, kinds=('rectangle',)):
 
 
 
+def oak_production_location(metadata, path, checkpoint, city, frame, receipt, native_turn, modal):
+    return dict(metadata, checkpoint=checkpoint, pointer=pointer(path), kind='point', space=MAP_TILE,
+                label='Oak Workshop design production', point=city['tile'], viewport_sha256=frame,
+                source_receipt_sha256=receipt, native_turn=native_turn, modal=modal,
+                production_project=city['project'], production_minerals=city['minerals'],
+                actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['base_slot']})
+
+
 def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source=RECOVERED_SAVE_SOURCE):
     geometry_source = source.with_name(f'{source.stem}-geometry.json')
     path = directory / source
@@ -1996,17 +2005,25 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
             point = actual['point']
             meta = dict(common, checkpoint=episode['source_id'], original_action_index=info['index'],
                         viewport_sha256=info['before_frame']['sha256'], source_receipt_sha256=episode['source']['sha256'])
-            for j, element in enumerate(episode['paint']):
+            for j, element in enumerate(episode.get('paint', ())):
                 record = rectangle(meta, ('audit', 'episodes', i, 'paint', j, 'bounds'),
                                    element['label'], element['bounds'], viewport_size=viewport)
                 x0, y0, x1, y1 = element['bounds']
-                if element['id'] in ('ok', 'card-0', 'card-1') and x0 <= point[0] < x1 and y0 <= point[1] < y1:
+                if element['id'] in ('ok', 'ok-control', 'card-0', 'card-1') and x0 <= point[0] < x1 and y0 <= point[1] < y1:
                     controls[info['index']] = record
                 if 'rectangle' in kinds:
                     yield record
             if 'point' in kinds:
                 measured = episode['measurement']
                 source_hash = episode['source']['sha256']
+                if later := measured.get('later_native_trace'):
+                    for j, stage in enumerate(later['stages']):
+                        city = stage['observed_queue']
+                        path = ('audit', 'episodes', i, 'measurement', 'later_native_trace', 'stages', j)
+                        yield oak_production_location(common, (*path, 'observed_queue', 'tile'),
+                                                      f"{episode['source_id']}:{j}", city,
+                                                      stage['original_frame']['sha256'], stage['original_world']['sha256'],
+                                                      stage['native_turn'], stage['modal'])
                 witnesses = [(('audit', 'episodes', i, 'measurement', field), measured[field], source_hash,
                               episode['source_id'], info['before_frame']['sha256'])
                              for field in ('previous_queue', 'authorized_queue') if field in measured]
@@ -2023,16 +2040,30 @@ def recovered_save_campaign_locations(directory, kinds=('rectangle',), *, source
                                point=queue['tile'], source_receipt_sha256=receipt,
                                production_project=queue['project'], production_minerals=queue['minerals'],
                                actor={'kind': 'base', 'owner_slot': queue['owner'], 'native_slot': queue['base_slot']})
+    if chooser := geometry.get('original_research_chooser'):
+        receipt = next(episode for episode in audit['episodes'] if episode['source_id'] == chooser['receipt_stage'])
+        native, measured = receipt['input'], receipt['measurement']
+        if (native['index'], native['before_frame']['sha256'], measured['original_route_sha256'],
+                measured['actual_original_chooser_sha256']) != (chooser['actual_input_index'], chooser['actual_frame_sha256'],
+                                                                  chooser['source_route_sha256'], chooser['source_world_sha256']):
+            raise ValueError('Measured original research chooser differs from the original action receipt')
+        meta = dict(common, source=geometry_source.as_posix(), checkpoint=chooser['receipt_stage'],
+                    viewport_sha256=chooser['actual_frame_sha256'], original_action_index=native['index'],
+                    source_receipt_sha256=chooser['source_receipt_sha256'])
+        for j, element in enumerate(chooser['paint']):
+            record = rectangle(meta, ('original_research_chooser', 'paint', j, 'bounds'), element['label'],
+                               element['bounds'], viewport_size=viewport, role=element['role'],
+                               **({'technology': element['technology']} if 'technology' in element else {}))
+            if element['id'] == chooser['activated_control']:
+                controls[native['index']] = record
+            if 'rectangle' in kinds:
+                yield record
     if 'point' in kinds and (rollover := audit.get('oak_rollover')):
         for i, stage in enumerate(rollover['measurement']['actual_stages']):
-            city = stage['observed_city']
-            yield dict(common, checkpoint=f"{rollover['source_id']}:{i}",
-                       pointer=pointer(('audit', 'oak_rollover', 'measurement', 'actual_stages', i, 'observed_city', 'tile')),
-                       kind='point', space=MAP_TILE, label='Oak Workshop design production', point=city['tile'],
-                       viewport_sha256=stage['frame_sha256'], source_receipt_sha256=stage['sha256'],
-                       native_turn=stage['observed_native_turn'], modal=stage['observed_modal'],
-                       production_project=city['project'], production_minerals=city['minerals'],
-                       actor={'kind': 'base', 'owner_slot': city['owner'], 'native_slot': city['base_slot']})
+            path = ('audit', 'oak_rollover', 'measurement', 'actual_stages', i, 'observed_city', 'tile')
+            yield oak_production_location(common, path, f"{rollover['source_id']}:{i}", stage['observed_city'],
+                                          stage['frame_sha256'], stage['sha256'], stage['observed_native_turn'],
+                                          stage['observed_modal'])
     matched_controls = {}
     save = audit['save_game']
     if 'confirmation' in save:
