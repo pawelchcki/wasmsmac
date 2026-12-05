@@ -33,6 +33,8 @@ class AuditTests(unittest.TestCase):
             'ai_strategy/reference-catalog.json',
             'classic_smac_combat/reference-catalog.json',
             'planet_events/reference-catalog.json',
+            'diplomacy_deep/reference-catalog.json',
+            'classic_smac_units_base/reference-catalog.json',
         ):
             references += audit.load_references(audit.DIRECTORY / catalog)
         for key in ("id", "cases", "observations"):
