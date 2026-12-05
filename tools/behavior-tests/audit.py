@@ -102,6 +102,7 @@ def main(argv=None):
             DIRECTORY / "smax_expansion/reference-catalog.json",
             DIRECTORY / "units_facilities/reference-catalog.json",
             DIRECTORY / "base_lifecycle/reference-catalog.json",
+            DIRECTORY / "classic_smac_deep/reference-catalog.json",
         ):
             if args.lane != "all":
                 raise ProtocolError("original-only reference catalogs are outside the candidate lanes")
