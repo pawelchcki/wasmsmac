@@ -90,7 +90,10 @@ def main(argv=None):
             if unknown:
                 raise ProtocolError(f"unknown reference suites: {sorted(unknown)}")
             references = [reference for reference in references if reference["id"] in args.suite]
-        references = lanes.select("helper", references, args.lane)
+        # An explicit catalog can also hold original-only research. Release lane
+        # membership applies to the release catalog or an explicit lane filter.
+        if args.catalog.resolve() == DIRECTORY / "catalog.json" or args.lane != "all":
+            references = lanes.select("helper", references, args.lane)
         if args.list:
             for reference in references:
                 print(reference["id"])

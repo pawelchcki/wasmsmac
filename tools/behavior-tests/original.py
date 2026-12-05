@@ -472,7 +472,8 @@ class OriginalOracle:
         return {key: bool(result)}
 
     def execute(self, algorithm, arguments, fixture=(), *, function=None,
-                dependencies=(), mutable=(), allow_argument_writes=False, readback=()):
+                dependencies=(), mutable=(), allow_argument_writes=False, readback=(),
+                instruction_limit=None):
         """Execute original instructions and optionally return declared fixture bytes.
 
         With readback ranges, return (result, bytes for each range in order).
@@ -492,7 +493,10 @@ class OriginalOracle:
             raise ProbeError("readback range must be fully initialized by its fixture")
         if algorithm in (ALGORITHM, VECTOR_DISTANCE, RAW_VECTOR_DISTANCE):
             allowed_code += ((ABS, 0x00644F45),)
-        instruction_limit = MAX_INSTRUCTIONS * (10 if algorithm == TECH_PREREQUISITE else 1)
+        if instruction_limit is None:
+            instruction_limit = MAX_INSTRUCTIONS * (10 if algorithm == TECH_PREREQUISITE else 1)
+        elif type(instruction_limit) is not int or not 1 <= instruction_limit <= 10_000:
+            raise ProbeError("explicit instruction limit must be an integer in 1..10000")
         emulator = uc.Uc(uc.UC_ARCH_X86, uc.UC_MODE_32)
         # Copy only verified function/fixture pages, always into a new emulator.
         # This preserves fresh state while avoiding a full PE mapping per case.
@@ -545,11 +549,10 @@ class OriginalOracle:
                        for start, end in allowed_code):
                 stop(f"original execution left the permitted functions at 0x{address:08X}")
 
+        readable = ((STACK_BASE, STACK_BASE + STACK_SIZE),) + fixture_ranges
+
         def check_read(_emulator, _access, address, size, _value, _data):
-            ranges = ((STACK_BASE, STACK_BASE + STACK_SIZE),) + tuple(
-                (start, start + len(data)) for start, data in fixture
-            )
-            if not any(start <= address and address + size <= end for start, end in ranges):
+            if not any(start <= address and address + size <= end for start, end in readable):
                 stop(f"original execution read outside its fixture at 0x{address:08X}")
 
         def check_write(_emulator, _access, address, size, _value, _data):

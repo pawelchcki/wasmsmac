@@ -356,6 +356,13 @@ class EmulatorGuardTests(unittest.TestCase):
             with self.assertRaisesRegex(original.ProbeError, "instruction/time limit"):
                 synthetic_oracle(b"\xEB\xFE").distance(self.values)
 
+    def test_explicit_instruction_limit_is_bounded(self):
+        oracle = synthetic_oracle(b"\xC3")
+        for limit in (True, 1.5, 0, 10_001):
+            with self.subTest(limit=limit), self.assertRaisesRegex(original.ProbeError, "explicit instruction limit"):
+                oracle.execute(original.ALGORITHM, (), instruction_limit=limit)
+        self.assertEqual(oracle.execute(original.ALGORITHM, (), instruction_limit=5_000), 0)
+
     def test_time_limit_stops_an_infinite_loop(self):
         with (mock.patch.object(original, "MAX_INSTRUCTIONS", 100_000_000),
               mock.patch.object(original, "TIMEOUT_MICROSECONDS", 1_000)):
