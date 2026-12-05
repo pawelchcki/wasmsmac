@@ -16,9 +16,10 @@ from protocol import ProtocolError
 class AuditTests(unittest.TestCase):
     def test_every_recorded_suite_is_registered_exactly_once(self):
         references = audit.load_references(audit.DIRECTORY / "catalog.json")
-        historical = audit.load_references(audit.DIRECTORY / 'factor-v1-historical-catalog.json')
-        self.assertTrue({row['cases'] for row in references}.isdisjoint(row['cases'] for row in historical))
-        references += historical
+        for catalog in ('factor-v1-historical-catalog.json', 'combat/reference-catalog.json'):
+            references += audit.load_references(audit.DIRECTORY / catalog)
+        for key in ("id", "cases", "observations"):
+            self.assertEqual(len(references), len({row[key] for row in references}))
         self.assertEqual({item["cases"] for item in references}, {
             path.relative_to(audit.DIRECTORY).as_posix() for path in (audit.DIRECTORY / "cases").glob("*.json")
         })
@@ -88,6 +89,16 @@ class AuditTests(unittest.TestCase):
             self.assertFalse(report["summary"]["candidate_executed"])
             self.assertNotIn("matched", report["summary"])
             self.assertEqual(report["summary"]["reference_cases"], sum(item["cases"] for item in report["results"]))
+
+    def test_combat_research_can_be_audited_outside_release_lanes(self):
+        catalog = audit.DIRECTORY / "combat/reference-catalog.json"
+        with tempfile.TemporaryDirectory() as temporary, patch("sys.stdout", new=io.StringIO()):
+            report = Path(temporary) / "combat.json"
+            self.assertEqual(audit.main(["--catalog", str(catalog), "--validate-only", "--report", str(report)]), 0)
+            results = compare.read_json(report)
+        self.assertEqual({row["id"] for row in results["results"]},
+                         {row["id"] for row in audit.load_references(catalog)})
+        self.assertFalse(results["summary"]["candidate_executed"])
 
 
 if __name__ == "__main__":
