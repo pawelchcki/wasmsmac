@@ -79,7 +79,8 @@ def doctor(root):
             output = outputs[ident]
             raw = tuple(sorted((k, WIRE_TYPE[type(v)]) for k, v in output.items()))
             try:
-                shape = contract_shape(algorithm, case["input"], output, raw) if algorithm in SCHEMA_SOURCES else raw
+                shape = (contract_shape(algorithm, case["input"], output, raw, row["edition"])
+                         if algorithm in SCHEMA_SOURCES else raw)
                 expected, source, source_id = shapes.setdefault(algorithm, (shape, row["record"], ident))
                 if shape != expected:
                     raise ProtocolError(f"fields or types differ from {source} / {source_id}")

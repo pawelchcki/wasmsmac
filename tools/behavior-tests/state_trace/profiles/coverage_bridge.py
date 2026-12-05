@@ -27,13 +27,16 @@ from trace_catalog import domain_for
 # Provenance for the narrower unit-level column: the release helper/economy
 # lanes and reviewed collections of standalone mechanics. Membership is by
 # catalog binding, independent of the wire namespace or output field names.
+# chained_scenarios combines multiple helpers in a persistent scenario and
+# contributes standalone rows outside this unit-level subset.
 HELPER_CATALOGS = frozenset({
     CATALOGS["helper"][0], CATALOGS["economy"][0], "economy-original-catalog.json",
     "factor-v1-historical-catalog.json", "world-rules-reference-catalog.json",
     *(name + "/reference-catalog.json" for name in (
-        "ai_mapgen", "ai_strategy", "base_lifecycle", "classic_smac", "classic_smac_deep",
-        "combat", "combat_tactical", "diplomacy_probe", "heldout_stress", "smax_expansion",
-        "units_facilities",
+        "ai_mapgen", "ai_strategy", "base_lifecycle", "classic_smac", "classic_smac_ai",
+        "classic_smac_combat", "classic_smac_deep", "classic_smac_events", "classic_smac_units_base",
+        "combat", "combat_tactical", "diplomacy_deep", "diplomacy_probe", "heldout_stress",
+        "heldout_stress_v2", "planet_events", "smax_expansion", "units_facilities",
     )),
 })
 COLUMNS = ("standalone_rows", "helper_catalog_rows", "excluded_rows", "unbound_input_cases")
@@ -43,7 +46,8 @@ COLUMNS = ("standalone_rows", "helper_catalog_rows", "excluded_rows", "unbound_i
 # precursors (e.g. combat strength before damage). core.* identifies a world
 # entity or map field. extension.* identifies mechanics requiring extra fields.
 # Each name here is a reviewed wire ID. An unfamiliar contract or version
-# stays visible as unmapped even in an established namespace.
+# stays visible as unmapped even in an established namespace. For a contract
+# with multiple operations, scopes cover their union.
 SCOPES = {
     "combat_event": """
         combat.artillery_strengths combat.base_morale_modifiers combat.basic_strengths
@@ -55,10 +59,15 @@ SCOPES = {
         probe.base_mind_control_price probe.morale_and_mission_rates
         world.base_mind_control_cost world.probe_success
     """,
+    "probe_event research": "probe.field_quote_base_actions_and_theft_scan",
     "diplomacy": """
         diplomacy.classic_two_party_atrocity diplomacy.friction_mood_patience
         diplomacy.relationship_flags diplomacy.two_party_atrocity base_lifecycle.ranked_commerce
+        diplomacy.bilateral_treaty_transitions
     """,
+    "diplomacy research core.map": "diplomacy.negotiated_trade",
+    "council diplomacy": "diplomacy.council_agenda_votes_and_terms",
+    "combat_event diplomacy": "combat.classic_planetary_atrocity",
     "diplomacy extension.ai_decision": "ai_strategy.wants_to_attack",
     "council": """
         diplomacy.council_votes_and_eligibility world.council_votes
@@ -67,7 +76,7 @@ SCOPES = {
     "research": """
         technology.ai_valuation_and_selection technology.available technology.category
         technology.has_tech technology.human_research_cost technology.initial_source_eligibility
-        technology.prerequisite
+        technology.prerequisite technology.acquisition_and_research
     """,
     "research social_engineering": """
         game.early_science_difficulties game.early_science_difficulty_timing.v2
@@ -91,6 +100,15 @@ SCOPES = {
         economy.human_nutrient_factor.v2 fixture.unit_recycling_pricing
     """,
     "ecology extension.base_economy": "economy.base_eco_damage ai.strategy_base_yield",
+    "ecology council extension.terrain": "planet_events.climate",
+    "council extension.scoring extension.game_rules": "planet_events.game_rules",
+    "research core.units extension.base_economy": "planet_events.pods",
+    "core.units workshop extension.terrain extension.ai_decision": "planet_events.stack_and_sensor",
+    "ecology core.units extension.unit_condition": "planet_events.native_capture",
+    "social_engineering ecology extension.base_economy": "chained_scenarios.economy",
+    "combat_event core.units extension.unit_condition": "chained_scenarios.combat",
+    "diplomacy council probe_event": "chained_scenarios.diplomacy_council",
+    "core.bases ecology extension.base_economy": "chained_scenarios.base_lifecycle",
     "core.bases research": "base_lifecycle.capture",
     "core.bases": """
         game.colony_join_base game.natural_first_city game.natural_first_city_source_controls
