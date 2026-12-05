@@ -31,6 +31,7 @@ class CandidateInputTests(unittest.TestCase):
             "diplomacy_probe/reference-catalog.json",
             "classic_smac/reference-catalog.json",
             "ai_mapgen/reference-catalog.json",
+            "smax_expansion/reference-catalog.json",
         ):
             for entry in audit.load_references(DIRECTORY / catalog):
                 for case in compare.read_json(DIRECTORY / entry["cases"])["cases"]:
