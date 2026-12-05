@@ -1,6 +1,6 @@
 # Original-game trace coverage
 
-The reference collection at `30988f05` contains **265,623 active repeat-2 observation rows** across two pinned GOG executables. Alien Crossfire supplied **158,260** and Classic Alpha Centauri supplied **107,363**. Each row is a recorded answer for one case. Agreement with GLSMAC requires a separate candidate replay. [Original capture protocol](README.md#capture-or-compare-with-the-original) · [Coverage report](trace_coverage_report.py)
+The reference collection at `7e73d3bb` contains **267,831 active repeat-2 observation rows** across two pinned GOG executables. Alien Crossfire supplied **158,260** and Classic Alpha Centauri supplied **109,571**. Each row is a recorded answer for one case. Agreement with GLSMAC requires a separate candidate replay. [Original capture protocol](README.md#capture-or-compare-with-the-original) · [Coverage report](trace_coverage_report.py)
 
 The locally installed Alpha Centauri manual (`Manual.pdf`, printed pages 6–145
 and 152–207) and Alien Crossfire readme (`readme_ac.txt`) supply the feature
@@ -29,12 +29,12 @@ track their supported execution sets. This ledger tracks the research boundary.
 
 ## Inventory by executable and contract domain
 
-The audit binds 578 recording files to their inputs. Of these, 562 contain active observations. The other 16 hold 6,502 historical, draft or rejected rows, all from Alien Crossfire. The inventory also identifies eight unbound archived runs, two unbound diagnostics, 17 unobserved inputs in three current suites and three inputs in one unbound rejected suite. These receive zero active coverage credit. [Audit and exclusion rules](trace_audit.py)
+The audit binds 582 repeat-2 recording files to their inputs. Of these, 566 contain active observations. The other 16 hold 6,502 historical, draft or rejected rows, all from Alien Crossfire. The inventory also identifies eight unbound archived runs, two unbound diagnostics, 17 unobserved inputs in three current suites and three inputs in one unbound rejected suite. These receive zero active coverage credit. [Audit and exclusion rules](trace_audit.py)
 
 | Executable | SHA-256 | Repeat-2 files | Active rows | Excluded rows |
 | --- | --- | ---: | ---: | ---: |
 | `terranx.exe` | `01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf` | 456 | 158,260 | 6,502 |
-| `terran.exe` | `0a61eb3642df750c0d5e516c3e3efeb4ad5ae7e1ce3163617759449327952a01` | 122 | 107,363 | 0 |
+| `terran.exe` | `0a61eb3642df750c0d5e516c3e3efeb4ad5ae7e1ce3163617759449327952a01` | 126 | 109,571 | 0 |
 
 The table groups cases by the namespace of the versioned algorithm. A Classic catalog often uses the same wire contract as SMAX. For example, the deep diplomacy collection contributes to `diplomacy`, `probe` and `technology`. Each executable's *cases* column counts distinct recorded case fingerprints, including the case ID. The *rows* columns count each active recording of a case. The combined column deduplicates fingerprints across both executables. Equivalent gameplay inputs with different case IDs can have different fingerprints. [Case binding](compare.py) · [Domain definitions](trace_coverage_report.py)
 
@@ -44,7 +44,7 @@ The table groups cases by the namespace of the versioned algorithm. A Classic ca
 | `ai_strategy` | 2,172 | 2,172 | 1,888 | 1,888 | 2,172 |
 | `base` | 3,138 | 3,138 | 2,558 | 2,558 | 3,144 |
 | `base_lifecycle` | 11,376 | 11,376 | 8,566 | 8,566 | 12,384 |
-| `chained_scenarios` | 2,208 | 2,208 | 0 | 0 | 2,208 |
+| `chained_scenarios` | 2,208 | 2,208 | 2,208 | 2,208 | 2,208 |
 | `classic` | 0 | 0 | 863 | 863 | 863 |
 | `combat` | 18,978 | 18,978 | 13,826 | 13,826 | 19,722 |
 | `combat_tactical` | 1,665 | 1,665 | 1,465 | 1,465 | 1,785 |
@@ -67,13 +67,13 @@ The table groups cases by the namespace of the versioned algorithm. A Classic ca
 | `units_facilities` | 1,239 | 1,239 | 887 | 887 | 1,239 |
 | `unqualified` | 0 | 0 | 12 | 12 | 12 |
 | `world` | 10,118 | 10,118 | 2,167 | 2,167 | 10,686 |
-| **Total** | **158,177** | **158,260** | **107,363** | **107,363** | **163,724** |
+| **Total** | **158,177** | **158,260** | **109,571** | **109,571** | **163,724** |
 
-The 580 input suites use 434 contract IDs. Of these, 357 have active original-only evidence, 67 have active evidence and a candidate adapter for at least one fixture, eight have only excluded evidence, and two have only unobserved inputs. The `unqualified` row contains older Classic scenario IDs. The `presentation` standalone namespace has no active recorded case. Presentation fields in world checkpoints have a separate count below. [Contract registry](contract_registry.py)
+The 584 input suites use 434 contract IDs. Of these, 357 have active original-only evidence, 67 have active evidence and a candidate adapter for at least one fixture, eight have only excluded evidence, and two have only unobserved inputs. The `unqualified` row contains older Classic scenario IDs. The `presentation` standalone namespace has no active recorded case. Presentation fields in world checkpoints have a separate count below. [Contract registry](contract_registry.py)
 
 ## Catalogs and candidate agreement
 
-The 27 catalogs bind 197 reference suites. Another 381 recording files bind to their suites by fingerprint outside those catalogs. In the table, *original only* means the coverage registry has no candidate adapter for any active contract in that catalog. Individual suite reports describe registration and replay at capture time. The consolidated inventory and `doctor` report registration for the current checkout. The helper catalog also declares 184 candidate regression scripts, counted separately from original observations. [Catalog inventory](trace_catalog.py) · [Release lanes](lanes.json)
+The 28 catalogs bind 201 registered reference suites. Another 381 recording files bind to their suites by fingerprint outside those catalogs. In the table, *original only* means the coverage registry has no candidate adapter for any active contract in that catalog. Individual suite reports describe registration and replay at capture time. The consolidated inventory and `doctor` report registration for the current checkout. The helper catalog also declares 184 candidate regression scripts, counted separately from original observations. [Catalog inventory](trace_catalog.py) · [Release lanes](lanes.json)
 
 | Catalog | Reference suites | SMAX rows | Classic rows | Excluded rows | Candidate coverage |
 | --- | ---: | ---: | ---: | ---: | --- |
@@ -84,6 +84,7 @@ The 27 catalogs bind 197 reference suites. Another 381 recording files bind to t
 | [chained_scenarios](chained_scenarios/reference-catalog.json) | 4 | 2,208 | 0 | 0 | Original only |
 | [classic_smac](classic_smac/reference-catalog.json) | 4 | 0 | 16,590 | 0 | Mixed. Core matched on native and WASM |
 | [classic_smac_ai](classic_smac_ai/reference-catalog.json) | 5 | 0 | 12,682 | 0 | Original only |
+| [classic_smac_chained](classic_smac_chained/reference-catalog.json) | 4 | 0 | 2,208 | 0 | Original only |
 | [classic_smac_combat](classic_smac_combat/reference-catalog.json) | 5 | 0 | 10,503 | 0 | Original only |
 | [classic_smac_deep](classic_smac_deep/reference-catalog.json) | 5 | 0 | 21,724 | 0 | Original only |
 | [classic_smac_events](classic_smac_events/reference-catalog.json) | 5 | 0 | 26,792 | 0 | Original only |
@@ -119,11 +120,11 @@ The two stress catalogs contain 17,509 held-out fixtures. Their generators exclu
 | 1 | Combat 1,600, economy 1,600, world rules 2,205, diplomacy and units 1,600, AI and expansion 1,728 | 0 | All 8,733 unsupported |
 | 2 | Tactical combat 1,600, base lifecycle 1,600, strategic AI 1,632, planetary events 2,264 | Classic 1,680 | 120 Classic human research-cost cases matched, 8,656 unsupported |
 
-The four SMAX chained suites keep one initialized game state across ordered calls in each case. Economy records 432 cases × 12 checkpoints, combat 432 × 9, diplomacy and Council 576 × 32, and base lifecycle 768 × 15. Those 2,208 original-only case rows contain **39,024 ordered checkpoints**. Repeating the suites in reverse case order reproduced each output. The checkpoint count describes these four standalone contracts. World-checkpoint totals use a different contract. [Chained scenario contracts and reproduction](chained_scenarios/README.md)
+Both editions run the same four chained suites, keeping one initialized game state across ordered calls within each case. Economy records 432 cases × 12 checkpoints, combat 432 × 9, diplomacy and Council 576 × 32, and base lifecycle 768 × 15. Each edition contributes 2,208 original-only rows and **39,024 ordered checkpoints**. Reverse case order reproduced each edition's outputs. The cross-edition matrix pairs those checkpoints by case and position. [SMAX chained scenarios](chained_scenarios/README.md) · [Classic chained scenarios](classic_smac_chained/README.md)
 
 ## Classic and Alien Crossfire comparisons
 
-Across all active recordings, **102,322 distinct versioned contract and typed-input pairs** occur in both editions. Counting one comparison per Classic observation gives **102,344 paired rows**. Complete output trees agree for **97,840** and differ in **4,504** documented cases. The invariant check finds **zero unexpected differences and zero ambiguous pairs**. A further 5,019 Classic and 55,888 SMAX observations have no peer with the same contract and typed input. [Cross-edition invariant check](trace_invariants.py)
+Across all active recordings, **104,530 distinct versioned contract and typed-input pairs** occur in both editions. Counting one comparison per Classic observation gives **104,552 paired rows**. Complete output trees agree for **99,472** and differ in **5,080** documented cases. The invariant check finds **zero unexpected differences and zero ambiguous pairs**. A further 5,019 Classic and 53,680 SMAX observations have no peer with the same contract and typed input. [Cross-edition invariant check](trace_invariants.py)
 
 | Published matrix | Paired Classic rows | Full outputs equal | Full outputs different | Observed boundary |
 | --- | ---: | ---: | ---: | --- |
@@ -133,8 +134,9 @@ Across all active recordings, **102,322 distinct versioned contract and typed-in
 | [Tactical combat](classic_smac_combat/edition-diff-ct.md) | 10,359 | 8,805 | 1,554 | SMAX records the extra strength field in 1,060 cases. The gas atrocity call differs in 480 resolution and 14 AI decision fixtures. The latter also record subsequent diplomacy in different species fixtures. |
 | [Strategic AI](classic_smac_ai/edition-diff-ai.md) | 12,682 | 12,486 | 196 | Differences cover 99 production retool classes, 36 facility maintenance quotes and 61 settlement scores with SMAX water mode requested. |
 | [Planetary events and deep diplomacy](classic_smac_events/edition-diff-pe.md) | 26,791 | 25,092 | 1,699 | Fifteen comparable spawn fixtures differ in RNG use. Another 1,684 differences occur in projections involving edition-specific controls, IDs or observation boundaries. |
+| [Chained scenarios](classic_smac_chained/edition-diff-chained.md#diplomacy) | 2,208 | 1,632 | 576 | Of 39,024 paired checkpoints, 37,224 agree and 1,800 differ. All differences occur at diplomacy positions 4 (sanction notice), 9 (vote weight), and 10, 16 and 19 (election eligibility). |
 
-The six matrices select named archives totaling 101,816 paired rows. The global scan also pairs 528 Classic `world.former_work_estimate.v1` cases with equal SMAX outputs, accounting for all 102,344 paired rows. The events matrix distinguishes 5,024 same-input projections, of which 3,340 have equal outputs. The deep and tactical matrices also examine analogous atrocity events under different contracts. Those cross-contract comparisons, the 1,256 units/base capture fixtures examined with changed inputs and the extra Classic Ascent control have separate denominators in their source matrices. [Events projections](classic_smac_events/edition-diff-pe.md) · [Deep atrocity projection](classic_smac_deep/edition-diff-deep.md) · [Planetary atrocity projection](classic_smac_combat/edition-diff-ct.md)
+The seven matrices select named archives totaling 104,024 paired rows. The global scan also pairs 528 Classic `world.former_work_estimate.v1` cases with equal SMAX outputs, accounting for all 104,552 paired rows. The events matrix distinguishes 5,024 same-input projections, of which 3,340 have equal outputs. The deep and tactical matrices also examine analogous atrocity events under different contracts. Those cross-contract comparisons, the 1,256 units/base capture fixtures examined with changed inputs and the extra Classic Ascent control have separate denominators in their source matrices. [Events projections](classic_smac_events/edition-diff-pe.md) · [Deep atrocity projection](classic_smac_deep/edition-diff-deep.md) · [Planetary atrocity projection](classic_smac_combat/edition-diff-ct.md)
 
 ## All-player checkpoints and nine optional profiles
 
@@ -152,11 +154,11 @@ There are 118 active `game.state_trace.v1` case rows containing **720 validated 
 | `ecology` | 0 | 159 | 561 |
 | `presentation` | 0 | 73 | 647 |
 
-The coverage bridge maps all 433 standalone contract IDs to a related typed domain, core state field or extension. It counts 265,505 active standalone rows, including 262,060 with an active helper-catalog binding. One standalone case can inform several domains. Only an observed world payload adds a checkpoint to the corresponding domain. [Reviewed coverage bridge](state_trace/profiles/coverage_bridge.py)
+The coverage bridge maps all 433 standalone contract IDs to a related typed domain, core state field or extension. It counts 267,713 active standalone rows, including 262,060 with an active helper-catalog binding. One standalone case can inform several domains. Only an observed world payload adds a checkpoint to the corresponding domain. [Reviewed coverage bridge](state_trace/profiles/coverage_bridge.py)
 
 ## Developer workflow
 
-Run these commands from the repository root with system Python. `doctor` checks record bindings, catalog registration, reviewed routes and schema shapes. `invariants` additionally checks cross-edition outputs and lists the source for each declared layout variant. Its optional `--strict-uniform` mode reports every literal shape variation, including documented ones. [Trace CLI](trace_cli.py) · [Invariant definitions](trace_invariants.py)
+For instructions on recording a suite and wiring candidate parity, see the [tracing framework guide](TRACING_FRAMEWORK.md). Run these commands from the repository root with system Python. `doctor` checks record bindings, catalog registration, reviewed routes and schema shapes. `invariants` additionally checks cross-edition outputs and lists the source for each declared layout variant. Its optional `--strict-uniform` mode reports every literal shape variation, including documented ones. [Trace CLI](trace_cli.py) · [Invariant definitions](trace_invariants.py)
 
 ```sh
 b=tools/behavior-tests

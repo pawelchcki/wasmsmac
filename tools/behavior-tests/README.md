@@ -77,6 +77,8 @@ Use the candidate replay commands below to measure agreement.
 
 For a cross-catalog investigation, run these commands from the repository root.
 The inventory and validation commands use system Python and checked-in evidence.
+For the CLI commands and a worked suite-registration and candidate-replay workflow,
+see the [tracing framework guide](TRACING_FRAMEWORK.md).
 
 ```sh
 python3 tools/behavior-tests/replay_diff.py --dry-run-inventory --format markdown

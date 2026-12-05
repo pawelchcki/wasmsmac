@@ -37,7 +37,7 @@ python3 "$b/audit.py" --catalog "$b/classic_smac_chained/reference-catalog.json"
   --validate-only --report "$notes/validation.json"
 ```
 
-The native and WASM candidate adapters report all 2,208 cases as unsupported. These recordings measure original-edition behavior. The repository-wide inventory test enumerates catalogs explicitly and reports the four Classic suites as unregistered there. All four entries resolve through the standalone catalog. [Global inventory test](../test_audit.py)
+The native and WASM candidate adapters report all 2,208 cases as unsupported. The repository-wide inventory includes all four Classic suites through the standalone catalog. [Global inventory test](../test_audit.py) · [Cross-edition coverage](../original-trace-coverage.md#classic-and-alien-crossfire-comparisons)
 
 ## Reproduce the Classic evidence
 
