@@ -96,6 +96,7 @@ def main(argv=None):
         if args.catalog.resolve() in (
             ECONOMY_ORIGINAL_CATALOG,
             DIRECTORY / "world-rules-reference-catalog.json",
+            DIRECTORY / "diplomacy_probe/reference-catalog.json",
         ):
             if args.lane != "all":
                 raise ProtocolError("original-only reference catalogs are outside the candidate lanes")

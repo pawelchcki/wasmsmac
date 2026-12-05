@@ -52,7 +52,7 @@ class CouncilTraceTests(unittest.TestCase):
     def test_record_and_source_fingerprints(self):
         reference = self.record["reference"]
         self.assertEqual(hashlib.sha256(RECORD.read_bytes()).hexdigest(),
-                         "78a08945e5494e7dfabe9ed36976f333ad9643d480072c0458f43001785d6f8f")
+                         "9d7ac7057b1d3a20f1b5ac747b367db0b6af39f4adfa76f123ff1b1e4605bf1e")
         self.assertEqual(self.record["repeat"], 2)
         self.assertEqual(reference["contract"], council_original.ALGORITHM)
         self.assertEqual(reference["executable_sha256"], original.EXECUTABLE_SHA256)

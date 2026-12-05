@@ -14,7 +14,7 @@ class AtrocityTests(RecordedSuiteChecks, unittest.TestCase):
     count = 842
     input_hash = "36a42b54907069ad12be3a66984247717faf8457185261ab74e98c568ae95a24"
     output_hash = "aff6dbcc371e3e63df699c33ea085ecee8f7a94f74036276a5b1d963551797a7"
-    file_hash = "453bcfce31c24671aef90d957a632975ee61872b21432bf6f7e3556a37bb1816"
+    file_hash = "a86a266b130cf50218e1ea83bb7d8df6b042f4fa0c2a78d6ea84064ec28763e7"
 
     def test_ordinary_penalty_and_escalation(self):
         fields = ("atrocities", "major_atrocities", "sanctions", "notice_turns_slot",

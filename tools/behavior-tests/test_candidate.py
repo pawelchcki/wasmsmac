@@ -28,6 +28,7 @@ class CandidateInputTests(unittest.TestCase):
             "combat/reference-catalog.json",
             "economy-original-catalog.json",
             "world-rules-reference-catalog.json",
+            "diplomacy_probe/reference-catalog.json",
         ):
             for entry in audit.load_references(DIRECTORY / catalog):
                 for case in compare.read_json(DIRECTORY / entry["cases"])["cases"]:

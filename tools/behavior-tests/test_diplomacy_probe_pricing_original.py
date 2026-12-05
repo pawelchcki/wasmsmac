@@ -39,7 +39,7 @@ class PricingOriginalTests(unittest.TestCase):
 
     def test_evidence_and_dependency_fingerprints(self):
         self.assertEqual(hashlib.sha256(EVIDENCE.read_bytes()).hexdigest(),
-                         "eefb63bc81df64c3178d964085425c5babacd790accfe083b272ff66130806cd")
+                         "2eae2762ef6d9f979fb47bf8f3e6ab0cb73cf8ea2e9eb55d2957249e9bee5418")
         self.assertEqual(self.record["suite_sha256"],
                          "74502f930a8507fcbff0c04149dca4fc618d29c032a86f3120b43d1909a864ce")
         self.assertEqual(fingerprint(self.record["observations"]),
