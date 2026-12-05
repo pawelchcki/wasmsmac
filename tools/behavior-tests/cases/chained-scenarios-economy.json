@@ -1,0 +1,9222 @@
+{
+  "version": 1,
+  "name": "Chained policy, treasury and base economy",
+  "cases": [
+    {
+      "id": "econ-0000-d2-full-bare-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0000-d2-full-bare-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0000-d2-full-bare-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0000-d2-full-bare-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0000-d2-full-bare-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0000-d2-full-bare-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0000-d2-full-bank_theatre-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0000-d2-full-bank_theatre-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0000-d2-full-bank_theatre-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0000-d2-full-bank_theatre-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0000-d2-full-bank_theatre-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0000-d2-full-bank_theatre-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0000-d2-full-tree_node-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0000-d2-full-tree_node-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0000-d2-full-tree_node-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0000-d2-full-tree_node-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0000-d2-full-tree_node-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0000-d2-full-tree_node-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0000-d2-32-bare-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0000-d2-32-bare-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0000-d2-32-bare-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0000-d2-32-bare-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0000-d2-32-bare-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0000-d2-32-bare-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0000-d2-32-bank_theatre-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0000-d2-32-bank_theatre-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0000-d2-32-bank_theatre-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0000-d2-32-bank_theatre-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0000-d2-32-bank_theatre-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0000-d2-32-bank_theatre-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0000-d2-32-tree_node-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0000-d2-32-tree_node-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0000-d2-32-tree_node-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0000-d2-32-tree_node-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0000-d2-32-tree_node-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0000-d2-32-tree_node-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0000-d4-full-bare-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0000-d4-full-bare-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0000-d4-full-bare-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0000-d4-full-bare-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0000-d4-full-bare-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0000-d4-full-bare-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0000-d4-full-bank_theatre-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0000-d4-full-bank_theatre-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0000-d4-full-bank_theatre-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0000-d4-full-bank_theatre-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0000-d4-full-bank_theatre-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0000-d4-full-bank_theatre-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0000-d4-full-tree_node-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0000-d4-full-tree_node-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0000-d4-full-tree_node-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0000-d4-full-tree_node-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0000-d4-full-tree_node-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0000-d4-full-tree_node-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0000-d4-32-bare-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0000-d4-32-bare-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0000-d4-32-bare-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0000-d4-32-bare-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0000-d4-32-bare-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0000-d4-32-bare-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0000-d4-32-bank_theatre-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0000-d4-32-bank_theatre-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0000-d4-32-bank_theatre-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0000-d4-32-bank_theatre-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0000-d4-32-bank_theatre-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0000-d4-32-bank_theatre-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0000-d4-32-tree_node-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0000-d4-32-tree_node-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0000-d4-32-tree_node-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0000-d4-32-tree_node-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0000-d4-32-tree_node-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0000-d4-32-tree_node-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d2-full-bare-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1000-d2-full-bare-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d2-full-bare-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d2-full-bare-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1000-d2-full-bare-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d2-full-bare-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d2-full-bank_theatre-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1000-d2-full-bank_theatre-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d2-full-bank_theatre-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d2-full-bank_theatre-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1000-d2-full-bank_theatre-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d2-full-bank_theatre-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d2-full-tree_node-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1000-d2-full-tree_node-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d2-full-tree_node-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d2-full-tree_node-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1000-d2-full-tree_node-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d2-full-tree_node-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d2-32-bare-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1000-d2-32-bare-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d2-32-bare-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d2-32-bare-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1000-d2-32-bare-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d2-32-bare-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d2-32-bank_theatre-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1000-d2-32-bank_theatre-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d2-32-bank_theatre-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d2-32-bank_theatre-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1000-d2-32-bank_theatre-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d2-32-bank_theatre-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d2-32-tree_node-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1000-d2-32-tree_node-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d2-32-tree_node-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d2-32-tree_node-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1000-d2-32-tree_node-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d2-32-tree_node-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d4-full-bare-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1000-d4-full-bare-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d4-full-bare-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d4-full-bare-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1000-d4-full-bare-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d4-full-bare-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d4-full-bank_theatre-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1000-d4-full-bank_theatre-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d4-full-bank_theatre-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d4-full-bank_theatre-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1000-d4-full-bank_theatre-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d4-full-bank_theatre-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d4-full-tree_node-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1000-d4-full-tree_node-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d4-full-tree_node-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d4-full-tree_node-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1000-d4-full-tree_node-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d4-full-tree_node-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d4-32-bare-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1000-d4-32-bare-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d4-32-bare-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d4-32-bare-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1000-d4-32-bare-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d4-32-bare-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d4-32-bank_theatre-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1000-d4-32-bank_theatre-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d4-32-bank_theatre-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d4-32-bank_theatre-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1000-d4-32-bank_theatre-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d4-32-bank_theatre-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d4-32-tree_node-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1000-d4-32-tree_node-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d4-32-tree_node-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d4-32-tree_node-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1000-d4-32-tree_node-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1000-d4-32-tree_node-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d2-full-bare-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0100-d2-full-bare-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d2-full-bare-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d2-full-bare-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0100-d2-full-bare-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d2-full-bare-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d2-full-bank_theatre-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0100-d2-full-bank_theatre-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d2-full-bank_theatre-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d2-full-bank_theatre-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0100-d2-full-bank_theatre-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d2-full-bank_theatre-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d2-full-tree_node-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0100-d2-full-tree_node-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d2-full-tree_node-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d2-full-tree_node-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0100-d2-full-tree_node-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d2-full-tree_node-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d2-32-bare-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0100-d2-32-bare-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d2-32-bare-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d2-32-bare-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0100-d2-32-bare-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d2-32-bare-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d2-32-bank_theatre-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0100-d2-32-bank_theatre-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d2-32-bank_theatre-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d2-32-bank_theatre-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0100-d2-32-bank_theatre-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d2-32-bank_theatre-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d2-32-tree_node-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0100-d2-32-tree_node-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d2-32-tree_node-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d2-32-tree_node-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0100-d2-32-tree_node-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d2-32-tree_node-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d4-full-bare-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0100-d4-full-bare-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d4-full-bare-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d4-full-bare-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0100-d4-full-bare-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d4-full-bare-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d4-full-bank_theatre-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0100-d4-full-bank_theatre-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d4-full-bank_theatre-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d4-full-bank_theatre-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0100-d4-full-bank_theatre-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d4-full-bank_theatre-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d4-full-tree_node-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0100-d4-full-tree_node-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d4-full-tree_node-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d4-full-tree_node-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0100-d4-full-tree_node-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d4-full-tree_node-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d4-32-bare-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0100-d4-32-bare-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d4-32-bare-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d4-32-bare-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0100-d4-32-bare-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d4-32-bare-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d4-32-bank_theatre-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0100-d4-32-bank_theatre-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d4-32-bank_theatre-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d4-32-bank_theatre-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0100-d4-32-bank_theatre-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d4-32-bank_theatre-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d4-32-tree_node-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0100-d4-32-tree_node-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d4-32-tree_node-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d4-32-tree_node-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0100-d4-32-tree_node-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0100-d4-32-tree_node-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d2-full-bare-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0010-d2-full-bare-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d2-full-bare-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d2-full-bare-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0010-d2-full-bare-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d2-full-bare-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d2-full-bank_theatre-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0010-d2-full-bank_theatre-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d2-full-bank_theatre-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d2-full-bank_theatre-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0010-d2-full-bank_theatre-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d2-full-bank_theatre-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d2-full-tree_node-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0010-d2-full-tree_node-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d2-full-tree_node-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d2-full-tree_node-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0010-d2-full-tree_node-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d2-full-tree_node-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d2-32-bare-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0010-d2-32-bare-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d2-32-bare-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d2-32-bare-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0010-d2-32-bare-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d2-32-bare-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d2-32-bank_theatre-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0010-d2-32-bank_theatre-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d2-32-bank_theatre-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d2-32-bank_theatre-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0010-d2-32-bank_theatre-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d2-32-bank_theatre-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d2-32-tree_node-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0010-d2-32-tree_node-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d2-32-tree_node-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d2-32-tree_node-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0010-d2-32-tree_node-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d2-32-tree_node-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d4-full-bare-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0010-d4-full-bare-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d4-full-bare-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d4-full-bare-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0010-d4-full-bare-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d4-full-bare-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d4-full-bank_theatre-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0010-d4-full-bank_theatre-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d4-full-bank_theatre-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d4-full-bank_theatre-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0010-d4-full-bank_theatre-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d4-full-bank_theatre-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d4-full-tree_node-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0010-d4-full-tree_node-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d4-full-tree_node-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d4-full-tree_node-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0010-d4-full-tree_node-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d4-full-tree_node-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d4-32-bare-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0010-d4-32-bare-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d4-32-bare-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d4-32-bare-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0010-d4-32-bare-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d4-32-bare-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d4-32-bank_theatre-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0010-d4-32-bank_theatre-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d4-32-bank_theatre-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d4-32-bank_theatre-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0010-d4-32-bank_theatre-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d4-32-bank_theatre-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d4-32-tree_node-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0010-d4-32-tree_node-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d4-32-tree_node-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d4-32-tree_node-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0010-d4-32-tree_node-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0010-d4-32-tree_node-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d2-full-bare-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0110-d2-full-bare-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d2-full-bare-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d2-full-bare-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0110-d2-full-bare-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d2-full-bare-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d2-full-bank_theatre-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0110-d2-full-bank_theatre-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d2-full-bank_theatre-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d2-full-bank_theatre-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0110-d2-full-bank_theatre-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d2-full-bank_theatre-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d2-full-tree_node-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0110-d2-full-tree_node-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d2-full-tree_node-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d2-full-tree_node-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0110-d2-full-tree_node-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d2-full-tree_node-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d2-32-bare-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0110-d2-32-bare-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d2-32-bare-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d2-32-bare-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0110-d2-32-bare-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d2-32-bare-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d2-32-bank_theatre-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0110-d2-32-bank_theatre-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d2-32-bank_theatre-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d2-32-bank_theatre-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0110-d2-32-bank_theatre-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d2-32-bank_theatre-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d2-32-tree_node-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0110-d2-32-tree_node-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d2-32-tree_node-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d2-32-tree_node-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0110-d2-32-tree_node-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d2-32-tree_node-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d4-full-bare-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0110-d4-full-bare-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d4-full-bare-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d4-full-bare-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0110-d4-full-bare-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d4-full-bare-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d4-full-bank_theatre-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0110-d4-full-bank_theatre-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d4-full-bank_theatre-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d4-full-bank_theatre-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0110-d4-full-bank_theatre-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d4-full-bank_theatre-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d4-full-tree_node-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0110-d4-full-tree_node-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d4-full-tree_node-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d4-full-tree_node-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0110-d4-full-tree_node-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d4-full-tree_node-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d4-32-bare-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0110-d4-32-bare-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d4-32-bare-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d4-32-bare-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0110-d4-32-bare-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d4-32-bare-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d4-32-bank_theatre-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0110-d4-32-bank_theatre-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d4-32-bank_theatre-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d4-32-bank_theatre-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0110-d4-32-bank_theatre-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d4-32-bank_theatre-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d4-32-tree_node-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0110-d4-32-tree_node-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d4-32-tree_node-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d4-32-tree_node-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-0110-d4-32-tree_node-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-0110-d4-32-tree_node-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d2-full-bare-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1001-d2-full-bare-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d2-full-bare-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d2-full-bare-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1001-d2-full-bare-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d2-full-bare-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d2-full-bank_theatre-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1001-d2-full-bank_theatre-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d2-full-bank_theatre-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d2-full-bank_theatre-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1001-d2-full-bank_theatre-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d2-full-bank_theatre-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d2-full-tree_node-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1001-d2-full-tree_node-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d2-full-tree_node-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d2-full-tree_node-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1001-d2-full-tree_node-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d2-full-tree_node-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 2,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d2-32-bare-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1001-d2-32-bare-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d2-32-bare-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d2-32-bare-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1001-d2-32-bare-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d2-32-bare-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d2-32-bank_theatre-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1001-d2-32-bank_theatre-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d2-32-bank_theatre-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d2-32-bank_theatre-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1001-d2-32-bank_theatre-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d2-32-bank_theatre-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d2-32-tree_node-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1001-d2-32-tree_node-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d2-32-tree_node-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d2-32-tree_node-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1001-d2-32-tree_node-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d2-32-tree_node-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 2,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d4-full-bare-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1001-d4-full-bare-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d4-full-bare-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d4-full-bare-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1001-d4-full-bare-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d4-full-bare-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d4-full-bank_theatre-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1001-d4-full-bank_theatre-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d4-full-bank_theatre-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d4-full-bank_theatre-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1001-d4-full-bank_theatre-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d4-full-bank_theatre-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d4-full-tree_node-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1001-d4-full-tree_node-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d4-full-tree_node-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d4-full-tree_node-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1001-d4-full-tree_node-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d4-full-tree_node-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 4,
+        "payment": "full",
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d4-32-bare-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1001-d4-32-bare-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d4-32-bare-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d4-32-bare-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1001-d4-32-bare-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d4-32-bare-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bare",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d4-32-bank_theatre-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1001-d4-32-bank_theatre-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d4-32-bank_theatre-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d4-32-bank_theatre-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1001-d4-32-bank_theatre-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d4-32-bank_theatre-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "bank_theatre",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d4-32-tree_node-e18-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1001-d4-32-tree_node-e18-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d4-32-tree_node-e18-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 18,
+        "psych_tenths": 1,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d4-32-tree_node-e54-u0",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": []
+      }
+    },
+    {
+      "id": "econ-1001-d4-32-tree_node-e54-u2",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "clean_infantry"
+        ]
+      }
+    },
+    {
+      "id": "econ-1001-d4-32-tree_node-e54-u6",
+      "algorithm": "chained_scenarios.economy.v1",
+      "input": {
+        "models": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "difficulty": 4,
+        "payment": 32,
+        "facilities": "tree_node",
+        "intake": 54,
+        "psych_tenths": 4,
+        "units": [
+          "infantry",
+          "aircraft",
+          "infantry",
+          "police_infantry",
+          "infantry",
+          "aircraft"
+        ]
+      }
+    }
+  ]
+}
