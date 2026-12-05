@@ -473,7 +473,7 @@ class OriginalOracle:
 
     def execute(self, algorithm, arguments, fixture=(), *, function=None,
                 dependencies=(), mutable=(), allow_argument_writes=False, readback=(),
-                instruction_limit=None):
+                instruction_limit=None, timeout_microseconds=TIMEOUT_MICROSECONDS):
         """Execute original instructions and optionally return declared fixture bytes.
 
         With readback ranges, return (result, bytes for each range in order).
@@ -495,8 +495,10 @@ class OriginalOracle:
             allowed_code += ((ABS, 0x00644F45),)
         if instruction_limit is None:
             instruction_limit = MAX_INSTRUCTIONS * (10 if algorithm == TECH_PREREQUISITE else 1)
-        elif type(instruction_limit) is not int or not 1 <= instruction_limit <= 10_000:
-            raise ProbeError("explicit instruction limit must be an integer in 1..10000")
+        if type(instruction_limit) is not int or not 1 <= instruction_limit <= 100_000:
+            raise ProbeError("invalid original execution instruction limit")
+        if type(timeout_microseconds) is not int or not 1 <= timeout_microseconds <= 2_000_000:
+            raise ProbeError("invalid original execution timeout")
         emulator = uc.Uc(uc.UC_ARCH_X86, uc.UC_MODE_32)
         # Copy only verified function/fixture pages, always into a new emulator.
         # This preserves fresh state while avoiding a full PE mapping per case.
@@ -549,10 +551,11 @@ class OriginalOracle:
                        for start, end in allowed_code):
                 stop(f"original execution left the permitted functions at 0x{address:08X}")
 
-        readable = ((STACK_BASE, STACK_BASE + STACK_SIZE),) + fixture_ranges
-
         def check_read(_emulator, _access, address, size, _value, _data):
-            if not any(start <= address and address + size <= end for start, end in readable):
+            ranges = ((STACK_BASE, STACK_BASE + STACK_SIZE),) + tuple(
+                (start, start + len(data)) for start, data in fixture
+            )
+            if not any(start <= address and address + size <= end for start, end in ranges):
                 stop(f"original execution read outside its fixture at 0x{address:08X}")
 
         def check_write(_emulator, _access, address, size, _value, _data):
@@ -574,7 +577,7 @@ class OriginalOracle:
         emulator.hook_add(uc.UC_HOOK_MEM_INVALID, invalid_memory)
         emulator.hook_add(uc.UC_HOOK_INTR, interrupt)
         try:
-            emulator.emu_start(entry, RETURN_ADDRESS, timeout=TIMEOUT_MICROSECONDS,
+            emulator.emu_start(entry, RETURN_ADDRESS, timeout=timeout_microseconds,
                                count=instruction_limit)
         except uc.UcError as error:
             raise ProbeError(failure[0] if failure else f"original execution failed: {error}") from error

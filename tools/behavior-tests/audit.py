@@ -17,6 +17,7 @@ from protocol import ProtocolError, probe_request
 
 
 DIRECTORY = Path(__file__).resolve().parent
+ECONOMY_ORIGINAL_CATALOG = DIRECTORY / "economy-original-catalog.json"
 
 
 def load_references(catalog, *, allow_empty=False):
@@ -92,7 +93,10 @@ def main(argv=None):
             references = [reference for reference in references if reference["id"] in args.suite]
         # An explicit catalog can also hold original-only research. Release lane
         # membership applies to the release catalog or an explicit lane filter.
-        if args.catalog.resolve() == DIRECTORY / "catalog.json" or args.lane != "all":
+        if args.catalog.resolve() == ECONOMY_ORIGINAL_CATALOG:
+            if args.lane != "all":
+                raise ProtocolError("original-only economy references are outside the candidate lanes")
+        elif args.catalog.resolve() == DIRECTORY / "catalog.json" or args.lane != "all":
             references = lanes.select("helper", references, args.lane)
         if args.list:
             for reference in references:

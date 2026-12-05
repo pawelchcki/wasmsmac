@@ -16,7 +16,11 @@ from protocol import ProtocolError
 class AuditTests(unittest.TestCase):
     def test_every_recorded_suite_is_registered_exactly_once(self):
         references = audit.load_references(audit.DIRECTORY / "catalog.json")
-        for catalog in ('factor-v1-historical-catalog.json', 'combat/reference-catalog.json'):
+        for catalog in (
+            'factor-v1-historical-catalog.json',
+            'combat/reference-catalog.json',
+            'economy-original-catalog.json',
+        ):
             references += audit.load_references(audit.DIRECTORY / catalog)
         for key in ("id", "cases", "observations"):
             self.assertEqual(len(references), len({row[key] for row in references}))
