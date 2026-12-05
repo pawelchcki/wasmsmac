@@ -110,6 +110,8 @@ def main(argv=None):
             DIRECTORY / "planet_events/reference-catalog.json",
             DIRECTORY / "diplomacy_deep/reference-catalog.json",
             DIRECTORY / "classic_smac_units_base/reference-catalog.json",
+            DIRECTORY / "heldout_stress_v2/reference-catalog.json",
+            DIRECTORY / "classic_smac_ai/reference-catalog.json",
         ):
             if args.lane != "all":
                 raise ProtocolError("original-only reference catalogs are outside the candidate lanes")
