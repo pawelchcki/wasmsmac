@@ -31,6 +31,7 @@ class AuditTests(unittest.TestCase):
             'combat_tactical/reference-catalog.json',
             'heldout_stress/reference-catalog.json',
             'ai_strategy/reference-catalog.json',
+            'classic_smac_combat/reference-catalog.json',
         ):
             references += audit.load_references(audit.DIRECTORY / catalog)
         for key in ("id", "cases", "observations"):
