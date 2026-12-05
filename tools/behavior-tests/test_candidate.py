@@ -29,10 +29,12 @@ class CandidateInputTests(unittest.TestCase):
             "economy-original-catalog.json",
             "world-rules-reference-catalog.json",
             "diplomacy_probe/reference-catalog.json",
+            "classic_smac/reference-catalog.json",
         ):
             for entry in audit.load_references(DIRECTORY / catalog):
                 for case in compare.read_json(DIRECTORY / entry["cases"])["cases"]:
-                    cls.reference_only.setdefault(case["algorithm"], case)
+                    if case["algorithm"] not in cls.examples:
+                        cls.reference_only.setdefault(case["algorithm"], case)
 
     def test_all_candidate_contracts_have_strict_input_support(self):
         self.assertEqual(set(self.examples), set(glsmac.ALGORITHMS))

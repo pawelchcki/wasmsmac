@@ -22,6 +22,7 @@ class AuditTests(unittest.TestCase):
             'economy-original-catalog.json',
             'world-rules-reference-catalog.json',
             'diplomacy_probe/reference-catalog.json',
+            'classic_smac/reference-catalog.json',
         ):
             references += audit.load_references(audit.DIRECTORY / catalog)
         for key in ("id", "cases", "observations"):
