@@ -7,6 +7,7 @@ import shlex
 import sys
 import unittest
 
+import audit
 import compare
 import glsmac
 from protocol import ProtocolError
@@ -19,11 +20,18 @@ class CandidateInputTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.examples = {}
+        cls.reference_only = {}
+        pending = {row["cases"] for row in audit.load_references(audit.ECONOMY_ORIGINAL_CATALOG)}
         for path in (DIRECTORY / "cases").glob("*.json"):
-            for case in json.loads(path.read_text())["cases"]:
+            cases = json.loads(path.read_text())["cases"]
+            if path.relative_to(DIRECTORY).as_posix() in pending:
+                for case in cases:
+                    cls.reference_only.setdefault(case["algorithm"], case)
+                continue
+            for case in cases:
                 cls.examples.setdefault(case["algorithm"], case["input"])
 
-    def test_all_recorded_contracts_have_strict_candidate_support(self):
+    def test_all_candidate_contracts_have_strict_input_support(self):
         self.assertEqual(set(self.examples), set(glsmac.ALGORITHMS))
         for algorithm, data in self.examples.items():
             with self.subTest(algorithm=algorithm):
@@ -36,6 +44,13 @@ class CandidateInputTests(unittest.TestCase):
                 del missing[next(iter(missing))]
                 with self.assertRaises(ProtocolError):
                     glsmac.encode_input(algorithm, missing)
+
+    def test_original_only_economy_contracts_report_unsupported(self):
+        self.assertTrue(self.reference_only)
+        request = {"version": 1, "cases": list(self.reference_only.values())}
+        command = shlex.join([sys.executable, str(DIRECTORY / "glsmac.py")])
+        response = compare.run_probe(command, request)
+        self.assertEqual({row["status"] for row in response["results"]}, {"unsupported"})
 
     def test_integer_fields_reject_booleans_and_floats(self):
         for algorithm, data in self.examples.items():

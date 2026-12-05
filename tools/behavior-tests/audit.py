@@ -17,6 +17,7 @@ from protocol import ProtocolError, probe_request
 
 
 DIRECTORY = Path(__file__).resolve().parent
+ECONOMY_ORIGINAL_CATALOG = DIRECTORY / "economy-original-catalog.json"
 
 
 def load_references(catalog, *, allow_empty=False):
@@ -90,7 +91,11 @@ def main(argv=None):
             if unknown:
                 raise ProtocolError(f"unknown reference suites: {sorted(unknown)}")
             references = [reference for reference in references if reference["id"] in args.suite]
-        references = lanes.select("helper", references, args.lane)
+        if args.catalog.resolve() == ECONOMY_ORIGINAL_CATALOG:
+            if args.lane != "all":
+                raise ProtocolError("original-only economy references are outside the candidate lanes")
+        else:
+            references = lanes.select("helper", references, args.lane)
         if args.list:
             for reference in references:
                 print(reference["id"])

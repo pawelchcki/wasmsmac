@@ -357,10 +357,9 @@ class EmulatorGuardTests(unittest.TestCase):
                 synthetic_oracle(b"\xEB\xFE").distance(self.values)
 
     def test_time_limit_stops_an_infinite_loop(self):
-        with (mock.patch.object(original, "MAX_INSTRUCTIONS", 100_000_000),
-              mock.patch.object(original, "TIMEOUT_MICROSECONDS", 1_000)):
-            with self.assertRaisesRegex(original.ProbeError, "instruction/time limit"):
-                synthetic_oracle(b"\xEB\xFE").distance(self.values)
+        with self.assertRaisesRegex(original.ProbeError, "instruction/time limit"):
+            synthetic_oracle(b"\xEB\xFE").execute(
+                original.ALGORITHM, (), instruction_limit=100_000, timeout_microseconds=1_000)
 
     def test_rejects_interrupts(self):
         # int 0x80 -- even a synthetic request for a host-like syscall must fail.
