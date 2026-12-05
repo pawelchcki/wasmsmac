@@ -10,6 +10,7 @@ import unittest
 
 from protocol import ProtocolError, fingerprint, probe_request
 import trace_audit
+from trace_catalog import catalog_entries, validated_pair
 
 
 SMAX = next(key for key, edition in trace_audit.EXECUTABLE_EDITIONS.items() if edition == "alien-crossfire")
@@ -52,6 +53,27 @@ class TraceAuditTests(unittest.TestCase):
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(json.dumps(value), encoding="utf-8")
 
+    def test_replay_catalog_discovery_requires_a_populated_root(self):
+        for root, message in [(self.root / "absent", "missing behavior-tests directory"),
+                              (self.root, "no reference catalogs")]:
+            with self.subTest(root=root), self.assertRaisesRegex(ProtocolError, message):
+                catalog_entries(root)
+        self.put("ui/pending-catalog.json", {"version": 1, "references": []})
+        self.assertEqual(catalog_entries(self.root), [])
+
+    def test_failed_reference_status_cannot_be_credited_by_any_report(self):
+        sample = suite()
+        self.put("cases/simple.json", sample)
+        self.put("catalog.json", catalog())
+        entry, = catalog_entries(self.root)
+        for status in ("unsupported", "error", "errors"):
+            self.put("observations/result.json", record(sample, {"status": status}))
+            with self.subTest(status=status):
+                with self.assertRaisesRegex(ProtocolError, "move: failed reference status"):
+                    validated_pair(self.root, entry)
+                with self.assertRaisesRegex(ProtocolError, "move: failed reference status"):
+                    trace_audit.audit(self.root)
+
     def test_scans_flat_and_nested_suites_pending_and_historical_catalogs(self):
         sample = suite()
         self.put("ui/cases/simple.json", sample)
@@ -78,6 +100,60 @@ class TraceAuditTests(unittest.TestCase):
         self.assertEqual(result["unbound_case_suites"][0]["suite"], "ui/cases/unobserved.json")
         self.assertEqual(result["unbound_diagnostics"], ["ui/reference-drafts/visual-observations-v1.json"])
         self.assertFalse(result["candidate_executed"])
+
+    def test_root_relative_reference_catalog_precedence_and_case_inventory(self):
+        sample = suite()
+        self.put("cases/simple.json", sample)
+        self.put("observations/result.json", record(sample))
+        self.put("future/nested/reference-catalog.json", catalog())
+        # A local copy with the same relative name is independent evidence.
+        local = suite("local")
+        self.put("future/nested/cases/simple.json", local)
+        self.put("future/nested/observations/result.json", record(local, digest=SMAC))
+        active = []
+        report = trace_audit.audit(self.root, on_record=lambda row, req, data, outputs:
+                                  active.append((row["suite"], list(outputs), data["repeat"])))
+        self.assertEqual(report["records"][1]["catalogs"], ["future/nested/reference-catalog.json"])
+        self.assertEqual(report["uncataloged_records"], ["future/nested/observations/result.json"])
+        self.assertEqual(active, [("future/nested/cases/simple.json", ["local"], 2),
+                                  ("cases/simple.json", ["move"], 2)])
+        self.assertEqual(report["case_suite_inventory"][0], {
+            "suite": "cases/simple.json", "status": "observed", "algorithms": {"map.distance.v1": 1}})
+        (self.root / "cases/simple.json").unlink()
+        with self.assertRaisesRegex(ProtocolError, "missing case suite"):
+            trace_audit.audit(self.root)
+
+    def test_duplicate_inputs_catalog_memberships_and_repeat_counts(self):
+        sample = suite()
+        self.put("cases/simple.json", sample)
+        self.put("cases/unlisted.json", dict(sample, name="Same normalized inputs"))
+        self.put("observations/result.json", dict(record(sample), repeat=5))
+        self.put("future/reference-catalog.json", catalog())
+        self.put("historical-catalog.json", catalog())
+        self.put("lanes.json", {"archived": [{"catalog": "historical-catalog.json"}]})
+        report = trace_audit.audit(self.root)
+        digest = fingerprint(probe_request(sample))
+        self.assertEqual(report["duplicate_suite_files"], {digest: ["cases/simple.json", "cases/unlisted.json"]})
+        self.assertEqual(report["duplicate_catalog_suite_ids"], {"test": [
+            "future/reference-catalog.json", "historical-catalog.json"]})
+        self.assertEqual(report["unbound_case_suites"], [
+            {"suite": "cases/unlisted.json", "cases": 1, "status": "unobserved"}])
+        self.assertEqual(report["files_by_verified_repeat_count"], {"5": 1})
+        self.assertEqual(report["executables"][SMAX], {"edition": "alien-crossfire", "executable": "terranx.exe",
+                                                       "files": 1, "excluded_cases": 0, "active_cases": 1})
+
+    def test_other_executable_requires_an_independent_pin(self):
+        sample = suite(inputs={"executable": "other.exe"})
+        self.put("cases/simple.json", sample)
+        digest = "d" * 64
+        self.put("observations/result.json", record(sample, digest=digest))
+        with self.assertRaisesRegex(ProtocolError, "unrecognized executable"):
+            trace_audit.audit(self.root)
+        with self.assertRaisesRegex(ProtocolError, "invalid executable pin"):
+            trace_audit.audit(self.root, additional_pins=["d"])
+        result = trace_audit.audit(self.root, additional_pins=[digest])
+        self.assertEqual(result["executables"], {digest: {"edition": "other", "executable": None,
+                                                          "files": 1, "active_cases": 1, "excluded_cases": 0}})
 
     def test_catalog_requires_its_exact_bound_pair(self):
         original = suite()
