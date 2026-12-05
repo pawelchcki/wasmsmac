@@ -1,12 +1,12 @@
 """Candidate contract validation and fixture isolation; no reference algorithms."""
 
 from copy import deepcopy
-import json
 from pathlib import Path
 import shlex
 import sys
 import unittest
 
+import audit
 import compare
 import glsmac
 from protocol import ProtocolError
@@ -19,11 +19,13 @@ class CandidateInputTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.examples = {}
-        for path in (DIRECTORY / "cases").glob("*.json"):
-            for case in json.loads(path.read_text())["cases"]:
-                cls.examples.setdefault(case["algorithm"], case["input"])
+        # These catalogs exercise production helper contracts, including the v1 fixtures.
+        for catalog in ("catalog.json", "factor-v1-historical-catalog.json"):
+            for reference in audit.load_references(DIRECTORY / catalog):
+                for case in compare.read_json(DIRECTORY / reference["cases"])["cases"]:
+                    cls.examples.setdefault(case["algorithm"], case["input"])
 
-    def test_all_recorded_contracts_have_strict_candidate_support(self):
+    def test_catalogued_candidate_contracts_have_strict_support(self):
         self.assertEqual(set(self.examples), set(glsmac.ALGORITHMS))
         for algorithm, data in self.examples.items():
             with self.subTest(algorithm=algorithm):

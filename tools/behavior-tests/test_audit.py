@@ -15,16 +15,30 @@ from protocol import ProtocolError
 
 class AuditTests(unittest.TestCase):
     def test_every_recorded_suite_is_registered_exactly_once(self):
-        references = audit.load_references(audit.DIRECTORY / "catalog.json")
-        historical = audit.load_references(audit.DIRECTORY / 'factor-v1-historical-catalog.json')
-        self.assertTrue({row['cases'] for row in references}.isdisjoint(row['cases'] for row in historical))
-        references += historical
+        references = []
+        for catalog in ("catalog.json", "factor-v1-historical-catalog.json", "world-rules-reference-catalog.json"):
+            references.extend(audit.load_references(audit.DIRECTORY / catalog))
+        for field in ("id", "cases", "observations"):
+            self.assertEqual(len(references), len({row[field] for row in references}))
         self.assertEqual({item["cases"] for item in references}, {
             path.relative_to(audit.DIRECTORY).as_posix() for path in (audit.DIRECTORY / "cases").glob("*.json")
         })
         self.assertEqual({item["observations"] for item in references}, {
             path.relative_to(audit.DIRECTORY).as_posix() for path in (audit.DIRECTORY / "observations").glob("*.json")
         })
+
+    def test_world_rule_catalog_can_audit_originals_separately(self):
+        catalog = audit.DIRECTORY / "world-rules-reference-catalog.json"
+        with tempfile.TemporaryDirectory() as temporary, patch("sys.stdout", new=io.StringIO()):
+            path = Path(temporary) / "report.json"
+            args = ["--catalog", str(catalog), "--report", str(path), "--validate-only"]
+            self.assertEqual(audit.main(args), 0)
+            report = compare.read_json(path)
+            self.assertFalse(report["summary"]["candidate_executed"])
+            self.assertEqual({row["id"] for row in report["results"]},
+                             {row["id"] for row in audit.load_references(catalog)})
+            with patch("sys.stderr", new=io.StringIO()):
+                self.assertEqual(audit.main(args + ["--lane", "hot"]), 2)
 
     def test_validation_does_not_claim_candidate_execution(self):
         reference = audit.load_references(audit.DIRECTORY / "catalog.json")[1]

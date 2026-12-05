@@ -990,11 +990,32 @@ sequence and recorded draw consumption; a seed alone is insufficient if the
 implementations consume different numbers of draws. Do not add broad numeric
 tolerances to conceal rule or rounding differences.
 
-These are the next contracts to investigate, **not implemented reference probes**:
+### World-rule original references
+
+The pinned GOG SMAX 2.0 executable produced 11,152 original observations across five suites. Each case was recorded twice from fresh Unicorn fixtures. Each contract defines its synthetic inputs, units, observable state and exclusions.
+
+| Suite | Cases | Contract |
+| --- | ---: | --- |
+| Land and sea tile yields | 1,240 | [Resource returns, cap reductions and fungus tech effects](world_rules/world-yields-contract.md) |
+| Terraforming | 1,548 | [Former work estimates, contributions and elevation fees](world_rules/world-terraform-contract.md) |
+| Design and upgrade costs | 1,712 | [One- and two-ability prototypes and single-unit upgrade quotes](world_rules/world-design-costs-contract.md) |
+| Movement | 1,599 | [Adjacent step cost](world_rules/world-movement-contract.md) |
+| Faction actions | 5,053 | [Probe quotes and odds, Council votes and score components](world_rules/world-faction-actions-contract.md) |
+
+Use the reference catalog for asset-free integrity validation. The native and WASM candidate adapters report these contracts as unsupported. They contribute zero cases to candidate agreement totals.
+
+```sh
+python3 tools/behavior-tests/audit.py --validate-only \
+  --catalog tools/behavior-tests/world-rules-reference-catalog.json
+PYTHONPATH=tools/behavior-tests python3 -m unittest discover \
+  -s tools/behavior-tests -p 'test_world_trace_*.py' -v
+```
+
+Further end-to-end contracts need the following state and observations.
 
 | Contract | State that must be explicit | Outputs to observe |
 | --- | --- | --- |
-| Tile yields | Moisture, rockiness, sea/land, features, improvements, bonuses, faction, technologies, base/facilities, rules | Nutrients, minerals, energy, including caps and rounding |
+| Worked-tile income | Tile yields, worker assignments, faction, technologies, base facilities and turn state | Per-base and per-faction intake across a turn |
 | Movement | Unit prototype/domain/abilities, remaining moves, source/destination terrain and improvements, owners, neighbors/ZOC, rules, randomness | Allowed/successful move, movement consumed, resulting position and flags |
 | Growth/production | Base population, storage, intake, support, facilities, faction/difficulty modifiers, queue, rules | Population, storage, completed item and resulting state after one turn |
 | AI choices | Complete relevant world snapshot, available choices, faction/personality, difficulty, rules and controlled randomness | Selected action/target, action sequence, state changes and random draws |

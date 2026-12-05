@@ -90,7 +90,11 @@ def main(argv=None):
             if unknown:
                 raise ProtocolError(f"unknown reference suites: {sorted(unknown)}")
             references = [reference for reference in references if reference["id"] in args.suite]
-        references = lanes.select("helper", references, args.lane)
+        if args.catalog.resolve() == DIRECTORY / "world-rules-reference-catalog.json":
+            if args.lane != "all":
+                raise ProtocolError("world-rule references are outside the hot and stable candidate lanes")
+        else:
+            references = lanes.select("helper", references, args.lane)
         if args.list:
             for reference in references:
                 print(reference["id"])
