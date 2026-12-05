@@ -75,6 +75,41 @@ for file-level bindings, executable editions, repeat counts and domain totals.
 The Markdown table counts state domains at individual recorded checkpoints.
 Use the candidate replay commands below to measure agreement.
 
+For a cross-catalog investigation, run these commands from the repository root.
+The inventory and validation commands use system Python and checked-in evidence.
+
+```sh
+python3 tools/behavior-tests/replay_diff.py --dry-run-inventory --format markdown
+python3 tools/behavior-tests/replay_diff.py --validate-only
+python3 tools/behavior-tests/trace_invariants.py
+python3 tools/behavior-tests/trace_coverage_report.py --format markdown
+```
+
+Replay groups cases by algorithm namespace, catalog, suite ID and algorithm.
+Select a target to run the corresponding candidate. Use a parity report from
+`compare.py` or a suite audit to inspect existing results. Each witness names
+the case and its input and observation files. Set `--witness-limit` to bound
+the number retained per algorithm. Catalogs marked archived in `lanes.json`
+receive integrity checks only. Exit code 1 indicates a mismatch, unsupported
+case, or an incomplete selection of imported results. Exit code 2 indicates
+an execution, evidence, or report error.
+
+```sh
+python3 tools/behavior-tests/replay_diff.py --target native --suite same-row-distance --format markdown
+python3 tools/behavior-tests/replay_diff.py --target wasm --catalog economy/catalog.json --jobs 2
+python3 tools/behavior-tests/replay_diff.py --target native --suite same-row-distance --parity-report /tmp/distance-parity.json
+```
+
+The invariant and coverage reports also visit uncataloged recordings. The
+invariant report lists every contract with multiple top-level output shapes.
+Use `--strict-uniform` to make even documented optional and nullable fields
+fail the literal uniformity check. Edition comparisons pair identical contract
+names and typed inputs and preserve documented edition differences.
+The coverage report counts distinct active case fingerprints separately from
+recorded rows. Its candidate implementation counts identify adapters with a
+full output for at least one fixture. Replay measures agreement for a specific
+target and selection.
+
 New `game.state_trace.v1` checkpoints can include the typed domains in
 [domain_schemas.py](state_trace/domain_schemas.py). Put the profile tag inside
 the corresponding state object, for example
