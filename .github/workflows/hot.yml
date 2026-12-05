@@ -33,6 +33,14 @@ jobs:
           TEST_ENGINE_RESULT: ${{ needs.engine.result }}
           TEST_ENGINE_ARTIFACT: ${{ inputs.engine-artifact }}
         run: python3 tools/behavior-tests/engine_gate.py
+      - name: Verify the tracing framework and recorded evidence
+        if: matrix.kind == 'regression'
+        working-directory: tools/behavior-tests
+        run: |
+          python3 trace_cli.py doctor
+          python3 -m unittest test_trace_audit test_trace_invariants test_replay_diff \
+            test_trace_coverage_report test_contract_registry test_trace_cli test_domain_schemas \
+            test_state_trace_profiles_*.py test_unicorn_runtime -v
       - uses: actions/setup-node@v4
         with:
           node-version: '22.16'

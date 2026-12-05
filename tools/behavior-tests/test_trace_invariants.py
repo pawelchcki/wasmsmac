@@ -3,6 +3,7 @@ from contextlib import redirect_stdout
 from io import StringIO
 import json
 from pathlib import Path
+from shutil import copyfile
 from tempfile import TemporaryDirectory
 import unittest
 
@@ -307,6 +308,30 @@ class InvariantTests(unittest.TestCase):
         self.assertEqual(report["violations"]["edition_baseline"], 1)
         self.assertEqual(report["cross_edition"]["summary"]["documented_differences"], 0)
         self.assertEqual(report["cross_edition"]["summary"]["unexpected_differences"], 60)
+
+    def test_published_chained_diplomacy_differences(self):
+        # Both recordings bind the same case-suite fingerprint.
+        for path in ("cases/classic-smac-chain-diplomacy.json",
+                     "observations/smac-gog-classic-chain-diplomacy.json",
+                     "observations/smacx-gog-2.0-chained-scenarios-diplomacy-council.json"):
+            target = self.root / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            copyfile(inv.trace_audit.ROOT / path, target)
+        report = inv.verify(self.root)
+        self.assertTrue(report["passed"], report["examples"])
+        baseline, = report["cross_edition"]["baselines"]
+        self.assertEqual(baseline["source"], "classic_smac_chained/edition-diff-chained.md#diplomacy")
+        self.assertTrue(baseline["verified"])
+        self.assertEqual(report["cross_edition"]["summary"]["documented_differences"], 576)
+
+    def test_chained_diplomacy_pin_rejects_an_unpublished_vote_difference(self):
+        for name, edition, votes in (("smac-gog-classic-chain-diplomacy", SMAC, 7),
+                                     ("smacx-gog-2.0-chained-scenarios-diplomacy-council", SMAX, 0)):
+            output = {"checkpoints": [{"step": "vote_weight", "votes": votes}]}
+            self.suite(name, edition, [observation(name, {}, output, "chained_scenarios.diplomacy_council.v1")])
+        report = inv.verify(self.root)
+        self.assertEqual(report["violations"], {"edition_baseline": 1, "edition_pair": 1})
+        self.assertEqual(report["cross_edition"]["summary"]["documented_differences"], 0)
 
     def test_cli_reports_are_deterministic_and_invalid_inputs_return_failure(self):
         self.suite("simple", SMAX, [observation("a", {}, {"x": 3})])

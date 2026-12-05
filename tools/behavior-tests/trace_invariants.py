@@ -66,6 +66,10 @@ EDITION_BASELINES = {
         ("economy", "economy-hurry"):
             "315573b6c4796ae4f0dcf04f31e526a45d729fb16ee183740205a40e1f6d9f75",
     },
+    "classic_smac_chained/edition-diff-chained.md#diplomacy": {
+        ("chain-diplomacy", "chained-scenarios-diplomacy-council"):
+            "dd499337c5ff5d1c0d7163279adf3972e6b9ebdbe27f5a771ff9d8bca052ea6a",
+    },
     "classic_smac_deep/edition-diff-deep.md": {
         ("deep-diplomacy", "diplomacy-probe-morale"):
             "7e53bd8a7751c09d7c4def06ed7c9362c62cb1754a92da2ce086330e06a848ac",
