@@ -25,6 +25,7 @@ class AuditTests(unittest.TestCase):
             'classic_smac/reference-catalog.json',
             'ai_mapgen/reference-catalog.json',
             'smax_expansion/reference-catalog.json',
+            'units_facilities/reference-catalog.json',
         ):
             references += audit.load_references(audit.DIRECTORY / catalog)
         for key in ("id", "cases", "observations"):
