@@ -114,6 +114,7 @@ def main(argv=None):
             DIRECTORY / "classic_smac_ai/reference-catalog.json",
             DIRECTORY / "chained_scenarios/reference-catalog.json",
             DIRECTORY / "classic_smac_events/reference-catalog.json",
+            DIRECTORY / "classic_smac_chained/reference-catalog.json",
         ):
             if args.lane != "all":
                 raise ProtocolError("original-only reference catalogs are outside the candidate lanes")

@@ -46,6 +46,7 @@ class CandidateInputTests(unittest.TestCase):
             "classic_smac_ai/reference-catalog.json",
             "chained_scenarios/reference-catalog.json",
             "classic_smac_events/reference-catalog.json",
+            "classic_smac_chained/reference-catalog.json",
         ):
             for entry in audit.load_references(DIRECTORY / catalog):
                 for case in compare.read_json(DIRECTORY / entry["cases"])["cases"]:
