@@ -36,6 +36,7 @@ class CandidateInputTests(unittest.TestCase):
             "base_lifecycle/reference-catalog.json",
             "classic_smac_deep/reference-catalog.json",
             "combat_tactical/reference-catalog.json",
+            "heldout_stress/reference-catalog.json",
         ):
             for entry in audit.load_references(DIRECTORY / catalog):
                 for case in compare.read_json(DIRECTORY / entry["cases"])["cases"]:
