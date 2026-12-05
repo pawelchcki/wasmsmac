@@ -69,6 +69,22 @@ checkpoints in one WASM launch without relinking scripts. The exporter has a
 separate native regression with two actual players; that invariant test is
 distinct from original-game agreement and from natural startup gaps.
 
+Run `python3 tools/behavior-tests/trace_audit.py` for the asset-free inventory
+of case suites, original recordings and observation gaps. Add `--format json`
+for file-level bindings, executable editions, repeat counts and domain totals.
+The Markdown table counts state domains at individual recorded checkpoints.
+Use the candidate replay commands below to measure agreement.
+
+New `game.state_trace.v1` checkpoints can include the typed domains in
+[domain_schemas.py](state_trace/domain_schemas.py). Put the profile tag inside
+the corresponding state object, for example
+`"combat_event": {"schema": "combat_event.v1", "events": []}` for an observed
+interval with no combat. Omit an optional domain when it was outside the
+observation scope. Use the existing coverage mechanism for a requested domain
+the adapter could not observe. The module defines field names, units and ID
+rules for all nine profiles. The [domain tests](test_domain_schemas.py) include
+complete synthetic examples.
+
 For automatic discovery and replay of **real application UI flows**, including
 menu choices, selection defaults, keyboard navigation and cancellation, use the
 [dual-application UI harness](ui/README.md). Its default replay executes production
@@ -916,6 +932,30 @@ The CI workflow runs native checks and the implemented WASM comparison from
 recorded observations. It does not download or execute the original game.
 
 ## Capture or compare with the original
+
+For a new x86 probe, construct `UnicornRuntime(path, edition=...)` from
+`unicorn_runtime.py`. Use `classic` for GOG SMAC and `alien-crossfire` for
+GOG SMAX 2.0. The edition selects the fingerprint required for the probe's
+addresses. Install the reference dependencies only on machines executing it.
+
+```python
+from unicorn_runtime import UnicornRuntime
+
+runtime = UnicornRuntime(executable, edition="alien-crossfire")
+# This verified SMAX raw-vector function needs only its two stack arguments.
+for case in raw_vector_cases:
+    runtime.restore()
+    values = case["input"]
+    distance = runtime.cdecl(0x004F8090, values["dx"], values["dy"])
+```
+
+For probes with shared fixture data, initialize it with `write(address, bytes)`
+and call `snapshot()` before the loop. Each `restore()` resets the CPU, stack
+and writable image sections. Apply case-specific inputs after restoring.
+`cdecl`, `stdcall` and `thiscall` return the unsigned 32-bit value in EAX.
+The adapter supplies the verified calling convention, units and interpretation
+of each return value. Use `read(address, size)` for state changes and the
+existing recorder for repeated reference runs.
 
 Install the optional reference dependencies into a local virtual environment:
 
