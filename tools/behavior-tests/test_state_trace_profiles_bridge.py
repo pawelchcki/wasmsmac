@@ -124,6 +124,24 @@ class CoverageBridgeTests(unittest.TestCase):
         with self.assertRaisesRegex(ProtocolError, "combat_event"):
             bridge.build_report(self.root)
 
+    def test_chained_scenarios_and_reused_classic_contracts_have_distinct_catalog_scopes(self):
+        helper = suite("classic", "technology.acquisition_and_research.v1")
+        chain = suite("chain", "chained_scenarios.diplomacy_council.v1")
+        for directory, case in (("classic_smac_events", helper), ("chained_scenarios", chain)):
+            name = case["cases"][0]["id"]
+            cases, observations = f"cases/{name}.json", f"observations/{name}.json"
+            self.put(cases, case)
+            self.put(observations, record(case))
+            self.put(f"{directory}/reference-catalog.json", catalog(case_file=cases, record_file=observations))
+
+        report = bridge.build_report(self.root)
+        self.assertEqual(report["unmapped_algorithms"], [])
+        self.assertEqual(report["domains"]["research"]["helper_catalog_rows"], 1)
+        for scope in ("diplomacy", "council", "probe_event"):
+            self.assertEqual(report["domains"][scope]["standalone_rows"], 1)
+            self.assertEqual(report["domains"][scope]["helper_catalog_rows"], 0)
+        self.assertEqual(report["state_trace_checkpoints"], 0)
+
     def test_cli_reports_an_active_unmapped_algorithm_and_invalid_evidence(self):
         new = suite("future", "combat.unreviewed.v1")
         observation = record(new)
@@ -170,6 +188,13 @@ class CoverageBridgeTests(unittest.TestCase):
             "map.minimap_pick_locations.v1": ["presentation"],
             "map.custom_grid_dimensions.v1": ["core.map"],
             "score.scenario_objective_count.v1": ["extension.scoring"],
+            "planet_events.climate.v1": ["ecology", "council", "extension.terrain"],
+            "planet_events.game_rules.v1": ["council", "extension.scoring", "extension.game_rules"],
+            "diplomacy.bilateral_treaty_transitions.v1": ["diplomacy"],
+            "diplomacy.negotiated_trade.v1": ["diplomacy", "research", "core.map"],
+            "probe.field_quote_base_actions_and_theft_scan.v1": ["probe_event", "research"],
+            "combat.classic_planetary_atrocity.v1": ["combat_event", "diplomacy"],
+            "chained_scenarios.economy.v1": ["social_engineering", "ecology", "extension.base_economy"],
         }
         for algorithm, scopes in known.items():
             self.assertEqual(result["algorithms"][algorithm]["scopes"], scopes, algorithm)

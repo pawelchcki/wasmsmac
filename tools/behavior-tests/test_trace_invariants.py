@@ -95,10 +95,10 @@ class InvariantTests(unittest.TestCase):
     def test_nullability_does_not_allow_missing_keys_or_arbitrary_types(self):
         algorithm = "combat.artillery_strengths.v1"
         path, evidence = self.suite("artillery", SMAX, [
-            observation("a", {}, {"terrain_label": None}, algorithm),
-            observation("b", {}, {"terrain_label": "rocky"}, algorithm)])
+            observation("a", {}, {"battle_state": [], "terrain_label": None}, algorithm),
+            observation("b", {}, {"battle_state": [], "terrain_label": "rocky"}, algorithm)])
         self.assertTrue(inv.verify(self.root)["passed"])
-        for bad in ({}, {"terrain_label": 0}):
+        for bad in ({"battle_state": []}, {"battle_state": [], "terrain_label": 0}):
             with self.subTest(bad=bad):
                 evidence["observations"][0]["output"] = bad
                 self.put(path, evidence)
@@ -109,7 +109,7 @@ class InvariantTests(unittest.TestCase):
         # isolate the top-level wire type and presence rules in this verifier.
         def shape(algorithm, inputs, output):
             fields = ((key, inv.WIRE_TYPE[type(value)]) for key, value in output.items())
-            return inv.contract_shape(algorithm, inputs, output, fields)
+            return inv.contract_shape(algorithm, inputs, output, fields, "alien-crossfire")
 
         transport = {"editor_warnings": [], "navigation": [], "placements": {}, "trace": []}
         branches = [
@@ -138,6 +138,67 @@ class InvariantTests(unittest.TestCase):
                     shape(algorithm, ordinary, second)
                 with self.assertRaises(ProtocolError):
                     shape(algorithm, selected, first)
+
+    def test_each_mode_schema_has_a_public_contract(self):
+        for algorithm in inv.MODE_LAYOUTS:
+            with self.subTest(algorithm=algorithm):
+                self.assertTrue((inv.trace_audit.ROOT / inv.SCHEMA_SOURCES[algorithm]).is_file())
+
+    def test_mode_schema_rejects_wrong_mode_extra_keys_and_wrong_types(self):
+        # Even the first and only row in a partial evidence root must use the
+        # complete layout for its own mode.
+        algorithm = "unit.mobility_capacity_range.v1"
+        for query, output, valid in (
+                ("drop", {"drop_range": 2}, True),
+                ("transport", {"design_capacity": 1}, True),
+                ("cargo", {"design_capacity": 1}, False),
+                ("transport", {"design_capacity": True}, False),
+                ("transport", {"design_capacity": 1, "drop_range": 2}, False),
+                ("speed", {}, False), ("unknown", {}, False), ([], {}, False)):
+            with self.subTest(query=query, output=output):
+                self.suite("single", SMAX, [observation("id", {"query": query}, output, algorithm)])
+                report = inv.verify(self.root)
+                self.assertEqual(report["passed"], valid, report["examples"])
+                self.assertEqual(report["violations"], {} if valid else {"schema": 1})
+
+    def test_edition_specific_strength_fields(self):
+        for algorithm in ("combat.artillery_strengths.v1", "combat.tactical_strength.v1"):
+            for edition, battle_state, valid in (
+                    (SMAX, {"battle_state": [0, 0]}, True), (SMAX, {}, False),
+                    (SMAC, {}, True), (SMAC, {"battle_state": [0, 0]}, False),
+                    (SMAX, {"battle_state": {}}, False)):
+                with self.subTest(algorithm=algorithm, edition=edition, battle_state=battle_state):
+                    output = {"terrain_label": None, "modifiers": {}, "strengths": [1, 1],
+                              "morale": [0, 0], **battle_state}
+                    self.suite("strength", edition, [observation("id", {}, output, algorithm)])
+                    report = inv.verify(self.root)
+                    self.assertEqual(report["passed"], valid, report["examples"])
+
+    def test_nested_modes_and_checkpoint_conditioned_fields(self):
+        probe = "probe.field_quote_base_actions_and_theft_scan.v1"
+        placements = "planet_events.stack_and_sensor.v1"
+        pods = "planet_events.pods.v1"
+        spawning = {"route": "spawn_call", "pod_awards_after": 1, "spawn_arguments": [7, 1, 4, 2]}
+        capture = "base_lifecycle.capture.v1"
+        for algorithm, inputs, output, valid in (
+                (probe, {"mode": "field"}, {"closed_before_offer": True}, True),
+                (probe, {"mode": "field"}, {"notice": "IMMUNITY"}, True),
+                (probe, {"mode": "field"}, {"closed_before_offer": True, "notice": "IMMUNITY"}, False),
+                (probe, {"mode": "base_menu"}, {"notice": "IMMUNITY"}, False),
+                (placements, {"operation": "placement", "mode": "site"},
+                 {"former_choice_code": 0, "good_sensor": True}, True),
+                (placements, {"operation": "placement", "mode": "availability"},
+                 {"former_choice_code": 0, "good_sensor": True}, False),
+                (pods, {"query": "artifact_pod"}, spawning, True),
+                (pods, {"query": "artifact_pod"}, dict(spawning, route="reroll"), False),
+                (pods, {"query": "artifact_pod"}, dict(spawning, route="reroll", spawn_arguments=None), True),
+                (capture, {"follow_acquisition": True}, {"tech_picker": {}, "acquisition": {}}, True),
+                (capture, {"follow_acquisition": True}, {"tech_picker": None, "acquisition": {}}, False),
+                (capture, {"follow_acquisition": False}, {"tech_picker": {}, "acquisition": {}}, False)):
+            with self.subTest(algorithm=algorithm, inputs=inputs, output=output):
+                self.suite("variant", SMAX, [observation("id", inputs, output, algorithm)])
+                report = inv.verify(self.root)
+                self.assertEqual(report["passed"], valid, report["examples"])
 
     def test_failures_preserve_the_offending_record_and_incomplete_scan(self):
         path, evidence = self.suite("simple", SMAX, [observation("a", {}, {"value": 2})])
@@ -213,6 +274,39 @@ class InvariantTests(unittest.TestCase):
         report = inv.verify(self.root)
         self.assertIn("edition_baseline", report["violations"])
         self.assertFalse(report["cross_edition"]["hurry_baseline_verified"])
+
+    def test_colony_baseline_requires_published_archives_and_complete_witnesses(self):
+        source = inv.trace_audit.ROOT
+        smax_path = Path("observations/smacx-gog-2.0-ai-strategy-colony.json")
+        # Both recordings bind the same case-suite fingerprint.
+        for path in ("cases/classic-smac-ai-colony.json",
+                     "observations/smac-gog-classic-ai-colony.json", smax_path):
+            self.put(path, json.loads((source / path).read_bytes()))
+
+        report = inv.verify(self.root)
+        self.assertTrue(report["passed"], report["examples"])
+        self.assertEqual(report["cross_edition"]["summary"]["documented_differences"], 61)
+        baseline, = report["cross_edition"]["baselines"]
+        self.assertEqual(baseline["source"], "classic_smac_ai/edition-diff-ai.md")
+        self.assertTrue(baseline["verified"])
+
+        path = self.root / smax_path
+        alias = path.with_name("another-record.json")
+        path.rename(alias)
+        report = inv.verify(self.root)
+        self.assertEqual(report["cross_edition"]["summary"]["unexpected_differences"], 61)
+        self.assertEqual(report["cross_edition"]["baselines"], [])
+
+        changed = json.loads(alias.read_bytes())
+        alias.unlink()
+        row = next(r for r in changed["observations"] if r["id"] == "site-deposits-shelf-shelf-none")
+        self.assertEqual(row["output"]["site_value"], 7)
+        row["output"]["site_value"] = 1  # Erasing a documented difference is also a failure.
+        self.put(smax_path, changed)
+        report = inv.verify(self.root)
+        self.assertEqual(report["violations"]["edition_baseline"], 1)
+        self.assertEqual(report["cross_edition"]["summary"]["documented_differences"], 0)
+        self.assertEqual(report["cross_edition"]["summary"]["unexpected_differences"], 60)
 
     def test_cli_reports_are_deterministic_and_invalid_inputs_return_failure(self):
         self.suite("simple", SMAX, [observation("a", {}, {"x": 3})])

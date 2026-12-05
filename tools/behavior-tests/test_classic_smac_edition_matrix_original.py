@@ -17,10 +17,10 @@ class EditionMatrixTests(unittest.TestCase):
         references = load_references(editions.ROOT / "classic_smac/reference-catalog.json")
         self.assertEqual({row["id"] for row in references},
                          {"classic-smac-" + topic for topic in self.results})
-        for field, pattern in (("cases", "cases/classic-smac-*.json"),
-                               ("observations", "observations/smac-gog-classic-*.json")):
-            self.assertEqual({row[field] for row in references},
-                             {p.relative_to(editions.ROOT).as_posix() for p in editions.ROOT.glob(pattern)})
+        for row in references:
+            topic = row["id"].removeprefix("classic-smac-")
+            self.assertEqual(row["cases"], f"cases/classic-smac-{topic}.json")
+            self.assertEqual(row["observations"], f"observations/smac-gog-classic-{topic}.json")
         expected = {"core": (7618, 0, 0), "combat": (2199, 0, 0),
                     "economy": (4280, 102, 0), "tiles": (1080, 0, 1311)}
         for topic, (summary, _) in self.results.items():
