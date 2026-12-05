@@ -24,7 +24,11 @@ class CandidateInputTests(unittest.TestCase):
             for entry in audit.load_references(DIRECTORY / catalog):
                 for case in compare.read_json(DIRECTORY / entry["cases"])["cases"]:
                     cls.examples.setdefault(case["algorithm"], case["input"])
-        for catalog in ("combat/reference-catalog.json", "economy-original-catalog.json"):
+        for catalog in (
+            "combat/reference-catalog.json",
+            "economy-original-catalog.json",
+            "world-rules-reference-catalog.json",
+        ):
             for entry in audit.load_references(DIRECTORY / catalog):
                 for case in compare.read_json(DIRECTORY / entry["cases"])["cases"]:
                     cls.reference_only.setdefault(case["algorithm"], case)

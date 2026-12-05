@@ -20,6 +20,7 @@ class AuditTests(unittest.TestCase):
             'factor-v1-historical-catalog.json',
             'combat/reference-catalog.json',
             'economy-original-catalog.json',
+            'world-rules-reference-catalog.json',
         ):
             references += audit.load_references(audit.DIRECTORY / catalog)
         for key in ("id", "cases", "observations"):
@@ -30,6 +31,19 @@ class AuditTests(unittest.TestCase):
         self.assertEqual({item["observations"] for item in references}, {
             path.relative_to(audit.DIRECTORY).as_posix() for path in (audit.DIRECTORY / "observations").glob("*.json")
         })
+
+    def test_world_rule_catalog_can_audit_originals_separately(self):
+        catalog = audit.DIRECTORY / "world-rules-reference-catalog.json"
+        with tempfile.TemporaryDirectory() as temporary, patch("sys.stdout", new=io.StringIO()):
+            path = Path(temporary) / "report.json"
+            args = ["--catalog", str(catalog), "--report", str(path), "--validate-only"]
+            self.assertEqual(audit.main(args), 0)
+            report = compare.read_json(path)
+            self.assertFalse(report["summary"]["candidate_executed"])
+            self.assertEqual({row["id"] for row in report["results"]},
+                             {row["id"] for row in audit.load_references(catalog)})
+            with patch("sys.stderr", new=io.StringIO()):
+                self.assertEqual(audit.main(args + ["--lane", "hot"]), 2)
 
     def test_validation_does_not_claim_candidate_execution(self):
         reference = audit.load_references(audit.DIRECTORY / "catalog.json")[1]

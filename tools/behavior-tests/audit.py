@@ -93,9 +93,12 @@ def main(argv=None):
             references = [reference for reference in references if reference["id"] in args.suite]
         # An explicit catalog can also hold original-only research. Release lane
         # membership applies to the release catalog or an explicit lane filter.
-        if args.catalog.resolve() == ECONOMY_ORIGINAL_CATALOG:
+        if args.catalog.resolve() in (
+            ECONOMY_ORIGINAL_CATALOG,
+            DIRECTORY / "world-rules-reference-catalog.json",
+        ):
             if args.lane != "all":
-                raise ProtocolError("original-only economy references are outside the candidate lanes")
+                raise ProtocolError("original-only reference catalogs are outside the candidate lanes")
         elif args.catalog.resolve() == DIRECTORY / "catalog.json" or args.lane != "all":
             references = lanes.select("helper", references, args.lane)
         if args.list:
