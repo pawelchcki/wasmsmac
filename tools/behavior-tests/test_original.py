@@ -358,8 +358,8 @@ class EmulatorGuardTests(unittest.TestCase):
 
     def test_explicit_instruction_limit_is_bounded(self):
         oracle = synthetic_oracle(b"\xC3")
-        for limit in (True, 1.5, 0, 10_001):
-            with self.subTest(limit=limit), self.assertRaisesRegex(original.ProbeError, "explicit instruction limit"):
+        for limit in (True, 1.5, 0, 100_001):
+            with self.subTest(limit=limit), self.assertRaisesRegex(original.ProbeError, "invalid original execution instruction limit"):
                 oracle.execute(original.ALGORITHM, (), instruction_limit=limit)
         self.assertEqual(oracle.execute(original.ALGORITHM, (), instruction_limit=5_000), 0)
 

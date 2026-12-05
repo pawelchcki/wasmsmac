@@ -30,6 +30,7 @@ class CandidateInputTests(unittest.TestCase):
             "world-rules-reference-catalog.json",
             "diplomacy_probe/reference-catalog.json",
             "classic_smac/reference-catalog.json",
+            "ai_mapgen/reference-catalog.json",
         ):
             for entry in audit.load_references(DIRECTORY / catalog):
                 for case in compare.read_json(DIRECTORY / entry["cases"])["cases"]:
@@ -52,7 +53,8 @@ class CandidateInputTests(unittest.TestCase):
 
     def test_original_only_economy_contracts_report_unsupported(self):
         self.assertTrue(self.reference_only)
-        request = {"version": 1, "cases": list(self.reference_only.values())}
+        cases = [dict(case, id=f"ref-only-{idx}") for idx, case in enumerate(self.reference_only.values())]
+        request = {"version": 1, "cases": cases}
         command = shlex.join([sys.executable, str(DIRECTORY / "glsmac.py")])
         response = compare.run_probe(command, request)
         self.assertEqual({row["status"] for row in response["results"]}, {"unsupported"})
