@@ -73,10 +73,10 @@ test('four-way resource profile keeps every actual script and helper exactly onc
   const all=plan(actual).all,parts=[1,2,3,4].map(index=>plan(actual,index,4));
   assert.deepEqual(parts.flatMap(part=>part.selected).sort(),all);
   assert.equal(new Set(parts.flatMap(part=>part.selected)).size,all.length);
-  for(const name of ['unit_disband_controls','terraform_automation','terraforming_controls_all']){
+  for(const [name,target] of [['terraform_automation',1],['unit_disband_controls',3],['terraforming_controls_all',3]]){
     const path=`GLSMAC_data/tests/${name}.gls.js`;
-    assert.ok(parts[3].selected.includes(path));
-    assert.ok(parts.slice(0,3).every(part=>!part.selected.includes(path)));
+    assert.ok(parts[target].selected.includes(path));
+    assert.ok(parts.every((part,idx)=>idx===target || !part.selected.includes(path)));
   }
   for(const part of parts)for(const [name,value] of Object.entries(actual)){
     if(!/^GLSMAC_data\/tests\/[^_/][^/]*\.gls\.js$/.test(name))assert.equal(part.mounted[name],value);
