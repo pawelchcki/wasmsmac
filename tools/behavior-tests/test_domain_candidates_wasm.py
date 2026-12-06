@@ -24,7 +24,6 @@ CASES_PER_ALGORITHM = 12
 def _collect_smax_samples_by_module():
     archived = archived_catalogs(DIRECTORY)
     by_alg = {}
-    expected = {}
     for entry in catalog_entries(DIRECTORY):
         if entry.catalog in archived or "classic" in str(entry.catalog):
             continue
@@ -40,8 +39,7 @@ def _collect_smax_samples_by_module():
                 continue
             bucket = by_alg.setdefault(alg, [])
             if len(bucket) < CASES_PER_ALGORITHM:
-                bucket.append(case)
-                expected[case["id"]] = obs_map[case["id"]]
+                bucket.append((case, obs_map[case["id"]]))
 
     by_module = {}
     for module_name in domain_adapters.DOMAIN_ADAPTER_MODULES:
@@ -50,19 +48,35 @@ def _collect_smax_samples_by_module():
         for alg in mod.ALGORITHMS:
             batch.extend(by_alg.get(alg, []))
         by_module[module_name] = batch
-    return by_alg, by_module, expected
+    return by_alg, by_module
 
 
 class DomainCandidatesWasmParityTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.by_alg, cls.by_module, cls.expected = _collect_smax_samples_by_module()
+        cls.by_alg, cls.by_module = _collect_smax_samples_by_module()
 
     def test_every_registered_domain_algorithm_has_smax_samples(self):
         self.assertEqual(set(self.by_alg), set(domain_adapters.DOMAIN_ADAPTERS))
-        for alg, cases in self.by_alg.items():
+        for alg, pairs in self.by_alg.items():
             with self.subTest(algorithm=alg):
-                self.assertGreater(len(cases), 0)
+                self.assertGreater(len(pairs), 0)
+
+    def test_all_ten_domain_adapters_match_observations_on_native(self):
+        for module_name in domain_adapters.DOMAIN_ADAPTER_MODULES:
+            mod = importlib.import_module(module_name)
+            pairs = self.by_module[module_name]
+            batch = [case for case, _ in pairs]
+            with self.subTest(adapter=module_name, cases=len(batch)):
+                self.assertGreater(len(batch), 0)
+                native_out = mod.run_cases(batch, "native")
+                self.assertEqual(len(native_out), len(batch))
+                for (case, expected), actual in zip(pairs, native_out):
+                    self.assertEqual(
+                        actual,
+                        expected,
+                        f"{module_name} {case['algorithm']} {case['id']}",
+                    )
 
     def test_all_ten_domain_adapters_match_observations_on_wasm_and_native(self):
         emxx = os.environ.get("EMXX", "em++")
@@ -77,15 +91,20 @@ class DomainCandidatesWasmParityTests(unittest.TestCase):
 
         for module_name in domain_adapters.DOMAIN_ADAPTER_MODULES:
             mod = importlib.import_module(module_name)
-            batch = self.by_module[module_name]
+            pairs = self.by_module[module_name]
+            batch = [case for case, _ in pairs]
             with self.subTest(adapter=module_name, cases=len(batch)):
                 self.assertGreater(len(batch), 0)
                 native_out = mod.run_cases(batch, "native")
                 wasm_out = mod.run_cases(batch, "wasm")
                 self.assertEqual(len(wasm_out), len(batch))
                 self.assertEqual(wasm_out, native_out)
-                for case, actual in zip(batch, wasm_out):
-                    self.assertEqual(actual, self.expected[case["id"]], f"{module_name} {case['id']}")
+                for (case, expected), actual in zip(pairs, wasm_out):
+                    self.assertEqual(
+                        actual,
+                        expected,
+                        f"{module_name} {case['algorithm']} {case['id']}",
+                    )
 
     def test_require_wasm_env_fails_closed_when_toolchain_missing(self):
         with mock.patch.dict(os.environ, {"REQUIRE_WASM_CANDIDATE_TESTS": "1"}):
