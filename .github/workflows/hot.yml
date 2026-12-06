@@ -41,6 +41,15 @@ jobs:
           python3 -m unittest test_trace_audit test_trace_invariants test_replay_diff \
             test_trace_coverage_report test_contract_registry test_trace_cli test_domain_schemas \
             test_state_trace_profiles_*.py test_unicorn_runtime -v
+      - name: Verify clean-room C++23 domain candidate rules
+        if: matrix.kind == 'regression'
+        working-directory: tools/behavior-tests
+        run: >-
+          python3 -m unittest test_candidate_combat test_candidate_economy
+          test_candidate_world_unit test_candidate_diplomacy_ai
+          test_candidate_tactical_combat test_candidate_base_lifecycle
+          test_candidate_planet_diplomacy test_candidate_map_tech_score
+          test_candidate_chained_scenarios test_candidate_smax_ai -v
       - uses: actions/setup-node@v4
         with:
           node-version: '22.16'
