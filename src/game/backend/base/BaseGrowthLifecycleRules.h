@@ -73,7 +73,7 @@ inline int ComputeBasePopulationGoal(
 	const bool has_habitation_dome,
 	const int effective_hab_limit,
 	const int effective_dome_limit ) {
-	const int uncapped_goal = population + 5 - ( population * 4 ) / 25;
+	const int uncapped_goal = population + ( 36 - population ) / 6;
 	if ( !has_hab_complex ) {
 		return std::min( uncapped_goal, effective_hab_limit );
 	}

@@ -11,6 +11,7 @@ does not include a digest of the original output bytes or establish build freshn
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import nullcontext
+import importlib
 import json
 import os
 from pathlib import Path
@@ -32,6 +33,25 @@ ROOT = Path(__file__).resolve().parent
 STATUSES = ("matched", "mismatched", "unsupported", "errors")
 REPORT_SCHEMA = "game.replay_diff.v1"
 ECONOMY_ADAPTERS = {BASE_SQUARE: "economy/headless.py", LAND_WORKER: "economy/worker_resources_headless.py"}
+DOMAIN_ADAPTER_MODULES = (
+    "candidate_combat",
+    "candidate_economy",
+    "candidate_world_unit",
+    "candidate_diplomacy_ai",
+    "candidate_tactical_combat",
+    "candidate_base_lifecycle",
+    "candidate_planet_diplomacy",
+    "candidate_map_tech_score",
+    "candidate_chained_scenarios",
+    "candidate_smax_ai",
+)
+DOMAIN_ADAPTERS = {}
+for _module_name in DOMAIN_ADAPTER_MODULES:
+    _module = importlib.import_module(_module_name)
+    for _algorithm in _module.ALGORITHMS:
+        if _algorithm in DOMAIN_ADAPTERS or _algorithm in glsmac.ALGORITHMS:
+            raise RuntimeError(f"duplicate candidate adapter route for {_algorithm}")
+        DOMAIN_ADAPTERS[_algorithm] = f"{_module_name}.py"
 PRIORITY = {"mismatched": 0, "errors": 1, "unsupported": 2}
 
 
@@ -189,9 +209,14 @@ def run_candidate(root, entry, request, evidence, target, timeout):
         algorithm = case["algorithm"]
         if target == "wasm" and algorithm in ECONOMY_ADAPTERS:
             route = (ECONOMY_ADAPTERS[algorithm], "--jobs", "1")
+            known = True
+        elif algorithm in DOMAIN_ADAPTERS:
+            route = (DOMAIN_ADAPTERS[algorithm], "--target", target)
+            known = True
         else:
             route = ("glsmac.py", "--target", target)
-        key = (route, algorithm in glsmac.ALGORITHMS)
+            known = algorithm in glsmac.ALGORITHMS
+        key = (route, known)
         routes.setdefault(key, []).append(case["id"])
     rows, candidates = {}, []
     for (route, _), ids in routes.items():

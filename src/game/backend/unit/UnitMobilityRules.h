@@ -79,6 +79,9 @@ inline int PrototypeSpeedPoints( const SpeedInput& input ) {
 		if ( input.has_slow ) {
 			speed -= 1;
 		}
+		if ( triad == 1 && input.transport_mode ) {
+			speed -= 1;
+		}
 	}
 	return std::clamp( speed, 1, 99 );
 }
@@ -248,7 +251,7 @@ inline AirFuelResult EvaluateAirFuel( const AirFuelInput& input ) {
 	if ( input.range_turns > 0 && !refuel && input.moves_spent < max_speed_sub ) {
 		if ( input.movement_turns + 1 >= input.range_turns ) {
 			out.turn_upkeep.state_flags = 4;
-			if ( input.chassis == 6 ) {
+			if ( input.chassis == 6 && input.range_turns == 1 ) {
 				out.turn_upkeep.damage = ( input.damage + 3 * input.reactor ) & 0xFF;
 				if ( out.turn_upkeep.damage >= max_hp ) {
 					out.turn_upkeep.checkpoint = FuelUpkeepCheckpoint::BeforeVehicleDestruction;

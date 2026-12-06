@@ -206,6 +206,7 @@ inline RepairPhaseResult EvaluateRepairPhase( const RepairPhaseInput& input ) {
 
 			const bool can_full_repair_site =
 				( input.site == RepairSiteKind::Base ) ||
+				( input.site == RepairSiteKind::RiotingBase ) ||
 				( input.site == RepairSiteKind::Bunker && triad == 0 ) ||
 				( input.site == RepairSiteKind::Airbase && triad == 2 ) ||
 				( input.site == RepairSiteKind::Fungus &&

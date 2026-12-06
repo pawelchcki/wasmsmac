@@ -329,6 +329,27 @@ class ReplayDiffTests(unittest.TestCase):
         with self.assertRaisesRegex(ProtocolError, "without candidate execution"):
             replay.checked_results(report, "wasm", live_dispatch=True)
 
+    def test_domain_candidate_adapters_route_and_isolate_mixed_suites(self):
+        self.add_suite("domain-mixed", [
+            ("combat", "combat.strategic_psi.v1", {}),
+            ("smax", "smax.manifold_nexus_roster.v1", {}),
+            ("legacy", "map.raw_vector_distance.v1", {}),
+            ("unknown", "future.unimplemented.v1", {}),
+        ])
+        routes = []
+
+        def run(command, request, timeout):
+            routes.append((command, [c["id"] for c in request["cases"]]))
+            return self.response(request, "native")
+
+        with patch.object(compare, "run_probe", side_effect=run):
+            data = replay.triage(self.root, suites=["domain-mixed"], target="native")
+        self.assertEqual(data["summary"]["reference_cases"], 4)
+        self.assertTrue(any("candidate_combat.py --target native" in cmd and ids == ["combat"] for cmd, ids in routes))
+        self.assertTrue(any("candidate_smax_ai.py --target native" in cmd and ids == ["smax"] for cmd, ids in routes))
+        self.assertTrue(any("glsmac.py --target native" in cmd and ids == ["legacy"] for cmd, ids in routes))
+        self.assertTrue(any("glsmac.py --target native" in cmd and ids == ["unknown"] for cmd, ids in routes))
+
 
 if __name__ == "__main__":
     unittest.main()
