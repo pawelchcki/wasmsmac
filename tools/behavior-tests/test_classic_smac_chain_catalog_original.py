@@ -31,7 +31,7 @@ class CatalogTests(unittest.TestCase):
                 self.assertEqual(row["observations"], f"observations/smac-gog-classic-chain-{topic}.json")
                 path = ROOT / row["cases"]
                 self.assertEqual(path.read_text(encoding="utf-8"),
-                                 json.dumps(generate(topic), indent=2, sort_keys=True) + "\n")
+                                 json.dumps(generate(topic), separators=(",", ":"), sort_keys=True) + "\n")
                 suite, record = read_json(path), read_json(ROOT / row["observations"])
                 validate_observations(record, suite)
                 self.assertEqual(record["repeat"], 2)

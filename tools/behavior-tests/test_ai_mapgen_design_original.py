@@ -18,7 +18,7 @@ class DesignTests(SuiteChecks, unittest.TestCase):
     count = 1708
     input_hash = "af1637b2f14878e53a98a4d4ff274439e1b72fe64a7ba6096a6a17dbd303764b"
     output_hash = "84d492445f8c7955946e9ebc72c026281bc967253765c79fd1444ffb5e9e5f75"
-    file_hash = "28e381ee720187f932d5d7a401c20874d0dcaec508fa26f4ac07f049255658fd"
+    file_hash = "44d44b3088321572bd7ec9d60b5d774b8269d4e27fe6c67e373aac1aaba02030"
 
     def test_standalone_catalog_registers_every_ai_mapgen_file(self):
         root = self.inputs.parents[1]

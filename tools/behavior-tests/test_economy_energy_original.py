@@ -36,7 +36,7 @@ class EnergyTrace(unittest.TestCase):
     def test_record_and_generator_integrity(self):
         self.assertEqual(self.suite, generate())
         self.assertEqual(generate(), generate())
-        self.assertEqual(hashlib.sha256(RECORD.read_bytes()).hexdigest(), "1f7319278ea304196857556a5c5b2b279a5a9fae5dea61e6b4b1263fe0f4eec9")
+        self.assertEqual(hashlib.sha256(RECORD.read_bytes()).hexdigest(), "276ba63180b7ff814dadd17fa6fca3328b9c3bd4940514734f1efcd685d2181e")
         self.assertEqual(self.record["repeat"], 2)
         reference = self.record["reference"]
         self.assertEqual(reference["executable_sha256"], EXECUTABLE_SHA256)

@@ -22,7 +22,7 @@ class RulesTests(unittest.TestCase):
 
     def test_exact_generator_and_disjoint_matrix(self):
         path = ROOT / "cases/planet-events-rules.json"
-        self.assertEqual(path.read_text(), json.dumps(generate(), sort_keys=True, indent=2) + "\n")
+        self.assertEqual(path.read_text(), json.dumps(generate(), separators=(",", ":"), sort_keys=True) + "\n")
         fixtures = [validate_input(c["input"]) for c in self.suite["cases"]]
         self.assertEqual(len(set(map(canonical, fixtures))), len(fixtures))
         self.assertEqual(Counter(d["operation"] for d in fixtures), {

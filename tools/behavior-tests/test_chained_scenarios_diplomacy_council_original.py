@@ -31,7 +31,7 @@ class DiplomacyCouncilChainTests(unittest.TestCase):
         cls.outputs = validate_observations(cls.record, cls.suite)
 
     def test_inputs_and_repeat_two_reference(self):
-        self.assertEqual(CASES.read_bytes(), (json.dumps(generate(), sort_keys=True, indent=2) + "\n").encode())
+        self.assertEqual(CASES.read_bytes(), (json.dumps(generate(), separators=(",", ":"), sort_keys=True) + "\n").encode())
         cases = self.suite["cases"]
         self.assertEqual(len(cases), 576)
         self.assertEqual(len({canonical(adapter.validate_case(c)) for c in cases}), len(cases))

@@ -31,7 +31,7 @@ class FactionRulesTests(unittest.TestCase):
 
     def test_exact_generation_strict_inputs_and_record(self):
         for _ in range(2):
-            self.assertEqual(CASES.read_bytes(), (json.dumps(generator.suite(), indent=2, sort_keys=True)
+            self.assertEqual(CASES.read_bytes(), (json.dumps(generator.suite(), separators=(",", ":"), sort_keys=True)
                                                    + "\n").encode())
         counts = Counter()
         distinct = set()

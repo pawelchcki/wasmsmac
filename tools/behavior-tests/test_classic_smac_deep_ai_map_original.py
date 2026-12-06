@@ -26,7 +26,7 @@ class ClassicMapTests(unittest.TestCase):
         cls.outputs = validate_observations(cls.record, cls.suite)
 
     def test_generation_and_input_bounds(self):
-        self.assertEqual(CASES.read_text(), json.dumps(generate(), sort_keys=True, indent=2) + "\n")
+        self.assertEqual(CASES.read_text(), json.dumps(generate(), separators=(",", ":"), sort_keys=True) + "\n")
         rows = self.suite["cases"]
         self.assertEqual(Counter(row["algorithm"] for row in rows),
                          {ai_map.ELEVATION: 2258, ai_map.EDIT: 512, ai_map.BONUS: 1664})
@@ -39,7 +39,7 @@ class ClassicMapTests(unittest.TestCase):
 
     def test_capture_provenance(self):
         self.assertEqual(hashlib.sha256(RECORD.read_bytes()).hexdigest(),
-                         "f7bb64810434cc9067f4c4b7b909634202553a39c7390fbc8a67138de7fe1280")
+                         "db609ed1e9ff39ac27675318bc3d7ffbedd859f24d38ceec8b8193d2e96ba8f1")
         ref = self.record["reference"]
         self.assertEqual((self.record["repeat"], ref["executable_sha256"], ref["engine"], ref["engine_version"]),
                          (2, EXECUTABLE_SHA256, "unicorn", "2.1.4"))

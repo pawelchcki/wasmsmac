@@ -34,7 +34,7 @@ class NexusTraceTests(unittest.TestCase):
 
     def test_generator_schema_and_roster(self):
         for _ in range(2):
-            self.assertEqual((json.dumps(suite(), indent=2, sort_keys=True) + "\n").encode(),
+            self.assertEqual((json.dumps(suite(), separators=(",", ":"), sort_keys=True) + "\n").encode(),
                              CASES.read_bytes())
         self.assertEqual(len(self.results), 634)
         self.assertEqual(Counter(key.split("-")[0] for key in self.results), {
@@ -62,7 +62,7 @@ class NexusTraceTests(unittest.TestCase):
         self.assertEqual(fingerprint(self.record["observations"]),
                          "1773d9b5545175d2619acd6ec936b323c43a536005b3ebda43d4f0d40674b227")
         self.assertEqual(hashlib.sha256(RECORD.read_bytes()).hexdigest(),
-                         "1f2dc66c5ace134cfb15864c753f5321865def5d6dc00f6f6d7b9749e79a7e96")
+                         "d40fa9d3a6e95635d4e0ece5eb9639ceb8198ec1137172fda497c78bca0953da")
         for key, module in (("adapter_sha256", nexus), ("oracle_sha256", original),
                             ("runner_sha256", trace_runner)):
             self.assertEqual(hashlib.sha256(Path(module.__file__).read_bytes()).hexdigest(), ref[key])

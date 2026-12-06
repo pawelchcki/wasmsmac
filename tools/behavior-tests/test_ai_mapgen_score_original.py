@@ -31,14 +31,14 @@ class FactionScoreTests(unittest.TestCase):
     def test_generator_and_complete_coverage(self):
         suite = generate()
         self.assertEqual(suite, generate())
-        self.assertEqual((json.dumps(suite, sort_keys=True, indent=2) + "\n").encode(), CASES.read_bytes())
+        self.assertEqual((json.dumps(suite, separators=(",", ":"), sort_keys=True) + "\n").encode(), CASES.read_bytes())
         inputs = [adapter.validate_case(case) for case in suite["cases"]]
         self.assertEqual(len(set(map(fingerprint, inputs))), len(inputs))
         self.assertEqual(Counter(v["operation"] for v in inputs), {"score": 1019, "rankings": 194})
 
     def test_repeat_and_source_fingerprints(self):
         self.assertEqual(hashlib.sha256(RECORD.read_bytes()).hexdigest(),
-                         "0f79b118885e145bf5565e308245617455db89c4cf2504f09e7ab8f6ff0364bb")
+                         "f7bee32cd34fc9c0a97872cd219735269eb2b0b4c049150bab212e399138bf27")
         self.assertEqual(self.record["suite_sha256"],
                          "1666a3df450d8670f72e8ed544518d8da8aceff646118b9de4bbda067edbfc97")
         self.assertEqual(fingerprint(self.record["observations"]),

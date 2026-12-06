@@ -31,7 +31,7 @@ class PricingOriginalTests(unittest.TestCase):
     def test_deterministic_case_file_and_validation(self):
         suite = generate()
         self.assertEqual(suite, generate())
-        self.assertEqual((json.dumps(suite, sort_keys=True, indent=2) + "\n").encode(),
+        self.assertEqual((json.dumps(suite, separators=(",", ":"), sort_keys=True) + "\n").encode(),
                          CASES.read_bytes())
         inputs = [fingerprint(adapter.validate_case(case)) for case in suite["cases"]]
         self.assertEqual(len(inputs), 1245)
@@ -39,7 +39,7 @@ class PricingOriginalTests(unittest.TestCase):
 
     def test_evidence_and_dependency_fingerprints(self):
         self.assertEqual(hashlib.sha256(EVIDENCE.read_bytes()).hexdigest(),
-                         "2eae2762ef6d9f979fb47bf8f3e6ab0cb73cf8ea2e9eb55d2957249e9bee5418")
+                         "f2220b73432b313907c31958a77a2954c5979bf03bf2289cb6a9df245331a80a")
         self.assertEqual(self.record["suite_sha256"],
                          "74502f930a8507fcbff0c04149dca4fc618d29c032a86f3120b43d1909a864ce")
         self.assertEqual(fingerprint(self.record["observations"]),

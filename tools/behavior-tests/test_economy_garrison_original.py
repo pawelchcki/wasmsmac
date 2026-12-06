@@ -37,7 +37,7 @@ class GarrisonTrace(unittest.TestCase):
     def test_record_and_generator_integrity(self):
         self.assertEqual(self.suite, generate())
         self.assertEqual(self.suite, generate())
-        self.assertEqual(hashlib.sha256(RECORD.read_bytes()).hexdigest(), "20a1fd840f9c6e072368dec7fe001f99a032df090be07e2213d25c375d013576")
+        self.assertEqual(hashlib.sha256(RECORD.read_bytes()).hexdigest(), "e358930ff77ee86af7de5c821ed8a3dfe7ff00706da0adfbd75cf10de1a2afb5")
         self.assertEqual(self.record["repeat"], 2)
         ref = self.record["reference"]
         self.assertEqual(ref["executable_sha256"], EXECUTABLE_SHA256)

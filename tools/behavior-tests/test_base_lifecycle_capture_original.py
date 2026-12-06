@@ -31,7 +31,7 @@ class CaptureOriginalTests(unittest.TestCase):
 
     def test_generator_and_unique_valid_cases(self):
         cases = generate()
-        self.assertEqual(CASES.read_text(), json.dumps(cases, indent=2, sort_keys=True) + "\n")
+        self.assertEqual(CASES.read_text(), json.dumps(cases, separators=(",", ":"), sort_keys=True) + "\n")
         inputs = [fingerprint(adapter.validate_case(row)) for row in cases["cases"]]
         self.assertEqual(len(inputs), 1661)
         self.assertEqual(len(inputs), len(set(inputs)))

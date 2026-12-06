@@ -30,7 +30,7 @@ class ClassicAITests(unittest.TestCase):
         cls.outputs = validate_observations(cls.record, cls.suite)
 
     def test_generation_and_population(self):
-        self.assertEqual(CASES.read_text(), json.dumps(generate(), sort_keys=True, indent=2) + "\n")
+        self.assertEqual(CASES.read_text(), json.dumps(generate(), separators=(",", ":"), sort_keys=True) + "\n")
         counts = Counter(row["algorithm"] for row in self.suite["cases"])
         self.assertEqual(counts, {ai_tech.ALGORITHM: 1954, ai_score.ALGORITHM: 1213,
                                   ai_zoc.ALGORITHM: 1425, ai_design.CHASSIS: 673,
@@ -40,7 +40,7 @@ class ClassicAITests(unittest.TestCase):
 
     def test_repeat_two_and_entries(self):
         self.assertEqual(hashlib.sha256(RECORD.read_bytes()).hexdigest(),
-                         "d195385aeedb21073bf3b55372a97e01ea82e9b72508e1bce46a5e9778b886be")
+                         "e73a2462564be8d1934ac2b60e284377153d05be33f4def80bb1e01e3e307568")
         ref = self.record["reference"]
         self.assertEqual((self.record["repeat"], ref["executable_sha256"], ref["engine"], ref["engine_version"]),
                          (2, EXECUTABLE_SHA256, "unicorn", "2.1.4"))

@@ -31,7 +31,7 @@ class ClimateReferenceTests(unittest.TestCase):
         cls.outputs = validate_observations(cls.record, cls.suite)
 
     def test_exact_generation_and_distinct_matrices(self):
-        self.assertEqual(CASES.read_text(), json.dumps(generate(), indent=2, sort_keys=True) + "\n")
+        self.assertEqual(CASES.read_text(), json.dumps(generate(), separators=(",", ":"), sort_keys=True) + "\n")
         rows = [c["input"] for c in self.suite["cases"]]
         for row in rows:
             climate.validate_input(row)

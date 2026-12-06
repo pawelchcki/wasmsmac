@@ -34,7 +34,7 @@ class ProjectTraceTests(unittest.TestCase):
 
     def test_reproducible_complete_and_distinct_matrices(self):
         for _ in range(2):
-            self.assertEqual(json.dumps(generate(), indent=2, sort_keys=True) + "\n",
+            self.assertEqual(json.dumps(generate(), separators=(",", ":"), sort_keys=True) + "\n",
                              CASES.read_text())
         self.assertEqual(Counter(key.split("-")[0] for key in self.outputs), {
             "sites": 512, "redundant": 175, "stockpile": 420, "allocation": 198, "stack": 128})

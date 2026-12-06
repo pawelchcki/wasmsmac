@@ -30,7 +30,7 @@ def load_evidence(topic):
 
 def check_matrix(test, topic, adapter, generator, case_digest, output_digest):
     test.assertEqual(test.suite, generator())
-    generated = json.dumps(generator(), indent=2) + "\n"
+    generated = json.dumps(generator(), separators=(",", ":"), sort_keys=True) + "\n"
     test.assertEqual((HERE / f"cases/base-lifecycle-{topic}.json").read_text(), generated)
     test.assertEqual(test.record["suite_sha256"], case_digest)
     test.assertEqual(fingerprint(test.record["observations"]), output_digest)

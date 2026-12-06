@@ -17,7 +17,7 @@ class TechnologyTests(RecordedSuiteChecks, unittest.TestCase):
     count = 2196
     input_hash = "80d4df65a03d7155a9f15facca0c2e0fe9fd4469ceaeb32bd0b893499cc82cf4"
     output_hash = "5ae23c749a9f0b6c96d379ee914c002c4c1fcd4f136016fb565482149c0a180b"
-    file_hash = "0e59fd7e15dc436d628204ae526bca3ff392b55325f5ef2307226620aa1591bd"
+    file_hash = "1df071f6b93e3ee6938346085679876dd352d1d5f0ec49eb729fc0288750072e"
 
     @classmethod
     def setUpClass(cls):

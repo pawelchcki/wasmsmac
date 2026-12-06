@@ -39,7 +39,7 @@ class SpecialistTraceTests(unittest.TestCase):
     def test_generator_and_recording_provenance(self):
         self.assertEqual(self.suite, generate())
         self.assertEqual(hashlib.sha256(RECORD.read_bytes()).hexdigest(),
-                         "d0e8d7aa78fd0ce8a694612beec6195e85f671ecf8f7d579ead11218d749cc79")
+                         "0f2aa4777cb769cd2e8798e93b4b7f094f2a4bfee639314ee4758b2d53e68820")
         self.assertEqual(self.record["repeat"], 2)
         ref = self.record["reference"]
         self.assertEqual(ref["executable_sha256"], EXECUTABLE_SHA256)

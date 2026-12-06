@@ -30,7 +30,7 @@ class ClassicDiplomacyTests(unittest.TestCase):
         cls.outputs = validate_observations(cls.record, cls.suite)
 
     def test_generator_and_recording(self):
-        self.assertEqual(CASES.read_text(encoding="utf-8"), json.dumps(suite(), indent=2) + "\n")
+        self.assertEqual(CASES.read_text(encoding="utf-8"), json.dumps(suite(), separators=(",", ":"), sort_keys=True) + "\n")
         ref = self.record["reference"]
         self.assertEqual(self.record["repeat"], 2)
         self.assertEqual((ref["executable_sha256"], ref["engine"], ref["engine_version"]),

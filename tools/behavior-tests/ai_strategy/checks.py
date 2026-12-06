@@ -39,7 +39,7 @@ class WorldSuiteChecks:
 
     def test_generator_and_fixture_validation(self):
         generated = self.generate()
-        self.assertEqual(self.inputs.read_bytes(), (json.dumps(generated, indent=2, sort_keys=True) + "\n").encode())
+        self.assertEqual(self.inputs.read_bytes(), (json.dumps(generated, separators=(",", ":"), sort_keys=True) + "\n").encode())
         identities = set()
         for case in generated["cases"]:
             self.adapter.validate_case(case)

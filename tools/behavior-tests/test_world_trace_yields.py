@@ -17,7 +17,7 @@ from world_rules import world_yields_original as adapter
 ROOT = Path(__file__).resolve().parent
 CASES = ROOT / "cases/world-yields.json"
 OBSERVATIONS = ROOT / "observations/smacx-gog-2.0-world-yields.json"
-OBSERVATION_HASH = "a63c72dc2a5fc2e9b24c2ca9a4810f1e7e982240d652932933a487ff1adb79ff"
+OBSERVATION_HASH = "caf1b167b3d3ec3db766553950642876ae7774db0c284334416e8cf181e99b8a"
 
 
 class TileYields(unittest.TestCase):

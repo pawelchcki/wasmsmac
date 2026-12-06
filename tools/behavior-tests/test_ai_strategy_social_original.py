@@ -31,7 +31,7 @@ class SocialPolicyTests(unittest.TestCase):
 
     def test_generator_and_unique_valid_inputs(self):
         for _ in range(2):
-            self.assertEqual(self.inputs.read_text(), json.dumps(generate(), sort_keys=True, indent=2) + "\n")
+            self.assertEqual(self.inputs.read_text(), json.dumps(generate(), separators=(",", ":"), sort_keys=True) + "\n")
         rows = self.suite["cases"]
         self.assertEqual(len(rows), 1141)
         self.assertEqual(len({canonical(c["input"]) for c in rows}), len(rows))
@@ -47,7 +47,7 @@ class SocialPolicyTests(unittest.TestCase):
         self.assertEqual(self.record["suite_sha256"], "4a2bb858a54999b9cb2795659279084e12f7d6090e34967186448b31bb1486f3")
         self.assertEqual(fingerprint(self.record["observations"]), "c594e497091d88f7157b4e05e254dc1919262bfad570dd5d84ea5c88f0f224a2")
         self.assertEqual(hashlib.sha256(self.evidence.read_bytes()).hexdigest(),
-                         "4fb39dcc3cf136b04a7963a8019d783d1edd5a7812c297132c213aca9e84fca5")
+                         "47a498473fd1d0b0a14ed83d17e051c62ee2626fd6f4c60a1e1fa69b77347206")
         meta = self.record["reference"]
         self.assertEqual(meta["executable_sha256"], original.EXECUTABLE_SHA256)
         self.assertEqual((meta["function"], meta["address"]), ("social_ai", "0x005B4790"))

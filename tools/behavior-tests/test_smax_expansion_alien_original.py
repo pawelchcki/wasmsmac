@@ -31,7 +31,7 @@ class AlienReferenceTests(unittest.TestCase):
         cls.results = validate_observations(cls.record, cls.suite)
 
     def test_exact_generation_and_complete_distinct_inputs(self):
-        self.assertEqual(CASES.read_bytes(), (json.dumps(generate(), sort_keys=True, indent=2) + "\n").encode())
+        self.assertEqual(CASES.read_bytes(), (json.dumps(generate(), separators=(",", ":"), sort_keys=True) + "\n").encode())
         counts = Counter()
         distinct = set()
         for case in self.suite["cases"]:

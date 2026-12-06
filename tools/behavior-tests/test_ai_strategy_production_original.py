@@ -25,7 +25,7 @@ class ProductionTests(RecordedSuiteChecks, unittest.TestCase):
     count = 4663
     input_hash = "ba8a75c06fd8f803491245ec4714f8d5f1061df6229929fef11aeccf9d64f325"
     output_hash = "8d21904b8df52aff291a117efe9271c7468df4ad547b2cef6ef5f2ff15625f31"
-    file_hash = "42a50a138703210bcf0cb8335535cdd62e66b7801f1442a9755669e65388c3b5"
+    file_hash = "70e50084ca05a17b0655d5868bd2626ee9bfda6b107ca99b0b246ea305a4e886"
 
     @classmethod
     def setUpClass(cls):

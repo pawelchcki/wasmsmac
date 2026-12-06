@@ -31,7 +31,7 @@ class NativeReferenceTests(unittest.TestCase):
         cls.outputs = validate_observations(cls.record, cls.suite)
 
     def test_exact_generation_unique_inputs_and_output_domains(self):
-        self.assertEqual(CASES.read_text(), json.dumps(generate(), indent=2, sort_keys=True) + "\n")
+        self.assertEqual(CASES.read_text(), json.dumps(generate(), separators=(",", ":"), sort_keys=True) + "\n")
         counts = Counter()
         controls = set()
         for case in self.suite["cases"]:

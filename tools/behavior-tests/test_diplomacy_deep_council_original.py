@@ -30,7 +30,7 @@ class CouncilOriginalTests(unittest.TestCase):
         cls.outputs = validate_observations(cls.record, cls.suite)
 
     def test_reproducible_inputs_and_reference_binding(self):
-        generated = json.dumps(build_suite(), sort_keys=True, indent=2) + "\n"
+        generated = json.dumps(build_suite(), separators=(",", ":"), sort_keys=True) + "\n"
         self.assertEqual(self.cases_path.read_bytes(), generated.encode())
         cases = self.suite["cases"]
         self.assertEqual(Counter(c["input"]["mode"] for c in cases),

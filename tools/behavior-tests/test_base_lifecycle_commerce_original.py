@@ -32,7 +32,7 @@ class CommerceOriginalTests(unittest.TestCase):
 
     def test_generator_and_unique_valid_inputs(self):
         for _ in range(2):
-            self.assertEqual(CASES.read_text(), json.dumps(generate(), indent=2, sort_keys=True) + "\n")
+            self.assertEqual(CASES.read_text(), json.dumps(generate(), separators=(",", ":"), sort_keys=True) + "\n")
         inputs = {canonical(adapter.validate_case(c)) for c in self.suite["cases"]}
         self.assertEqual(len(inputs), 1173)
         self.assertEqual(len(self.outputs), len(inputs))

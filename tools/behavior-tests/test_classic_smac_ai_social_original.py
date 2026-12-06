@@ -28,7 +28,7 @@ class ClassicSocialTests(unittest.TestCase):
         cls.outputs = validate_observations(cls.record, cls.suite)
 
     def test_grid_and_provenance(self):
-        self.assertEqual(self.cases.read_text(), json.dumps(generate(), sort_keys=True, indent=2) + "\n")
+        self.assertEqual(self.cases.read_text(), json.dumps(generate(), separators=(",", ":"), sort_keys=True) + "\n")
         self.assertEqual(len(self.outputs), 1141)
         self.assertEqual(self.record["repeat"], 2)
         ref = self.record["reference"]

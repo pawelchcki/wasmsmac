@@ -31,7 +31,7 @@ class MapOriginalTests(unittest.TestCase):
     def test_deterministic_generation_distinct_cases(self):
         suite = generate()
         self.assertEqual(suite, generate())
-        self.assertEqual(CASES.read_bytes(), (json.dumps(suite, sort_keys=True, indent=2) + "\n").encode())
+        self.assertEqual(CASES.read_bytes(), (json.dumps(suite, separators=(",", ":"), sort_keys=True) + "\n").encode())
         counts = Counter(case["algorithm"] for case in suite["cases"])
         self.assertEqual(counts, {adapter.ELEVATION: 2258, adapter.EDIT: 512, adapter.BONUS: 1664})
         inputs = [(case["algorithm"], fingerprint(adapter.validate_case(case))) for case in suite["cases"]]
@@ -39,7 +39,7 @@ class MapOriginalTests(unittest.TestCase):
 
     def test_repeat_two_and_fingerprints(self):
         self.assertEqual(hashlib.sha256(RECORD.read_bytes()).hexdigest(),
-                         "74c2c2dbd0c5a73129f73f8574e3b9b224f985795d87a140be8a741d5fbf6890")
+                         "0e6c6a327cbce0fd8b8a5e61a44bd465f35947b008cfa2937e8438b8fe554514")
         self.assertEqual(self.record["suite_sha256"],
                          "0ed69a40b4eee3a02a6b71c8a5d86030c6ede51cfe29c0022b8b0b6d950658d4")
         self.assertEqual(fingerprint(self.record["observations"]),

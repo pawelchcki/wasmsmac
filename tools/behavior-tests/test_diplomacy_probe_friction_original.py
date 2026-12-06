@@ -14,7 +14,7 @@ class FrictionTests(RecordedSuiteChecks, unittest.TestCase):
     count = 1081
     input_hash = "2cae82000ba12f80d5e524c92c1272381dc33a0734057eeaba6386693689e0f1"
     output_hash = "ff3d1c7e87802ea366dfb982976646735c2aaf17328232f1f90f6f0e6ae6212b"
-    file_hash = "414cabe4f5ea8e235c449e063f2589b42597b491603f6ae1cc058e34989cb871"
+    file_hash = "0df2461eb0bb86db3883d811302af8835f8052c6a30690b55e7ba7c60e55c070"
 
     def test_ordered_cache_and_relationship_witnesses(self):
         for pair, cached, patience, moods in (

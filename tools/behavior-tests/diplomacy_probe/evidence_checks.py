@@ -29,7 +29,7 @@ class RecordedSuiteChecks:
 
     def test_generator_and_input_binding(self):
         for _ in range(2):
-            generated = json.dumps(self.generate(), indent=2, sort_keys=True) + "\n"
+            generated = json.dumps(self.generate(), separators=(",", ":"), sort_keys=True) + "\n"
             self.assertEqual(self.inputs.read_bytes(), generated.encode())
         self.assertEqual(len(self.outputs), self.count)
         for case in self.suite["cases"]:

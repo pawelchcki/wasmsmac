@@ -17,7 +17,7 @@ class DiplomacyTests(SuiteChecks, unittest.TestCase):
     count = 1388
     input_hash = "b9290e89394c0b42b01db85d36b700c1aad9653c2185cac6b56f5d0610763f48"
     output_hash = "9f8008ea319bea61c646580ec17a5ba0f58febbb0155984e2b696d8f28c339b9"
-    file_hash = "c9818cc8ba1668a609b81c8bda3956ea21c1cbd7477cedf12e8bbfaaf9c9d31e"
+    file_hash = "d2a8b9030fa934e57f5b1ca65649e75ab26ee5d627e8a89fa41e29744a7c8500"
 
     @classmethod
     def setUpClass(cls):

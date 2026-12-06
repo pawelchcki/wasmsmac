@@ -32,7 +32,7 @@ class ProbeActionTests(unittest.TestCase):
 
     def test_exact_generator_and_schema(self):
         cases = build_suite()["cases"]
-        self.assertEqual(self.inputs.read_text(), json.dumps(build_suite(), indent=2) + "\n")
+        self.assertEqual(self.inputs.read_text(), json.dumps(build_suite(), separators=(",", ":"), sort_keys=True) + "\n")
         self.assertEqual(len({canonical(c["input"]) for c in cases}), len(cases))
         self.assertEqual(Counter(c["input"]["mode"] for c in cases),
                          {"field": 798, "base_menu": 288, "theft_scan": 323})

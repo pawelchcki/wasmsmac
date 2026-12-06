@@ -22,7 +22,7 @@ class StackTests(unittest.TestCase):
 
     def test_generated_and_validated_inputs(self):
         path = ROOT / "cases/planet-events-stacks.json"
-        self.assertEqual(path.read_text(), json.dumps(generate(), sort_keys=True, indent=2) + "\n")
+        self.assertEqual(path.read_text(), json.dumps(generate(), separators=(",", ":"), sort_keys=True) + "\n")
         fixtures = [validate_case(c) for c in self.suite["cases"]]
         self.assertEqual(len(set(map(canonical, fixtures))), len(fixtures))
         counts = Counter(d["operation"] for d in fixtures)

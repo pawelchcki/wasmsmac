@@ -16,7 +16,7 @@ class ZoneOfControlTests(SuiteChecks, unittest.TestCase):
     count = 1425
     input_hash = "9fbc57b7d1628f7e48a538a63e338c9c5104692de1d16c32f5432ff952c03695"
     output_hash = "0aff117dc05e8574dc6810e7f7a858637b9eecf8e788da0a284c1d8148f75abc"
-    file_hash = "4e7726f725aa4ad34f7ef9bd8c288d248afebad4605a2849db5885e9cad6d278"
+    file_hash = "7b8358a25674b8ac7e481f2519e6ee19d93544ace2af3bd5d1c97aa3c74d58ca"
 
     def test_owner_codes_and_query_base(self):
         for case in self.suite["cases"]:

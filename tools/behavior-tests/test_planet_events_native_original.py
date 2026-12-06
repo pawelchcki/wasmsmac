@@ -31,7 +31,7 @@ class NativeCaptureTests(unittest.TestCase):
         cls.results = validate_observations(cls.record, cls.suite)
 
     def test_exact_generation_unique_fixtures_and_output_shapes(self):
-        self.assertEqual(CASES.read_text(), json.dumps(generate(), sort_keys=True, indent=2) + "\n")
+        self.assertEqual(CASES.read_text(), json.dumps(generate(), separators=(",", ":"), sort_keys=True) + "\n")
         seen = set()
         for case in self.suite["cases"]:
             values = native.validate_case(case)

@@ -29,7 +29,7 @@ class RecordChecks:
 
     def test_record_and_generator_bindings(self):
         generated = self.generate()
-        self.assertEqual(self.inputs.read_text(), json.dumps(generated, indent=2, sort_keys=True) + "\n")
+        self.assertEqual(self.inputs.read_text(), json.dumps(generated, separators=(",", ":"), sort_keys=True) + "\n")
         self.assertEqual(self.record["suite_sha256"], self.input_hash)
         self.assertEqual(fingerprint(self.outputs), self.output_hash)
         self.assertEqual(len({canonical(c["input"]) for c in generated["cases"]}), len(self.outputs))

@@ -32,7 +32,7 @@ class ProbeMoraleTests(unittest.TestCase):
                          "9f9de6ba19201d11a215dd612e2e5349826ee7fec5df47808d9e04bfa56f3e55")
         evidence = HERE / "observations/smacx-gog-2.0-diplomacy-probe-morale.json"
         self.assertEqual(hashlib.sha256(evidence.read_bytes()).hexdigest(),
-                         "d4df9ccf6026050821496798cc20ac7f798e3c37cedc36191478dce5788887cf")
+                         "2d8ca7e685fe25508fc0bff332bfb95dd197b54068638a321d4617bbc8ea8181")
         ref = self.record["reference"]
         self.assertEqual(ref["contract"], adapter.ALGORITHM)
         self.assertEqual((ref["executable_sha256"], ref["engine"], ref["engine_version"]),
