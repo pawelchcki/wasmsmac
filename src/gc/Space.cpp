@@ -147,9 +147,7 @@ void Space::AccumulateImpl( const f_accum_t& f ) {
 	}
 	else { // top accumulate, need to do full logic
 		std::lock_guard guard2( m_accumulation_mutex );
-		m_accumulate_waiters.fetch_add( 1, std::memory_order_acq_rel );
 		std::lock_guard guard( m_collect_mutex );// do not accumulate during collect or vice versa // TODO: optimize to reduce lock times
-		m_accumulate_waiters.fetch_sub( 1, std::memory_order_acq_rel );
 		const auto& commit = [ this, &tid ]() {
 			{
 				std::lock_guard guard( m_accumulations_mutex );
@@ -190,9 +188,6 @@ void Space::AccumulateImpl( const f_accum_t& f ) {
 }
 
 const bool Space::Collect() {
-	if ( !m_is_destroying.load( std::memory_order_acquire ) && m_accumulate_waiters.load( std::memory_order_acquire ) > 0 ) {
-		return false;
-	}
 	std::lock_guard guard2( m_pending_accumulations_mutex );
 	// Do not hold the producer queue while waiting for an owner accumulation.
 	// That owner may need a queued producer to return before it can finish.

@@ -64,7 +64,6 @@ private:
 
 	// thread-safety of collection logic, to make sure only one thread can run collection of this space at any given time
 	common::Mutex m_collect_mutex;
-	std::atomic< int > m_accumulate_waiters = 0;
 
 	// to avoid reallocations
 	std::unordered_set< Object* > m_reachable_objects_tmp = {};

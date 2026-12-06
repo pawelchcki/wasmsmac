@@ -1,7 +1,6 @@
 #pragma once
 
 #include "common/Mutex.h"
-#include <atomic>
 #include <unordered_set>
 
 #include "common/Module.h"
@@ -44,7 +43,6 @@ CLASS( GC, common::Module )
 
 private:
 	common::Mutex m_spaces_mutex;
-	std::atomic< int > m_spaces_waiters = 0;
 	std::unordered_set< Space* > m_spaces = {};
 
 private:
