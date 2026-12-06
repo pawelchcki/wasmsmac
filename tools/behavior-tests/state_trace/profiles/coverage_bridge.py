@@ -197,8 +197,9 @@ UI_SCOPES = {
         crossfire_advanced_preferences crossfire_audio_visual_viewport crossfire_city_hurry
         crossfire_city_queue crossfire_city_rename crossfire_city_viewport
         crossfire_compact_save_restart crossfire_datalinks_compact_sweep crossfire_datalinks_viewport
-        crossfire_game_map_preferences crossfire_map_zoom crossfire_menu_viewport
-        crossfire_minimap_viewport crossfire_preferences_restart crossfire_report_icons
+        crossfire_game_map_preferences crossfire_map_zoom crossfire_map_zoom_presets
+        crossfire_menu_viewport crossfire_minimap_viewport crossfire_pause_at_turn_end
+        crossfire_preferences_restart crossfire_report_icons
         crossfire_report_navigation crossfire_to_classic_load custom_planet custom_size_kind
         datalinks_category_sweep datalinks_crossrefs datalinks_locations datalinks_widget_tree
         energy_banks_locations energy_market energy_market_ending energy_market_victory faction_setup
