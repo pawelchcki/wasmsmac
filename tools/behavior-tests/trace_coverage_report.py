@@ -16,6 +16,7 @@ from pathlib import Path
 import sys
 
 from compare import read_json
+from domain_adapters import DOMAIN_ADAPTERS
 import glsmac
 from trace_audit import ROOT, audit
 from trace_catalog import domain_for
@@ -27,6 +28,7 @@ from trace_catalog import domain_for
 # controls) do not produce the full output under the original algorithm ID.
 ADAPTERS = {
     **dict.fromkeys(glsmac.ALGORITHMS, "glsmac.py"),
+    **DOMAIN_ADAPTERS,
     "economy.base_square_resources.v1": "economy/headless.py",
     "economy.land_worker_resources.v1": "economy/worker_resources_headless.py",
     "game.state_trace.v1": "state_trace/candidate.py",

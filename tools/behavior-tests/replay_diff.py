@@ -11,7 +11,6 @@ does not include a digest of the original output bytes or establish build freshn
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import nullcontext
-import importlib
 import json
 import os
 from pathlib import Path
@@ -22,6 +21,7 @@ import sys
 import tempfile
 
 import compare
+from domain_adapters import DOMAIN_ADAPTERS
 import glsmac
 from economy.headless import ALGORITHM as BASE_SQUARE
 from economy.worker_resources_contract import ALGORITHM as LAND_WORKER
@@ -33,25 +33,6 @@ ROOT = Path(__file__).resolve().parent
 STATUSES = ("matched", "mismatched", "unsupported", "errors")
 REPORT_SCHEMA = "game.replay_diff.v1"
 ECONOMY_ADAPTERS = {BASE_SQUARE: "economy/headless.py", LAND_WORKER: "economy/worker_resources_headless.py"}
-DOMAIN_ADAPTER_MODULES = (
-    "candidate_combat",
-    "candidate_economy",
-    "candidate_world_unit",
-    "candidate_diplomacy_ai",
-    "candidate_tactical_combat",
-    "candidate_base_lifecycle",
-    "candidate_planet_diplomacy",
-    "candidate_map_tech_score",
-    "candidate_chained_scenarios",
-    "candidate_smax_ai",
-)
-DOMAIN_ADAPTERS = {}
-for _module_name in DOMAIN_ADAPTER_MODULES:
-    _module = importlib.import_module(_module_name)
-    for _algorithm in _module.ALGORITHMS:
-        if _algorithm in DOMAIN_ADAPTERS or _algorithm in glsmac.ALGORITHMS:
-            raise RuntimeError(f"duplicate candidate adapter route for {_algorithm}")
-        DOMAIN_ADAPTERS[_algorithm] = f"{_module_name}.py"
 PRIORITY = {"mismatched": 0, "errors": 1, "unsupported": 2}
 
 

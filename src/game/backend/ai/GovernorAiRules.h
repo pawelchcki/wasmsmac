@@ -5,7 +5,6 @@
 #include <algorithm>
 #include <array>
 #include <cstdint>
-#include <limits>
 #include <vector>
 
 namespace game::backend::ai {
@@ -31,13 +30,13 @@ struct BestSpecialistInput {
 
 [[nodiscard]] inline int EvaluateBestSpecialist( const BestSpecialistInput& input ) noexcept {
 	int best_slot = 0;
-	int best_score = std::numeric_limits< int >::min();
+	int best_score = -999;
 	for ( int i = 0; i < 7; ++i ) {
 		const auto& row = input.specialists[ static_cast< size_t >( i ) ];
 		if ( row.prerequisite == -2 ) {
 			continue;
 		}
-		if ( row.prerequisite >= 0 && ( ( input.known_mask >> row.prerequisite ) & 1u ) == 0u ) {
+		if ( row.prerequisite >= 0 && ( row.prerequisite >= 32 || ( ( input.known_mask >> row.prerequisite ) & 1u ) == 0u ) ) {
 			continue;
 		}
 		int score = row.psych * 3;
@@ -150,34 +149,85 @@ struct TileYieldInfo {
 	return {};
 }
 
-struct GovernorModeWeights {
-	int wn0 = 48;
-	int wng = 72;
-	int wns = 224;
-	int wm0 = 48;
-	int wml = 64;
-	int wms = 64;
-	int wmp = 16;
-	int we0 = 24;
-	int wel = 24;
+struct GovernorPriorityWeights {
+	int explore_wt = 0;
+	int discover_wt = 0;
+	int build_wt = 0;
+	int conquer_wt = 0;
+	int aggression = 0;
 };
 
-[[nodiscard]] constexpr GovernorModeWeights GetGovernorWeights( const GovernorYieldMode mode ) noexcept {
+[[nodiscard]] constexpr GovernorPriorityWeights GetGovernorPriorityWeights( const GovernorYieldMode mode ) noexcept {
 	switch ( mode ) {
-		case GovernorYieldMode::Conquer:
-			return { 48, 68, 216, 48, 56, 64, 16, 24, 24 };
-		case GovernorYieldMode::Build:
-			return { 48, 96, 224, 56, 64, 64, 0, 36, 36 };
-		case GovernorYieldMode::All:
-			return { 40, 88, 216, 48, 64, 64, 8, 56, 56 };
 		case GovernorYieldMode::Computer:
-			return { 40, 96, 224, 48, 56, 64, 16, 36, 36 };
+			return { 0, 0, 0, 0, 0 };
 		case GovernorYieldMode::Explore:
-			return { 48, 120, 256, 32, 64, 60, 16, 36, 36 };
+			return { 1, 0, 0, 0, 0 };
 		case GovernorYieldMode::Discover:
-			return { 48, 88, 240, 16, 32, 32, 16, 48, 48 };
+			return { 0, 2, 0, 0, -2 };
+		case GovernorYieldMode::Build:
+			return { 0, 0, 2, 0, 0 };
+		case GovernorYieldMode::Conquer:
+			return { 0, 0, 0, 2, 2 };
+		case GovernorYieldMode::All:
+			return { 1, 2, 2, 2, 2 };
 	}
 	return {};
+}
+
+[[nodiscard]] constexpr int ScoreGovernorTile(
+	const TileYieldInfo& tile,
+	const int pop,
+	const int fpc,
+	const int req_food,
+	const int rem,
+	const int cur_nut,
+	const int cur_min,
+	const int cur_ene,
+	const int support,
+	const bool project,
+	const GovernorPriorityWeights& w ) noexcept {
+	int food_bonus = 0;
+	if ( cur_nut + ( rem / fpc ) >= req_food ) {
+		food_bonus = 0;
+	}
+	else if ( cur_nut + rem >= req_food ) {
+		food_bonus = 2;
+	}
+	else {
+		food_bonus = 8;
+	}
+
+	const int n = ( food_bonus != 0 && tile.nut >= 0 )
+		? ( tile.nut + std::min( tile.nut, food_bonus ) )
+		: tile.nut;
+
+	int n2 = 2 * n;
+	int m2 = 2 * tile.min;
+	int e2 = 2 * tile.ene;
+
+	if ( cur_nut <= req_food + pop && n2 == 0 ) {
+		m2 /= 2;
+		e2 /= 2;
+	}
+	if ( m2 == 0 && food_bonus == 0 ) {
+		n2 /= 2;
+	}
+
+	const int nut_denom = std::clamp( 2 * ( cur_nut - ( pop / 3 ) - req_food + rem ) - 2, 1, 99 );
+	const int score_n = ( ( w.explore_wt + 4 ) * n2 * 256 ) / nut_denom;
+
+	const int project_term = project ? 2 : -w.discover_wt;
+	const int min_weight = project_term + w.aggression + w.conquer_wt + w.build_wt + 6;
+	const int min_denom = std::clamp( ( cur_min - support + 1 ) / 2, 1, 99 );
+	const int score_m = ( min_weight * pop * m2 * 64 ) / min_denom;
+
+	const int ene_weight = w.build_wt + 2 * w.discover_wt + 1;
+	const int ene_pop = std::clamp( pop - w.conquer_wt, 1, 99 );
+	const int ene_denom = std::clamp( cur_ene, 1, 99 );
+	const int score_e = ( ene_weight * ene_pop * e2 * 64 ) / ene_denom;
+
+	return score_n + score_m + score_e;
 }
 
 }// namespace detail
@@ -191,97 +241,166 @@ struct GovernorModeWeights {
 	board[ 8 ] = input.tiles[ 3 ];
 
 	std::array< detail::TileYieldInfo, 21 > info{};
-	int eco_damage = 0;
 	for ( int i = 1; i < 21; ++i ) {
 		info[ static_cast< size_t >( i ) ] = detail::GetStrategyTileYield( board[ static_cast< size_t >( i ) ] );
-		eco_damage += info[ static_cast< size_t >( i ) ].eco_base;
 	}
 
 	const int pop = input.population;
-	const int w_tot = std::max( 0, pop - input.doctors );
-	const int sat_n = std::min( pop, ( input.satellites[ 0 ] + 1 ) / 2 );
-	const int sat_m = std::min( pop, ( input.satellites[ 1 ] + 1 ) / 2 );
-	const int sat_e = std::min( pop, ( input.satellites[ 2 ] + 1 ) / 2 );
+	const int fpc = std::max( 1, input.food_per_citizen );
+	const int req_food = pop * fpc;
+	const int specialist_count = input.doctors;
+	constexpr int kSpecialistAdjust = 0;
 
-	int N = 2 + sat_n;
-	int M = 1 + sat_m;
-	int E = 1 + sat_e;
-	const int need_n = pop * input.food_per_citizen;
-	const auto w = detail::GetGovernorWeights( input.mode );
-
-	int mask = 1;
+	int cur_nut = std::min( ( input.satellites[ 0 ] + 1 ) / 2, pop );
+	int cur_min = std::min( ( input.satellites[ 1 ] + 1 ) / 2, pop );
+	int cur_ene = std::min( ( input.satellites[ 2 ] + 1 ) / 2, pop );
 	int state_flags = 0;
-	int worked_surrounding = 0;
-	constexpr int kScale = 1024;
+	int remaining = pop + 1;
+	int worked_mask = 0;
 
-	for ( int k = 0; k < w_tot; ++k ) {
-		const int rem = w_tot - k;
-		const int wm = ( M < input.support ? w.wms : ( M - input.support < 3 ? w.wml : w.wm0 ) ) + ( input.project ? w.wmp : 0 );
-		const int we = ( E < 2 ) ? w.wel : w.we0;
-		const int ms = std::max( 2, M - input.support );
-		const bool starving = ( N < need_n - ( rem - 1 ) );
-		int best_i = -1;
-		int best_s = -1;
+	auto apply_tile = [ & ]( const int idx, const int sign ) noexcept {
+		if ( idx == 0 ) {
+			cur_nut += sign * 2;
+			cur_min += sign * 1;
+			cur_ene += sign * 1;
+			return;
+		}
+		const auto& ti = info[ static_cast< size_t >( idx ) ];
+		cur_nut += sign * ti.nut;
+		cur_min += sign * ti.min;
+		cur_ene += sign * ti.ene;
+		if ( IsStrategyWaterTerrain( board[ static_cast< size_t >( idx ) ] ) ) {
+			state_flags |= 0x8000;
+		}
+	};
+
+	// Pre-worked tile pass: only center tile 0 begins worked.
+	worked_mask |= 1;
+	apply_tile( 0, 1 );
+	--remaining;
+
+	const auto w = detail::GetGovernorPriorityWeights( input.mode );
+
+	// Greedy worker assignment and single starvation-swap pass.
+	while ( remaining > specialist_count + kSpecialistAdjust ) {
+		int best_idx = 0;
+		int best_score = 0;
 		for ( int i = 1; i < 21; ++i ) {
-			if ( ( mask & ( 1 << i ) ) != 0 ) {
+			if ( ( worked_mask & ( 1 << i ) ) != 0 ) {
 				continue;
 			}
-			const auto& ti = info[ static_cast< size_t >( i ) ];
-			if ( ti.nut == 0 && ti.min == 0 && ti.ene == 0 ) {
-				continue;
-			}
-			int sn = 0;
-			if ( ti.nut > 0 ) {
-				if ( starving ) {
-					sn = ( w.wns * ti.nut * kScale ) / ( N + ti.nut );
-				}
-				else {
-					const int ng = std::min( ti.nut, std::max( 0, need_n + 2 - N ) );
-					const int ne = ti.nut - ng;
-					sn = ( ( w.wng * ng + w.wn0 * ne ) * kScale ) / ( N + ti.nut );
-				}
-			}
-			const int sm = ( ti.min > 0 ) ? ( ( wm * ti.min * kScale ) / ( ms + ti.min ) ) : 0;
-			const int se = ( ti.ene > 0 ) ? ( ( we * ti.ene * kScale ) / ( 4 * E + ti.ene ) ) : 0;
-			const int s = sn + sm + se;
-			if ( s > best_s ) {
-				best_s = s;
-				best_i = i;
+			const int score = detail::ScoreGovernorTile(
+				info[ static_cast< size_t >( i ) ],
+				pop,
+				fpc,
+				req_food,
+				remaining,
+				cur_nut,
+				cur_min,
+				cur_ene,
+				input.support,
+				input.project,
+				w );
+			if ( score > best_score ) {
+				best_score = score;
+				best_idx = i;
 			}
 		}
-		if ( best_i < 0 ) {
+		if ( best_idx == 0 ) {
 			break;
 		}
-		mask |= ( 1 << best_i );
-		++worked_surrounding;
-		const auto& picked = info[ static_cast< size_t >( best_i ) ];
-		N += picked.nut;
-		M += picked.min;
-		E += picked.ene;
-		if ( IsStrategyWaterTerrain( board[ static_cast< size_t >( best_i ) ] ) ) {
-			state_flags |= 0x8000;
+		worked_mask |= ( 1 << best_idx );
+		apply_tile( best_idx, 1 );
+		--remaining;
+
+		if ( remaining <= specialist_count + kSpecialistAdjust ) {
+			if ( cur_nut < req_food ) {
+				int swap_best_idx = 0;
+				int swap_best_score = 0;
+				int swap_worst_idx = 0;
+				int swap_worst_score = 9999;
+				for ( int i = 1; i < 21; ++i ) {
+					const int score = detail::ScoreGovernorTile(
+						info[ static_cast< size_t >( i ) ],
+						pop,
+						fpc,
+						req_food,
+						remaining,
+						cur_nut,
+						cur_min,
+						cur_ene,
+						input.support,
+						input.project,
+						w );
+					if ( ( worked_mask & ( 1 << i ) ) == 0 ) {
+						if ( score > swap_best_score ) {
+							swap_best_score = score;
+							swap_best_idx = i;
+						}
+					}
+					else {
+						if ( score < swap_worst_score ) {
+							swap_worst_score = score;
+							swap_worst_idx = i;
+						}
+					}
+				}
+				if ( swap_best_idx > 0 && swap_worst_idx > 0 && swap_best_score > swap_worst_score ) {
+					worked_mask &= ~( 1 << swap_worst_idx );
+					apply_tile( swap_worst_idx, -1 );
+					worked_mask |= ( 1 << swap_best_idx );
+					apply_tile( swap_best_idx, 1 );
+					if ( cur_nut < ( pop + 1 ) * fpc ) {
+						worked_mask &= ~( 1 << swap_best_idx );
+						apply_tile( swap_best_idx, -1 );
+						worked_mask |= ( 1 << swap_worst_idx );
+						apply_tile( swap_worst_idx, 1 );
+					}
+				}
+			}
+			break;
 		}
 	}
 
+	state_flags &= ~0x0100;
+
 	BaseYieldResult res{};
-	res.worked_mask = mask;
-	res.intake = { N, M, E };
+	res.worked_mask = worked_mask;
+	res.intake = { cur_nut, cur_min, cur_ene };
 	res.state_flags = state_flags;
+	int eco_damage = 0;
 	for ( int i = 0; i < 21; ++i ) {
-		if ( ( mask & ( 1 << i ) ) != 0 ) {
+		const bool worked = ( worked_mask & ( 1 << i ) ) != 0;
+		if ( worked ) {
 			res.worked_tiles.push_back( {
 				input.base_x + detail::kRadius49Offsets[ static_cast< size_t >( i ) ][ 0 ],
 				input.base_y + detail::kRadius49Offsets[ static_cast< size_t >( i ) ][ 1 ],
 			} );
-			if ( i >= 1 ) {
+		}
+		if ( i >= 1 ) {
+			eco_damage += info[ static_cast< size_t >( i ) ].eco_base;
+			if ( worked ) {
 				eco_damage += info[ static_cast< size_t >( i ) ].eco_work;
 			}
 		}
 	}
 	res.eco_damage = eco_damage;
-	res.specialist_count = std::max( 0, pop - worked_surrounding );
-	res.specialist_slots.assign( static_cast< size_t >( res.specialist_count ), 0 );
-	res.specialist_adjust = 0;
+	res.specialist_count = remaining;
+	res.specialist_adjust = kSpecialistAdjust;
+
+	BestSpecialistInput default_spec_input{};
+	default_spec_input.faction = input.faction;
+	default_spec_input.population = pop;
+	default_spec_input.minimum_size = 5;
+	default_spec_input.known_mask = 0;
+	default_spec_input.specialists[ 0 ] = SpecialistRow{ -1, 0, 2, 0 };
+	const int fill_slot = EvaluateBestSpecialist( default_spec_input );
+
+	const int slot_count = std::min( std::max( 0, remaining ), 16 );
+	res.specialist_slots.assign( static_cast< size_t >( slot_count ), 0 );
+	for ( int i = std::max( 0, specialist_count ); i < slot_count; ++i ) {
+		res.specialist_slots[ static_cast< size_t >( i ) ] = fill_slot;
+	}
 	return res;
 }
 

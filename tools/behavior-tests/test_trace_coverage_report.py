@@ -135,6 +135,18 @@ class CoverageTests(unittest.TestCase):
         self.assertNotIn("game.natural_first_city_source_controls.v1", report.ADAPTERS)
         self.assertNotIn("presentation.trace.v1", report.ADAPTERS)
 
+    def test_domain_adapters_are_registered_in_coverage_and_replay_routing(self):
+        import domain_adapters
+        import replay_diff
+
+        self.assertIs(replay_diff.DOMAIN_ADAPTERS, domain_adapters.DOMAIN_ADAPTERS)
+        self.assertEqual(len(domain_adapters.DOMAIN_ADAPTERS), 82)
+        for algorithm, adapter in domain_adapters.DOMAIN_ADAPTERS.items():
+            with self.subTest(algorithm=algorithm):
+                self.assertEqual(report.ADAPTERS.get(algorithm), adapter)
+                self.assertTrue((report.ROOT / adapter).is_file())
+        self.assertEqual(report.ADAPTERS["combat.tactical_strength.v1"], "candidate_tactical_combat.py")
+
 
 if __name__ == "__main__":
     unittest.main()

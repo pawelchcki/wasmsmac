@@ -26,25 +26,34 @@ PRIMARY_SUITES = (
     ("cases/ai-strategy-colony.json", "observations/smacx-gog-2.0-ai-strategy-colony.json"),
 )
 
+HELDOUT_SUITES = (
+    ("cases/heldout-v2-ai-strategy.json", "observations/smacx-gog-2.0-heldout-v2-ai-strategy.json"),
+)
+
 
 class CandidateSmaxAiTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.examples = {}
-        cls.sample_cases = {}
-        cls.expected_outputs = {}
+        cls.first_case_per_algorithm = {}
+        cls.primary_batches = []
+        cls.heldout_batches = []
         for cases_rel, obs_rel in PRIMARY_SUITES:
             suite = compare.read_json(DIRECTORY / cases_rel)
             obs = compare.read_json(DIRECTORY / obs_rel)
             obs_map = {row["id"]: row["output"] for row in obs["observations"]}
-            for case in suite["cases"]:
+            cases = suite["cases"]
+            cls.primary_batches.append((cases_rel, cases, obs_map))
+            for case in cases:
                 alg = case["algorithm"]
                 if alg not in cls.examples:
                     cls.examples[alg] = case["input"]
-                samples = cls.sample_cases.setdefault(alg, [])
-                if len(samples) < 3:
-                    samples.append(case)
-                    cls.expected_outputs[case["id"]] = obs_map[case["id"]]
+                    cls.first_case_per_algorithm[alg] = (case, obs_map[case["id"]])
+        for cases_rel, obs_rel in HELDOUT_SUITES:
+            suite = compare.read_json(DIRECTORY / cases_rel)
+            obs = compare.read_json(DIRECTORY / obs_rel)
+            obs_map = {row["id"]: row["output"] for row in obs["observations"]}
+            cls.heldout_batches.append((cases_rel, suite["cases"], obs_map))
 
     def test_all_17_algorithms_have_strict_input_support(self):
         self.assertEqual(set(self.examples), set(candidate_smax_ai.ALGORITHMS))
@@ -118,17 +127,56 @@ class CandidateSmaxAiTests(unittest.TestCase):
         self.assertEqual(response["results"][0]["status"], "unsupported")
 
     def test_native_parity_and_state_reset_across_all_17_algorithms(self):
+        primary_total = sum(len(cases) for _, cases, _ in self.primary_batches)
+        heldout_total = sum(len(cases) for _, cases, _ in self.heldout_batches)
+        base_yield_total = sum(
+            1
+            for _, cases, _ in self.primary_batches
+            for case in cases
+            if case["algorithm"] == "ai.strategy_base_yield.v1"
+        )
+        self.assertEqual(primary_total, 22092)
+        self.assertEqual(base_yield_total, 1620)
+        self.assertEqual(heldout_total, 1632)
+
         batch = []
+        slices = []
+        for suite_name, cases, obs_map in self.primary_batches + self.heldout_batches:
+            start = len(batch)
+            batch.extend(cases)
+            slices.append((suite_name, cases, obs_map, start, len(batch)))
+
+        reset_start = len(batch)
+        reset_cases = []
+        reset_expected = []
         for alg in candidate_smax_ai.ALGORITHMS:
-            batch.extend(self.sample_cases[alg])
-        # Repeat the first case of each algorithm at the end to verify state reset between cases.
-        for alg in candidate_smax_ai.ALGORITHMS:
-            batch.append(self.sample_cases[alg][0])
+            case, expected = self.first_case_per_algorithm[alg]
+            batch.append(case)
+            reset_cases.append(case)
+            reset_expected.append(expected)
+
         outputs = candidate_smax_ai.run_cases(batch, "native")
         self.assertEqual(len(outputs), len(batch))
-        for case, actual in zip(batch, outputs):
-            with self.subTest(case_id=case["id"], algorithm=case["algorithm"]):
-                self.assertEqual(actual, self.expected_outputs[case["id"]])
+
+        for suite_name, cases, obs_map, start, end in slices:
+            with self.subTest(suite=suite_name):
+                for case, actual in zip(cases, outputs[start:end]):
+                    expected = obs_map[case["id"]]
+                    if actual != expected:
+                        self.assertEqual(
+                            actual,
+                            expected,
+                            f"{suite_name} {case['id']} ({case['algorithm']})",
+                        )
+
+        with self.subTest(suite="state-reset"):
+            for case, expected, actual in zip(reset_cases, reset_expected, outputs[reset_start:]):
+                if actual != expected:
+                    self.assertEqual(
+                        actual,
+                        expected,
+                        f"state-reset {case['id']} ({case['algorithm']})",
+                    )
 
 
 if __name__ == "__main__":
