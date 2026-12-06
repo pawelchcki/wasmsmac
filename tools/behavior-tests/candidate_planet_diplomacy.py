@@ -1209,7 +1209,7 @@ def run_cases(cases, target):
             "-std=c++23", "-O2", "-Wall", "-Wextra", "-Werror",
         ]
         if target == "wasm":
-            command.extend(["-sENVIRONMENT=node", "-sEXIT_RUNTIME=1"])
+            command.extend(["-sENVIRONMENT=node", "-sEXIT_RUNTIME=1", "-sALLOW_MEMORY_GROWTH=1"])
         command.extend(["-o", str(executable)])
         subprocess.run(command, check=True, stdout=sys.stderr, timeout=120)
         run_cmd = ["node", str(executable)] if target == "wasm" else [str(executable)]

@@ -293,11 +293,13 @@ class CandidateBaseLifecycleInputTests(unittest.TestCase):
         actual = candidate_base_lifecycle.run_cases(mixed_cases, "native")
         self.assertEqual(actual, expected)
 
-    @unittest.skipUnless(
-        shutil.which(os.environ.get("EMXX", "em++")) and shutil.which("node"),
-        "em++ and node required for WASM parity test",
-    )
     def test_wasm_parity_matches_native(self):
+        emxx = os.environ.get("EMXX", "em++")
+        if not (shutil.which(emxx) and shutil.which("node")):
+            msg = f"em++ ({emxx!r}) and node required for WASM parity test"
+            if os.environ.get("REQUIRE_WASM_CANDIDATE_TESTS") == "1":
+                self.fail(msg)
+            self.skipTest(msg)
         sample_cases = [self.suites[algo][0] for algo, _, _ in PRIMARY_SUITES]
         native = candidate_base_lifecycle.run_cases(sample_cases, "native")
         wasm = candidate_base_lifecycle.run_cases(sample_cases, "wasm")
