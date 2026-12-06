@@ -1,5 +1,8 @@
 #include "GC.h"
 
+#include <chrono>
+#include <thread>
+
 #include "Space.h"
 
 #if defined( DEBUG ) || defined( FASTDEBUG )
@@ -27,9 +30,16 @@ void GC::Iterate() {
 		return;
 	}
 #endif
-	std::lock_guard guard( m_spaces_mutex );
-	for ( const auto& gc_space : m_spaces ) {
-		gc_space->Collect();
+	{
+		m_spaces_waiters.fetch_add( 1, std::memory_order_acq_rel );
+		std::lock_guard guard( m_spaces_mutex );
+		m_spaces_waiters.fetch_sub( 1, std::memory_order_acq_rel );
+		for ( const auto& gc_space : m_spaces ) {
+			gc_space->Collect();
+		}
+	}
+	if ( m_spaces_waiters.load( std::memory_order_acquire ) > 0 ) {
+		std::this_thread::sleep_for( std::chrono::milliseconds( 1 ) );
 	}
 }
 
@@ -95,7 +105,9 @@ void GC::AddSpace( Space* const gc_space ) {
 }
 
 void GC::RemoveSpace( Space* const gc_space ) {
+	m_spaces_waiters.fetch_add( 1, std::memory_order_acq_rel );
 	std::lock_guard guard( m_spaces_mutex );
+	m_spaces_waiters.fetch_sub( 1, std::memory_order_acq_rel );
 	ASSERT( m_spaces.find( gc_space ) != m_spaces.end(), "gc space not found" );
 	m_spaces.erase( gc_space );
 }

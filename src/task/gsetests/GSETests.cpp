@@ -7,6 +7,7 @@
 #include "gse/program/Program.h"
 #include "util/LogHelper.h"
 #include "gse/context/GlobalContext.h"
+#include "game/backend/rules/TracedRulesBindings.h"
 #include "gc/Space.h"
 
 namespace gse::tests {
@@ -37,6 +38,8 @@ void GSETests::Iterate() {
 		const auto& it = m_tests[ current_test_index++ ];
 		LogTest( "  " + it.first + "..." );
 		gse::GSE gse;
+		game::backend::rules::TracedRulesBindings traced_rules_bindings;
+		gse.AddBindings( &traced_rules_bindings );
 		gse::context::GlobalContext* ctx;
 		gse.GetGCSpace()->Accumulate(
 			nullptr,

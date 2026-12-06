@@ -5,6 +5,7 @@
 #include "game/backend/Game.h"
 #include "game/backend/unit/UnitManager.h"
 #include "game/backend/base/BaseManager.h"
+#include "game/backend/rules/TracedRulesBindings.h"
 #include "gse/GSE.h"
 #include "gse/context/GlobalContext.h"
 #include "gse/Exception.h"
@@ -43,6 +44,7 @@ Bindings::~Bindings() {
 }
 
 void Bindings::AddToContext( gc::Space* const gc_space, gse::context::Context* ctx, gse::ExecutionPointer& ep ) {
+	rules::AddTracedRulesToContext( gc_space, ctx, ep );
 	ctx->CreateBuiltin( "main", NATIVE_CALL(this) {
 		N_EXPECT_ARGS( 1 );
 		const auto& main = arguments.at(0);

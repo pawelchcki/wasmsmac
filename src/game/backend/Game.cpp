@@ -35,6 +35,7 @@
 #include "map/Map.h"
 #include "map/MapState.h"
 #include "map/tile/GeometryBindings.h"
+#include "rules/TracedRulesBindings.h"
 #include "map/tile/TileManager.h"
 #include "map/tile/Tiles.h"
 #include "slot/Slots.h"
@@ -836,6 +837,7 @@ WRAPIMPL_BEGIN( Game )
 	}
 	,
 		{ "geometry", map::tile::WrapGeometry( GSE_CALL ) },
+		{ "traced_rules", rules::WrapTracedRules( GSE_CALL ) },
 		{ "is_master",
 		  NATIVE_CALL( this ){
 			  return VALUE( gse::value::Bool, , m_state->IsMaster() );
