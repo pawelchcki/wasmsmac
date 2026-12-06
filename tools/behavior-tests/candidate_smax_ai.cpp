@@ -43,7 +43,7 @@ bool ReadBool( std::istringstream& input ) {
 	return ReadInt( input, 0, 1 ) != 0;
 }
 
-template < size_t N >
+template< size_t N >
 void WriteIntArray( std::ostringstream& out, const std::array< int, N >& values ) {
 	out << '[';
 	for ( size_t i = 0; i < N; ++i ) {
@@ -229,7 +229,8 @@ std::string Evaluate( std::istringstream& input ) {
 		out << "{\"counted_owners\":";
 		if ( res.counted_owners.has_value() ) {
 			out << *res.counted_owners;
-		} else {
+		}
+		else {
 			out << "null";
 		}
 		out << ",\"share_call\":";
@@ -238,7 +239,8 @@ std::string Evaluate( std::istringstream& input ) {
 				<< ",\"sharing_flag\":" << res.share_call->sharing_flag
 				<< ",\"source\":" << res.share_call->source
 				<< ",\"tech\":" << res.share_call->tech << '}';
-		} else {
+		}
+		else {
 			out << "null";
 		}
 		out << '}';
@@ -262,7 +264,8 @@ std::string Evaluate( std::istringstream& input ) {
 			out << "{\"captor\":" << res.steal_call->captor
 				<< ",\"mode\":" << res.steal_call->mode
 				<< ",\"victim\":" << res.steal_call->victim << '}';
-		} else {
+		}
+		else {
 			out << "null";
 		}
 		out << '}';
@@ -722,7 +725,7 @@ std::string Evaluate( std::istringstream& input ) {
 	throw std::invalid_argument( "Unknown candidate operation" );
 }
 
-} // namespace
+}// namespace
 
 int main() {
 	try {

@@ -31,8 +31,7 @@ struct PrototypeComponents {
 // Abilities must be supplied in ascending slot order.
 inline int PrototypeAbilityCost(
 	const PrototypeComponents& components,
-	std::span< const AbilityCostEntry > abilities
-) {
+	std::span< const AbilityCostEntry > abilities ) {
 	if ( components.missile && components.offense >= 99 ) {
 		return components.weapon_cost;
 	}
@@ -45,8 +44,7 @@ inline int PrototypeAbilityCost(
 		components.weapon_mode,
 		components.weapon_cost,
 		components.armor_cost,
-		components.reactor
-	);
+		components.reactor );
 
 	int ability_factor = 0;
 	int land_factor = 0;
@@ -57,30 +55,30 @@ inline int PrototypeAbilityCost(
 		}
 		int delta = 0;
 		switch ( ability.cost_code ) {
-		case -1:
-			delta = std::min( 2, components.weapon_cost / components.armor_cost );
-			break;
-		case -2:
-			delta = components.weapon_cost - 1;
-			break;
-		case -3:
-			delta = components.armor_cost - 1;
-			break;
-		case -4:
-			delta = components.chassis_cost - 1;
-			break;
-		case -5:
-			delta = components.weapon_cost + components.armor_cost - 2;
-			break;
-		case -6:
-			delta = components.weapon_cost + components.chassis_cost - 2;
-			break;
-		case -7:
-			delta = components.armor_cost + components.chassis_cost - 2;
-			break;
-		default:
-			delta = ability.cost_code;
-			break;
+			case -1:
+				delta = std::min( 2, components.weapon_cost / components.armor_cost );
+				break;
+			case -2:
+				delta = components.weapon_cost - 1;
+				break;
+			case -3:
+				delta = components.armor_cost - 1;
+				break;
+			case -4:
+				delta = components.chassis_cost - 1;
+				break;
+			case -5:
+				delta = components.weapon_cost + components.armor_cost - 2;
+				break;
+			case -6:
+				delta = components.weapon_cost + components.chassis_cost - 2;
+				break;
+			case -7:
+				delta = components.armor_cost + components.chassis_cost - 2;
+				break;
+			default:
+				delta = ability.cost_code;
+				break;
 		}
 		ability_factor += delta;
 		if ( ability.land_surcharge && components.triad == 0 ) {
@@ -105,8 +103,7 @@ struct UpgradeDesignStats {
 inline int UpgradeEnergyQuote(
 	const UpgradeDesignStats& source,
 	const UpgradeDesignStats& target,
-	bool owns_nano_factory
-) {
+	bool owns_nano_factory ) {
 	int64_t cost = int64_t( target.stored_rows );
 	if ( target.design_id >= 64 && !target.prototyped ) {
 		const int64_t proto_rows = ( 3 * cost + 1 ) / 2;
@@ -126,4 +123,4 @@ inline int UpgradeEnergyQuote(
 
 }
 }
-}
+}// namespace game::backend::unit

@@ -50,15 +50,15 @@ enum class ColonyBasePattern : uint8_t {
 
 [[nodiscard]] constexpr bool IsStrategyWaterTerrain( const StrategyTerrain t ) noexcept {
 	switch ( t ) {
-	case StrategyTerrain::Ocean:
-	case StrategyTerrain::Shelf:
-	case StrategyTerrain::Kelp:
-	case StrategyTerrain::Platform:
-	case StrategyTerrain::Tidal:
-	case StrategyTerrain::SeaFungus:
-		return true;
-	default:
-		return false;
+		case StrategyTerrain::Ocean:
+		case StrategyTerrain::Shelf:
+		case StrategyTerrain::Kelp:
+		case StrategyTerrain::Platform:
+		case StrategyTerrain::Tidal:
+		case StrategyTerrain::SeaFungus:
+			return true;
+		default:
+			return false;
 	}
 }
 
@@ -66,10 +66,54 @@ namespace detail {
 
 inline constexpr std::array< std::array< int, 2 >, 49 > kRadius49Offsets = { {
 	{ 0, 0 },
-	{ 1, -1 }, { 2, 0 }, { 1, 1 }, { 0, 2 }, { -1, 1 }, { -2, 0 }, { -1, -1 }, { 0, -2 },
-	{ 2, -2 }, { 2, 2 }, { -2, 2 }, { -2, -2 }, { 1, -3 }, { 3, -1 }, { 3, 1 }, { 1, 3 }, { -1, 3 }, { -3, 1 }, { -3, -1 }, { -1, -3 },
-	{ 4, 0 }, { -4, 0 }, { 0, 4 }, { 0, -4 }, { 3, -3 }, { 3, 3 }, { -3, 3 }, { -3, -3 }, { 4, -2 }, { 4, 2 }, { -4, 2 }, { -4, -2 }, { 2, -4 }, { 2, 4 }, { -2, 4 }, { -2, -4 },
-	{ 5, -1 }, { 5, 1 }, { 1, 5 }, { -1, 5 }, { -5, 1 }, { -5, -1 }, { -1, -5 }, { 1, -5 }, { 4, -4 }, { 4, 4 }, { -4, 4 }, { -4, -4 },
+	{ 1, -1 },
+	{ 2, 0 },
+	{ 1, 1 },
+	{ 0, 2 },
+	{ -1, 1 },
+	{ -2, 0 },
+	{ -1, -1 },
+	{ 0, -2 },
+	{ 2, -2 },
+	{ 2, 2 },
+	{ -2, 2 },
+	{ -2, -2 },
+	{ 1, -3 },
+	{ 3, -1 },
+	{ 3, 1 },
+	{ 1, 3 },
+	{ -1, 3 },
+	{ -3, 1 },
+	{ -3, -1 },
+	{ -1, -3 },
+	{ 4, 0 },
+	{ -4, 0 },
+	{ 0, 4 },
+	{ 0, -4 },
+	{ 3, -3 },
+	{ 3, 3 },
+	{ -3, 3 },
+	{ -3, -3 },
+	{ 4, -2 },
+	{ 4, 2 },
+	{ -4, 2 },
+	{ -4, -2 },
+	{ 2, -4 },
+	{ 2, 4 },
+	{ -2, 4 },
+	{ -2, -4 },
+	{ 5, -1 },
+	{ 5, 1 },
+	{ 1, 5 },
+	{ -1, 5 },
+	{ -5, 1 },
+	{ -5, -1 },
+	{ -1, -5 },
+	{ 1, -5 },
+	{ 4, -4 },
+	{ 4, 4 },
+	{ -4, 4 },
+	{ -4, -4 },
 } };
 
 [[nodiscard]] constexpr bool MapInBounds( int& x, const int y, const int width, const int height, const bool wrapped ) noexcept {
@@ -105,7 +149,7 @@ inline constexpr std::array< std::array< int, 2 >, 49 > kRadius49Offsets = { {
 	return ( v >= 0 ) ? ( v / 2 ) : ( ( v - 1 ) / 2 );
 }
 
-} // namespace detail
+}// namespace detail
 
 // ============================================================================
 // Colony site scoring (`ai.strategy_colony_site.v1`)
@@ -129,11 +173,7 @@ struct ColonySiteInput {
 };
 
 [[nodiscard]] inline int EvaluateColonySite( const ColonySiteInput& input ) noexcept {
-	if ( input.terrain == StrategyTerrain::Rocky ||
-		 input.terrain == StrategyTerrain::Mine ||
-		 input.terrain == StrategyTerrain::Monolith ||
-		 input.terrain == StrategyTerrain::Fungus ||
-		 input.terrain == StrategyTerrain::SeaFungus ) {
+	if ( input.terrain == StrategyTerrain::Rocky || input.terrain == StrategyTerrain::Mine || input.terrain == StrategyTerrain::Monolith || input.terrain == StrategyTerrain::Fungus || input.terrain == StrategyTerrain::SeaFungus ) {
 		return 0;
 	}
 
@@ -144,58 +184,58 @@ struct ColonySiteInput {
 	std::vector< StrategyBonus > bon( static_cast< size_t >( total_cells ), StrategyBonus::None );
 	std::vector< uint8_t > has_base( static_cast< size_t >( total_cells ), 0 );
 
-	auto idx = [w]( const int x, const int y ) noexcept -> size_t {
+	auto idx = [ w ]( const int x, const int y ) noexcept -> size_t {
 		return static_cast< size_t >( y * w + x );
 	};
 
 	{
 		int cx = input.x;
 		if ( detail::MapInBounds( cx, input.y, w, h, input.wrapped ) ) {
-			terr[idx( cx, input.y )] = input.terrain;
-			bon[idx( cx, input.y )] = input.bonus;
+			terr[ idx( cx, input.y ) ] = input.terrain;
+			bon[ idx( cx, input.y ) ] = input.bonus;
 		}
 	}
 	for ( size_t i = 1; i <= 8; ++i ) {
-		int nx = input.x + detail::kRadius49Offsets[i][0];
-		const int ny = input.y + detail::kRadius49Offsets[i][1];
+		int nx = input.x + detail::kRadius49Offsets[ i ][ 0 ];
+		const int ny = input.y + detail::kRadius49Offsets[ i ][ 1 ];
 		if ( detail::MapInBounds( nx, ny, w, h, input.wrapped ) ) {
-			terr[idx( nx, ny )] = input.ring;
-			bon[idx( nx, ny )] = input.ring_bonus;
+			terr[ idx( nx, ny ) ] = input.ring;
+			bon[ idx( nx, ny ) ] = input.ring_bonus;
 		}
 	}
 
 	int water_total = 0;
 	for ( int y = 0; y < h; ++y ) {
 		for ( int x = 0; x < w; ++x ) {
-			if ( ( ( x + y ) & 1 ) == 0 && IsStrategyWaterTerrain( terr[idx( x, y )] ) ) {
+			if ( ( ( x + y ) & 1 ) == 0 && IsStrategyWaterTerrain( terr[ idx( x, y ) ] ) ) {
 				++water_total;
 			}
 		}
 	}
 
-	auto place_base = [&]( const int dx, const int dy ) noexcept {
+	auto place_base = [ & ]( const int dx, const int dy ) noexcept {
 		int nx = input.x + dx;
 		const int ny = input.y + dy;
 		if ( detail::MapInBounds( nx, ny, w, h, input.wrapped ) ) {
-			has_base[idx( nx, ny )] = 1;
+			has_base[ idx( nx, ny ) ] = 1;
 		}
 	};
 	switch ( input.bases ) {
-	case ColonyBasePattern::Near:
-		place_base( 2, 0 );
-		break;
-	case ColonyBasePattern::Outer:
-		place_base( 4, 2 );
-		break;
-	case ColonyBasePattern::Two:
-		place_base( 2, 0 );
-		place_base( 4, 2 );
-		break;
-	case ColonyBasePattern::Far:
-		place_base( 8, 0 );
-		break;
-	case ColonyBasePattern::None:
-		break;
+		case ColonyBasePattern::Near:
+			place_base( 2, 0 );
+			break;
+		case ColonyBasePattern::Outer:
+			place_base( 4, 2 );
+			break;
+		case ColonyBasePattern::Two:
+			place_base( 2, 0 );
+			place_base( 4, 2 );
+			break;
+		case ColonyBasePattern::Far:
+			place_base( 8, 0 );
+			break;
+		case ColonyBasePattern::None:
+			break;
 	}
 
 	int n_for = 0;
@@ -208,13 +248,13 @@ struct ColonySiteInput {
 	bool coastal_ocean = false;
 
 	for ( size_t i = 0; i < 21; ++i ) {
-		int nx = input.x + detail::kRadius49Offsets[i][0];
-		const int ny = input.y + detail::kRadius49Offsets[i][1];
+		int nx = input.x + detail::kRadius49Offsets[ i ][ 0 ];
+		const int ny = input.y + detail::kRadius49Offsets[ i ][ 1 ];
 		if ( !detail::MapInBounds( nx, ny, w, h, input.wrapped ) ) {
 			continue;
 		}
-		const StrategyTerrain t = terr[idx( nx, ny )];
-		const StrategyBonus b = ( has_base[idx( nx, ny )] != 0 ) ? StrategyBonus::None : bon[idx( nx, ny )];
+		const StrategyTerrain t = terr[ idx( nx, ny ) ];
+		const StrategyBonus b = ( has_base[ idx( nx, ny ) ] != 0 ) ? StrategyBonus::None : bon[ idx( nx, ny ) ];
 		const bool is_water = IsStrategyWaterTerrain( t );
 		if ( is_water && i <= 8 && water_total >= 20 ) {
 			coastal_ocean = true;
@@ -223,31 +263,30 @@ struct ColonySiteInput {
 			if ( t == StrategyTerrain::River ) {
 				++n_riv;
 			}
-		} else {
+		}
+		else {
 			if ( is_water ) {
 				n_water_ring += ( t == StrategyTerrain::Ocean ) ? 2 : 1;
-			} else {
-				if ( t == StrategyTerrain::Forest ||
-					 t == StrategyTerrain::Monolith ||
-					 t == StrategyTerrain::Rolling ||
-					 t == StrategyTerrain::Solar ) {
+			}
+			else {
+				if ( t == StrategyTerrain::Forest || t == StrategyTerrain::Monolith || t == StrategyTerrain::Rolling || t == StrategyTerrain::Solar ) {
 					++n_for;
-				} else if ( t == StrategyTerrain::River ) {
+				}
+				else if ( t == StrategyTerrain::River ) {
 					++n_riv;
-				} else if ( t == StrategyTerrain::Mine ||
-							t == StrategyTerrain::Rocky ) {
+				}
+				else if ( t == StrategyTerrain::Mine || t == StrategyTerrain::Rocky ) {
 					++n_min;
-				} else if ( t == StrategyTerrain::Fungus && input.turn > 150 ) {
+				}
+				else if ( t == StrategyTerrain::Fungus && input.turn > 150 ) {
 					++n_fun;
 				}
 			}
-			if ( t != StrategyTerrain::Fungus &&
-				 t != StrategyTerrain::SeaFungus &&
-				 t != StrategyTerrain::Ocean &&
-				 ( b != StrategyBonus::None || detail::HasSeedResourceBonus( nx, ny, input.seed ) ) ) {
+			if ( t != StrategyTerrain::Fungus && t != StrategyTerrain::SeaFungus && t != StrategyTerrain::Ocean && ( b != StrategyBonus::None || detail::HasSeedResourceBonus( nx, ny, input.seed ) ) ) {
 				if ( is_water ) {
 					++n_bonus_water;
-				} else {
+				}
+				else {
 					++n_bonus_land;
 				}
 			}
@@ -256,17 +295,15 @@ struct ColonySiteInput {
 
 	int outer_bases = 0;
 	for ( size_t i = 21; i < 49; ++i ) {
-		int nx = input.x + detail::kRadius49Offsets[i][0];
-		const int ny = input.y + detail::kRadius49Offsets[i][1];
-		if ( detail::MapInBounds( nx, ny, w, h, input.wrapped ) && has_base[idx( nx, ny )] != 0 ) {
+		int nx = input.x + detail::kRadius49Offsets[ i ][ 0 ];
+		const int ny = input.y + detail::kRadius49Offsets[ i ][ 1 ];
+		if ( detail::MapInBounds( nx, ny, w, h, input.wrapped ) && has_base[ idx( nx, ny ) ] != 0 ) {
 			++outer_bases;
 		}
 	}
 
 	const bool center_water = IsStrategyWaterTerrain( input.terrain );
-	const int center_good = ( input.terrain == StrategyTerrain::Rolling ||
-							  input.terrain == StrategyTerrain::Forest ||
-							  input.terrain == StrategyTerrain::Solar )
+	const int center_good = ( input.terrain == StrategyTerrain::Rolling || input.terrain == StrategyTerrain::Forest || input.terrain == StrategyTerrain::Solar )
 		? 1
 		: 0;
 	const int center_bonus = ( !center_water && input.bonus != StrategyBonus::None ) ? 1 : 0;
@@ -279,10 +316,12 @@ struct ColonySiteInput {
 	if ( coastal_ocean ) {
 		if ( !input.water_mode ) {
 			val += detail::FloorDiv2( 10 - water_cnt );
-		} else {
+		}
+		else {
 			val += detail::FloorDiv2( water_cnt - 5 );
 		}
-	} else {
+	}
+	else {
 		val += input.water_mode ? ( water_cnt / 2 ) : -( water_cnt / 2 );
 	}
 
@@ -332,99 +371,100 @@ struct FormerOrderInput {
 	const bool want_nut = ( bf & 4u ) != 0;
 
 	switch ( t ) {
-	case StrategyTerrain::Borehole:
-	case StrategyTerrain::Forest:
-	case StrategyTerrain::Mine:
-	case StrategyTerrain::Monolith:
-		return 0;
+		case StrategyTerrain::Borehole:
+		case StrategyTerrain::Forest:
+		case StrategyTerrain::Mine:
+		case StrategyTerrain::Monolith:
+			return 0;
 
-	case StrategyTerrain::Fungus:
-	case StrategyTerrain::SeaFungus:
-		return has_rmfung ? 14 : 0;
+		case StrategyTerrain::Fungus:
+		case StrategyTerrain::SeaFungus:
+			return has_rmfung ? 14 : 0;
 
-	case StrategyTerrain::Ocean:
-		return has_raise ? 20 : 0;
+		case StrategyTerrain::Ocean:
+			return has_raise ? 20 : 0;
 
-	case StrategyTerrain::Platform:
-	case StrategyTerrain::Tidal:
-		return has_enrich ? 4 : 0;
+		case StrategyTerrain::Platform:
+		case StrategyTerrain::Tidal:
+			return has_enrich ? 4 : 0;
 
-	case StrategyTerrain::Shelf:
-		if ( has_farm ) return 4;
-		if ( bc ) {
-			if ( want_min && has_mine ) return 6;
-			if ( want_eng && has_solar ) return 7;
-			if ( has_mine ) return 6;
-			if ( has_solar ) return 7;
-		}
-		return 0;
-
-	case StrategyTerrain::Kelp: {
-		if ( bc ) {
-			if ( want_min && has_mine ) return 6;
-			if ( want_eng && has_solar ) return 7;
-			int tidal_cnt = 0;
-			int platform_cnt = 0;
-			for ( const StrategyTerrain s : input.nearby_sea ) {
-				if ( s == StrategyTerrain::Tidal ) ++tidal_cnt;
-				else if ( s == StrategyTerrain::Platform ) ++platform_cnt;
+		case StrategyTerrain::Shelf:
+			if ( has_farm ) return 4;
+			if ( bc ) {
+				if ( want_min && has_mine ) return 6;
+				if ( want_eng && has_solar ) return 7;
+				if ( has_mine ) return 6;
+				if ( has_solar ) return 7;
 			}
-			if ( input.surplus >= 2 && tidal_cnt > platform_cnt && has_mine ) return 6;
-			if ( has_solar ) return 7;
+			return 0;
+
+		case StrategyTerrain::Kelp: {
+			if ( bc ) {
+				if ( want_min && has_mine ) return 6;
+				if ( want_eng && has_solar ) return 7;
+				int tidal_cnt = 0;
+				int platform_cnt = 0;
+				for ( const StrategyTerrain s : input.nearby_sea ) {
+					if ( s == StrategyTerrain::Tidal ) ++tidal_cnt;
+					else if ( s == StrategyTerrain::Platform )
+						++platform_cnt;
+				}
+				if ( input.surplus >= 2 && tidal_cnt > platform_cnt && has_mine ) return 6;
+				if ( has_solar ) return 7;
+				if ( want_nut && has_enrich ) return 4;
+				if ( has_mine ) return 6;
+			}
+			if ( has_enrich ) return 4;
+			return 0;
+		}
+
+		case StrategyTerrain::Solar:
+			return has_farm ? 4 : 0;
+
+		case StrategyTerrain::Farm:
+			if ( has_plfung && input.fungus_food >= 6 ) return 15;
 			if ( want_nut && has_enrich ) return 4;
+			if ( want_min && has_mine ) return 6;
+			if ( want_eng && has_solar ) return 7;
+			if ( bc || lo ) {
+				if ( input.bonus == StrategyBonus::Mineral && has_mine ) return 6;
+				if ( has_solar ) return 7;
+				if ( has_mine ) return 6;
+			}
+			if ( has_enrich ) return 4;
+			return 0;
+
+		case StrategyTerrain::Rocky:
+			if ( want_eng && !want_min && has_solar ) return 7;
 			if ( has_mine ) return 6;
-		}
-		if ( has_enrich ) return 4;
-		return 0;
-	}
+			if ( lo && has_solar ) return 7;
+			return 0;
 
-	case StrategyTerrain::Solar:
-		return has_farm ? 4 : 0;
-
-	case StrategyTerrain::Farm:
-		if ( has_plfung && input.fungus_food >= 6 ) return 15;
-		if ( want_nut && has_enrich ) return 4;
-		if ( want_min && has_mine ) return 6;
-		if ( want_eng && has_solar ) return 7;
-		if ( bc || lo ) {
-			if ( input.bonus == StrategyBonus::Mineral && has_mine ) return 6;
+		case StrategyTerrain::Rolling:
+			if ( has_farm ) return 4;
+			if ( input.turn > 50 && want_min && has_mine ) return 6;
 			if ( has_solar ) return 7;
-			if ( has_mine ) return 6;
-		}
-		if ( has_enrich ) return 4;
-		return 0;
+			return 0;
 
-	case StrategyTerrain::Rocky:
-		if ( want_eng && !want_min && has_solar ) return 7;
-		if ( has_mine ) return 6;
-		if ( lo && has_solar ) return 7;
-		return 0;
+		case StrategyTerrain::Rainy:
+			if ( want_nut && has_farm ) return 4;
+			if ( want_min ) {
+				if ( has_forest && ( input.turn <= 50 || !has_mine ) ) return 8;
+				if ( has_mine ) return 6;
+			}
+			if ( lo && has_solar ) return 7;
+			if ( has_farm ) return 4;
+			return 0;
 
-	case StrategyTerrain::Rolling:
-		if ( has_farm ) return 4;
-		if ( input.turn > 50 && want_min && has_mine ) return 6;
-		if ( has_solar ) return 7;
-		return 0;
-
-	case StrategyTerrain::Rainy:
-		if ( want_nut && has_farm ) return 4;
-		if ( want_min ) {
-			if ( has_forest && ( input.turn <= 50 || !has_mine ) ) return 8;
-			if ( has_mine ) return 6;
-		}
-		if ( lo && has_solar ) return 7;
-		if ( has_farm ) return 4;
-		return 0;
-
-	case StrategyTerrain::Arid:
-	case StrategyTerrain::Moist:
-	case StrategyTerrain::River:
-		if ( has_plfung && ( input.fungus_food >= 5 || ( t == StrategyTerrain::Arid && input.fungus_food >= 4 ) ) ) return 15;
-		if ( has_forest ) return 8;
-		if ( has_farm ) return 4;
-		if ( ( want_min || input.bonus == StrategyBonus::Mineral ) && has_mine ) return 6;
-		if ( ( lo || want_eng ) && has_solar ) return 7;
-		return 0;
+		case StrategyTerrain::Arid:
+		case StrategyTerrain::Moist:
+		case StrategyTerrain::River:
+			if ( has_plfung && ( input.fungus_food >= 5 || ( t == StrategyTerrain::Arid && input.fungus_food >= 4 ) ) ) return 15;
+			if ( has_forest ) return 8;
+			if ( has_farm ) return 4;
+			if ( ( want_min || input.bonus == StrategyBonus::Mineral ) && has_mine ) return 6;
+			if ( ( lo || want_eng ) && has_solar ) return 7;
+			return 0;
 	}
 	return 0;
 }
@@ -477,8 +517,8 @@ struct FleetUpgradeResult {
 	res.credits = { input.credits, input.human_credits };
 	res.design_flags = { 5, input.prototyped ? 5 : 1 };
 	res.unit_counts = { { { input.count, 1 }, { 1, 0 } } };
-	res.queues[0] = { src_id, -3, tgt_id, src_id };
-	res.queues[1] = { src_id, -3, tgt_id, src_id };
+	res.queues[ 0 ] = { src_id, -3, tgt_id, src_id };
+	res.queues[ 1 ] = { src_id, -3, tgt_id, src_id };
 
 	res.vehicles.reserve( static_cast< size_t >( std::max( 0, input.count ) + 2 ) );
 	for ( int i = 0; i < input.count; ++i ) {
@@ -494,7 +534,8 @@ struct FleetUpgradeResult {
 	int unit_cost = 0;
 	if ( input.prototyped ) {
 		unit_cost = ( input.nano_factory ? ( input.rows / 2 ) : input.rows ) * 10;
-	} else {
+	}
+	else {
 		const int base_unproto = ( input.rows * input.rows - 2 * input.rows + 2 ) * 60;
 		unit_cost = input.nano_factory ? ( base_unproto / 2 ) : base_unproto;
 	}
@@ -510,10 +551,10 @@ struct FleetUpgradeResult {
 
 	if ( total_cost <= input.credits && total_cost <= budget ) {
 		res.accepted = true;
-		res.credits[0] -= total_cost;
-		res.design_flags[1] |= 4;
+		res.credits[ 0 ] -= total_cost;
+		res.design_flags[ 1 ] |= 4;
 		if ( !input.source_predefined ) {
-			res.design_flags[0] &= ~1;
+			res.design_flags[ 0 ] &= ~1;
 		}
 		const int new_morale = std::clamp(
 			input.morale + ( input.target_trained ? 1 : 0 ) - ( input.source_trained ? 1 : 0 ),
@@ -525,9 +566,9 @@ struct FleetUpgradeResult {
 				v.morale = new_morale;
 			}
 		}
-		res.unit_counts[0][0] = 0;
-		res.unit_counts[0][1] = 1 + input.count;
-		for ( int& entry : res.queues[0] ) {
+		res.unit_counts[ 0 ][ 0 ] = 0;
+		res.unit_counts[ 0 ][ 1 ] = 1 + input.count;
+		for ( int& entry : res.queues[ 0 ] ) {
 			if ( entry == src_id ) {
 				entry = tgt_id;
 			}
@@ -536,4 +577,4 @@ struct FleetUpgradeResult {
 	return res;
 }
 
-} // namespace game::backend::ai
+}// namespace game::backend::ai

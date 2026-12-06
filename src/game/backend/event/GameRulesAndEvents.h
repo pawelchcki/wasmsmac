@@ -260,8 +260,8 @@ inline VictoryScanResult EvaluateVictoryScan( const VictoryScanInput& input ) {
 		}
 		const size_t idx = static_cast< size_t >( slot - 1 );
 		if ( input.market_turns[ idx ] > 0
-			&& input.turn == input.market_turns[ idx ]
-			&& input.investments[ idx ] > 0 ) {
+			 && input.turn == input.market_turns[ idx ]
+			 && input.investments[ idx ] > 0 ) {
 			result.faction_flags[ idx ] |= kFactionFlagEconomicWinner;
 			result.game_state |= kGameStateEconomicWinFlags;
 			if ( slot == input.player ) {
@@ -470,4 +470,4 @@ inline EventDrawResult EvaluateEventDraw( const EventDrawInput& input ) {
 	return result;
 }
 
-} // namespace game::backend::event
+}// namespace game::backend::event

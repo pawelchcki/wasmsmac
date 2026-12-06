@@ -47,21 +47,30 @@ combat::CombatTriad ParseTriad( const std::string& token ) {
 
 const char* TerrainLabelName( const combat::TerrainLabel label ) {
 	switch ( label ) {
-		case combat::TerrainLabel::Unchanged: return "unchanged";
-		case combat::TerrainLabel::Rocky: return "rocky";
-		case combat::TerrainLabel::Forest: return "forest";
-		case combat::TerrainLabel::Fungus: return "fungus";
+		case combat::TerrainLabel::Unchanged:
+			return "unchanged";
+		case combat::TerrainLabel::Rocky:
+			return "rocky";
+		case combat::TerrainLabel::Forest:
+			return "forest";
+		case combat::TerrainLabel::Fungus:
+			return "fungus";
 	}
 	throw std::logic_error( "Invalid TerrainLabel" );
 }
 
 const char* ArtilleryModifierName( const combat::ArtilleryModifierLabel label ) {
 	switch ( label ) {
-		case combat::ArtilleryModifierLabel::Altitude: return "altitude";
-		case combat::ArtilleryModifierLabel::LandGuns: return "land_guns";
-		case combat::ArtilleryModifierLabel::Bunker: return "bunker";
-		case combat::ArtilleryModifierLabel::OpenGround: return "open_ground";
-		case combat::ArtilleryModifierLabel::Sensor: return "sensor";
+		case combat::ArtilleryModifierLabel::Altitude:
+			return "altitude";
+		case combat::ArtilleryModifierLabel::LandGuns:
+			return "land_guns";
+		case combat::ArtilleryModifierLabel::Bunker:
+			return "bunker";
+		case combat::ArtilleryModifierLabel::OpenGround:
+			return "open_ground";
+		case combat::ArtilleryModifierLabel::Sensor:
+			return "sensor";
 	}
 	throw std::logic_error( "Invalid ArtilleryModifierLabel" );
 }
@@ -93,7 +102,7 @@ void WriteModifiersJson( std::ostringstream& out, const std::vector< combat::Art
 	for ( size_t i = 0; i < modifiers.size(); ++i ) {
 		if ( i > 0 ) out << ',';
 		out << "{\"label\":\"" << ArtilleryModifierName( modifiers[ i ].label )
-		    << "\",\"percent\":" << modifiers[ i ].percent << '}';
+			<< "\",\"percent\":" << modifiers[ i ].percent << '}';
 	}
 	out << ']';
 }
@@ -117,7 +126,7 @@ std::string EvaluateLine( std::istringstream& input ) {
 
 		const auto res = combat::EvaluateStrategicPsi( req );
 		out << "{\"armor_score\":" << res.armor_score
-		    << ",\"weapon_score\":" << res.weapon_score << '}';
+			<< ",\"weapon_score\":" << res.weapon_score << '}';
 		return out.str();
 	}
 
@@ -127,17 +136,25 @@ std::string EvaluateLine( std::istringstream& input ) {
 		req.rockiness = ReadInt( input, 0, 2 );
 		const auto surface = ReadToken( input );
 		if ( surface == "clear" ) req.surface = combat::TerrainSurface::Clear;
-		else if ( surface == "forest" ) req.surface = combat::TerrainSurface::Forest;
-		else if ( surface == "fungus" ) req.surface = combat::TerrainSurface::Fungus;
-		else throw std::invalid_argument( "Unknown terrain surface: " + surface );
+		else if ( surface == "forest" )
+			req.surface = combat::TerrainSurface::Forest;
+		else if ( surface == "fungus" )
+			req.surface = combat::TerrainSurface::Fungus;
+		else
+			throw std::invalid_argument( "Unknown terrain surface: " + surface );
 
 		const auto feature = ReadToken( input );
 		if ( feature == "none" ) req.feature = combat::TerrainFeature::None;
-		else if ( feature == "base" ) req.feature = combat::TerrainFeature::Base;
-		else if ( feature == "river" ) req.feature = combat::TerrainFeature::River;
-		else if ( feature == "bunker" ) req.feature = combat::TerrainFeature::Bunker;
-		else if ( feature == "sensor" ) req.feature = combat::TerrainFeature::Sensor;
-		else throw std::invalid_argument( "Unknown terrain feature: " + feature );
+		else if ( feature == "base" )
+			req.feature = combat::TerrainFeature::Base;
+		else if ( feature == "river" )
+			req.feature = combat::TerrainFeature::River;
+		else if ( feature == "bunker" )
+			req.feature = combat::TerrainFeature::Bunker;
+		else if ( feature == "sensor" )
+			req.feature = combat::TerrainFeature::Sensor;
+		else
+			throw std::invalid_argument( "Unknown terrain feature: " + feature );
 
 		const auto defender = ReadToken( input );
 		req.defender = ParseTerrainUnitProfile( defender, 2 );
@@ -155,13 +172,13 @@ std::string EvaluateLine( std::istringstream& input ) {
 
 		const auto res = combat::EvaluateTerrainDefense( req );
 		out << "{\"factor_half_units\":" << res.factor_half_units
-		    << ",\"terrain_label\":\"" << TerrainLabelName( res.terrain_label ) << "\"}";
+			<< ",\"terrain_label\":\"" << TerrainLabelName( res.terrain_label ) << "\"}";
 		return out.str();
 	}
 
 	if ( algorithm == "base_morale_modifiers" ) {
-		ReadInt( input, 0, 2 ); // base_slot fixture identity
-		ReadInt( input, 1, 7 ); // faction_id fixture identity
+		ReadInt( input, 0, 2 );// base_slot fixture identity
+		ReadInt( input, 1, 7 );// faction_id fixture identity
 		combat::BaseMoraleInput req{};
 		req.pending_morale = ReadInt( input, -4, 4 );
 		req.faction_psi = ReadInt( input, -50, 50 );
@@ -170,10 +187,10 @@ std::string EvaluateLine( std::istringstream& input ) {
 
 		const auto res = combat::EvaluateBaseMoraleModifiers( req );
 		out << "{\"breeding_modifier\":" << res.breeding_modifier
-		    << ",\"conventional\":{\"air\":" << res.conventional_air
-		    << ",\"land\":" << res.conventional_land
-		    << ",\"sea\":" << res.conventional_sea
-		    << "},\"native_lifecycle_modifier\":" << res.native_lifecycle_modifier << '}';
+			<< ",\"conventional\":{\"air\":" << res.conventional_air
+			<< ",\"land\":" << res.conventional_land
+			<< ",\"sea\":" << res.conventional_sea
+			<< "},\"native_lifecycle_modifier\":" << res.native_lifecycle_modifier << '}';
 		return out.str();
 	}
 
@@ -181,8 +198,10 @@ std::string EvaluateLine( std::istringstream& input ) {
 		combat::ArtilleryStrengthInput req{};
 		const auto mode = ReadToken( input );
 		if ( mode == "duel" ) req.mode = combat::ArtilleryMode::Duel;
-		else if ( mode == "bombardment" ) req.mode = combat::ArtilleryMode::Bombardment;
-		else throw std::invalid_argument( "Unknown artillery mode: " + mode );
+		else if ( mode == "bombardment" )
+			req.mode = combat::ArtilleryMode::Bombardment;
+		else
+			throw std::invalid_argument( "Unknown artillery mode: " + mode );
 
 		const auto read_unit = [ & ]() {
 			combat::ArtilleryUnit u{};
@@ -199,10 +218,14 @@ std::string EvaluateLine( std::istringstream& input ) {
 
 		const auto sensor = ReadToken( input );
 		if ( sensor == "none" ) req.sensor = combat::SensorPlacement::None;
-		else if ( sensor == "target" ) req.sensor = combat::SensorPlacement::Target;
-		else if ( sensor == "near" ) req.sensor = combat::SensorPlacement::Near;
-		else if ( sensor == "distant" ) req.sensor = combat::SensorPlacement::Distant;
-		else throw std::invalid_argument( "Unknown sensor placement: " + sensor );
+		else if ( sensor == "target" )
+			req.sensor = combat::SensorPlacement::Target;
+		else if ( sensor == "near" )
+			req.sensor = combat::SensorPlacement::Near;
+		else if ( sensor == "distant" )
+			req.sensor = combat::SensorPlacement::Distant;
+		else
+			throw std::invalid_argument( "Unknown sensor placement: " + sensor );
 
 		req.altitude_percent = ReadInt( input, 0, 100 );
 		req.land_guns_percent = ReadInt( input, 0, 100 );
@@ -210,13 +233,13 @@ std::string EvaluateLine( std::istringstream& input ) {
 
 		const auto res = combat::EvaluateArtilleryStrengths( req );
 		out << "{\"battle_state\":[" << res.battle_state[ 0 ] << ',' << res.battle_state[ 1 ]
-		    << "],\"modifiers\":{\"attacker\":";
+			<< "],\"modifiers\":{\"attacker\":";
 		WriteModifiersJson( out, res.attacker_modifiers );
 		out << ",\"defender\":";
 		WriteModifiersJson( out, res.defender_modifiers );
 		out << "},\"morale\":[" << res.morale[ 0 ] << ',' << res.morale[ 1 ]
-		    << "],\"strengths\":[" << res.strengths[ 0 ] << ',' << res.strengths[ 1 ]
-		    << "],\"terrain_label\":";
+			<< "],\"strengths\":[" << res.strengths[ 0 ] << ',' << res.strengths[ 1 ]
+			<< "],\"terrain_label\":";
 		if ( res.terrain_label.has_value() ) {
 			out << '"' << TerrainLabelName( *res.terrain_label ) << '"';
 		}
@@ -240,9 +263,12 @@ std::string EvaluateLine( std::istringstream& input ) {
 			u.position[ 1 ] = ReadInt( input, 0, 7 );
 			const auto site = ReadToken( input );
 			if ( site == "base" ) u.site = combat::StationSite::Base;
-			else if ( site == "airbase" ) u.site = combat::StationSite::Airbase;
-			else if ( site == "open_ocean" ) u.site = combat::StationSite::OpenOcean;
-			else throw std::invalid_argument( "Unknown station site: " + site );
+			else if ( site == "airbase" )
+				u.site = combat::StationSite::Airbase;
+			else if ( site == "open_ocean" )
+				u.site = combat::StationSite::OpenOcean;
+			else
+				throw std::invalid_argument( "Unknown station site: " + site );
 			u.owner = ReadInt( input, 1, 2 );
 			u.triad = ParseTriad( ReadToken( input ) );
 			u.air_superiority = ReadInt( input, 0, 1 ) != 0;
@@ -257,25 +283,25 @@ std::string EvaluateLine( std::istringstream& input ) {
 
 		const auto res = combat::EvaluateInterceptorDispatch( req );
 		out << "{\"dispatched\":" << res.dispatched
-		    << ",\"lift\":{\"position\":[" << res.lift.position[ 0 ] << ',' << res.lift.position[ 1 ]
-		    << "],\"vehicle\":" << res.lift.vehicle << "},\"tiles\":[";
+			<< ",\"lift\":{\"position\":[" << res.lift.position[ 0 ] << ',' << res.lift.position[ 1 ]
+			<< "],\"vehicle\":" << res.lift.vehicle << "},\"tiles\":[";
 		for ( size_t i = 0; i < res.tiles.size(); ++i ) {
 			if ( i > 0 ) out << ',';
 			const auto& t = res.tiles[ i ];
 			out << "{\"items\":" << t.items
-			    << ",\"occupant\":" << t.occupant
-			    << ",\"position\":[" << t.position[ 0 ] << ',' << t.position[ 1 ] << "]}";
+				<< ",\"occupant\":" << t.occupant
+				<< ",\"position\":[" << t.position[ 0 ] << ',' << t.position[ 1 ] << "]}";
 		}
 		out << "],\"units\":[";
 		for ( size_t i = 0; i < res.units.size(); ++i ) {
 			if ( i > 0 ) out << ',';
 			const auto& u = res.units[ i ];
 			out << "{\"damage\":" << u.damage
-			    << ",\"next\":" << u.next
-			    << ",\"order\":" << u.order
-			    << ",\"position\":[" << u.position[ 0 ] << ',' << u.position[ 1 ]
-			    << "],\"previous\":" << u.previous
-			    << ",\"state\":" << u.state << '}';
+				<< ",\"next\":" << u.next
+				<< ",\"order\":" << u.order
+				<< ",\"position\":[" << u.position[ 0 ] << ',' << u.position[ 1 ]
+				<< "],\"previous\":" << u.previous
+				<< ",\"state\":" << u.state << '}';
 		}
 		out << "]}";
 		return out.str();
@@ -284,7 +310,7 @@ std::string EvaluateLine( std::istringstream& input ) {
 	throw std::invalid_argument( "Unknown combat algorithm: " + algorithm );
 }
 
-} // namespace
+}// namespace
 
 int main() {
 	try {

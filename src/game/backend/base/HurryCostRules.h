@@ -78,13 +78,15 @@ inline int ComputeHurryFullCost(
 		if ( minerals < early_threshold ) {
 			cost *= 2;
 		}
-	} else if ( item > -70 ) {
+	}
+	else if ( item > -70 ) {
 		// Ordinary and orbital facilities: 2 credits/mineral, doubled below early threshold.
 		cost = 2 * static_cast< int64_t >( remaining );
 		if ( minerals < early_threshold ) {
 			cost *= 2;
 		}
-	} else {
+	}
+	else {
 		// Secret projects: 4 credits/mineral, doubled independently below early
 		// threshold and below four production rows.
 		cost = 4 * static_cast< int64_t >( remaining );

@@ -312,18 +312,19 @@ inline ChainedDiplomacyResult RunChainedDiplomacyScenario( const ChainedDiplomac
 
 	// 30. Planetary Council human proposal menu & selection decision.
 	const bool charter_in_force = input.charter_repeals == 0;
-	out.listed_proposals.push_back( 0 ); // Elect Planetary Governor
+	out.listed_proposals.push_back( 0 );// Elect Planetary Governor
 	if ( victim_eligible ) {
-		out.listed_proposals.push_back( 1 ); // Unite Behind Me as Supreme Leader
+		out.listed_proposals.push_back( 1 );// Unite Behind Me as Supreme Leader
 	}
-	out.listed_proposals.push_back( 2 ); // Salvage Unity Fusion Core
-	out.listed_proposals.push_back( 3 ); // Global Trade Pact
-	out.listed_proposals.push_back( 5 ); // Launch Solar Shade
-	out.listed_proposals.push_back( 7 ); // Melt Polar Caps
-	out.listed_proposals.push_back( charter_in_force ? 8 : 9 ); // Repeal / Reinstate U.N. Charter
+	out.listed_proposals.push_back( 2 );                       // Salvage Unity Fusion Core
+	out.listed_proposals.push_back( 3 );                       // Global Trade Pact
+	out.listed_proposals.push_back( 5 );                       // Launch Solar Shade
+	out.listed_proposals.push_back( 7 );                       // Melt Polar Caps
+	out.listed_proposals.push_back( charter_in_force ? 8 : 9 );// Repeal / Reinstate U.N. Charter
 
 	const bool available = std::find(
-		out.listed_proposals.begin(), out.listed_proposals.end(), input.proposal ) != out.listed_proposals.end();
+							   out.listed_proposals.begin(), out.listed_proposals.end(), input.proposal )
+		!= out.listed_proposals.end();
 	out.proposal_decision = available ? "may_proceed" : "no_selection";
 
 	// 31. Probe effective morale for actor 1 (stored morale 2, social PROBE +1, optional improve-probe tech).

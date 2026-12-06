@@ -37,18 +37,18 @@ enum class TerrainLabel {
 struct TerrainUnitProfile {
 	CombatTriad triad = CombatTriad::Land;
 	bool is_native = false;
-	int faction = 0; // 0 = wild/Planet, 1..7 = player factions
+	int faction = 0;// 0 = wild/Planet, 1..7 = player factions
 };
 
 struct TerrainDefenseInput {
 	int altitude = 3; // 0..2 ocean, 3..7 land
-	int rockiness = 0; // 0 flat, 1 rolling, 2 rocky
+	int rockiness = 0;// 0 flat, 1 rolling, 2 rocky
 	TerrainSurface surface = TerrainSurface::Clear;
 	TerrainFeature feature = TerrainFeature::None;
 	TerrainUnitProfile defender{};
 	bool has_attacker = false;
 	TerrainUnitProfile attacker{};
-	int pholus_owner = -1; // -1 unbuilt, or 1..7 owning faction
+	int pholus_owner = -1;// -1 unbuilt, or 1..7 owning faction
 };
 
 struct TerrainDefenseOutput {
@@ -92,4 +92,4 @@ inline TerrainDefenseOutput EvaluateTerrainDefense( const TerrainDefenseInput& i
 	return TerrainDefenseOutput{ input.rockiness == 2 ? 3 : 2, TerrainLabel::Rocky };
 }
 
-} // namespace game::backend::combat
+}// namespace game::backend::combat

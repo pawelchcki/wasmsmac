@@ -15,7 +15,7 @@ namespace game::backend::ai {
 // ============================================================================
 
 struct SpecialistRow {
-	int prerequisite = -2; // -2 disabled, -1 always available, 0..6 tech bit
+	int prerequisite = -2;// -2 disabled, -1 always available, 0..6 tech bit
 	int economy = 0;
 	int psych = 0;
 	int labs = 0;
@@ -108,25 +108,44 @@ struct TileYieldInfo {
 
 [[nodiscard]] constexpr TileYieldInfo GetStrategyTileYield( const StrategyTerrain t ) noexcept {
 	switch ( t ) {
-	case StrategyTerrain::Arid:      return { 0, 0, 0,  0, 0 };
-	case StrategyTerrain::Moist:     return { 1, 0, 0,  0, 0 };
-	case StrategyTerrain::Rainy:     return { 2, 0, 0,  0, 0 };
-	case StrategyTerrain::Rolling:   return { 1, 1, 0,  0, 0 };
-	case StrategyTerrain::Rocky:     return { 0, 1, 0,  0, 0 };
-	case StrategyTerrain::River:     return { 1, 0, 1,  0, 0 };
-	case StrategyTerrain::Farm:      return { 3, 0, 0,  1, 1 };
-	case StrategyTerrain::Mine:      return { 0, 4, 0,  2, 2 };
-	case StrategyTerrain::Solar:     return { 1, 1, 3,  1, 1 };
-	case StrategyTerrain::Forest:    return { 1, 2, 1, -1, 0 };
-	case StrategyTerrain::Monolith:  return { 2, 2, 2,  0, 0 };
-	case StrategyTerrain::Borehole:  return { 0, 6, 6,  9, 1 };
-	case StrategyTerrain::Fungus:    return { 0, 0, 0,  0, 0 };
-	case StrategyTerrain::SeaFungus: return { 0, 0, 0,  0, 0 };
-	case StrategyTerrain::Ocean:     return { 1, 0, 0,  0, 0 };
-	case StrategyTerrain::Shelf:     return { 1, 0, 0,  0, 0 };
-	case StrategyTerrain::Kelp:      return { 3, 0, 0,  1, 1 };
-	case StrategyTerrain::Platform:  return { 2, 1, 0,  2, 2 };
-	case StrategyTerrain::Tidal:     return { 3, 0, 3,  2, 2 };
+		case StrategyTerrain::Arid:
+			return { 0, 0, 0, 0, 0 };
+		case StrategyTerrain::Moist:
+			return { 1, 0, 0, 0, 0 };
+		case StrategyTerrain::Rainy:
+			return { 2, 0, 0, 0, 0 };
+		case StrategyTerrain::Rolling:
+			return { 1, 1, 0, 0, 0 };
+		case StrategyTerrain::Rocky:
+			return { 0, 1, 0, 0, 0 };
+		case StrategyTerrain::River:
+			return { 1, 0, 1, 0, 0 };
+		case StrategyTerrain::Farm:
+			return { 3, 0, 0, 1, 1 };
+		case StrategyTerrain::Mine:
+			return { 0, 4, 0, 2, 2 };
+		case StrategyTerrain::Solar:
+			return { 1, 1, 3, 1, 1 };
+		case StrategyTerrain::Forest:
+			return { 1, 2, 1, -1, 0 };
+		case StrategyTerrain::Monolith:
+			return { 2, 2, 2, 0, 0 };
+		case StrategyTerrain::Borehole:
+			return { 0, 6, 6, 9, 1 };
+		case StrategyTerrain::Fungus:
+			return { 0, 0, 0, 0, 0 };
+		case StrategyTerrain::SeaFungus:
+			return { 0, 0, 0, 0, 0 };
+		case StrategyTerrain::Ocean:
+			return { 1, 0, 0, 0, 0 };
+		case StrategyTerrain::Shelf:
+			return { 1, 0, 0, 0, 0 };
+		case StrategyTerrain::Kelp:
+			return { 3, 0, 0, 1, 1 };
+		case StrategyTerrain::Platform:
+			return { 2, 1, 0, 2, 2 };
+		case StrategyTerrain::Tidal:
+			return { 3, 0, 3, 2, 2 };
 	}
 	return {};
 }
@@ -145,23 +164,23 @@ struct GovernorModeWeights {
 
 [[nodiscard]] constexpr GovernorModeWeights GetGovernorWeights( const GovernorYieldMode mode ) noexcept {
 	switch ( mode ) {
-	case GovernorYieldMode::Conquer:
-		return { 48, 68, 216, 48, 56, 64, 16, 24, 24 };
-	case GovernorYieldMode::Build:
-		return { 48, 96, 224, 56, 64, 64,  0, 36, 36 };
-	case GovernorYieldMode::All:
-		return { 40, 88, 216, 48, 64, 64,  8, 56, 56 };
-	case GovernorYieldMode::Computer:
-		return { 40, 96, 224, 48, 56, 64, 16, 36, 36 };
-	case GovernorYieldMode::Explore:
-		return { 48, 120, 256, 32, 64, 60, 16, 36, 36 };
-	case GovernorYieldMode::Discover:
-		return { 48, 88, 240, 16, 32, 32, 16, 48, 48 };
+		case GovernorYieldMode::Conquer:
+			return { 48, 68, 216, 48, 56, 64, 16, 24, 24 };
+		case GovernorYieldMode::Build:
+			return { 48, 96, 224, 56, 64, 64, 0, 36, 36 };
+		case GovernorYieldMode::All:
+			return { 40, 88, 216, 48, 64, 64, 8, 56, 56 };
+		case GovernorYieldMode::Computer:
+			return { 40, 96, 224, 48, 56, 64, 16, 36, 36 };
+		case GovernorYieldMode::Explore:
+			return { 48, 120, 256, 32, 64, 60, 16, 36, 36 };
+		case GovernorYieldMode::Discover:
+			return { 48, 88, 240, 16, 32, 32, 16, 48, 48 };
 	}
 	return {};
 }
 
-} // namespace detail
+}// namespace detail
 
 [[nodiscard]] inline BaseYieldResult EvaluateBaseYield( const BaseYieldInput& input ) {
 	std::array< StrategyTerrain, 21 > board{};
@@ -197,8 +216,7 @@ struct GovernorModeWeights {
 
 	for ( int k = 0; k < w_tot; ++k ) {
 		const int rem = w_tot - k;
-		const int wm = ( M < input.support ? w.wms : ( M - input.support < 3 ? w.wml : w.wm0 ) ) +
-		               ( input.project ? w.wmp : 0 );
+		const int wm = ( M < input.support ? w.wms : ( M - input.support < 3 ? w.wml : w.wm0 ) ) + ( input.project ? w.wmp : 0 );
 		const int we = ( E < 2 ) ? w.wel : w.we0;
 		const int ms = std::max( 2, M - input.support );
 		const bool starving = ( N < need_n - ( rem - 1 ) );
@@ -216,7 +234,8 @@ struct GovernorModeWeights {
 			if ( ti.nut > 0 ) {
 				if ( starving ) {
 					sn = ( w.wns * ti.nut * kScale ) / ( N + ti.nut );
-				} else {
+				}
+				else {
 					const int ng = std::min( ti.nut, std::max( 0, need_n + 2 - N ) );
 					const int ne = ti.nut - ng;
 					sn = ( ( w.wng * ng + w.wn0 * ne ) * kScale ) / ( N + ti.nut );
@@ -266,4 +285,4 @@ struct GovernorModeWeights {
 	return res;
 }
 
-} // namespace game::backend::ai
+}// namespace game::backend::ai

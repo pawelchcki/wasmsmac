@@ -57,13 +57,20 @@ struct SpecialistKnownTechs {
 
 	bool HasTech( const int tech_id ) const {
 		switch ( tech_id ) {
-		case -1: return true;
-		case kTechFusionPower: return fusion_power;
-		case kTechPlanetaryNetworks: return planetary_networks;
-		case kTechMindMachineInterface: return mind_machine_interface;
-		case kTechCentauriMeditation: return centauri_meditation;
-		case kTechSecretsOfAlphaCentauri: return secrets_of_alpha_centauri;
-		default: return false;
+			case -1:
+				return true;
+			case kTechFusionPower:
+				return fusion_power;
+			case kTechPlanetaryNetworks:
+				return planetary_networks;
+			case kTechMindMachineInterface:
+				return mind_machine_interface;
+			case kTechCentauriMeditation:
+				return centauri_meditation;
+			case kTechSecretsOfAlphaCentauri:
+				return secrets_of_alpha_centauri;
+			default:
+				return false;
 		}
 	}
 };
@@ -142,8 +149,8 @@ inline SpecialistEvaluationResult EvaluateBaseSpecialists( const SpecialistEvalu
 
 	std::optional< SpecialistRole > edited_role = std::nullopt;
 	if ( input.edited_slot.has_value()
-		&& *input.edited_slot >= 0
-		&& static_cast< size_t >( *input.edited_slot ) < input.jobs.size() ) {
+		 && *input.edited_slot >= 0
+		 && static_cast< size_t >( *input.edited_slot ) < input.jobs.size() ) {
 		edited_role = input.jobs[ static_cast< size_t >( *input.edited_slot ) ];
 	}
 
@@ -185,7 +192,8 @@ inline SpecialistEvaluationResult EvaluateBaseSpecialists( const SpecialistEvalu
 	mood.drones = std::max( 0, input.population - ( 6 - input.difficulty ) );
 	if ( input.social_talent < 0 ) {
 		mood.drones -= input.social_talent;
-	} else if ( input.social_talent > 0 ) {
+	}
+	else if ( input.social_talent > 0 ) {
 		mood.talents += input.social_talent;
 	}
 	detail::NormalizeCitizenMood( workers, mood );

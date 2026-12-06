@@ -10,16 +10,14 @@ gse::Value* WrapTracedRules( GSE_CALLABLE );
 void AddTracedRulesToContext(
 	gc::Space* const gc_space,
 	gse::context::Context* ctx,
-	gse::ExecutionPointer& ep
-);
+	gse::ExecutionPointer& ep );
 
 class TracedRulesBindings : public gse::Bindings {
 public:
 	void AddToContext(
 		gc::Space* const gc_space,
 		gse::context::Context* ctx,
-		gse::ExecutionPointer& ep
-	) override;
+		gse::ExecutionPointer& ep ) override;
 };
 
-} // namespace game::backend::rules
+}// namespace game::backend::rules

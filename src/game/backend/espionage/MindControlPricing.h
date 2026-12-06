@@ -88,8 +88,7 @@ struct MindControlQuote {
 inline int ComputeBaseMindControlPrice(
 	const MindControlPricingInput& input,
 	std::span< const GarrisonUnit > garrison,
-	bool corner_market
-) {
+	bool corner_market ) {
 	const bool has_hq = input.hq_x.has_value() && input.hq_y.has_value();
 	const bool is_hq_base = has_hq && *input.hq_x == input.base_x && *input.hq_y == input.base_y;
 	if ( is_hq_base && !corner_market ) {
@@ -149,9 +148,11 @@ inline int ComputeBaseMindControlPrice(
 			cost /= 2;
 		}
 		const int64_t target_factor = static_cast< int64_t >( input.target_commerce_bonus )
-			* input.target_commerce_bonus + 1;
+				* input.target_commerce_bonus
+			+ 1;
 		const int64_t buyer_factor = static_cast< int64_t >( input.buyer_commerce_bonus )
-			* input.buyer_commerce_bonus + 1;
+				* input.buyer_commerce_bonus
+			+ 1;
 		cost = ( cost * target_factor ) / buyer_factor;
 	}
 	else {
@@ -187,14 +188,13 @@ inline int ComputeBaseMindControlPrice(
 
 inline MindControlQuote QuoteBaseMindControl(
 	const MindControlPricingInput& input,
-	std::span< const GarrisonUnit > garrison
-) {
+	std::span< const GarrisonUnit > garrison ) {
 	return {
 		ComputeBaseMindControlPrice( input, garrison, false ),
 		ComputeBaseMindControlPrice( input, garrison, true ),
 	};
 }
 
-} // namespace espionage
-} // namespace backend
-} // namespace game
+}
+}
+}// namespace game::backend::espionage

@@ -11,23 +11,23 @@ namespace backend {
 namespace map {
 
 struct FormerWorkQuery {
-	int action = 0;               // Terraforming rule slot 0..18
-	int altitude = 3;             // 0..2 sea, 3..7 land
-	int rockiness = 0;            // 0 flat, 1 rolling, 2 rocky
+	int action = 0;   // Terraforming rule slot 0..18
+	int altitude = 3; // 0..2 sea, 3..7 land
+	int rockiness = 0;// 0 flat, 1 rolling, 2 rocky
 	bool has_farm = false;
 	bool has_road = false;
 	bool has_river = false;
 	bool has_forest = false;
 	bool has_fungus = false;
-	int rule_turns = 1;           // Ordinary terrain rule turns 1..32
-	int advanced_rule_turns = 1;  // Soil Enricher / Mag Tube rule turns 1..32
+	int rule_turns = 1;         // Ordinary terrain rule turns 1..32
+	int advanced_rule_turns = 1;// Soil Enricher / Mag Tube rule turns 1..32
 	bool super_former = false;
 	bool fungicidal = false;
 	bool weather_paradigm = false;
 	bool xenoempathy_dome = false;
-	int moves_spent = 0;          // Movement thirds spent this turn (0..3)
-	int work_done = 0;            // Accumulated work counter (0..255)
-	int speed_subunits = 3;       // Total movement subunits per turn (default 3 for 1-move Former)
+	int moves_spent = 0;   // Movement thirds spent this turn (0..3)
+	int work_done = 0;     // Accumulated work counter (0..255)
+	int speed_subunits = 3;// Total movement subunits per turn (default 3 for 1-move Former)
 };
 
 struct FormerWorkEstimate {
@@ -222,4 +222,4 @@ inline ElevationFeeQuote QuoteElevationFee( const ElevationFeeQuery& query ) {
 
 }
 }
-}
+}// namespace game::backend::map

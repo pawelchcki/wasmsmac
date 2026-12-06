@@ -31,15 +31,15 @@ constexpr uint32_t INTERCEPTOR_CLEAR_ON_DISPATCH_MASK = 0x03004200u;
 struct InterceptorUnitInput {
 	std::array< int, 2 > position = { 0, 0 };
 	StationSite site = StationSite::Base;
-	int owner = 1; // 1 or 2
+	int owner = 1;// 1 or 2
 	CombatTriad triad = CombatTriad::Air;
 	bool air_superiority = false;
 	bool carrier_deck = false;
-	int offense = 1; // 1..16
-	int reactor = 1; // 1..4
-	int damage = 0; // 0 .. 10*reactor - 1
-	uint32_t state = 0; // restricted to INTERCEPTOR_ALLOWED_STATE_MASK
-	int order = 0; // 0, 1, 2
+	int offense = 1;   // 1..16
+	int reactor = 1;   // 1..4
+	int damage = 0;    // 0 .. 10*reactor - 1
+	uint32_t state = 0;// restricted to INTERCEPTOR_ALLOWED_STATE_MASK
+	int order = 0;     // 0, 1, 2
 };
 
 struct InterceptorDispatchInput {
@@ -82,8 +82,7 @@ inline int InterceptorTileRange(
 	const std::array< int, 2 >& a,
 	const std::array< int, 2 >& b,
 	const int map_width,
-	const bool flat
-) {
+	const bool flat ) {
 	int dx = std::abs( a[ 0 ] - b[ 0 ] );
 	if ( !flat ) {
 		dx = std::min( dx, map_width - dx );
@@ -93,8 +92,7 @@ inline int InterceptorTileRange(
 }
 
 inline void ValidateMapCoord( const std::array< int, 2 >& pos, const int width, const int height ) {
-	if ( pos[ 0 ] < 0 || pos[ 0 ] >= width || pos[ 1 ] < 0 || pos[ 1 ] >= height ||
-	     ( pos[ 0 ] % 2 ) != ( pos[ 1 ] % 2 ) ) {
+	if ( pos[ 0 ] < 0 || pos[ 0 ] >= width || pos[ 1 ] < 0 || pos[ 1 ] >= height || ( pos[ 0 ] % 2 ) != ( pos[ 1 ] % 2 ) ) {
 		throw std::out_of_range( "Invalid staggered map coordinate" );
 	}
 }
@@ -124,9 +122,7 @@ inline InterceptorDispatchOutput EvaluateInterceptorDispatch( const InterceptorD
 	for ( size_t idx = 0; idx < input.units.size(); ++idx ) {
 		const auto& u = input.units[ idx ];
 		ValidateMapCoord( u.position, input.map_width, input.map_height );
-		if ( u.owner < 1 || u.owner > 2 || u.offense < 1 || u.offense > 16 ||
-		     u.reactor < 1 || u.reactor > 4 || u.damage < 0 || u.damage >= 10 * u.reactor ||
-		     ( u.state & ~INTERCEPTOR_ALLOWED_STATE_MASK ) != 0 || u.order < 0 || u.order > 2 ) {
+		if ( u.owner < 1 || u.owner > 2 || u.offense < 1 || u.offense > 16 || u.reactor < 1 || u.reactor > 4 || u.damage < 0 || u.damage >= 10 * u.reactor || ( u.state & ~INTERCEPTOR_ALLOWED_STATE_MASK ) != 0 || u.order < 0 || u.order > 2 ) {
 			throw std::out_of_range( "Invalid interceptor unit input" );
 		}
 
@@ -272,4 +268,4 @@ inline InterceptorDispatchOutput EvaluateInterceptorDispatch( const InterceptorD
 	return out;
 }
 
-} // namespace game::backend::combat
+}// namespace game::backend::combat

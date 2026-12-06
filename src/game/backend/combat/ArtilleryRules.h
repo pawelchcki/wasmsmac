@@ -38,11 +38,11 @@ struct ArtilleryModifier {
 };
 
 struct ArtilleryUnit {
-	CombatTriad triad = CombatTriad::Land; // Land or Sea
-	int altitude = 3; // Land 3..7, Sea 0..2
-	int weapon = 1; // 1..24
-	int armor = 1; // 1..12
-	int morale = 0; // 0..6
+	CombatTriad triad = CombatTriad::Land;// Land or Sea
+	int altitude = 3;                     // Land 3..7, Sea 0..2
+	int weapon = 1;                       // 1..24
+	int armor = 1;                        // 1..12
+	int morale = 0;                       // 0..6
 };
 
 struct ArtilleryStrengthInput {
@@ -52,8 +52,8 @@ struct ArtilleryStrengthInput {
 	bool bunker = false;
 	SensorPlacement sensor = SensorPlacement::None;
 	int altitude_percent = 25; // 0..100
-	int land_guns_percent = 50; // 0..100
-	int sensor_percent = 25; // 0..100
+	int land_guns_percent = 50;// 0..100
+	int sensor_percent = 25;   // 0..100
 };
 
 struct ArtilleryStrengthOutput {
@@ -75,8 +75,7 @@ inline void ValidateArtilleryUnit( const ArtilleryUnit& unit ) {
 	if ( unit.triad == CombatTriad::Sea && ( unit.altitude < 0 || unit.altitude > 2 ) ) {
 		throw std::out_of_range( "Sea artillery altitude must be in [0, 2]" );
 	}
-	if ( unit.weapon < 1 || unit.weapon > 24 || unit.armor < 1 || unit.armor > 12 ||
-	     unit.morale < 0 || unit.morale > 6 ) {
+	if ( unit.weapon < 1 || unit.weapon > 24 || unit.armor < 1 || unit.armor > 12 || unit.morale < 0 || unit.morale > 6 ) {
 		throw std::out_of_range( "Artillery unit stats out of range" );
 	}
 }
@@ -84,9 +83,7 @@ inline void ValidateArtilleryUnit( const ArtilleryUnit& unit ) {
 inline ArtilleryStrengthOutput EvaluateArtilleryStrengths( const ArtilleryStrengthInput& input ) {
 	ValidateArtilleryUnit( input.attacker );
 	ValidateArtilleryUnit( input.defender );
-	if ( input.altitude_percent < 0 || input.altitude_percent > 100 ||
-	     input.land_guns_percent < 0 || input.land_guns_percent > 100 ||
-	     input.sensor_percent < 0 || input.sensor_percent > 100 ) {
+	if ( input.altitude_percent < 0 || input.altitude_percent > 100 || input.land_guns_percent < 0 || input.land_guns_percent > 100 || input.sensor_percent < 0 || input.sensor_percent > 100 ) {
 		throw std::out_of_range( "Artillery rule percentage out of range" );
 	}
 	if ( input.mode == ArtilleryMode::Duel && ( input.bunker || input.sensor != SensorPlacement::None ) ) {
@@ -103,7 +100,7 @@ inline ArtilleryStrengthOutput EvaluateArtilleryStrengths( const ArtilleryStreng
 	int defender_strength = defender_stat * 256 * ( defender_morale + 6 ) / 8;
 
 	const auto apply_modifier = []( int& strength, std::vector< ArtilleryModifier >& list,
-	                                const ArtilleryModifierLabel label, const int percent ) {
+									const ArtilleryModifierLabel label, const int percent ) {
 		if ( percent != 0 ) {
 			list.push_back( ArtilleryModifier{ label, percent } );
 			strength = strength * ( 100 + percent ) / 100;
@@ -163,4 +160,4 @@ inline ArtilleryStrengthOutput EvaluateArtilleryStrengths( const ArtilleryStreng
 	return out;
 }
 
-} // namespace game::backend::combat
+}// namespace game::backend::combat

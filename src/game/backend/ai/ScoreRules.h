@@ -174,8 +174,7 @@ inline FactionScoreResult ComputeFactionScore( const FactionScoreInput& input ) 
 			result.components.objectives_or_ascent = static_cast< int >(
 				static_cast< int64_t >( result.bonus_pool )
 				* result.bonus_population_slots[ static_cast< size_t >( faction ) ]
-				/ combined
-			);
+				/ combined );
 		}
 	}
 
@@ -300,6 +299,6 @@ inline FactionRankingsResult ComputeFactionRankings( const FactionRankingsInput&
 	return result;
 }
 
-} // namespace ai
-} // namespace backend
-} // namespace game
+}
+}
+}// namespace game::backend::ai

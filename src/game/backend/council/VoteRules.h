@@ -46,14 +46,14 @@ inline int ComputeFactionCouncilVotes( const CouncilWorldInput& world, int facti
 	}
 
 	if ( world.empath_guild_base >= 0
-		&& static_cast< size_t >( world.empath_guild_base ) < world.bases.size()
-		&& world.bases[ static_cast< size_t >( world.empath_guild_base ) ].owner == faction ) {
+		 && static_cast< size_t >( world.empath_guild_base ) < world.bases.size()
+		 && world.bases[ static_cast< size_t >( world.empath_guild_base ) ].owner == faction ) {
 		votes = ( votes * 3 ) / 2;
 	}
 
 	if ( world.clinical_immortality_base >= 0
-		&& static_cast< size_t >( world.clinical_immortality_base ) < world.bases.size()
-		&& world.bases[ static_cast< size_t >( world.clinical_immortality_base ) ].owner == faction ) {
+		 && static_cast< size_t >( world.clinical_immortality_base ) < world.bases.size()
+		 && world.bases[ static_cast< size_t >( world.clinical_immortality_base ) ].owner == faction ) {
 		votes *= 2;
 	}
 
@@ -99,6 +99,6 @@ inline std::array< FactionVoteStanding, 7 > EvaluateCouncilStandings( const Coun
 	return result;
 }
 
-} // namespace council
-} // namespace backend
-} // namespace game
+}
+}
+}// namespace game::backend::council

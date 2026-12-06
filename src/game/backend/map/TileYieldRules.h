@@ -66,8 +66,8 @@ enum class ContextBaseFacilities {
 	Hq,
 	Tanks,
 	HqTanks,
-	Forest, // Tree Farm + Hybrid Forest
-	Sea,    // Aquafarm + Subsea Trunkline + Thermocline Transducer
+	Forest,// Tree Farm + Hybrid Forest
+	Sea,   // Aquafarm + Subsea Trunkline + Thermocline Transducer
 };
 
 struct ResourceTriple {
@@ -77,20 +77,20 @@ struct ResourceTriple {
 };
 
 struct TileYieldQuery {
-	int altitude = 3;          // 0..2 ocean (0..1 deep, 2 shelf), 3..7 land
-	int rainfall = 0;          // 0..2 land climate (arid/moist/rainy)
-	int rockiness = 0;         // 0..2 land rockiness (flat/rolling/rocky)
+	int altitude = 3; // 0..2 ocean (0..1 deep, 2 shelf), 3..7 land
+	int rainfall = 0; // 0..2 land climate (arid/moist/rainy)
+	int rockiness = 0;// 0..2 land rockiness (flat/rolling/rocky)
 	TileSurface surface = TileSurface::Bare;
 	TileBonus bonus = TileBonus::None;
 	bool river = false;
 	TileLandmark landmark = TileLandmark::None;
-	int landmark_code = 0;     // 0..20
+	int landmark_code = 0;// 0..20
 	bool landmark_disabled = false;
 	std::span< const int > techs;
-	int planet = 0;            // -4..4
-	int economy = 0;           // -3..5
+	int planet = 0; // -4..4
+	int economy = 0;// -3..5
 	ContextBaseFacilities facilities = ContextBaseFacilities::None;
-	int mirror_neighbors = 0;  // 0..3
+	int mirror_neighbors = 0;// 0..3
 	bool manifold_project = false;
 };
 
@@ -120,7 +120,7 @@ inline void ApplyResourceCap( int& value, int& reduction, bool cap_lifted, bool 
 	}
 }
 
-} // namespace detail
+}// namespace detail
 
 // Evaluate tile bonus classification, faction fungus tech potential, worked
 // nutrient/mineral/energy yields, cap/roadless reduction accumulators, and
@@ -146,10 +146,10 @@ inline TileYieldResult EvaluateTileYields( const TileYieldQuery& q ) {
 		}
 	}
 
-	const bool cap_n_lifted = detail::HasTechSlot( q.techs, 49 ); // Gene Splicing
-	const bool cap_m_lifted = detail::HasTechSlot( q.techs, 60 ); // Ecological Engineering
-	const bool cap_e_lifted = detail::HasTechSlot( q.techs, 59 ); // Environmental Economics
-	const bool adv_eco_eng = detail::HasTechSlot( q.techs, 62 );  // Advanced Ecological Engineering
+	const bool cap_n_lifted = detail::HasTechSlot( q.techs, 49 );// Gene Splicing
+	const bool cap_m_lifted = detail::HasTechSlot( q.techs, 60 );// Ecological Engineering
+	const bool cap_e_lifted = detail::HasTechSlot( q.techs, 59 );// Environmental Economics
+	const bool adv_eco_eng = detail::HasTechSlot( q.techs, 62 ); // Advanced Ecological Engineering
 
 	const bool has_hq = q.facilities == ContextBaseFacilities::Hq || q.facilities == ContextBaseFacilities::HqTanks;
 	const bool has_tanks = q.facilities == ContextBaseFacilities::Tanks || q.facilities == ContextBaseFacilities::HqTanks;
@@ -161,41 +161,41 @@ inline TileYieldResult EvaluateTileYields( const TileYieldQuery& q ) {
 	int lm_m = 0;
 	int lm_e = 0;
 	if ( q.landmark == TileLandmark::Freshwater && is_sea ) {
-		lm_n += 1; // Freshwater Sea ignores the landmark disable bit.
+		lm_n += 1;// Freshwater Sea ignores the landmark disable bit.
 	}
 	if ( !q.landmark_disabled ) {
 		switch ( q.landmark ) {
-		case TileLandmark::Crater:
-			if ( q.landmark_code < 9 ) {
-				lm_m += 1;
-			}
-			break;
-		case TileLandmark::Volcano:
-			if ( q.landmark_code < 9 ) {
-				lm_m += 1;
+			case TileLandmark::Crater:
+				if ( q.landmark_code < 9 ) {
+					lm_m += 1;
+				}
+				break;
+			case TileLandmark::Volcano:
+				if ( q.landmark_code < 9 ) {
+					lm_m += 1;
+					lm_e += 1;
+				}
+				break;
+			case TileLandmark::Jungle:
+				if ( !is_sea ) {
+					lm_n += 1;
+				}
+				break;
+			case TileLandmark::Uranium:
+			case TileLandmark::Geothermal:
+			case TileLandmark::Ridge:
 				lm_e += 1;
-			}
-			break;
-		case TileLandmark::Jungle:
-			if ( !is_sea ) {
-				lm_n += 1;
-			}
-			break;
-		case TileLandmark::Uranium:
-		case TileLandmark::Geothermal:
-		case TileLandmark::Ridge:
-			lm_e += 1;
-			break;
-		case TileLandmark::Canyon:
-			lm_m += 1;
-			break;
-		case TileLandmark::Fossil:
-			if ( q.landmark_code < 6 ) {
+				break;
+			case TileLandmark::Canyon:
 				lm_m += 1;
-			}
-			break;
-		default:
-			break;
+				break;
+			case TileLandmark::Fossil:
+				if ( q.landmark_code < 6 ) {
+					lm_m += 1;
+				}
+				break;
+			default:
+				break;
 		}
 	}
 
@@ -453,4 +453,4 @@ inline TileYieldResult EvaluateTileYields( const TileYieldQuery& q ) {
 
 }
 }
-}
+}// namespace game::backend::map

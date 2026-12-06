@@ -63,8 +63,8 @@ struct WantsToAttackInput {
 	AttackProfile target = {};
 	AttackProfile third = {};
 
-	int actor_hq_region = -1;  // -1 if absent
-	int target_hq_region = -1; // -1 if absent
+	int actor_hq_region = -1; // -1 if absent
+	int target_hq_region = -1;// -1 if absent
 
 	std::span< const AttackRegionRecord > regions = {};
 };
@@ -120,19 +120,16 @@ inline bool EvaluateWantsToAttack( const WantsToAttackInput& input ) {
 		if ( ( input.link_target_third & ( kDiploPact | kDiploTreaty ) ) != 0u ) {
 			return false;
 		}
-		if ( input.human == DiplomacyRole::Third &&
-			 ( input.link_third_target & ( kDiploPact | kDiploTreaty ) ) != 0u ) {
+		if ( input.human == DiplomacyRole::Third && ( input.link_third_target & ( kDiploPact | kDiploTreaty ) ) != 0u ) {
 			return false;
 		}
 	}
 	// Avoid attacking a rival currently at vendetta with the Great Satan.
-	if ( ( input.link_target_third & kDiploVendetta ) != 0u &&
-		 IsGreatSatan( DiplomacyRole::Third, input, input.third ) ) {
+	if ( ( input.link_target_third & kDiploVendetta ) != 0u && IsGreatSatan( DiplomacyRole::Third, input, input.third ) ) {
 		return false;
 	}
 	// Avoid opening a second front against a weaker foe unless allied with current enemy.
-	if ( ( input.link_actor_third & kDiploVendetta ) != 0u &&
-		 ( input.link_target_third & kDiploPact ) == 0u ) {
+	if ( ( input.link_actor_third & kDiploVendetta ) != 0u && ( input.link_target_third & kDiploPact ) == 0u ) {
 		if ( input.third.military_strength > ( input.target.military_strength * 3 ) / 2 ) {
 			return false;
 		}
@@ -188,9 +185,7 @@ inline bool EvaluateWantsToAttack( const WantsToAttackInput& input ) {
 	}
 
 	// High-commerce factions avoid unprovoked wars against unblemished peers with equal/better armor.
-	if ( input.actor.commerce_bonus >= 10 &&
-		 input.target.blemishes == 0 &&
-		 input.actor.best_weapon <= input.target.best_armor ) {
+	if ( input.actor.commerce_bonus >= 10 && input.target.blemishes == 0 && input.actor.best_weapon <= input.target.best_armor ) {
 		return false;
 	}
 
@@ -217,7 +212,8 @@ inline bool EvaluateWantsToAttack( const WantsToAttackInput& input ) {
 	int eff_fight = input.actor.fight;
 	if ( ( input.link_actor_target & kDiploVendetta ) != 0u ) {
 		eff_fight += 1;
-	} else if ( input.agenda && !input.intense_rivalry && ( input.link_actor_target & kDiploPact ) == 0u ) {
+	}
+	else if ( input.agenda && !input.intense_rivalry && ( input.link_actor_target & kDiploPact ) == 0u ) {
 		eff_fight += 1;
 	}
 
@@ -226,4 +222,4 @@ inline bool EvaluateWantsToAttack( const WantsToAttackInput& input ) {
 	return lhs >= rhs;
 }
 
-} // namespace game::backend::ai
+}// namespace game::backend::ai

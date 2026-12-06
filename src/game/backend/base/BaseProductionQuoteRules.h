@@ -36,8 +36,8 @@ inline BaseProductionQuoteResult EvaluateBaseProductionQuote(
 	int rows = input.stored_rows;
 
 	if ( input.unit_id < kPredefinedSlotLimit
-		&& input.brood_pit
-		&& ( input.offense < 0 || input.unit_id == kSporeLauncherUnitId ) ) {
+		 && input.brood_pit
+		 && ( input.offense < 0 || input.unit_id == kSporeLauncherUnitId ) ) {
 		rows = ( rows * 3 ) / 4;
 	}
 
@@ -47,10 +47,10 @@ inline BaseProductionQuoteResult EvaluateBaseProductionQuote(
 
 	bool has_surcharge = false;
 	if ( input.unit_id >= kPredefinedSlotLimit
-		&& !input.prototyped
-		&& !input.free_prototypes
-		&& !input.skunkworks
-		&& input.difficulty >= 2 ) {
+		 && !input.prototyped
+		 && !input.free_prototypes
+		 && !input.skunkworks
+		 && input.difficulty >= 2 ) {
 		const int base_cost = unit::PrototypeBaseCost(
 			2,
 			input.triad,

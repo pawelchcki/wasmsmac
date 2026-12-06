@@ -19,22 +19,89 @@ namespace game::backend::combat {
 constexpr std::array< std::array< int, 2 >, 81 > kSpiralOffsets = { {
 	{ 0, 0 },
 	// Ring 1 (8 tiles)
-	{ 1, -1 }, { 2, 0 }, { 1, 1 }, { 0, 2 }, { -1, 1 }, { -2, 0 }, { -1, -1 }, { 0, -2 },
+	{ 1, -1 },
+	{ 2, 0 },
+	{ 1, 1 },
+	{ 0, 2 },
+	{ -1, 1 },
+	{ -2, 0 },
+	{ -1, -1 },
+	{ 0, -2 },
 	// Ring 2 (16 tiles)
-	{ 2, -2 }, { 2, 2 }, { -2, 2 }, { -2, -2 },
-	{ 1, -3 }, { 3, -1 }, { 3, 1 }, { 1, 3 }, { -1, 3 }, { -3, 1 }, { -3, -1 }, { -1, -3 },
-	{ 4, 0 }, { -4, 0 }, { 0, 4 }, { 0, -4 },
+	{ 2, -2 },
+	{ 2, 2 },
+	{ -2, 2 },
+	{ -2, -2 },
+	{ 1, -3 },
+	{ 3, -1 },
+	{ 3, 1 },
+	{ 1, 3 },
+	{ -1, 3 },
+	{ -3, 1 },
+	{ -3, -1 },
+	{ -1, -3 },
+	{ 4, 0 },
+	{ -4, 0 },
+	{ 0, 4 },
+	{ 0, -4 },
 	// Ring 3 (24 tiles)
-	{ 1, -5 }, { 2, -4 }, { 3, -3 }, { 4, -2 }, { 5, -1 },
-	{ 5, 1 }, { 4, 2 }, { 3, 3 }, { 2, 4 }, { 1, 5 },
-	{ -1, 5 }, { -2, 4 }, { -3, 3 }, { -4, 2 }, { -5, 1 },
-	{ -5, -1 }, { -4, -2 }, { -3, -3 }, { -2, -4 }, { -1, -5 },
-	{ 0, 6 }, { 6, 0 }, { 0, -6 }, { -6, 0 },
+	{ 1, -5 },
+	{ 2, -4 },
+	{ 3, -3 },
+	{ 4, -2 },
+	{ 5, -1 },
+	{ 5, 1 },
+	{ 4, 2 },
+	{ 3, 3 },
+	{ 2, 4 },
+	{ 1, 5 },
+	{ -1, 5 },
+	{ -2, 4 },
+	{ -3, 3 },
+	{ -4, 2 },
+	{ -5, 1 },
+	{ -5, -1 },
+	{ -4, -2 },
+	{ -3, -3 },
+	{ -2, -4 },
+	{ -1, -5 },
+	{ 0, 6 },
+	{ 6, 0 },
+	{ 0, -6 },
+	{ -6, 0 },
 	// Ring 4 (32 tiles)
-	{ 0, -8 }, { 1, -7 }, { 2, -6 }, { 3, -5 }, { 4, -4 }, { 5, -3 }, { 6, -2 }, { 7, -1 },
-	{ 8, 0 }, { 7, 1 }, { 6, 2 }, { 5, 3 }, { 4, 4 }, { 3, 5 }, { 2, 6 }, { 1, 7 },
-	{ 0, 8 }, { -1, 7 }, { -2, 6 }, { -3, 5 }, { -4, 4 }, { -5, 3 }, { -6, 2 }, { -7, 1 },
-	{ -8, 0 }, { -7, -1 }, { -6, -2 }, { -5, -3 }, { -4, -4 }, { -3, -5 }, { -2, -6 }, { -1, -7 },
+	{ 0, -8 },
+	{ 1, -7 },
+	{ 2, -6 },
+	{ 3, -5 },
+	{ 4, -4 },
+	{ 5, -3 },
+	{ 6, -2 },
+	{ 7, -1 },
+	{ 8, 0 },
+	{ 7, 1 },
+	{ 6, 2 },
+	{ 5, 3 },
+	{ 4, 4 },
+	{ 3, 5 },
+	{ 2, 6 },
+	{ 1, 7 },
+	{ 0, 8 },
+	{ -1, 7 },
+	{ -2, 6 },
+	{ -3, 5 },
+	{ -4, 4 },
+	{ -5, 3 },
+	{ -6, 2 },
+	{ -7, 1 },
+	{ -8, 0 },
+	{ -7, -1 },
+	{ -6, -2 },
+	{ -5, -3 },
+	{ -4, -4 },
+	{ -3, -5 },
+	{ -2, -6 },
+	{ -1, -7 },
 } };
 
 constexpr int SpiralRingOfIndex( const int idx ) {
@@ -78,10 +145,10 @@ enum class BlastNextAction {
 };
 
 struct InterceptionInput {
-	int pods = 0; // >= 0
-	int used = 0; // 0..pods
+	int pods = 0;// >= 0
+	int used = 0;// 0..pods
 	FlechettePlacement flechette = FlechettePlacement::Absent;
-	int owner = 2; // 1..3
+	int owner = 2;// 1..3
 	std::array< int, 2 > center = { 8, 8 };
 	bool wrap = false;
 	uint32_t seed = 0;
@@ -101,12 +168,12 @@ struct InterceptionOutput {
 };
 
 struct BlastInput {
-	int reactor = 1; // 1..4
+	int reactor = 1;// 1..4
 	BlastPlan plan = BlastPlan::Buster;
 	std::array< int, 2 > center = { 8, 8 };
 	bool wrap = false;
 	BlastOccupant occupant = BlastOccupant::Empty;
-	int owner = 1; // 1..3
+	int owner = 1;// 1..3
 	std::array< int, 2 > offset = { 0, 0 };
 };
 
@@ -121,11 +188,11 @@ struct BlastOutput {
 };
 
 struct PlanetaryAtrocityInput {
-	int base_owner = -1; // -1 or 1..7
-	int unit_owner = -1; // -1 or 1..7
-	int prior_major = 0; // >= 0
+	int base_owner = -1;// -1 or 1..7
+	int unit_owner = -1;// -1 or 1..7
+	int prior_major = 0;// >= 0
 	bool repealed = false;
-	int difficulty = 0; // 0..5
+	int difficulty = 0;// 0..5
 };
 
 struct PlanetaryAtrocityOutput {
@@ -134,9 +201,9 @@ struct PlanetaryAtrocityOutput {
 };
 
 struct CraterInput {
-	int level = 0; // 0..6
-	int surrounding = 0; // 0..6
-	int steps = 0; // 0..4
+	int level = 0;      // 0..6
+	int surrounding = 0;// 0..6
+	int steps = 0;      // 0..4
 	std::array< int, 2 > center = { 6, 4 };
 	bool wrap = false;
 	uint32_t seed = 0;
@@ -259,11 +326,7 @@ inline InterceptionOutput EvaluateInterception( const InterceptionInput& input )
 inline BlastOutput EvaluateBlast( const BlastInput& input ) {
 	constexpr int kMapW = 16;
 	constexpr int kMapH = 16;
-	if ( input.reactor < 1 || input.reactor > 4 ||
-	     input.center[ 0 ] < 0 || input.center[ 0 ] >= kMapW ||
-	     input.center[ 1 ] < 0 || input.center[ 1 ] >= kMapH ||
-	     ( input.center[ 0 ] % 2 ) != ( input.center[ 1 ] % 2 ) ||
-	     input.owner < 1 || input.owner > 7 ) {
+	if ( input.reactor < 1 || input.reactor > 4 || input.center[ 0 ] < 0 || input.center[ 0 ] >= kMapW || input.center[ 1 ] < 0 || input.center[ 1 ] >= kMapH || ( input.center[ 0 ] % 2 ) != ( input.center[ 1 ] % 2 ) || input.owner < 1 || input.owner > 7 ) {
 		throw std::out_of_range( "Invalid blast input" );
 	}
 
@@ -321,9 +384,7 @@ inline BlastOutput EvaluateBlast( const BlastInput& input ) {
 }
 
 inline PlanetaryAtrocityOutput EvaluatePlanetaryAtrocity( const PlanetaryAtrocityInput& input ) {
-	if ( ( input.base_owner != -1 && ( input.base_owner < 1 || input.base_owner > 7 ) ) ||
-	     ( input.unit_owner != -1 && ( input.unit_owner < 1 || input.unit_owner > 7 ) ) ||
-	     input.prior_major < 0 || input.difficulty < 0 || input.difficulty > 5 ) {
+	if ( ( input.base_owner != -1 && ( input.base_owner < 1 || input.base_owner > 7 ) ) || ( input.unit_owner != -1 && ( input.unit_owner < 1 || input.unit_owner > 7 ) ) || input.prior_major < 0 || input.difficulty < 0 || input.difficulty > 5 ) {
 		throw std::out_of_range( "Invalid planetary atrocity input" );
 	}
 
@@ -349,12 +410,7 @@ inline PlanetaryAtrocityOutput EvaluatePlanetaryAtrocity( const PlanetaryAtrocit
 inline CraterOutput EvaluateCrater( const CraterInput& input ) {
 	constexpr int kMapW = 12;
 	constexpr int kMapH = 8;
-	if ( input.level < 0 || input.level > 6 ||
-	     input.surrounding < 0 || input.surrounding > 6 ||
-	     input.steps < 0 || input.steps > 4 ||
-	     input.center[ 0 ] < 0 || input.center[ 0 ] >= kMapW ||
-	     input.center[ 1 ] < 0 || input.center[ 1 ] >= kMapH ||
-	     ( input.center[ 0 ] % 2 ) != ( input.center[ 1 ] % 2 ) ) {
+	if ( input.level < 0 || input.level > 6 || input.surrounding < 0 || input.surrounding > 6 || input.steps < 0 || input.steps > 4 || input.center[ 0 ] < 0 || input.center[ 0 ] >= kMapW || input.center[ 1 ] < 0 || input.center[ 1 ] >= kMapH || ( input.center[ 0 ] % 2 ) != ( input.center[ 1 ] % 2 ) ) {
 		throw std::out_of_range( "Invalid crater input" );
 	}
 
@@ -462,12 +518,30 @@ inline CraterOutput EvaluateCrater( const CraterInput& input ) {
 			CraterTileDelta delta{};
 			delta.xy = { x, y };
 			bool any = false;
-			if ( t.contour != it.contour ) { delta.contour = t.contour; any = true; }
-			if ( t.faction_items != it.faction_items ) { delta.faction_items = t.faction_items; any = true; }
-			if ( t.items != it.items ) { delta.items = t.items; any = true; }
-			if ( t.landmark != it.landmark ) { delta.landmark = t.landmark; any = true; }
-			if ( t.level != it.level ) { delta.level = t.level; any = true; }
-			if ( t.rocky != it.rocky ) { delta.rocky = t.rocky; any = true; }
+			if ( t.contour != it.contour ) {
+				delta.contour = t.contour;
+				any = true;
+			}
+			if ( t.faction_items != it.faction_items ) {
+				delta.faction_items = t.faction_items;
+				any = true;
+			}
+			if ( t.items != it.items ) {
+				delta.items = t.items;
+				any = true;
+			}
+			if ( t.landmark != it.landmark ) {
+				delta.landmark = t.landmark;
+				any = true;
+			}
+			if ( t.level != it.level ) {
+				delta.level = t.level;
+				any = true;
+			}
+			if ( t.rocky != it.rocky ) {
+				delta.rocky = t.rocky;
+				any = true;
+			}
 			if ( any ) {
 				out.changed_tiles.push_back( delta );
 			}
@@ -480,4 +554,4 @@ inline CraterOutput EvaluateCrater( const CraterInput& input ) {
 	return out;
 }
 
-} // namespace game::backend::combat
+}// namespace game::backend::combat

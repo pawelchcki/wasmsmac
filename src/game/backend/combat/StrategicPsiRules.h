@@ -11,14 +11,14 @@ namespace game::backend::combat {
 // faction's PSI percentage modifier, and Dream Twister / Neural Amplifier
 // project ownership.
 struct StrategicPsiInput {
-	int faction = 1; // 1..7
-	int faction_psi_percent = 0; // -100..100
-	int enemy_best_weapon = 0; // 0..99
-	int enemy_best_armor = 0; // 0..99
-	int land_psi_offense = 3; // 1..8
-	int land_psi_defense = 2; // 1..8
-	std::optional< int > dream_twister_owner; // nullopt or 1..7
-	std::optional< int > neural_amplifier_owner; // nullopt or 1..7
+	int faction = 1;                            // 1..7
+	int faction_psi_percent = 0;                // -100..100
+	int enemy_best_weapon = 0;                  // 0..99
+	int enemy_best_armor = 0;                   // 0..99
+	int land_psi_offense = 3;                   // 1..8
+	int land_psi_defense = 2;                   // 1..8
+	std::optional< int > dream_twister_owner;   // nullopt or 1..7
+	std::optional< int > neural_amplifier_owner;// nullopt or 1..7
 };
 
 struct StrategicPsiOutput {
@@ -29,8 +29,7 @@ struct StrategicPsiOutput {
 inline int ApplyStrategicPsiFactor(
 	const int base_score,
 	const int faction_psi_percent,
-	const bool owns_amplifying_project
-) {
+	const bool owns_amplifying_project ) {
 	int value = base_score;
 	if ( faction_psi_percent != 0 ) {
 		value = value * ( 100 + faction_psi_percent ) / 100;
@@ -42,12 +41,7 @@ inline int ApplyStrategicPsiFactor(
 }
 
 inline StrategicPsiOutput EvaluateStrategicPsi( const StrategicPsiInput& input ) {
-	if ( input.faction < 1 || input.faction > 7 ||
-	     input.faction_psi_percent < -100 || input.faction_psi_percent > 100 ||
-	     input.enemy_best_weapon < 0 || input.enemy_best_weapon > 99 ||
-	     input.enemy_best_armor < 0 || input.enemy_best_armor > 99 ||
-	     input.land_psi_offense < 1 || input.land_psi_offense > 8 ||
-	     input.land_psi_defense < 1 || input.land_psi_defense > 8 ) {
+	if ( input.faction < 1 || input.faction > 7 || input.faction_psi_percent < -100 || input.faction_psi_percent > 100 || input.enemy_best_weapon < 0 || input.enemy_best_weapon > 99 || input.enemy_best_armor < 0 || input.enemy_best_armor > 99 || input.land_psi_offense < 1 || input.land_psi_offense > 8 || input.land_psi_defense < 1 || input.land_psi_defense > 8 ) {
 		throw std::out_of_range( "Invalid strategic psi input" );
 	}
 	if ( input.dream_twister_owner && ( *input.dream_twister_owner < 1 || *input.dream_twister_owner > 7 ) ) {
@@ -69,4 +63,4 @@ inline StrategicPsiOutput EvaluateStrategicPsi( const StrategicPsiInput& input )
 	};
 }
 
-} // namespace game::backend::combat
+}// namespace game::backend::combat

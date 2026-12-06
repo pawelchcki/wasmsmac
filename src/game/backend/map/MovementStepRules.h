@@ -7,8 +7,8 @@ namespace backend {
 namespace map {
 
 struct MovementTileState {
-	int altitude = 3;      // 0..2 water (2 = shelf), 3..7 land
-	int rockiness = 0;     // 0 flat, 1 rolling, 2 rocky
+	int altitude = 3; // 0..2 water (2 = shelf), 3..7 land
+	int rockiness = 0;// 0 flat, 1 rolling, 2 rocky
 	bool has_base = false;
 	bool has_road = false;
 	bool has_tube = false;
@@ -20,28 +20,28 @@ struct MovementTileState {
 struct MovementStepQuery {
 	MovementTileState source;
 	MovementTileState destination;
-	bool is_diagonal = true;   // True for diagonal/seam steps (dx != 0 && dy != 0)
-	int chassis = 0;           // 0..2 land (2 = hovertank), 3..4 sea, 5..8 air
-	int chassis_speed = 1;     // Whole movement points 1..8
-	int unit_slot = 0;         // Basic prototype slot 0..63
-	int offense = 1;           // Signed weapon offense -1..127 (< 0 = psi)
-	int plan = 0;              // Native unit plan 0..12
-	int faction = 1;           // Moving faction 0..7 (0 = Planet/native life)
-	int planet = 0;            // Faction PLANET rating -4..4
-	int xeno_owner = -1;       // Xenoempathy Dome owner -1 or 0..7
-	bool antigrav = false;     // Antigrav Struts ability
-	bool toggle = false;       // Bypass rough terrain / forest check
-	int road_rate = 3;         // Subunits per whole movement point 1..12
+	bool is_diagonal = true;// True for diagonal/seam steps (dx != 0 && dy != 0)
+	int chassis = 0;        // 0..2 land (2 = hovertank), 3..4 sea, 5..8 air
+	int chassis_speed = 1;  // Whole movement points 1..8
+	int unit_slot = 0;      // Basic prototype slot 0..63
+	int offense = 1;        // Signed weapon offense -1..127 (< 0 = psi)
+	int plan = 0;           // Native unit plan 0..12
+	int faction = 1;        // Moving faction 0..7 (0 = Planet/native life)
+	int planet = 0;         // Faction PLANET rating -4..4
+	int xeno_owner = -1;    // Xenoempathy Dome owner -1 or 0..7
+	bool antigrav = false;  // Antigrav Struts ability
+	bool toggle = false;    // Bypass rough terrain / forest check
+	int road_rate = 3;      // Subunits per whole movement point 1..12
 };
 
 inline int MovementChassisTriad( int chassis ) {
 	if ( chassis <= 2 ) {
-		return 0; // Land
+		return 0;// Land
 	}
 	if ( chassis <= 4 ) {
-		return 1; // Sea
+		return 1;// Sea
 	}
-	return 2; // Air
+	return 2;// Air
 }
 
 // Adjacent tile movement cost in movement subunits (road_rate per whole point).
@@ -118,4 +118,4 @@ inline int MovementStepCost( const MovementStepQuery& query ) {
 
 }
 }
-}
+}// namespace game::backend::map

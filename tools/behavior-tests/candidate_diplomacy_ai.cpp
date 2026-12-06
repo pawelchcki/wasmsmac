@@ -54,7 +54,7 @@ ai::KnownTechSet ReadKnownTechs( std::istringstream& input ) {
 	return known;
 }
 
-template < size_t N >
+template< size_t N >
 void WriteIntArray( std::ostringstream& out, const std::array< int, N >& values ) {
 	out << '[';
 	for ( size_t i = 0; i < N; ++i ) {
@@ -254,7 +254,7 @@ std::string Evaluate( std::istringstream& input ) {
 	}
 
 	if ( op == "design_weapon" ) {
-		ReadInt( input, 1, 7 ); // faction slot
+		ReadInt( input, 1, 7 );// faction slot
 		const int budget = ReadInt( input, -255, 255 );
 		const bool restrict_modes = ReadBool( input );
 		const auto known = ReadKnownTechs( input );
@@ -276,7 +276,7 @@ std::string Evaluate( std::istringstream& input ) {
 	}
 
 	if ( op == "design_armor" ) {
-		ReadInt( input, 1, 7 ); // faction slot
+		ReadInt( input, 1, 7 );// faction slot
 		const int budget = ReadInt( input, 0, 255 );
 		const bool expansion = ReadBool( input );
 		const auto known = ReadKnownTechs( input );
@@ -297,7 +297,7 @@ std::string Evaluate( std::istringstream& input ) {
 	}
 
 	if ( op == "design_chassis" ) {
-		ReadInt( input, 1, 7 ); // faction slot
+		ReadInt( input, 1, 7 );// faction slot
 		const int triad = ReadInt( input, -1, 2 );
 		const int speed_request = ReadInt( input, -128, 255 );
 		const auto known = ReadKnownTechs( input );
@@ -320,7 +320,7 @@ std::string Evaluate( std::istringstream& input ) {
 	}
 
 	if ( op == "design_reactor" ) {
-		ReadInt( input, 1, 7 ); // faction slot
+		ReadInt( input, 1, 7 );// faction slot
 		const auto known = ReadKnownTechs( input );
 		const int count = ReadInt( input, 0, ai::kDesignReactorSlots );
 		std::vector< ai::ReactorComponent > comps;
@@ -459,7 +459,7 @@ std::string Evaluate( std::istringstream& input ) {
 	throw std::invalid_argument( "Unknown candidate operation" );
 }
 
-} // namespace
+}// namespace
 
 int main() {
 	try {

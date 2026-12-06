@@ -174,9 +174,13 @@ inline int EvaluateWorldBaseMindControlCost( const WorldBaseMindControlInput& in
 	const int64_t unit_cost = static_cast< int64_t >( 1200 + input.energy ) / ( dist + 4 );
 
 	const int64_t combat_units = ( input.garrison == MindControlGarrisonKind::Combat
-		|| input.garrison == MindControlGarrisonKind::EncryptedCombat ) ? 1 : 0;
+								   || input.garrison == MindControlGarrisonKind::EncryptedCombat )
+		? 1
+		: 0;
 	const int64_t encrypted_units = ( input.garrison == MindControlGarrisonKind::EncryptedCombat
-		|| input.garrison == MindControlGarrisonKind::EncryptedFormer ) ? 1 : 0;
+									  || input.garrison == MindControlGarrisonKind::EncryptedFormer )
+		? 1
+		: 0;
 
 	const int64_t multiplier = static_cast< int64_t >( input.population )
 		+ static_cast< int64_t >( input.prior_control / 4 )
@@ -273,8 +277,7 @@ struct ScenarioObjectiveCountInput {
 inline int EvaluateScenarioObjectiveCount(
 	const ScenarioObjectiveCountInput& input,
 	std::span< const ScenarioObjectiveBase > bases,
-	std::span< const ScenarioObjectiveVehicle > vehicles
-) {
+	std::span< const ScenarioObjectiveVehicle > vehicles ) {
 	if ( !input.alive || input.faction_id < 1 || input.faction_id > 7 ) {
 		return 0;
 	}
@@ -300,6 +303,6 @@ inline int EvaluateScenarioObjectiveCount(
 	return count;
 }
 
-} // namespace rules
-} // namespace backend
-} // namespace game
+}
+}
+}// namespace game::backend::rules

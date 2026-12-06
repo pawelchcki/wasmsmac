@@ -73,8 +73,7 @@ inline int ComputeWildNativeLifecycle(
 	const int turn,
 	const int prototype_id,
 	const int life_flags,
-	const bool life_state_bit
-) {
+	const bool life_state_bit ) {
 	int grade = 0;
 	if ( turn >= 330 ) {
 		grade = 6;
@@ -130,7 +129,7 @@ inline NativeCaptureResult EvaluateNativeCapture( const NativeCaptureInput& inpu
 	const int selected_prototype = input.stack[ selected_index ];
 
 	if ( input.target_owner != 0 || input.triad == 2 || input.planet <= 0
-		|| !IsCapturableNativePrototype( selected_prototype ) ) {
+		 || !IsCapturableNativePrototype( selected_prototype ) ) {
 		result.checkpoint = NativeCaptureCheckpoint::OrdinaryCombat;
 		return result;
 	}
@@ -190,4 +189,4 @@ inline NativeCaptureResult EvaluateNativeCapture( const NativeCaptureInput& inpu
 	return result;
 }
 
-} // namespace game::backend::ecology
+}// namespace game::backend::ecology

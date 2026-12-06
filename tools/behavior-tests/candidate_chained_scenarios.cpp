@@ -96,7 +96,7 @@ void WriteCombatModifiers( std::ostream& out, const std::vector< combat::Tactica
 	out << ']';
 }
 
-template < size_t N >
+template< size_t N >
 void WriteIntArray( std::ostream& out, const std::array< int, N >& values ) {
 	out << '[';
 	for ( size_t i = 0; i < N; ++i ) {
@@ -106,7 +106,7 @@ void WriteIntArray( std::ostream& out, const std::array< int, N >& values ) {
 	out << ']';
 }
 
-template < size_t N >
+template< size_t N >
 void WriteUint32Array( std::ostream& out, const std::array< uint32_t, N >& values ) {
 	out << '[';
 	for ( size_t i = 0; i < N; ++i ) {
@@ -343,14 +343,19 @@ void EvaluateLine( std::istringstream& input, std::ostream& out ) {
 		rules::ChainedDiplomacyInput req;
 		const std::string treaty = ReadToken( input );
 		if ( treaty == "remove_treaty" ) req.treaty = rules::DiplomacyTreatyAction::RemoveTreaty;
-		else if ( treaty == "add_treaty" ) req.treaty = rules::DiplomacyTreatyAction::AddTreaty;
-		else if ( treaty == "add_pact" ) req.treaty = rules::DiplomacyTreatyAction::AddPact;
-		else throw std::invalid_argument( "Unknown chained diplomacy treaty action: " + treaty );
+		else if ( treaty == "add_treaty" )
+			req.treaty = rules::DiplomacyTreatyAction::AddTreaty;
+		else if ( treaty == "add_pact" )
+			req.treaty = rules::DiplomacyTreatyAction::AddPact;
+		else
+			throw std::invalid_argument( "Unknown chained diplomacy treaty action: " + treaty );
 
 		const std::string event = ReadToken( input );
 		if ( event == "ordinary" ) req.event = diplomacy::AtrocityEventKind::Ordinary;
-		else if ( event == "major" ) req.event = diplomacy::AtrocityEventKind::Major;
-		else throw std::invalid_argument( "Unknown chained diplomacy atrocity event: " + event );
+		else if ( event == "major" )
+			req.event = diplomacy::AtrocityEventKind::Major;
+		else
+			throw std::invalid_argument( "Unknown chained diplomacy atrocity event: " + event );
 
 		req.prior_atrocities = ReadInt( input, 0, 100 );
 		req.charter_repeals = ReadInt( input, 0, 10 );
@@ -451,15 +456,21 @@ void EvaluateLine( std::istringstream& input, std::ostream& out ) {
 		rules::ChainedBaseLifecycleInput req;
 		const std::string bg = ReadToken( input );
 		if ( bg == "arid" ) req.background = rules::LifecycleBackgroundKind::Arid;
-		else if ( bg == "rainy" ) req.background = rules::LifecycleBackgroundKind::Rainy;
-		else throw std::invalid_argument( "Unknown chained base lifecycle background: " + bg );
+		else if ( bg == "rainy" )
+			req.background = rules::LifecycleBackgroundKind::Rainy;
+		else
+			throw std::invalid_argument( "Unknown chained base lifecycle background: " + bg );
 
 		const std::string land = ReadToken( input );
 		if ( land == "arid" ) req.land = rules::LifecycleEastLandKind::Arid;
-		else if ( land == "farm" ) req.land = rules::LifecycleEastLandKind::Farm;
-		else if ( land == "forest" ) req.land = rules::LifecycleEastLandKind::Forest;
-		else if ( land == "borehole" ) req.land = rules::LifecycleEastLandKind::Borehole;
-		else throw std::invalid_argument( "Unknown chained base lifecycle land: " + land );
+		else if ( land == "farm" )
+			req.land = rules::LifecycleEastLandKind::Farm;
+		else if ( land == "forest" )
+			req.land = rules::LifecycleEastLandKind::Forest;
+		else if ( land == "borehole" )
+			req.land = rules::LifecycleEastLandKind::Borehole;
+		else
+			throw std::invalid_argument( "Unknown chained base lifecycle land: " + land );
 
 		req.population = ReadInt( input, 1, 127 );
 		req.food_store = ReadInt( input, -1000, 10000 );
@@ -546,7 +557,8 @@ void EvaluateLine( std::istringstream& input, std::ostream& out ) {
 			<< ",\"threshold\":";
 		if ( res.growth_threshold.has_value() ) {
 			out << *res.growth_threshold;
-		} else {
+		}
+		else {
 			out << "null";
 		}
 		out << "},";
@@ -610,7 +622,8 @@ int main() {
 			if ( input >> trailing ) {
 				throw std::invalid_argument( "Unexpected trailing token" );
 			}
-		} catch ( const std::exception& error ) {
+		}
+		catch ( const std::exception& error ) {
 			std::cerr << "candidate_chained_scenarios error: " << error.what() << '\n';
 			return 1;
 		}

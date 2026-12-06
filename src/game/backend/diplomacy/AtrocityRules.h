@@ -106,7 +106,7 @@ inline TwoPartyAtrocityResult EvaluateTwoPartyAtrocity( const TwoPartyAtrocityIn
 				result.sanctions += sanction_turns;
 				result.notice_turns_slot = sanction_turns;
 				if ( input.actor_human && result.atrocities >= 5
-					&& ( input.victim_status & kDiplStatusAtrocityVictim ) == 0u ) {
+					 && ( input.victim_status & kDiplStatusAtrocityVictim ) == 0u ) {
 					result.victim_player_flags |= kPlayerFlagRepeatAtrocityNotice;
 				}
 			}
@@ -117,6 +117,6 @@ inline TwoPartyAtrocityResult EvaluateTwoPartyAtrocity( const TwoPartyAtrocityIn
 	return result;
 }
 
-} // namespace diplomacy
-} // namespace backend
-} // namespace game
+}
+}
+}// namespace game::backend::diplomacy

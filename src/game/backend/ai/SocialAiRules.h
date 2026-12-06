@@ -22,14 +22,14 @@ enum class SocialRelation : uint8_t {
 
 struct SocialPolicyInput {
 	int slot = 3;
-	std::array< int, 4 > priorities = { 0, 0, 0, 0 }; // Growth, Tech, Wealth, Power
-	int fight = 0;                                    // -1, 0, +1
-	int focus_rating = 0;                             // 0 = ordinary, 1..10 = rating-focused
-	int agenda = 0;                                   // 0 = absent, 1..12
-	int opposition = 0;                               // 0 = absent, 1..12
+	std::array< int, 4 > priorities = { 0, 0, 0, 0 };// Growth, Tech, Wealth, Power
+	int fight = 0;                                   // -1, 0, +1
+	int focus_rating = 0;                            // 0 = ordinary, 1..10 = rating-focused
+	int agenda = 0;                                  // 0 = absent, 1..12
+	int opposition = 0;                              // 0 = absent, 1..12
 	std::array< int, 4 > current = { 0, 0, 0, 0 };
-	uint32_t known_tech_mask = 0;                     // 12-bit mask
-	std::vector< int > population;                    // 1..3 base sizes
+	uint32_t known_tech_mask = 0; // 12-bit mask
+	std::vector< int > population;// 1..3 base sizes
 	SocialRelation relation = SocialRelation::Truce;
 	int rival_mind_control_total = 0;
 };
@@ -58,73 +58,93 @@ inline std::array< int, 11 > SocialRatingsForCombo( int combo ) {
 
 	// Politics
 	if ( pol_m == 1 ) {
-		r[2] += 2;
-		r[5] += 1;
-	} else if ( pol_m == 2 ) {
-		r[6] += 3;
-		r[2] -= 2;
-	} else if ( pol_m == 3 ) {
-		r[1] += 2;
-		r[4] -= 1;
+		r[ 2 ] += 2;
+		r[ 5 ] += 1;
+	}
+	else if ( pol_m == 2 ) {
+		r[ 6 ] += 3;
+		r[ 2 ] -= 2;
+	}
+	else if ( pol_m == 3 ) {
+		r[ 1 ] += 2;
+		r[ 4 ] -= 1;
 	}
 
 	// Economics
 	if ( eco_m == 1 ) {
-		r[0] += 3;
-		r[5] -= 2;
-	} else if ( eco_m == 2 ) {
-		r[9] += 2;
-		r[1] -= 2;
-	} else if ( eco_m == 3 ) {
-		r[7] += 3;
-		r[6] -= 1;
+		r[ 0 ] += 3;
+		r[ 5 ] -= 2;
+	}
+	else if ( eco_m == 2 ) {
+		r[ 9 ] += 2;
+		r[ 1 ] -= 2;
+	}
+	else if ( eco_m == 3 ) {
+		r[ 7 ] += 3;
+		r[ 6 ] -= 1;
 	}
 
 	// Values
 	if ( val_m == 1 ) {
-		r[10] += 4;
-		r[8] -= 2;
-	} else if ( val_m == 2 ) {
-		r[9] += 2;
-		r[0] += 1;
-	} else if ( val_m == 3 ) {
-		r[4] += 3;
-		r[2] += 1;
+		r[ 10 ] += 4;
+		r[ 8 ] -= 2;
+	}
+	else if ( val_m == 2 ) {
+		r[ 9 ] += 2;
+		r[ 0 ] += 1;
+	}
+	else if ( val_m == 3 ) {
+		r[ 4 ] += 3;
+		r[ 2 ] += 1;
 	}
 
 	// Future Society
 	if ( fut_m == 1 ) {
-		r[5] += 3;
-		r[9] -= 1;
-	} else if ( fut_m == 2 ) {
-		r[1] += 2;
-		r[8] += 2;
-	} else if ( fut_m == 3 ) {
-		r[3] += 3;
-		r[6] += 1;
+		r[ 5 ] += 3;
+		r[ 9 ] -= 1;
+	}
+	else if ( fut_m == 2 ) {
+		r[ 1 ] += 2;
+		r[ 8 ] += 2;
+	}
+	else if ( fut_m == 3 ) {
+		r[ 3 ] += 3;
+		r[ 6 ] += 1;
 	}
 	return r;
 }
 
 inline int SocialSupportCost( int sup ) {
 	switch ( sup ) {
-		case -2: return 8;
-		case -1: return 5;
-		case 0: return 4;
-		case 1: return 2;
-		case 2: return 1;
-		case 3: return 0;
-		default: return std::max( 0, 4 - sup );
+		case -2:
+			return 8;
+		case -1:
+			return 5;
+		case 0:
+			return 4;
+		case 1:
+			return 2;
+		case 2:
+			return 1;
+		case 3:
+			return 0;
+		default:
+			return std::max( 0, 4 - sup );
 	}
 }
 
 inline int SocialEfficLoss( int eff ) {
 	switch ( eff ) {
-		case -2: return 13;
-		case 0: return 8;
-		case 2: return 4;
-		case 4: return 2;
-		default: return std::max( 0, 8 - 2 * eff );
+		case -2:
+			return 13;
+		case 0:
+			return 8;
+		case 2:
+			return 4;
+		case 4:
+			return 2;
+		default:
+			return std::max( 0, 8 - 2 * eff );
 	}
 }
 
@@ -149,7 +169,7 @@ inline int SocialProbeWeight( SocialRelation rel, int mc, int nb, int T, int W )
 	return mult * ( nb + 1 ) * ( 1 + ( ( T != 0 || W != 0 ) ? 1 : 0 ) );
 }
 
-inline int SocialGrowthScore( const std::vector< int > &pop, int G, int T, int W, int gro ) {
+inline int SocialGrowthScore( const std::vector< int >& pop, int G, int T, int W, int gro ) {
 	if ( gro == 0 ) {
 		return 0;
 	}
@@ -161,14 +181,14 @@ inline int SocialGrowthScore( const std::vector< int > &pop, int G, int T, int W
 	return ( inner * ( ( G != 0 || W != 0 ) ? 2 : 1 ) ) / ( 1 + T );
 }
 
-} // namespace detail
+}// namespace detail
 
-inline SocialPolicyResult EvaluateSocialPolicyRecommendation( const SocialPolicyInput &input ) {
+inline SocialPolicyResult EvaluateSocialPolicyRecommendation( const SocialPolicyInput& input ) {
 	SocialPolicyResult result;
-	const int G = input.priorities[0] ? 1 : 0;
-	const int T = input.priorities[1] ? 1 : 0;
-	const int W = input.priorities[2] ? 1 : 0;
-	const int P = input.priorities[3] ? 1 : 0;
+	const int G = input.priorities[ 0 ] ? 1 : 0;
+	const int T = input.priorities[ 1 ] ? 1 : 0;
+	const int W = input.priorities[ 2 ] ? 1 : 0;
+	const int P = input.priorities[ 3 ] ? 1 : 0;
 	const int nb = static_cast< int >( input.population.size() );
 	int tot_pop = 0;
 	for ( int p : input.population ) {
@@ -215,17 +235,17 @@ inline SocialPolicyResult EvaluateSocialPolicyRecommendation( const SocialPolicy
 		}
 
 		const auto r = detail::SocialRatingsForCombo( cb );
-		const int eco = r[0];
-		const int eff = r[1];
-		const int sup = r[2];
-		const int tal = r[3];
-		const int mor = r[4];
-		const int pol = r[5];
-		const int gro = r[6];
-		const int pla = r[7];
-		const int pro = r[8];
-		const int ind = r[9];
-		const int res = r[10];
+		const int eco = r[ 0 ];
+		const int eff = r[ 1 ];
+		const int sup = r[ 2 ];
+		const int tal = r[ 3 ];
+		const int mor = r[ 4 ];
+		const int pol = r[ 5 ];
+		const int gro = r[ 6 ];
+		const int pla = r[ 7 ];
+		const int pro = r[ 8 ];
+		const int ind = r[ 9 ];
+		const int res = r[ 10 ];
 
 		int score = intercept;
 
@@ -246,7 +266,8 @@ inline SocialPolicyResult EvaluateSocialPolicyRecommendation( const SocialPolicy
 		// Police (including Pol=0 base) + Pol<0 * Tal>0 psych interaction
 		if ( pol >= 0 ) {
 			score += slope_nb * nb + ( pol * nb * ( 1 + gp ) ) / ( 1 + W );
-		} else {
+		}
+		else {
 			score += ( ( 2 + pol ) * slope_nb * nb ) / 2 + ( pol * ( nb - 1 ) * ( 1 + gp ) ) / ( 1 + W );
 			if ( tal > 0 ) {
 				score += ( pol * ( 1 + gp ) ) / ( 1 + W );
@@ -304,13 +325,13 @@ inline SocialPolicyResult EvaluateSocialPolicyRecommendation( const SocialPolicy
 
 		// Focus rating
 		if ( fr >= 1 && fr <= 10 ) {
-			score += 1000 * r[fr];
+			score += 1000 * r[ fr ];
 		}
 
 		// Upheaval penalty
 		int changes = 0;
 		for ( int cat = 0; cat < 4; ++cat ) {
-			if ( ( ( cb >> ( 2 * cat ) ) & 3 ) != input.current[cat] ) {
+			if ( ( ( cb >> ( 2 * cat ) ) & 3 ) != input.current[ cat ] ) {
 				++changes;
 			}
 		}
@@ -335,4 +356,4 @@ inline SocialPolicyResult EvaluateSocialPolicyRecommendation( const SocialPolicy
 	return result;
 }
 
-} // namespace game::backend::ai
+}// namespace game::backend::ai

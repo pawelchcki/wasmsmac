@@ -11,8 +11,7 @@ namespace map {
 
 // Altitude band contour thresholds for bands 0..7 (band 3 = sea level at 60).
 inline constexpr std::array< int, 8 > kAltitudeBandThresholds = {
-	0, 20, 40, 60, 80, 100, 120, 140
-};
+	0, 20, 40, 60, 80, 100, 120, 140 };
 
 inline constexpr int kSeaLevelBand = 3;
 inline constexpr int kMinElevationMeters = -3000;
@@ -48,15 +47,15 @@ inline int ComputeTileElevationMeters(
 	const int y,
 	const int altitude,
 	const int contour,
-	const int sea_level
-) {
+	const int sea_level ) {
 	const int clamped_alt = std::clamp( altitude, 0, 7 );
 	const int threshold = kAltitudeBandThresholds[ static_cast< size_t >( clamped_alt ) ];
 	const int64_t jitter = ( contour <= threshold )
 		? 10
 		: ( static_cast< int64_t >( x ) * 113
 			+ static_cast< int64_t >( y ) * 217
-			+ static_cast< int64_t >( sea_level ) * 301 ) % 50;
+			+ static_cast< int64_t >( sea_level ) * 301 )
+			% 50;
 	const int64_t raw = 50 * ( static_cast< int64_t >( contour ) - kAltitudeBandThresholds[ kSeaLevelBand ] - sea_level )
 		+ jitter;
 	return static_cast< int >( std::clamp< int64_t >( raw, kMinElevationMeters, kMaxElevationMeters ) );
@@ -99,16 +98,14 @@ struct TileClimateEditResult {
 
 inline void ApplyTileClimateSet( TileClimateState& state, const uint8_t rain_to ) {
 	state.climate = static_cast< uint8_t >(
-		( state.climate & ~0x18u ) | ( ( static_cast< uint32_t >( rain_to ) & 0x3u ) << 3 )
-	);
+		( state.climate & ~0x18u ) | ( ( static_cast< uint32_t >( rain_to ) & 0x3u ) << 3 ) );
 	state.landmarks |= kClimateDirtyLandmarkBit;
 	state.draw_state |= kClimateDirtyDrawStateBit;
 }
 
 inline void ApplyTileRockySet( TileClimateState& state, const uint8_t rock_to ) {
 	state.rocky_flags = static_cast< uint8_t >(
-		( state.rocky_flags & ~0xC0u ) | ( ( static_cast< uint32_t >( rock_to ) & 0x3u ) << 6 )
-	);
+		( state.rocky_flags & ~0xC0u ) | ( ( static_cast< uint32_t >( rock_to ) & 0x3u ) << 6 ) );
 }
 
 inline void ApplyTileRegionSet( TileClimateState& state, const uint8_t region_to ) {
@@ -136,6 +133,6 @@ inline TileClimateEditResult EvaluateTileClimateEditSequence( const TileClimateE
 	return result;
 }
 
-} // namespace map
-} // namespace backend
-} // namespace game
+}
+}
+}// namespace game::backend::map

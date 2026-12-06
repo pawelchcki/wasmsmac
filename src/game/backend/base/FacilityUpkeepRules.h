@@ -193,7 +193,7 @@ inline FacilityAvailabilityResult EvaluateFacilityAvailability(
 	const FacilityAvailabilityInput& input ) {
 	FacilityAvailabilityResult result;
 	if ( input.prerequisite == FacilityPrereqStatus::Unowned
-		|| input.prerequisite == FacilityPrereqStatus::Disabled ) {
+		 || input.prerequisite == FacilityPrereqStatus::Disabled ) {
 		result.available = false;
 		result.checkpoint = "prerequisite_return";
 		return result;
@@ -218,15 +218,24 @@ inline FacilityAvailabilityResult EvaluateFacilityAvailability(
 			}
 		}
 		switch ( fid ) {
-		case 4: return own_project == FacilityProjectGrant::CitizensDefenseForce;
-		case 7: return own_project == FacilityProjectGrant::PlanetaryEnergyGrid;
-		case 11: return own_project == FacilityProjectGrant::VirtualWorld;
-		case 21: return own_project == FacilityProjectGrant::SingularityInductor;
-		case 27: return own_project == FacilityProjectGrant::CommandNexus;
-		case 28: return own_project == FacilityProjectGrant::MaritimeControlCenter;
-		case 29: return own_project == FacilityProjectGrant::CloudbaseAcademy;
-		case 30: return own_project == FacilityProjectGrant::CyborgFactory;
-		default: return false;
+			case 4:
+				return own_project == FacilityProjectGrant::CitizensDefenseForce;
+			case 7:
+				return own_project == FacilityProjectGrant::PlanetaryEnergyGrid;
+			case 11:
+				return own_project == FacilityProjectGrant::VirtualWorld;
+			case 21:
+				return own_project == FacilityProjectGrant::SingularityInductor;
+			case 27:
+				return own_project == FacilityProjectGrant::CommandNexus;
+			case 28:
+				return own_project == FacilityProjectGrant::MaritimeControlCenter;
+			case 29:
+				return own_project == FacilityProjectGrant::CloudbaseAcademy;
+			case 30:
+				return own_project == FacilityProjectGrant::CyborgFactory;
+			default:
+				return false;
 		}
 	};
 
@@ -244,31 +253,53 @@ inline FacilityAvailabilityResult EvaluateFacilityAvailability(
 		return result;
 	}
 	if ( ( fid == 28 || fid == 36 || fid == 37 || fid == 38 )
-		&& input.site != FacilitySiteKind::Coast
-		&& input.site != FacilitySiteKind::Ocean ) {
+		 && input.site != FacilitySiteKind::Coast
+		 && input.site != FacilitySiteKind::Ocean ) {
 		result.available = false;
 		return result;
 	}
 
 	switch ( fid ) {
-	case 3: result.available = !has_effective( 26 ); return result;
-	case 5: result.available = has_effective( 4 ); return result;
-	case 11: result.available = has_effective( 6 ); return result;
-	case 14: result.available = has_effective( 13 ); return result;
-	case 16: result.available = has_effective( 15 ); return result;
-	case 18: result.available = has_effective( 17 ); return result;
-	case 20: result.available = has_effective( 19 ) || has_effective( 22 ); return result;
-	case 21: result.available = has_effective( 19 ); return result;
-	case 23: result.available = !has_effective( 12 ); return result;
-	case 25: result.available = has_effective( 24 ); return result;
-	case 32: result.available = has_effective( 31 ); return result;
-	case 41:
-		result.available =
-			has_effective( 29 ) || own_project == FacilityProjectGrant::SpaceElevator;
-		return result;
-	default:
-		result.available = true;
-		return result;
+		case 3:
+			result.available = !has_effective( 26 );
+			return result;
+		case 5:
+			result.available = has_effective( 4 );
+			return result;
+		case 11:
+			result.available = has_effective( 6 );
+			return result;
+		case 14:
+			result.available = has_effective( 13 );
+			return result;
+		case 16:
+			result.available = has_effective( 15 );
+			return result;
+		case 18:
+			result.available = has_effective( 17 );
+			return result;
+		case 20:
+			result.available = has_effective( 19 ) || has_effective( 22 );
+			return result;
+		case 21:
+			result.available = has_effective( 19 );
+			return result;
+		case 23:
+			result.available = !has_effective( 12 );
+			return result;
+		case 25:
+			result.available = has_effective( 24 );
+			return result;
+		case 32:
+			result.available = has_effective( 31 );
+			return result;
+		case 41:
+			result.available =
+				has_effective( 29 ) || own_project == FacilityProjectGrant::SpaceElevator;
+			return result;
+		default:
+			result.available = true;
+			return result;
 	}
 }
 

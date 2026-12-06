@@ -78,8 +78,14 @@ struct FungalTowerLifecycleInput {
 
 inline int EvaluateFungalTowerLifecycle( const FungalTowerLifecycleInput& input ) {
 	static constexpr std::array< std::pair< int, int >, 8 > kNeighborOffsets = { {
-		{ 1, -1 }, { 2, 0 }, { 1, 1 }, { 0, 2 },
-		{ -1, 1 }, { -2, 0 }, { -1, -1 }, { 0, -2 },
+		{ 1, -1 },
+		{ 2, 0 },
+		{ 1, 1 },
+		{ 0, 2 },
+		{ -1, 1 },
+		{ -2, 0 },
+		{ -1, -1 },
+		{ 0, -2 },
 	} };
 
 	int qualifying_neighbors = 0;
@@ -104,7 +110,7 @@ inline int EvaluateFungalTowerLifecycle( const FungalTowerLifecycleInput& input 
 
 struct NativeArtilleryInput {
 	int prototype = 2;
-	int triad = 0; // 0 land, 1 sea, 2 air
+	int triad = 0;// 0 land, 1 sea, 2 air
 	int weapon_rating = 0;
 	int armor_rating = 0;
 	uint32_t ability_bits = 0;
@@ -140,4 +146,4 @@ inline NativeArtilleryResult EvaluateNativeArtilleryEligibility( const NativeArt
 	};
 }
 
-} // namespace game::backend::faction
+}// namespace game::backend::faction

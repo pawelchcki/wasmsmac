@@ -55,7 +55,7 @@ void PrintIntVec( std::ostream& out, const std::vector< int >& values ) {
 	out << ']';
 }
 
-template < size_t N >
+template< size_t N >
 void PrintIntArray( std::ostream& out, const std::array< int, N >& values ) {
 	out << '[';
 	for ( size_t i = 0; i < N; ++i ) {
@@ -67,7 +67,7 @@ void PrintIntArray( std::ostream& out, const std::array< int, N >& values ) {
 	out << ']';
 }
 
-template < size_t N >
+template< size_t N >
 void PrintUInt32Array( std::ostream& out, const std::array< uint32_t, N >& values ) {
 	out << '[';
 	for ( size_t i = 0; i < N; ++i ) {
@@ -133,9 +133,12 @@ void PrintStackSnapshot( std::ostream& out, const game::backend::event::StackWor
 
 std::string RivalCodeToName( const int code ) {
 	switch ( code ) {
-		case 1: return "UNIV";
-		case 2: return "MORGAN";
-		default: return "OTHER";
+		case 1:
+			return "UNIV";
+		case 2:
+			return "MORGAN";
+		default:
+			return "OTHER";
 	}
 }
 
@@ -177,7 +180,7 @@ void EvaluateLine( std::istringstream& input, std::ostream& out ) {
 		req.stack = stack;
 
 		const auto res = game::backend::ecology::EvaluateNativeCapture( req );
-		const char* cp_name = "ordinary_combat";
+		const char* cp_name = nullptr;
 		switch ( res.checkpoint ) {
 			case game::backend::ecology::NativeCaptureCheckpoint::StackTransferred:
 				cp_name = "stack_transferred";
@@ -566,7 +569,7 @@ void EvaluateLine( std::istringstream& input, std::ostream& out ) {
 
 	if ( op == "rules_rating" ) {
 		const int faction = ReadInt( input, 0, 7 );
-		( void )faction;
+		(void)faction;
 		const int difficulty = ReadInt( input, 0, 5 );
 		const int points = ReadInt( input, -1000000, 1000000 );
 		const bool intense_rivalry = ReadBool( input );
@@ -574,10 +577,10 @@ void EvaluateLine( std::istringstream& input, std::ostream& out ) {
 		const bool iron_man = ReadBool( input );
 		const bool tech_stagnation = ReadBool( input );
 		const bool spoils_of_war = ReadBool( input );
-		( void )blind_research;
-		( void )iron_man;
-		( void )tech_stagnation;
-		( void )spoils_of_war;
+		(void)blind_research;
+		(void)iron_man;
+		(void)tech_stagnation;
+		(void)spoils_of_war;
 
 		const int rating = game::backend::event::EvaluateScoreRating( points, difficulty, intense_rivalry );
 		out << "{\"rating\":" << rating << "}\n";
@@ -709,13 +712,23 @@ void EvaluateLine( std::istringstream& input, std::ostream& out ) {
 		req.base_events = events;
 
 		const auto res = game::backend::event::EvaluateEventClock( req );
-		const char* cp = "early_exit";
+		const char* cp = nullptr;
 		switch ( res.checkpoint ) {
-			case game::backend::event::EventClockCheckpoint::EarlyExit: cp = "early_exit"; break;
-			case game::backend::event::EventClockCheckpoint::SunspotsEnded: cp = "sunspots_ended"; break;
-			case game::backend::event::EventClockCheckpoint::DustCloudEnded: cp = "dust_cloud_ended"; break;
-			case game::backend::event::EventClockCheckpoint::PerihelionBegan: cp = "perihelion_began"; break;
-			case game::backend::event::EventClockCheckpoint::PerihelionEnded: cp = "perihelion_ended"; break;
+			case game::backend::event::EventClockCheckpoint::EarlyExit:
+				cp = "early_exit";
+				break;
+			case game::backend::event::EventClockCheckpoint::SunspotsEnded:
+				cp = "sunspots_ended";
+				break;
+			case game::backend::event::EventClockCheckpoint::DustCloudEnded:
+				cp = "dust_cloud_ended";
+				break;
+			case game::backend::event::EventClockCheckpoint::PerihelionBegan:
+				cp = "perihelion_began";
+				break;
+			case game::backend::event::EventClockCheckpoint::PerihelionEnded:
+				cp = "perihelion_ended";
+				break;
 		}
 		out << "{\"base_events\":[";
 		for ( size_t i = 0; i < res.base_events.size(); ++i ) {
@@ -757,8 +770,8 @@ void EvaluateLine( std::istringstream& input, std::ostream& out ) {
 		}
 		out << ",\"checkpoint\":\""
 			<< ( res.checkpoint == game::backend::event::EventDrawCheckpoint::EventIndexDrawn
-				? "event_index_drawn"
-				: "early_exit" )
+					 ? "event_index_drawn"
+					 : "early_exit" )
 			<< "\",\"event_index\":";
 		if ( res.event_index.has_value() ) {
 			out << *res.event_index;
@@ -1616,7 +1629,7 @@ void EvaluateLine( std::istringstream& input, std::ostream& out ) {
 	throw std::invalid_argument( "Unknown candidate planet/diplomacy operation: " + op );
 }
 
-} // namespace
+}// namespace
 
 int main() {
 	std::ios::sync_with_stdio( false );

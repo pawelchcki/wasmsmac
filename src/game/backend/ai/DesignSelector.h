@@ -66,8 +66,7 @@ inline int SelectWeaponForBudget(
 	std::span< const WeaponComponent > components,
 	const KnownTechSet& known,
 	int budget,
-	bool restrict_modes
-) {
+	bool restrict_modes ) {
 	std::array< WeaponComponent, kDesignWeaponSlots > table = {};
 	for ( const auto& comp : components ) {
 		if ( comp.slot >= 0 && comp.slot < kDesignWeaponSlots ) {
@@ -115,8 +114,7 @@ inline int SelectArmorForBudget(
 	std::span< const ArmorComponent > components,
 	const KnownTechSet& known,
 	int budget,
-	bool expansion
-) {
+	bool expansion ) {
 	std::array< ArmorComponent, kDesignArmorSlots > table = {};
 	for ( const auto& comp : components ) {
 		if ( comp.slot >= 0 && comp.slot < kDesignArmorSlots ) {
@@ -151,8 +149,7 @@ inline int PickDesignChassis(
 	std::span< const ChassisComponent > components,
 	const KnownTechSet& known,
 	int triad,
-	int speed_request
-) {
+	int speed_request ) {
 	std::array< ChassisComponent, kDesignChassisSlots > table = {};
 	for ( const auto& comp : components ) {
 		if ( comp.slot >= 0 && comp.slot < kDesignChassisSlots ) {
@@ -204,8 +201,7 @@ inline int PickDesignChassis(
 
 inline int SelectBestReactorLevel(
 	std::span< const ReactorComponent > components,
-	const KnownTechSet& known
-) {
+	const KnownTechSet& known ) {
 	int best_level = 1;
 	for ( const auto& comp : components ) {
 		if ( comp.slot >= 0 && comp.slot < kDesignReactorSlots && HasDesignTech( comp.tech, known ) ) {
@@ -215,6 +211,6 @@ inline int SelectBestReactorLevel(
 	return best_level;
 }
 
-} // namespace ai
-} // namespace backend
-} // namespace game
+}
+}
+}// namespace game::backend::ai

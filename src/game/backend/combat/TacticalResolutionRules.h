@@ -106,7 +106,7 @@ enum class AmphibiousFeedback {
 struct ResolutionUnit {
 	CombatTriad triad = CombatTriad::Land;
 	ResolutionPlan plan = ResolutionPlan::Combat;
-	int reactor = 1; // 1..4
+	int reactor = 1;// 1..4
 	int damage = 0; // 0 .. 10*reactor - 1
 };
 
@@ -130,7 +130,7 @@ struct RoundOutput {
 struct BombardInput {
 	ResolutionUnit defender{};
 	BombardSite site = BombardSite::Clear;
-	std::array< int, 3 > caps = { 50, 50, 100 }; // [base/bunker, open land, open nonland]
+	std::array< int, 3 > caps = { 50, 50, 100 };// [base/bunker, open land, open nonland]
 	int offense = 1;
 	int defense = 1;
 	uint32_t seed = 0;
@@ -148,10 +148,10 @@ struct BombardOutput {
 struct CollateralInput {
 	ResolutionUnit attacker{};
 	std::vector< ResolutionUnit > stack;
-	int primary = 1; // 1-indexed
+	int primary = 1;// 1-indexed
 	CollateralSite site = CollateralSite::Land;
 	PsiSource psi_source = PsiSource::None;
-	int owner = 2; // 0 = wild, 2 = faction
+	int owner = 2;// 0 = wild, 2 = faction
 };
 
 struct CollateralOutput {
@@ -159,8 +159,8 @@ struct CollateralOutput {
 	std::vector< int > damage_after;
 	std::vector< uint32_t > state_after;
 	int damaged_count = 0;
-	std::vector< bool > battle_kill; // true = "battle_kill", false = "keep"
-	bool wipe_stack = false; // true = "wipe", false = "keep"
+	std::vector< bool > battle_kill;// true = "battle_kill", false = "keep"
+	bool wipe_stack = false;        // true = "wipe", false = "keep"
 };
 
 struct BaseAssaultInput {
@@ -181,12 +181,12 @@ struct BaseAssaultOutput {
 };
 
 struct AdjustInput {
-	int attacker_owner = 1; // 0 or 1
-	int defender_owner = 2; // 0 or 2
+	int attacker_owner = 1;// 0 or 1
+	int defender_owner = 2;// 0 or 2
 	bool former = false;
 	bool visible = true;
 	HumanSide human = HumanSide::Neither;
-	int difficulty = 3; // 0..5
+	int difficulty = 3;// 0..5
 	int turn = 15;
 	bool base = false;
 	bool hq = false;
@@ -238,8 +238,8 @@ struct AirBattleInput {
 	DefenderProfile attacker = DefenderProfile::Jet;
 	std::vector< DefenderProfile > defenders;
 	DefenderSite site = DefenderSite::Land;
-	int damage = 0; // damage on defenders[0]
-	int morale = 2; // attacker morale
+	int damage = 0;// damage on defenders[0]
+	int morale = 2;// attacker morale
 	uint32_t seed = 0;
 };
 
@@ -257,7 +257,7 @@ struct EliminationInput {
 	EliminationOperation operation = EliminationOperation::Unit;
 	EliminationLayout layout = EliminationLayout::AttackerFirst;
 	std::vector< EliminationProfile > profiles;
-	int target = 0; // 0-indexed into profiles
+	int target = 0;// 0-indexed into profiles
 	bool reverse = false;
 	int turn = 100;
 };
@@ -295,7 +295,7 @@ struct AmphibiousInput {
 };
 
 struct AmphibiousOutput {
-	bool allow = false; // true = "continue", false = "deny"
+	bool allow = false;// true = "continue", false = "deny"
 	std::optional< std::string > message;
 	std::string substitution;
 	int source_water = 0;
@@ -305,11 +305,7 @@ struct AmphibiousOutput {
 };
 
 inline RoundOutput EvaluateRound( const RoundInput& input ) {
-	if ( input.attacker.reactor < 1 || input.attacker.reactor > 4 ||
-	     input.defender.reactor < 1 || input.defender.reactor > 4 ||
-	     input.attacker.damage < 0 || input.attacker.damage >= 10 * input.attacker.reactor ||
-	     input.defender.damage < 0 || input.defender.damage >= 10 * input.defender.reactor ||
-	     input.offense < 1 || input.defense < 1 ) {
+	if ( input.attacker.reactor < 1 || input.attacker.reactor > 4 || input.defender.reactor < 1 || input.defender.reactor > 4 || input.attacker.damage < 0 || input.attacker.damage >= 10 * input.attacker.reactor || input.defender.damage < 0 || input.defender.damage >= 10 * input.defender.reactor || input.offense < 1 || input.defense < 1 ) {
 		throw std::out_of_range( "Invalid round input" );
 	}
 
@@ -364,9 +360,7 @@ inline RoundOutput EvaluateRound( const RoundInput& input ) {
 }
 
 inline BombardOutput EvaluateBombard( const BombardInput& input ) {
-	if ( input.defender.reactor < 1 || input.defender.reactor > 4 ||
-	     input.defender.damage < 0 || input.defender.damage >= 10 * input.defender.reactor ||
-	     input.offense < 1 || input.defense < 1 ) {
+	if ( input.defender.reactor < 1 || input.defender.reactor > 4 || input.defender.damage < 0 || input.defender.damage >= 10 * input.defender.reactor || input.offense < 1 || input.defense < 1 ) {
 		throw std::out_of_range( "Invalid bombard input" );
 	}
 	for ( const int c : input.caps ) {
@@ -380,7 +374,7 @@ inline BombardOutput EvaluateBombard( const BombardInput& input ) {
 	const int cap_pct =
 		( input.site == BombardSite::Base || input.site == BombardSite::Bunker ) ? input.caps[ 0 ]
 		: ( input.defender.triad == CombatTriad::Land )                          ? input.caps[ 1 ]
-		                                                                         : input.caps[ 2 ];
+																				 : input.caps[ 2 ];
 
 	MsvcrtRng rng{ input.seed };
 	const int rolled = rng.NextBounded( input.offense / input.defense + 1 );
@@ -399,8 +393,7 @@ inline BombardOutput EvaluateBombard( const BombardInput& input ) {
 
 inline CollateralOutput EvaluateCollateral( const CollateralInput& input ) {
 	const int n = static_cast< int >( input.stack.size() );
-	if ( n < 1 || input.primary < 1 || input.primary > n ||
-	     input.attacker.reactor < 1 || input.attacker.reactor > 4 ) {
+	if ( n < 1 || input.primary < 1 || input.primary > n || input.attacker.reactor < 1 || input.attacker.reactor > 4 ) {
 		throw std::out_of_range( "Invalid collateral input" );
 	}
 
@@ -425,9 +418,7 @@ inline CollateralOutput EvaluateCollateral( const CollateralInput& input ) {
 
 		const bool is_primary = ( i + 1 == input.primary );
 		const bool drowned = ( input.site == CollateralSite::Ocean && u.triad == CombatTriad::Land );
-		const bool takes_damage = drowned || is_primary ||
-		                          u.plan == ResolutionPlan::Combat ||
-		                          u.plan == ResolutionPlan::Former;
+		const bool takes_damage = drowned || is_primary || u.plan == ResolutionPlan::Combat || u.plan == ResolutionPlan::Former;
 		if ( takes_damage ) {
 			const int base_dmg = drowned
 				? ( ( u.plan == ResolutionPlan::Artifact ) ? 1 : ( 10 * u.reactor ) )
@@ -447,16 +438,11 @@ inline CollateralOutput EvaluateCollateral( const CollateralInput& input ) {
 		const auto& u = input.stack[ static_cast< size_t >( i ) ];
 		const bool is_primary = ( i + 1 == input.primary );
 		const bool dead = out.damage_after[ static_cast< size_t >( i ) ] >= 10 * u.reactor;
-		const bool kill = dead ||
-		                  ( input.owner == 0 ) ||
-		                  ( input.site == CollateralSite::Ocean && u.triad == CombatTriad::Land ) ||
-		                  ( is_primary && u.plan == ResolutionPlan::Artifact );
+		const bool kill = dead || ( input.owner == 0 ) || ( input.site == CollateralSite::Ocean && u.triad == CombatTriad::Land ) || ( is_primary && u.plan == ResolutionPlan::Artifact );
 		out.battle_kill.push_back( kill );
 	}
 
-	out.wipe_stack = all_artifact_or_colony &&
-	                 ( input.site == CollateralSite::Land ) &&
-	                 ( input.owner != 0 );
+	out.wipe_stack = all_artifact_or_colony && ( input.site == CollateralSite::Land ) && ( input.owner != 0 );
 	return out;
 }
 
@@ -467,10 +453,7 @@ inline BaseAssaultOutput EvaluateBaseAssault( const BaseAssaultInput& input ) {
 
 	int pop = input.population;
 	int intel = 0;
-	if ( input.protection == BaseProtection::None &&
-	     !input.launch_water &&
-	     !input.occupied &&
-	     input.difficulty > 0 ) {
+	if ( input.protection == BaseProtection::None && !input.launch_water && !input.occupied && input.difficulty > 0 ) {
 		if ( pop > 1 || !input.objective ) {
 			--pop;
 			if ( pop > 0 ) {
@@ -500,9 +483,7 @@ inline BaseAssaultOutput EvaluateBaseAssault( const BaseAssaultInput& input ) {
 }
 
 inline AdjustOutput EvaluateAdjust( const AdjustInput& input ) {
-	if ( input.offense < 1 || input.defense < 1 ||
-	     input.difficulty < 0 || input.difficulty > 5 ||
-	     input.turn < 0 || input.bases < 0 ) {
+	if ( input.offense < 1 || input.defense < 1 || input.difficulty < 0 || input.difficulty > 5 || input.turn < 0 || input.bases < 0 ) {
 		throw std::out_of_range( "Invalid adjust input" );
 	}
 
@@ -571,12 +552,7 @@ inline AdjustOutput EvaluateAdjust( const AdjustInput& input ) {
 }
 
 inline GasDecisionOutput EvaluateGasDecision( const GasDecisionInput& input ) {
-	const bool want_gas = input.ability &&
-	                      !input.weapon_psi &&
-	                      !input.armor_psi &&
-	                      ( input.repealed ||
-	                        input.policy == GasPolicy::Retaliation ||
-	                        input.policy == GasPolicy::Wanton );
+	const bool want_gas = input.ability && !input.weapon_psi && !input.armor_psi && ( input.repealed || input.policy == GasPolicy::Retaliation || input.policy == GasPolicy::Wanton );
 
 	GasDecisionOutput out{};
 	out.state = want_gas ? 0x80000u : 0u;
@@ -630,11 +606,9 @@ inline AirBattleOutput EvaluateAirBattle( const AirBattleInput& input ) {
 	const bool is_psi = ( att_spec.weapon < 0 || def_spec.armor < 0 );
 	const int wa = is_psi ? att_spec.reactor : 1;
 	const int wd = is_psi ? def_spec.reactor : 1;
-	const int mode = ( att_spec.triad == CombatTriad::Air &&
-	                   def_spec.triad == CombatTriad::Air &&
-	                   ( def_spec.abilities & TACTICAL_ABIL_SAM ) != 0 )
-	                     ? 26
-	                     : 0;
+	const int mode = ( att_spec.triad == CombatTriad::Air && def_spec.triad == CombatTriad::Air && ( def_spec.abilities & TACTICAL_ABIL_SAM ) != 0 )
+		? 26
+		: 0;
 
 	const int d_dmg_init = ( slot == 1 ) ? input.damage : 0;
 	const int max_ahp = 10 * att_spec.reactor;
@@ -718,8 +692,7 @@ inline EliminationOutput EvaluateElimination( const EliminationInput& input ) {
 	vehs[ static_cast< size_t >( uninv_idx ) ] = Veh{ uninv_idx, 1, { 4, 0 }, true, -1, -1 };
 	for ( int i = 0; i < k; ++i ) {
 		const int idx = def_idxs[ static_cast< size_t >( i ) ];
-		const bool combat = ( input.profiles[ static_cast< size_t >( i ) ] == EliminationProfile::Combat ||
-		                      input.profiles[ static_cast< size_t >( i ) ] == EliminationProfile::Native );
+		const bool combat = ( input.profiles[ static_cast< size_t >( i ) ] == EliminationProfile::Combat || input.profiles[ static_cast< size_t >( i ) ] == EliminationProfile::Native );
 		vehs[ static_cast< size_t >( idx ) ] = Veh{ idx, def_faction, { 2, 0 }, combat, -1, -1 };
 	}
 
@@ -771,7 +744,8 @@ inline EliminationOutput EvaluateElimination( const EliminationInput& input ) {
 		}
 		for ( int& slot : out.selected_ids ) {
 			if ( slot == vid ) slot = -1;
-			else if ( slot > vid ) --slot;
+			else if ( slot > vid )
+				--slot;
 		}
 	};
 
@@ -812,8 +786,7 @@ inline EliminationOutput EvaluateElimination( const EliminationInput& input ) {
 }
 
 inline AmphibiousOutput EvaluateAmphibious( const AmphibiousInput& input ) {
-	if ( input.origin_altitude < 0 || input.origin_altitude > 7 ||
-	     input.target_altitude < 0 || input.target_altitude > 7 ) {
+	if ( input.origin_altitude < 0 || input.origin_altitude > 7 || input.target_altitude < 0 || input.target_altitude > 7 ) {
 		throw std::out_of_range( "Invalid amphibious altitude" );
 	}
 
@@ -859,4 +832,4 @@ inline AmphibiousOutput EvaluateAmphibious( const AmphibiousInput& input ) {
 	};
 }
 
-} // namespace game::backend::combat
+}// namespace game::backend::combat

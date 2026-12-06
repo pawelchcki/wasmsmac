@@ -105,9 +105,7 @@ inline EnergyTriplet ApplyEnergyFacilities(
 		+ static_cast< int >( f.nanohospital );
 
 	const int psych_quarters = 4
-		+ 2 * ( static_cast< int >( f.tree_farm )
-			+ static_cast< int >( f.hybrid_forest )
-			+ static_cast< int >( f.hologram_theatre ) )
+		+ 2 * ( static_cast< int >( f.tree_farm ) + static_cast< int >( f.hybrid_forest ) + static_cast< int >( f.hologram_theatre ) )
 		+ static_cast< int >( f.research_hospital )
 		+ static_cast< int >( f.nanohospital );
 
@@ -136,7 +134,8 @@ inline EnergyTriplet ApplySliderImbalancePenalty(
 	if ( econ_tenths > labs_tenths ) {
 		result.economy -= ( result.economy * penalty_pct + 50 ) / 100;
 		result.labs -= ( result.labs * ( 2 * penalty_pct ) + 50 ) / 100;
-	} else {
+	}
+	else {
 		result.labs -= ( result.labs * penalty_pct + 50 ) / 100;
 		result.economy -= ( result.economy * ( 2 * penalty_pct ) + 50 ) / 100;
 	}

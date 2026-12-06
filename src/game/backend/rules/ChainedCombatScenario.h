@@ -23,7 +23,7 @@ struct ChainedCombatVehicle {
 	int damage = 0;
 	int movement_spent = 0;
 	uint32_t state = 0u;
-	std::array< int, 2 > links = { -1, -1 }; // [next, previous]
+	std::array< int, 2 > links = { -1, -1 };// [next, previous]
 };
 
 struct ChainedCombatVisit {
@@ -88,7 +88,7 @@ struct ChainedCombatResult {
 
 namespace detail {
 
-constexpr uint32_t kCombatTileBaseMask = 0x00102002u; // land + monolith (0x2000) + vehicle (0x2) + base fixture bit (0x100000)
+constexpr uint32_t kCombatTileBaseMask = 0x00102002u;// land + monolith (0x2000) + vehicle (0x2) + base fixture bit (0x100000)
 constexpr uint32_t kCombatTileVehicleBit = 0x00000002u;
 constexpr uint32_t kCombatTileBaseBit = 0x00000001u;
 constexpr uint32_t kCombatTileBunkerBit = 0x00000800u;
@@ -111,9 +111,7 @@ inline ChainedCombatResult RunChainedCombatScenario( const ChainedCombatInput& i
 	if ( input.morale < 0 || input.morale > 6 ) {
 		throw std::invalid_argument( "Chained combat morale must be in [0, 6]" );
 	}
-	if ( input.site != combat::DefenderSite::Land &&
-	     input.site != combat::DefenderSite::Bunker &&
-	     input.site != combat::DefenderSite::LandBase ) {
+	if ( input.site != combat::DefenderSite::Land && input.site != combat::DefenderSite::Bunker && input.site != combat::DefenderSite::LandBase ) {
 		throw std::invalid_argument( "Chained combat site must be land, bunker, or land_base" );
 	}
 
@@ -165,7 +163,8 @@ inline ChainedCombatResult RunChainedCombatScenario( const ChainedCombatInput& i
 	};
 	if ( input.site == combat::DefenderSite::Bunker ) {
 		tile_items[ 1 ] |= detail::kCombatTileBunkerBit;
-	} else if ( input.site == combat::DefenderSite::LandBase ) {
+	}
+	else if ( input.site == combat::DefenderSite::LandBase ) {
 		tile_items[ 1 ] |= detail::kCombatTileBaseBit;
 	}
 
@@ -258,7 +257,8 @@ inline ChainedCombatResult RunChainedCombatScenario( const ChainedCombatInput& i
 		if ( a_roll > d_roll ) {
 			def_dmg += wd;
 			last_damaged_slot = def_slot;
-		} else {
+		}
+		else {
 			att_dmg += wa;
 			last_damaged_slot = 0;
 		}
@@ -292,7 +292,7 @@ inline ChainedCombatResult RunChainedCombatScenario( const ChainedCombatInput& i
 	out.promotion_seed = rng.state;
 
 	// 6. elimination (battle_kill + roster compaction)
-	std::array< int, 2 > combat_totals = { 1, 2 }; // faction 1 has 1 combat unit, faction 2 has 2
+	std::array< int, 2 > combat_totals = { 1, 2 };// faction 1 has 1 combat unit, faction 2 has 2
 	const int casualty = out.casualty_slot;
 	{
 		const auto dead = roster[ static_cast< size_t >( casualty ) ];

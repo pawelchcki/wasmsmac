@@ -143,23 +143,27 @@ inline GrowthLifecycleResult EvaluateBaseGrowthLifecycle( const GrowthLifecycleI
 		result.popup_requests.emplace_back( "STARVE" );
 		if ( pop <= 1 && input.objective ) {
 			storage = result.surplus;
-		} else {
+		}
+		else {
 			result.events.push_back( GrowthLifecycleEvent{ "starvation_loss", pop, storage } );
 			--pop;
 			if ( pop <= 0 ) {
 				result.checkpoint = "base_removal";
-			} else {
+			}
+			else {
 				storage = result.surplus;
 			}
 		}
-	} else {
+	}
+	else {
 		const int threshold = ( pop + 1 ) * result.nutrient_cost_factor;
 		result.threshold = threshold;
 		const bool is_boom =
 			( input.cloning_vats == GrowthProjectHost::Own || result.effective_growth >= 6 )
 			&& result.surplus >= 2;
 		const bool needs_hab = ComputeRequiredHabFacility(
-			pop, input.hab_complex, input.hab_dome, kHabLimit, kDomeLimit ) != 0;
+								   pop, input.hab_complex, input.hab_dome, kHabLimit, kDomeLimit )
+			!= 0;
 
 		if ( is_boom && !needs_hab ) {
 			if ( pop < 127 ) {
@@ -171,16 +175,19 @@ inline GrowthLifecycleResult EvaluateBaseGrowthLifecycle( const GrowthLifecycleI
 			if ( storage > threshold ) {
 				storage = threshold;
 			}
-		} else if ( result.effective_growth <= -3 && storage >= threshold ) {
+		}
+		else if ( result.effective_growth <= -3 && storage >= threshold ) {
 			result.events.push_back( GrowthLifecycleEvent{ "growth_rate_floor", pop, storage } );
 			storage = threshold;
-		} else if ( storage >= threshold ) {
+		}
+		else if ( storage >= threshold ) {
 			if ( needs_hab ) {
 				storage = threshold / 2;
 				result.events.push_back( GrowthLifecycleEvent{ "hab_limit_notice", pop, storage } );
 				result.popup_requests.emplace_back( "POPULATIONLIMIT" );
 				storage += result.final_surplus;
-			} else {
+			}
+			else {
 				pop = static_cast< int >( static_cast< int8_t >( pop + 1 ) );
 				storage = 0;
 				result.events.push_back( GrowthLifecycleEvent{ "growth_recalculation", pop, storage } );
@@ -188,7 +195,8 @@ inline GrowthLifecycleResult EvaluateBaseGrowthLifecycle( const GrowthLifecycleI
 				storage = ApplyBaseNutrientStockSignRule( storage, result.final_surplus );
 				storage += result.final_surplus;
 			}
-		} else {
+		}
+		else {
 			storage += result.final_surplus;
 			if ( result.final_surplus < 0 && storage < -result.final_surplus * 4 ) {
 				result.events.push_back( GrowthLifecycleEvent{ "shortage_tile_search", pop, storage } );
@@ -235,19 +243,22 @@ inline HappinessTransitionResult EvaluateHappinessTransition( const HappinessTra
 		if ( !suppressed ) {
 			result.drone_riot = true;
 			result.riot_handler_entered = true;
-		} else if ( result.drone_riot ) {
+		}
+		else if ( result.drone_riot ) {
 			result.drone_riot = false;
 			result.popup_requests.emplace_back( "DRONERIOTSOVER" );
 		}
-	} else if ( input.population >= 3
-		&& input.drones == 0
-		&& input.talents >= ( input.population + 1 ) / 2 ) {
+	}
+	else if ( input.population >= 3
+			  && input.drones == 0
+			  && input.talents >= ( input.population + 1 ) / 2 ) {
 		if ( !result.golden_age ) {
 			result.golden_age = true;
 			result.popup_requests.emplace_back( "GOLDENAGE" );
 		}
 		result.drone_riot = false;
-	} else {
+	}
+	else {
 		if ( result.golden_age ) {
 			result.golden_age = false;
 			result.popup_requests.emplace_back( "GOLDENAGEOVER" );
@@ -314,7 +325,8 @@ inline ColonyPodCostResult EvaluateColonyPodPopulationCost( const ColonyPodCostI
 	}
 	if ( result.population > 1 ) {
 		--result.population;
-	} else if ( !input.objective && input.difficulty >= 2 ) {
+	}
+	else if ( !input.objective && input.difficulty >= 2 ) {
 		result.population = 0;
 		result.base_removal_requested = true;
 	}
@@ -421,21 +433,25 @@ inline NutrientGrowthDecisionResult EvaluateNutrientGrowthDecision(
 		}
 		result.growth.recalculation_base_id = kActiveBaseSlot;
 		result.growth.checkpoint = "boom_before_recalculation";
-	} else if ( result.after_nutrient.growth_rating <= -3 && result.growth.stock >= threshold ) {
+	}
+	else if ( result.after_nutrient.growth_rating <= -3 && result.growth.stock >= threshold ) {
 		result.growth.stock = threshold;
 		result.growth.checkpoint = "stagnation_return";
-	} else if ( result.growth.stock >= threshold ) {
+	}
+	else if ( result.growth.stock >= threshold ) {
 		if ( needs_hab ) {
 			result.growth.stock = threshold / 2;
 			result.growth.checkpoint = "hab_limit_before_notice";
-		} else {
+		}
+		else {
 			result.growth.population = static_cast< int >(
 				static_cast< int8_t >( result.growth.population + 1 ) );
 			result.growth.stock = 0;
 			result.growth.recalculation_base_id = kActiveBaseSlot;
 			result.growth.checkpoint = "normal_growth_before_recalculation";
 		}
-	} else {
+	}
+	else {
 		result.growth.stock += result.after_nutrient.surplus;
 		result.growth.checkpoint = "surplus_applied";
 	}

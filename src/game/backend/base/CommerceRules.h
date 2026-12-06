@@ -69,9 +69,11 @@ inline int ComputeEffectiveCommerceRating( const CommerceFactionState& faction )
 	int bonus = faction.rule_commerce + faction.owned_commerce_techs;
 	if ( faction.pending_economy >= 5 ) {
 		bonus += 3;
-	} else if ( faction.pending_economy >= 4 ) {
+	}
+	else if ( faction.pending_economy >= 4 ) {
 		bonus += 2;
-	} else if ( faction.pending_economy >= 3 ) {
+	}
+	else if ( faction.pending_economy >= 3 ) {
 		bonus += 1;
 	}
 	return bonus;
@@ -96,7 +98,7 @@ inline std::vector< int > RankFactionBasesDescending(
 	}
 	std::sort( slots.begin(), slots.end(), [ &bases ]( const int lhs, const int rhs ) {
 		if ( bases[ static_cast< size_t >( lhs ) ].gross_energy
-			!= bases[ static_cast< size_t >( rhs ) ].gross_energy ) {
+			 != bases[ static_cast< size_t >( rhs ) ].gross_energy ) {
 			return bases[ static_cast< size_t >( lhs ) ].gross_energy
 				> bases[ static_cast< size_t >( rhs ) ].gross_energy;
 		}
@@ -172,12 +174,13 @@ inline RankedCommerceResult EvaluateRankedCommerce( const RankedCommerceInput& i
 			continue;
 		}
 		if ( owner_faction->alien || peer_faction->alien
-			|| owner_faction->sanction_turns > 0 || peer_faction->sanction_turns > 0 ) {
+			 || owner_faction->sanction_turns > 0 || peer_faction->sanction_turns > 0 ) {
 			continue;
 		}
 
 		int raw = ( active_base.gross_energy
-			+ input.bases[ static_cast< size_t >( partner_base ) ].gross_energy + 7 ) / 8;
+					+ input.bases[ static_cast< size_t >( partner_base ) ].gross_energy + 7 )
+			/ 8;
 		if ( global_trade_pact ) {
 			raw *= 2;
 		}

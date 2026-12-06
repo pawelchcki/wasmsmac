@@ -366,4 +366,4 @@ inline PlanetPearlsResult EvaluatePlanetPearls( const PlanetPearlsInput& input )
 	return result;
 }
 
-} // namespace game::backend::ecology
+}// namespace game::backend::ecology

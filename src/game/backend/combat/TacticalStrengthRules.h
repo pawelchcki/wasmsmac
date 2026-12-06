@@ -121,16 +121,16 @@ struct TacticalModifier {
 struct TacticalUnitSpec {
 	CombatTriad triad = CombatTriad::Land;
 	int speed = 1; // chassis speed: infantry=1, rover=2, foil=4, jet=8
-	int weapon = 4; // -1 for psi, 0 for noncombat/probe, >0 for conventional
+	int weapon = 4;// -1 for psi, 0 for noncombat/probe, >0 for conventional
 	int armor = 2; // -1 for psi, >0 for conventional
 	bool resonance_weapon = false;
 	bool resonance_armor = false;
-	int reactor = 1; // 1..4
-	int morale = 2; // stored unit morale 0..6
-	int social_morale = 0; // -4..4
-	int faction_psi = 0; // -100..100
-	int planet = 0; // -4..4
-	int altitude = 3; // 0..7
+	int reactor = 1;      // 1..4
+	int morale = 2;       // stored unit morale 0..6
+	int social_morale = 0;// -4..4
+	int faction_psi = 0;  // -100..100
+	int planet = 0;       // -4..4
+	int altitude = 3;     // 0..7
 	uint32_t abilities = TACTICAL_ABIL_NONE;
 	TacticalUnitPlan plan = TacticalUnitPlan::Combat;
 	bool is_wild = false;
@@ -186,35 +186,64 @@ struct TacticalStrengthOutput {
 
 constexpr std::string_view TacticalModifierLabelName( const TacticalModifierLabel label ) {
 	switch ( label ) {
-		case TacticalModifierLabel::FactionPsi: return "faction_psi";
-		case TacticalModifierLabel::DreamTwister: return "dream_twister";
-		case TacticalModifierLabel::NeuralAmp: return "neural_amp";
-		case TacticalModifierLabel::ResonanceAttack: return "resonance_attack";
-		case TacticalModifierLabel::ResonanceDefense: return "resonance_defense";
-		case TacticalModifierLabel::Empath: return "empath";
-		case TacticalModifierLabel::Trance: return "trance";
-		case TacticalModifierLabel::Planet: return "planet";
-		case TacticalModifierLabel::Fungus: return "fungus";
-		case TacticalModifierLabel::Fanatic: return "fanatic";
-		case TacticalModifierLabel::MobileInOpen: return "mobile_in_open";
-		case TacticalModifierLabel::InfantryVsBase: return "infantry_vs_base";
-		case TacticalModifierLabel::InPort: return "in_port";
-		case TacticalModifierLabel::AirToAir: return "air_to_air";
-		case TacticalModifierLabel::GroundStrike: return "ground_strike";
-		case TacticalModifierLabel::Downhill: return "downhill";
-		case TacticalModifierLabel::Uphill: return "uphill";
-		case TacticalModifierLabel::TerrainForest: return "terrain (forest)";
-		case TacticalModifierLabel::TerrainRocky: return "terrain (rocky)";
-		case TacticalModifierLabel::TerrainFungus: return "terrain (fungus)";
-		case TacticalModifierLabel::Bunker: return "bunker";
-		case TacticalModifierLabel::Base: return "base";
-		case TacticalModifierLabel::Perimeter: return "perimeter";
-		case TacticalModifierLabel::NavalYard: return "naval_yard";
-		case TacticalModifierLabel::AerospaceComplex: return "aerospace_complex";
-		case TacticalModifierLabel::Tachyon: return "tachyon";
-		case TacticalModifierLabel::Sensor: return "sensor";
-		case TacticalModifierLabel::Jammer: return "jammer";
-		case TacticalModifierLabel::Tracking: return "tracking";
+		case TacticalModifierLabel::FactionPsi:
+			return "faction_psi";
+		case TacticalModifierLabel::DreamTwister:
+			return "dream_twister";
+		case TacticalModifierLabel::NeuralAmp:
+			return "neural_amp";
+		case TacticalModifierLabel::ResonanceAttack:
+			return "resonance_attack";
+		case TacticalModifierLabel::ResonanceDefense:
+			return "resonance_defense";
+		case TacticalModifierLabel::Empath:
+			return "empath";
+		case TacticalModifierLabel::Trance:
+			return "trance";
+		case TacticalModifierLabel::Planet:
+			return "planet";
+		case TacticalModifierLabel::Fungus:
+			return "fungus";
+		case TacticalModifierLabel::Fanatic:
+			return "fanatic";
+		case TacticalModifierLabel::MobileInOpen:
+			return "mobile_in_open";
+		case TacticalModifierLabel::InfantryVsBase:
+			return "infantry_vs_base";
+		case TacticalModifierLabel::InPort:
+			return "in_port";
+		case TacticalModifierLabel::AirToAir:
+			return "air_to_air";
+		case TacticalModifierLabel::GroundStrike:
+			return "ground_strike";
+		case TacticalModifierLabel::Downhill:
+			return "downhill";
+		case TacticalModifierLabel::Uphill:
+			return "uphill";
+		case TacticalModifierLabel::TerrainForest:
+			return "terrain (forest)";
+		case TacticalModifierLabel::TerrainRocky:
+			return "terrain (rocky)";
+		case TacticalModifierLabel::TerrainFungus:
+			return "terrain (fungus)";
+		case TacticalModifierLabel::Bunker:
+			return "bunker";
+		case TacticalModifierLabel::Base:
+			return "base";
+		case TacticalModifierLabel::Perimeter:
+			return "perimeter";
+		case TacticalModifierLabel::NavalYard:
+			return "naval_yard";
+		case TacticalModifierLabel::AerospaceComplex:
+			return "aerospace_complex";
+		case TacticalModifierLabel::Tachyon:
+			return "tachyon";
+		case TacticalModifierLabel::Sensor:
+			return "sensor";
+		case TacticalModifierLabel::Jammer:
+			return "jammer";
+		case TacticalModifierLabel::Tracking:
+			return "tracking";
 	}
 	return "";
 }
@@ -240,11 +269,7 @@ inline TacticalStrengthOutput EvaluateTacticalStrength( const TacticalStrengthIn
 	const auto& def = input.defender;
 	const auto& rules = input.rules;
 
-	if ( att.morale < 0 || att.morale > 6 || def.morale < 0 || def.morale > 6 ||
-	     att.reactor < 1 || att.reactor > 4 || def.reactor < 1 || def.reactor > 4 ||
-	     att.altitude < 0 || att.altitude > 7 || def.altitude < 0 || def.altitude > 7 ||
-	     input.base_population < 0 || input.difficulty < 0 || input.difficulty > 5 ||
-	     input.turn < 0 ) {
+	if ( att.morale < 0 || att.morale > 6 || def.morale < 0 || def.morale > 6 || att.reactor < 1 || att.reactor > 4 || def.reactor < 1 || def.reactor > 4 || att.altitude < 0 || att.altitude > 7 || def.altitude < 0 || def.altitude > 7 || input.base_population < 0 || input.difficulty < 0 || input.difficulty > 5 || input.turn < 0 ) {
 		throw std::out_of_range( "Invalid tactical strength input" );
 	}
 
@@ -291,7 +316,7 @@ inline TacticalStrengthOutput EvaluateTacticalStrength( const TacticalStrengthIn
 	out.morale = { am, dm };
 
 	const auto apply_mod = []( int& value, std::vector< TacticalModifier >& list,
-	                           const TacticalModifierLabel label, const int percent ) {
+							   const TacticalModifierLabel label, const int percent ) {
 		if ( percent == 0 ) {
 			return;
 		}
@@ -310,15 +335,10 @@ inline TacticalStrengthOutput EvaluateTacticalStrength( const TacticalStrengthIn
 		return out;
 	}
 
-	const bool att_can_art = ( ( att.abilities & TACTICAL_ABIL_HEAVY_ARTILLERY ) != 0 ) ||
-	                         ( att.triad == CombatTriad::Sea );
-	const bool def_can_art = ( ( def.abilities & TACTICAL_ABIL_HEAVY_ARTILLERY ) != 0 ) ||
-	                         ( def.triad == CombatTriad::Sea );
+	const bool att_can_art = ( ( att.abilities & TACTICAL_ABIL_HEAVY_ARTILLERY ) != 0 ) || ( att.triad == CombatTriad::Sea );
+	const bool def_can_art = ( ( def.abilities & TACTICAL_ABIL_HEAVY_ARTILLERY ) != 0 ) || ( def.triad == CombatTriad::Sea );
 	const bool is_artillery_duel = input.allow_artillery_duel && att_can_art && def_can_art;
-	const bool is_air_dogfight = input.allow_air_dogfight &&
-	                             att.triad == CombatTriad::Air &&
-	                             def.triad == CombatTriad::Air &&
-	                             ( ( def.abilities & TACTICAL_ABIL_SAM ) != 0 );
+	const bool is_air_dogfight = input.allow_air_dogfight && att.triad == CombatTriad::Air && def.triad == CombatTriad::Air && ( ( def.abilities & TACTICAL_ABIL_SAM ) != 0 );
 	const bool is_psi = ( att.weapon < 0 || def.armor < 0 ) && !is_artillery_duel;
 
 	if ( is_artillery_duel ) {
@@ -407,8 +427,7 @@ inline TacticalStrengthOutput EvaluateTacticalStrength( const TacticalStrengthIn
 		if ( input.fanatic ) {
 			apply_mod( off_val, out.attacker_modifiers, TacticalModifierLabel::Fanatic, rules.fanatic_percent );
 		}
-		if ( att.triad == CombatTriad::Land && att.speed > 1 && def.triad == CombatTriad::Land &&
-		     !has_base && input.terrain == TacticalTerrainKind::Clear ) {
+		if ( att.triad == CombatTriad::Land && att.speed > 1 && def.triad == CombatTriad::Land && !has_base && input.terrain == TacticalTerrainKind::Clear ) {
 			apply_mod( off_val, out.attacker_modifiers, TacticalModifierLabel::MobileInOpen, rules.mobile_open_percent );
 		}
 		if ( att.triad == CombatTriad::Land && att.speed == 1 && has_base ) {
@@ -426,8 +445,7 @@ inline TacticalStrengthOutput EvaluateTacticalStrength( const TacticalStrengthIn
 	if ( input.fanatic ) {
 		apply_mod( off_val, out.attacker_modifiers, TacticalModifierLabel::Fanatic, rules.fanatic_percent );
 	}
-	if ( att.triad == CombatTriad::Land && att.speed > 1 && def.triad == CombatTriad::Land &&
-	     !has_base && input.terrain == TacticalTerrainKind::Clear ) {
+	if ( att.triad == CombatTriad::Land && att.speed > 1 && def.triad == CombatTriad::Land && !has_base && input.terrain == TacticalTerrainKind::Clear ) {
 		apply_mod( off_val, out.attacker_modifiers, TacticalModifierLabel::MobileInOpen, rules.mobile_open_percent );
 	}
 	if ( rules.elevation_percent > 0 && att.triad == CombatTriad::Land ) {
@@ -455,19 +473,15 @@ inline TacticalStrengthOutput EvaluateTacticalStrength( const TacticalStrengthIn
 
 	if ( has_base && ( att.abilities & TACTICAL_ABIL_BLINK ) == 0 ) {
 		const bool has_triad_fac =
-			( att.triad == CombatTriad::Land &&
-			  ( ( input.facilities & TACTICAL_FAC_PERIMETER ) != 0 ||
-			    input.project == TacticalProject::DefenseForce ) ) ||
-			( att.triad == CombatTriad::Sea && ( input.facilities & TACTICAL_FAC_NAVAL ) != 0 ) ||
-			( att.triad == CombatTriad::Air && ( input.facilities & TACTICAL_FAC_AEROSPACE ) != 0 );
+			( att.triad == CombatTriad::Land && ( ( input.facilities & TACTICAL_FAC_PERIMETER ) != 0 || input.project == TacticalProject::DefenseForce ) ) || ( att.triad == CombatTriad::Sea && ( input.facilities & TACTICAL_FAC_NAVAL ) != 0 ) || ( att.triad == CombatTriad::Air && ( input.facilities & TACTICAL_FAC_AEROSPACE ) != 0 );
 		const bool has_tachyon = ( input.facilities & TACTICAL_FAC_TACHYON ) != 0;
 		if ( has_tachyon ) {
 			apply_mod( def_val, out.defender_modifiers, TacticalModifierLabel::Tachyon, has_triad_fac ? 200 : 100 );
 		}
 		else if ( has_triad_fac ) {
 			const auto label = ( att.triad == CombatTriad::Land ) ? TacticalModifierLabel::Perimeter
-			                   : ( att.triad == CombatTriad::Sea ) ? TacticalModifierLabel::NavalYard
-			                                                       : TacticalModifierLabel::AerospaceComplex;
+				: ( att.triad == CombatTriad::Sea )               ? TacticalModifierLabel::NavalYard
+																  : TacticalModifierLabel::AerospaceComplex;
 			apply_mod( def_val, out.defender_modifiers, label, 100 );
 		}
 		else {
@@ -503,8 +517,7 @@ inline TacticalStrengthOutput EvaluateTacticalStrength( const TacticalStrengthIn
 		}
 	}
 
-	if ( input.bunker && !has_base && def.triad == CombatTriad::Land && att.triad != CombatTriad::Air &&
-	     ( att.abilities & TACTICAL_ABIL_BLINK ) == 0 ) {
+	if ( input.bunker && !has_base && def.triad == CombatTriad::Land && att.triad != CombatTriad::Air && ( att.abilities & TACTICAL_ABIL_BLINK ) == 0 ) {
 		apply_mod( def_val, out.defender_modifiers, TacticalModifierLabel::Bunker, 50 );
 	}
 
@@ -522,4 +535,4 @@ inline TacticalStrengthOutput EvaluateTacticalStrength( const TacticalStrengthIn
 	return out;
 }
 
-} // namespace game::backend::combat
+}// namespace game::backend::combat

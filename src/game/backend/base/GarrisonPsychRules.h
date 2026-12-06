@@ -15,8 +15,8 @@ enum class GarrisonUnitKind : int {
 	Aircraft = 3,
 };
 
-constexpr uint32_t kVehicleStateRequiresSupport   = 0x00000010u;
-constexpr uint32_t kVehicleStatePacifismDrone     = 0x00200000u;
+constexpr uint32_t kVehicleStateRequiresSupport = 0x00000010u;
+constexpr uint32_t kVehicleStatePacifismDrone = 0x00200000u;
 constexpr uint32_t kVehicleStatePacifismFreeFirst = 0x00400000u;
 
 struct PsychFacilities {
@@ -60,12 +60,13 @@ namespace detail {
 
 inline void NormalizeCitizenMood( const int population, CitizenMood& mood ) {
 	while ( mood.drones + mood.superdrones + mood.talents > population
-		&& mood.talents > 0
-		&& ( mood.superdrones > 0 || mood.drones > 0 ) ) {
+			&& mood.talents > 0
+			&& ( mood.superdrones > 0 || mood.drones > 0 ) ) {
 		if ( mood.superdrones > 0 ) {
 			--mood.superdrones;
 			--mood.talents;
-		} else {
+		}
+		else {
 			--mood.drones;
 			--mood.talents;
 		}
@@ -127,7 +128,8 @@ inline GarrisonPsychResult EvaluateGarrisonSupportAndPsych( const GarrisonPsychI
 				flags |= ( result.pacifism_units == 1 )
 					? kVehicleStatePacifismFreeFirst
 					: kVehicleStatePacifismDrone;
-			} else if ( effective_police <= -4 ) {
+			}
+			else if ( effective_police <= -4 ) {
 				flags |= kVehicleStatePacifismDrone;
 			}
 		}
@@ -152,7 +154,8 @@ inline GarrisonPsychResult EvaluateGarrisonSupportAndPsych( const GarrisonPsychI
 		if ( total_drones > pop ) {
 			mood.superdrones = std::min( pop, mood.superdrones + ( total_drones - pop ) );
 			mood.drones = pop;
-		} else {
+		}
+		else {
 			mood.drones = total_drones;
 		}
 	}
@@ -197,13 +200,16 @@ inline GarrisonPsychResult EvaluateGarrisonSupportAndPsych( const GarrisonPsychI
 		const int nlm_bonus = std::min( max_police_units, police_infantry_count );
 		mood.drones = std::max( 0, mood.drones - ( used_units * drones_per_unit + nlm_bonus ) );
 		detail::NormalizeCitizenMood( pop, mood );
-	} else if ( effective_police <= -3 ) {
+	}
+	else if ( effective_police <= -3 ) {
 		int pacifism_drones = 0;
 		if ( effective_police == -3 ) {
 			pacifism_drones = std::max( 0, result.pacifism_units - 1 );
-		} else if ( effective_police == -4 ) {
+		}
+		else if ( effective_police == -4 ) {
 			pacifism_drones = result.pacifism_units;
-		} else {
+		}
+		else {
 			pacifism_drones = result.pacifism_units * 2;
 		}
 		mood.drones = std::min( pop, mood.drones + pacifism_drones );

@@ -32,8 +32,17 @@ bool ReadBool( std::istringstream& input ) {
 
 void PrintSocialRatingsJson( std::ostream& out, const game::backend::faction::SocialRatings& ratings ) {
 	static constexpr std::array< const char*, game::backend::faction::kSocialFactorCount > kNames = {
-		"economy", "effic", "support", "talent", "morale", "police",
-		"growth", "planet", "probe", "industry", "research",
+		"economy",
+		"effic",
+		"support",
+		"talent",
+		"morale",
+		"police",
+		"growth",
+		"planet",
+		"probe",
+		"industry",
+		"research",
 	};
 	out << '{';
 	for ( int index = 0; index < game::backend::faction::kSocialFactorCount; ++index ) {
@@ -289,7 +298,8 @@ int main() {
 		if ( !std::cin.eof() ) {
 			throw std::invalid_argument( "Cannot read candidate economy input" );
 		}
-	} catch ( const std::exception& error ) {
+	}
+	catch ( const std::exception& error ) {
 		std::cerr << error.what() << '\n';
 		return 1;
 	}

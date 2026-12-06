@@ -9,15 +9,15 @@
 namespace game::backend::ecology {
 
 enum EcoTileItemBit : uint32_t {
-	kEcoItemRoad            = 1u << 0,
-	kEcoItemMagtube         = 1u << 1,
-	kEcoItemMine            = 1u << 2,
-	kEcoItemSolar           = 1u << 3,
-	kEcoItemFarm            = 1u << 4,
-	kEcoItemSoilEnricher    = 1u << 5,
-	kEcoItemForest          = 1u << 6,
-	kEcoItemCondenser       = 1u << 7,
-	kEcoItemEchelonMirror   = 1u << 8,
+	kEcoItemRoad = 1u << 0,
+	kEcoItemMagtube = 1u << 1,
+	kEcoItemMine = 1u << 2,
+	kEcoItemSolar = 1u << 3,
+	kEcoItemFarm = 1u << 4,
+	kEcoItemSoilEnricher = 1u << 5,
+	kEcoItemForest = 1u << 6,
+	kEcoItemCondenser = 1u << 7,
+	kEcoItemEchelonMirror = 1u << 8,
 	kEcoItemThermalBorehole = 1u << 9,
 };
 
@@ -74,9 +74,7 @@ inline int ComputeTerraformWeight(
 	}
 	const bool half_terraform = facilities.tree_farm || facilities.hybrid_forest;
 	constexpr uint32_t kNonForestMask =
-		kEcoItemRoad | kEcoItemMagtube | kEcoItemMine | kEcoItemSolar |
-		kEcoItemFarm | kEcoItemSoilEnricher | kEcoItemCondenser |
-		kEcoItemEchelonMirror | kEcoItemThermalBorehole;
+		kEcoItemRoad | kEcoItemMagtube | kEcoItemMine | kEcoItemSolar | kEcoItemFarm | kEcoItemSoilEnricher | kEcoItemCondenser | kEcoItemEchelonMirror | kEcoItemThermalBorehole;
 
 	int total = 0;
 	for ( const auto& tile : tiles ) {

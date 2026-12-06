@@ -30,15 +30,14 @@ struct SeededBonusPodInput {
 };
 
 struct SeededBonusPodResult {
-	int bonus_type = 0; // 0=none, 1=nutrient, 2=mineral, 3=energy
-	int pod_code = 0;   // 0=none, 1=ordinary supply pod, 2=special/bonus-grid pod
+	int bonus_type = 0;// 0=none, 1=nutrient, 2=mineral, 3=energy
+	int pod_code = 0;  // 0=none, 1=ordinary supply pod, 2=special/bonus-grid pod
 };
 
 inline bool IsSeededBonusGridHit(
 	const int32_t x,
 	const int32_t y,
-	const uint32_t map_seed
-) {
+	const uint32_t map_seed ) {
 	if ( map_seed == 0u ) {
 		return false;
 	}
@@ -46,16 +45,16 @@ inline bool IsSeededBonusGridHit(
 	const int32_t difference = x - diagonal;
 	const int32_t pattern = ( diagonal & 3 ) + 4 * ( difference & 3 );
 	const int64_t expected = ( static_cast< int64_t >( map_seed )
-		- 5 * static_cast< int64_t >( diagonal >> 2 )
-		- 3 * static_cast< int64_t >( difference >> 2 ) ) & 15;
+							   - 5 * static_cast< int64_t >( diagonal >> 2 )
+							   - 3 * static_cast< int64_t >( difference >> 2 ) )
+		& 15;
 	return pattern == static_cast< int32_t >( expected );
 }
 
 inline bool IsSeededSupplyPodGridHit(
 	const int32_t x,
 	const int32_t y,
-	const uint32_t map_seed
-) {
+	const uint32_t map_seed ) {
 	if ( map_seed == 0u ) {
 		return false;
 	}
@@ -63,9 +62,10 @@ inline bool IsSeededSupplyPodGridHit(
 	const int32_t difference = x - diagonal;
 	const int32_t pattern = ( diagonal & 3 ) + 4 * ( difference & 3 );
 	const int64_t expected = ( static_cast< int64_t >( kDefaultPodCoeffA ) * ( diagonal / 4 )
-		+ static_cast< int64_t >( kDefaultPodCoeffB ) * ( difference / 4 )
-		+ static_cast< int64_t >( map_seed )
-		+ 8 ) & 31;
+							   + static_cast< int64_t >( kDefaultPodCoeffB ) * ( difference / 4 )
+							   + static_cast< int64_t >( map_seed )
+							   + 8 )
+		& 31;
 	return pattern == static_cast< int32_t >( expected );
 }
 
@@ -132,6 +132,6 @@ inline SeededBonusPodResult EvaluateSeededBonusAndPod( const SeededBonusPodInput
 	};
 }
 
-} // namespace map
-} // namespace backend
-} // namespace game
+}
+}
+}// namespace game::backend::map

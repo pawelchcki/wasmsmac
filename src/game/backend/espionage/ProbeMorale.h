@@ -61,8 +61,7 @@ inline bool IsProbeTechOwned( const ProbeTechEntry& tech, int faction ) {
 
 inline int ComputeProbeEffectiveMorale(
 	const ProbeMoraleRatesInput& input,
-	std::span< const ProbeTechEntry > technologies
-) {
+	std::span< const ProbeTechEntry > technologies ) {
 	int improving_techs = 0;
 	for ( const auto& tech : technologies ) {
 		if ( tech.improves_probe && IsProbeTechOwned( tech, input.actor ) ) {
@@ -77,8 +76,7 @@ inline int ComputeProbeEffectiveMorale(
 
 inline ProbeMoraleRatesResult ComputeProbeMoraleAndRates(
 	const ProbeMoraleRatesInput& input,
-	std::span< const ProbeTechEntry > technologies
-) {
+	std::span< const ProbeTechEntry > technologies ) {
 	ProbeMoraleRatesResult result;
 	result.effective_morale = ComputeProbeEffectiveMorale( input, technologies );
 	result.parse_gender = 0;
@@ -119,6 +117,6 @@ inline ProbeMoraleRatesResult ComputeProbeMoraleAndRates(
 	return result;
 }
 
-} // namespace espionage
-} // namespace backend
-} // namespace game
+}
+}
+}// namespace game::backend::espionage

@@ -62,8 +62,7 @@ inline bool IsZocVehicleVisible( const ZocVehicle& vehicle, int observer, bool m
 
 inline ZocResult EvaluateZoneOfControl(
 	const ZocQueryInput& input,
-	std::span< const ZocOccupant > occupants
-) {
+	std::span< const ZocOccupant > occupants ) {
 	// Clockwise staggered neighbor offsets starting from NE.
 	static constexpr std::array< std::pair< int, int >, 8 > kNeighborOffsets = { {
 		{ 1, -1 },
@@ -148,6 +147,6 @@ inline ZocResult EvaluateZoneOfControl(
 	return result;
 }
 
-} // namespace map
-} // namespace backend
-} // namespace game
+}
+}
+}// namespace game::backend::map

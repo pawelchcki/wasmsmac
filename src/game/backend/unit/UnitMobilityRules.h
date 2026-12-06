@@ -33,8 +33,8 @@ struct SpeedInput {
 	bool has_slow = false;
 	bool transport_mode = false;
 	bool psi_offense = false;
-	int cloudbase_owner = -1; // -1 if none
-	int maritime_owner = -1;  // -1 if none
+	int cloudbase_owner = -1;// -1 if none
+	int maritime_owner = -1; // -1 if none
 };
 
 struct SpeedQuote {
@@ -72,7 +72,8 @@ inline int PrototypeSpeedPoints( const SpeedInput& input ) {
 		if ( input.transport_mode ) {
 			speed /= 2;
 		}
-	} else {
+	}
+	else {
 		if ( input.has_antigrav ) {
 			speed += 1;
 		}
@@ -167,13 +168,12 @@ struct DropRangeInput {
 	int ordinary_range = 8;
 	int orbital_tech = -2;
 	std::uint32_t tech_owners = 0;
-	int elevator_owner = -1; // -1 if none
+	int elevator_owner = -1;// -1 if none
 };
 
 inline int EvaluateDropRange( const DropRangeInput& input ) {
 	const bool has_orbital_tech =
-		( input.orbital_tech == -1 ) ||
-		( input.orbital_tech >= 0 && input.orbital_tech < 88 && ( ( input.tech_owners & ( 1u << input.faction ) ) != 0u ) );
+		( input.orbital_tech == -1 ) || ( input.orbital_tech >= 0 && input.orbital_tech < 88 && ( ( input.tech_owners & ( 1u << input.faction ) ) != 0u ) );
 	const bool has_elevator = ( input.elevator_owner == input.faction );
 	if ( has_orbital_tech || has_elevator ) {
 		return std::max( input.width, input.height );
@@ -255,14 +255,17 @@ inline AirFuelResult EvaluateAirFuel( const AirFuelInput& input ) {
 				out.turn_upkeep.damage = ( input.damage + 3 * input.reactor ) & 0xFF;
 				if ( out.turn_upkeep.damage >= max_hp ) {
 					out.turn_upkeep.checkpoint = FuelUpkeepCheckpoint::BeforeVehicleDestruction;
-				} else {
+				}
+				else {
 					out.turn_upkeep.checkpoint = FuelUpkeepCheckpoint::NextVehicle;
 				}
-			} else {
+			}
+			else {
 				out.turn_upkeep.damage = max_hp;
 				out.turn_upkeep.checkpoint = FuelUpkeepCheckpoint::BeforeVehicleDestruction;
 			}
-		} else {
+		}
+		else {
 			out.turn_upkeep.movement_turns = ( input.movement_turns + 1 ) & 0xFF;
 			out.turn_upkeep.checkpoint = FuelUpkeepCheckpoint::IncrementedBeforeReturn;
 		}
@@ -275,15 +278,17 @@ inline AirFuelResult EvaluateAirFuel( const AirFuelInput& input ) {
 	if ( refuel ) {
 		out.order_arrival.movement_turns = 0;
 		out.order_arrival.checkpoint = FuelArrivalCheckpoint::RefuelledBeforeSkip;
-	} else if ( input.range_turns > 0 ) {
+	}
+	else if ( input.range_turns > 0 ) {
 		out.order_arrival.checkpoint = FuelArrivalCheckpoint::BeforeHomeOrder;
-	} else {
+	}
+	else {
 		out.order_arrival.checkpoint = FuelArrivalCheckpoint::ContinueOrder;
 	}
 
 	return out;
 }
 
-} // namespace unit
-} // namespace backend
-} // namespace game
+}
+}
+}// namespace game::backend::unit

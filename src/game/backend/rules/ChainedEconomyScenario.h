@@ -130,7 +130,7 @@ inline ChainedEconomyResult RunChainedEconomyScenario( const ChainedEconomyInput
 
 	// Steps 4 & 5: hurry_quote & hurry_payment (Recreation Commons, 12 rows, 4 initial minerals).
 	base::HurryQuoteInput hurry_req;
-	hurry_req.item = -5; // Recreation Commons (ordinary facility)
+	hurry_req.item = -5;// Recreation Commons (ordinary facility)
 	hurry_req.cost_rows = 12;
 	hurry_req.minerals = 4;
 	hurry_req.industry = ratings[ static_cast< size_t >( faction::SocialFactor::Industry ) ];
@@ -174,7 +174,8 @@ inline ChainedEconomyResult RunChainedEconomyScenario( const ChainedEconomyInput
 	if ( input.facilities == EconomyFacilitySet::BankTheatre ) {
 		energy_req.facilities.energy_bank = true;
 		energy_req.facilities.hologram_theatre = true;
-	} else if ( input.facilities == EconomyFacilitySet::TreeNode ) {
+	}
+	else if ( input.facilities == EconomyFacilitySet::TreeNode ) {
 		energy_req.facilities.tree_farm = true;
 		energy_req.facilities.network_node = true;
 	}

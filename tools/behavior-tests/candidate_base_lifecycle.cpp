@@ -304,7 +304,8 @@ void EvaluateLine( std::istringstream& input, std::ostream& out ) {
 				<< ",\"source\":" << res.acquisition->source
 				<< ",\"tech_77_owners\":" << res.acquisition->tech_77_owners
 				<< ",\"tech_77_source\":" << res.acquisition->tech_77_source << '}';
-		} else {
+		}
+		else {
 			out << "null";
 		}
 		out << ",\"bases\":[";
@@ -338,7 +339,8 @@ void EvaluateLine( std::istringstream& input, std::ostream& out ) {
 			out << "{\"captor\":" << res.tech_picker->captor
 				<< ",\"mode\":" << res.tech_picker->mode
 				<< ",\"source\":" << res.tech_picker->source << '}';
-		} else {
+		}
+		else {
 			out << "null";
 		}
 		out << "}\n";
@@ -382,7 +384,8 @@ void EvaluateLine( std::istringstream& input, std::ostream& out ) {
 			<< ",\"threshold\":";
 		if ( res.threshold.has_value() ) {
 			out << *res.threshold;
-		} else {
+		}
+		else {
 			out << "null";
 		}
 		out << "}\n";
@@ -601,7 +604,8 @@ int main() {
 		if ( !std::cin.eof() ) {
 			throw std::invalid_argument( "Cannot read candidate base-lifecycle input" );
 		}
-	} catch ( const std::exception& error ) {
+	}
+	catch ( const std::exception& error ) {
 		std::cerr << error.what() << '\n';
 		return 1;
 	}

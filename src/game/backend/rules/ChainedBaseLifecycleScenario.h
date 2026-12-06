@@ -193,10 +193,14 @@ inline map::ResourceTriple QueryBackgroundYields( const LifecycleBackgroundKind 
 
 inline uint32_t EastEcoItemBits( const LifecycleEastLandKind land ) {
 	switch ( land ) {
-		case LifecycleEastLandKind::Arid: return 0u;
-		case LifecycleEastLandKind::Farm: return ecology::kEcoItemFarm;
-		case LifecycleEastLandKind::Forest: return ecology::kEcoItemForest;
-		case LifecycleEastLandKind::Borehole: return ecology::kEcoItemThermalBorehole;
+		case LifecycleEastLandKind::Arid:
+			return 0u;
+		case LifecycleEastLandKind::Farm:
+			return ecology::kEcoItemFarm;
+		case LifecycleEastLandKind::Forest:
+			return ecology::kEcoItemForest;
+		case LifecycleEastLandKind::Borehole:
+			return ecology::kEcoItemThermalBorehole;
 	}
 	return 0u;
 }
@@ -207,7 +211,7 @@ inline void RunBaseRecalculation(
 	const map::ResourceTriple& bg_yields,
 	LifecycleBaseState& st ) {
 	constexpr int kEastSlot = 2;
-	constexpr int kHqDistance = 7; // vector distance from (12, 8) to faction 2's HQ
+	constexpr int kHqDistance = 7;// vector distance from (12, 8) to faction 2's HQ
 	constexpr int kAiPsychDifficulty = 3;
 	constexpr int kLabsTenths = 2;
 
@@ -344,7 +348,7 @@ inline void RunBaseRecalculation(
 	sp_req.mineral_surplus = st.mineral_surplus;
 	sp_req.prior_economy = after_penalty.economy;
 	sp_req.queued = input.stockpile;
-	sp_req.was_queued = true; // prior queue item is always Stockpile Energy per contract
+	sp_req.was_queued = true;// prior queue item is always Stockpile Energy per contract
 	sp_req.energy_grid = base::GrowthProjectHost::Unbuilt;
 	st.stockpile_exit_economy = base::EvaluateStockpileEnergyEconomy( sp_req );
 
@@ -356,7 +360,8 @@ inline void RunBaseRecalculation(
 	mood.drones = std::max( 0, st.population - ( 6 - kAiPsychDifficulty ) );
 	if ( input.social_talent < 0 ) {
 		mood.drones -= input.social_talent;
-	} else if ( input.social_talent > 0 ) {
+	}
+	else if ( input.social_talent > 0 ) {
 		mood.talents += input.social_talent;
 	}
 	base::detail::NormalizeCitizenMood( workers, mood );
@@ -409,7 +414,7 @@ inline ChainedBaseLifecycleResult RunChainedBaseLifecycleScenario( const Chained
 	out.nutrient_food_store = st.food_store;
 	out.nutrient_food_surplus = st.food_surplus;
 	out.nutrient_population = st.population;
-	out.nutrient_talents = 0; // base_psych has not run yet at nutrients checkpoint
+	out.nutrient_talents = 0;// base_psych has not run yet at nutrients checkpoint
 	out.nutrient_drones = 0;
 
 	out.mineral_surplus = st.mineral_surplus;
@@ -440,7 +445,8 @@ inline ChainedBaseLifecycleResult RunChainedBaseLifecycleScenario( const Chained
 			"starvation_loss", st.population, st.food_store } );
 		--st.population;
 		st.food_store = st.food_surplus;
-	} else {
+	}
+	else {
 		const int threshold = ( st.population + 1 ) * kAiNutrientCostFactor;
 		out.growth_threshold = threshold;
 		if ( st.food_store >= threshold ) {
@@ -456,7 +462,8 @@ inline ChainedBaseLifecycleResult RunChainedBaseLifecycleScenario( const Chained
 					const bool all_specialists = ( static_cast< int >( st.jobs.size() ) >= st.population );
 					out.growth_popups.emplace_back( all_specialists ? "LOWNUTRIENTSPEC2" : "LOWNUTRIENTSPEC1" );
 				}
-			} else {
+			}
+			else {
 				++st.population;
 				st.food_store = 0;
 				out.growth_events.push_back( base::GrowthLifecycleEvent{
@@ -465,7 +472,8 @@ inline ChainedBaseLifecycleResult RunChainedBaseLifecycleScenario( const Chained
 				detail::RunBaseRecalculation( input, east_yields, bg_yields, st );
 				st.food_store += st.food_surplus;
 			}
-		} else {
+		}
+		else {
 			st.food_store += st.food_surplus;
 			if ( st.food_surplus < 0 && st.food_store < -st.food_surplus * 4 ) {
 				out.growth_events.push_back( base::GrowthLifecycleEvent{
@@ -509,9 +517,9 @@ inline ChainedBaseLifecycleResult RunChainedBaseLifecycleScenario( const Chained
 	constexpr int kInitialCaptorCredits = 23;
 	constexpr int kDefenderHqPop = 4;
 
-	std::vector< int > facilities = { 7, 8 }; // Energy Bank (7), Network Node (8)
+	std::vector< int > facilities = { 7, 8 };// Energy Bank (7), Network Node (8)
 	if ( input.aerospace_complex ) {
-		facilities.push_back( 29 ); // Aerospace Complex (29)
+		facilities.push_back( 29 );// Aerospace Complex (29)
 	}
 
 	const int cached_total_defender_pop = input.population + kDefenderHqPop;

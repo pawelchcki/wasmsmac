@@ -34,10 +34,10 @@ enum BaseProjectMask : uint32_t {
 };
 
 struct BaseMoraleInput {
-	int pending_morale = 0; // -4..+4
-	int faction_psi = 0; // -50..+50
-	uint32_t facilities = 0; // bitmask of BaseFacilityMask
-	uint32_t owned_projects = 0; // bitmask of BaseProjectMask owned by the base's faction
+	int pending_morale = 0;     // -4..+4
+	int faction_psi = 0;        // -50..+50
+	uint32_t facilities = 0;    // bitmask of BaseFacilityMask
+	uint32_t owned_projects = 0;// bitmask of BaseProjectMask owned by the base's faction
 };
 
 struct BaseMoraleOutput {
@@ -49,8 +49,7 @@ struct BaseMoraleOutput {
 };
 
 inline BaseMoraleOutput EvaluateBaseMoraleModifiers( const BaseMoraleInput& input ) {
-	if ( input.pending_morale < -4 || input.pending_morale > 4 ||
-	     input.faction_psi < -50 || input.faction_psi > 50 ) {
+	if ( input.pending_morale < -4 || input.pending_morale > 4 || input.faction_psi < -50 || input.faction_psi > 50 ) {
 		throw std::out_of_range( "Invalid base morale input" );
 	}
 
@@ -71,19 +70,10 @@ inline BaseMoraleOutput EvaluateBaseMoraleModifiers( const BaseMoraleInput& inpu
 	};
 
 	const int breeding =
-		( has_fac( FAC_BIOLOGY_LAB ) ? 1 : 0 ) +
-		( has_fac( FAC_CENTAURI_PRESERVE ) ? 1 : 0 ) +
-		( has_fac( FAC_TEMPLE_OF_PLANET ) ? 1 : 0 ) +
-		( has_bio ? 1 : 0 ) +
-		( owns_proj( PROJ_XENOEMPATHY_DOME ) ? 1 : 0 ) +
-		( owns_proj( PROJ_PHOLUS_MUTAGEN ) ? 1 : 0 ) +
-		( owns_proj( PROJ_VOICE_OF_PLANET ) ? 1 : 0 );
+		( has_fac( FAC_BIOLOGY_LAB ) ? 1 : 0 ) + ( has_fac( FAC_CENTAURI_PRESERVE ) ? 1 : 0 ) + ( has_fac( FAC_TEMPLE_OF_PLANET ) ? 1 : 0 ) + ( has_bio ? 1 : 0 ) + ( owns_proj( PROJ_XENOEMPATHY_DOME ) ? 1 : 0 ) + ( owns_proj( PROJ_PHOLUS_MUTAGEN ) ? 1 : 0 ) + ( owns_proj( PROJ_VOICE_OF_PLANET ) ? 1 : 0 );
 
 	const int native_lifecycle =
-		breeding +
-		( owns_proj( PROJ_DREAM_TWISTER ) ? 1 : 0 ) +
-		( owns_proj( PROJ_NEURAL_AMPLIFIER ) ? 1 : 0 ) +
-		( input.faction_psi != 0 ? 1 : 0 );
+		breeding + ( owns_proj( PROJ_DREAM_TWISTER ) ? 1 : 0 ) + ( owns_proj( PROJ_NEURAL_AMPLIFIER ) ? 1 : 0 ) + ( input.faction_psi != 0 ? 1 : 0 );
 
 	return BaseMoraleOutput{
 		.conventional_land = conventional_for( has_command ),
@@ -94,4 +84,4 @@ inline BaseMoraleOutput EvaluateBaseMoraleModifiers( const BaseMoraleInput& inpu
 	};
 }
 
-} // namespace game::backend::combat
+}// namespace game::backend::combat

@@ -76,8 +76,7 @@ inline int ComputePatienceThreshold( uint32_t status, int cached_friction ) {
 
 inline std::vector< FrictionCheckpoint > EvaluateFrictionSequence(
 	const FrictionSequenceInput& input,
-	std::span< const int > deltas
-) {
+	std::span< const int > deltas ) {
 	int friction = input.friction;
 	int cached = input.cached;
 	const bool cache_matches = input.cache_owner == input.owner && input.cache_partner == input.partner;
@@ -100,6 +99,6 @@ inline std::vector< FrictionCheckpoint > EvaluateFrictionSequence(
 	return checkpoints;
 }
 
-} // namespace diplomacy
-} // namespace backend
-} // namespace game
+}
+}
+}// namespace game::backend::diplomacy

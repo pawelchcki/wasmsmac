@@ -79,14 +79,14 @@ struct UnitRepairSnapshot {
 
 constexpr int RepairUnitTriad( RepairUnitKind kind ) {
 	switch ( kind ) {
-	case RepairUnitKind::Sea:
-	case RepairUnitKind::Isle:
-		return 1;
-	case RepairUnitKind::Air:
-	case RepairUnitKind::Locusts:
-		return 2;
-	default:
-		return 0;
+		case RepairUnitKind::Sea:
+		case RepairUnitKind::Isle:
+			return 1;
+		case RepairUnitKind::Air:
+		case RepairUnitKind::Locusts:
+			return 2;
+		default:
+			return 0;
 	}
 }
 
@@ -147,33 +147,24 @@ inline RepairPhaseResult EvaluateRepairPhase( const RepairPhaseInput& input ) {
 		bool full_heal = false;
 		if ( own_project && input.project == RepairProjectKind::NanoFactory ) {
 			full_heal = true;
-		} else if ( input.site == RepairSiteKind::Base ) {
+		}
+		else if ( input.site == RepairSiteKind::Base ) {
 			if ( is_native ) {
-				if ( input.facility == RepairFacilityKind::BioenhancementCenter ||
-				     input.facility == RepairFacilityKind::BiologyLab ||
-				     input.facility == RepairFacilityKind::CentauriPreserve ||
-				     input.facility == RepairFacilityKind::TempleOfPlanet ) {
+				if ( input.facility == RepairFacilityKind::BioenhancementCenter || input.facility == RepairFacilityKind::BiologyLab || input.facility == RepairFacilityKind::CentauriPreserve || input.facility == RepairFacilityKind::TempleOfPlanet ) {
 					full_heal = true;
 				}
-				if ( own_project &&
-				     ( input.project == RepairProjectKind::CyborgFactory ||
-				       input.project == RepairProjectKind::PholusMutagen ||
-				       input.project == RepairProjectKind::VoiceOfPlanet ||
-				       input.project == RepairProjectKind::XenoempathyDome ) ) {
+				if ( own_project && ( input.project == RepairProjectKind::CyborgFactory || input.project == RepairProjectKind::PholusMutagen || input.project == RepairProjectKind::VoiceOfPlanet || input.project == RepairProjectKind::XenoempathyDome ) ) {
 					full_heal = true;
 				}
-			} else {
-				if ( triad == 0 &&
-				     ( input.facility == RepairFacilityKind::CommandCenter ||
-				       ( own_project && input.project == RepairProjectKind::CommandNexus ) ) ) {
+			}
+			else {
+				if ( triad == 0 && ( input.facility == RepairFacilityKind::CommandCenter || ( own_project && input.project == RepairProjectKind::CommandNexus ) ) ) {
 					full_heal = true;
-				} else if ( triad == 1 &&
-				            ( input.facility == RepairFacilityKind::NavalYard ||
-				              ( own_project && input.project == RepairProjectKind::MaritimeControlCenter ) ) ) {
+				}
+				else if ( triad == 1 && ( input.facility == RepairFacilityKind::NavalYard || ( own_project && input.project == RepairProjectKind::MaritimeControlCenter ) ) ) {
 					full_heal = true;
-				} else if ( triad == 2 &&
-				            ( input.facility == RepairFacilityKind::AerospaceComplex ||
-				              ( own_project && input.project == RepairProjectKind::CloudbaseAcademy ) ) ) {
+				}
+				else if ( triad == 2 && ( input.facility == RepairFacilityKind::AerospaceComplex || ( own_project && input.project == RepairProjectKind::CloudbaseAcademy ) ) ) {
 					full_heal = true;
 				}
 			}
@@ -184,18 +175,22 @@ inline RepairPhaseResult EvaluateRepairPhase( const RepairPhaseInput& input ) {
 			if ( input.sentry ) {
 				order = 0;
 			}
-		} else {
+		}
+		else {
 			int rate = 1;
 			if ( input.friendly ) {
 				rate += 1;
 			}
 			if ( input.site == RepairSiteKind::Base ) {
 				rate += 1;
-			} else if ( input.site == RepairSiteKind::Bunker && triad == 0 ) {
+			}
+			else if ( input.site == RepairSiteKind::Bunker && triad == 0 ) {
 				rate += 1;
-			} else if ( input.site == RepairSiteKind::Airbase && triad == 2 ) {
+			}
+			else if ( input.site == RepairSiteKind::Airbase && triad == 2 ) {
 				rate += 1;
-			} else if ( input.site == RepairSiteKind::Fungus ) {
+			}
+			else if ( input.site == RepairSiteKind::Fungus ) {
 				if ( is_native ) {
 					rate += 1;
 				}
@@ -205,12 +200,7 @@ inline RepairPhaseResult EvaluateRepairPhase( const RepairPhaseInput& input ) {
 			}
 
 			const bool can_full_repair_site =
-				( input.site == RepairSiteKind::Base ) ||
-				( input.site == RepairSiteKind::RiotingBase ) ||
-				( input.site == RepairSiteKind::Bunker && triad == 0 ) ||
-				( input.site == RepairSiteKind::Airbase && triad == 2 ) ||
-				( input.site == RepairSiteKind::Fungus &&
-				  ( is_native || ( own_project && input.project == RepairProjectKind::XenoempathyDome ) ) );
+				( input.site == RepairSiteKind::Base ) || ( input.site == RepairSiteKind::RiotingBase ) || ( input.site == RepairSiteKind::Bunker && triad == 0 ) || ( input.site == RepairSiteKind::Airbase && triad == 2 ) || ( input.site == RepairSiteKind::Fungus && ( is_native || ( own_project && input.project == RepairProjectKind::XenoempathyDome ) ) );
 			const int min_damage = can_full_repair_site ? 0 : ( 2 * input.reactor );
 			if ( damage > min_damage ) {
 				damage = std::max( min_damage, damage - rate * input.reactor );
@@ -258,15 +248,19 @@ inline MonolithEncounterResult EvaluateMonolithEncounter( const MonolithEncounte
 
 	if ( IsBattleOgreUnit( input.unit ) ) {
 		out.checkpoint = MonolithCheckpoint::EncounterExit;
-	} else if ( input.sentry && !input.multiplayer_active ) {
+	}
+	else if ( input.sentry && !input.multiplayer_active ) {
 		out.checkpoint = MonolithCheckpoint::EncounterExit;
-	} else if ( damage > 0 ) {
+	}
+	else if ( damage > 0 ) {
 		damage = 0;
 		out.checkpoint = MonolithCheckpoint::BeforeUnitSkip;
-	} else if ( input.unit == RepairUnitKind::Colony ) {
+	}
+	else if ( input.unit == RepairUnitKind::Colony ) {
 		state |= 256;
 		out.checkpoint = MonolithCheckpoint::EncounterExit;
-	} else {
+	}
+	else {
 		out.checkpoint = MonolithCheckpoint::BeforeUpgrade;
 	}
 
@@ -282,6 +276,6 @@ inline MonolithEncounterResult EvaluateMonolithEncounter( const MonolithEncounte
 	return out;
 }
 
-} // namespace unit
-} // namespace backend
-} // namespace game
+}
+}
+}// namespace game::backend::unit

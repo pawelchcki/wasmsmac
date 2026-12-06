@@ -85,7 +85,7 @@ inline SmaxProjectEnergyResult EvaluateSmaxProjectEnergy( const SmaxProjectEnerg
 
 	result.before_stockpile = base::ApplySliderImbalancePenalty(
 		result.after_projects,
-		0, // Active faction EFFIC is 0 in this contract.
+		0,// Active faction EFFIC is 0 in this contract.
 		input.psych_tenths,
 		input.labs_tenths );
 
@@ -103,4 +103,4 @@ inline SmaxProjectEnergyResult EvaluateSmaxProjectEnergy( const SmaxProjectEnerg
 	return result;
 }
 
-} // namespace game::backend::faction
+}// namespace game::backend::faction

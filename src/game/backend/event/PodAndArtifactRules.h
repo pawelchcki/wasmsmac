@@ -33,7 +33,7 @@ struct MonolithInterestResult {
 };
 
 inline MonolithInterestResult EvaluateMonolithInterest( const MonolithInterestInput& input ) {
-	int effective = input.morale;
+	int effective = 0;
 	if ( input.weapon_rating == -1 ) {
 		effective = std::clamp( input.morale, 0, 6 );
 	}
@@ -208,8 +208,8 @@ inline ArtifactStudyResult EvaluateArtifactStudy( const ArtifactStudyInput& inpu
 	result.seed_after = input.seed;
 	result.player_flags = input.player_flags
 		| ( ( input.player_flags & kPlayerFlagArtifactStudiedFirst ) == 0u
-			? kPlayerFlagArtifactStudiedFirst
-			: kPlayerFlagArtifactStudiedAgain );
+				? kPlayerFlagArtifactStudiedFirst
+				: kPlayerFlagArtifactStudiedAgain );
 	if ( input.base >= 0 ) {
 		result.base_flags = kBaseFlagArtifactLinked;
 	}
@@ -217,18 +217,18 @@ inline ArtifactStudyResult EvaluateArtifactStudy( const ArtifactStudyInput& inpu
 	struct TechNode {
 		int id;
 		int own_bit;
-		int enable_bit; // -1 means always enabled
+		int enable_bit;// -1 means always enabled
 		int prereq_a_bit;
 		int prereq_b_bit;
 	};
-	static constexpr std::array< TechNode, 6 > kGraph = {{
+	static constexpr std::array< TechNode, 6 > kGraph = { {
 		{ 0, 0, -1, -1, -1 },
 		{ 1, 1, -1, -1, -1 },
 		{ 2, 2, 0, 0, -1 },
 		{ 12, 3, 1, 0, 1 },
 		{ 39, 4, 2, 2, 3 },
 		{ 80, 5, 3, 1, -1 },
-	}};
+	} };
 
 	const auto is_node_enabled = [ & ]( const int idx ) -> bool {
 		const auto& n = kGraph[ static_cast< size_t >( idx ) ];
@@ -310,4 +310,4 @@ inline bool EvaluateArtifactTechLeap( const ArtifactTechLeapInput& input ) {
 	return true;
 }
 
-} // namespace game::backend::event
+}// namespace game::backend::event

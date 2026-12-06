@@ -75,8 +75,7 @@ inline void ApplyTreatyOn(
 	int& combat_b,
 	int& ambience,
 	const bool involves_current,
-	uint32_t mask
-) {
+	uint32_t mask ) {
 	if ( ( mask & kTreatyBitPeaceMask ) != 0u ) {
 		if ( ( mask & kTreatyBitPact ) != 0u ) {
 			mask |= kTreatyBitTreaty;
@@ -108,8 +107,7 @@ inline void ApplyTreatyOff(
 	uint32_t& status_b,
 	uint32_t& agenda_a,
 	uint32_t& agenda_b,
-	const uint32_t mask
-) {
+	const uint32_t mask ) {
 	status_a &= ~mask;
 	status_b &= ~mask;
 	if ( ( mask & kTreatyBitPeaceMask ) != 0u ) {
@@ -229,9 +227,9 @@ inline SurrenderEvaluationResult EvaluateSurrenderEligibility( const SurrenderEv
 
 	const int tribute_demand =
 		( input.rival_rank <= 4
-			&& ( input.rival_status & kTreatyBitVendetta ) != 0u
-			&& ( input.rival_status & 0x40000u ) == 0u
-			&& ( input.rival_agenda & 0x8u ) == 0u )
+		  && ( input.rival_status & kTreatyBitVendetta ) != 0u
+		  && ( input.rival_status & 0x40000u ) == 0u
+		  && ( input.rival_agenda & 0x8u ) == 0u )
 		? 0
 		: 50;
 
@@ -515,4 +513,4 @@ inline ContactInvitationResult EvaluateContactInvitation( const ContactInvitatio
 	};
 }
 
-} // namespace game::backend::diplomacy
+}// namespace game::backend::diplomacy

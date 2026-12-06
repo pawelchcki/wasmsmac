@@ -18,14 +18,14 @@ namespace game::backend::faction {
 // ============================================================================
 
 struct GeneratorBaseRecord {
-	int owner = 1;           // 1..7
-	int population = 1;      // 1..127
-	uint32_t facility_bits = 0; // bit 0: fac 39, bit 1: fac 40 (Subspace Generator), bit 2: fac 41
+	int owner = 1;             // 1..7
+	int population = 1;        // 1..127
+	uint32_t facility_bits = 0;// bit 0: fac 39, bit 1: fac 40 (Subspace Generator), bit 2: fac 41
 };
 
 struct GeneratorCensusInput {
-	uint8_t alien_mask = 0;      // bits 1..7
-	int minimum_population = 10; // 1..999
+	uint8_t alien_mask = 0;     // bits 1..7
+	int minimum_population = 10;// 1..999
 	std::span< const GeneratorBaseRecord > bases = {};
 };
 
@@ -73,8 +73,8 @@ struct CouncilConveneInput {
 	uint8_t alien_mask = 0;
 	uint8_t living_mask = 0;
 	uint8_t human_mask = 0;
-	int current_player = 1; // 1..7
-	int guild_owner = 0;    // 0 (absent) or 1..7
+	int current_player = 1;// 1..7
+	int guild_owner = 0;   // 0 (absent) or 1..7
 	std::array< uint8_t, 7 > commlink_masks = {};
 	std::array< uint8_t, 7 > alternate_contact_masks = {};
 	int sunspot_turns = 0;
@@ -98,23 +98,18 @@ inline std::array< FactionConvenePermission, 7 > EvaluateCouncilConvene(
 		auto& row = out[ static_cast< size_t >( f - 1 ) ];
 		row.faction = f;
 		const uint8_t fbit = static_cast< uint8_t >( 1u << f );
-		if ( ( input.disable_council && !( input.editor && input.omniscient ) ) ||
-		     input.sunspot_turns > 0 ||
-		     ( input.alien_mask & fbit ) != 0u ||
-		     ( input.pbem && input.session_pending ) ) {
+		if ( ( input.disable_council && !( input.editor && input.omniscient ) ) || input.sunspot_turns > 0 || ( input.alien_mask & fbit ) != 0u || ( input.pbem && input.session_pending ) ) {
 			row.can_convene = false;
 			continue;
 		}
 		const bool bypass_contacts =
-			( input.guild_owner == f ) ||
-			( f == input.current_player && ( input.human_mask & fbit ) != 0u && input.omniscient );
+			( input.guild_owner == f ) || ( f == input.current_player && ( input.human_mask & fbit ) != 0u && input.omniscient );
 		if ( bypass_contacts ) {
 			row.can_convene = true;
 			continue;
 		}
 		const uint8_t contacts = static_cast< uint8_t >(
-			input.commlink_masks[ static_cast< size_t >( f - 1 ) ] |
-			input.alternate_contact_masks[ static_cast< size_t >( f - 1 ) ] );
+			input.commlink_masks[ static_cast< size_t >( f - 1 ) ] | input.alternate_contact_masks[ static_cast< size_t >( f - 1 ) ] );
 		bool all_contacted = true;
 		for ( int other = 1; other <= 7; ++other ) {
 			if ( other == f ) {
@@ -153,10 +148,10 @@ enum class NexusLandmarkKind : int {
 struct NexusTileRecord {
 	int x = 0;
 	int y = 0;
-	int owner = -1;            // -1..7
-	uint8_t visibility = 0;    // bits 1..7
+	int owner = -1;        // -1..7
+	uint8_t visibility = 0;// bits 1..7
 	NexusLandmarkKind landmark = NexusLandmarkKind::None;
-	int code = 0;              // 0..127; 0 denotes center tile
+	int code = 0;// 0..127; 0 denotes center tile
 	bool disabled = false;
 };
 
@@ -184,10 +179,8 @@ inline std::array< FactionNexusRow, 7 > EvaluateManifoldNexusRoster(
 		bool has_nexus = false;
 		for ( const auto& tile : input.tiles ) {
 			const bool is_nexus =
-				tile.landmark == NexusLandmarkKind::Nexus ||
-				tile.landmark == NexusLandmarkKind::NexusAndFossil;
-			if ( is_nexus && !tile.disabled && tile.code == 0 &&
-			     tile.owner == f && ( tile.visibility & fbit ) != 0u ) {
+				tile.landmark == NexusLandmarkKind::Nexus || tile.landmark == NexusLandmarkKind::NexusAndFossil;
+			if ( is_nexus && !tile.disabled && tile.code == 0 && tile.owner == f && ( tile.visibility & fbit ) != 0u ) {
 				has_nexus = true;
 				break;
 			}
@@ -218,17 +211,17 @@ enum class AbilityTechGate : int {
 };
 
 struct FreeAbilityRule {
-	int slot = 0; // 0..28
+	int slot = 0;// 0..28
 	AbilityTechGate gate = AbilityTechGate::Never;
 };
 
 struct PrototypeAbilityQuery {
-	int design = 0;          // 0..511 (0..63 shared, 64*f..64*f+63 faction f)
-	int weapon = 0;          // 0..25 (21 = probe module)
+	int design = 0;// 0..511 (0..63 shared, 64*f..64*f+63 faction f)
+	int weapon = 0;// 0..25 (21 = probe module)
 	bool alien = false;
 	uint32_t installed_mask = 0;
 	uint32_t query_mask = 0;
-	int nethack_owner = -1;  // -1 absent, or 0..7
+	int nethack_owner = -1;// -1 absent, or 0..7
 	std::span< const FreeAbilityRule > free_rules = {};
 };
 
@@ -248,15 +241,11 @@ inline bool EvaluatePrototypeHasAbility( const PrototypeAbilityQuery& input ) {
 		if ( input.alien && input.query_mask == kDeepRadarBit ) {
 			return true;
 		}
-		if ( input.weapon == kProbeWeapon &&
-		     input.nethack_owner == owner &&
-		     input.query_mask == kAlgorithmicEnhancementBit ) {
+		if ( input.weapon == kProbeWeapon && input.nethack_owner == owner && input.query_mask == kAlgorithmicEnhancementBit ) {
 			return true;
 		}
 		for ( const auto& rule : input.free_rules ) {
-			if ( rule.slot >= 0 && rule.slot <= 28 &&
-			     ( rule.gate == AbilityTechGate::Always || rule.gate == AbilityTechGate::Known ) &&
-			     ( input.query_mask & ( 1u << rule.slot ) ) != 0u ) {
+			if ( rule.slot >= 0 && rule.slot <= 28 && ( rule.gate == AbilityTechGate::Always || rule.gate == AbilityTechGate::Known ) && ( input.query_mask & ( 1u << rule.slot ) ) != 0u ) {
 				return true;
 			}
 		}
@@ -323,8 +312,7 @@ inline SmaxFactionPsychResult EvaluateSmaxFactionPsych( const SmaxFactionPsychIn
 			if ( unit == SmaxGarrisonUnitKind::PoliceInfantry ) {
 				++bonus_units;
 			}
-			else if ( input.wormpolice &&
-			          ( unit == SmaxGarrisonUnitKind::MindWorms || unit == SmaxGarrisonUnitKind::SporeLauncher ) ) {
+			else if ( input.wormpolice && ( unit == SmaxGarrisonUnitKind::MindWorms || unit == SmaxGarrisonUnitKind::SporeLauncher ) ) {
 				++bonus_units;
 			}
 		}
@@ -383,11 +371,7 @@ inline TechShareResult EvaluateTechShare( const TechShareInput& input ) {
 			continue;
 		}
 		const bool visible =
-			!require_intel ||
-			( input.pacts & obit ) != 0u ||
-			( input.infiltrated & obit ) != 0u ||
-			( input.guild_owner == input.recipient ) ||
-			( input.governor == input.recipient && ( input.aliens & obit ) == 0u );
+			!require_intel || ( input.pacts & obit ) != 0u || ( input.infiltrated & obit ) != 0u || ( input.guild_owner == input.recipient ) || ( input.governor == input.recipient && ( input.aliens & obit ) == 0u );
 		if ( visible ) {
 			++counted;
 		}
@@ -446,4 +430,4 @@ inline TechConquestResult EvaluateTechConquest( const TechConquestInput& input )
 	return result;
 }
 
-} // namespace game::backend::faction
+}// namespace game::backend::faction

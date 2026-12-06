@@ -30,8 +30,8 @@ inline constexpr uint32_t kGameLcgIncrement = 1013904223u;
 struct TechValuationInput {
 	int faction = 1;
 	int tech = 0;
-	std::array< int, 4 > weights = {};    // Explore, Discover, Build, Conquer
-	std::array< int, 4 > priorities = {}; // 0 or 1 each
+	std::array< int, 4 > weights = {};   // Explore, Discover, Build, Conquer
+	std::array< int, 4 > priorities = {};// 0 or 1 each
 	bool human = false;
 	bool blind = false;
 	uint8_t owners = 0;
@@ -155,8 +155,7 @@ inline uint32_t AdvanceTechSelectionRng( uint32_t& seed ) {
 
 inline TechSelectionResult SelectResearchTech(
 	const TechSelectionInput& input,
-	std::span< const TechChoiceEntry > choices
-) {
+	std::span< const TechChoiceEntry > choices ) {
 	std::vector< TechChoiceEntry > ordered( choices.begin(), choices.end() );
 	std::sort( ordered.begin(), ordered.end(), []( const TechChoiceEntry& a, const TechChoiceEntry& b ) {
 		return a.id < b.id;
@@ -210,6 +209,6 @@ inline TechSelectionResult SelectResearchTech(
 	return { best_id, seed };
 }
 
-} // namespace technology
-} // namespace backend
-} // namespace game
+}
+}
+}// namespace game::backend::technology

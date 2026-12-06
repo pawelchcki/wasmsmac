@@ -279,7 +279,7 @@ std::string Evaluate( std::istringstream& input ) {
 	throw std::invalid_argument( "Unsupported candidate operation: " + op );
 }
 
-} // namespace
+}// namespace
 
 int main() {
 	std::ios::sync_with_stdio( false );

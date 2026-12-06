@@ -69,8 +69,8 @@ inline SensorQueryResult EvaluateSensorSource( const SensorQueryInput& input ) {
 
 	int source = 0;
 	if ( best_base->survey && best_dist <= 2
-		&& ( ( input.x - best_base->x ) & 1 ) == 0
-		&& ( ( input.y - best_base->y ) & 1 ) == 0 ) {
+		 && ( ( input.x - best_base->x ) & 1 ) == 0
+		 && ( ( input.y - best_base->y ) & 1 ) == 0 ) {
 		source = 2;
 	}
 	return SensorQueryResult{
@@ -108,16 +108,16 @@ struct DesignAvailabilityResult {
 };
 
 inline int EvaluateCoastNeighborIndex( const int bx, const int by, const bool flat, const uint32_t sea_tiles ) {
-	static constexpr std::array< std::array< int, 3 >, 8 > kDirs = {{
-		{  1, -1, 1 },
-		{  2,  0, 2 },
-		{  1,  1, 3 },
-		{  0,  2, 4 },
-		{ -1,  1, 5 },
-		{ -2,  0, 6 },
+	static constexpr std::array< std::array< int, 3 >, 8 > kDirs = { {
+		{ 1, -1, 1 },
+		{ 2, 0, 2 },
+		{ 1, 1, 3 },
+		{ 0, 2, 4 },
+		{ -1, 1, 5 },
+		{ -2, 0, 6 },
 		{ -1, -1, 7 },
-		{  0, -2, 8 },
-	}};
+		{ 0, -2, 8 },
+	} };
 	for ( const auto& dir : kDirs ) {
 		int nx = bx + dir[ 0 ];
 		const int ny = by + dir[ 1 ];
@@ -150,7 +150,7 @@ inline DesignAvailabilityResult EvaluateDesignAvailability( const DesignAvailabi
 
 	bool avail = true;
 	if ( !input.active || input.faction < 0 || input.faction > 7
-		|| ( input.obsolete & ( 1u << static_cast< unsigned >( input.faction ) ) ) != 0u ) {
+		 || ( input.obsolete & ( 1u << static_cast< unsigned >( input.faction ) ) ) != 0u ) {
 		avail = false;
 	}
 	else if ( input.slot >= 64 ) {
@@ -172,7 +172,7 @@ inline DesignAvailabilityResult EvaluateDesignAvailability( const DesignAvailabi
 			const bool enabled = ( input.prereq_a == -1 )
 				|| ( input.prereq_a >= 0 && input.prereq_b != -2 );
 			if ( !enabled
-				|| ( input.tech_owners & ( 1u << static_cast< unsigned >( input.faction ) ) ) == 0u ) {
+				 || ( input.tech_owners & ( 1u << static_cast< unsigned >( input.faction ) ) ) == 0u ) {
 				avail = false;
 			}
 		}
@@ -380,14 +380,14 @@ inline StackTransferResult EvaluateStackTransfer( const StackTransferInput& inpu
 		int capacity;
 		bool missile;
 	};
-	static constexpr std::array< SyntheticDesign, 6 > kDesigns = {{
-		{ 0,  1,  1, 0x00000u,   1, 0, 0, false },
-		{ 1, -1, -1, 0x08000u,   8, 2, 4, false },
-		{ 2, 12,  3, 0x10000u, 127, 1, 0, false },
-		{ 0,  0,  4, 0x18000u,  16, 6, 0, false },
-		{ 1,  4,  2, 0x01000u,  21, 7, 6, false },
-		{ 2, 99,  1, 0x08000u,  64, 3, 0, true  },
-	}};
+	static constexpr std::array< SyntheticDesign, 6 > kDesigns = { {
+		{ 0, 1, 1, 0x00000u, 1, 0, 0, false },
+		{ 1, -1, -1, 0x08000u, 8, 2, 4, false },
+		{ 2, 12, 3, 0x10000u, 127, 1, 0, false },
+		{ 0, 0, 4, 0x18000u, 16, 6, 0, false },
+		{ 1, 4, 2, 0x01000u, 21, 7, 6, false },
+		{ 2, 99, 1, 0x08000u, 64, 3, 0, true },
+	} };
 
 	StackTransferResult result;
 	std::vector< int > src( input.source.begin(), input.source.end() );
@@ -492,4 +492,4 @@ inline StackTransferResult EvaluateStackTransfer( const StackTransferInput& inpu
 	return result;
 }
 
-} // namespace game::backend::event
+}// namespace game::backend::event

@@ -85,14 +85,14 @@ enum class WithdrawalCheckpoint {
 };
 
 struct PromoteInput {
-	int morale = 0; // 0..6
-	int social = 0; // -4..4
-	int faction_morale = 0; // -3..3
+	int morale = 0;        // 0..6
+	int social = 0;        // -4..4
+	int faction_morale = 0;// -3..3
 	PromotionHomeKind home = PromotionHomeKind::None;
 	PromotionWeaponKind weapon = PromotionWeaponKind::Conventional;
 	PromotionPlanKind plan = PromotionPlanKind::Combat;
 	bool missile = false;
-	int armor = 1; // >= 1
+	int armor = 1;// >= 1
 	PromotionProjectOwner command_nexus = PromotionProjectOwner::Absent;
 	PromotionProjectOwner citizens_defense = PromotionProjectOwner::Absent;
 	uint32_t seed = 0;
@@ -109,13 +109,13 @@ struct PromoteOutput {
 };
 
 struct MonolithInput {
-	int morale = 0; // 0..6
-	int social = 0; // -4..4
-	int faction_morale = 0; // -3..3
+	int morale = 0;        // 0..6
+	int social = 0;        // -4..4
+	int faction_morale = 0;// -3..3
 	PromotionHomeKind home = PromotionHomeKind::None;
 	PromotionWeaponKind weapon = PromotionWeaponKind::Conventional;
 	bool already_upgraded = false;
-	int damage = 0; // 0..9
+	int damage = 0;// 0..9
 	bool visited = false;
 	int turn = 99;
 	uint32_t seed = 0;
@@ -138,7 +138,7 @@ struct MonolithOutput {
 struct RetreatInput {
 	RetreatChassis attacker = RetreatChassis::Infantry;
 	RetreatChassis defender = RetreatChassis::Infantry;
-	int reactor = 1; // 1..4
+	int reactor = 1;// 1..4
 	int damage = 0; // 0 .. 10*reactor - 1
 	PromotionWeaponKind weapon = PromotionWeaponKind::Conventional;
 	bool hold = false;
@@ -147,7 +147,7 @@ struct RetreatInput {
 	bool wave = false;
 	RetreatTerrain terrain = RetreatTerrain::Open;
 	int stack_size = 1; // 1..3
-	int combat_type = 0; // 0..3
+	int combat_type = 0;// 0..3
 };
 
 struct RetreatOutput {
@@ -158,17 +158,17 @@ struct RetreatOutput {
 
 struct WithdrawalInput {
 	RetreatChassis defender = RetreatChassis::Speeder;
-	int damage = 0; // 0..9
-	int offense_strength = 1; // >= 1
-	int defense_strength = 1; // >= 1
+	int damage = 0;          // 0..9
+	int offense_strength = 1;// >= 1
+	int defense_strength = 1;// >= 1
 	WithdrawalObstacle obstacle = WithdrawalObstacle::Water;
-	int blocked = 0; // 0..7 bitmask: 1=NE, 2=E, 4=SE
+	int blocked = 0;// 0..7 bitmask: 1=NE, 2=E, 4=SE
 	uint32_t seed = 0;
 };
 
 struct WithdrawalUnitState {
 	std::array< int, 2 > position = { 0, 0 };
-	std::array< int, 2 > links = { -1, -1 }; // [next, previous]
+	std::array< int, 2 > links = { -1, -1 };// [next, previous]
 	int damage = 0;
 };
 
@@ -178,18 +178,18 @@ struct WithdrawalOutput {
 	int defender_moved = 0;
 	std::vector< std::array< int, 2 > > rounds;
 	std::array< WithdrawalUnitState, 2 > units;
-	std::vector< std::array< int, 3 > > occupied_tiles; // [x, y, owner]
+	std::vector< std::array< int, 3 > > occupied_tiles;// [x, y, owner]
 	uint32_t seed_after = 0;
 };
 
 struct StackOrderInput {
-	std::vector< int > order; // permutation of 0..n-1 (1..4 elements)
-	int selected = 0; // 0..n-1
+	std::vector< int > order;// permutation of 0..n-1 (1..4 elements)
+	int selected = 0;        // 0..n-1
 };
 
 struct StackOrderUnit {
 	std::array< int, 2 > position = { 0, 0 };
-	std::array< int, 2 > links = { -1, -1 }; // [next, previous]
+	std::array< int, 2 > links = { -1, -1 };// [next, previous]
 	int morale = 0;
 };
 
@@ -205,8 +205,7 @@ constexpr int ComputeEffectiveUnitMorale(
 	const int social,
 	const int faction_morale,
 	const PromotionHomeKind home,
-	const PromotionWeaponKind weapon
-) {
+	const PromotionWeaponKind weapon ) {
 	if ( weapon == PromotionWeaponKind::Psi ) {
 		return std::clamp( stored_morale, 0, 6 );
 	}
@@ -225,12 +224,18 @@ constexpr int ComputeEffectiveUnitMorale(
 
 constexpr int ChassisBaseSpeed( const RetreatChassis chassis ) {
 	switch ( chassis ) {
-		case RetreatChassis::Infantry: return 1;
-		case RetreatChassis::Speeder: return 2;
-		case RetreatChassis::Hovertank: return 3;
-		case RetreatChassis::Foil: return 4;
-		case RetreatChassis::Cruiser: return 6;
-		case RetreatChassis::Needlejet: return 8;
+		case RetreatChassis::Infantry:
+			return 1;
+		case RetreatChassis::Speeder:
+			return 2;
+		case RetreatChassis::Hovertank:
+			return 3;
+		case RetreatChassis::Foil:
+			return 4;
+		case RetreatChassis::Cruiser:
+			return 6;
+		case RetreatChassis::Needlejet:
+			return 8;
 	}
 	return 1;
 }
@@ -253,13 +258,12 @@ constexpr CombatTriad ChassisTriad( const RetreatChassis chassis ) {
 constexpr int ComputeVehicleRoadSpeed(
 	const RetreatChassis chassis,
 	const int reactor,
-	const int damage
-) {
+	const int damage ) {
 	const int base = ChassisBaseSpeed( chassis );
 	const CombatTriad triad = ChassisTriad( chassis );
 	const int max_hp = 10 * reactor;
 	const int hp = max_hp - damage;
-	int eff = base;
+	int eff = 0;
 	if ( triad == CombatTriad::Air ) {
 		eff = base + 2 * reactor;
 	}
@@ -273,23 +277,16 @@ constexpr int ComputeVehicleRoadSpeed(
 }
 
 inline PromoteOutput EvaluatePromote( const PromoteInput& input ) {
-	if ( input.morale < 0 || input.morale > 6 ||
-	     input.social < -4 || input.social > 4 ||
-	     input.faction_morale < -3 || input.faction_morale > 3 ||
-	     input.armor < 1 ) {
+	if ( input.morale < 0 || input.morale > 6 || input.social < -4 || input.social > 4 || input.faction_morale < -3 || input.faction_morale > 3 || input.armor < 1 ) {
 		throw std::out_of_range( "Invalid promote input" );
 	}
 
 	const int eff_before = ComputeEffectiveUnitMorale(
-		input.morale, input.social, input.faction_morale, input.home, input.weapon
-	);
+		input.morale, input.social, input.faction_morale, input.home, input.weapon );
 	int morale = input.morale;
 	MsvcrtRng rng{ input.seed };
 
-	const bool eligible = !input.missile &&
-	                      ( input.plan == PromotionPlanKind::Combat ||
-	                        input.plan == PromotionPlanKind::Transport ||
-	                        input.armor > 1 );
+	const bool eligible = !input.missile && ( input.plan == PromotionPlanKind::Combat || input.plan == PromotionPlanKind::Transport || input.armor > 1 );
 	if ( eligible && morale < 6 && eff_before < 6 ) {
 		if ( eff_before < 3 ) {
 			++morale;
@@ -300,8 +297,7 @@ inline PromoteOutput EvaluatePromote( const PromoteInput& input ) {
 	}
 
 	const int eff_after = ComputeEffectiveUnitMorale(
-		morale, input.social, input.faction_morale, input.home, input.weapon
-	);
+		morale, input.social, input.faction_morale, input.home, input.weapon );
 
 	return PromoteOutput{
 		.morale = morale,
@@ -315,10 +311,7 @@ inline PromoteOutput EvaluatePromote( const PromoteInput& input ) {
 }
 
 inline MonolithOutput EvaluateMonolith( const MonolithInput& input ) {
-	if ( input.morale < 0 || input.morale > 6 ||
-	     input.social < -4 || input.social > 4 ||
-	     input.faction_morale < -3 || input.faction_morale > 3 ||
-	     input.damage < 0 || input.damage > 9 || input.turn < 0 ) {
+	if ( input.morale < 0 || input.morale > 6 || input.social < -4 || input.social > 4 || input.faction_morale < -3 || input.faction_morale > 3 || input.damage < 0 || input.damage > 9 || input.turn < 0 ) {
 		throw std::out_of_range( "Invalid monolith input" );
 	}
 
@@ -343,8 +336,7 @@ inline MonolithOutput EvaluateMonolith( const MonolithInput& input ) {
 	};
 
 	const int eff_before = ComputeEffectiveUnitMorale(
-		morale, input.social, input.faction_morale, input.home, input.weapon
-	);
+		morale, input.social, input.faction_morale, input.home, input.weapon );
 	const int want_before = want_monolith( morale, eff_before, upgraded, input.weapon );
 
 	bool used = false;
@@ -375,8 +367,7 @@ inline MonolithOutput EvaluateMonolith( const MonolithInput& input ) {
 	}
 
 	const int eff_after = ComputeEffectiveUnitMorale(
-		morale, input.social, input.faction_morale, input.home, input.weapon
-	);
+		morale, input.social, input.faction_morale, input.home, input.weapon );
 	int movement_spent = 0;
 	if ( used ) {
 		const int speed = 1 + ( ( eff_after >= 6 && input.weapon != PromotionWeaponKind::Psi ) ? 1 : 0 );
@@ -400,10 +391,7 @@ inline MonolithOutput EvaluateMonolith( const MonolithInput& input ) {
 }
 
 inline RetreatOutput EvaluateRetreat( const RetreatInput& input ) {
-	if ( input.reactor < 1 || input.reactor > 4 ||
-	     input.damage < 0 || input.damage >= 10 * input.reactor ||
-	     input.stack_size < 1 || input.stack_size > 3 ||
-	     input.combat_type < 0 || input.combat_type > 3 ) {
+	if ( input.reactor < 1 || input.reactor > 4 || input.damage < 0 || input.damage >= 10 * input.reactor || input.stack_size < 1 || input.stack_size > 3 || input.combat_type < 0 || input.combat_type > 3 ) {
 		throw std::out_of_range( "Invalid retreat input" );
 	}
 
@@ -411,16 +399,7 @@ inline RetreatOutput EvaluateRetreat( const RetreatInput& input ) {
 	const int def_speed = ComputeVehicleRoadSpeed( input.defender, input.reactor, input.damage );
 	const int hp = 10 * input.reactor - input.damage;
 	const bool eligible =
-		def_speed > att_speed &&
-		ChassisTriad( input.defender ) != CombatTriad::Air &&
-		ChassisTriad( input.attacker ) != CombatTriad::Air &&
-		input.weapon != PromotionWeaponKind::Unarmed &&
-		!input.hold &&
-		!input.state_40 &&
-		( !input.jammer || input.wave ) &&
-		input.terrain == RetreatTerrain::Open &&
-		input.stack_size == 1 &&
-		input.combat_type == 0;
+		def_speed > att_speed && ChassisTriad( input.defender ) != CombatTriad::Air && ChassisTriad( input.attacker ) != CombatTriad::Air && input.weapon != PromotionWeaponKind::Unarmed && !input.hold && !input.state_40 && ( !input.jammer || input.wave ) && input.terrain == RetreatTerrain::Open && input.stack_size == 1 && input.combat_type == 0;
 
 	return RetreatOutput{
 		.attacker_speed = att_speed,
@@ -430,9 +409,7 @@ inline RetreatOutput EvaluateRetreat( const RetreatInput& input ) {
 }
 
 inline WithdrawalOutput EvaluateWithdrawal( const WithdrawalInput& input ) {
-	if ( input.damage < 0 || input.damage > 9 ||
-	     input.offense_strength < 1 || input.defense_strength < 1 ||
-	     input.blocked < 0 || input.blocked > 7 ) {
+	if ( input.damage < 0 || input.damage > 9 || input.offense_strength < 1 || input.defense_strength < 1 || input.blocked < 0 || input.blocked > 7 ) {
 		throw std::out_of_range( "Invalid withdrawal input" );
 	}
 
@@ -451,9 +428,9 @@ inline WithdrawalOutput EvaluateWithdrawal( const WithdrawalInput& input ) {
 	std::vector< std::array< int, 2 > > rounds;
 
 	constexpr std::array< std::pair< int, std::array< int, 2 > >, 3 > kEscapeOrder = { {
-		{ 2, { 6, 4 } }, // East
-		{ 1, { 5, 3 } }, // Northeast
-		{ 4, { 5, 5 } }, // Southeast
+		{ 2, { 6, 4 } },// East
+		{ 1, { 5, 3 } },// Northeast
+		{ 4, { 5, 5 } },// Southeast
 	} };
 
 	while ( att_dmg < 10 && def_dmg < 10 ) {
@@ -551,4 +528,4 @@ inline StackOrderOutput EvaluateStackOrder( const StackOrderInput& input ) {
 	return out;
 }
 
-} // namespace game::backend::combat
+}// namespace game::backend::combat

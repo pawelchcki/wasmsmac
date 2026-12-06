@@ -144,7 +144,8 @@ inline BaseCaptureResult EvaluateBaseCapture( const BaseCaptureInput& input ) {
 			}
 			other_facilities[ best_idx ].push_back( kFacilityHeadquarters );
 			result.defender_credits -= kHqRelocationCost;
-		} else if ( result.market_deadline > input.current_turn && result.market_reserve > 0 ) {
+		}
+		else if ( result.market_deadline > input.current_turn && result.market_reserve > 0 ) {
 			const int captor_share = result.market_reserve / 2;
 			result.captor_credits += captor_share;
 			result.defender_credits += result.market_reserve - captor_share;
@@ -164,7 +165,8 @@ inline BaseCaptureResult EvaluateBaseCapture( const BaseCaptureInput& input ) {
 	if ( !input.probe && !input.recapture && !input.protected_home && !is_objective ) {
 		if ( input.population > 1 ) {
 			new_population = input.population - 1;
-		} else if ( input.visible ) {
+		}
+		else if ( input.visible ) {
 			destroyed = true;
 			new_population = 0;
 		}
@@ -179,15 +181,17 @@ inline BaseCaptureResult EvaluateBaseCapture( const BaseCaptureInput& input ) {
 					surviving_facilities.push_back( fid );
 				}
 			}
-		} else if ( input.probe ) {
+		}
+		else if ( input.probe ) {
 			for ( const int fid : input.facilities ) {
 				if ( fid != kFacilityHeadquarters
-					&& fid != kFacilityChildrensCreche
-					&& fid != kFacilityPerimeterDefense ) {
+					 && fid != kFacilityChildrensCreche
+					 && fid != kFacilityPerimeterDefense ) {
 					surviving_facilities.push_back( fid );
 				}
 			}
-		} else {
+		}
+		else {
 			for ( int fid = 1; fid <= kMaxOrdinaryFacilityId; ++fid ) {
 				if ( fid == kFacilityPunishmentSphere ) {
 					if ( installed[ static_cast< size_t >( fid ) ] ) {
@@ -200,8 +204,8 @@ inline BaseCaptureResult EvaluateBaseCapture( const BaseCaptureInput& input ) {
 					continue;
 				}
 				if ( fid == kFacilityHeadquarters
-					|| fid == kFacilityChildrensCreche
-					|| fid == kFacilityPerimeterDefense ) {
+					 || fid == kFacilityChildrensCreche
+					 || fid == kFacilityPerimeterDefense ) {
 					continue;
 				}
 				if ( draw % 3 != 0 ) {
@@ -269,19 +273,21 @@ inline BaseCaptureResult EvaluateBaseCapture( const BaseCaptureInput& input ) {
 				acq.selected = 77;
 				acq.tech_77_owners = ( 1 << kCaptorFaction ) | ( 1 << kDefenderFaction );
 				acq.tech_77_source = kDefenderFaction;
-			} else {
+			}
+			else {
 				acq.selected = 9999;
 				acq.tech_77_owners = 0;
 				acq.tech_77_source = 0;
 			}
 			result.acquisition = acq;
 		}
-	} else {
+	}
+	else {
 		const int tech_ranking = 2 * input.shared_techs;
 		const int64_t bonus =
 			( static_cast< int64_t >( new_population + 1 )
-				* input.defender_only_techs
-				* ( tech_ranking + 3 ) )
+			  * input.defender_only_techs
+			  * ( tech_ranking + 3 ) )
 			/ 8;
 		result.captor_research += static_cast< int >( bonus );
 	}

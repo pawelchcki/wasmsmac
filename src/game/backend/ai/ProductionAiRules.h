@@ -28,8 +28,7 @@ struct ProductionClaimedInput {
 
 [[nodiscard]] inline int EvaluateProductionClaimed( const ProductionClaimedInput& in ) noexcept {
 	const std::array< ProductionPriorityRecommendation, 4 > slots = {
-		in.explore, in.discover, in.build, in.conquer
-	};
+		in.explore, in.discover, in.build, in.conquer };
 	for ( const auto& slot : slots ) {
 		if ( !slot.active && slot.item == in.item && in.score >= slot.score ) {
 			return 1;
@@ -128,9 +127,11 @@ struct ProductionFacilityUpkeepInput {
 		int best_reactor = 1;
 		if ( has_tech( 2 ) ) {
 			best_reactor = 4;
-		} else if ( has_tech( 1 ) ) {
+		}
+		else if ( has_tech( 1 ) ) {
 			best_reactor = 3;
-		} else if ( has_tech( 0 ) ) {
+		}
+		else if ( has_tech( 0 ) ) {
 			best_reactor = 2;
 		}
 		const int cap = ( in.difficulty + 1 ) / 2;
@@ -202,7 +203,8 @@ struct ProductionWantsPrototypeInput {
 			if ( alt.offense < in.design.offense ) {
 				continue;
 			}
-		} else {
+		}
+		else {
 			if ( alt.mode != in.design.mode ) {
 				continue;
 			}
@@ -262,11 +264,11 @@ struct ProductionUnitChoiceOutput {
 	out.talents = 0;
 
 	static constexpr std::array< std::array< int, 3 >, 5 > kYields = { {
-		{ 0, 0, 0 }, // Arid
-		{ 3, 0, 0 }, // Farm
-		{ 1, 2, 1 }, // Forest
-		{ 0, 4, 0 }, // Mine
-		{ 0, 1, 0 }, // Rocky
+		{ 0, 0, 0 },// Arid
+		{ 3, 0, 0 },// Farm
+		{ 1, 2, 1 },// Forest
+		{ 0, 4, 0 },// Mine
+		{ 0, 1, 0 },// Rocky
 	} };
 
 	const int ti = static_cast< int >( in.terrain );
@@ -294,7 +296,8 @@ struct ProductionUnitChoiceOutput {
 			out.selected_item = 2;
 			out.third_item = 2;
 			out.score = in.former_available ? 6144 : 0;
-		} else {
+		}
+		else {
 			out.selected_item = 128;
 			out.third_item = 128;
 			out.score = 4096;
@@ -308,12 +311,14 @@ struct ProductionUnitChoiceOutput {
 			out.third_item = 128;
 			out.score = 288;
 			out.selected_item = in.garrison ? 1 : 2;
-		} else if ( !in.garrison ) {
+		}
+		else if ( !in.garrison ) {
 			out.selected_item = 2;
 			out.second_item = ( in.population == 1 ) ? 99999 : 0;
 			out.third_item = 2;
 			out.score = 0;
-		} else {
+		}
+		else {
 			out.selected_item = 128;
 			out.second_item = 0;
 			out.third_item = 128;
@@ -328,12 +333,14 @@ struct ProductionUnitChoiceOutput {
 			out.score = 128;
 			out.selected_item = in.garrison ? 1 : 2;
 			out.third_item = in.garrison ? 128 : 2;
-		} else if ( !in.garrison ) {
+		}
+		else if ( !in.garrison ) {
 			out.selected_item = 2;
 			out.second_item = ( in.population == 1 ) ? 99999 : 0;
 			out.third_item = 2;
 			out.score = 0;
-		} else {
+		}
+		else {
 			out.selected_item = 128;
 			out.second_item = 0;
 			out.third_item = 128;
@@ -367,4 +374,4 @@ struct ProductionUnitChoiceOutput {
 	return out;
 }
 
-} // namespace game::backend::ai
+}// namespace game::backend::ai
