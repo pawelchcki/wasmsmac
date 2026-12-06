@@ -2954,14 +2954,8 @@ catch ( const std::exception& e ) {
 
  }// namespace
 
- gse::Value* WrapTracedRules( GSE_CALLABLE ) {
+ gse::Value* BuildTracedRulesObject( GSE_CALLABLE ) {
 	 gse::GSE* const gse = ctx ? ctx->GetGSE() : nullptr;
-	 if ( gse ) {
-		 auto* cached = gse->GetGlobal( "__traced_rules__" );
-		 if ( cached && cached->type == gse::VT_OBJECT ) {
-			 return cached;
-		 }
-	 }
 	 // Construct the shared TracedRules namespace inside a dedicated empty
 	 // GlobalContext so caching it on GSE never retains any caller script,
 	 // test stage, or Game::Wrap context across GC cycles.
@@ -2975,23 +2969,34 @@ catch ( const std::exception& e ) {
 		 { "world", BuildWorldBindings( gc_space, owner_ctx, si, ep ) },
 		 { "diplomacy", BuildDiplomacyBindings( gc_space, owner_ctx, si, ep ) },
 	 };
-	 auto* obj = MakeObj( gc_space, owner_ctx, si, ep, root );
+	 return MakeObj( gc_space, owner_ctx, si, ep, root );
+ }
+
+ gse::Value* WrapTracedRules( GSE_CALLABLE ) {
+	 gse::GSE* const gse = ctx ? ctx->GetGSE() : nullptr;
 	 if ( gse ) {
-		 gse->AddRootObject( obj );
-		 gse->SetGlobal( "__traced_rules__", obj );
+		 if ( !gse->HasLazyGlobal( "TracedRules" ) ) {
+			 gse->RegisterLazyGlobal( "TracedRules", []( gc::Space* const gs, gse::context::Context* c, const gse::si_t& loc, gse::ExecutionPointer& e ) {
+				 return BuildTracedRulesObject( gs, c, loc, e );
+			 } );
+		 }
+		 return gse->ResolveLazyGlobal( "TracedRules", ctx, si, ep );
 	 }
-	 return obj;
+	 return BuildTracedRulesObject( GSE_CALL );
  }
 
  void AddTracedRulesToContext(
 	 gc::Space* const gc_space,
 	 gse::context::Context* ctx,
 	 gse::ExecutionPointer& ep ) {
-	 if ( ctx->HasVariable( "TracedRules" ) ) {
-		 return;
+	 (void)gc_space;
+	 (void)ep;
+	 gse::GSE* const gse = ctx ? ctx->GetGSE() : nullptr;
+	 if ( gse && !gse->HasLazyGlobal( "TracedRules" ) ) {
+		 gse->RegisterLazyGlobal( "TracedRules", []( gc::Space* const gs, gse::context::Context* c, const gse::si_t& loc, gse::ExecutionPointer& e ) {
+			 return BuildTracedRulesObject( gs, c, loc, e );
+		 } );
 	 }
-	 const gse::si_t si = {};
-	 ctx->CreateConst( "TracedRules", WrapTracedRules( gc_space, ctx, si, ep ), si, ep );
  }
 
  void TracedRulesBindings::AddToContext(

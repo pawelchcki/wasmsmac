@@ -2,6 +2,9 @@
 // table covering all 7 stock specialist roles (Technician, Doctor, Librarian,
 // Engineer, Empath, Thinker, Transcend) plus orbital satellite output helpers.
 const for_job = (job_id) => {
+	if (job_id == 'WORKER' || job_id == '') {
+		return { economy: 0, labs: 0, psych: 0 };
+	}
 	const out = TracedRules.economy.specialist_role_output(job_id);
 	return { economy: out.economy + 0, labs: out.labs + 0, psych: out.psych + 0 };
 };

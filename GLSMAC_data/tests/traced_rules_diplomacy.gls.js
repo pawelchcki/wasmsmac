@@ -255,13 +255,14 @@ behavior.scenario('TracedRules.diplomacy covers Council votes, friction/mood/pat
 	test.assert(obj == 8);
 });
 
-behavior.scenario('Live Game::Wrap exposes game.traced_rules and wired probe/combat gameplay modules', () => {
+behavior.scenario('Live Game::Wrap exposes game.get_traced_rules() and wired probe/combat gameplay modules', () => {
 	const rf = test.rules_fixture();
 	const g = rf.game;
-	test.assert(#typeof(g.traced_rules) == 'Object');
-	test.assert(g.traced_rules.economy.specialist_role_output('TRANSCEND').labs == 4);
-	test.assert(g.traced_rules.world.drop_range({ faction: 1, width: 80, height: 40, ordinary_range: 8, elevator_owner: 1 }) == 80);
-	test.assert(g.traced_rules.combat.planetary_blast({ reactor: 2, plan: 0, center: [8, 8], owner: 1 }).radius == 2);
-	test.assert(g.traced_rules.diplomacy.endgame_rating_percent({ difficulty: 5, intense_rivalry: false, score_points: 1600 }) == 150);
+	const tr = g.get_traced_rules();
+	test.assert(#typeof(tr) == 'Object');
+	test.assert(tr.economy.specialist_role_output('TRANSCEND').labs == 4);
+	test.assert(tr.world.drop_range({ faction: 1, width: 80, height: 40, ordinary_range: 8, elevator_owner: 1 }) == 80);
+	test.assert(tr.combat.planetary_blast({ reactor: 2, plan: 0, center: [8, 8], owner: 1 }).radius == 2);
+	test.assert(tr.diplomacy.endgame_rating_percent({ difficulty: 5, intense_rivalry: false, score_points: 1600 }) == 150);
 	rf.reset();
 });

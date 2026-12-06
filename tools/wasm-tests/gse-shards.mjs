@@ -116,13 +116,13 @@ export function nativeCensusEvidence(observed,expectedResources) {
     scope:'synthetic native binding/resource/retirement fixture; not normal startup, GPU or gameplay'};
 }
 
-// Keep heavy scripts balanced across the four WASM workers so no single 32-bit
-// worker exhausts its 2 GiB heap or 20-minute deadline while retaining the
-// exact same four workers, bounds and complete inventory.
-const fourWayPinned = new Map([
-  ['GLSMAC_data/tests/terraform_automation.gls.js', 2],
-  ['GLSMAC_data/tests/unit_disband_controls.gls.js', 4],
-  ['GLSMAC_data/tests/terraforming_controls_all.gls.js', 4],
+// Main55e's third partition exhausted its existing20-minute deadline while
+// the fourth completed in596s. Move these three measured heavy scripts to4
+// (163s+105s+102s); keep the same four workers, bounds and complete inventory.
+const fourWayHeavy = new Set([
+  'GLSMAC_data/tests/unit_disband_controls.gls.js',
+  'GLSMAC_data/tests/terraform_automation.gls.js',
+  'GLSMAC_data/tests/terraforming_controls_all.gls.js',
 ]);
 
 export function snapshotAt(root) {
@@ -142,7 +142,7 @@ export function plan(snapshot, index=1, count=1) {
   assert.ok(Number.isSafeInteger(index) && Number.isSafeInteger(count) &&
     count>=1 && count<=all.length && index>=1 && index<=count,'Invalid GSE partition');
   const selected = all.filter((name,position)=>
-    (count===4 && fourWayPinned.has(name) ? fourWayPinned.get(name) : position%count+1)===index);
+    (count===4 && fourWayHeavy.has(name) ? 4 : position%count+1)===index);
   const chosen = new Set(selected);
   // Production scripts, every underscore helper and nested support file remain.
   // Only other top-level test entrypoints leave the directory scanned by C++.

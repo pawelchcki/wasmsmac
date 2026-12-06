@@ -837,7 +837,13 @@ WRAPIMPL_BEGIN( Game )
 	}
 	,
 		{ "geometry", map::tile::WrapGeometry( GSE_CALL ) },
-		{ "traced_rules", rules::WrapTracedRules( GSE_CALL ) },
+		{ "get_traced_rules",
+		  NATIVE_CALL(){
+			  N_EXPECT_ARGS( 0 );
+	return rules::WrapTracedRules( GSE_CALL );
+	} ),
+	}
+	,
 		{ "is_master",
 		  NATIVE_CALL( this ){
 			  return VALUE( gse::value::Bool, , m_state->IsMaster() );
