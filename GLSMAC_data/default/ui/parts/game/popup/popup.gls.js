@@ -218,7 +218,7 @@ return {
 				});
 
 				const f_result = (result) => {
-					if (parent.popup == null || parent.popup.id != data.id || parent.popup_hiding) {
+					if (parent.popup == null || parent.popup.el != data.el || parent.popup_hiding) {
 						return;
 					}
 					parent.popup_result = result;
