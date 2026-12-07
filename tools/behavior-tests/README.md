@@ -1,5 +1,38 @@
 # Original-game behavior comparisons
 
+The [original-game trace coverage ledger](original-trace-coverage.md) tracks
+observed mechanics, recording provenance and the scenario families still open.
+It includes dedicated AI and Design Workshop research inventories.
+
+Use the original location index to find recorded element rectangles and points
+by edition, case, checkpoint, label or coordinate space. Each JSONL line includes the exact observation
+file and JSON Pointer, original executable checksum, repeat count, case,
+checkpoint when present, coordinate space and recorded coordinates. Base and
+unit points identify the coordinate fields in the referenced actor record.
+They also include the actor kind, original owner slot and any recorded actor
+ID or native slot. A native slot can be reused after an actor disappears.
+Tile points identify the coordinate columns in the corresponding map row.
+When the source records element state, each JSONL entry includes its boolean
+visibility, selection, focus, highlight, check, lock, availability or clipping
+fields in `element_state`.
+Viewport entries include `viewport_size` when the source declares the dimensions.
+
+```sh
+python3 tools/behavior-tests/original_locations.py --edition classic --match 'Zoom to Base'
+python3 tools/behavior-tests/original_locations.py --checkpoint custom-name-draft --match caret
+python3 tools/behavior-tests/original_locations.py --space viewport-pixels-top-left --summary
+python3 tools/behavior-tests/original_locations.py --edition classic --viewport 800x600 --summary
+python3 tools/behavior-tests/original_locations.py --kind point --space original-map-tile --match bloom_tile
+python3 tools/behavior-tests/original_locations.py --kind point --actor-kind unit --owner-slot 2 --checkpoint first-city
+```
+
+The index reads named geometry fields in repeat-verified observations for the
+pinned original classic and Alien Crossfire executables. Rectangles are the
+default. `--kind all` includes measured points. Viewport, map-tile, camera
+origin, local and unqualified original locations retain their own spaces.
+Repeated elements at different checkpoints appear as separate records. See
+the coverage ledger for behavior and location gaps.
+
 Eight recorded Load Map source-control profiles now match the bounded
 [first-city native production projection](ui/startup-production-transfer.md):
 project, actual native mineral stock, source-derived recipe price, population and
@@ -35,6 +68,59 @@ execution, and rejects missing coverage. Candidate scenarios collect multiple
 checkpoints in one WASM launch without relinking scripts. The exporter has a
 separate native regression with two actual players; that invariant test is
 distinct from original-game agreement and from natural startup gaps.
+
+Run `python3 tools/behavior-tests/trace_audit.py` for the asset-free inventory
+of case suites, original recordings and observation gaps. Add `--format json`
+for file-level bindings, executable editions, repeat counts and domain totals.
+The Markdown table counts state domains at individual recorded checkpoints.
+Use the candidate replay commands below to measure agreement.
+
+For a cross-catalog investigation, run these commands from the repository root.
+The inventory and validation commands use system Python and checked-in evidence.
+For the CLI commands and a worked suite-registration and candidate-replay workflow,
+see the [tracing framework guide](TRACING_FRAMEWORK.md).
+
+```sh
+python3 tools/behavior-tests/replay_diff.py --dry-run-inventory --format markdown
+python3 tools/behavior-tests/replay_diff.py --validate-only
+python3 tools/behavior-tests/trace_invariants.py
+python3 tools/behavior-tests/trace_coverage_report.py --format markdown
+```
+
+Replay groups cases by algorithm namespace, catalog, suite ID and algorithm.
+Select a target to run the corresponding candidate. Use a parity report from
+`compare.py` or a suite audit to inspect existing results. Each witness names
+the case and its input and observation files. Set `--witness-limit` to bound
+the number retained per algorithm. Catalogs marked archived in `lanes.json`
+receive integrity checks only. Exit code 1 indicates a mismatch, unsupported
+case, or an incomplete selection of imported results. Exit code 2 indicates
+an execution, evidence, or report error.
+
+```sh
+python3 tools/behavior-tests/replay_diff.py --target native --suite same-row-distance --format markdown
+python3 tools/behavior-tests/replay_diff.py --target wasm --catalog economy/catalog.json --jobs 2
+python3 tools/behavior-tests/replay_diff.py --target native --suite same-row-distance --parity-report /tmp/distance-parity.json
+```
+
+The invariant and coverage reports also visit uncataloged recordings. The
+invariant report lists every contract with multiple top-level output shapes.
+Use `--strict-uniform` to make even documented optional and nullable fields
+fail the literal uniformity check. Edition comparisons pair identical contract
+names and typed inputs and preserve documented edition differences.
+The coverage report counts distinct active case fingerprints separately from
+recorded rows. Its candidate implementation counts identify adapters with a
+full output for at least one fixture. Replay measures agreement for a specific
+target and selection.
+
+New `game.state_trace.v1` checkpoints can include the typed domains in
+[domain_schemas.py](state_trace/domain_schemas.py). Put the profile tag inside
+the corresponding state object, for example
+`"combat_event": {"schema": "combat_event.v1", "events": []}` for an observed
+interval with no combat. Omit an optional domain when it was outside the
+observation scope. Use the existing coverage mechanism for a requested domain
+the adapter could not observe. The module defines field names, units and ID
+rules for all nine profiles. The [domain tests](test_domain_schemas.py) include
+complete synthetic examples.
 
 For automatic discovery and replay of **real application UI flows**, including
 menu choices, selection defaults, keyboard navigation and cancellation, use the
@@ -99,8 +185,8 @@ rotation and 122.70 seconds after (46.2% less). These are native replay timings;
 CI and UI replay latency require separate measurements.
 
 The lane dispatcher runs groups sequentially, defaults to one worker, and accepts
-only `--jobs 1` or `--jobs 2`. Individual runners accept `--lane hot|stable|all` and
-`--list`; hot/stable execution also caps each runner at two workers. Use
+up to four workers with `--kind regression` and up to two for other selections.
+Individual runners accept `--lane hot|stable|all` and `--list`. Use
 `lanes.py --runtime /path/to/GLSMAC.js` to select one cached WASM runtime for the
 regression/economy/UI groups. Reports label the selected lane and distinguish
 integrity validation (`candidate_executed: false`) from actual candidate replay.
@@ -884,6 +970,30 @@ recorded observations. It does not download or execute the original game.
 
 ## Capture or compare with the original
 
+For a new x86 probe, construct `UnicornRuntime(path, edition=...)` from
+`unicorn_runtime.py`. Use `classic` for GOG SMAC and `alien-crossfire` for
+GOG SMAX 2.0. The edition selects the fingerprint required for the probe's
+addresses. Install the reference dependencies only on machines executing it.
+
+```python
+from unicorn_runtime import UnicornRuntime
+
+runtime = UnicornRuntime(executable, edition="alien-crossfire")
+# This verified SMAX raw-vector function needs only its two stack arguments.
+for case in raw_vector_cases:
+    runtime.restore()
+    values = case["input"]
+    distance = runtime.cdecl(0x004F8090, values["dx"], values["dy"])
+```
+
+For probes with shared fixture data, initialize it with `write(address, bytes)`
+and call `snapshot()` before the loop. Each `restore()` resets the CPU, stack
+and writable image sections. Apply case-specific inputs after restoring.
+`cdecl`, `stdcall` and `thiscall` return the unsigned 32-bit value in EAX.
+The adapter supplies the verified calling convention, units and interpretation
+of each return value. Use `read(address, size)` for state changes and the
+existing recorder for repeated reference runs.
+
 Install the optional reference dependencies into a local virtual environment:
 
 ```sh
@@ -957,11 +1067,32 @@ sequence and recorded draw consumption; a seed alone is insufficient if the
 implementations consume different numbers of draws. Do not add broad numeric
 tolerances to conceal rule or rounding differences.
 
-These are the next contracts to investigate, **not implemented reference probes**:
+### World-rule original references
+
+The pinned GOG SMAX 2.0 executable produced 11,152 original observations across five suites. Each case was recorded twice from fresh Unicorn fixtures. Each contract defines its synthetic inputs, units, observable state and exclusions.
+
+| Suite | Cases | Contract |
+| --- | ---: | --- |
+| Land and sea tile yields | 1,240 | [Resource returns, cap reductions and fungus tech effects](world_rules/world-yields-contract.md) |
+| Terraforming | 1,548 | [Former work estimates, contributions and elevation fees](world_rules/world-terraform-contract.md) |
+| Design and upgrade costs | 1,712 | [One- and two-ability prototypes and single-unit upgrade quotes](world_rules/world-design-costs-contract.md) |
+| Movement | 1,599 | [Adjacent step cost](world_rules/world-movement-contract.md) |
+| Faction actions | 5,053 | [Probe quotes and odds, Council votes and score components](world_rules/world-faction-actions-contract.md) |
+
+Use the reference catalog for asset-free integrity validation. The native and WASM candidate adapters report these contracts as unsupported. They contribute zero cases to candidate agreement totals.
+
+```sh
+python3 tools/behavior-tests/audit.py --validate-only \
+  --catalog tools/behavior-tests/world-rules-reference-catalog.json
+PYTHONPATH=tools/behavior-tests python3 -m unittest discover \
+  -s tools/behavior-tests -p 'test_world_trace_*.py' -v
+```
+
+Further end-to-end contracts need the following state and observations.
 
 | Contract | State that must be explicit | Outputs to observe |
 | --- | --- | --- |
-| Tile yields | Moisture, rockiness, sea/land, features, improvements, bonuses, faction, technologies, base/facilities, rules | Nutrients, minerals, energy, including caps and rounding |
+| Worked-tile income | Tile yields, worker assignments, faction, technologies, base facilities and turn state | Per-base and per-faction intake across a turn |
 | Movement | Unit prototype/domain/abilities, remaining moves, source/destination terrain and improvements, owners, neighbors/ZOC, rules, randomness | Allowed/successful move, movement consumed, resulting position and flags |
 | Growth/production | Base population, storage, intake, support, facilities, faction/difficulty modifiers, queue, rules | Population, storage, completed item and resulting state after one turn |
 | AI choices | Complete relevant world snapshot, available choices, faction/personality, difficulty, rules and controlled randomness | Selected action/target, action sequence, state changes and random draws |

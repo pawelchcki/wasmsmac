@@ -33,16 +33,217 @@ jobs:
           TEST_ENGINE_RESULT: ${{ needs.engine.result }}
           TEST_ENGINE_ARTIFACT: ${{ inputs.engine-artifact }}
         run: python3 tools/behavior-tests/engine_gate.py
+      - name: Verify the tracing framework and recorded evidence
+        if: matrix.kind == 'regression'
+        working-directory: tools/behavior-tests
+        run: |
+          python3 trace_cli.py doctor
+          python3 -m unittest test_trace_audit test_trace_invariants test_replay_diff \
+            test_trace_coverage_report test_contract_registry test_trace_cli test_domain_schemas \
+            test_state_trace_profiles_*.py test_unicorn_runtime -v
       - uses: actions/setup-node@v4
         with:
           node-version: '22.16'
+      - name: Restore Emscripten 4.0.22 for domain candidate WASM parity
+        if: matrix.kind == 'regression'
+        id: emsdk
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/emsdk
+          key: emsdk-4.0.22-${{ runner.os }}-v1
+      - name: Install Emscripten 4.0.22 on cache miss
+        if: matrix.kind == 'regression' && steps.emsdk.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 --branch 4.0.22 https://github.com/emscripten-core/emsdk.git "$RUNNER_TEMP/emsdk"
+          "$RUNNER_TEMP/emsdk/emsdk" install 4.0.22
+          "$RUNNER_TEMP/emsdk/emsdk" activate 4.0.22
+      - name: Verify clean-room C++23 domain candidate rules (native + WASM)
+        if: matrix.kind == 'regression'
+        working-directory: tools/behavior-tests
+        env:
+          REQUIRE_WASM_CANDIDATE_TESTS: '1'
+        run: |
+          source "$RUNNER_TEMP/emsdk/emsdk_env.sh"
+          python3 -m unittest test_candidate_combat test_candidate_economy \
+            test_candidate_world_unit test_candidate_diplomacy_ai \
+            test_candidate_tactical_combat test_candidate_base_lifecycle \
+            test_candidate_planet_diplomacy test_candidate_map_tech_score \
+            test_candidate_chained_scenarios test_candidate_smax_ai \
+            test_domain_candidates_wasm -v
       - uses: actions/download-artifact@v4
         with:
           name: ${{ inputs.engine-artifact || 'behavior-engine' }}
           path: build/wasm/bin
       - name: Check lane selection and active comparison infrastructure
         working-directory: tools/behavior-tests
-        run: python3 -m unittest test_lanes test_stable_selection test_unit_menu_orders test_unit_menu_context test_combine_observations test_headless_ui test_world_base_ownership test_natural_first_city test_natural_first_city_profiles test_ui_shards test_engine_gate test_terraform_menu test_terraform_menu_candidate test_colony_menu test_colony_menu_candidate test_unit_disband_contract test_unit_disband_candidate test_unit_recycling_contract test_unit_recycling_candidate test_unit_disband_shortcut_contract test_unit_disband_shortcut_candidate test_opening_art_contract test_opening_sequence_contract test_pod_landing_contract test_interface_tour_contract test_interface_tour_synthetic_contract test_interface_tour_observation test_state_trace test_state_trace_candidate test_state_trace_reference test_state_trace_identity test_world_minimum_generation test_base_operations test_trace_float_transport test_terrain_observation test_terrain_capture test_terraform_actions -v
+        run: python3 -m unittest test_traced_replays test_lanes test_stable_selection test_unit_menu_orders test_unit_menu_context test_combine_observations test_headless_ui test_world_base_ownership test_natural_first_city test_natural_first_city_profiles test_ui_shards test_engine_gate test_terraform_menu test_terraform_menu_candidate test_colony_menu test_colony_menu_candidate test_unit_disband_contract test_unit_disband_candidate test_unit_recycling_contract test_unit_recycling_candidate test_unit_disband_shortcut_contract test_unit_disband_shortcut_candidate test_opening_art_contract test_opening_sequence_contract test_pod_landing_contract test_interface_tour_contract test_interface_tour_synthetic_contract test_interface_tour_observation test_state_trace test_state_trace_candidate test_state_trace_reference test_state_trace_identity test_world_minimum_generation test_base_operations test_trace_float_transport test_terrain_observation test_terrain_capture test_terraform_actions -v
+      - name: Validate original research recordings
+        if: matrix.kind == 'regression'
+        working-directory: tools/behavior-tests
+        run: >-
+          python3 -m unittest test_combat_original test_diplomacy_original
+          test_save_load_reference test_workshop_trace test_workshop_creation_trace
+          test_workshop_retirement_trace test_multiplayer_setup_reference
+          test_social_engineering_reference test_social_activation_reference
+          test_workshop_production_trace test_workshop_upgrade_trace
+          test_ai_difficulty_reference test_diplomacy_live_reference
+          test_hotseat_first_round_reference test_multiplayer_locations_reference
+          test_workshop_geometry_reference test_world_locations_reference
+          test_workshop_quote_locations test_workshop_nested_locations
+          test_rendered_world_reference test_map_zoom_reference test_save_load_locations
+          test_live_scout_combat_reference test_map_pan_reference test_audio_visual_locations
+          test_classic_menu_locations test_map_hud_locations test_preferences_widget_tree
+          test_map_pick_reference test_workshop_component_locations
+          test_base_operations_locations_reference test_workshop_widget_tree
+          test_map_widget_tree test_ai_later_opening_reference test_workshop_persistence
+          test_laboratory_locations test_workshop_special_locations test_lower_hud_widget_tree
+          test_ingame_menu_locations test_first_city_locations test_ai_rival_expansion_stock_reference
+          test_workshop_neural_abilities test_social_widget_tree
+          test_ai_rival_pods_reference test_workshop_fusion_reactor test_datalinks_locations
+          test_hive_diplomacy_locations test_minimap_pick_reference test_choose_production_locations
+          test_workshop_fusion_production test_hive_treaty_acceptance test_energy_banks_locations
+          test_first_city_hurry test_classic_random_map_setup_locations test_planetary_council_locations
+          test_production_queue_locations test_workshop_coastal_foil test_classic_custom_rules_locations
+          test_planetary_governor_vote test_ai_rival_founding_reference test_classic_faction_identity_locations
+          test_workshop_needlejet test_ai_base_decisions_reference test_ai_rival_attack_reference
+          test_classic_landing_locations test_workshop_naval_launch test_ai_technology_reference
+          test_first_city_hurry_full test_first_contact_reference test_ai_research_completion_reference
+          test_workshop_needlejet_flight test_first_city_tooltips test_first_contact_active_reference
+          test_ai_hurry_energy_reference test_seeded_pod_landing_locations test_workshop_needlejet_refuel
+          test_ai_rival_movement_reference test_first_contact_maps_reference test_workshop_transport_cargo
+          test_original_main_audio test_ai_rival_former_reference test_probe_infiltration_reference
+          test_base_window_widget_tree test_probe_drain_energy_reference test_workshop_obsolete
+          test_first_city_governor_modes test_ai_city_growth_reference
+          test_probe_research_data_reference test_workshop_built_retirement
+          test_ai_facility_production_reference test_datalinks_crossrefs
+          test_workshop_queued_retirement test_resign_locations
+          test_ai_facility_completion_reference test_probe_sabotage_reference
+          test_social_energy_allocation test_workshop_needlejet_dual_ability
+          test_highest_score test_map_grid_locations
+          test_ai_pirate_naval_reference test_base_locator_locations
+          test_workshop_individual_upgrade test_landmark_locations
+          test_ai_rival_infrastructure_reference test_classic_workshop_locations
+          test_classic_city_production_locations test_ai_rival_mine_reference
+          test_classic_social_locations test_classic_first_turn_warning
+          test_classic_workshop_stock_apply test_ai_pirate_kelp_reference
+          test_classic_map_preferences test_classic_hq_reports
+          test_ai_pirate_sea_founding_reference test_classic_workshop_laser
+          test_classic_preferences_gamma test_classic_tutorial_preference
+          test_ai_morgan_free_market_reference test_classic_base_operations
+          test_classic_base_locator_preference test_classic_workshop_laser_production
+          test_ai_facility_maintenance_reference test_classic_military_nexus
+          test_classic_workshop_laser_retire test_ai_hive_psi_attack_reference
+          test_classic_project_orbital_reports test_classic_workshop_laser_obsolete
+          test_classic_context_menu_locations test_classic_menu_modes
+          test_ai_hive_psi_presentation_reference test_classic_scenario_editor
+          test_classic_hotseat_first_round test_classic_workshop_individual_upgrade
+          test_ai_base_capture_reference test_classic_scenario_values
+          test_original_locations test_classic_workshop_bulk_upgrade
+          test_ai_base_capture_elimination_reference test_classic_hotseat_save_resume
+          test_classic_map_file test_ecology_bloom_reference
+          test_classic_movie_selector test_workshop_research_auto_design
+          test_workshop_research_auto_design_off test_ecology_outbreak_reference
+          test_classic_scenario_diplomacy test_workshop_done_cancel
+          test_classic_map_rockiness test_ecology_neutral_turn_reference
+          test_classic_faction_personality_strategy test_workshop_auto_design_proposal_yes
+          test_classic_scenario_victory test_workshop_auto_recon_production
+          test_ecology_compute_reference test_classic_scenario_technology
+          test_workshop_research_auto_prune_off test_ecology_positive_reference
+          test_classic_scenario_file test_classic_scenario_create_unit
+          test_workshop_tooltips test_classic_scenario_rules
+          test_sea_level_turn_reference test_classic_scenario_edit_unit
+          test_workshop_police_chassis_eligibility test_sea_level_fall_reference
+          test_classic_scenario_edit_moves test_workshop_second_ability_eligibility
+          test_flooded_city_reference test_classic_scenario_edit_home
+          test_workshop_queued_upgrade test_classic_scenario_edit_damage
+          test_flooded_shore_reference test_classic_stock_scenario
+          test_workshop_queued_upgrade_shortfall test_classic_scenario_edit_owner
+          test_cargo_sea_fall_reference test_classic_stock_scenario_turn
+          test_workshop_two_base_upgrade test_classic_scenario_unit_objective
+          test_cargo_post_sea_fall_reference test_classic_stock_pod_guide
+          test_cargo_slot_reuse_reference test_workshop_two_base_retirement
+          test_classic_scenario_lurking test_classic_stock_pod_west
+          test_ai_hive_capital_guard_reference test_workshop_retired_design_recreation
+          test_classic_scenario_base_population test_ai_hive_guard_second_reference
+          test_workshop_recreated_design_production test_classic_scenario_base_minerals
+          test_ai_university_research_variant_reference test_classic_scenario_base_facilities
+          test_ai_university_physics_completion_reference test_workshop_police_city_effect
+          test_classic_hotseat_dogpile test_classic_sell_facility
+          test_ai_university_social_completion_reference
+          test_classic_hotseat_dogpile_round test_classic_city_governor
+          test_workshop_trance_psi test_ai_hive_reinforcement_reference
+          test_classic_hotseat_dogpile_world test_workshop_empath_psi
+          test_classic_city_governor_turn test_ai_hive_pact_counteroffer_reference
+          test_classic_advanced_governor test_workshop_deep_radar
+          test_classic_hotseat_dogpile_seeded test_ai_hive_energy_gift_reference
+          test_classic_governor_pod_eligibility
+          test_ai_hive_energy_loan_reference test_workshop_clean_support
+          test_classic_hotseat_dogpile_believer test_ai_hive_gift_pact_reference
+          test_workshop_drop_pods_range test_ai_hive_cancel_pact_reference
+          test_classic_governor_base_scope test_classic_hotseat_dogpile_intelligence
+          test_ai_hive_pact_withdrawal_reference test_classic_queue_template
+          test_individual_audio_reference test_workshop_amphibious_assault
+          test_ai_hive_joint_attack_reference test_technology_voice_reference
+          test_classic_queue_persistence test_ai_hive_battle_plans_reference
+          test_workshop_aaa_tracking test_classic_queue_turn
+          test_whole_scout_blink_reference test_sfx_gain_reference
+          test_ai_hive_call_off_vendetta_reference test_scout_combat_audio_reference
+          test_workshop_comm_jammer test_first_contact_treaty_reply_reference
+          test_classic_queued_facility test_datalinks_widget_tree
+          test_classic_queue_tech_invalidation test_workshop_air_superiority
+          test_first_contact_tech_for_truce_reference test_datalinks_category_sweep
+          test_first_contact_tech_expenses_reference test_workshop_high_morale
+          test_classic_headquarters_relocation test_planetary_supreme_leader_vote
+          test_energy_market_reference test_workshop_super_former
+          test_classic_stockpile_energy test_planetary_supreme_leader_success
+          test_workshop_fungicide test_planetary_supreme_leader_threshold
+          test_energy_market_victory test_planetary_supreme_leader_below_threshold
+          test_classic_home_transfer test_planetary_supreme_leader_boundary
+          test_planetary_global_trade_vote test_workshop_carrier_deck
+          test_planetary_salvage_vote test_classic_conquer_capture
+          test_energy_market_ending test_title_credits
+          test_workshop_blink_displacer test_planetary_council_cooldown
+          test_score_datalinks test_planetary_charter_vote
+          test_classic_conquer_eradication test_workshop_cloaking_device
+          test_planetary_incoming_governor test_classic_conquer_time_limit
+          test_workshop_polymorphic_encryption test_transcendence_projects
+          test_workshop_dissociative_wave test_opening_movie_request
+          test_classic_conquer_save_resume test_planetary_council_elapsed
+          test_classic_coastal_elevation test_workshop_soporific_gas
+          test_transcendence_partial_payment test_classic_natural_landmark
+          test_scout_patrol_locations test_planetary_governor_cooldown
+          test_classic_save_overwrite test_scout_patrol_waypoint
+          test_classic_autosave test_scout_patrol_encounter
+          test_workshop_marine_detachment test_classic_autosave_slots
+          test_planetary_governor_charter_choice test_classic_menu_viewport
+          test_classic_to_crossfire_load test_crossfire_to_classic_load
+          test_workshop_antigrav_struts test_first_contact_frequency_reference
+          test_classic_workshop_viewport test_classic_pbem_transfer
+          test_workshop_deep_pressure_hull test_classic_map_viewport
+          test_ai_hive_probe_theft_reference test_classic_dogpile_home_slots
+          test_ai_hive_probe_guard_reference test_workshop_repair_bay
+          test_tcp_loopback_reference test_classic_city_viewport
+          test_crossfire_menu_viewport test_ai_hive_probe_hunter_seeker_reference
+          test_classic_social_viewport test_crossfire_datalinks_viewport
+          test_classic_reports_viewport test_workshop_fuel_nanocells
+          test_ai_hive_chopper_reference test_crossfire_audio_visual_viewport
+          test_classic_report_icons test_ai_hive_needlejet_reference
+          test_crossfire_game_map_preferences test_crossfire_datalinks_compact_sweep
+          test_crossfire_advanced_preferences test_workshop_heavy_transport
+          test_ai_hive_artillery_reference test_crossfire_workshop_viewport
+          test_crossfire_city_viewport test_crossfire_workshop_components
+          test_crossfire_city_queue test_workshop_nerve_gas
+          test_ai_pirate_transport_reference
+          test_crossfire_workshop_rename test_crossfire_workshop_duplicate_apply
+          test_crossfire_city_hurry test_crossfire_report_icons
+          test_crossfire_preferences_restart test_crossfire_workshop_roster
+          test_ai_pirate_boarded_reference test_crossfire_report_navigation
+          test_crossfire_compact_save_restart test_ai_supply_crawler_reference
+          test_crossfire_minimap_viewport test_crossfire_city_rename
+          test_crossfire_workshop_upgrade test_crossfire_social_viewport
+          test_crossfire_workshop_upgrade_insufficient test_ai_crawler_minerals_reference
+          test_crossfire_map_zoom test_crossfire_map_zoom_presets
+          test_crossfire_pause_at_turn_end -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v

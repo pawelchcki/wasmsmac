@@ -205,6 +205,20 @@ class EmulatorGuardTests(unittest.TestCase):
             with self.subTest(target=target), self.assertRaisesRegex(original.ProbeError, "wrote outside"):
                 bad.execute(original.ALGORITHM, (), fixture, mutable=((address, address + 4),))
 
+    def test_readback_returns_only_initialized_fixture_ranges_after_execution(self):
+        address = original.BASE_RESOURCE_CACHE
+        fixture = ((address, struct.pack("<ii", 5, 99)),)
+        scratch = struct.pack("<I", address)
+        oracle = synthetic_oracle(b"\xA1" + scratch + b"\x40\xA3" + scratch + b"\xC3")
+        mutable = ((address, address + 4),)
+        readback = ((address + 4, address + 8), (address, address + 4))
+        for _ in range(2):
+            result = oracle.execute(original.ALGORITHM, (), fixture, mutable=mutable, readback=readback)
+            self.assertEqual(result, (6, (struct.pack("<i", 99), struct.pack("<i", 6))))
+        for invalid in ((address - 1, address + 4), (address, address), (address, address + 9)):
+            with self.subTest(invalid=invalid), self.assertRaisesRegex(original.ProbeError, "readback range"):
+                oracle.execute(original.ALGORITHM, (), fixture, mutable=mutable, readback=(invalid,))
+
     def test_mutable_ranges_must_be_initialized_and_separate_from_code(self):
         oracle = synthetic_oracle(b"\xC3")
         with self.assertRaisesRegex(original.ProbeError, "fully initialized"):
@@ -342,11 +356,17 @@ class EmulatorGuardTests(unittest.TestCase):
             with self.assertRaisesRegex(original.ProbeError, "instruction/time limit"):
                 synthetic_oracle(b"\xEB\xFE").distance(self.values)
 
+    def test_explicit_instruction_limit_is_bounded(self):
+        oracle = synthetic_oracle(b"\xC3")
+        for limit in (True, 1.5, 0, 100_001):
+            with self.subTest(limit=limit), self.assertRaisesRegex(original.ProbeError, "invalid original execution instruction limit"):
+                oracle.execute(original.ALGORITHM, (), instruction_limit=limit)
+        self.assertEqual(oracle.execute(original.ALGORITHM, (), instruction_limit=5_000), 0)
+
     def test_time_limit_stops_an_infinite_loop(self):
-        with (mock.patch.object(original, "MAX_INSTRUCTIONS", 100_000_000),
-              mock.patch.object(original, "TIMEOUT_MICROSECONDS", 1_000)):
-            with self.assertRaisesRegex(original.ProbeError, "instruction/time limit"):
-                synthetic_oracle(b"\xEB\xFE").distance(self.values)
+        with self.assertRaisesRegex(original.ProbeError, "instruction/time limit"):
+            synthetic_oracle(b"\xEB\xFE").execute(
+                original.ALGORITHM, (), instruction_limit=100_000, timeout_microseconds=1_000)
 
     def test_rejects_interrupts(self):
         # int 0x80 -- even a synthetic request for a host-like syscall must fail.
