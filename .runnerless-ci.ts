@@ -1,27 +1,25 @@
-import { capabilities, checks, configuration, event, reviews } from "runnerless/v1";
+import { Delivery, REVIEW_EVENTS, checks, policies, reviews, workflow } from "runnerless/v1";
 
 // Runnerless compiles the trusted PR base revision. PR changes cannot approve
 // themselves by changing this program. Neither gate allocates an Actions runner.
-export function configure(): void {
-  configuration.titlePolicy();
-  configuration.workflow("pr-gates", [
-    "pull_request", "pull_request_review", "pull_request_review_comment",
-    "pull_request_review_thread", "issue_comment", "check_run",
-    "workflow_run", "push", "default_branch_ci"
-  ]);
-}
-
-export function run(): void {
-  const details = event.details();
-  if (details.get("pullNumber").isNull() || details.get("state").string() != "open") return;
+function checkPrGates(d: Delivery): void {
+  if (!d.isOpenPullRequest()) return;
   const review = reviews.evaluate();
   checks.report("Codex review", review.state == "success", review.summary);
   // Fail closed during the host rollout: unsupported capability, missing CI,
   // pending attempts and unsuccessful runs must never grant a passing check.
-  const health = capabilities.call("policies.defaultBranchCi", "{\"workflow\":\"wasm.yml\"}");
+  const health = policies.defaultBranchCi("wasm.yml");
   if (!health.ok) {
     checks.report("Main health", false, "Cannot verify latest main CI: Runnerless must support policies.defaultBranchCi.");
   } else {
-    checks.report("Main health", health.value.get("state").string() == "success", health.value.get("summary").string());
+    const result = health.require();
+    checks.report("Main health", result.passed, result.summary);
   }
 }
+
+const program = workflow()
+  .titlePolicy()
+  .on("pr-gates", REVIEW_EVENTS.concat(["workflow_run", "push", "default_branch_ci"]), checkPrGates);
+
+export function configure(): void { program.configure(); }
+export function run(): void { program.run(); }
